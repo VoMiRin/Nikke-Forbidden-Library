@@ -8,6 +8,7 @@ import { SceneStore, loadRegistry, readJsonIfExists } from './graph/pass2-lib.mj
 import { makeRetraction } from './graph/increment-scope.mjs';
 import {
   collectMinorNotes,
+  diffDShards,
   AUDIT_LARGE_UNIT_MEMOS,
   CLAIM_MANY_MEMOS,
   appendPart,
@@ -322,4 +323,27 @@ test('2회차 전 경고: 연표 없는 장면 메모를 낀 official_timeline, 
     link(2, ['main_14_17__rln_003', 'main_14_17__rln_004'], [ev('main_14_17', 32, 34)]),
   ]), many, ctx);
   assert.ok(r.warnings.some((w) => w.code === 'CLAIM_MANY_MEMOS'));
+});
+
+test('점검 패스 전후 비교: link_id로 추가·지움·고친 칸, item_id로 제외 변화, 바뀐 단위(본 실행 2회차 감사 뒤 실험)', () => {
+  const link = (id, unit, extra = {}) => ({ link_id: id, unit_id: unit, relation_type: 'affinity_or_trust', epistemic_status: 'claimed', memo_ids: ['m1'], ...extra });
+  const before = { candidate_links: [link('B__001', 'U001'), link('B__002', 'U002'), link('B__003', 'U003')], excluded_memos: [{ unit_id: 'U004', item_id: 'x1', reason: '관계 아님' }], endpoint_overrides: [], merge_suggestions: [] };
+  const after = {
+    candidate_links: [link('B__001', 'U001'), link('B__002', 'U002', { epistemic_status: 'established' }), link('B__004', 'U003')],
+    excluded_memos: [{ unit_id: 'U005', item_id: 'x2', reason: '관계 아님' }],
+    endpoint_overrides: [],
+    merge_suggestions: [{ suggestion_id: 'B__M01' }],
+  };
+  const d = diffDShards(before, after);
+  assert.deepEqual(d.added, ['B__004']);
+  assert.deepEqual(d.removed, ['B__003']);
+  assert.deepEqual(d.changed, [{ link_id: 'B__002', fields: ['epistemic_status'] }]);
+  assert.deepEqual(d.excluded_added, ['x2']);
+  assert.deepEqual(d.excluded_removed, ['x1']);
+  assert.equal(d.overrides_changed, false);
+  assert.equal(d.merges_changed, true);
+  assert.deepEqual(d.units_touched, ['U002', 'U003', 'U004', 'U005']);
+  // 칸 순서만 다른 것은 고침이 아니다
+  const same = diffDShards({ candidate_links: [{ link_id: 'a', unit_id: 'U1', x: 1, y: 2 }] }, { candidate_links: [{ y: 2, x: 1, unit_id: 'U1', link_id: 'a' }] });
+  assert.equal(same.changed.length, 0);
 });

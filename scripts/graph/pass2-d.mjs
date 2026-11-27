@@ -930,6 +930,48 @@ export const mergeD = ({ entries, canon, timeline, releaseDates, store }) => {
 };
 
 // ---------------------------------------------------------------------------
+// 점검 패스 전후 비교(2026-11-27 실험, D_CHECK). 기록은 link_id로, 제외는 memo_id로 맞춘다
+
+const canonJson = (x) => JSON.stringify(x, (_k, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => cmpStr(a, b))) : v));
+export const diffDShards = (before, after) => {
+  const byId = (list, key) => new Map((list ?? []).map((x) => [x[key], x]));
+  const lb = byId(before.candidate_links, 'link_id');
+  const la = byId(after.candidate_links, 'link_id');
+  const added = [...la.keys()].filter((id) => !lb.has(id));
+  const removed = [...lb.keys()].filter((id) => !la.has(id));
+  const changed = [];
+  for (const [id, a] of la) {
+    const b = lb.get(id);
+    if (!b || canonJson(a) === canonJson(b)) continue;
+    changed.push({ link_id: id, fields: [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => canonJson(a[k]) !== canonJson(b[k])).sort(cmpStr) });
+  }
+  const exMemo = (list) => new Map((list ?? []).map((x) => [x.item_id, x]));
+  const eb = exMemo(before.excluded_memos);
+  const ea = exMemo(after.excluded_memos);
+  const units = new Set();
+  for (const id of added) units.add(la.get(id).unit_id);
+  for (const id of removed) units.add(lb.get(id).unit_id);
+  for (const c of changed) units.add(la.get(c.link_id).unit_id);
+  const exAdded = [...ea.keys()].filter((m) => !eb.has(m));
+  const exRemoved = [...eb.keys()].filter((m) => !ea.has(m));
+  for (const m of exAdded) units.add(ea.get(m).unit_id);
+  for (const m of exRemoved) units.add(eb.get(m).unit_id);
+  const count = (s) => ({ links: (s.candidate_links ?? []).length, excluded: (s.excluded_memos ?? []).length, overrides: (s.endpoint_overrides ?? []).length, merges: (s.merge_suggestions ?? []).length });
+  return {
+    before: count(before),
+    after: count(after),
+    added,
+    removed,
+    changed,
+    excluded_added: exAdded,
+    excluded_removed: exRemoved,
+    overrides_changed: canonJson(before.endpoint_overrides ?? []) !== canonJson(after.endpoint_overrides ?? []),
+    merges_changed: canonJson(before.merge_suggestions ?? []) !== canonJson(after.merge_suggestions ?? []),
+    units_touched: [...units].filter(Boolean).sort(cmpStr),
+  };
+};
+
+// ---------------------------------------------------------------------------
 // 감사 표본(2.10절)
 
 const rankOf = (seed, id) => sha256(`${seed}|${id}`);
@@ -1401,6 +1443,38 @@ const main = async () => {
     return;
   }
 
+  if (cmd === 'check-diff') {
+    // 점검 패스 전후 비교: <run root>/check/before/shards/ ↔ shards/. 감사 입력이 있으면 표본 단위 중 바뀐 것을 센다
+    const plan = JSON.parse(fs.readFileSync(P.plan, 'utf8'));
+    const wave = argValue(args, 'wave') ? Number(argValue(args, 'wave')) : null;
+    const beforeDir = path.join(P.root, 'check', 'before', 'shards');
+    const rows = [];
+    for (const b of selectWave(plan, wave)) {
+      const before = readJsonIfExists(path.join(beforeDir, `${b.bundle_id}.json`));
+      const after = readJsonIfExists(path.join(P.shards, `${b.bundle_id}.json`));
+      if (!before || !after) { console.log(`[check-diff] ${b.bundle_id}: 점검 전 사본 또는 shard 없음`); continue; }
+      const d = diffDShards(before, after);
+      rows.push({ bundle_id: b.bundle_id, ...d });
+      console.log(`[check-diff] ${b.bundle_id}: 기록 ${d.before.links}→${d.after.links}(추가 ${d.added.length}, 지움 ${d.removed.length}, 고침 ${d.changed.length}), 제외 ${d.before.excluded}→${d.after.excluded}, 끝점 보정 ${d.before.overrides}→${d.after.overrides}${d.overrides_changed ? '*' : ''}, 병합 제안 ${d.before.merges}→${d.after.merges}${d.merges_changed ? '*' : ''}, 바뀐 단위 ${d.units_touched.length}/${b.units}`);
+    }
+    const sum = (f) => rows.reduce((n, r) => n + f(r), 0);
+    const fieldCount = rows.flatMap((r) => r.changed.flatMap((c) => c.fields)).reduce((acc, k) => ((acc[k] = (acc[k] ?? 0) + 1), acc), {});
+    console.log(`[check-diff] 합계 ${rows.length}묶음: 기록 ${sum((r) => r.before.links)}→${sum((r) => r.after.links)}(추가 ${sum((r) => r.added.length)}, 지움 ${sum((r) => r.removed.length)}, 고침 ${sum((r) => r.changed.length)}), 제외 ${sum((r) => r.before.excluded)}→${sum((r) => r.after.excluded)}, 바뀐 단위 ${sum((r) => r.units_touched.length)}/${selectWave(plan, wave).reduce((n, b) => n + b.units, 0)}`);
+    console.log(`[check-diff] 고친 칸 ${JSON.stringify(fieldCount)}`);
+    const input = wave ? readJsonIfExists(path.join(P.audit, `wave_${pad(wave)}_input.json`)) : null;
+    if (input) {
+      const touched = new Set(rows.flatMap((r) => r.units_touched.map((u) => `${r.bundle_id}:${u}`)));
+      const sampled = input.items.filter((x) => x.kind === 'unit').map((x) => x.audit_id);
+      console.log(`[check-diff] 감사 입력 표본 단위 ${sampled.length}개 중 바뀐 것 ${sampled.filter((id) => touched.has(id)).length}개`);
+    }
+    if (wave) {
+      const outPath = path.join(P.root, 'check', `diff_wave_${pad(wave)}.json`);
+      writeJsonAtomic(outPath, { run, wave, at: new Date().toISOString(), bundles: rows });
+      console.log(`[check-diff] → ${relPath(outPath)}`);
+    }
+    return;
+  }
+
   if (cmd === 'audit-input') {
     const wave = Number(argValue(args, 'wave'));
     const rate = Number(argValue(args, 'rate') ?? 0.1);
@@ -1473,7 +1547,7 @@ const main = async () => {
     return;
   }
 
-  console.log('사용법: build --all --run=main | build --select="D1__001,…;D1__010,…" --run=pilot | status [--wave=N] | validate <bundle_id> | append-shard <bundle_id> --from=<part.json> | cand <bundle_id> [<unit_id>] | show <scene_id> [시작 끝] | grep <낱말> --bundle= --unit= [--title=a,b] | entity <이름> | finish | audit-input --wave=N [--rate=0.1] | audit-check --wave=N  [--run=pilot|retest|main]');
+  console.log('사용법: build --all --run=main | build --select="D1__001,…;D1__010,…" --run=pilot | status [--wave=N] | validate <bundle_id> | append-shard <bundle_id> --from=<part.json> | cand <bundle_id> [<unit_id>] | show <scene_id> [시작 끝] | grep <낱말> --bundle= --unit= [--title=a,b] | entity <이름> | finish | check-diff [--wave=N] | audit-input --wave=N [--rate=0.1] | audit-check --wave=N  [--run=pilot|retest|main]');
   process.exitCode = 1;
 };
 
