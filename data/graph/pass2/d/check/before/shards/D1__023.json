@@ -1,0 +1,2572 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__023",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U004",
+      "memo_ids": [
+        "chapter_49_03__rln_007",
+        "chapter_50_28__rln_013"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "entity",
+        "entity_id": "char2_퀸",
+        "name": "퀸",
+        "entity_type": "character"
+      },
+      "to": {
+        "ref": "term",
+        "term_key": "A2__138#E2",
+        "name": "퀸",
+        "entity_type": "faction_or_species"
+      },
+      "confidence": "유력한 해석",
+      "rationale": "chapter_49_03에서 마리안이 여신상 속 적을 막아서며 '저는 지금 퀸이에요'라고 말한 것과 chapter_50_28에서 미러가 '이전 퀸과는 달리'라며 구분해 '유일한 퀸이 된 마리안'이라 말한 것의 '퀸'은 초대 퀸 개체가 아니라 랩쳐 최상위 수장 지위·등급을 가리킨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chapter_49_03",
+          "line_start": 318,
+          "line_end": 320,
+          "quote": "라피: 무리야. 너 혼자서 이걸 무슨 수로···!\n마리안: 라피.\n마리안: 저는 지금 퀸이에요."
+        },
+        {
+          "scene_id": "chapter_50_28",
+          "line_start": 163,
+          "line_end": 166,
+          "quote": "미러: 유일한 퀸이 된 마리안에게, 제가 도움을 줄 수 있을 것 같아서요.\n미러: 이전 퀸과는 달리, [정상적으로] 세계를 재생하려 하고 있잖아요?\n미러: 일곱 조율자에 대한 정보라든가, 여러 가지로 도움이 될 거라 생각해요.\n나유타: 모시던 퀸이 사라지자 바로 갈아타는군."
+        }
+      ]
+    },
+    {
+      "unit_id": "U008",
+      "memo_ids": [
+        "maria-n_13__rln_008"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "entity",
+        "entity_id": "char_마리안",
+        "name": "마리안",
+        "entity_type": "character"
+      },
+      "to": {
+        "ref": "term",
+        "term_key": "A2__032#E9",
+        "name": "니케 마리아 모델",
+        "entity_type": "faction_or_species"
+      },
+      "confidence": "유력한 해석",
+      "rationale": "에닉이 프로젝트 기록에서 사용한 '니케 마리아 모델'은 마리안 개인의 고유 별칭이 아니라 닥터 마리아의 프로젝트에서 운용된 니케 기종·모델 부류를 가리킨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "maria-n_06",
+          "line_start": 41,
+          "line_end": 42,
+          "quote": "에닉: 그렇기에 니케 마리아 모델에 국한하여 해당 프로젝트의 결과를 확인하려 합니다.\n에닉: 둘 이상의 종류는 절대 용인하지 않습니다. 리스크가 너무 큽니다."
+        },
+        {
+          "scene_id": "maria-n_13",
+          "line_start": 389,
+          "line_end": 395,
+          "quote": "에닉: 7호.\n에닉: 니케 마리아 모델과 동행 중, 니케 마리아 모델을 감싸다 폭사.\n에닉: 이후 감정에 큰 동요를 겪은 니케 마리아 모델은 작전을 단독 진행.\n에닉: 달성률 48.2% 지점에서 침식이 발발.\n에닉: 20시간 후, 궤도 엘리베이터 인근에서 퀸 인자 발생 후 소실 확인.\n에닉: ··· ···.\n에닉: 7호와의 동행이 달성률 및 퀸 인자 발생에 지대한 영향을 미친 것으로 판단."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__023__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_counters_004__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네온이 카운터스 메신저 채팅방에 참여하며 카운터스 스쿼드 일원으로 활동한다 / 선후·근거: blabla_counters_004에서 시스템 알림으로 카운터스 채팅방 참여가 확인되나 연표 번호가 없는 메신저 장면이라 다른 본편 기록과 선후를 잇지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_counters_004",
+          "line_start": 2,
+          "line_end": 11,
+          "quote": "[MESSENGER_START TITLE=\"카운터스\" PARTICIPANTS=\"네온,아니스,지휘관\"]\n  [MSG SENDER=\"시스템\" IS_SYSTEM=\"true\"]\n    네온 님이 채팅에 참여했습니다\n  [MSG_END]\n  [MSG SENDER=\"네온\"]\n    이곳이군요\n  [MSG_END]\n  [MSG SENDER=\"네온\"]\n    카운터스의 채팅방이\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__002",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미하라",
+          "name": "미하라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_12_10__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 미하라가 아니스, 네온, 라피를 카운터스 소속으로 호명한다 / 선후·근거: 이 단위 본편 연표 장면 중 가장 앞선 main_12_10(연표 290)에서 처음 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_12_10",
+          "line_start": 19,
+          "line_end": 20,
+          "quote": "미하라: ···아. 카운터스.\n미하라: 아니스와 네온, 라피였지?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__003",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__023__002"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "main_27_04__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라피가 라피, 아니스, 네온이 카운터스 소속이라고 소개한다 / 선후·근거: 공식 연표 290(main_12_10) 뒤인 연표 600(main_27_04)에서도 네온의 카운터스 소속이 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_27_04",
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "라피: 카운터스 소속의 라피, 아니스, 네온이야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__004",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__023__003"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "main_31_06__rln_002",
+        "main_39_12__rln_002",
+        "main_40_13__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네온이 자신이 카운터스에 들어온 뒤 승승장구하는 느낌이라 말하고 E.H.와 미세스 미스에게 카운터스 소속 니케임을 거듭 밝힌다 / 선후·근거: 공식 연표 600(main_27_04) 뒤인 연표 640(main_31_06), 790(main_39_12), 810(main_40_13)에 걸쳐 같은 화자의 소속 진술이 되풀이된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_31_06",
+          "line_start": 46,
+          "line_end": 48,
+          "quote": "베스티: 으, 응. 카운터스도 이제 많이 바쁘니까. 엄청 중요해졌고.\n아니스: 처음에 받던 취급이랑 비교하면 진짜 많이 달라졌지.\n네온: 제가 들어오고 난 뒤부터 승승장구하는 느낌이 들지 않나요?"
+        },
+        {
+          "scene_id": "main_39_12",
+          "line_start": 4,
+          "line_end": 6,
+          "quote": "E.H.: 카운터스의 네온. 맞지?\n네온: ··· ···.\n네온: 그, 맞는데요."
+        },
+        {
+          "scene_id": "main_40_13",
+          "line_start": 17,
+          "line_end": 18,
+          "quote": "미세스 미스: ···너 뭐니? 어디 사람이니?\n네온: ?? 저는 카운터스 소속 니케인데요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__005",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_E_H",
+          "name": "E.H.",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__023__004"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "main_40_14__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: E.H.가 혼자 이동하기를 겁내는 네온에게 카운터스라며 격려한다 / 선후·근거: 앞 기록 마지막 장면 main_40_13(연표 810, 40챕터 14번째) 바로 다음에 이어지는 같은 이야기의 main_40_14(연표 810, 40챕터 15번째)에서 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_40_14",
+          "line_start": 100,
+          "line_end": 102,
+          "quote": "네온: 이런 어둡고 무서운 곳에서 저 혼자 움직이라고요?\nE.H.: 약한 척 하지 마. 카운터스잖아.\n네온: 그건 그렇죠."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__006",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__023__005"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "chapter_50_02__rln_007"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 아니스와 네온을 특수별동대 카운터스의 멤버들이라고 말하며 신뢰를 당부한다 / 선후·근거: 공식 연표 810(main_40_14) 뒤인 연표 970(chapter_50_02)에서 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chapter_50_02",
+          "line_start": 193,
+          "line_end": 193,
+          "quote": "라피: ···지휘관. 이곳은 바이스리터에게 맡기고 저희는 아니스와 네온을···."
+        },
+        {
+          "scene_id": "chapter_50_02",
+          "line_start": 202,
+          "line_end": 205,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"둘은 강해. 믿자. 특수별동대 카운터스의 멤버들이잖아.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__007",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메이든",
+          "name": "메이든",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_external_003__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메이든이 카운터스 팀의 균형을 분석하며 화력 신봉자 네온을 카운터스 팀원으로 언급한다 / 선후·근거: 연표 번호가 없는 blabla_external_003 장면이라 다른 기록과 선후를 잇지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_external_003",
+          "line_start": 135,
+          "line_end": 149,
+          "quote": "  [MSG SENDER=\"메이든\"]\n    우선 카운터스\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    왠지 떨리네\n  [MSG_END]\n  [MSG SENDER=\"메이든\"]\n    그들은 보기보다 밸런스가 좋아요\n  [MSG_END]\n  [MSG SENDER=\"메이든\"]\n    가끔 냉정함을 잃는 아니스와\n  [MSG_END]\n  [MSG SENDER=\"메이든\"]\n    화력 신봉자 네온으로 인해\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_external_003",
+          "line_start": 150,
+          "line_end": 161,
+          "quote": "  [MSG SENDER=\"메이든\"]\n    위험한 상황이 발생하기도 하지만\n  [MSG_END]\n  [MSG SENDER=\"메이든\"]\n    항상 차분하게 주위를 살피는 라피가 있어\n  [MSG_END]\n  [MSG SENDER=\"메이든\"]\n    큰 문제없이 임무를 완수하죠\n  [MSG_END]\n  [MSG SENDER=\"메이든\"]\n    팀 내 균형이 잘 잡혀있다고 볼 수 있어요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__008",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_13_00__rln_002",
+        "blabla_ex_all_003__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네온이 소속 스쿼드인 카운터스의 힘을 믿는다고 말하고 카운터스의 화력을 위해 기지 방어에 나서겠다고 다짐한다 / 선후·근거: main_13_00(연표 300)과 연표 없는 메신저 장면 blabla_ex_all_003에서 같은 스쿼드 신뢰·헌신 태도가 되풀이되어 한 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_13_00",
+          "line_start": 9,
+          "line_end": 10,
+          "quote": "시프티: 그럼요. 저는 방주의 힘을 믿거든요.\n네온: 저도 우리 스쿼드의 힘을 믿어요."
+        },
+        {
+          "scene_id": "blabla_ex_all_003",
+          "line_start": 217,
+          "line_end": 222,
+          "quote": "  [MSG SENDER=\"네온\"]\n    좋아요! 가겠어요!\n  [MSG_END]\n  [MSG SENDER=\"네온\"]\n    카운터스의 화력을 위해!\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__009",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카페_스위티",
+          "name": "카페 스위티",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_12_12__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 머스탱이 카페 스위티를 'My Wild Girls'라 부르며 지하 시설 폭파 작전에 보내겠다고 밝힌다 / 선후·근거: main_12_12(연표 290) 작전 브리핑에서 파견 의사를 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_12_12",
+          "line_start": 15,
+          "line_end": 19,
+          "quote": "엔더슨: 기동력이 좋고 전투력이 우수한 스쿼드를 각각 추려주게.\n잉그리드: 앱솔루트가 적임이겠군.\n머스탱: My Wild Girls! 카페 스위티를 보내겠습니Da!\n슈엔: ···우린 없어.\n엔더슨: ···알겠네."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__010",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카페_스위티",
+          "name": "카페 스위티",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "frima_00__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 머스탱이 테트라 라인 소속 스쿼드의 이름인 '카페 스위티'를 손수 지었다 / 선후·근거: frima_00 지문에서 과거 작명 사실이 서술되며 작명 시점을 특정할 원문 장면이나 연표가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "frima_00",
+          "line_start": 2,
+          "line_end": 4,
+          "quote": "테트라 라인 최고의 무력 스쿼드.\n머스탱이 손 수 지은 달콤해 보이는 이름보다 [해결사]라는 이름으로 더 자주 불리는 이들.\n바로 그 카페 스위티 스쿼드의 리더는 프림이다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__011",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_특수별동대",
+          "name": "특수별동대",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엔더슨",
+          "name": "엔더슨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_12_12__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 엔더슨이 카운터스를 특수 별동대로 지칭하며 헬레틱과 접촉시킬 작전 계획을 밝힌다 / 선후·근거: 이 단위 본편 연표 장면 중 가장 앞선 main_12_12(연표 290)에서 처음 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_12_12",
+          "line_start": 28,
+          "line_end": 29,
+          "quote": "슈엔: 어떻게 하려고?\n엔더슨: 카운터스. 특수 별동대를 헬레틱과 접촉시킬 예정이네."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__012",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_특수별동대",
+          "name": "특수별동대",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미세스_미스",
+          "name": "미세스 미스",
+          "entity_type": "character"
+        },
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__023__011"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "main_40_13__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 미세스 미스가 카운터스가 유명한 특수별동대를 말하는 것인지 묻고 네온이 맞다고 답한다 / 선후·근거: 공식 연표 290(main_12_12) 뒤인 연표 810(main_40_13)에서도 카운터스의 특수별동대 편제 소속이 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_40_13",
+          "line_start": 18,
+          "line_end": 21,
+          "quote": "네온: ?? 저는 카운터스 소속 니케인데요.\n미세스 미스: 카운터스. 특수별동대 말하는 거니?\n네온: 오, 예. 아시네요?\n미세스 미스: 유명하니까. 어쩐지 네 얼굴이 익숙하다 했어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__013",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_특수별동대",
+          "name": "특수별동대",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__023__012"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "chapter_50_02__rln_008"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 카운터스를 '특수별동대 카운터스'라고 부르며 소속 편제를 언급한다 / 선후·근거: 공식 연표 810(main_40_13) 뒤인 연표 970(chapter_50_02)에서도 유지된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chapter_50_02",
+          "line_start": 202,
+          "line_end": 205,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"둘은 강해. 믿자. 특수별동대 카운터스의 멤버들이잖아.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__014",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_특수별동대",
+          "name": "특수별동대",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프리바티",
+          "name": "프리바티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "memories_teller_10__rln_004",
+        "중앙정부_트라이앵글_00__rln_007"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 프리바티가 카운터스를 '카운터스, 즉 특수별동대' 및 '특수별동대 카운터스'라고 거듭 지칭한다 / 선후·근거: memories_teller_10(연표 560)과 연표 번호가 없는 중앙정부_트라이앵글_00에서 같은 화자의 진술이 되풀이되어 함께 묶고 공식 연표 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "memories_teller_10",
+          "line_start": 194,
+          "line_end": 196,
+          "quote": "프리바티: 좋아요. 이렇게 해요.\n프리바티: 롬과 콤을 카운터스, 즉 특수별동대의 명예 대원으로 지정해요.\n프리바티: 그럼 누구도 함부로 다루지 못할 테니까."
+        },
+        {
+          "scene_id": "중앙정부_트라이앵글_00",
+          "line_start": 100,
+          "line_end": 100,
+          "quote": "프리바티: 특수별동대 카운터스 여러분의 지원에 감사드립니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__015",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_퀸",
+          "name": "퀸",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_13_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬레틱 모더니아가 인류 측으로 돌아오라는 말을 거절하며 자신은 오직 퀸을 위해 살아가도록 만들어졌고 존재한다고 밝힌다 / 선후·근거: main_13_02(연표 300)에서 처음 확인되는 마리안(모더니아)의 퀸을 향한 충성 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_13_02",
+          "line_start": 16,
+          "line_end": 20,
+          "quote": "엠마: 우리 쪽으로 다시 돌아올 생각은 없어?\n은화: 농담할 때가 아냐.\n모더니아: 그건 저분의 말씀에 동의해요.\n모더니아: 저는 퀸을 위해 살아갈 존재. 오직 그것만을 위해 만들어졌고 존재해요.\n모더니아: 불쾌한 농담은 그만해주시면 좋겠어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__016",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_퀸",
+          "name": "퀸",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__023__015"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "goddess_fall_13__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지상의 하늘에 강림한 퀸 앞에서 마리안이 자신이 랩쳐의 퀸이며 왕관을 빼앗기 위해 왔다고 적대 의지를 선언한다 / 선후·근거: 공식 연표 300(main_13_02)에서 퀸을 위해 살아가겠다고 했던 상태가 연표 820(goddess_fall_13)에서 강림한 퀸의 왕관을 빼앗겠다는 대립 상태로 바뀌었다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_13",
+          "line_start": 131,
+          "line_end": 132,
+          "quote": "퀸이 지상의 하늘에 강림했다.\n요한: ···저것이··· 퀸."
+        },
+        {
+          "scene_id": "goddess_fall_13",
+          "line_start": 140,
+          "line_end": 144,
+          "quote": "마리안: 여러분.\n마리안: 들어주세요.\n마리안: 저는\n마리안: 랩쳐의 퀸입니다.\n마리안: 왕관을 빼앗기 위해, 이곳에 왔습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__017",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_퀸",
+          "name": "퀸",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__023__016"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "goddess_fall_19__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마리안이 소중한 것들이 서로 목숨을 걸고 싸우는 원흉으로 하늘의 퀸을 지목하며 분노해 검은 빛(거대화)을 터뜨린다 / 선후·근거: 공식 연표 820(goddess_fall_13)의 왕관 탈취 선언에 이어 연표 840(goddess_fall_19)에서 퀸을 향한 분노 폭발과 실력 행사로 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_19",
+          "line_start": 152,
+          "line_end": 165,
+          "quote": "마리안의 소중한 것들이 서로 목숨을 걸고 싸우고 있다.\n마리안은 이 모든 상황이 너무 슬펐다.\n동시에, 끓어오르는 분노를 느꼈다.\n마리안은 다시 고개를 들어 하늘을 바라본다.\n구름 너머까지 뻗어있는 전선에 몸을 맡기고 있는 그것을 바라본다.\n아무렇지도 않게 아래를 내려다보고 있는, 퀸을.\n마리안: ···너구나.\n마리안: 너였어.\n마리안의 몸에서 검은빛이 뿜어져 나왔다.\n검은 입자가 흩날린다. 지면이 흔들린다.\n마리안: 너 때문에···!\n마리안: 너 때문에 우리들은!\n마리안: 우리들은--!!\n검은 빛이 터져나왔다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__018",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_퀸",
+          "name": "퀸",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_인디빌리아",
+          "name": "인디빌리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "goddess_fall_05__rln_012"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 인디빌리아가 마리안이 자신들을 불러 원래의 퀸을 치자고 제안했다고 회고한다 / 선후·근거: goddess_fall_05 이전의 제안을 전하는 제3자 회고이나 제안이 이뤄진 실제 장면이 원문에 없어 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_05",
+          "line_start": 90,
+          "line_end": 91,
+          "quote": "인디빌리아: 갑자기 우릴 부르길래 무슨 일인가 했는데, 원래의 퀸을 치자고 제안할 줄은 몰랐어요.\n인디빌리아: 훗훗. 실례지만 그럴 것 같은 이미지는 아니었거든요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__019",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_퀸",
+          "name": "퀸",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_13_09__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 모더니아가 자신을 '퀸의 정예'라고 밝히며 퀸 휘하의 전력임을 주장한다 / 선후·근거: main_13_09(연표 300)에서 처음 확인되는 퀸→마리안 방향 위계 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_13_09",
+          "line_start": 27,
+          "line_end": 28,
+          "quote": "모더니아: 저는 모더니아. 퀸의 정예.\n모더니아: 그런 이상한 이름이 아니에요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__020",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_퀸",
+          "name": "퀸",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_세실",
+          "name": "세실",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "timeline",
+        "scene_id": "goddess_fall_26",
+        "evidence": [
+          {
+            "scene_id": "goddess_fall_26",
+            "line_start": 29,
+            "line_end": 33,
+            "quote": "그것이 마리안의 가슴에 손을 댄다.\n콰직-!\n그것의 손이 마리안의 가슴을 꿰뚫는다.\n마리안이 쓰러진다.\n붉게 빛나는 코어를, 그것은 만족스럽다는 듯 바라본다."
+          }
+        ]
+      },
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__023__019"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "main_44_03__rln_007"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에덴 회의실 설명에서 퀸 인자를 각성한 마리안이 퀸에게 코어를 빼앗기고 혼수 상태에 빠졌음이 전해진다 / 선후·근거: 공식 연표 300(main_13_09)에서 정예로 거느리던 관계가 실제 코어 강탈 장면인 goddess_fall_26(연표 840, 발화 장면 main_44_03은 연표 870)에서 적대적 코어 강탈로 바뀌었다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_44_03",
+          "line_start": 97,
+          "line_end": 97,
+          "quote": "···에덴의 회의실에서 들은 이야기는 도무지 현실감이 느껴지지 않는 이야기들이었다."
+        },
+        {
+          "scene_id": "main_44_03",
+          "line_start": 118,
+          "line_end": 119,
+          "quote": "퀸 인자를 각성한 마리안은\n퀸에게 코어를 빼앗기고 혼수 상태에 빠져있다."
+        },
+        {
+          "scene_id": "main_44_03",
+          "line_start": 126,
+          "line_end": 126,
+          "quote": "세실: 이상이예요. 질문 있나요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__021",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_퀸",
+          "name": "퀸",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미러",
+          "name": "미러",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_46_10__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 미러가 마리안의 인자가 퀸에게 빼앗긴 상태라고 말한다 / 선후·근거: main_46_10(연표 920)에서 제3자 미러가 앞서 일어난 인자 강탈을 언급한 기록으로 화자가 달라 따로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_46_10",
+          "line_start": 64,
+          "line_end": 65,
+          "quote": "미러: 에덴은 여전히 괴멸 상태···. 방주가 움직일 기미는 없다.\n미러: 마리안의 인자는 퀸에게 빼앗긴 상태···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__022",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_퀸",
+          "name": "퀸",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "origin_or_transformation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토커티브",
+          "name": "토커티브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "goddess_fall_22__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 토커티브가 마리안의 몸은 퀸 인자를 담는 그릇이자 퀸의 다음 바디가 되기 위해 존재한다고 주장한다 / 선후·근거: goddess_fall_22(연표 840)에서 제3자 토커티브가 일방적으로 주장한 내용이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_22",
+          "line_start": 40,
+          "line_end": 47,
+          "quote": "토커티브: [너의 몸은 퀸의 다음 바디가 되어야 한다.]\n토커티브: [그것만을 위해 너는 존재한다.]\n토커티브: [그러니.]\n우득!\n마리안: 커헉···!\n토커티브: [쓸데없는 짓은 이제 그만해라.]\n토커티브: [퀸께 총구를 들이밀지도 마라.]\n토커티브: [너는 그저, 퀸 인자를 담을 수 있는 그릇으로서 존재하기만 하면 된다.]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__023",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_퀸",
+          "name": "퀸",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "origin_or_transformation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "chapter_50_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 퀸과 마리안이 각자 별도의 진화 방법을 택해 현재 더는 동일한 존재가 아닌 별개 개체로 분화되어 있다 / 선후·근거: chapter_50_00(연표 970) 지문에서 교전 시점의 현재 분화 상태가 직접 서술된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chapter_50_00",
+          "line_start": 30,
+          "line_end": 31,
+          "quote": "이전처럼 공격을 되돌릴 순 없다.\n이미 퀸과 마리안은 각자 별도의 진화 방법을 택했기에, 더는 동일한 존재가 아니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__024",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__138#E2",
+          "name": "퀸",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "chapter_49_03__rln_007"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마리안이 다크 매터·인자·코어를 받은 뒤 라피에게 자신이 지금 퀸 지위라고 밝힌다 / 선후·근거: 보정 뒤 쌍(마리안↔퀸 등급·지위)에서 chapter_49_03(연표 960)에 처음 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chapter_49_03",
+          "line_start": 318,
+          "line_end": 320,
+          "quote": "라피: 무리야. 너 혼자서 이걸 무슨 수로···!\n마리안: 라피.\n마리안: 저는 지금 퀸이에요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__025",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__138#E2",
+          "name": "퀸",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미러",
+          "name": "미러",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__023__024"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "chapter_50_28__rln_013"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 이전 퀸이 사라진 뒤 미러가 마리안이 유일한 퀸이 되어 정상적으로 세계를 재생하려 한다고 말한다 / 선후·근거: 공식 연표 960(chapter_49_03)에 이어 연표 970(chapter_50_28)에서 마리안의 퀸 지위가 유지·강화된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chapter_50_28",
+          "line_start": 163,
+          "line_end": 166,
+          "quote": "미러: 유일한 퀸이 된 마리안에게, 제가 도움을 줄 수 있을 것 같아서요.\n미러: 이전 퀸과는 달리, [정상적으로] 세계를 재생하려 하고 있잖아요?\n미러: 일곱 조율자에 대한 정보라든가, 여러 가지로 도움이 될 거라 생각해요.\n나유타: 모시던 퀸이 사라지자 바로 갈아타는군."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__026",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_인피니티_레일_스쿼드",
+          "name": "인피니티 레일 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blank_ticket_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 잉그리드가 디젤·브리드·솔린을 인피니티 레일 스쿼드로 호출하고 디젤이 응답한다 / 선후·근거: 연표 번호가 없는 blank_ticket_03에서 공식 호출과 응답으로 소속이 확인되어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blank_ticket_03",
+          "line_start": 103,
+          "line_end": 108,
+          "quote": "잉그리드: 음, 혹시 들리나.\n디젤: 어머, 잉그리드 사장님.\n디젤: 네, 잘 들린답니다.\n잉그리드: 인피니티 레일 스쿼드.\n잉그리드: 조금 갑작스럽긴 하나, 잠시 내 방으로 오도록.\n브리드: 지금 말입니까?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__027",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_인피니티_레일_스쿼드",
+          "name": "인피니티 레일 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_13_03__rln_001",
+        "main_24_01__rln_005",
+        "chapter_49_09__rln_008",
+        "terminus_ticket_02__rln_001",
+        "train_station_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 디젤이 여러 장면에서 자신을 인피니티 레일 스쿼드 소속 니케라고 거듭 소개·언급한다 / 선후·근거: main_13_03(연표 300), main_24_01(연표 490), chapter_49_09(연표 960)와 terminus_ticket_02, train_station_01에서 같은 화자의 소속 진술이 변화 없이 되풀이되어 한 기록에 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_13_03",
+          "line_start": 15,
+          "line_end": 16,
+          "quote": "디젤: 아아. 특수 별동대 여러분. 들리시나요?\n디젤: 원하시는 목적지까지 저희 인피니티 레일 스쿼드가 모시겠습니다."
+        },
+        {
+          "scene_id": "main_24_01",
+          "line_start": 101,
+          "line_end": 102,
+          "quote": "디젤: 제가 인피니티 레일의 니케가 된 건.\n디젤: 지금 이 순간을 위해서였어요."
+        },
+        {
+          "scene_id": "chapter_49_09",
+          "line_start": 314,
+          "line_end": 315,
+          "quote": "디젤: 아아. 특수 별동대 여러분. 들리시나요?\n디젤: 원하시는 목적지, 퀸과의 결전 장소까지 저희 인피니티 레일 스쿼드가 모시겠습니다."
+        },
+        {
+          "scene_id": "terminus_ticket_02",
+          "line_start": 71,
+          "line_end": 71,
+          "quote": "디젤: 안녕하세요, 저는 인피니티 레일 스쿼드의 리더이자 AZX의 승무원인 디젤이라고 합니다."
+        },
+        {
+          "scene_id": "train_station_01",
+          "line_start": 10,
+          "line_end": 11,
+          "quote": "디젤: 네~ 인피니티 레일에서 작은 이벤트를 열기로 했어요~\n디젤: 바로바로 [레일 푸드트럭] 이랍니다~"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__028",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_인피니티_레일_스쿼드",
+          "name": "인피니티 레일 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "terminus_ticket_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 디젤이 자신을 인피니티 레일 스쿼드의 리더라고 소개한다 / 선후·근거: 연표 번호가 없는 terminus_ticket_02에서 소속과 함께 스쿼드 리더 직위를 밝히므로 직위 기록을 따로 세운다",
+      "supporting_evidence": [
+        {
+          "scene_id": "terminus_ticket_02",
+          "line_start": 70,
+          "line_end": 71,
+          "quote": "디젤: 그럼, 여러분. 정식으로 인사드리겠습니다.\n디젤: 안녕하세요, 저는 인피니티 레일 스쿼드의 리더이자 AZX의 승무원인 디젤이라고 합니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__029",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_인피니티_레일_스쿼드",
+          "name": "인피니티 레일 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_13_03__rln_003",
+        "blank_ticket_03__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 인피니티 레일 스쿼드 대원으로서 열차 탑승·출발을 안내하고 잉그리드의 스쿼드 호출에 응답한다 / 선후·근거: main_13_03(연표 300)의 수송 수행과 blank_ticket_03의 공식 호출 응답에서 동일한 스쿼드 소속이 확인되어 한 기록에 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_13_03",
+          "line_start": 16,
+          "line_end": 19,
+          "quote": "디젤: 원하시는 목적지까지 저희 인피니티 레일 스쿼드가 모시겠습니다.\n솔린: 빨리 타! 빨리!\n브리드: 탑승 후 바로 출발하겠습니다.\n브리드: 승객 여러분은 탑승을 서둘러 주세요."
+        },
+        {
+          "scene_id": "blank_ticket_03",
+          "line_start": 106,
+          "line_end": 110,
+          "quote": "잉그리드: 인피니티 레일 스쿼드.\n잉그리드: 조금 갑작스럽긴 하나, 잠시 내 방으로 오도록.\n브리드: 지금 말입니까?\n잉그리드: 그래.\n브리드: 곧 첫차 운행 시간입니다만···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__030",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_인피니티_레일_스쿼드",
+          "name": "인피니티 레일 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_brid_001__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 메신저에서 자신을 인피니티 레일 소속 니케라고 소개한다 / 선후·근거: 연표 번호가 없는 개인 메신저 blabla_brid_001의 자기소개 대사라 실행으로 확인된 소속 기록과 나누어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_brid_001",
+          "line_start": 9,
+          "line_end": 17,
+          "quote": "  [MSG SENDER=\"브리드\"]\n    아크 익스프레스 소속 기관사이자\n  [MSG_END]\n  [MSG SENDER=\"브리드\"]\n    인피니티 레일 소속 니케인\n  [MSG_END]\n  [MSG SENDER=\"브리드\"]\n    브리드라고 합니다\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__031",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_인피니티_레일_스쿼드",
+          "name": "인피니티 레일 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_13_03__rln_002",
+        "blank_ticket_03__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 솔린이 인피니티 레일 스쿼드 대원으로서 열차 탑승을 재촉하고 디젤·브리드와 함께 잉그리드의 인피니티 레일 스쿼드 호출 대상이 된다 / 선후·근거: main_13_03(연표 300)과 blank_ticket_03에서 동일한 스쿼드 소속이 확인되어 한 기록에 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_13_03",
+          "line_start": 16,
+          "line_end": 18,
+          "quote": "디젤: 원하시는 목적지까지 저희 인피니티 레일 스쿼드가 모시겠습니다.\n솔린: 빨리 타! 빨리!\n브리드: 탑승 후 바로 출발하겠습니다."
+        },
+        {
+          "scene_id": "blank_ticket_03",
+          "line_start": 101,
+          "line_end": 107,
+          "quote": "솔린: 두 사람이 도와준다면 고맙지 뭐~\n디젤: 네, 그럼 오늘 운행이 끝나면···.\n잉그리드: 음, 혹시 들리나.\n디젤: 어머, 잉그리드 사장님.\n디젤: 네, 잘 들린답니다.\n잉그리드: 인피니티 레일 스쿼드.\n잉그리드: 조금 갑작스럽긴 하나, 잠시 내 방으로 오도록."
+        },
+        {
+          "scene_id": "blank_ticket_03",
+          "line_start": 116,
+          "line_end": 121,
+          "quote": "잉그리드: 관리자가 아무도 없는 것이 불안하다면, 셋 중 둘만 와도 상관없다.\n잉그리드: 단, 지상 열차 운행에 관한 일이니 빠르게 결정해서 와주길 바란다.\n잉그리드: 이상.\n디젤: ··· ···!\n브리드: ···지상 열차 운행?\n솔린: ··· ···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__032",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "maria-n_13__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 형식 번호 '마리아-n'으로 자칭하던 니케에게 지휘관이 '마리안'이라는 이름을 붙여 부르기로 제안하고 본인이 수락해 '마리안'이 된다 / 선후·근거: maria-n_13(연표 93)에서 '마리안' 호칭이 처음 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "maria-n_13",
+          "line_start": 308,
+          "line_end": 315,
+          "quote": "마리아-n: 아, 저는\n마리아-n: 마리아-\n마리아-n: 마리아-n이라고 불러줘요.\n[CHOICE_START]\n  [OPTION TEXT=\"특이한 이름이네. 뒤에 n이 붙고.\"]\n  [OPTION_END]\n[CHOICE_END]\n마리아-n: 형식 번호··· 같은거예요."
+        },
+        {
+          "scene_id": "maria-n_13",
+          "line_start": 325,
+          "line_end": 336,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"마리안이라고 부를게. 괜찮지?\"]\n  [OPTION_END]\n[CHOICE_END]\n마리아-n: ··· ···.\n마리안: 마리안.\n[CHOICE_START]\n  [OPTION TEXT=\"응.\"]\n  [OPTION_END]\n[CHOICE_END]\n마리안: ··· ···.\n마리안: 예. 그렇게 불러줘요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__033",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__023__032"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "maria-n_21__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 '마리아-n'이라고 부르자 마리안이 더 부르기 쉬운 '마리안'이라고 불러 달라고 말한다 / 선후·근거: 공식 연표 93(maria-n_13)의 작명 뒤인 연표 95(maria-n_21)에서 마리안이 같은 이름을 재확인한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "maria-n_21",
+          "line_start": 290,
+          "line_end": 296,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"마리아-n.\"]\n  [OPTION_END]\n[CHOICE_END]\n마리안: ··· ···.\n마리안: 후후. 마리안이라고 불러주세요. 지휘관.\n마리안: 그편이 더 부르기 쉽잖아요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__034",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__023__033"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "main_13_09__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 헬레틱 모더니아를 '마리안'이라 부르며 그것이 그녀의 본래 이름이라고 말한다 / 선후·근거: 공식 연표 95(maria-n_21) 뒤인 연표 300(main_13_09)에서 지휘관이 그녀를 여전히 '마리안'으로 지칭한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_13_09",
+          "line_start": 17,
+          "line_end": 26,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"마리안.\"]\n  [OPTION_END]\n[CHOICE_END]\n모더니아: ···?\n모더니아: 누군가요 그게?\n[CHOICE_START]\n  [OPTION TEXT=\"네 이름이야.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__035",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__023__034"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "main_13_09__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 모더니아가 자신은 모더니아이며 '마리안' 같은 이상한 이름이 아니라고 부정한다 / 선후·근거: 같은 장면 main_13_09에서 지휘관의 이름 주장(L18-L24) 직후 줄(L27-L28)에서 이를 반박한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_13_09",
+          "line_start": 27,
+          "line_end": 28,
+          "quote": "모더니아: 저는 모더니아. 퀸의 정예.\n모더니아: 그런 이상한 이름이 아니에요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__036",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__023__035"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "main_13_10__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 모더니아를 뒤덮던 부품들이 사라지며 모더니아가 마리안으로 돌아오고 스스로 '마리안이에요!'라고 답한다 / 선후·근거: 같은 이야기 직전 장면 main_13_09에서 '마리안' 이름을 부정하던 상태가 다음 장면 main_13_10에서 이름과 자아를 되찾는 상태로 바뀌었다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_13_10",
+          "line_start": 189,
+          "line_end": 197,
+          "quote": "모더니아를 뒤덮고 있던 부품들이 힘없이 떨어졌다.\n부품들은 마치 바람에 흩날리듯 사라졌다.\n라피: ···붕괴하고 있어?\n아니스: 지금이야! 끝내자!\n네온: 아니스! 잠깐만요!\n모더니아: ··· ···.\n모더니아: ··· ···.\n마리안: ··· ···.\n마리안: 지휘··· 관···?"
+        },
+        {
+          "scene_id": "main_13_10",
+          "line_start": 201,
+          "line_end": 206,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"···마리··· 안?\"]\n  [OPTION_END]\n[CHOICE_END]\n마리안: 예, 예! 저예요!\n마리안: 마리안이에요! 제 목소리 들리시나요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__037",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_T_A_L_O_S",
+          "name": "T.A.L.O.S.",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__023__036"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "last_kingdom_02__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: T.A.L.O.S.가 헬레틱 모더니아가 현재 왕국에서 '마리안'이라 불리는 것으로 추정된다고 보고한다 / 선후·근거: 공식 연표 300(main_13_10)에서 마리안 이름을 되찾은 뒤 연표 530(last_kingdom_02)에서도 '마리안' 호칭이 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "last_kingdom_02",
+          "line_start": 86,
+          "line_end": 91,
+          "quote": "T.A.L.O.S.: 킬로 님의 시야를 확인한 결과, 헬레틱 모더니아의 존재를 확인했습니다.\n킬로: 헬레틱 모더니아··· 라면···.\n킬로: !!\n킬로: 그 모더니아 말이야?\n킬로: 그, 방주에서 수배령이 떨어졌던···. 헬레틱에서 니케로 되돌아왔다는 그거.\nT.A.L.O.S.: 맞습니다. 현재 이곳에서는 마리안이라 불리는 것으로 추정됩니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__038",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아르카나",
+          "name": "아르카나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__023__037"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "arcane_archive_12__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아르카나가 과거 기록의 '코드네임 모더니아'를 언급한 뒤 지휘관에게 현재 '마리안 님'으로 부르며 안부를 묻는다 / 선후·근거: 공식 연표 530(last_kingdom_02) 뒤인 연표 680(arcane_archive_12)에서도 모더니아로 기록되었던 인물이 마리안으로 지칭된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "arcane_archive_12",
+          "line_start": 149,
+          "line_end": 158,
+          "quote": "아르카나: 이번에는 잡나 싶은 순간, 코드네임 모더니아가 등장해서···!\n아르카나: ···아.\n아르카나: 미안해요. 그쪽한테는 좋은 기억이 아니었을 텐데.\n[CHOICE_START]\n  [OPTION TEXT=\"괜찮아. 지금은 잠깐 헤어져 있을 뿐이니까.\"]\n  [OPTION_END]\n[CHOICE_END]\n아르카나: 네···.\n아르카나: ···마리안 님은 잘 지내시나요?\n아르카나: 그 건에 대해서는 작전 보고서에 언급이 끊겨서요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__039",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_파피용",
+          "name": "파피용",
+          "entity_type": "character"
+        },
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__023__038"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "goddess_fall_09__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 파피용이 '모더니아'라 부른 대상을 라푼젤이 '마리안'이라 부르고 파피용이 두 이름이 같은 인물을 가리킴을 확인한다 / 선후·근거: 공식 연표 680(arcane_archive_12) 뒤인 연표 820(goddess_fall_09)에서도 두 호칭 대응이 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_09",
+          "line_start": 218,
+          "line_end": 224,
+          "quote": "파피용: 모, 모더니아야! 모더니아를 싣고 오는데?\n파피용: 보, 복장이 좀 다르긴 하지만, 저 붕대랑 머리색···!\n파피용: 분명히 모더니아야!\n라푼젤: 그게 무슨···!\n파피용: 으아···! 엉망으로 당했네···! 아주 난도질을 당했···.\n라푼젤: 누가요!? 마리안이요!?\n파피용: 마리안? 아아, 모더니아말이구나."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__040",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__023__039"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "goddess_fall_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나유타가 데려온 동일 인물을 요한은 '모더니아'로, 지문과 라푼젤은 '마리안'으로 지칭한다 / 선후·근거: 같은 이야기 직전 장면 goddess_fall_09(연표 820)에 이어 바로 다음 장면 goddess_fall_10(연표 820)에서 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_10",
+          "line_start": 4,
+          "line_end": 5,
+          "quote": "요한: 니힐리스타를 모더니아와 교환해 왔나?\n요한: 니힐리스타는 어떻게 됐지? 릴리스의 바디는?"
+        },
+        {
+          "scene_id": "goddess_fall_10",
+          "line_start": 18,
+          "line_end": 19,
+          "quote": "라푼젤의 시선이 엉망이 된 마리안에게 향했다.\n라푼젤: 마리안···! 어째서 이렇게···!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__041",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_15_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네온이 과거 언체인드를 쏜 대상을 '마리안'이라 부르려다 당시 명칭인 '모더니아'로 고쳐 말한다 / 선후·근거: main_15_10(연표 330) 선택지 한 갈래의 회고 대사라 배타 갈래 규칙에 따라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_15_10",
+          "line_start": 28,
+          "line_end": 29,
+          "quote": "    네온: 원래 우리가 갖고 있던 언체인드는 마리안···.\n    네온: 아니, 모더니아랑 싸울 때 쏴 버렸잖아요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__042",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_15_10__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라피가 지난 총력전에서 언체인드로 쏜 대상을 '마리안'이라 부르려다 당시 명칭인 '모더니아'로 고쳐 말한다 / 선후·근거: main_15_10(연표 330) 선택지 다른 갈래의 회고 대사라 배타 갈래 규칙에 따라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_15_10",
+          "line_start": 48,
+          "line_end": 49,
+          "quote": "    라피: 지난 총력전에서 지휘관이 마리안···.\n    라피: 아니, 모더니아를 언체인드로 쐈을 때."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__043",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "fading_affection_1211__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지문에서 '마리아'로 서술되는 대상을 마리아 박사가 '마리아-n'이라는 이름으로 부른다 / 선후·근거: 선택 경로 그래프의 병렬 루트 한 갈래 장면인 fading_affection_1211에서 확인되어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fading_affection_1211",
+          "line_start": 4,
+          "line_end": 7,
+          "quote": "니케의 바디는 이렇게 뛴 정도로 숨을 몰아쉬지 않을 것을 알고 있음에도 마리아는 이상하리만큼 숨이 막히는 기분이 들었다.\n[마리아-n!]\n귓가에 마리아 박사의 목소리가 선명하게 들렸다.\n\"박사님···?\""
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__044",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "fading_affection_memory_1201__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마리안이 '마리안'이라 불리기 전 자신이 '마리아'였으며 그 시절의 기억들이 지금의 자신을 살게 해 주었다고 회고한다 / 선후·근거: 수집형 메모리 장면 fading_affection_memory_1201의 회고 진술이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fading_affection_memory_1201",
+          "line_start": 5,
+          "line_end": 6,
+          "quote": "마리안이라고 불리기 전, 마리아의 기억들도 분명 의미가 있을 거야.\n그 기억들이 지금의 나를 살게 해준 것일 테니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__023__045",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__032#E9",
+          "name": "니케 마리아 모델",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "maria-n_13__rln_008"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에닉이 7호와 동행한 마리안을 '니케 마리아 모델' 기종으로 분류·지칭하여 작전 경과를 기록한다 / 선후·근거: 보정 뒤 쌍(마리안↔니케 마리아 모델)에서 maria-n_13(연표 93)에 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "maria-n_13",
+          "line_start": 389,
+          "line_end": 396,
+          "quote": "에닉: 7호.\n에닉: 니케 마리아 모델과 동행 중, 니케 마리아 모델을 감싸다 폭사.\n에닉: 이후 감정에 큰 동요를 겪은 니케 마리아 모델은 작전을 단독 진행.\n에닉: 달성률 48.2% 지점에서 침식이 발발.\n에닉: 20시간 후, 궤도 엘리베이터 인근에서 퀸 인자 발생 후 소실 확인.\n에닉: ··· ···.\n에닉: 7호와의 동행이 달성률 및 퀸 인자 발생에 지대한 영향을 미친 것으로 판단.\n마리안은 참담한 심정으로 눈을 떴다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [],
+  "merge_suggestions": []
+}
