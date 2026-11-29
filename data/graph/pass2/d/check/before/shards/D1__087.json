@@ -1,0 +1,2399 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__087",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U001",
+      "memo_ids": ["ice_dragon_saga_25__rln_001"],
+      "side": "target",
+      "from": {
+        "ref": "entity",
+        "entity_id": "org_미실리스",
+        "name": "미실리스",
+        "entity_type": "organization"
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "char_슈엔",
+        "name": "슈엔",
+        "entity_type": "character"
+      },
+      "confidence": "유력한 해석",
+      "rationale": "잉그리드가 손봐주려 했다고 말한 대상은 조직 자체가 아니라 '미사일스의 수장'이며, 미실리스를 '미사일스'라 부르는 잉그리드의 화법과 미실리스 CEO가 슈엔이라는 원문 진술에 따라 대상은 슈엔이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ice_dragon_saga_25",
+          "line_start": 56,
+          "line_end": 56,
+          "quote": "잉그리드: 됐다. 미사일스의 수장은 언젠가 한 번 손봐줘야겠다고 생각하고 있었으니."
+        },
+        {
+          "scene_id": "main_11_03",
+          "line_start": 39,
+          "line_end": 40,
+          "quote": "잉그리드: CEO라는게 이래서야. 미사일스의 미래가 어둡군.\n슈엔: 내가 미사일스라고 부르지 말랬지!"
+        },
+        {
+          "scene_id": "hightech_toy_14",
+          "line_start": 3,
+          "line_end": 3,
+          "quote": "TV 소리: 미실리스 사의 CEO, 슈엔과 메티스 스쿼드의 인터뷰를 보시겠습니다."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__087__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미실리스",
+          "name": "미실리스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "TV 소리",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["hightech_toy_00__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: TV 뉴스가 양산형 니케 실종 논란과 관련해 잉그리드가 미실리스 인더스트리가 기술력만 믿고 군사 훈련을 하지 않아 생긴 결과라며 비판하고 있다고 전한다 / 선후·근거: 연표 번호가 없고 다른 기록과 작중 선후를 가릴 원문 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "hightech_toy_00",
+          "line_start": 7,
+          "line_end": 8,
+          "quote": "TV 소리: 이에, 엘리시온 사의 잉그리드 CEO는.\nTV 소리: [미실리스 인더스트리가 기술력만 믿고 군사 훈련을 하지 않아 생긴 결과]라며 비판하고 있습···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__002",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "roleplay_or_sim",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["ice_dragon_saga_25__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 시뮬레이션 세계 안의 잉그리드가 미사일스의 수장(슈엔)을 언젠가 한 번 손봐줘야겠다고 생각하고 있었다며 적대·견제 의식을 밝힌다 / 선후·근거: 시뮬레이션 배역 맥락의 과거 생각 진술이며 성립 시점이 특정되지 않아 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ice_dragon_saga_25",
+          "line_start": 53,
+          "line_end": 56,
+          "quote": "  [OPTION TEXT=\"덕분에 베스티랑 볼륨을 무사히 백빙룡 공략전에 합류시킬 수 있었어.\"]\n  [OPTION_END]\n[CHOICE_END]\n잉그리드: 됐다. 미사일스의 수장은 언젠가 한 번 손봐줘야겠다고 생각하고 있었으니."
+        },
+        {
+          "scene_id": "ice_dragon_saga_26",
+          "line_start": 53,
+          "line_end": 54,
+          "quote": "눈보라가 멈추고, 해가 들어선 하늘.\n지평선 끝에서부터 시뮬레이션이 무너져 내리기 시작한다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__003",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미실리스",
+          "name": "미실리스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["coin_rush_show_down_08__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 잉그리드가 시합이 과열된 것은 미실리스가 승부에 눈이 멀었기 때문이라고 비판하며 미사일스를 놀리는 것을 참을 수 없다고 말한다 / 선후·근거: 연표 921 장면이나 다른 정사 기록(hightech_toy_00)에 연표 번호와 상호 언급이 없어 선후를 정하지 않고 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "coin_rush_show_down_08",
+          "line_start": 4,
+          "line_end": 9,
+          "quote": "잉그리드: 이게 다 미실리스가 승부에 눈이 멀었기 때문이다.\n슈엔: 뭐라는거야. 그럼 시합을 이기려고 하지 하하호호 놀자고 하는 줄 알아?\n잉그리드: 뭐든 정도가 있는 법이다.\n머스탱: 잉그리드. Stop.\n머스탱: 잉그리드도 눈치 채고 있지 않습니Gga?\n잉그리드: ···그래. 하지만 미사일스를 놀리는 건 참을 수 없군."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__004",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_양산형_니케",
+          "name": "양산형 니케",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라플라스",
+          "name": "라플라스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_양산형_니케",
+          "name": "양산형 니케",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["hightech_toy_06__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 양산형 니케가 임무 포기를 질책하며 높은 등급 장비를 당연시하는 라플라스에게 슈엔에게 사랑받는 너는 자신들의 처우에 관심도 없을 것이라며 격분해 적대감을 드러낸다 / 선후·근거: 같은 이야기 안 첫 조우 장면(hightech_toy_06)에서 처음 확인된 상태다",
+      "supporting_evidence": [
+        {
+          "scene_id": "hightech_toy_06",
+          "line_start": 60,
+          "line_end": 70,
+          "quote": "양산형 니케: 히어로···? 하하, 히어로가 되라고? 어떻게?\n양산형 니케: 너, 우리가 어떤 장비를 지급받고 지상에 올라오는지 알아?\n양산형 니케: 슈엔에게 사랑받는 넌 모르겠지. 아니, 관심도 없겠지!\n양산형 니케: 우리가 어떻게 지상에 올라오는지, 어떤 취급을 받는지!\n양산형 니케: 제대로 된 무기만 있었어도···  우리가 너만큼의 장비를 지원받기만 했어도!\n양산형 니케: 다들 그렇게 허무하게는···!\n라플라스: 우리가 높은 등급의 장비를 받는 건 당연하다! 우리는 최강의 히어로니까!\n양산형 니케: !!\n라플라스: 일반 니케와 같은 장비를 받을 수는 없···.\n양산형 니케: 너···!\n양산형 니케가 라플라스에게 달려들었다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__005",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라플라스",
+          "name": "라플라스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_양산형_니케",
+          "name": "양산형 니케",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라플라스",
+          "name": "라플라스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["hightech_toy_12__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라플라스가 최강의 히어로로서 양산형 니케와 그 동료들의 목숨을 반드시 지켜내고 공포에 떨게 한 악당을 물리치겠다고 다짐한다 / 선후·근거: 라플라스→양산형 니케 방향에서 처음 드러난 보호 다짐이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "hightech_toy_12",
+          "line_start": 35,
+          "line_end": 39,
+          "quote": "라플라스: 내가 반드시 너를 지킨다.\n라플라스: 내가 반드시 네 동료들의 목숨을 지켜낸다.\n라플라스: 내가 반드시!\n라플라스: 너를 공포에 떨게 한 저 악당 놈을 물리칠 거다!\n라플라스: 그러기 위해 나는 최강의 히어로로서, 네 앞에 서 있는 거다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__006",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_양산형_니케",
+          "name": "양산형 니케",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라플라스",
+          "name": "라플라스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_양산형_니케",
+          "name": "양산형 니케",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": ["D1__087__004"],
+      "order_basis": "script",
+      "memo_ids": ["hightech_toy_14__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 양산형 니케가 라플라스 덕분에 모두를 살릴 수 있었다며 고마움을 표한다 / 선후·근거: 같은 이야기의 앞선 장면(hightech_toy_06)에서 보였던 적대감에서 뒤 장면(hightech_toy_14 L27-L29)의 감사로 태도가 바뀌었다",
+      "supporting_evidence": [
+        {
+          "scene_id": "hightech_toy_14",
+          "line_start": 27,
+          "line_end": 29,
+          "quote": "양산형 니케: 그렇구나··· 저··· 그게···.\n양산형 니케: 네 덕분에 모두를 살릴 수 있었어! 그러니까··· 정말···.\n양산형 니케: ···고마워."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__007",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_양산형_니케",
+          "name": "양산형 니케",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라플라스",
+          "name": "라플라스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_양산형_니케",
+          "name": "양산형 니케",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": ["D1__087__006"],
+      "order_basis": "script",
+      "memo_ids": ["hightech_toy_14__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 일반 니케를 구해주는 일을 아주 사소한 일이라 치부하며 히어로가 되라고 말하는 라플라스에게 양산형 니케가 고맙다고 해줘도 진짜 재수 없다며 불쾌감을 드러내고 떠난다 / 선후·근거: 같은 장면(hightech_toy_14) 앞 줄(L27-L29)의 감사 인사에 뒤이어 L30-L36에서 반감으로 전환된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "hightech_toy_14",
+          "line_start": 30,
+          "line_end": 36,
+          "quote": "라플라스: 인사는 됐다. 일반 니케를 구해주는 건 히어로로서 당연한 일이다!\n라플라스: 아주 사소한 일이라고 할 수 있지!\n양산형 니케: 사소해···?\n라플라스: 그러니 너도 어서 히어로가 되어라!\n양산형 니케: 하아··· 고맙다고 해줘도···.\n양산형 니케: 진짜 재수 없어.\n얼굴을 잔뜩 구긴 채 양산형 니케가 떠나갔다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__008",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엔더슨",
+          "name": "엔더슨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["miracle_snow_00__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 엔더슨이 에닉에게 실행을 지시하자 에닉이 즉시 수락하고 전초기지 유원지에 2주 동안 눈을 내리도록 조정하겠다고 응한다 / 선후·근거: 이 단위에서 처음 확인된 지시·수행 관계다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miracle_snow_00",
+          "line_start": 23,
+          "line_end": 26,
+          "quote": "엔더슨: 에닉. 실행해주게.\n에닉: 예.\n에닉: 그럼 현 시간부로 전초기지의 유원지에 한정, 2주 동안 눈을 내리도록 조정하겠습니다.\n엔더슨: 부탁하지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__009",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["miracle_snow_01__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 유원지에 지휘관을 모셔와 시청자들에게 인사시키고 화이트 크리스마스 특집 방송을 함께 진행한다 / 선후·근거: 연표 번호가 없고 개인 에피소드 사슬과의 선후를 원문으로 확정할 수 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miracle_snow_01",
+          "line_start": 13,
+          "line_end": 18,
+          "quote": "루피: 그래서 모셔왔어! 우리에게 눈을 선물해준!\n루피: 전초기지의 주인! 잘생기고 유능한 지휘관!\n루피: 지휘관 오빠야!\n루피: 자 오빠! 우리 루팡들에게 인사해 줘!\n[CHOICE_START]\n  [OPTION TEXT=\"안녕하세요. 유능하고 잘생긴 지휘관입니다.\"]"
+        },
+        {
+          "scene_id": "miracle_snow_01",
+          "line_start": 31,
+          "line_end": 34,
+          "quote": "루피: 오늘은 지휘관 오빠와 쇼퍼홀릭 채널 : 화이트 크리스마스 특집 방송을 할 거야!\n루피: 무슨 컨셉이냐고? 그건 바로--!!\n루피: 오늘의 산타클로스는 바로 나야 나☆ 특집이야!\n루피: 루피와 오빠가 같이 유원지를 돌아다니면서, 사람들에게 질문을 할 거야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__010",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["clothing_store_05__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 방송에서 지휘관을 고정 게스트이자 늘 항성급으로 빛나는 우리 오빠라고 소개한다 / 선후·근거: 연표 번호가 없고 연인 성립 전후 시점을 원문으로 특정할 수 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "clothing_store_05",
+          "line_start": 7,
+          "line_end": 10,
+          "quote": "루피: 우선은 고정 게스트부터 소개하는 게 순서겠지? 헤헷.\n루피: 자, 여기. 이제 모두들 익숙해졌을 법한···!\n루피: 아니, 그런데 태양 빛에 과연 사람이 익숙해질 수 있는 걸까···?\n루피: 아무튼 늘 항성 급으로 빛나고 있는 우리 오빠야☆"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__011",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["juvenile_days_04__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 힘들 때 기댈 수 있고 즐거울 때 같이 웃으며 모든 감정을 숨김없이 보여줄 수 있는 존재가 친구라며 지휘관도 자신이 너무 사랑하는 친구라고 말한다 / 선후·근거: 연표 번호가 없고 다른 이야기들과의 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "juvenile_days_04",
+          "line_start": 21,
+          "line_end": 24,
+          "quote": "루피: 음~ 나는 친구란!\n루피: 힘들 때 기댈 수 있고. 즐거울 때 같이 웃을 수 있는!\n루피: 내 모든 감정을 숨김없이 보여줄 수 있는 존재라고 생각해.\n루피: 그런 의미로 오빠도 내가 너~무 사랑하는 친구고 말이야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__012",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "miracle_snow_01__rln_001",
+        "golden_coin_rush_19__rln_005",
+        "blabla_talentum_005__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 지휘관이 전초기지를 발전시킨 유능한 지휘관이라 칭찬하고, 지휘관이 있으니 괜찮을 것이며 이번 일을 지휘관보다 잘 해낼 사람은 없다며 신뢰를 드러낸다 / 선후·근거: 연표 번호가 없는 여러 이야기에서 같은 방향의 능력 신뢰가 되풀이되어 한 기록으로 묶고 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miracle_snow_01",
+          "line_start": 11,
+          "line_end": 15,
+          "quote": "루피: 어딘가의 잘생기고 멋지고 유능한 지휘관이 전초기지를 많~이 발전시켜놔서☆\n루피: 유원지를 사용할 수 있게 되었고, 여기만 눈이 내릴 수 있게 된 거야!\n루피: 그래서 모셔왔어! 우리에게 눈을 선물해준!\n루피: 전초기지의 주인! 잘생기고 유능한 지휘관!\n루피: 지휘관 오빠야!"
+        },
+        {
+          "scene_id": "golden_coin_rush_19",
+          "line_start": 106,
+          "line_end": 106,
+          "quote": "루피: 걱정되긴 하는데~ 오빠가 있으니까 괜찮을 것 같네."
+        },
+        {
+          "scene_id": "blabla_talentum_005",
+          "line_start": 183,
+          "line_end": 188,
+          "quote": "  [MSG SENDER=\"루피\"]\n    앗 루피두 찬성!\n  [MSG_END]\n  [MSG SENDER=\"루피\"]\n    솔직히 이번일을 오빠보다 잘 해낼 사람은 없는걸!! >.<\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__013",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_talentum_002__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 지휘관에게 들어가는 보급품 자금을 다 같이 대고 있으며 보급품을 보내는 일도 계속 하고 싶었다고 밝힌다 / 선후·근거: 연표 번호와 다른 이야기 대비 선후 근거가 없는 메신저 대화이므로 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_talentum_002",
+          "line_start": 157,
+          "line_end": 168,
+          "quote": "  [MSG SENDER=\"루피\"]\n    어 잠깐만??\n  [MSG_END]\n  [MSG SENDER=\"루피\"]\n    그러고보니 왜 자금은 다같이 대는데\n  [MSG_END]\n  [MSG SENDER=\"루피\"]\n    보내는건 맨날 얀이 하는고였어??!!!! ㅡ0ㅡ\n  [MSG_END]\n  [MSG SENDER=\"루피\"]\n    사실 그거 루피도 계속 하구싶었던건데,,,\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__014",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "police_station_03__rln_003",
+        "yan_04__rln_003",
+        "ein_02__rln_001",
+        "anniversary_04__rln_001",
+        "liars_end_05__rln_003",
+        "blabla_rupee_005__rln_001",
+        "blabla_rupee_006__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 지휘관을 제일 좋아하고 너무 애정하며 최고로 잘생긴 우리 오빠라 부르고, 부탁이라면 없는 시간도 내주며 둘이서만 있고 싶고 통하는 게 있다며 호감과 애정을 거듭 표현한다 / 선후·근거: 연표 번호가 없고 연인 성립 사슬과의 선후를 원문으로 확정할 수 없는 장면들에서 같은 호감 상태가 되풀이되어 한 기록으로 묶고 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "police_station_03",
+          "line_start": 77,
+          "line_end": 79,
+          "quote": "루피: 루피는 그냥~ 정말 좋아하는 루팡들이랑.\n루피: 정~말 좋아하는 쇼핑을 하는 게 즐거울 뿐인걸?\n루피: 아, 물론 제일 좋아하는 건 오빠."
+        },
+        {
+          "scene_id": "yan_04",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "루피: 아무튼 그 친구와, 루피가 너~무 애정하는 지휘관 옵빠가 공동으로 운영하고 있는 지점이야!"
+        },
+        {
+          "scene_id": "ein_02",
+          "line_start": 8,
+          "line_end": 10,
+          "quote": "루피: 고맙긴~\n루피: 오빠 부탁이라면 없는 시간도 만들어낼 수 있는걸~?\n루피: 그러니까 지금처럼 언제든 편하게 연락해 줘~"
+        },
+        {
+          "scene_id": "anniversary_04",
+          "line_start": 21,
+          "line_end": 23,
+          "quote": "루피: 진심이야?\n루피: 이게··· 방주에서 최~고로 잘생긴 우리 오빠한테 잘 어울릴 거라 생각한다구?\n루피: 그것도 1주년 기념일에?!"
+        },
+        {
+          "scene_id": "liars_end_05",
+          "line_start": 98,
+          "line_end": 98,
+          "quote": "루피: 루피도 오빠랑 둘이서만 있고 싶어!"
+        },
+        {
+          "scene_id": "blabla_rupee_005",
+          "line_start": 36,
+          "line_end": 38,
+          "quote": "  [MSG SENDER=\"루피\"]\n    역시 오빠랑 루피는 통하는게 있어☆\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_rupee_006",
+          "line_start": 164,
+          "line_end": 169,
+          "quote": "  [MSG SENDER=\"루피\"]\n    진짜???\n  [MSG_END]\n  [MSG SENDER=\"루피\"]\n    오빠 진짜 좋아해> <\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__015",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_rupee_006__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 평소에도 지휘관의 시간을 받기는 하지만 공식적인 관계는 아니라 조금 불안하고 신경 쓰인다고 털어놓는다 / 선후·근거: 선택지 한 갈래(blabla_rupee_006 L121) 안에서만 나오는 진술이므로 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_rupee_006",
+          "line_start": 134,
+          "line_end": 148,
+          "quote": "        [MSG SENDER=\"루피\"]\n          그래도 뭔가\n        [MSG_END]\n        [MSG SENDER=\"루피\"]\n          공식적? 인건 아니니까\n        [MSG_END]\n        [MSG SENDER=\"루피\"]\n          조금 불안하기도 하구\n        [MSG_END]\n        [MSG SENDER=\"루피\"]\n          신경도 쓰이구\n        [MSG_END]\n        [MSG SENDER=\"루피\"]\n          뭐 그런?ㅎ\n        [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__016",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["rupee_01__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 지휘관을 자신과 연이 있는 유일한 남자 사람이라 부르면서도 사귀어 달라는 물음에는 너무 빠르다며 서로에 대해 더 알고 나서 얘기하자고 답한다 / 선후·근거: 선택지 한 갈래(rupee_01 L30) 안의 진술이므로 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_01",
+          "line_start": 27,
+          "line_end": 33,
+          "quote": "루피: 들어봐. 지금 루피한테는 남자친구가 필요하고.\n루피: 마침 오빠는 루피와 연이 있는 유일한 남자 사람이고.\n루피: ···여기까지 말하면 무슨 소린지 알지? 헤헷☆\n[CHOICE_START]\n  [OPTION TEXT=\"사귀어 달라고?\"]\n    루피: 아니, 그건 너무 빠르지 않아?\n    루피: 그쪽은 서로에 대해 더 알고 나서 얘기하자···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__017",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "roleplay_or_sim",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["rupee_01__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 하루만 남자친구 역할을 해 달라고 부탁하고 지휘관이 수락하여 쇼핑 데이트 배역 촬영에 나선다 / 선후·근거: 선택지 갈래가 낀 메모이자 일일 남자친구 역할극 맥락이므로 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_01",
+          "line_start": 34,
+          "line_end": 36,
+          "quote": "    루피: 내가 정말로 부탁하려던 건 다른 쪽이야. 바로···.\n    루피: 하루만 내 남자친구 역할을 해주는 거!\n  [OPTION_END]"
+        },
+        {
+          "scene_id": "rupee_01",
+          "line_start": 50,
+          "line_end": 62,
+          "quote": "  [OPTION TEXT=\"어쩔 수 없지.\"]\n  [OPTION_END]\n[CHOICE_END]\n루피: 헉. 정말?\n루피: 고마워! 오빠는 내 평생의 은인이야···.\n루피: 큼, 큼. 그럼 바로 본론으로 들어가서···.\n루피: 오빠가 루피의 남자친구로서 해줄 일은 간단해.\n루피: 주말에 루피랑 같이 쇼핑을 가서, 물건을 고를 때마다 남자친구다운 리액션을 해주는 거지.\n루피: 귀엽다거나, 예쁘다거나, 잘 어울린다거나.\n루피: 아, 그리고 반응은 과장될수록 좋아. 무슨 말인지 알지?\n[CHOICE_START]\n  [OPTION TEXT=\"맡겨만 줘.\"]\n  [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__018",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "roleplay_or_sim",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["rupee_02__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 커플 영상을 한 번 더 보고 싶다는 반응에 루피가 하루만 더 사귀어 달라고 부탁하고 지휘관이 수락하여 데이트 영상 배역을 이어간다 / 선후·근거: 선택지 갈래(rupee_02 L26) 안 메모이자 남자친구 역할극 맥락이므로 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_02",
+          "line_start": 17,
+          "line_end": 29,
+          "quote": "    베댓도 대부분 커플영상 한번 더 보고싶단 내용이구··· ···\n  [MSG_END]\n  [MSG SENDER=\"루피\"]\n    그래서 말인데에\n  [MSG_END]\n  [MSG SENDER=\"루피\"]\n    하루만 더 루피랑 사겨주면 안될까···??? 8ㅁ8\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    [CHOICE_START]\n      [OPTION TEXT=\"얼마든지\"]\n        [MSG SENDER=\"루피\"]\n          정말????????"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__019",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "roleplay_or_sim",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["rupee_03__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 스토킹하는 시청자들에게 이미 좋아하는 사람이 있다고 전하기 위해 루피가 마지막으로 한 번 더 남자친구가 되어 달라고 부탁하고 지휘관이 수락한다 / 선후·근거: 방송용 임시 남자친구 역할극 맥락이므로 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_03",
+          "line_start": 12,
+          "line_end": 19,
+          "quote": "루피: 마지막으로 한번만 더 루피의 남자친구가 되어 주면 안 될까?\n루피: 그래서 이번에야말로 확실히 전하고 싶어.\n루피: 루피에겐 이미 좋아하는 사람이 있다고. 그러니까 더 이상 그런 식으로 접근하지 말라고.\n[CHOICE_START]\n  [OPTION TEXT=\"루피가 원한다면 얼마든지.\"]\n  [OPTION_END]\n[CHOICE_END]\n루피: ··· ···고마워. 매번 제멋대로인 부탁을 들어 줘서."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__020",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "rupee_03__rln_002",
+        "rupee_03__rln_003",
+        "rupee_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 실제 교제 전 루피가 언제나 지휘관에게 진심이라 말하고 남자친구 역할이 끝나자 허전함을 털어놓으며, 스토커에게서 구해준 지휘관에게 지휘관으로서도 남자친구로서도 너무 좋다고 고백한다 / 선후·근거: 루피 개인 에피소드(rupee_03~04)에서 실제 연인 성립 직전까지 이어진 루피의 연심 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_03",
+          "line_start": 102,
+          "line_end": 103,
+          "quote": "루피: 이걸로 오빠도, 루팡들에게도 잘 전해졌을까?\n루피: 루피는 언제나 오빠에게 SUPER 진심이란 거☆"
+        },
+        {
+          "scene_id": "rupee_03",
+          "line_start": 125,
+          "line_end": 130,
+          "quote": "루피: 으음··· 일단은 이걸로 문제가 해결된 셈이잖아?\n루피: 더 이상 지휘관 오빠가 루피의 남자친구가 되어줄 필요도 없지.\n루피: 그래서···.\n루피: 남자친구가 있었는데요, 없었습니다!\n루피: 그런 기분이 드는 거야.\n루피: 가슴 속이, 이렇게··· 허전해졌다구 할까."
+        },
+        {
+          "scene_id": "rupee_04",
+          "line_start": 60,
+          "line_end": 62,
+          "quote": "루피: 있잖아, 오빠.\n루피: 나 지금 오빠가 너무 좋아.\n루피: 지휘관으로서도, 루피의 남자친구로서도···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__021",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": ["D1__087__020"],
+      "order_basis": "script",
+      "memo_ids": ["rupee_04__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 자신의 진짜 남자친구가 되어 달라고 청하고 두 사람이 손을 맞잡은 채 걸으며 실제 연인 관계가 성립한다 / 선후·근거: 같은 장면 앞 줄(rupee_04 L60-L62)의 일방 고백 직후 L63-L67에서 상호 연인 관계로 전환된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_04",
+          "line_start": 63,
+          "line_end": 67,
+          "quote": "루피: 그래서 말인데.\n루피: 혹시 오빠가 싫지 않다면··· ··· 루피의 [진짜]가 되어 주면 안 될까?\n···어두운 새벽.\n따뜻한 손을 맞잡은 채 고즈넉한 거리를 걷는다.\n루피: ··· ···그래서, 루피가 남자친구가 생기면 같이 해보고 싶었던 101가지 리스트가 뭐냐면!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__022",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도라",
+          "name": "도라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["rupee_04__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도라가 루피가 그동안 지휘관이 진짜 남자친구였으면 좋겠다고 입버릇처럼 말해 왔다고 밝힌다 / 선후·근거: 선택지 한 갈래(rupee_04 L94) 안의 과거 회고 진술이며 성립 시점이 특정되지 않아 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_04",
+          "line_start": 101,
+          "line_end": 105,
+          "quote": "  [OPTION TEXT=\"오늘부터 1일이야.\"]\n    도라: ··· ···!\n    도라: ··· ···축하해.\n    도라: 아, 이건 루피한테 하는 말.\n    도라: 그동안 입버릇처럼 [지휘관 오빠가 진짜 남자친구였음 좋겠다~]하더니, 소원대로 됐네?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__023",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["rupee_04__rln_005"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 사랑한다는 지휘관의 메신저 답장에 루피가 자신도 세상에서 제일 사랑한다고 고백한다 / 선후·근거: 선택지 한 갈래(rupee_04 L136) 안의 발화이므로 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_04",
+          "line_start": 137,
+          "line_end": 146,
+          "quote": "      [OPTION TEXT=\"사랑해\"]\n        [MSG SENDER=\"루피\"]\n          웅···.\n        [MSG_END]\n        [MSG SENDER=\"루피\"]\n          루피두\n        [MSG_END]\n        [MSG SENDER=\"루피\"]\n          세상에서 제일 사랑해\n        [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__024",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__087__021"],
+      "order_basis": "script",
+      "memo_ids": ["rupee_wintershopper_00__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 방송에서 방주의 유명인이자 바쁜 지휘관이 자신의 남자친구라고 소개하며 연말 선물을 고른다 / 선후·근거: 오픈채팅에서 앞선 커플쇼핑 시리즈 이후 잘 사귀고 있는 것이 맞다고 언급하여 rupee_04의 연인 성립 뒤임이 원문으로 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_wintershopper_00",
+          "line_start": 6,
+          "line_end": 11,
+          "quote": "루피: 올해의 루피한텐, 무려어어··· ···.!\n루피: 방주 1급 희귀 동물! 핸섬 앤 고저스한 남자친구가 생겼거든☆\n루피: 비록 루피의 남자친구는 방주의 유명인이고,\n루피: 칩 빠지게 바쁜 지휘관이라 쇼핑에 함께할 순 없지만, 괜찮아.\n루피: 루피한텐 만만치 않게 고저스한 루팡들이 있으니까☆\n루피: 오늘은 로열 로드의 명품관에서 남자친구의 연말 선물을 고를 건데,"
+        },
+        {
+          "scene_id": "rupee_wintershopper_00",
+          "line_start": 27,
+          "line_end": 35,
+          "quote": "  [MSG SENDER=\"루루피루루팡\"]\n    솔직히 그때 커플쇼핑 시리즈\n  [MSG_END]\n  [MSG SENDER=\"루루피루루팡\"]\n    조회수 폭발했었는데 후속영상이 없어서\n  [MSG_END]\n  [MSG SENDER=\"루루피루루팡\"]\n    잠깐 사귀다 헤어졌느니 계약남친이니\n  [MSG_END]"
+        },
+        {
+          "scene_id": "rupee_wintershopper_00",
+          "line_start": 42,
+          "line_end": 44,
+          "quote": "  [MSG SENDER=\"루루피루루팡\"]\n    잘 사귀고 있는 거 맞았네 ㅋㅋㅋ\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__025",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_cdd91317",
+          "name": "ᄋᄋ",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": ["D1__087__024"],
+      "order_basis": "script",
+      "memo_ids": ["rupee_wintershopper_01__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 오픈채팅 참여자 ㅇㅇ이 니케가 지휘관과 연애할 리 없다며 루피와 지휘관은 비즈니스 관계라고 주장한다 / 선후·근거: 같은 이야기의 앞 장면(rupee_wintershopper_00)에서 루피가 지휘관을 남자친구로 소개한 뒤 이틀 뒤 장면(01)에서 이를 부정한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_wintershopper_01",
+          "line_start": 3,
+          "line_end": 4,
+          "quote": "루피의 [연말 특집! 남친을 위한 명품 선물 러쉬☆] 영상이 올라오고,\n정확히 이틀 뒤에."
+        },
+        {
+          "scene_id": "rupee_wintershopper_01",
+          "line_start": 37,
+          "line_end": 42,
+          "quote": "  [MSG SENDER=\"ㅇㅇ\"]\n    둘이 비지니스관계라니까ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ\n  [MSG_END]\n  [MSG SENDER=\"ㅇㅇ\"]\n    애초에 니케가 무슨 지휘관이랑 연애임ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__026",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": ["D1__087__024"],
+      "order_basis": "script",
+      "memo_ids": ["rupee_wintershopper_01__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 늦게 돌아온 지휘관을 다시 봐서 좋다고 반가워하면서도 밝은 모습을 보여줄 수 없다며 미안하다고 하고 따로 쇼핑하자며 자리를 피한다 / 선후·근거: 같은 이야기의 앞 장면(rupee_wintershopper_00) 뒤에 이어지는 01 장면에서 일시적으로 거리를 두는 상태로 바뀐다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_wintershopper_01",
+          "line_start": 91,
+          "line_end": 99,
+          "quote": "루피: 좀 많이 늦었어도, 그래도··· 다시 보니까 좋다아.\n루피: ··· ···.\n루피: 오빠.\n루피: 나 지금 상태 좀 이상하지?\n루피: 밝은 모습만 보여줘야 하는데··· 이상하게 맘대루 안 되네.\n루피: ··· ···.\n루피: 미안해.\n루피: 이렇게 만나서 너무 반가운데, 오늘은 그냥 따로 쇼핑해야 할 것 같아···!\n루피는 다급하게 달려가버렸다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__027",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": ["D1__087__026"],
+      "order_basis": "script",
+      "memo_ids": ["rupee_wintershopper_02__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 어색해서 말도 못 걸고 더 나빠진 상태로 헤어질까 걱정했으나 지휘관이 먼저 적극적으로 나와 주어 안심했다고 밝힌다 / 선후·근거: 앞 장면(rupee_wintershopper_01)에서 자리를 피했던 거리 두기 상태에서 뒤 장면(02)의 안심과 화해로 전환된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_wintershopper_02",
+          "line_start": 148,
+          "line_end": 152,
+          "quote": "루피: 어색해서 말도 못 걸구··· 더 나빠진 상태로 헤어질까봐.\n루피: 그런데 오빠 쪽에서 먼저 적극적으로 나와주는 거 있지?\n루피: 얼마나 안심했는지 몰라.\n루피: ··· ···.\n슬슬 분위기가 풀리고 있는 것 같다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__028",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["rupee_wintershopper_03__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 원래 사귀는 사이는 서로 힘든 일이 있으면 돕는 관계라며 고민을 말해 달라고 한다 / 선후·근거: 선택지 한 갈래(rupee_wintershopper_03 L78) 안에서만 나오는 대사이므로 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_wintershopper_03",
+          "line_start": 82,
+          "line_end": 83,
+          "quote": "    루피: 고민이 있는 거면 루피한테도 말해주면 안 될까?\n    루피: 원래 사귀는 사이가 그런 거잖아. 서로 힘든 일 있음 돕고··· 헤헷."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__029",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__087__027"],
+      "order_basis": "script",
+      "memo_ids": [
+        "rupee_wintershopper_03__rln_003",
+        "rupee_wintershopper_03__rln_006",
+        "rupee_wintershopper_03__rln_009",
+        "rupee_wintershopper_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 여자친구로서 인지도가 높은 지휘관이 저격 이슈에 엮여 주목받을까 걱정하고, 지휘관을 마스터피스라 칭송하며 세상에서 제일 사랑한다고 고백하고, 갈라진다는 통념과 달리 오래오래 예쁜 사랑을 하고 싶어 한다 / 선후·근거: 앞 장면(rupee_wintershopper_02)에서 어색함이 풀린 뒤 이어지는 03~04 장면에서 애정과 배려가 깊어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_wintershopper_03",
+          "line_start": 116,
+          "line_end": 123,
+          "quote": "루피: 부탁은 하려구 했지만, 막상 너무 시원하게 OK하니까.\n루피: 여자친구로서 조금 불안해지네.\n루피: ···정말 괜찮겠어, 오빠?\n루피: 원래 이런 저격 이슈는 진흙탕 싸움이라서.\n루피: 한번 엮이면 이 사이트에도 올라가구, 저 사이트에도 올라가구.\n루피: 필요 이상으로 오빠한테 주목이 끌릴 거거든···.\n루피: 게다가 오빠는 이미, 방주에서 인지도가 높은 상태잖아?\n루피: 괜히 이런 일에 엮여서 좋을 게 하나도 없는데···."
+        },
+        {
+          "scene_id": "rupee_wintershopper_03",
+          "line_start": 134,
+          "line_end": 135,
+          "quote": "루피: 이건 그냥 내 개인적인 생각인데.\n루피: 세상에 멋진 남자가 드문 건, 조물주가 오빠라는 마스터피스를 만들다 지쳐서인가봐···☆"
+        },
+        {
+          "scene_id": "rupee_wintershopper_03",
+          "line_start": 196,
+          "line_end": 197,
+          "quote": "루피: 으아아아앙, 오빠아아···!!\n루피: 루피가 진짜 세상에서 제일 사랑하는 거 알지···!!"
+        },
+        {
+          "scene_id": "rupee_wintershopper_04",
+          "line_start": 114,
+          "line_end": 122,
+          "quote": "루피: 실은, 그 저격 영상 BJ가 했던 말 중에 그런 게 있었거든.\n루피: 원래 니케랑 지휘관은, 어렵게 마음이 이어지더라도.\n루피: 상하 관계 때문에 오래 가기 힘들고.\n루피: 가끔 그걸 넘어서서 사랑하는 사람들도···.\n루피: 시간이 지나면 둘 중 하나가 폐기되거나, 죽어버려서.\n루피: 결국 어떤 식으로든 갈라질 수밖에 없다구.\n루피: 그치만··· 우린 아니겠지?\n···맞잡은 루피의 손에 힘이 들어갔다.\n루피: 오빠랑 나, 오래오래 예쁜 사랑할 수 있겠지?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__030",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": ["D1__087__025"],
+      "order_basis": "script",
+      "memo_ids": ["rupee_wintershopper_03__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 자신이 루피의 남자친구라고 직접 말한다 / 선후·근거: 같은 이야기의 앞 장면(rupee_wintershopper_01)에서 둘이 연애가 아닌 비즈니스 관계라고 한 ㅇㅇ의 주장과 정면으로 부딪힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_wintershopper_03",
+          "line_start": 124,
+          "line_end": 126,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"그래도, 네 남자친구니까.\"]\n  [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__031",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "rupee_wintershopper_03__rln_005",
+        "rupee_wintershopper_03__rln_008",
+        "rupee_wintershopper_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 가능한 일이 있다면 루피를 돕고 싶다고 말하고 루피와 함께하는 연말이 자신이 받은 선물이라 고백하며, 갈라지는 니케와 지휘관의 예외가 될 것이라고 약속한다 / 선후·근거: 지휘관→루피 한 방향의 호의·다짐이 rupee_wintershopper_03~04에서 처음 확인되어 함께 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_wintershopper_03",
+          "line_start": 129,
+          "line_end": 131,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"가능한 일이 있다면 돕고 싶어.\"]\n  [OPTION_END]"
+        },
+        {
+          "scene_id": "rupee_wintershopper_03",
+          "line_start": 173,
+          "line_end": 175,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"내가 받은 선물은 [너와 함께하는 연말]이야.\"]\n  [OPTION_END]"
+        },
+        {
+          "scene_id": "rupee_wintershopper_04",
+          "line_start": 124,
+          "line_end": 129,
+          "quote": "  [OPTION TEXT=\"아직 일어나지 않은 일을 걱정하지마.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"우린 그 예외가 될 테니까.\"]\n  [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__032",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__087__021"],
+      "order_basis": "script",
+      "memo_ids": ["rupee_wintershopper_04__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 사귄 지 한참 만에 포옹과 가벼운 입맞춤을 넘어 지휘관이 루피에게 처음으로 키스하며 연인 관계가 깊어진다 / 선후·근거: 사귄 지 한참 만이라는 대사와 커플쇼핑 시리즈 이후라는 이야기 맥락으로 rupee_04의 연인 성립 뒤임이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_wintershopper_04",
+          "line_start": 141,
+          "line_end": 145,
+          "quote": "···포옹도, 가벼운 입맞춤도 해봤으니.\n남은 건 하나뿐이다.\n[CHOICE_START]\n  [OPTION TEXT=\"루피에게 키스한다.\"]\n  [OPTION_END]"
+        },
+        {
+          "scene_id": "rupee_wintershopper_04",
+          "line_start": 153,
+          "line_end": 156,
+          "quote": "루피: 그러니까 방금 그게··· 키스인 거지?\n루피: 대, 대, 대··· ···.\n루피: 대박 사건이잖아아아아-!!\n루피: 사귄지 한참만에 오빠가··· 루피한테 키, 키스를 했다는 건!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__033",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["miracle_snow_03__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 소원 하이패스 티켓을 뽑은 앤이 이번 크리스마스에는 모두가 행복했으면 좋겠다고 말하자 루피가 그 소원을 들어주겠다고 받아들인다 / 선후·근거: 첫 만남 직후 장면(miracle_snow_03)에서 처음 성립한 약속이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miracle_snow_03",
+          "line_start": 26,
+          "line_end": 32,
+          "quote": "루피: 그럼 앤이 원하는 게 뭔지 언니한테 말해줄래?\nN102: 음···.\nN102: 아, 저는.\nN102: 이번 크리스마스에는 모두가 행복했으면 좋겠어요!\n루피: ··· ···.\n루피: 그, 그렇구나! 알겠어! 언니가 그 소원 들어줄게!\n루피: 어, 어떻게 해야 할지는 잘 모르겠지만 해볼게!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__034",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["miracle_snow_03__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 산타클로스와 요정으로서 오늘 함께 다니며 방송 출연과 활동을 도와 달라고 제안하고 앤이 기쁘게 수락한다 / 선후·근거: 두 사람의 상호 동행·협력 관계가 miracle_snow_03에서 처음 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miracle_snow_03",
+          "line_start": 58,
+          "line_end": 65,
+          "quote": "루피: 그··· 저기 있지 앤.\n루피: 앤이 괜찮으면 오늘 언니랑 같이 다닐까? 앤이 언니를 도와주는 거야.\n루피: 산타클로스와 요정이 되는 거지.\nN102: 정말요? 좋아요!\n루피: 근데 언니가 지금 방송 중이라, 앤한테는 조금 불편할 수도 있는데, 괜찮아?\nN102: 방송이요? 와, 저 방송에 나가는 건가요?\nN102: 그것도 좋아요!\n루피: 헤헤. 고마워. 그럼 잠시만 기다려줘."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__035",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "miracle_snow_03__rln_003",
+        "miracle_snow_03__rln_004",
+        "miracle_snow_06__rln_004",
+        "miracle_snow_07__rln_002",
+        "goddess_of_victory_03__rln_002",
+        "goddess_of_victory_03__rln_003",
+        "rupee_wintershopper_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 앤을 자신의 귀여운 여동생이라 소개하며 정말 좋아하고 귀여워하는 한편, 내일이 되면 기억하지 못하는 앤을 안타까워해 방송 영상·특별한 날·쇼핑으로 지워지지 않을 행복한 기억을 만들어 주려 한다 / 선후·근거: 첫 만남 이후 miracle_snow_03에서 시작되어 후속 이야기들에서도 변화 없이 되풀이되는 루피의 애정과 배려를 한 기록에 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miracle_snow_03",
+          "line_start": 66,
+          "line_end": 67,
+          "quote": "루피: 사랑스런 루팡들. 오늘은 스페셜 게스트가 무려 두 명이야!\n루피: 내 귀여운 여동생 앤이라고 해! 모두 반갑게 맞이해줘!"
+        },
+        {
+          "scene_id": "miracle_snow_03",
+          "line_start": 75,
+          "line_end": 77,
+          "quote": "루피: 이번 방송. 영상으로 남길 거야.\n루피: 그럼 [오늘] 앤의 추억도 그대로 남을 테니까.\n루피: 그걸 앤한테 선물하려고."
+        },
+        {
+          "scene_id": "miracle_snow_06",
+          "line_start": 63,
+          "line_end": 69,
+          "quote": "루피: 앤 있잖아. 내일이 되면 루피 기억 못 하겠지?\n[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]\n루피: 저렇게 착한데.\n루피: 너무해 진짜."
+        },
+        {
+          "scene_id": "miracle_snow_07",
+          "line_start": 84,
+          "line_end": 90,
+          "quote": "루피: 특별한 날로 만들어주고 싶었거든.\n루피: 어제를 기억하지 못하니까, 오늘을 좀 더 특별하게 만들어주고 싶었어.\n루피: 특별한 날에 특별한 옷을 입고, 특별한 사람과 같이 있으면.\n루피: 그날은 진짜 최고로 특별한 날이 될 거잖아?\n루피: 기억 소거 같은 것에도 지지 않을 최고로 특별한 날.\n루피: 결심했거든.\n루피: 앤에게 절대 지워지지 않는 기억을 만들어 버리기로."
+        },
+        {
+          "scene_id": "goddess_of_victory_03",
+          "line_start": 27,
+          "line_end": 27,
+          "quote": "루피: 응! 루피도 앤이 정말 좋아~!"
+        },
+        {
+          "scene_id": "goddess_of_victory_03",
+          "line_start": 37,
+          "line_end": 43,
+          "quote": "루피: ···그게 있지.\n루피: 이렇게 행복한 기억을 쌓아가면.\n루피: 앤의 기억에 조금이나마 남을까 해서.\n루피: 루피가 아는 가장 행복한 일은 쇼핑하는 거니까.\n루피: 앤한테도 많이많이 겪어보게 해주고 싶었어.\n루피: 이렇게 하나하나 행복한 기억을 쌓아가면.\n루피: 분명히 세상에서 가장 행복한 아이가 될 수 있을 거라고 생각해."
+        },
+        {
+          "scene_id": "rupee_wintershopper_03",
+          "line_start": 4,
+          "line_end": 5,
+          "quote": "루피: 그 작은 찹쌀떡 같은 뺨을 조물조물 해버리고 싶은 거 있지!\n루피: 역시 여자애들은 귀엽게 꾸며두고 볼 일이야. 헤헷☆"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__036",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "miracle_snow_07",
+            "line_start": 63,
+            "line_end": 66,
+            "quote": "루피: 쨔잔☆ 루피가 오늘을 위해 준비한 특별 의상이야!\n앤: 우와-!!\n루피: 맘에 들어?\n앤: 이렇게 예쁜 옷은 처음 입어봐요!"
+          },
+          {
+            "scene_id": "anne_miraclefairy_01",
+            "line_start": 88,
+            "line_end": 88,
+            "quote": "앤: 루피 언니가 이 옷을 줬을 때 너무너무 좋고 행복했어서."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "anne_miraclefairy_01__rln_001",
+        "anne_miraclefairy_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 앤이 루피에게 예쁜 옷을 선물 받았을 때 너무 좋고 행복해 기뻤다고 회상한다 / 선후·근거: 루피가 특별 의상을 준 시점(miracle_snow_07)을 원문 표현 '이 옷을 줬을 때'로 직접 가리켜 앤→루피 호감 사슬의 첫 시점으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "anne_miraclefairy_01",
+          "line_start": 88,
+          "line_end": 90,
+          "quote": "앤: 루피 언니가 이 옷을 줬을 때 너무너무 좋고 행복했어서.\n앤: 저도 이렇게 행복하게 만들어줄 선물을 찾고 싶어요.\n앤: 오래오래 기억될 특별한 걸 선물해 주고 싶어요!"
+        },
+        {
+          "scene_id": "anne_miraclefairy_02",
+          "line_start": 129,
+          "line_end": 130,
+          "quote": "앤: 와아~ 정말 기뻐요. 감사해요!\n앤: 루피 언니에게 이 옷을 받았을 때처럼 기뻐···!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__037",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__087__036"],
+      "order_basis": "script",
+      "memo_ids": [
+        "miracle_snow_13__rln_001",
+        "miracle_snow_13__rln_003",
+        "miracle_snow_16__rln_002",
+        "miracle_snow_18__rln_001",
+        "miracle_snow_25__rln_002",
+        "goddess_of_victory_03__rln_001",
+        "blabla_n102_006__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 앤이 루피와 함께 있어 행복하고 루피를 믿으며, 루피가 슬픈 것은 싫다며 배려하고 진짜 좋은 사람이라 평가하며, 정말 좋아해 루피와 블라를 많이 나누고 귀여운 말투를 따라 하려 한다 / 선후·근거: 루피가 누구인지 묻던 첫 만남 장면(miracle_snow_02)과 특별 의상을 받은 장면(miracle_snow_07) 뒤에 이어지는 miracle_snow_13~25 및 이미 친해진 뒤의 이야기들에서 일관되게 유지되는 호감과 신뢰다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miracle_snow_02",
+          "line_start": 58,
+          "line_end": 58,
+          "quote": "N102: 그런데 옆에 예쁜 언니는 누구예요? 선생님 여자친군가요?"
+        },
+        {
+          "scene_id": "miracle_snow_07",
+          "line_start": 63,
+          "line_end": 66,
+          "quote": "루피: 쨔잔☆ 루피가 오늘을 위해 준비한 특별 의상이야!\n앤: 우와-!!\n루피: 맘에 들어?\n앤: 이렇게 예쁜 옷은 처음 입어봐요!"
+        },
+        {
+          "scene_id": "miracle_snow_13",
+          "line_start": 28,
+          "line_end": 28,
+          "quote": "앤: 저는 지금 루피 언니랑 선생님이랑 같이 있어서 행복해요."
+        },
+        {
+          "scene_id": "miracle_snow_13",
+          "line_start": 38,
+          "line_end": 39,
+          "quote": "루피: 앤은 언니 믿지?\n앤: ···예."
+        },
+        {
+          "scene_id": "miracle_snow_16",
+          "line_start": 45,
+          "line_end": 50,
+          "quote": "앤: ···루피 언니랑 선생님은 괜찮아요?\n루피: 응?\n앤: 제가 상처받는 거 봐도, 괜찮아요?\n루피: ··· ···.\n앤: 둘이 안 괜찮으면 저 안 볼래요.\n앤: 저는 참으면 되지만, 둘이 슬픈 건 싫어요."
+        },
+        {
+          "scene_id": "miracle_snow_18",
+          "line_start": 43,
+          "line_end": 45,
+          "quote": "앤: 아니에요. 괜찮아요.\n앤: 저는 루피 언니랑 선생님만 있어도 좋아요.\n앤: 그러니까 진짜 괜찮아요."
+        },
+        {
+          "scene_id": "miracle_snow_25",
+          "line_start": 135,
+          "line_end": 135,
+          "quote": "앤: 루피 언니는 진짜 좋은 사람이에요."
+        },
+        {
+          "scene_id": "goddess_of_victory_03",
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "앤: 와아! 루피 언니 정말 좋아해요!"
+        },
+        {
+          "scene_id": "blabla_n102_006",
+          "line_start": 23,
+          "line_end": 37,
+          "quote": "  [MSG SENDER=\"앤\"]\n    루피 언니랑\n  [MSG_END]\n  [MSG SENDER=\"앤\"]\n    블라 많이 했는데\n  [MSG_END]\n  [MSG SENDER=\"앤\"]\n    말투 귀여워보여서※\n  [MSG_END]\n  [MSG SENDER=\"앤\"]\n    ☆\n  [MSG_END]\n  [MSG SENDER=\"앤\"]\n    앤도 이렇게 해보려구요ㅎ\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__038",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["rupee_wintershopper_03__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 앤이 자신에게 너무 좋다고 말했다고 전한다 / 선후·근거: 루피가 장면 이전의 앤 발언을 전하는 회고 진술이며 정확한 발화 시점이 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rupee_wintershopper_03",
+          "line_start": 3,
+          "line_end": 3,
+          "quote": "루피: 그래서 있지, 앤이 루피한테 너~무 좋다고 하는데."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__039",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__087__034"],
+      "order_basis": "script",
+      "memo_ids": ["anne_miraclefairy_03__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라피가 요즘 앤이 루피와 이곳저곳에서 사진을 찍는 것 같다고 말한다 / 선후·근거: 앤이 루피에게 예쁜 옷을 받은 일(miracle_snow_07) 이후의 이야기(anne_miraclefairy_01~03)이므로, miracle_snow_03에서 처음 성립한 동행 관계 뒤로 잇는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miracle_snow_07",
+          "line_start": 63,
+          "line_end": 66,
+          "quote": "루피: 쨔잔☆ 루피가 오늘을 위해 준비한 특별 의상이야!\n앤: 우와-!!\n루피: 맘에 들어?\n앤: 이렇게 예쁜 옷은 처음 입어봐요!"
+        },
+        {
+          "scene_id": "anne_miraclefairy_01",
+          "line_start": 82,
+          "line_end": 85,
+          "quote": "엠마: 응. 앤이 루피에게 받은 그 예쁜 옷처럼 특별한 거.\n앤: 아··· 네!\n엠마: 앤은 그 옷을 받았을 때 많이 행복했었지?\n앤: 네. 많이 행복했어요!"
+        },
+        {
+          "scene_id": "anne_miraclefairy_03",
+          "line_start": 62,
+          "line_end": 63,
+          "quote": "라피: 사진을 모아놓는 수첩이라고 보면 돼.\n라피: 요즘 루피랑 이곳저곳에서 사진을 찍는 거 같길래. 필요할 거 같아서."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__040",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_n102_005__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 앤이 루피가 자신에게 드론을 사 주고 옛날이야기에 나오는 이름에서 따와 므네라는 이름까지 지어 주었다고 전한다 / 선후·근거: 장면 이전의 선물·작명 일화를 전하는 회고 진술이며 성립 시점을 특정할 수 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_n102_005",
+          "line_start": 39,
+          "line_end": 53,
+          "quote": "  [MSG SENDER=\"앤\"]\n    루피 언니가\n  [MSG_END]\n  [MSG SENDER=\"앤\"]\n    이게 바로 스타일의 완성이야☆\n  [MSG_END]\n  [MSG SENDER=\"앤\"]\n    하면서 사줬어요\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    이름도 루피가 지어줬어?\n  [MSG_END]\n  [MSG SENDER=\"앤\"]\n    네! 옛날 이야기에 나오는 이름에서 따왔대요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__087__041",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_n102_005__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 앤이 드론 선물을 받은 것보다도 루피가 이름을 지어 준 것이 더 기뻤다고 밝힌다 / 선후·근거: 장면 이전 일화에 대한 과거 감정 회고이며 정확한 시점을 특정할 수 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_n102_005",
+          "line_start": 57,
+          "line_end": 62,
+          "quote": "  [MSG SENDER=\"앤\"]\n    선물 받은 것보다도\n  [MSG_END]\n  [MSG SENDER=\"앤\"]\n    언니가 이름 지어준 게 더 기뻤어요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [
+    {
+      "unit_id": "U003",
+      "item_id": "miracle_snow_00__rln_004",
+      "reason": "일회성 행동",
+      "note": "회의를 마친 뒤 크리스마스 인사만 주고받아 지속되는 관계 상태나 변화가 드러나지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miracle_snow_00",
+          "line_start": 38,
+          "line_end": 39,
+          "quote": "엔더슨: 메리 크리스마스.\n에닉: 메리 크리스마스입니다. 부사령관님."
+        }
+      ]
+    },
+    {
+      "unit_id": "U005",
+      "item_id": "miracle_snow_02__rln_002",
+      "reason": "일회성 행동",
+      "note": "유원지에서 처음 만나 통성명과 첫인사만 나눈다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miracle_snow_02",
+          "line_start": 59,
+          "line_end": 61,
+          "quote": "루피: 아, 안녕. 앤. 루피라고 해. 우리 처음 보는 거··· 지?\nN102: 예! 처음 봐요! 잘 부탁드려요 루피 언니!\n루피: 응. 잘 부탁해."
+        }
+      ]
+    }
+  ],
+  "merge_suggestions": []
+}

@@ -1,0 +1,2085 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__100",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U007",
+      "memo_ids": [
+        "golden_ship_09__rln_003",
+        "last_kingdom_22__rln_004",
+        "chime_01__rln_002"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "term",
+        "term_key": "A2__106#E1",
+        "name": "크라운 왕국",
+        "entity_type": "location"
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "org_크라운_왕국",
+        "name": "크라운 왕국",
+        "entity_type": "organization"
+      },
+      "confidence": "유력한 해석",
+      "rationale": "세 메모의 '왕국'은 물리적 장소를 가리키는 것이 아니라 신하로 섬기고 두뇌 역할을 맡으며 소속감을 드러내는 정치체·조직으로서의 크라운 왕국을 뜻한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "golden_ship_09",
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "차임: 나는 왕국의 부흥을 위해 크라운 님을 돕고 있는 신하이니라."
+        },
+        {
+          "scene_id": "last_kingdom_22",
+          "line_start": 65,
+          "line_end": 65,
+          "quote": "크라운: 차임은 저의 비서이자 왕국의 두뇌."
+        },
+        {
+          "scene_id": "chime_01",
+          "line_start": 67,
+          "line_end": 67,
+          "quote": "차임: 모처럼이니 아까 미처 다 얘기하지 못한 우리 왕국 이야기를 더 해주마."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__100__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_루루", "name": "루루", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["nya_nya_paradise_05__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 놀라 물러난 루루에게 루루를 싫어하지 않는다고 말하며 호의를 밝힌다 / 선후·근거: nya_nya_paradise_05에서 지휘관이 루루에 대한 호의적 태도를 처음 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_05",
+          "line_start": 189,
+          "line_end": 191,
+          "quote": "네로: 루루, 집사는 널 싫어하지 않는다냥.\n[CHOICE_START]\n  [OPTION TEXT=\"맞아, 루루를 싫어하지 않아.\"]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__002",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_루루", "name": "루루", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__100__001"],
+      "order_basis": "script",
+      "memo_ids": ["nya_nya_paradise_14__rln_001", "blabla_nyanyaparadise_005__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 고양이 별로 떠난 루루를 지휘관이 장난감을 보며 보고 싶어 하고 추억들을 지우고 싶지 않아 메신저 방에 남아 계속 추억하려 한다 / 선후·근거: nya_nya_paradise_14는 같은 이야기의 뒤 장면이고 blabla_nyanyaparadise_005는 루루가 고양이 별에 도착했는지 묻는 이별 뒤 대화이므로 살아 있던 루루에게 호의를 밝힌 nya_nya_paradise_05보다 뒤다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_14",
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "책상 아래에서, 루루를 놀아줬던 고양이 장난감이 나왔다."
+        },
+        {
+          "scene_id": "nya_nya_paradise_14",
+          "line_start": 16,
+          "line_end": 25,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"···보고 싶네.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"사진이라도 한 장 남겨둘걸.\"]\n  [OPTION_END]\n[CHOICE_END]\n··· ···.\n···문득 루루가 생각나는 하루였다."
+        },
+        {
+          "scene_id": "blabla_nyanyaparadise_005",
+          "line_start": 3,
+          "line_end": 5,
+          "quote": "  [MSG SENDER=\"비스킷\"]\n    루루는 고양이 별에 잘 도착했을까요?\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_nyanyaparadise_005",
+          "line_start": 81,
+          "line_end": 83,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    응 우리의 추억들을 지우고 싶지 않아서\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__003",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_루루", "name": "루루", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["nya_nya_paradise_06__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 루루가 자신들에게 어느 정도 마음을 연 것 같다고 평가한다 / 선후·근거: nya_nya_paradise_06에서 루루가 지휘관 쪽에 마음을 열었다는 평가가 처음 나온다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_06",
+          "line_start": 103,
+          "line_end": 105,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"우리에게 어느 정도 마음을 연 것 같아.\"]\n  [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__004",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_루루", "name": "루루", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_네로", "name": "네로", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__100__003"],
+      "order_basis": "script",
+      "memo_ids": ["nya_nya_paradise_10__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루루가 지휘관에게 머리를 부딪히고 몸을 비비며 울자 네로가 집사(지휘관)를 좋아한다는 말이라고 통역한다 / 선후·근거: 같은 이야기의 선형 진행에서 06장면의 마음을 연 것 같다는 평가 뒤 10장면에서 호감이 깊어져 드러난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_10",
+          "line_start": 81,
+          "line_end": 90,
+          "quote": "루루는 나를 쳐다보다 이내 나에게 머리를 꿍하고 부딪혔다.\n애드미: ···지휘관을 많이 좋아하는 것 같은데요.\n루루: 야옹-!\n부빗- 부빗-\n루루: 야오오옹-!\n[CHOICE_START]\n  [OPTION TEXT=\"뭐라고 하는 거야?\"]\n  [OPTION_END]\n[CHOICE_END]\n네로: 집사, 좋아."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__005",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_루루", "name": "루루", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_nyanyaparadise_004__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 비스킷의 질문에 지휘관이 루루가 귀엽다고 생각한다고 답한다 / 선후·근거: blabla_nyanyaparadise_004 선택지 한 갈래에만 나오는 진술이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_nyanyaparadise_004",
+          "line_start": 135,
+          "line_end": 141,
+          "quote": "  [MSG SENDER=\"비스킷\"]\n    훈련사님도 루루 귀엽다고 생각하죠?\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    [CHOICE_START]\n      [OPTION TEXT=\"귀엽다고 생각해\"]\n      [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__006",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_루루", "name": "루루", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_nyanyaparadise_004__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 루루를 귀여운 것보다 사랑스럽다고 생각한다고 답한다 / 선후·근거: blabla_nyanyaparadise_004 선택지의 다른 배타 갈래에 나오는 진술이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_nyanyaparadise_004",
+          "line_start": 142,
+          "line_end": 149,
+          "quote": "      [OPTION TEXT=\"귀여운 거 보단···.\"]\n        [MSG SENDER=\"비스킷\"]\n          보단···?!\n        [MSG_END]\n        [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n          사랑스럽다고 생각해\n        [MSG_END]\n      [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__007",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_루루", "name": "루루", "entity_type": "character" }],
+      "target": [{ "ref": "term", "term_key": "A2__065#E2", "name": "보호소", "entity_type": "location" }],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_네로", "name": "네로", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["nya_nya_paradise_08__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루루가 울자 네로가 루루가 보호소로 들어가겠다고 말한다고 통역한다 / 선후·근거: nya_nya_paradise_08 초반에 보호소 입소 의사가 먼저 전달된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_08",
+          "line_start": 23,
+          "line_end": 30,
+          "quote": "루루: ···냥.\n네로: ??\n네로: 음냥? 정말이냥?\n[CHOICE_START]\n  [OPTION TEXT=\"왜 그래?\"]\n  [OPTION_END]\n[CHOICE_END]\n네로: 보호소로 들어가겠다고 한다냥."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__008",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_루루", "name": "루루", "entity_type": "character" }],
+      "target": [{ "ref": "term", "term_key": "A2__065#E2", "name": "보호소", "entity_type": "location" }],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__100__007"],
+      "order_basis": "script",
+      "memo_ids": ["nya_nya_paradise_08__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네로와 지휘관이 루루를 데리고 보호소로 돌아가 검사실에 도착해 건강검진을 마치며 보호소 입소가 실행된다 / 선후·근거: 같은 장면(nya_nya_paradise_08) 앞부분의 입소 의사 통역 뒤에 실제로 보호소로 이동해 도착한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_08",
+          "line_start": 68,
+          "line_end": 71,
+          "quote": "네로: 일단 보호소로 돌아가자냥.\n네로: 가서 루루의 건강검진부터 해야 할 것 같다냥.\n네로: 길에서 꽤 있었으니··· 건강 상태가 말이 아닐거다냥.\n루루는 검사실에 도착해서도 곤히 자고 있었다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__009",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_루루", "name": "루루", "entity_type": "character" }],
+      "target": [{ "ref": "term", "term_key": "A2__065#E2", "name": "보호소", "entity_type": "location" }],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_네로", "name": "네로", "entity_type": "character" }],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["nya_nya_paradise_10__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네로가 루루는 사실 보호소에서 키우는 고양이라고 밝힌다 / 선후·근거: nya_nya_paradise_10 선택지 한 갈래에만 나오는 진술이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_10",
+          "line_start": 55,
+          "line_end": 55,
+          "quote": "    네로: 사실 보호소에서 키우는 고양이다냥."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__010",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_루루", "name": "루루", "entity_type": "character" }],
+      "target": [{ "ref": "term", "term_key": "A2__065#E2", "name": "보호소", "entity_type": "location" }],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["nya_nya_paradise_10__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 루루는 보호소에서 키우는 고양이라고 답한다 / 선후·근거: nya_nya_paradise_10 선택지의 다른 배타 갈래에 나오는 진술이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_10",
+          "line_start": 57,
+          "line_end": 58,
+          "quote": "  [OPTION TEXT=\"아니, 보호소에서 키우는 고양이야.\"]\n  [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__011",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_루루", "name": "루루", "entity_type": "character" }],
+      "target": [{ "ref": "term", "term_key": "A2__065#E2", "name": "보호소", "entity_type": "location" }],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_레오나", "name": "레오나", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_nyanyaparadise_002__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 레오나가 앞서 루루가 보호소에 들어오기로 했다는 소식을 들었다며 언급한다 / 선후·근거: 제3자인 레오나가 메신저 대화 이전에 이뤄진 결정을 전해 듣고 말한 회고성 진술이므로 성립 뒤 사슬로 잇지 않고 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_nyanyaparadise_002",
+          "line_start": 3,
+          "line_end": 5,
+          "quote": "  [MSG SENDER=\"레오나\"]\n    사육사님 루루 보호소 들어오기로 했다며\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__012",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_레오나", "name": "레오나", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_네로", "name": "네로", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_레오나", "name": "레오나", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["nya_nya_paradise_09__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 레오나가 네로가 알아서 루루를 잘 돌볼 것이라고 믿는다며 신뢰를 밝힌다 / 선후·근거: 다른 이야기 장면들과 작중 선후 근거가 없는 독립된 단방향 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_09",
+          "line_start": 59,
+          "line_end": 61,
+          "quote": "레오나: 좋은 생각이야.\n레오나: 얼마 남지 않은 시간을 슬퍼하며 보내는 건. 우리에게도 루루에게도 좋지 않지.\n레오나: 네로가 알아서 루루를 잘 돌볼 거라고 믿어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__013",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_네로", "name": "네로", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_레오나", "name": "레오나", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_네로", "name": "네로", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["lion_heart_13__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네로가 독단적으로 행동해 사과하는 레오나에게 자신도 책임이 있다며 레오나가 결심하고 실행한 데에는 이유가 있었을 것이라고 신뢰를 밝힌다 / 선후·근거: 다른 이야기 장면들과 작중 선후 근거가 없는 독립된 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "lion_heart_13",
+          "line_start": 77,
+          "line_end": 83,
+          "quote": "네로: 됐다냥.\n네로: 나는 미리 알고도 조용히 있었고,\n네로: 같이 따라간 비스킷은 말리지도 못했으니 우리도 책임이 있다냥.\n비스킷: 우우···.\n레오나: 하지만···.\n네로: 그리고 레오나가 무언가를 결심하고 실행했다는 건.\n네로: 그럴 이유가 있기 때문이었을 테니까냥."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__014",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_레오나", "name": "레오나", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_네로", "name": "네로", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_네로", "name": "네로", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["lion_heart_13__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네로가 레오나를 스쿼드의 리더라고 밝히며 리더로서 한 행동을 존중한다 / 선후·근거: lion_heart_13에서 네로가 밝힌 스쿼드 지휘·리더 관계이며 다른 기록과 작중 선후 근거가 없다",
+      "supporting_evidence": [
+        {
+          "scene_id": "lion_heart_13",
+          "line_start": 82,
+          "line_end": 84,
+          "quote": "네로: 그리고 레오나가 무언가를 결심하고 실행했다는 건.\n네로: 그럴 이유가 있기 때문이었을 테니까냥.\n네로: 스쿼드의 리더로서 행동한 거니 난 딱히 신경 쓰지 않는다냥."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__015",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_레오나", "name": "레오나", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_네로", "name": "네로", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_네로", "name": "네로", "entity_type": "character" }],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["nero_00__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네로가 일 년에 한 번 정도 씻을 때 레오나가 비스킷과 함께 자신을 씻겨 준다고 말한다 / 선후·근거: nero_00 선택지 한 갈래에만 나오는 진술이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nero_00",
+          "line_start": 88,
+          "line_end": 90,
+          "quote": "    네로: 일 년에 한 번 정도만 씻어도 충분한데···.\n    네로: 그때는 비스킷과 레오나가 씻겨준다냥.\n    네로: ···물론 그마저도 쉽지 않지만."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__016",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_프림", "name": "프림", "entity_type": "character" }],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["golden_ship_03__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 프림을 동료라 부르며 보물 자기 몫의 반을 떼어 주겠다고 약속하고 감동한 프림이 화답해 둘이 어깨동무를 하며 함께 모험에 나선다 / 선후·근거: golden_ship_03에서 상호 수락과 동행 지문으로 동료 관계가 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "golden_ship_03",
+          "line_start": 69,
+          "line_end": 71,
+          "quote": "마스트: 그럼. 당연히 나눠 가져야지!\n마스트: 선장 양반에게 주기로 한 걸 제외하고,\n마스트: 내 몫에서 반을 떼어 주겠수다!"
+        },
+        {
+          "scene_id": "golden_ship_03",
+          "line_start": 74,
+          "line_end": 84,
+          "quote": "마스트: 당연한 거 아니요! 보물이 있다면 당연히 정당하게 나눠야 하지 않겠수!\n마스트: 우린 동료니까!\n프림: !!!\n프림: 동료. 그런 것임?\n프림: 어느 카페랑. 너무. 다름.\n프림: 많이. 감동.\n프림: 나. 열심히. 함.\n마스트: 하하! 열심히 해준다니 좋수다!\n마스트: 그럼 다음 동료를 찾아가 봅시다!\n프림: 굿.\n프림과 마스트는 어느새 어깨동무를 하며 앞으로 나아갔다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__017",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_프림", "name": "프림", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__100__016"],
+      "order_basis": "script",
+      "memo_ids": ["golden_ship_12__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 자신을 믿고 지상을 모험해 준 동료(프림 등)를 위해서라도 반드시 자기 손으로 보물을 찾아내겠다고 다짐한다 / 선후·근거: 같은 이야기의 선형 진행에서 03장면의 동료 성립 뒤 12장면에서 동료를 위한 다짐이 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "golden_ship_12",
+          "line_start": 34,
+          "line_end": 35,
+          "quote": "마스트: 나를 믿고 지상을 모험해 준 내 동료들을 위해서라도.\n마스트: 반드시 내 손으로 보물을 찾아내고 말 거요."
+        },
+        {
+          "scene_id": "golden_ship_12",
+          "line_start": 49,
+          "line_end": 51,
+          "quote": "프림: 보물. 있음.\n프림: 반드시. 있음.\n마스트: 프림 양반···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__018",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "term", "term_key": "A2__095#E10", "name": "어드마이어 호", "entity_type": "item" }],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["golden_ship_06__rln_002", "train_station_05__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 매일 어드마이어 호를 쓸고 닦아 관리하며 지상에 나가게 되면 조타수 역할을 맡아야 한다고 밝힌다 / 선후·근거: golden_ship_06과 train_station_05에서 출항 전 어드마이어 호의 관리·조타수 담당 상태를 같은 화자가 일관되게 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "golden_ship_06",
+          "line_start": 120,
+          "line_end": 122,
+          "quote": "마스트: 언젠가 어드마이어 호가 지상에 나가게 되면,\n마스트: 조타수 역할을 해야 하지 않수.\n마스트: 그때를 대비해서 전부 외워두고 있었수다."
+        },
+        {
+          "scene_id": "train_station_05",
+          "line_start": 83,
+          "line_end": 85,
+          "quote": "마스트: 매일매일 어드마이어 호를 쓸고 닦는 우리의 일에도\n마스트: 뭔가 의미가 있지 않을까···.\n마스트: 하는 생각이 문득 스쳐갔수다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__019",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["golden_ship_06__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 앵커와 헬름이 언젠가 어드마이어와 함께 나가기 위해 매일같이 함께 훈련해 왔다고 말한다 / 선후·근거: 제3자인 마스트가 발화 시점 이전의 합동 훈련을 언급한 기록으로 성립 시점을 특정할 수 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "golden_ship_06",
+          "line_start": 58,
+          "line_end": 59,
+          "quote": "마스트: 그리고 언젠가 어드마이어와 함께 나가기 위해,\n마스트: 헬름 양반이랑 매일같이 훈련하지 않았수."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__020",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["sea_you_again_05__rln_002", "sea_you_again_06__rln_002", "sea_you_again_07__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 혼자 바다 임무에 나온 헬름이 앵커와 함께 바다로 나오고 싶었다며 그리워하고 다음 임무에는 앵커와 함께 나오겠다고 다짐한다 / 선후·근거: sea_you_again 05·06·07장면에서 앵커 합류 전 같은 동행 소망과 그리움이 거듭 나타난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sea_you_again_05",
+          "line_start": 23,
+          "line_end": 28,
+          "quote": "  [OPTION TEXT=\"마스트랑 앵커 때문에 그래?\"]\n  [OPTION_END]\n[CHOICE_END]\n헬름: 응.\n헬름: 셋이 함께 바다로 나오고 싶었거든.\n헬름: 물론 어드마이어 호도 함께."
+        },
+        {
+          "scene_id": "sea_you_again_06",
+          "line_start": 29,
+          "line_end": 32,
+          "quote": "헬름: [여기서 작은 실마리라도 찾아내야 한다.]\n헬름: [그래야 다음 임무가 있을 테니까.]\n헬름: [그때야말로 마스트, 앵커, 그리고···.]\n헬름: [어드마이어 호도 함께 나올 수 있을 테니까.]"
+        },
+        {
+          "scene_id": "sea_you_again_07",
+          "line_start": 115,
+          "line_end": 116,
+          "quote": "헬름: 와중에 다들 즐거워 보이고.\n헬름: 마스트랑 앵커가 있었으면 같이 즐거워했을 텐데 싶고···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__021",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__100__020"],
+      "order_basis": "script",
+      "memo_ids": ["sea_you_again_25__rln_002", "sea_you_again_26__rln_007"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 바다로 합류한 앵커를 보며 헬름이 포기하지 않고 와준 앵커를 실망시키지 않겠다고 다짐하고 광활한 바다 위에서 함께 있을 수 있어 다행이라며 반긴다 / 선후·근거: 같은 이야기의 선형 진행에서 05~07장면의 동행 소망 뒤 25~26장면에서 바다 위 합류가 이뤄지며 유대가 깊어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sea_you_again_25",
+          "line_start": 34,
+          "line_end": 36,
+          "quote": "헬름: [모두가 끊임없이 나를 끌어주었는데.]\n헬름: [마스트와 앵커도 포기하지 않고 여기까지 와줬는데···!]\n헬름: [더 이상 실망시키면 안 돼.]"
+        },
+        {
+          "scene_id": "sea_you_again_26",
+          "line_start": 98,
+          "line_end": 100,
+          "quote": "헬름: ···어서 와.\n헬름: [이 광활한 바다 위에.]\n헬름: [너희와 함께 있을 수 있어서 다행이야.]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__022",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["sea_you_again_26__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 위험한 돌진 명령을 미안해하는 헬름에게 앵커가 걱정하지 말라며 헬름을 믿는다고 말한다 / 선후·근거: 다른 이야기들의 앵커→헬름 기록과 작중 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sea_you_again_26",
+          "line_start": 10,
+          "line_end": 14,
+          "quote": "헬름: ···위험한 명령을 내려서 미안해.\n마스트: 헬름 양반이 우리 다 죽이려고 그런 명령을 내렸겠수?\n마스트: 괜히 그런 말 하면 섭하지!\n앵커: 걱정 마, 우린 헬름을 믿어.\n헬름: 응."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__023",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["helm_01__rln_007"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 앵커가 헬름에게 같은 스쿼드이니 친구가 아니냐고 묻는다 / 선후·근거: helm_01 문답에서 앵커가 먼저 친구 관계를 주장한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_01",
+          "line_start": 139,
+          "line_end": 139,
+          "quote": "앵커: 그런데 우리는 같은 스쿼드잖아. 친구 아냐?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__024",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": ["D1__100__023"],
+      "order_basis": "script",
+      "memo_ids": ["helm_01__rln_007"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 군인은 상관의 명령에 절대복종해야 한다며 자신은 상관이고 앵커는 부하라고 선을 긋는다 / 선후·근거: 같은 장면(helm_01) 직전 줄에서 친구 아니냐고 한 앵커의 주장을 곧바로 부정한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_01",
+          "line_start": 138,
+          "line_end": 141,
+          "quote": "헬름: 우리는 군인이야. 군인은 상관의 명령에 절대복종해야 해.\n앵커: 그런데 우리는 같은 스쿼드잖아. 친구 아냐?\n헬름: ··· ···.\n헬름: 나는 상관이고, 너희는 부하야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__025",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["helm_01__rln_007"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 너무하다며 불만을 표한 앵커가 상관·부하라며 선을 긋는 말을 듣고 헬름에게 뭔가를 집어던진 뒤 등을 돌려 뛰어간다 / 선후·근거: helm_01 지문에서 다툼 행위가 직접 확인되며 다른 갈등 기록과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_01",
+          "line_start": 137,
+          "line_end": 137,
+          "quote": "앵커: 헬름. 너무해."
+        },
+        {
+          "scene_id": "helm_01",
+          "line_start": 142,
+          "line_end": 147,
+          "quote": "앵커: ···그렇구나.\n앵커는 품을 뒤적거렸다.\n그리고 뭔가를 헬름에게 집어던졌다!\n철퍽!\n헬름: !!\n앵커는 등을 돌려 뛰어갔다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__026",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["helm_02__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 과거에 앵커에게 배를 타고 바다를 가로지르며 해양 생물들을 직접 보고 만질 수 있게 해주겠다고 약속했다고 회고한다 / 선후·근거: 발화 장면 이전에 있었던 약속의 성립 시점을 특정할 수 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_02",
+          "line_start": 22,
+          "line_end": 24,
+          "quote": "헬름: 약속했어.\n헬름: 배를 타고 바다를 마음껏 가로지르고.\n헬름: 온갖 해양 생물들을 직접 보고 만질 수 있게 해주겠다고."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__027",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["helm_02__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 앵커와의 약속을 지키기 전까지는 다른 스쿼드로 가지 않고 전과 없는 스쿼드라는 말도 참을 수 있다고 현재의 의지를 밝힌다 / 선후·근거: helm_02 현재 시점에서 앵커를 위하는 헬름의 다짐이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_02",
+          "line_start": 21,
+          "line_end": 25,
+          "quote": "헬름: ···그건 선택지가 아냐.\n헬름: 약속했어.\n헬름: 배를 타고 바다를 마음껏 가로지르고.\n헬름: 온갖 해양 생물들을 직접 보고 만질 수 있게 해주겠다고.\n헬름: 그 약속을 지키기 전까지 전과 없는 스쿼드, 돈 잡아먹는 스쿼드라는 말 정도는 참을 수 있어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__028",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__100__027"],
+      "order_basis": "script",
+      "memo_ids": ["helm_04__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 선내 폭발 위기에서 헬름이 당황한 앵커에게 계속 훈련해 왔으니 할 수 있다며 믿는다고 격려한다 / 선후·근거: 같은 이야기의 선형 진행에서 helm_02의 다짐 뒤 helm_04에서 앵커에게 직접 신뢰를 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_04",
+          "line_start": 54,
+          "line_end": 59,
+          "quote": "헬름: 둘. 명심해.\n헬름: 훈련대로 하면 돼.\n헬름: 계속 해왔잖아. 할 수 있어.\n앵커: ··· ···.\n마스트: ··· ···.\n헬름: 믿을게. 할 수 있지?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__029",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["helm_aquamarine_00__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 피서지에서 돌아가 해야 할 업무를 조금이라도 미리 쳐놓으면 앵커도 훨씬 편해질 것이라고 배려한다 / 선후·근거: helm_aquamarine_00 선택지 한 갈래에만 나오는 진술이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_aquamarine_00",
+          "line_start": 16,
+          "line_end": 18,
+          "quote": "    헬름: 여기 있는 동안 돌아가서 해야 할 업무들은 쌓이고 있고.\n    헬름: 그걸 조금이라도 여기서 쳐놓을 수 있다면,\n    헬름: 난 물론이고 마스트나 앵커도 훨씬 편해질 테니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__030",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "bidirectional": true,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["helm_aquamarine_00__rln_006"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 선상 파티 준비나 다른 임무 때 앵커와 항상 다투었으며 스쿼드의 자랑스러움을 알리고 싶어 늘 닥달하고 있다고 털어놓는다 / 선후·근거: 다른 이야기 기록들과 작중 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_aquamarine_00",
+          "line_start": 190,
+          "line_end": 196,
+          "quote": "헬름: 선상 파티를 준비할 때나, 다른 임무를 맡았을 때나.\n헬름: 그 둘과 난 항상 다투고 있었거든.\n헬름: 난 좀 더 잘하고 싶고.\n헬름: 우리 스쿼드가 이만큼 자랑스럽다는 걸 모두에게 알리고 싶은데.\n헬름: 그 둘은 뭐랄까···.\n헬름: 그런 것들에는 딱히 관심이 없는 것 같아서.\n헬름: 정신을 차리고 보면 늘 그들을 닥달하고 있는 거야, 내가."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__031",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["anchor_00__rln_006", "blabla_aegis_002__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 앵커를 자신의 동료이자 그 누가 와도 대체할 수 없는 동료라고 부르며 레이더 교체에도 반대하겠다고 감싼다 / 선후·근거: anchor_00과 blabla_aegis_002에서 헬름이 같은 동료 인식을 일관되게 밝히며 다른 기록과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "anchor_00",
+          "line_start": 122,
+          "line_end": 122,
+          "quote": "헬름: 그럼··· 내 동료를 잘 부탁해."
+        },
+        {
+          "scene_id": "blabla_aegis_002",
+          "line_start": 45,
+          "line_end": 56,
+          "quote": "  [MSG SENDER=\"헬름\"]\n    그렇게 되기 전에 내가 반대할 거야\n  [MSG_END]\n  [MSG SENDER=\"헬름\"]\n    앵커는 레이더이기 이전에\n  [MSG_END]\n  [MSG SENDER=\"헬름\"]\n    우리 이지스 스쿼드의 멤버고\n  [MSG_END]\n  [MSG SENDER=\"헬름\"]\n    그 누가 와도 대체할 수 없는 동료니까\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__032",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_aegis_002__rln_006"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 요즘 하도 혼만 내서 자신들이 마음에 안 들어진 줄 알았던 앵커가 헬름의 동료 발언을 보고 오해를 풀며 감동한다 / 선후·근거: blabla_aegis_002에서 드러난 앵커의 감정 표현이며 다른 이야기들과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_aegis_002",
+          "line_start": 165,
+          "line_end": 176,
+          "quote": "  [MSG SENDER=\"앵커\"]\n    요즘은 하도 혼만 내서\n  [MSG_END]\n  [MSG SENDER=\"앵커\"]\n    우리가 마음에 안 들어진 줄 알았는데\n  [MSG_END]\n  [MSG SENDER=\"앵커\"]\n    그런 것도 아니었구나\n  [MSG_END]\n  [MSG SENDER=\"앵커\"]\n    감동이야\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__033",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["anchor_04__rln_006", "blabla_blueezs_001__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름(푸른 EZS 계정 포함)이 앵커의 리더이자 이지스 스쿼드 함장으로서 여러 부처를 돌며 역할을 다하고 선원의 컨디션을 확인하는 것이 기본 임무라고 밝힌다 / 선후·근거: anchor_04와 blabla_blueezs_001에서 같은 리더·함장 책임 인식을 밝히며 다른 기록과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "anchor_04",
+          "line_start": 181,
+          "line_end": 182,
+          "quote": "헬름: 귀관에게 앵커의 설득을 맡긴 것과 별개로,\n헬름: 나도 앵커의 리더로서 내 역할을 해야 한다고 생각했으니까."
+        },
+        {
+          "scene_id": "blabla_blueezs_001",
+          "line_start": 15,
+          "line_end": 17,
+          "quote": "  [MSG SENDER=\"푸른 EZS\"]\n    헬름이야\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_blueezs_001",
+          "line_start": 126,
+          "line_end": 134,
+          "quote": "  [MSG SENDER=\"푸른 EZS\"]\n    난 이지스 스쿼드의 함장이니까\n  [MSG_END]\n  [MSG SENDER=\"푸른 EZS\"]\n    선원들이 컨디션이 괜찮은지 확인하는 건\n  [MSG_END]\n  [MSG SENDER=\"푸른 EZS\"]\n    아주 기본적인 일인 거지\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__034",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_헬름", "name": "헬름", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_anchor_003__rln_001", "blabla_fatalmaid_001__rln_001", "blabla_goldenship_001__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 앵커가 헬름이 청소를 오늘 내로 끝내라고 지시하고 어드마이어 호 출격 허락 권한을 가지며 말 안 하고 가면 혼이 난다고 말해 상관으로서의 지시·감독을 인정한다 / 선후·근거: 세 메신저 장면에서 앵커가 같은 지휘·감독 관계를 일관되게 말하며 다른 기록과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_anchor_003",
+          "line_start": 80,
+          "line_end": 82,
+          "quote": "  [MSG SENDER=\"앵커\"]\n    헬름이 시켰구나\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_anchor_003",
+          "line_start": 83,
+          "line_end": 94,
+          "quote": "  [MSG SENDER=\"앵커\"]\n    청소하다가 슬쩍 도망 나왔거든\n  [MSG_END]\n  [MSG SENDER=\"앵커\"]\n    내일까지 해도 되는 건데\n  [MSG_END]\n  [MSG SENDER=\"앵커\"]\n    계속 오늘 내로 끝내라고 하잖아\n  [MSG_END]\n  [MSG SENDER=\"앵커\"]\n    그래서 숨어있었어\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_fatalmaid_001",
+          "line_start": 171,
+          "line_end": 182,
+          "quote": "  [MSG SENDER=\"앵커\"]\n    어드마이어 호 출격 준비 됐어\n  [MSG_END]\n  [MSG SENDER=\"프리바티\"]\n    그건 좀 그렇지 않나요?!\n  [MSG_END]\n  [MSG SENDER=\"앵커\"]\n    거짓말이야\n  [MSG_END]\n  [MSG SENDER=\"앵커\"]\n    사실 헬름한테 허락 못받았어\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_goldenship_001",
+          "line_start": 152,
+          "line_end": 160,
+          "quote": "  [MSG SENDER=\"앵커\"]\n    근데 말 안 하고 가면\n  [MSG_END]\n  [MSG SENDER=\"앵커\"]\n    잔소리라고 쓰고\n  [MSG_END]\n  [MSG SENDER=\"앵커\"]\n    혼이 난다고 읽는 걸 듣게 될 거 같은데\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__035",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_차임", "name": "차임", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "org_크라운_왕국", "name": "크라운 왕국", "entity_type": "organization" }],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_차임", "name": "차임", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["golden_ship_09__rln_003", "chime_01__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 차임이 자신을 왕국의 부흥을 위해 크라운을 돕는 신하라고 소개하고 왕국을 '우리 왕국'이라 부르며 크라운 왕국 소속임을 밝힌다 / 선후·근거: golden_ship_09와 chime_01에서 차임이 같은 소속 상태를 말하며 연표 번호가 있는 last_kingdom_22와 선후를 보장할 수 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "golden_ship_09",
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "차임: 나는 왕국의 부흥을 위해 크라운 님을 돕고 있는 신하이니라."
+        },
+        {
+          "scene_id": "chime_01",
+          "line_start": 67,
+          "line_end": 67,
+          "quote": "차임: 모처럼이니 아까 미처 다 얘기하지 못한 우리 왕국 이야기를 더 해주마."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__036",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_차임", "name": "차임", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "org_크라운_왕국", "name": "크라운 왕국", "entity_type": "organization" }],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_크라운", "name": "크라운", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["last_kingdom_22__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 크라운이 차임을 자신의 비서이자 크라운 왕국의 핵심 일원인 '왕국의 두뇌'라고 칭한다 / 선후·근거: last_kingdom_22(연표 540)에서 크라운이 밝힌 진술이며 연표 번호 없는 다른 장면과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "last_kingdom_22",
+          "line_start": 65,
+          "line_end": 65,
+          "quote": "크라운: 차임은 저의 비서이자 왕국의 두뇌."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__037",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["golden_ship_12__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 자신을 믿고 지상을 모험해 준 동료(앵커 등)를 위해서라도 반드시 자기 손으로 보물을 찾아내겠다고 다짐한다 / 선후·근거: golden_ship_12에서 마스트가 현재 동행 중인 동료 앵커를 위해 밝힌 다짐이며 다른 이야기와 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "golden_ship_12",
+          "line_start": 34,
+          "line_end": 35,
+          "quote": "마스트: 나를 믿고 지상을 모험해 준 내 동료들을 위해서라도.\n마스트: 반드시 내 손으로 보물을 찾아내고 말 거요."
+        },
+        {
+          "scene_id": "golden_ship_12",
+          "line_start": 54,
+          "line_end": 60,
+          "quote": "앵커: 마스트.\n앵커: 내 레이더가 반응했어.\n앵커: 저 위에 뭔가가 있어.\n마스트: !!\n앵커: 그거 보물일 거야.\n앵커: 그렇게 믿어.\n마스트: 앵커 양반까지···!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__038",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_앵커", "name": "앵커", "entity_type": "character" }],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["anchor_innocentmaid_04__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 앵커의 행동을 손바닥 보듯 안다며 자신과 앵커를 '가족끼리'라고 부를 만큼 각별한 유대를 드러낸다 / 선후·근거: anchor_innocentmaid_04에서 마스트가 밝힌 친밀감이며 다른 이야기와 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "anchor_innocentmaid_04",
+          "line_start": 145,
+          "line_end": 151,
+          "quote": "마스트: 헹. 앵커 양반이 날고 기어봐야 전부 내 손바닥 위인 거요.\n마스트: 보나 마나 그 해양 생물들하고 같이 놀자고··· 그래. 저기들 있구만.\n[CHOICE_START]\n  [OPTION TEXT=\"···대단한데.\"]\n  [OPTION_END]\n[CHOICE_END]\n마스트: 가족끼리 당연한 거지, 그게 뭐 대단하겠수?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__039",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["golden_ship_12__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 자신을 믿고 지상을 모험해 준 동료(선장 양반인 지휘관 등)를 위해서라도 반드시 자기 손으로 보물을 찾아내겠다고 다짐한다 / 선후·근거: golden_ship_12에서 마스트가 밝힌 다짐이며 다른 이야기들과 작중 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "golden_ship_12",
+          "line_start": 34,
+          "line_end": 35,
+          "quote": "마스트: 나를 믿고 지상을 모험해 준 내 동료들을 위해서라도.\n마스트: 반드시 내 손으로 보물을 찾아내고 말 거요."
+        },
+        {
+          "scene_id": "golden_ship_12",
+          "line_start": 40,
+          "line_end": 48,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"믿어.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"마스트는 반드시 보물을 찾을 수 있을 거야.\"]\n  [OPTION_END]\n[CHOICE_END]\n마스트: ···선장 양반."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__040",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["romantic_valentine_04__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 공장까지 다녀오기로 한 지휘관을 보며 마스트가 참 주인장답고 대단한 사람이라고 호감을 표하며 동행을 자처한다 / 선후·근거: romantic_valentine_04에서 주인장(지휘관)에 대한 호감과 신뢰가 먼저 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "romantic_valentine_04",
+          "line_start": 212,
+          "line_end": 219,
+          "quote": "마스트: 참. 주인장은 대단한 사람이요.\n[CHOICE_START]\n  [OPTION TEXT=\"응?\"]\n  [OPTION_END]\n[CHOICE_END]\n마스트: 별거 아뇨.\n마스트: 그냥··· 참 주인장답다고 생각했수다.\n마스트: 바로 출발할 거요? 내가 같이 가겠수."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__041",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__100__040"],
+      "order_basis": "script",
+      "memo_ids": ["romantic_valentine_09__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 상황극 속 '주인공'과 실제 '주인장'(지휘관)을 구분하며 마스트가 주인장은 이런 걸로 자신을 싫어하지 않을 것이라 믿는다고 말한다 / 선후·근거: 같은 이야기(romantic_valentine)의 선형 진행에서 04장면 뒤 09장면으로 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "romantic_valentine_09",
+          "line_start": 86,
+          "line_end": 88,
+          "quote": "마스트: 주인공은 싫어해도···.\n마스트: ···주, 주인장은 이런 걸로 싫어하지는 않을 거요.\n마스트: 그렇지 않수···?"
+        },
+        {
+          "scene_id": "romantic_valentine_09",
+          "line_start": 100,
+          "line_end": 100,
+          "quote": "마스트: 역시 주인장이요! 믿고 있었수다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__042",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["mast_romanticmaid_03__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 쇼핑몰에 둘이 온 마스트가 오늘 일정은 데이트이며 훌륭한 로망이라고 말한다 / 선후·근거: mast_romanticmaid 이야기 안에서 뒤에 이어지는 04장면 고백의 앞선 단계다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mast_romanticmaid_03",
+          "line_start": 53,
+          "line_end": 55,
+          "quote": "마스트: 그럴리가 없지 않수. 모처럼 둘이 이런데에 왔는데!\n마스트: 오늘은 데이트요, 데이트.\n마스트: 이것도 훌륭한 로망 아니요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__043",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__100__041", "D1__100__042"],
+      "order_basis": "script",
+      "memo_ids": ["mast_romanticmaid_04__rln_001", "mast_romanticmaid_04__rln_002", "mast_romanticmaid_04__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 주인장(지휘관)과 함께 시간을 보내는 것도 자신의 로망이라고 고백하고 오늘만큼은 주인장만의 메이드가 되어 간질간질하고 개인적인 로망을 자신이 이루어 주고 싶다고 마음을 내비친다 / 선후·근거: 대사에서 '요전번 밸런타인'을 언급하므로 romantic_valentine_09보다 뒤이고 같은 이야기의 mast_romanticmaid_03 바로 다음 장면이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mast_romanticmaid_04",
+          "line_start": 32,
+          "line_end": 33,
+          "quote": "마스트: 피, 핑계라기 보다는 그···.\n마스트: 그냥 주, 주인장이랑 같이 시간을 보내는 것도, 내 로망이니까 말요···."
+        },
+        {
+          "scene_id": "mast_romanticmaid_04",
+          "line_start": 68,
+          "line_end": 73,
+          "quote": "마스트: 요전번 밸런타인도 그렇고, 요번도 그렇고.\n마스트: 주인장은 내 로망만 이루어줬지 않수?\n마스트: 그러니까 오늘은 내가···.\n마스트는 약간 어색하지만, 충분히 우아한 동작으로 고개를 숙였다.\n마스트: 메이드를 정~말 좋아하는 주인장의 로망을 이루어 주겠수다.\n마스트: 오늘만큼은··· 주인장만의 메이드 마스트요."
+        },
+        {
+          "scene_id": "mast_romanticmaid_04",
+          "line_start": 189,
+          "line_end": 193,
+          "quote": "마스트: 그, 왜. 내가 기대한 건 좀 더 간질간질하고 개인적인···.\n마스트: 구체적으로는 내가 이루어줄 수 있는 그런 거 있지 않수.\n마스트: 조, 좀 더 구체적으로는 아까 얘기했던 거랑··· 그, 비슷한 걸로···.\n마스트: ··· ···.\n마스트: 무슨 말인지··· 알겠수···?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__044",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["seedy_club_06__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 주인장(지휘관)이 당연히 메이드를 좋아하며 매일매일 자신에게 정말 좋다고 노래를 부른다고 주장한다 / 선후·근거: 지휘관→마스트 방향에 대한 마스트의 일방 주장으로 다른 이야기들과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "seedy_club_06",
+          "line_start": 87,
+          "line_end": 89,
+          "quote": "마스트: 헹. 쓸데없는 걸 물어보는구만, 신 양반.\n마스트: 주인장은 당연히 메이드요.\n마스트: 매일매일 나한테 정말 좋다고 노래를 부르는 거 알고 있수?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__045",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["mast_00__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 해적이 아니라며 오디션에 빠지려는 지휘관에게 마스트가 선장 양반도 해적이라며 같은 해적 동료라고 주장한다 / 선후·근거: mast_00에서 지휘관을 해적 동료로 지목하는 주장이 처음 나온다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mast_00",
+          "line_start": 151,
+          "line_end": 152,
+          "quote": "마스트: 무슨 그런 섭한 말을!\n마스트: 선장 양반도 해적 아니요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__046",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__100__045"],
+      "order_basis": "script",
+      "memo_ids": ["mast_03__rln_002", "mast_04__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 자신들과 선장 양반(지휘관)을 '캡틴 커맨더의 빌어먹을 해적단'이라 부르며 함께해야 완성되는 해적단 동료로 여긴다 / 선후·근거: 같은 이야기의 선형 진행에서 mast_00의 해적 주장 뒤 mast_03·04에서 해적단 유대가 깊어져 반복된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mast_03",
+          "line_start": 245,
+          "line_end": 246,
+          "quote": "마스트: 촬영장에서 바다를 본 거짓말쟁이로 놀림 당해도 괜찮수다!\n마스트: 우리는 해적~ 캡틴 커맨더의 빌어먹을 해적단이니까!"
+        },
+        {
+          "scene_id": "mast_04",
+          "line_start": 93,
+          "line_end": 95,
+          "quote": "마스트: 선장 양반도 함께해야지!\n마스트: 마스트와 모건, 그리고 선장 양반이 있어야.\n마스트: 캡틴 커맨더의 빌어먹을 해적단이 완성되는 것 아니겠수!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__047",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["mast_01__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 자신에게는 선장 양반(지휘관)이 꼭 필요하다며 다시 한번 로망에 도전하러 같이 가자고 의지한다 / 선후·근거: mast_01에서 지휘관에 대한 마스트의 의지가 먼저 드러난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mast_01",
+          "line_start": 109,
+          "line_end": 111,
+          "quote": "마스트: 선장 양반.\n마스트: 내게는 선장 양반이 꼭 필요한 것 같수다.\n마스트: 다시 한번 로망에 도전하러 가지 않겠수?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__048",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "mast_04",
+            "line_start": 24,
+            "line_end": 26,
+            "quote": "이 익숙한 소리들을 다시 듣게 된 건.\n전초 기지의 수영장에서 해적의 노래를 부르고 난 후,\n그녀가 조심스레 부탁해 왔기 때문이었다."
+          }
+        ]
+      },
+      "progression": "continues",
+      "prev_link_ids": ["D1__100__047"],
+      "order_basis": "script",
+      "memo_ids": ["mast_04__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 전초기지 수영장에서 해적의 노래를 부른 뒤 마스트가 혼자서는 조금 무섭지만 선장 양반(지휘관)과 함께라면 영화를 다시 볼 수 있을 것 같다며 의지한다 / 선후·근거: mast_04 회상 도입 지문이 전초기지 수영장에서 해적의 노래를 부르고 난 후(mast_03 뒤)임을 명시하므로 mast_01보다 뒤다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mast_04",
+          "line_start": 24,
+          "line_end": 26,
+          "quote": "이 익숙한 소리들을 다시 듣게 된 건.\n전초 기지의 수영장에서 해적의 노래를 부르고 난 후,\n그녀가 조심스레 부탁해 왔기 때문이었다."
+        },
+        {
+          "scene_id": "mast_04",
+          "line_start": 35,
+          "line_end": 37,
+          "quote": "마스트: 꼭 확인해 보고 싶은 게 있수다.\n마스트: 혼자서는 조금 무섭지만,\n마스트: 선장 양반과 함께라면 볼 수 있을 거 같수."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__049",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["mast_romanticmaid_00__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 마스트의 3일 근신 처분을 내리며 지휘관을 지정 보호자로 인정해 외출 동행과 감독을 맡기고 지휘관이 이를 받아들인다 / 선후·근거: mast_romanticmaid_00에서 근신 기간 임시 보호자·감독 역할이 성립하며 다른 지휘 기록과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mast_romanticmaid_00",
+          "line_start": 87,
+          "line_end": 89,
+          "quote": "헬름: 마스트. 잠깐 자리를 비켜줄래?\n헬름: 보호자인 귀관에게 전달하는 게 좋겠어.\n마스트: ···뭐. 알겠수다."
+        },
+        {
+          "scene_id": "mast_romanticmaid_00",
+          "line_start": 100,
+          "line_end": 108,
+          "quote": "헬름: 오늘부터 3일 근신.\n헬름: 숙소를 제외한 외출은 일절 금지. 당연히 업무에서도 배제야.\n헬름: ···단. 지정한 보호자와 동행한다면 외출 가능해.\n그렇게 말하고 헬름은 입을 다물었다.\n[CHOICE_START]\n  [OPTION TEXT=\"고마워.\"]\n  [OPTION_END]\n[CHOICE_END]\n헬름: ···앞으로 3일 동안, 마스트의 옆에 꼭 붙어 있어 줘."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__050",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_mast_001__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 지휘관을 선장 양반이라 부르며 자신을 선장 양반의 믿음직한 키잡이로 소개한다 / 선후·근거: blabla_mast_001 첫인사에서 마스트가 밝힌 선장·키잡이 관계 주장이며 다른 이야기와 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_mast_001",
+          "line_start": 18,
+          "line_end": 20,
+          "quote": "  [MSG SENDER=\"마스트\"]\n    나 선장 양반의 믿음직한 키잡이 마스트요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__051",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_mast_001__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 앞으로 역사에 남을 해적이 될 자신의 보스인 지휘관은 선장 양반이라고 불려야 마땅하다고 말한다 / 선후·근거: blabla_mast_001 선택지 한 갈래에만 나오는 진술이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_mast_001",
+          "line_start": 41,
+          "line_end": 49,
+          "quote": "        [MSG SENDER=\"마스트\"]\n          난 앞으로 역사에 남을 해적이 될 사람이니\n        [MSG_END]\n        [MSG SENDER=\"마스트\"]\n          그 해적의 보스 되는 사람은\n        [MSG_END]\n        [MSG SENDER=\"마스트\"]\n          선장 양반이라고 불려야 마땅하지 않겠수?\n        [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__052",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_mast_001__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 자신의 말을 낭만적이라 해 준 지휘관에게 마스트가 역시 선장 양반과 통하는 데가 있다며 호감을 표한다 / 선후·근거: blabla_mast_001 선택지 한 갈래에만 나오는 진술이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_mast_001",
+          "line_start": 118,
+          "line_end": 123,
+          "quote": "        [MSG SENDER=\"마스트\"]\n          그렇지!\n        [MSG_END]\n        [MSG SENDER=\"마스트\"]\n          역시 선장 양반이랑 난 통하는 데가 있구만\n        [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__053",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_mast_001__rln_005"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 앞으로 항로에 어떤 시련이 있더라도 함께 잘 헤쳐나가 보자고 청하고 지휘관이 잘 부탁한다고 화답해 협력 다짐이 성립한다 / 선후·근거: blabla_mast_001에서 상호 수락으로 성립하며 다른 이야기와 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_mast_001",
+          "line_start": 142,
+          "line_end": 150,
+          "quote": "  [MSG SENDER=\"마스트\"]\n    그러니까 선장 양반\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    앞으로 우리 항로에 그 어떤 시련이 있더라도\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    함께 잘 헤쳐나가 봅시다!\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_mast_001",
+          "line_start": 151,
+          "line_end": 156,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    나도 잘 부탁해\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    Aye Aye Sir!\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__054",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_mast_002__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 해적 영화를 개봉할 때마다 보러 간다는 지휘관에게 마스트가 자신과 이렇게까지 잘 맞아도 되느냐며 친밀감을 드러낸다 / 선후·근거: blabla_mast_002 선택지 한 갈래에만 나오는 진술이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_mast_002",
+          "line_start": 50,
+          "line_end": 61,
+          "quote": "        [MSG SENDER=\"마스트\"]\n          와\n        [MSG_END]\n        [MSG SENDER=\"마스트\"]\n          선장 양반!\n        [MSG_END]\n        [MSG SENDER=\"마스트\"]\n          아무리 그래도 그렇지\n        [MSG_END]\n        [MSG SENDER=\"마스트\"]\n          이렇게까지 나랑 잘 맞아도 되는 거요??\n        [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__055",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_mast_004__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 노출이 고민되던 해적 메이드 옷차림을 좋다고 해 주는 주인장(지휘관)의 말에 무척 기쁘다며 호감을 드러낸다 / 선후·근거: blabla_mast 개인 메신저 이야기에서 주인장 호칭 구간의 첫 호감 표현이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_mast_004",
+          "line_start": 112,
+          "line_end": 120,
+          "quote": "  [MSG SENDER=\"마스트\"]\n    주인장이 그런 말을 해버리면 내가\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    난 좋은데\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    얼마나 기쁘겠수\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__056",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__100__055"],
+      "order_basis": "script",
+      "memo_ids": ["blabla_mast_005__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 원래 좋아하는 사람은 평소에도 갑자기도 계속 보고 싶은 것이라며 주인장(지휘관)에게 호감을 고백하고 보고 싶어 한다 / 선후·근거: 같은 개인 메신저 이야기의 선형 진행에서 004장면 뒤 005장면으로 애정이 깊어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_mast_005",
+          "line_start": 39,
+          "line_end": 50,
+          "quote": "  [MSG SENDER=\"마스트\"]\n    원래 좋아하는 사람은\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    평소에도 보고싶고\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    갑자기도 보고싶고\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    그냥 계속 보고싶은 거요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__057",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__100__056"],
+      "order_basis": "script",
+      "memo_ids": ["blabla_mast_006__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 지휘관에게 뽀뽀 정도는 해줄 수도 있다며 적극적인 애정을 표현한다 / 선후·근거: 같은 개인 메신저 이야기의 선형 진행에서 005장면 뒤 006장면으로 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_mast_006",
+          "line_start": 115,
+          "line_end": 126,
+          "quote": "  [MSG SENDER=\"마스트\"]\n    음\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    그 뭐\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    뽀뽀정도는\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    해줄수도 있수다\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__058",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_mast_005__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 마스트에게 자신도 좋아한다고 호감을 밝힌다 / 선후·근거: blabla_mast_005 선택지 한 갈래에만 나오는 진술이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_mast_005",
+          "line_start": 53,
+          "line_end": 53,
+          "quote": "      [OPTION TEXT=\"나도 좋아해\"]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__059",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_mast_005__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 마스트에게 자신도 보고 싶다고 호감을 표한다 / 선후·근거: blabla_mast_005 선택지의 다른 배타 갈래에 나오는 진술이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_mast_005",
+          "line_start": 88,
+          "line_end": 88,
+          "quote": "      [OPTION TEXT=\"나도 보고 싶어\"]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__060",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_mast_006__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 이제 주인장(지휘관)을 볼 만큼 봤는데 뽀뽀 정도로는 부족하다며 더 깊은 애정을 내비친다 / 선후·근거: blabla_mast_006 선택지 한 갈래에만 나오는 진술이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_mast_006",
+          "line_start": 139,
+          "line_end": 153,
+          "quote": "        [MSG SENDER=\"마스트\"]\n          뽀뽀정도로\n        [MSG_END]\n        [MSG SENDER=\"마스트\"]\n          주인장은 괜찮수?\n        [MSG_END]\n        [MSG SENDER=\"마스트\"]\n          나도 이제 주인장을 볼만큼 봤는데\n        [MSG_END]\n        [MSG SENDER=\"마스트\"]\n          그정도로는 그\n        [MSG_END]\n        [MSG SENDER=\"마스트\"]\n          부족하다고 해야되나\n        [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__061",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_aegis_006__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 단체 대화방에서 앵커에 이어 마스트가 자신도 주인님(지휘관)을 많이 좋아하고 있다고 말한다 / 선후·근거: blabla_aegis_006 단체 메신저 대화로 다른 이야기들과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_aegis_006",
+          "line_start": 9,
+          "line_end": 11,
+          "quote": "  [MSG SENDER=\"마스트\"]\n    나도 많이 좋아하고 있수다\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__100__062",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "target": [{ "ref": "entity", "entity_id": "char_마스트", "name": "마스트", "entity_type": "character" }],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [{ "ref": "entity", "entity_id": "char_지휘관", "name": "지휘관", "entity_type": "character" }],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_romanticvalentine_004__rln_002"],
+      "confidence": "가능성",
+      "rationale": "상태: 술에 취한 지휘관이 마스트가 참여 중인 단체 대화방에서 다들 사랑한다는 뜻의 오타 섞인 말을 남긴다 / 선후·근거: 취중 단체 발화에서 개별 호의를 추론해야 하며 다른 기록과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_romanticvalentine_004",
+          "line_start": 42,
+          "line_end": 44,
+          "quote": "  [MSG SENDER=\"신\"]\n    주인님도 취한 것 같은데 XOXOXO\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_romanticvalentine_004",
+          "line_start": 81,
+          "line_end": 83,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    닫르 ㅏㅅ랑해\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [],
+  "merge_suggestions": []
+}

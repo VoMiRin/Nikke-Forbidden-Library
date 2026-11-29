@@ -1,0 +1,2890 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__086",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U002",
+      "memo_ids": [
+        "어떤소녀의그림일기_03__rln_001"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "entity",
+        "entity_id": "char_지휘관",
+        "name": "지휘관",
+        "entity_type": "character"
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "char_나유타",
+        "name": "나유타",
+        "entity_type": "character"
+      },
+      "confidence": "가능성",
+      "rationale": "일기에서 '아저씨 친구'는 하얀 머리의 사람('하얀색이어따')으로 묘사되며, 흰색 긴 머리의 나유타가 화합공(랩칠리언)의 요청으로 어린 시절 피노키오의 상태를 확인하며 먼저 친구로 지냈고 지휘관 일행은 성장한 피노키오와 main_40_03에서 처음 만났다.",
+      "supporting_evidence": [
+        {
+          "scene_id": "어떤소녀의그림일기_03",
+          "line_start": 2,
+          "line_end": 9,
+          "quote": "(삐뚤빼뚤 하얀 머리의 사람과 회색 누군가의 모습이 그려져 있다)\n\n오늘이 일기\n\n아저씨랑 놀았따\n아저씨 친구 와따\n하얀색이어따\n처음 봐따 신기해따"
+        },
+        {
+          "scene_id": "main_39_05",
+          "line_start": 135,
+          "line_end": 137,
+          "quote": "라플라스: 오오! 눈을 감고 있군! 흰색이군! 머리가 길군!\n라플라스: ··· ···!\n라플라스: 니케로군!"
+        },
+        {
+          "scene_id": "main_40_03",
+          "line_start": 38,
+          "line_end": 44,
+          "quote": "랩칠리언의 집 문이 거칠게 열렸다.\n그리고 집 안에서 누군가가 우리에게 달려오기 시작했다.\n피노키오: 친구야!\n나유타: 천천히 오시오. 또 넘어지겠소.\n피노키오: 명상은 잘 끝났니? 오늘은 빨리 돌아왔구나!\n나유타: 하하. 일이 있어 빨리 돌아왔소.\n피노키오: 응? 이 친구들은 누구니?"
+        },
+        {
+          "scene_id": "main_40_03",
+          "line_start": 110,
+          "line_end": 115,
+          "quote": "나유타: 화합공이 소인에게 도움을 요청하여 첫 만남을 가졌다고 하지 않았소.\n나유타: 그때 요청한 도움이 피노키오 소저의 상태를 확인해달라는 것이었소.\n나유타: 백거경도 놀라웠으나, 피노키오 소저는 더욱 놀라웠소.\n나유타: 일단 피노키오 소저는 니케로 추정되오.\n맥스웰: 추정된다니, 그게 무슨 말이야?\n나유타: 처음에 피노키오 소저를 봤을 때는, 이 정도 크기였소."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__086__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_aquamarine_04__rln_001",
+        "anchor_00__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 자신이 헬름의 상관이자 리더로서 헬름의 컨디션 관리와 현안 해결에 책임이 있다고 거듭 밝힌다 / 선후·근거: 두 개인 에피소드 모두 연표 번호가 없어 선후를 정하지 않고 같은 상관 책임 진술로 함께 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line_start": 113,
+          "line_end": 120,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"···헬름, 나는 네 상관이야.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"내 일 중에 가장 중요한 건, 네 컨디션을 신경쓰고 관리하는 일이고.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "anchor_00",
+          "line_start": 99,
+          "line_end": 106,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"앵커의 리더가 헬름이라면, 헬름의 리더는 나잖아.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"그러니까 이 일은 내 책임이기도 해.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__002",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_aquamarine_04__rln_003",
+        "anchor_00__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 지휘관을 자신의 상관으로 인정하며 지휘관의 휘하에 있다고 말한다 / 선후·근거: 연표 번호가 없는 두 에피소드에서 같은 상하 관계 인식을 반복하므로 한 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line_start": 208,
+          "line_end": 210,
+          "quote": "헬름: 그리고 사실··· 절대 알고 싶지도 않고.\n헬름: 귀관은 인간이니까. 더구나 내 상관이니까.\n헬름: 그래서 최대한 눈 돌리고, 피해 왔는데··· 그런데···!"
+        },
+        {
+          "scene_id": "anchor_00",
+          "line_start": 108,
+          "line_end": 110,
+          "quote": "헬름: ···그래.\n헬름: 의지하게 해주는 거구나.\n헬름: 누군가의 휘하에 있다는 사실이, 이렇게 믿음직했던 적이 또 없던 것 같네."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__003",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sea_you_again_23__rln_001",
+        "sea_you_again_24__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 무슨 일이 있어도 지휘관을 지키고 몸이 무거워도 지휘관만큼은 살려야 한다고 거듭 다짐한다 / 선후·근거: sea_you_again 23·24장면에서 같은 보호 의지가 이어지며 다른 이야기와의 선후 근거는 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sea_you_again_23",
+          "line_start": 55,
+          "line_end": 56,
+          "quote": "헬름: 걱정 마.\n헬름: 무슨 일이 있어도 귀관은 지킬 테니까."
+        },
+        {
+          "scene_id": "sea_you_again_24",
+          "line_start": 4,
+          "line_end": 5,
+          "quote": "헬름: [몸이 너무 무겁지만 여기서 가만히 앉아 있을 수는 없다.]\n헬름: [귀관만큼은 살려야만 해.]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__004",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_03__rln_001",
+        "courthouse_03__rln_001",
+        "anchor_00__rln_005",
+        "blabla_helm_004__rln_001",
+        "blabla_helm_006__rln_001",
+        "helm_aquamarine_04__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 지휘관의 현명함과 안목을 높이 평가하며 지휘관이 함께 있으면 마음이 놓이고 도움을 청할 믿음직한 대상이라며 거듭 신뢰하고 의지한다 / 선후·근거: 연표 번호가 없는 여러 에피소드·메신저 장면에서 동일한 신뢰·의지 상태가 되풀이되어 한 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_03",
+          "line_start": 143,
+          "line_end": 144,
+          "quote": "버닝엄: 자, 잠깐만. 내용 확인은 안 해도 되, 되는건가?\n헬름: 예. 저는 그를 믿습니다."
+        },
+        {
+          "scene_id": "courthouse_03",
+          "line_start": 47,
+          "line_end": 48,
+          "quote": "헬름: 곧 약속 시간인데, 혹시 같이 있어 줄 수 있어?\n헬름: ···귀관이 있는 편이 마음이 놓일 것 같아서."
+        },
+        {
+          "scene_id": "anchor_00",
+          "line_start": 108,
+          "line_end": 110,
+          "quote": "헬름: ···그래.\n헬름: 의지하게 해주는 거구나.\n헬름: 누군가의 휘하에 있다는 사실이, 이렇게 믿음직했던 적이 또 없던 것 같네."
+        },
+        {
+          "scene_id": "blabla_helm_004",
+          "line_start": 147,
+          "line_end": 155,
+          "quote": "  [MSG SENDER=\"헬름\"]\n    귀관만 믿을게\n  [MSG_END]\n  [MSG SENDER=\"헬름\"]\n    혹시라도 문제가 생기면 귀관을 추궁할 테니까\n  [MSG_END]\n  [MSG SENDER=\"헬름\"]\n    꼭 잘 살펴봐주고 있어야 해\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_helm_006",
+          "line_start": 33,
+          "line_end": 41,
+          "quote": "  [MSG SENDER=\"헬름\"]\n    그런데 도움을 요청할 사람이 귀관밖에 없었어\n  [MSG_END]\n  [MSG SENDER=\"헬름\"]\n    마스트에게 말하자니 더 신나서 놀릴 것 같고\n  [MSG_END]\n  [MSG SENDER=\"헬름\"]\n    앵커에게 말하는 건 어불성설이고\n  [MSG_END]"
+        },
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line_start": 218,
+          "line_end": 221,
+          "quote": "헬름: 귀관은 현명하잖아.\n헬름: ···전설과 샛별을 이을 지휘관인 데다,\n헬름: 주변을 관찰하는 안목도 뛰어나고.\n헬름: 내게 동료들과 잘 해나갈 수 있는 노하우도 알려 줬잖아."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__005",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_04__rln_004",
+        "anniversary_04__rln_005",
+        "chapter_50_20__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 가치를 증명하는 순간 지휘관이 옆에서 지켜봐 주길 바라고, 특별한 1주년 기념일을 위해 돈을 모아 선물을 준비하며, 전과로 증명해 모금 행사가 필요 없게 된 일이 다 지휘관 덕분이라며 고마움을 전한다 / 선후·근거: 연표 번호가 없는 개인·특별 이야기와 본편 50장(연표 970)에 걸쳐 같은 유대·감사 태도가 나타나 한 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_04",
+          "line_start": 196,
+          "line_end": 198,
+          "quote": "헬름: 그때가 오면, 귀관이 내 옆에 있었으면 해.\n헬름: 내 옆에서 지켜봐 줬으면 해.\n헬름: 내가 약속을 지키고, 우리의 가치를 증명하는 모습을."
+        },
+        {
+          "scene_id": "anniversary_04",
+          "line_start": 45,
+          "line_end": 46,
+          "quote": "헬름: 귀관, 갑작스럽게 이런 정돈되지 않은 상황을 보여주게 된 점 사과할게.\n헬름: 우리는 오늘 지휘관에 취임한 지 1주년이라는 기념일을 맞이한 귀관에게 어울리는 의상을 선물하려 했어."
+        },
+        {
+          "scene_id": "anniversary_04",
+          "line_start": 72,
+          "line_end": 76,
+          "quote": "헬름: ···나도 그동안 조금씩 모은 돈으로 준비한 거야.\n헬름: 새, 생각보다 그렇게 비싼 건 아니야.\n헬름: 부담가지지 않았으면 해, 귀관.\n헬름: 오늘은 귀관에게도, 우리들에게도 특별한 날이니까.\n헬름: 1주년 기념일이잖아."
+        },
+        {
+          "scene_id": "chapter_50_20",
+          "line_start": 21,
+          "line_end": 29,
+          "quote": "헬름: 그래도 이겼어.\n헬름: 3차 지상 탈환전에서 전과를 세운거야.\n마스트: 이제 우리, 언제 짤릴지 걱정 안 해도 되는 거 아뇨?\n앵커: 모금 행사도 안 해도 될 것 같아.\n마스트: 갑판 청소도 안 해도 되고!\n헬름: 맞아. 우린 증명했어. 모금 행사도 이젠 필요 없어. 갑판 청소는 해야 해.\n마스트: 에엑···.\n헬름: 다 귀관 덕분이야.\n헬름: 정말 고마워."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__006",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_aquamarine_00__rln_008"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 부하들에게 오롯이 신뢰받는 지휘관의 리더십 노하우를 전수받고 싶다며 지도를 요청한다 / 선후·근거: helm_aquamarine_00에서 헬름이 제안한 요청으로 수락 성립 기록과 분리해 적는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_aquamarine_00",
+          "line_start": 205,
+          "line_end": 209,
+          "quote": "헬름: 그래서 말인데, 귀관.\n헬름: 혹시 귀관이 날··· 지도해주지 않겠어?\n헬름: 난 리더로서 귀관이 가진 노하우들을 전수받고 싶어.\n헬름: 그래서 나도 마스트와 앵커에게,\n헬름: 귀관이 아니스나 리타에게 그러하듯, 오롯이 신뢰할 수 있는 사람이 되고 싶어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__007",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_aquamarine_00__rln_008",
+        "helm_aquamarine_04__rln_004",
+        "courthouse_03__rln_001",
+        "blabla_helm_004__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름의 리더십 지도 요청과 약속 자리 동석 요청, 수영복에 문제가 생기면 먼저 귀띔해 달라는 부탁을 지휘관이 각각 수락하여 노하우 전수·동석·배려로 돕는 조력 관계가 성립한다 / 선후·근거: 연표 번호가 없는 여러 이야기에서 수락과 실행으로 같은 조력 관계가 성립하고 helm_aquamarine_04에서 노하우 전수를 되짚으므로 한 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_aquamarine_00",
+          "line_start": 205,
+          "line_end": 207,
+          "quote": "헬름: 그래서 말인데, 귀관.\n헬름: 혹시 귀관이 날··· 지도해주지 않겠어?\n헬름: 난 리더로서 귀관이 가진 노하우들을 전수받고 싶어."
+        },
+        {
+          "scene_id": "helm_aquamarine_00",
+          "line_start": 218,
+          "line_end": 224,
+          "quote": "헬름: 괜찮아.\n헬름: 어차피 내가 달라지고 싶어서 부탁하는 거니까.\n헬름: 그 정도는 감수할 각오가 되어 있어.\n[CHOICE_START]\n  [OPTION TEXT=\"음··· 그래.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line_start": 218,
+          "line_end": 221,
+          "quote": "헬름: 귀관은 현명하잖아.\n헬름: ···전설과 샛별을 이을 지휘관인 데다,\n헬름: 주변을 관찰하는 안목도 뛰어나고.\n헬름: 내게 동료들과 잘 해나갈 수 있는 노하우도 알려 줬잖아."
+        },
+        {
+          "scene_id": "courthouse_03",
+          "line_start": 47,
+          "line_end": 56,
+          "quote": "헬름: 곧 약속 시간인데, 혹시 같이 있어 줄 수 있어?\n헬름: ···귀관이 있는 편이 마음이 놓일 것 같아서.\n[CHOICE_START]\n  [OPTION TEXT=\"알았어.\"]\n  [OPTION_END]\n[CHOICE_END]\n헬름: 고마워. 그럼 가자.\n헬름이 부른 두 명의 조력자는···.\n루피: 앗! 오빠도 있잖아??\n바이퍼: 자기가 있을 줄은 몰랐네~"
+        },
+        {
+          "scene_id": "blabla_helm_004",
+          "line_start": 138,
+          "line_end": 146,
+          "quote": "  [MSG SENDER=\"헬름\"]\n    나한테 살짝 귀띔해줬으면 좋겠어···\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    그래 ㅋㅋ 그렇게 할게\n  [MSG_END]\n  [MSG SENDER=\"헬름\"]\n    좋아\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_helm_004",
+          "line_start": 153,
+          "line_end": 158,
+          "quote": "  [MSG SENDER=\"헬름\"]\n    꼭 잘 살펴봐주고 있어야 해\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    접수했어\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__008",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_aquamarine_02__rln_002",
+        "helm_aquamarine_03__rln_002",
+        "helm_aquamarine_03__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 헬름에게 자신이 곁에 있으며 주변 사람들은 여차할 때 헬름을 짊어져 주기 위해 있는 사람들이라 다독이고, 군의 많은 사람 중에서도 헬름은 자신의 사람이라 특별하다고 아끼는 마음을 밝힌다 / 선후·근거: helm_aquamarine 02·03장면에서 이어진 지휘관의 초기 호의·애정 표현이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_aquamarine_02",
+          "line_start": 86,
+          "line_end": 98,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"내가 있잖아.\"]\n  [OPTION_END]\n[CHOICE_END]\n헬름: ···!\n[CHOICE_START]\n  [OPTION TEXT=\"그리고 그 사람들은 네가 짊어진 사람이 아냐.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"오히려 여차할 때 너를 짊어져주기 위해 있는 사람들이지.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "helm_aquamarine_03",
+          "line_start": 199,
+          "line_end": 207,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"군에는 많은 사람들이 있지만, 그 중에서도 넌 특별해.\"]\n  [OPTION_END]\n[CHOICE_END]\n헬름: ···왜?\n[CHOICE_START]\n  [OPTION TEXT=\"헬름, 넌 내 사람이잖아.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__009",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_aquamarine_02__rln_003",
+        "helm_aquamarine_02__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 엉망인 모습을 그대로 받아들여 위로해 주는 지휘관에게 안도하고 바로 옆에서 느껴지는 지휘관의 체온에 기분이 좋다고 호감을 드러낸다 / 선후·근거: helm_aquamarine_02에서 확인되는 초기 친밀·호감 상태다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_aquamarine_02",
+          "line_start": 113,
+          "line_end": 117,
+          "quote": "헬름: 그러고도 이렇게 역으로 귀관에게 위로받고 있는 내 모습도.\n헬름: 무엇 하나 제대로 돌아가고 있는 게 없어.\n헬름: 하지만···.\n헬름: 가끔은 엉망이어도 괜찮을 때가 있나 봐.\n헬름: 그 모습 그대로 받아들여주는 귀관 같은 사람이 있으니까."
+        },
+        {
+          "scene_id": "helm_aquamarine_02",
+          "line_start": 243,
+          "line_end": 247,
+          "quote": "헬름: !!\n헬름: ···편해.\n헬름: 뻣뻣하게 앉아 있는 자세보다 훨씬 더.\n헬름: 하루 종일 이러고 책을 읽어도 좋을 것 같은 느낌이야.\n헬름: 그리고, 바로 옆에서 귀관의 체온이 느껴져서 기분이 너무 좋···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__010",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__086__009"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "helm_aquamarine_03__rln_004",
+        "helm_aquamarine_04__rln_002",
+        "helm_aquamarine_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 지휘관을 처음 봤을 때부터 심장이 빠르게 뛰고 얼굴이 뜨거워지는 상태가 이틀 전부터 심해졌으나 지휘관이 인간이자 상관이라 감정을 알고 싶지 않아 머리를 식히러 밖에 나가고 눈을 돌리며 피해 온 갈등·거리 두기 상태를 털어놓는다 / 선후·근거: 같은 이야기의 선형 진행에 따라 앞 기록 D1__086__009 뒤 03·04장면에서 회피·거리 두기로 전환된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_aquamarine_03",
+          "line_start": 130,
+          "line_end": 132,
+          "quote": "헬름: 난 잠시 실례할게.\n헬름: 잠시 머리 좀 식히고 와야할 것 같아서.\n헬름: 보고서도 거의 막바지인데, 잡생각 때문에 진도를 못 빼고 있거든."
+        },
+        {
+          "scene_id": "helm_aquamarine_03",
+          "line_start": 208,
+          "line_end": 211,
+          "quote": "헬름: ··· ···.\n헬름: ··· ···.\n헬름: ···너무해. 정말.\n헬름: 그동안 밖에 나와 있던 게 다 무용지물이 돼 버렸잖아···."
+        },
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line_start": 148,
+          "line_end": 150,
+          "quote": "헬름: ···뛰어.\n헬름: 심장이 너무 빠르게 뛰어.\n헬름: 불에 덴 것처럼 얼굴이 뜨거워지고."
+        },
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line_start": 194,
+          "line_end": 199,
+          "quote": "헬름: ··· ···.\n헬름: 그러니까 내가 말했잖아. 그런 상태라고.\n헬름: 오늘 하루만 이랬던 게 아냐.\n헬름: 이틀 전부터··· 아니, 그때는 그냥 정도가 심해졌을 뿐이고.\n헬름: 실은 귀관을 처음 봤을 때부터 계속 이랬어.\n헬름: 뭔가 차갑고 날카로운 게, 심장의 표면을 살살 긁고 있는 것처럼···."
+        },
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line_start": 204,
+          "line_end": 210,
+          "quote": "헬름: 나는···.\n헬름: 솔직히 말해서 이런 거 몰라.\n헬름: 이런 상태를 뭐라고 불러야 하는지도.\n헬름: 어떻게 풀어야 하는지도 전혀 모르겠어.\n헬름: 그리고 사실··· 절대 알고 싶지도 않고.\n헬름: 귀관은 인간이니까. 더구나 내 상관이니까.\n헬름: 그래서 최대한 눈 돌리고, 피해 왔는데··· 그런데···!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__011",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__086__008",
+        "D1__086__010"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "helm_aquamarine_04__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 헬름에게 입을 맞추며 사랑을 가르쳐 주겠다고 약속하고 헬름이 이를 받아들여 무엇이든 지휘관이 하라는 대로 하겠다고 답하며 연인 관계가 성립한다 / 선후·근거: 같은 이야기의 선형 진행에 따라 앞 기록 D1__086__008·D1__086__010 뒤 L261-L274 상호 수락으로 전환된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line_start": 261,
+          "line_end": 274,
+          "quote": "헬름에게 다시 입 맞추자,\n화들짝 놀란 그녀가 풀밭 위로 쓰러졌다.\n[CHOICE_START]\n  [OPTION TEXT=\"그렇다면 내가 가르쳐 줄게.\"]\n  [OPTION_END]\n[CHOICE_END]\n헬름: ···!!\n[CHOICE_START]\n  [OPTION TEXT=\"다른 것들을 가르쳐줬던 것처럼, 사랑이라는 것도.\"]\n  [OPTION_END]\n[CHOICE_END]\n헬름: ···알겠어.\n헬름: 뭐든 귀관이 하라는대로 할게.\n헬름: 함께 해온 시간 속에서, 귀관이 알려 줬으니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__012",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마스트",
+          "name": "마스트",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_aegis_006__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 단체 메신저 대화에서 헬름이 지휘관을 싫어하는 것이냐며 제3자 입장에서 놀리듯 의문을 제기한다 / 선후·근거: 연표 번호가 없는 메신저 장면의 제3자 발화로 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_aegis_006",
+          "line_start": 81,
+          "line_end": 89,
+          "quote": "  [MSG SENDER=\"마스트\"]\n    근데 그렇게 말하는 걸 보니\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    헬름 양반은\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    주인장을 싫어하는 거요?\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__013",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__086__012"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "blabla_aegis_006__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 주인장을 싫어하느냐는 마스트의 말에 그런 뜻이 아니라며 부인한다 / 선후·근거: 같은 장면 앞 기록 D1__086__012 바로 뒤 L90-L92에서 반박한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_aegis_006",
+          "line_start": 87,
+          "line_end": 92,
+          "quote": "  [MSG SENDER=\"마스트\"]\n    주인장을 싫어하는 거요?\n  [MSG_END]\n  [MSG SENDER=\"헬름\"]\n    그런 말이 아니잖아\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__014",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_aegis_006__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 상태표시줄을 보고 있을 헬름을 대화방으로 다시 불러들이려 선택지에서 좋아한다고 말한다 / 선후·근거: 선택지 한 갈래(L142 옵션)에서만 나오는 발화이므로 branch·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_aegis_006",
+          "line_start": 135,
+          "line_end": 140,
+          "quote": "  [MSG SENDER=\"마스트\"]\n    분명히 상태표시줄만 보고 있을 헬름 양반을\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    다시 대화방으로 불러들여 주쇼!\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_aegis_006",
+          "line_start": 145,
+          "line_end": 145,
+          "quote": "      [OPTION TEXT=\"좋아해 헬름\"]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__015",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_피노키오",
+          "name": "피노키오",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "chapter_50_21__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 피노키오와 지휘관이 서로를 친구라 부르며 위험에 처하면 돕는 것이 친구라는 화답으로 쌍방 친구·협력 관계를 확인한다 / 선후·근거: 이 쌍의 유일한 쌍방 기록이므로 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chapter_50_21",
+          "line_start": 2,
+          "line_end": 7,
+          "quote": "랩칠리언: 친구야!\n피노키오: 친구야!\n[CHOICE_START]\n  [OPTION TEXT=\"친구들아!\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "chapter_50_21",
+          "line_start": 14,
+          "line_end": 15,
+          "quote": "랩칠리언: 무슨 말이니! 우린 친구잖니! 친구가 위험에 처하면 돕는게 당연하단다!\n피노키오: 그게 친구라는 거란다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__016",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_피노키오",
+          "name": "피노키오",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나유타",
+          "name": "나유타",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_피노키오",
+          "name": "피노키오",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "어떤소녀의그림일기_03__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 그림일기 작성자(피노키오 후보)가 처음 찾아온 하얀 머리의 '아저씨 친구'(나유타)와 손 흔들어 인사한 뒤 자신의 친구가 생겼다고 일기에 적는다 / 선후·근거: 끝점 보정 뒤 쌍이 피노키오↔나유타로 바뀌어 이 단위의 다른 기록과 잇지 않고 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "어떤소녀의그림일기_03",
+          "line_start": 2,
+          "line_end": 14,
+          "quote": "(삐뚤빼뚤 하얀 머리의 사람과 회색 누군가의 모습이 그려져 있다)\n\n오늘이 일기\n\n아저씨랑 놀았따\n아저씨 친구 와따\n하얀색이어따\n처음 봐따 신기해따\n손 흔들어따\n안녕해따\n나도 같이 안녕해따\n아저씨 친구 내 친구\n나 친구 생겨따"
+        },
+        {
+          "scene_id": "main_39_05",
+          "line_start": 135,
+          "line_end": 137,
+          "quote": "라플라스: 오오! 눈을 감고 있군! 흰색이군! 머리가 길군!\n라플라스: ··· ···!\n라플라스: 니케로군!"
+        },
+        {
+          "scene_id": "main_40_03",
+          "line_start": 40,
+          "line_end": 44,
+          "quote": "피노키오: 친구야!\n나유타: 천천히 오시오. 또 넘어지겠소.\n피노키오: 명상은 잘 끝났니? 오늘은 빨리 돌아왔구나!\n나유타: 하하. 일이 있어 빨리 돌아왔소.\n피노키오: 응? 이 친구들은 누구니?"
+        },
+        {
+          "scene_id": "main_40_03",
+          "line_start": 110,
+          "line_end": 115,
+          "quote": "나유타: 화합공이 소인에게 도움을 요청하여 첫 만남을 가졌다고 하지 않았소.\n나유타: 그때 요청한 도움이 피노키오 소저의 상태를 확인해달라는 것이었소.\n나유타: 백거경도 놀라웠으나, 피노키오 소저는 더욱 놀라웠소.\n나유타: 일단 피노키오 소저는 니케로 추정되오.\n맥스웰: 추정된다니, 그게 무슨 말이야?\n나유타: 처음에 피노키오 소저를 봤을 때는, 이 정도 크기였소."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__017",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_빌런_연합",
+          "name": "빌런 연합",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "drake_02__rln_003",
+        "courthouse_08__rln_001",
+        "drake_greatvillain_00__rln_001",
+        "blabla_drake_007__rln_001",
+        "blabla_matis_008__rln_002",
+        "chapter_50_22__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 드레이크가 여러 장면에서 지휘관을 빌런 연합(최고의 빌런 연합)의 일원·멤버라고 일방적으로 규정하고 부른다 / 선후·근거: 여러 이야기에 걸쳐 드레이크의 같은 소속 주장이 변함없이 되풀이되어 한 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "drake_02",
+          "line_start": 69,
+          "line_end": 70,
+          "quote": "드레이크: 한 명이서 지르는 소리가 커봤자 얼마나 크겠나!\n드레이크: 너와 나! 빌런 연합의 힘을 합칠 때다!"
+        },
+        {
+          "scene_id": "courthouse_08",
+          "line_start": 8,
+          "line_end": 8,
+          "quote": "드레이크: 네놈은 빌런 연합원으로서 최강 빌런의 행보를 지켜봐라!"
+        },
+        {
+          "scene_id": "drake_greatvillain_00",
+          "line_start": 98,
+          "line_end": 99,
+          "quote": "드레이크: 서로 의지하고, 힘을 합쳐 고난을 극복하는 게 우리 빌런 연합의 모토다.\n드레이크: 그리고 네놈은 빌런 연합의 일원이지."
+        },
+        {
+          "scene_id": "blabla_drake_007",
+          "line_start": 57,
+          "line_end": 65,
+          "quote": "  [MSG SENDER=\"드레이크\"]\n    아무튼 내가 최고의 빌런이 됐으니\n  [MSG_END]\n  [MSG SENDER=\"드레이크\"]\n    네놈도 자연스럽게 최고의 빌런 연합원이 됐다\n  [MSG_END]\n  [MSG SENDER=\"드레이크\"]\n    앞으로 최고의 빌런 연합답게 악행을 늘릴테니 그렇게 알아라!\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_matis_008",
+          "line_start": 148,
+          "line_end": 150,
+          "quote": "  [MSG SENDER=\"드레이크\"]\n    후후후! 빌런 연합의 멤버다운 안목이다!\n  [MSG_END]"
+        },
+        {
+          "scene_id": "chapter_50_22",
+          "line_start": 30,
+          "line_end": 30,
+          "quote": "드레이크: 흥! 빌런 연합의 일원과 같이 있는 것만으로도 얼마나 안정되는지, 소속 하나 없는 너는 모르겠지!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__018",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_빌런_연합",
+          "name": "빌런 연합",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__086__017"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "drake_02__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 자신은 빌런 연합이 아니라고 부인한다 / 선후·근거: drake_02 장면에서 앞 기록 D1__086__017의 주장 직후 L72에서 직접 부정한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "drake_02",
+          "line_start": 71,
+          "line_end": 74,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"난 빌런 연합이 아니···.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__019",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_오스왈드",
+          "name": "오스왈드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "old_tales_24__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 오스왈드가 헨젤은 에이브(그레이브)가 허가 없이 비밀리에 완성도 높게 제작한 비인가 2세대 페어리 테일 모델이라고 밝힌다 / 선후·근거: 발화 장면 이전의 제작 사실을 말하는 제3자 진술로 성립 장면이 따로 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "old_tales_24",
+          "line_start": 55,
+          "line_end": 60,
+          "quote": "오스왈드: 그리고 헨젤과 그레텔은.\n오스왈드: 비인가 제작이죠.\n에이브: ··· ···.\n오스왈드: 2세대는 신데렐라, 레드 슈즈, 리틀 머메이드.  총 셋만 제작될 예정이었습니다.\n오스왈드: 헨젤과 그레텔은 허가도 받지 않은 상태에서, 당신이 마음대로 만든 2세대 페어리 테일 모델인 겁니다.\n오스왈드: 그것도 비밀리에, 완성도가 아주 우수한 상태로."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__020",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "gingerbreadhouse_10__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헨젤이 유명한 에이브(그레이브)가 자신들을 다 만들었다고 정찰 부대에 말한다 / 선후·근거: 회상 장면에서 그보다 앞선 제작 사실을 말하는 당사자 진술로 성립 장면이 따로 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "gingerbreadhouse_10",
+          "line_start": 145,
+          "line_end": 147,
+          "quote": "헨젤: 아니다··· 에이브, 에이브라고 하면 알 거야!\n헨젤: 에이브는 유명한 사람이니까···!\n헨젤: 진짜야, 에이브가 우리를 다 만들었어!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__021",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신데렐라",
+          "name": "신데렐라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "gingerbreadhouse_12__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 신데렐라가 그레이브를 헨젤·그레텔 등을 포함한 일행 모두를 만든 최고 연구원이라고 언급한다 / 선후·근거: 과거 제작 사실을 되짚는 제3자 진술로 성립 장면이 따로 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "gingerbreadhouse_12",
+          "line_start": 52,
+          "line_end": 61,
+          "quote": "신데렐라: 헨젤과 그레텔의 이야기를 듣고 어떻게 생각했지?\n그레이브: ···슬펐다.\n신데렐라: 헨젤과 그레텔, 세이렌을 기억하지 못해서 어땠어?\n그레이브: 괴로··· 웠다.\n신데렐라: 그래. 그게 너야.\n신데렐라: 다른 누가 시켜서, 만들어낸 것들이 아닌.\n신데렐라: 네가 스스로 느끼고 생각한 것들이야.\n그레이브: !!\n신데렐라: 우리 모두를 만든 최고 연구원의 두뇌가 망가졌더라도,\n신데렐라: 우리와 함께했던 추억을 기억하지 못해도."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__022",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신데렐라",
+          "name": "신데렐라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "cinderella_03__rln_007"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 신데렐라가 과거 연구실 시절 그레이브가 수프 냄새를 맡고 찾아온 헨젤과 그레텔에게 투덜거리면서도 수프를 다시 끓여 주며 챙기던 모습을 회상한다 / 선후·근거: 제3자의 과거 회고이며 해당 일화의 시점을 특정할 장면이 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "cinderella_03",
+          "line_start": 52,
+          "line_end": 64,
+          "quote": "신데렐라: 그럼 난 연구실 뒤편에 앉아서.\n신데렐라: 그레이브가 끓여준 수프를 마시면서, 그 뒷모습을 바라보고 있었어.\n신데렐라: 연구에 몰입한 그레이브의 뒷모습은 정말 아름다웠거든.\n신데렐라: 저런 아름다운 열정으로 우리를 만들어낸 거구나··· 하고 시선을 뗄 수 없게 되었었어.\n신데렐라: 그렇게 혼자서 지켜보고 있으면,\n신데렐라: 내가 숙소에 돌아오지 않는다고 세이렌이 찾아왔어.\n신데렐라: 그런 세이렌을 옆에 앉혀서, 한 입 먹여주면,\n신데렐라: 어디서 냄새를 맡고 왔는지, 헨젤과 그레텔이 옆으로 와서 자기들도 달라고 했어.\n신데렐라: 그렇게 시끄럽게 굴다 보면,\n신데렐라: 그레이브가 뒤돌아보고 혼을 냈지.\n신데렐라: 기껏 먹으라고 끓여준 수프를 왜 다 빼앗기고 앉았냐고.\n신데렐라: 그러곤··· 옆에 있는 아이들 것까지 다시 끓여줬어.\n신데렐라: 너희들 때문에 보급 물자가 다 떨어지게 생겼다고, 투덜거리면서···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__023",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레텔",
+          "name": "그레텔",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "gingerbreadhouse_11__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 그레텔이 헨젤은 에이브(그레이브)를 오랫동안 기다려왔고 지금도 좋아하여 미움받으면 기억 유무와 상관없이 무너질 것이라고 전한다 / 선후·근거: 제3자인 그레텔의 증언이므로 당사자 사슬과 분리해 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "gingerbreadhouse_11",
+          "line_start": 28,
+          "line_end": 31,
+          "quote": "그레텔: 헨젤은 에이브를 좋아해.\n그레텔: 에이브에게 미움받으면 무너질 거야.\n그레텔: 기억이 있든, 없든 무너질 거야.\n그레텔: 에이브를 오랫동안 기다려왔으니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__024",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "dream_or_hypothetical",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "gingerbreadhouse_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헨젤이 연구실 꿈속에서 에이브(그레이브)를 와락 껴안으며 보고 싶었다고 말한다 / 선후·근거: 꿈 장면(dream_or_hypothetical)이므로 정사 사슬 밖에 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "gingerbreadhouse_01",
+          "line_start": 9,
+          "line_end": 10,
+          "quote": "익숙한 연구실의 풍경이 눈에 들어왔다.\n에이브: 어디긴 어디야. 우리 연구실이지."
+        },
+        {
+          "scene_id": "gingerbreadhouse_01",
+          "line_start": 23,
+          "line_end": 25,
+          "quote": "와락-\n에이브: 어, 어? 뭐야 갑자기···!\n헨젤: 보고 싶었어. 에이브."
+        },
+        {
+          "scene_id": "gingerbreadhouse_01",
+          "line_start": 50,
+          "line_end": 53,
+          "quote": "헨젤은 눈을 떴다.\n그레텔: 악몽 꿨어?\n헨젤은 고개를 끄덕였다.\n그레텔: 또 그 꿈?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__025",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "old_tales_09__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 두 달 동안 자신들을 고친 에이브(그레이브)에게 헨젤이 고마움을 느낀다며 휴식을 허락한다 / 선후·근거: 연표 30 시점인 old_tales_09에서 확인되는 초기 우호·감사 상태다",
+      "supporting_evidence": [
+        {
+          "scene_id": "old_tales_09",
+          "line_start": 114,
+          "line_end": 124,
+          "quote": "에이브: 그렇지 않아도 너희 고치고 난 다음 손 보려고 했으니까, 조금만 기다려.\n레드 슈즈: ···고치는데 오래 걸리는 것도 아니잖아요.\n에이브: 아 너무 크게 망가졌다고. 내 기술로는 못 고쳐.\n레드 슈즈: ··· ···.\n에이브: ··· ···.\n에이브: 나도 좀 쉬어야 돼. 두 달 동안 제대로 쉬지도 못했으니까.\n에이브: 잠자기 싫어서 니케가 됐더니, 진짜 못 잘 상황이 올 줄은 몰랐네.\n리틀 머메이드: 아으아. 아으.\n헨젤: 헨젤과 그레텔은 에이브에게 고마움을 느끼고 있어.\n헨젤: 쉬는 걸 허락할게.\n에이브: 그래 그래. 눈물 나게 고맙습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__026",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "gingerbreadhouse_00",
+            "line_start": 9,
+            "line_end": 12,
+            "quote": "궤도 엘리베이터 근처라고는 생각할 수 없는, 낯선 풍경이 보였다.\n리틀 머메이드: [혼자 멀리 떨어진 건가···?]\n리틀 머메이드: [다들 어디에···.]\n리틀 머메이드: [신데렐라? 에이브! 헨젤!! 그레텔!!]"
+          },
+          {
+            "scene_id": "gingerbreadhouse_00",
+            "line_start": 159,
+            "line_end": 161,
+            "quote": "수십 년 뒤. 현재.\n머나먼 바다를 건너는 물거품 위에서,\n리틀 머메이드는 과거의 이야기를 마쳤다."
+          }
+        ]
+      },
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__086__025"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "gingerbreadhouse_00__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 궤도 엘리베이터에서 흩어진 뒤 약속 장소인 연구소에서 오래 기다린 헨젤이 에이브(그레이브)가 약속을 잊을 리 없다며 에이브에 대한 믿음을 유지한 채 오지 못한 이유가 죽음 때문이라 여긴다 / 선후·근거: 앞 기록 D1__086__025 이후 궤도 엘리베이터에서 흩어진 뒤이자 gingerbreadhouse 현재 시점보다 수십 년 앞선 회상 시점임이 원문에 명시된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "gingerbreadhouse_00",
+          "line_start": 52,
+          "line_end": 59,
+          "quote": "헨젤: 연구소에 오지 않았거든.\n헨젤: 헨젤과 그레텔이랑 약속한 장소에 아무도 오지 않았어.\n리틀 머메이드: [그렇··· 구나.]\n헨젤: 오래 기다렸는데··· 헨젤이 정말 오래 기다렸는데···.\n헨젤: 안 왔어.\n헨젤: 그러니까··· 죽은 걸 거야.\n헨젤: 그렇지 않고서야···.\n헨젤: 에이브가 헨젤과 그레텔이랑 했던 약속을 잊어버릴 리가 없으니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__027",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "gingerbreadhouse_00__rln_014",
+        "gingerbreadhouse_02__rln_002",
+        "gingerbreadhouse_04__rln_007"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 과거 기억을 잃은 그레이브가 헨젤을 기억하지 못하는 점에 거듭 미안함을 밝히며 자신을 기다리다 상처받은 헨젤에게 사과해야 한다고 여긴다 / 선후·근거: gingerbreadhouse 00·02·04장면에 걸친 그레이브의 미안함과 사과 의지 상태다",
+      "supporting_evidence": [
+        {
+          "scene_id": "gingerbreadhouse_00",
+          "line_start": 227,
+          "line_end": 232,
+          "quote": "신데렐라: 그레이브는 헨젤과 그레텔에 대해 기억나는 게 전혀 없지?\n그레이브: ···없다.\n그레이브: 세이렌의 물거품으로 얼굴을 보기도 했지만···.\n그레이브: 아무것도 떠오르지 않았다.\n그레이브: 하지만 아주 오래전에··· 어렴풋이, 똑같이 생긴 누군가들이 있었다는 기억은 있다.\n그레이브: 그뿐이다. 미안하다."
+        },
+        {
+          "scene_id": "gingerbreadhouse_02",
+          "line_start": 32,
+          "line_end": 36,
+          "quote": "그레이브: 그렇··· 다.\n그레이브: 미안하다. 과거는 기억하지 못한다.\n헨젤: 기억을··· 못해?\n그레텔: 헨젤과 그레텔도?\n그레이브: ···그렇다."
+        },
+        {
+          "scene_id": "gingerbreadhouse_04",
+          "line_start": 135,
+          "line_end": 143,
+          "quote": "그레이브: 나를 기다렸다고 했다.\n그레이브: 약속을 했다고 했다.\n그레이브: 하지만 그 이야기를 듣고 아무리 생각해도, 기억이 나질 않는다.\n리틀 머메이드: [···그레이브의 잘못이 아니야.]\n그레이브: 안다.\n그레이브: 하지만··· 그것 때문에 누군가가 상처를 받았다.\n그레이브: 사과··· 해야 한다.\n그레이브: 하지만 어떤 사과를 해야 할지 모르겠다.\n그레이브: 내게 그런 자격이 있는지 모르겠다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__028",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__086__026"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "gingerbreadhouse_03__rln_006",
+        "gingerbreadhouse_04__rln_001",
+        "gingerbreadhouse_08__rln_007"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 그레이브가 살아 있었으면서도 기억을 잃어 약속 장소에 오지 않았고 이번에도 예전의 신데렐라 때와 달리 자신들을 쉽게 포기했다며 헨젤이 배신감을 느끼고 다시 만나러 오지 말라 소리치며 대면을 피한다 / 선후·근거: 앞 기록 D1__086__026 이후 현재 재회 뒤(03·04·08장면) 배신감과 대면 기피로 전환된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "gingerbreadhouse_03",
+          "line_start": 127,
+          "line_end": 139,
+          "quote": "헨젤: 헨젤은 기다렸는데.\n헨젤: 에이브의 말을 믿고 기다렸는데···!\n헨젤: 헨젤과 그레텔을 기억하지 못해서 오지 않은 거였어.\n헨젤: 그것도 모르고 헨젤은 연구소에서··· 에이브가 오기만을 기다렸는데!\n헨젤: 에이브는 헨젤을··· 그레텔을···!\n헨젤: 잊고 있었던 거였어.\n헨젤: 약속을 잊어 버린 거였어.\n헨젤: 그래서 안 온 거였어!\n그레이브: !!\n그레이브: 내가 약속을···.\n헨젤: 이럴 거면 여기 왜 왔어?\n헨젤: 헨젤과 그레텔은 기억하지 못하지만 힘은 필요해서 찾아온 거야?\n헨젤: 그게 전부라면 다신 만나러 오지···!"
+        },
+        {
+          "scene_id": "gingerbreadhouse_04",
+          "line_start": 48,
+          "line_end": 50,
+          "quote": "헨젤: 에이브가··· 포기했어.\n헨젤: ···헨젤과 그레텔을 쉽게 포기했어.\n헨젤: 예전에 신데렐라에겐 안 그랬는데."
+        },
+        {
+          "scene_id": "gingerbreadhouse_08",
+          "line_start": 187,
+          "line_end": 190,
+          "quote": "헨젤이 모리를 끌고 벽 뒤에 숨었다.\n모리: 왜 숨는 거야?\n헨젤: 헨젤은 아직 에이브를 만나고 싶지 않아···.\n헨젤: 만났을 때 어떤 표정을 지어야 할지 모르겠어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__029",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__086__027"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "gingerbreadhouse_15__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 그레이브가 기억과 바디, 성격이 전부 달라졌어도 이 마음만큼은 진심이라며 다시 가족으로 느껴 주고 함께 적을 쓰러뜨리며 이야기를 다시 써 줄 수 있는지 청한다 / 선후·근거: 같은 이야기의 선형 진행에 따라 앞 기록 D1__086__027에 이어 15장면에서 직접 재결합과 동행을 청하며 마음이 깊어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "gingerbreadhouse_15",
+          "line_start": 73,
+          "line_end": 79,
+          "quote": "그레이브: 그럼에도 함께 싸우고 싶다.\n그레이브: 이야기를 다시 쓴다면 너희와 함께 쓰고 싶다.\n그레이브: 너희와 함께 치욕스러웠던 과거를 다시 쓰고 싶다.\n그레이브: 인류를 위해서가 아니다.\n그레이브: 우리를 위해서,\n그레이브: 우리의 이야기를 망쳤던, 우리의 적을 함께 쓰러뜨리자.\n그레이브: 같이 쓰자."
+        },
+        {
+          "scene_id": "gingerbreadhouse_15",
+          "line_start": 81,
+          "line_end": 92,
+          "quote": "그레이브: 새로운 이야기를 너희와 함께 다시 써내려가고 싶다.\n그레이브: 기억도, 바디도, 성격도, 전부 달라졌지만.\n그레이브: 이 마음만큼은 진심이다.\n그레이브: 이게 변하지 않는 [나]다.\n헨젤: ··· ···.\n그레텔: ··· ···.\n그레이브: 그러니 묻고 싶다.\n그레이브: 이런 기억 하나 없는 나라도,\n그레이브: 다시 가족으로 느낄 수 있겠나?\n헨젤: !!\n그레이브: 에이브가 아닌···.\n그레이브: 이런 나와도··· 다시 함께 싸워줄 수 있겠나?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__030",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__086__028"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "gingerbreadhouse_15__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헨젤이 그레이브 안에 아직 에이브가 남아 있기에 그런 마음을 느끼는 것이라며 믿음을 드러낸다 / 선후·근거: 같은 이야기의 선형 진행에 따라 앞 기록 D1__086__028 뒤 15장면 L94-L99에서 신뢰로 전환된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "gingerbreadhouse_15",
+          "line_start": 94,
+          "line_end": 99,
+          "quote": "헨젤: 아니야!\n그레텔: 에이브는 아직 이 안에 있어.\n헨젤: 아직 그레이브 안에 남아 있어.\n그레이브: 내 안에···?\n헨젤: 그러니까 그런 마음을 느끼는 거야.\n헨젤: 헨젤과 그레텔은 그렇다고 생각해."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__031",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__086__029",
+        "D1__086__030"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "gingerbreadhouse_15__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헨젤이 다치고 상처 입은 가족들을 위해 함께 싸우기로 결심하고 다시 끌어안아 달라고 청하자 그레이브가 수락해 품에 안으며 가족으로서 함께 싸우는 화해·유대가 성립한다 / 선후·근거: 같은 장면 앞 기록 D1__086__029·D1__086__030에 이어 L125-L135에서 상호 수락과 포옹으로 확정된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "gingerbreadhouse_15",
+          "line_start": 125,
+          "line_end": 136,
+          "quote": "헨젤: 싸우자.\n그레텔: 싸우자.\n헨젤: 인류를 위해서가 아니야.\n그레텔: 우리를 위해서.\n헨젤: 다치고 상처 입은 우리 가족들을 위해서야.\n헨젤과 그레텔이 그레이브를 바라보았다.\n헨젤: 그러니까 에이··· 아니, 그레이브.\n헨젤: 헨젤과 그레텔을 다시 끌어안아줄 수 있어?\n그레이브: !!\n그레이브: ···물론이다.\n헨젤과 그레텔이 그레이브의 품에 안겼다.\n그레이브: 기다리게 해서··· 미안하다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__032",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헨젤",
+          "name": "헨젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__086__031"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "chapter_50_24__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 모두 함께 퀸과 싸운 뒤 헨젤이 잠든 그레이브가 깨어나지 않을까 봐 무섭다며 걱정한다 / 선후·근거: 연표 855인 앞 기록 D1__086__031 뒤 연표 970인 chapter_50_24에서 이어지는 유대 상태다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chapter_50_24",
+          "line_start": 64,
+          "line_end": 69,
+          "quote": "헨젤: 모두 같이 헨젤과 그레텔을 찾으러 와줘서 기뻤어.\n헨젤: 모두 같이 퀸과 싸우러 갈 수 있어서 기뻤어.\n헨젤: 무서웠지만, 모두 같이 있어서 무섭지 않았어.\n헨젤: 그런데···.\n헨젤: 지금은 무서워.\n헨젤: 신데렐라가, 세이렌이, 그레이브가 깨어나지 않을까봐 무서워."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__033",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_킬로",
+          "name": "킬로",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "library_07__rln_003",
+        "chapter_50_24__rln_011"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 킬로에게 로봇 정비서를 같이 찾아 공부하자며 절대 무능하지 않다고 격려하고, 모든 일을 해결해 싸움이 무의미하지 않았음을 증명할 테니 자신을 믿으라며 다독인다 / 선후·근거: 연표 번호가 없는 library_07과 본편 50장(연표 970)에서 같은 격려·지지 태도가 나타나 한 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "library_07",
+          "line_start": 104,
+          "line_end": 111,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"아냐, 같이 찾아서 공부하면 더 잘 될 거야.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"그리고 킬로는 절대 무능하지 않으니까, 그런 얘기 어디 가서 하지 말고.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "chapter_50_24",
+          "line_start": 379,
+          "line_end": 391,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"내가, 내가 반드시 다 해결할게.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"이 모든 일이 무의미하지 않았다는 걸 증명할게.\"]\n  [OPTION_END]\n[CHOICE_END]\n킬로: 윽···! 으흑···!\n[CHOICE_START]\n  [OPTION TEXT=\"믿어. 날 믿어, 킬로.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__034",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_킬로",
+          "name": "킬로",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_킬로",
+          "name": "킬로",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "library_07__rln_003",
+        "chapter_50_24__rln_011"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 킬로가 자신을 격려해 주는 지휘관에게 말씀만이라도 감사하다며 고마움을 전하고, 자신을 믿어 달라는 지휘관의 말에 알겠다며 믿겠다고 신뢰 의사를 밝힌다 / 선후·근거: 연표 번호가 없는 library_07과 본편 50장(연표 970)에서 같은 감사·신뢰 태도가 나타나 한 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "library_07",
+          "line_start": 112,
+          "line_end": 114,
+          "quote": "킬로: ··· ···.\n킬로: 네.\n킬로: 말씀만이라도 감사해요, 지휘관."
+        },
+        {
+          "scene_id": "chapter_50_24",
+          "line_start": 388,
+          "line_end": 393,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"믿어. 날 믿어, 킬로.\"]\n  [OPTION_END]\n[CHOICE_END]\n킬로: ··· ···.\n킬로: ···알겠어요. 믿을게요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__035",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__030#E8",
+          "name": "에덴",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "noah_01__rln_001",
+        "goddess_fall_mini_11__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노아가 에덴의 필그림이냐는 질문에 일단은 그렇다고 인정하고, 방주로 돌아가고 싶지 않다며 에덴에 남아 함께 싸우겠다는 의사를 밝힌다 / 선후·근거: 연표 번호가 없는 두 장면에서 노아의 에덴 소속 인정·잔류 의사 진술로 함께 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "noah_01",
+          "line_start": 46,
+          "line_end": 48,
+          "quote": "어린 니케: 흐으, 혹시 그 뿔은··· ···.\n어린 니케: 에덴의, 필그림이세요?\n노아: ··· ···큼, 엣헴. 일단은 그러시다."
+        },
+        {
+          "scene_id": "goddess_fall_mini_11",
+          "line_start": 49,
+          "line_end": 51,
+          "quote": "도로시: 이참에 제대로 결정을 하고 가죠.\n도로시: 에덴은 앞으로 랩쳐 퀸을 없애기 위해 목숨을 걸고 싸울거예요.\n도로시: 그러니 지금이라도 못하겠다면 얼마든지 떠나도 좋아요."
+        },
+        {
+          "scene_id": "goddess_fall_mini_11",
+          "line_start": 72,
+          "line_end": 76,
+          "quote": "노아: 나, 나도 해! 할 거야!\n노아: 나도 방주로 돌아가고 싶지 않고.\n노아: 어차피 여기서 죽나, 여길 나가서 죽나!\n노아: 죽는 건 매한가지잖아.\n노아: 그럼 뭐라도 해보고 죽는 게 낫지!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__036",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__030#E8",
+          "name": "에덴",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "goddess_fall_mini_11__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 랩쳐 퀸과의 결전을 앞두고 떠나도 좋다는 도로시의 확인에 노아가 동참하겠다고 답하고 도로시가 전원 찬성으로 인원 변동이 없음을 확정하여 에덴 소속 유지가 성립한다 / 선후·근거: 연표 번호가 없는 기록 장면에서 상호 확인으로 확정된 소속이라 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_mini_11",
+          "line_start": 49,
+          "line_end": 51,
+          "quote": "도로시: 이참에 제대로 결정을 하고 가죠.\n도로시: 에덴은 앞으로 랩쳐 퀸을 없애기 위해 목숨을 걸고 싸울거예요.\n도로시: 그러니 지금이라도 못하겠다면 얼마든지 떠나도 좋아요."
+        },
+        {
+          "scene_id": "goddess_fall_mini_11",
+          "line_start": 72,
+          "line_end": 78,
+          "quote": "노아: 나, 나도 해! 할 거야!\n노아: 나도 방주로 돌아가고 싶지 않고.\n노아: 어차피 여기서 죽나, 여길 나가서 죽나!\n노아: 죽는 건 매한가지잖아.\n노아: 그럼 뭐라도 해보고 죽는 게 낫지!\n도로시: 후후, 전원 찬성이라니 다행이네요.\n도로시: 인원 변동은 없겠어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__037",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__030#E8",
+          "name": "에덴",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "chapter_50_27__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노아가 자신이 에덴 서열 1위라고 자칭한다 / 선후·근거: 서열에 관한 유일한 기록이므로 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chapter_50_27",
+          "line_start": 131,
+          "line_end": 132,
+          "quote": "노아: 에덴 서열 1위인 이 노아님한테 인사하란 말이야.\n노아: 갑자기 굴러들어온 것들이 어딜 건방지게 고개를 치켜들고 있어?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__038",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나유타",
+          "name": "나유타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "maria-n_10__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에닉이 과거 필그림 나유타가 자신에게 퀸 인자 파장 정보를 제공했다고 언급한다 / 선후·근거: maria-n_10 이전의 정보 제공 사실을 되짚는 에닉의 진술로 사슬 밖에 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "maria-n_10",
+          "line_start": 93,
+          "line_end": 95,
+          "quote": "에닉: 또한 궤도 엘리베이터 인근에서 2회 발생한 미지의 파장을\n에닉: 필그림 나유타가 제공한 파장 정보와 대조.\n에닉: 퀸 인자로 확정."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__039",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나유타",
+          "name": "나유타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나유타",
+          "name": "나유타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "maria-n_17",
+            "line_start": 135,
+            "line_end": 137,
+            "quote": "닥터 마리아: ···그래서, 강대한 힘을 가진 니케를 확보하는 수단으로.\n닥터 마리아: 실버건 스쿼드를 선택한 거네.\n에닉: 그렇습니다. 운이 좋았습니다."
+          }
+        ]
+      },
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "maria-n_17__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나유타가 보유한 모든 자료를 에닉에게 넘기며 퀸으로 승화할 니케와 반려가 될 언체인드 보유자를 포기하지 말고 찾아 달라고 요청한다 / 선후·근거: 실버건 스쿼드를 선택하기 전 시점의 회상 속 요청 발화로 수락 성립 기록과 분리해 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "maria-n_17",
+          "line_start": 2,
+          "line_end": 4,
+          "quote": "나유타: ···이상으로, 소인이 가진 모든 자료는 넘겨주었소.\n나유타: 잘 부탁하외다.\n에닉: 모든 자료를 넘겨받았습니다. 협조에 감사드립니다."
+        },
+        {
+          "scene_id": "maria-n_17",
+          "line_start": 123,
+          "line_end": 128,
+          "quote": "나유타: 퀸으로 승화할 수 있을 정도로 강대한 힘을 가진 니케의 반려가 될 언체인드 보유자.\n나유타: ···이런. 소인이 말을 꺼냈지만 터무니없는 조건이외다.\n에닉: 잠시만 기다려 주십시오.\n에닉: ··· ···.\n에닉: 해당 조건을 만족하는 객체는 현재 방주 내에는 없습니다.\n나유타: ···그렇군. 그래도 포기하지 말고 찾아준다면-"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__040",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나유타",
+          "name": "나유타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "maria-n_17",
+            "line_start": 135,
+            "line_end": 137,
+            "quote": "닥터 마리아: ···그래서, 강대한 힘을 가진 니케를 확보하는 수단으로.\n닥터 마리아: 실버건 스쿼드를 선택한 거네.\n에닉: 그렇습니다. 운이 좋았습니다."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "maria-n_17__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나유타가 가진 모든 자료를 넘기며 잘 부탁한다고 하고 에닉이 자료를 넘겨받아 협조에 감사해 협력이 시작된다. 조건을 만족하는 객체가 방주에 없다는 말에 나유타가 그래도 찾아 달라고 하자, 에닉이 방주에서 극비리에 진행 중인 두 프로젝트를 이용하면 만들 수 있다는 대안을 제시한다 / 선후·근거: maria-n_17 L2-L4의 자료 인계는 양쪽이 직접 확인하는 성립이다. L125-L134는 에닉의 대안 제시와 나유타의 되물음까지라 이 자리에서 제작 계획을 합의했다고 보지 않는다. 실버건 스쿼드 선택은 뒤의 L135-L137 문답(anchor)에서 확인되는 일이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "maria-n_17",
+          "line_start": 2,
+          "line_end": 4,
+          "quote": "나유타: ···이상으로, 소인이 가진 모든 자료는 넘겨주었소.\n나유타: 잘 부탁하외다.\n에닉: 모든 자료를 넘겨받았습니다. 협조에 감사드립니다."
+        },
+        {
+          "scene_id": "maria-n_17",
+          "line_start": 125,
+          "line_end": 134,
+          "quote": "에닉: 잠시만 기다려 주십시오.\n에닉: ··· ···.\n에닉: 해당 조건을 만족하는 객체는 현재 방주 내에는 없습니다.\n나유타: ···그렇군. 그래도 포기하지 말고 찾아준다면-\n에닉: 만들면 됩니다.\n나유타: ···뭐요?\n에닉: 예. 해당 객체들을 만들면 됩니다.\n에닉: 현재 방주에서 극비리에 진행되고 있는 두 개의 프로젝트.\n에닉: 해당 프로젝트를 이용한다면\n에닉: 불가능하지 않습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__041",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나유타",
+          "name": "나유타",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "chapter_50_28__rln_019"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에닉이 나유타가 해온 일들의 의도가 공익을 위한 것임을 알고 있다며 그 의도에 돌을 던질 생각이 없다고 신뢰·이해를 표한다 / 선후·근거: 에닉→나유타 방향의 유일한 평가 발화이므로 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chapter_50_28",
+          "line_start": 281,
+          "line_end": 284,
+          "quote": "에닉: 당신이 지금껏 해왔던 일을 모두 파악하지는 못했으나\n에닉: 그 의도 자체는 공익을 위한 것임을 알고 있습니다.\n에닉: 일이 잘 풀리지 않았을 뿐, 그 의도에 돌을 던질 생각은 없습니다.\n나유타: ···고맙소."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__042",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나유타",
+          "name": "나유타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나유타",
+          "name": "나유타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "chapter_50_28__rln_019"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나유타가 자신이 키운 일을 수습해 준 에닉에게 감사를 표하고 앞으로 모든 것을 걸고 전력을 다할 테니 에닉도 도와 달라고 청한다 / 선후·근거: chapter_50_28에서의 감사·조력 요청 발화로 수락 성립 기록과 분리해 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chapter_50_28",
+          "line_start": 279,
+          "line_end": 280,
+          "quote": "나유타: 에닉 소저. 소인이 키운 일을 수습해 줘서 고맙소.\n에닉: 별말씀을."
+        },
+        {
+          "scene_id": "chapter_50_28",
+          "line_start": 291,
+          "line_end": 293,
+          "quote": "나유타: 그렇다고 하여 소인이 저지른 일이 용서받을 수는 없을 테니, 앞으로 전력을 다할 것이오.\n나유타: 모든 것을 걸고, 말이오.\n나유타: 에닉 소저도 도와야 하오."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__043",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나유타",
+          "name": "나유타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__086__040"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "chapter_50_28__rln_019"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에닉이 미러의 정보 창고를 확보·삭제해 수습하고 과거 마리아 모델을 퀸으로 승화시키려던 그때의 계획이 실패해 다행이라는 데 공감한 뒤, 앞으로 충분한 공유와 논의를 거쳐 일곱 조율자 위치 확보 등에 함께 협력하기로 합의한다 / 선후·근거: 니케 마리아 모델을 퀸으로 승화시키려던 그때의 계획(앞 기록 D1__086__040) 이후임이 L288-L290 대사에 직접 드러난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chapter_50_28",
+          "line_start": 234,
+          "line_end": 240,
+          "quote": "미러: -------\n나유타: 온갖 정보를 가지고 있을 테니, 완전히 지우는 건 너무 아깝소.\n나유타: 보나마나, 본인이 사라지면 그 많은 정보도 함께 사라지게 해놨을테니.\n나유타: 정보 창고의 위치는 찾았소?\n에닉: 예. 데이터베이스의 좌표를 확인.\n에닉: 총 4190군데입니다.\n에닉: 모두 확보 후, 삭제했습니다."
+        },
+        {
+          "scene_id": "chapter_50_28",
+          "line_start": 285,
+          "line_end": 296,
+          "quote": "에닉: 하지만, 다음부터는 충분한 공유와 논의를 거쳐 진행할 것을 권장드립니다.\n나유타: ···알겠소. 소인, 명심하겠소.\n에닉: 그리고 제가 한 일은\n에닉: 니케 마리아 모델을 퀸으로 승화시켜, 정상적인 프로세스로 돌입시킨 것에 비하면 작은 일입니다.\n에닉: 그때의 계획이 실패해서 다행이군요.\n나유타: ···정말. 다행이외다.\n나유타: 그렇다고 하여 소인이 저지른 일이 용서받을 수는 없을 테니, 앞으로 전력을 다할 것이오.\n나유타: 모든 것을 걸고, 말이오.\n나유타: 에닉 소저도 도와야 하오.\n에닉: 알겠습니다.\n나유타: 자, 그럼···.\n나유타: 가장 먼저 일곱 조율자 중 가장 가까이 있는 것의 위치부터 확보해야겠소."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__044",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sea_you_again_23__rln_001",
+        "sea_you_again_24__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 크라켄의 미사일 공격에서 지휘관을 뒤로 물리고 끌어안은 채 바다로 뛰어들어 붙잡아 주며, 이어 달려 나가 크라켄의 촉수를 정면으로 맞고 반대쪽 바다로 떨어지며 지휘관을 실제로 보호한다 / 선후·근거: sea_you_again 23·24장면에서 보호 다짐을 몸으로 실행한 행위로 다른 이야기와의 선후 근거는 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sea_you_again_23",
+          "line_start": 65,
+          "line_end": 68,
+          "quote": "크라켄이 끔찍한 소리를 내며 자세를 가다듬었다.\n헬름: 귀관, 내 뒤로!\n크라켄의 머리 부분이 열리고.\n작은 수십 개의 미사일들이 날아오기 시작했다."
+        },
+        {
+          "scene_id": "sea_you_again_23",
+          "line_start": 85,
+          "line_end": 95,
+          "quote": "헬름: ··· ···!\n내 말을 들은 헬름은 한 치의 망설임도 없이 날 끌어안았다.\n헬름: 숨 참아!\n[CHOICE_START]\n  [OPTION TEXT=\"흐읍-!\"]\n  [OPTION_END]\n[CHOICE_END]\n풍덩!!\n뽀그르륵···.\n물 안으로 들어오자 아까의 난장판이 있었다고는 상상도 못 할 정도로 고요해졌다.\n느껴지는 건 날 힘껏 붙잡고 있는 헬름과."
+        },
+        {
+          "scene_id": "sea_you_again_24",
+          "line_start": 6,
+          "line_end": 8,
+          "quote": "헬름: [일어나 헬름.]\n헬름: [그리고 달려···!]\n팟-!!"
+        },
+        {
+          "scene_id": "sea_you_again_24",
+          "line_start": 18,
+          "line_end": 23,
+          "quote": "풍덩-!!\n[CHOICE_START]\n  [OPTION TEXT=\"헬름!!!!!\"]\n  [OPTION_END]\n[CHOICE_END]\n헬름은 크라켄의 촉수를 정면으로 맞고 반대쪽 바다로 떨어졌다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__045",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_피노키오",
+          "name": "피노키오",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "chapter_50_21__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 도와주러 와 준 피노키오 일행 덕분에 이겼다며 고마움을 전한다 / 선후·근거: 이 방향의 유일한 감사 발화이므로 쌍방 친구 확인 기록과 분리해 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chapter_50_21",
+          "line_start": 8,
+          "line_end": 15,
+          "quote": "랩칠리언: 고생 많았단다! 정말 고생 많았단다!\n피노키오: 우리도 고생 많았단다!\n[CHOICE_START]\n  [OPTION TEXT=\"도와 주러 와서 정말 고마워. 덕분에 이겼어.\"]\n  [OPTION_END]\n[CHOICE_END]\n랩칠리언: 무슨 말이니! 우린 친구잖니! 친구가 위험에 처하면 돕는게 당연하단다!\n피노키오: 그게 친구라는 거란다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__086__046",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_킬로",
+          "name": "킬로",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "library_07__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 로봇 정비서를 같이 찾아서 공부하자고 제안하고 킬로가 수락해 도서관에서 함께 공부하며 돕는 조력 관계가 성립한다 / 선후·근거: 연표 번호가 없는 library_07에서 수락과 지문 실행으로 확인되어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "library_07",
+          "line_start": 103,
+          "line_end": 107,
+          "quote": "킬로: 그··· 도와주지 않으셔도 괜찮은데···.\n[CHOICE_START]\n  [OPTION TEXT=\"아냐, 같이 찾아서 공부하면 더 잘 될 거야.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "library_07",
+          "line_start": 113,
+          "line_end": 115,
+          "quote": "킬로: 네.\n킬로: 말씀만이라도 감사해요, 지휘관.\n킬로와 나는 도서관에서 함께 공부를 하며 시간을 보냈다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [
+    {
+      "unit_id": "U004",
+      "item_id": "chapter_50_24__rln_007",
+      "reason": "관계 아님",
+      "note": "동일 개체(char_T_A_L_O_S)의 영문 표기 'T.A.L.O.S.'와 한글 표기 '탈로스' 대응만 나타나며 별칭 유래나 새 호칭 합의가 없다"
+    },
+    {
+      "unit_id": "U004",
+      "item_id": "last_kingdom_00__rln_001",
+      "reason": "관계 아님",
+      "note": "동일 개체(char_T_A_L_O_S)의 영문 표기 'T.A.L.O.S.'와 한글 표기 '탈로스' 대응만 나타나며 별칭 유래나 새 호칭 합의가 없다"
+    },
+    {
+      "unit_id": "U004",
+      "item_id": "last_kingdom_02__rln_005",
+      "reason": "관계 아님",
+      "note": "동일 개체(char_T_A_L_O_S)의 영문 표기 'T.A.L.O.S.'와 한글 표기 '탈로스' 대응만 나타나며 별칭 유래나 새 호칭 합의가 없다"
+    },
+    {
+      "unit_id": "U004",
+      "item_id": "last_kingdom_11__rln_001",
+      "reason": "관계 아님",
+      "note": "동일 개체(char_T_A_L_O_S)의 영문 표기 'T.A.L.O.S.'와 한글 표기 '탈로스' 대응만 나타나며 별칭 유래나 새 호칭 합의가 없다"
+    },
+    {
+      "unit_id": "U004",
+      "item_id": "last_kingdom_12__rln_001",
+      "reason": "관계 아님",
+      "note": "동일 개체(char_T_A_L_O_S)의 영문 표기 'T.A.L.O.S.'와 한글 표기 '탈로스' 대응만 나타나며 별칭 유래나 새 호칭 합의가 없다"
+    },
+    {
+      "unit_id": "U004",
+      "item_id": "last_kingdom_14__rln_001",
+      "reason": "관계 아님",
+      "note": "동일 개체(char_T_A_L_O_S)의 영문 표기 'T.A.L.O.S.'와 한글 표기 '탈로스' 대응만 나타나며 별칭 유래나 새 호칭 합의가 없다"
+    },
+    {
+      "unit_id": "U004",
+      "item_id": "last_kingdom_17__rln_003",
+      "reason": "관계 아님",
+      "note": "동일 개체(char_T_A_L_O_S)의 영문 표기 'T.A.L.O.S.'와 한글 표기 '탈로스' 대응만 나타나며 별칭 유래나 새 호칭 합의가 없다"
+    },
+    {
+      "unit_id": "U004",
+      "item_id": "last_kingdom_21__rln_002",
+      "reason": "관계 아님",
+      "note": "동일 개체(char_T_A_L_O_S)의 영문 표기 'T.A.L.O.S.'와 한글 표기 '탈로스' 대응만 나타나며 별칭 유래나 새 호칭 합의가 없다"
+    },
+    {
+      "unit_id": "U004",
+      "item_id": "police_station_07__rln_002",
+      "reason": "관계 아님",
+      "note": "동일 개체(char_T_A_L_O_S)의 영문 표기 'T.A.L.O.S.'와 한글 표기 '탈로스' 대응만 나타나며 별칭 유래나 새 호칭 합의가 없다"
+    }
+  ],
+  "merge_suggestions": []
+}
