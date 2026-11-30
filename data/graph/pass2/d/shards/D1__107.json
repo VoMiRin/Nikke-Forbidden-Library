@@ -1,0 +1,4310 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__107",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U014",
+      "memo_ids": [
+        "red_ash_27__rln_001",
+        "red_ash_27__rln_002"
+      ],
+      "side": "subject",
+      "from": {
+        "ref": "surface",
+        "name": "양산형 니케",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "char_라피",
+        "name": "라피",
+        "entity_type": "character"
+      },
+      "confidence": "유력한 해석",
+      "rationale": "red_ash_27의 화자 '양산형 니케'는 레드 후드가 이름을 묻자 자신의 이름이 라피라고 직접 밝히므로 개인 캐릭터 라피(char_라피)를 가리킨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_27",
+          "line_start": 78,
+          "line_end": 81,
+          "quote": "레드 후드: 그래서, 네 이름.\n양산형 니케: ··· ···.\n양산형 니케: 라피.\n양산형 니케: 라피라고 합니다."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__107__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "a.c.p.u._freeze_03__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 범인을 잡겠다는 노벨에게 지휘관이 선택지에서 같이 범인을 잡아내자고 협력을 말한다 / 선후·근거: a.c.p.u._freeze_03 선택지 갈래에서 처음 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_03",
+          "line_start": 120,
+          "line_end": 120,
+          "quote": "노벨: 반드시 범인을 이 손으로 잡는 것입니다!"
+        },
+        {
+          "scene_id": "a.c.p.u._freeze_03",
+          "line_start": 126,
+          "line_end": 126,
+          "quote": "  [OPTION TEXT=\"같이 범인을 잡아내자!\"]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__002",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__107__001"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "a.c.p.u._freeze_03__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노벨이 지휘관을 왓슨이라 부르며 자신의 완벽한 파트너라고 지목한다 / 선후·근거: 앞 기록 D1__107__001 바로 다음 줄에서 같은 선택지 갈래 대화로 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_03",
+          "line_start": 126,
+          "line_end": 127,
+          "quote": "  [OPTION TEXT=\"같이 범인을 잡아내자!\"]\n    노벨: 역시 왓슨, 저의 완벽한 파트너인 것입니다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__003",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "phantom_thief_vs_detective_13__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노벨이 팬텀 쪽과 함께 있는 지휘관(왓슨)에게 팬텀에게 넘어갔느냐며 절대 용서할 수 없다고 반발한다 / 선후·근거: 다른 이야기 기록들과 작중 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "phantom_thief_vs_detective_13",
+          "line_start": 14,
+          "line_end": 16,
+          "quote": "노벨: 왓슨!\n노벨: 왓슨도 팬텀에게 넘어가 버린 것입니까?!\n노벨: 절대 용서할 수 없다는 것입니다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__004",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "courthouse_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 재판 소동이 끝난 뒤 노벨이 지휘관(왓슨)에게 멋진 싸움이었다며 역시 한 팀이 되어 탐정 수사를 해야 한다고 말한다 / 선후·근거: 다른 이야기 기록들과 작중 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "courthouse_01",
+          "line_start": 179,
+          "line_end": 180,
+          "quote": "노벨: 그래도 멋진 싸움이었습니다 왓슨!\n노벨: 역시 우리는 한 팀이 되어서 탐정 수사를···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__005",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "novel_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 셜록 홈즈의 명대사를 이어 말한 지휘관을 노벨이 과연 자신의 조수라며 왓슨이라 칭찬한다 / 선후·근거: novel_03의 선택지 한 갈래에서만 나오는 진술이므로 독립 갈래 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "novel_03",
+          "line_start": 21,
+          "line_end": 23,
+          "quote": "  [OPTION TEXT=\"···[그게 아무리 믿기 어려운 것일지라도.]\"]\n    노벨: 셜록 홈즈의 명대사를 외우고 있다니···.\n    노벨: 과연 제 조수인 것입니다, 왓슨!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__006",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "timeline",
+        "scene_id": "novel_03",
+        "evidence": [
+          {
+            "scene_id": "novel_03",
+            "line_start": 13,
+            "line_end": 14,
+            "quote": "노벨: 저와 함께 관찰하는 것입니다.\n노벨: 그리고 거기서부터 추론하는 거죠."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "novel_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노벨이 어제 지휘관이 자신의 조수로 붙어 있던 동안 조건 없이 명탐정의 감이 발동되었다고 돌아본다 / 선후·근거: 같은 이야기의 앞 장면 novel_03에서 함께 현장 관찰과 추론을 진행한 일을 가리킨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "novel_04",
+          "line_start": 158,
+          "line_end": 160,
+          "quote": "노벨: 하지만 왓슨.\n노벨: 당신이 어제 제 조수로 붙어 있던 동안만은,\n노벨: 아무런 조건도 필요없이, 그냥 숨 쉬듯이 [명탐정의 감]이 발동되었던 것입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__007",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__107__006"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "novel_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노벨이 앞으로 지휘관을 끌고 다니면 미해결 사건이 없을 것이라며 보수를 5대 5로 나누는 조건으로 자신의 전속 조수가 되어 달라고 제안한다 / 선후·근거: 앞 기록 D1__107__006의 어제 조수 동행 회고에 이어 현재 전속 조수를 제안한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "novel_04",
+          "line_start": 161,
+          "line_end": 171,
+          "quote": "노벨: 그렇다는 건 즉, 제가 앞으로 왓슨 당신을 열심히 끌고 다니기만 하면.\n노벨: 미해결 사건 제로!\n노벨: 그 어떤 난제라도 척척 해결하는 방주판 셜록 홈즈가 될 수 있는 것입니다!\n노벨: 그런 의미에서, 왓슨.\n노벨: 제 전속 조수가 될 생각은 없는 것입니까?\n노벨: 보수는 물론 7대 3···\n[CHOICE_START]\n  [OPTION TEXT=\"흐음.\"]\n  [OPTION_END]\n[CHOICE_END]\n노벨: ···5대 5로 나누고요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__008",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "novel_04__rln_001",
+        "novel_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노벨의 전속 조수 제안에 지휘관이 가끔씩이라면 괜찮을지도 모른다고 조건부로 수락하고 노벨이 반기며 사건을 찾아 나선다 / 선후·근거: novel_04 L173 선택지의 첫 번째 옵션 갈래에서 성립한 관계다",
+      "supporting_evidence": [
+        {
+          "scene_id": "novel_04",
+          "line_start": 164,
+          "line_end": 171,
+          "quote": "노벨: 그런 의미에서, 왓슨.\n노벨: 제 전속 조수가 될 생각은 없는 것입니까?\n노벨: 보수는 물론 7대 3···\n[CHOICE_START]\n  [OPTION TEXT=\"흐음.\"]\n  [OPTION_END]\n[CHOICE_END]\n노벨: ···5대 5로 나누고요."
+        },
+        {
+          "scene_id": "novel_04",
+          "line_start": 174,
+          "line_end": 174,
+          "quote": "  [OPTION TEXT=\"가끔씩이라면 괜찮을지도.\"]"
+        },
+        {
+          "scene_id": "novel_04",
+          "line_start": 179,
+          "line_end": 181,
+          "quote": "노벨: !!\n노벨: 그, 그렇다면···!!\n노벨은 신이 나서 매장 밖으로 뛰어나갔다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__009",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "novel_04__rln_001",
+        "novel_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노벨의 보수 5대 5 조건 전속 조수 제안에 지휘관이 그런 조건을 더하지 않아도 된다며 수락하고 노벨이 반기며 사건을 찾아 나선다 / 선후·근거: novel_04 L173 선택지의 두 번째 옵션 갈래에서 성립한 관계다",
+      "supporting_evidence": [
+        {
+          "scene_id": "novel_04",
+          "line_start": 164,
+          "line_end": 171,
+          "quote": "노벨: 그런 의미에서, 왓슨.\n노벨: 제 전속 조수가 될 생각은 없는 것입니까?\n노벨: 보수는 물론 7대 3···\n[CHOICE_START]\n  [OPTION TEXT=\"흐음.\"]\n  [OPTION_END]\n[CHOICE_END]\n노벨: ···5대 5로 나누고요."
+        },
+        {
+          "scene_id": "novel_04",
+          "line_start": 176,
+          "line_end": 176,
+          "quote": "  [OPTION TEXT=\"굳이 그런 조건은 더하지 않아도 돼.\"]"
+        },
+        {
+          "scene_id": "novel_04",
+          "line_start": 179,
+          "line_end": 181,
+          "quote": "노벨: !!\n노벨: 그, 그렇다면···!!\n노벨은 신이 나서 매장 밖으로 뛰어나갔다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__010",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__107__007"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "novel_04__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노벨이 사건 취향까지 비슷하다며 지휘관(왓슨)을 평생 끌고 다녀야겠다고 말한다 / 선후·근거: 같은 장면 분기 전 공통 제안 기록 D1__107__007 뒤에 합류 후 공통 구간 대사로 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "novel_04",
+          "line_start": 203,
+          "line_end": 204,
+          "quote": "노벨: 무시무시한 것입니다. 이런 쪽의 취향까지 비슷하다니···.\n노벨: 역시 왓슨은 제가 평생 끌고 다녀야겠다는 생각이 드는 것입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__011",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "novel_04__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노벨이 명탐정의 감 발동 만능키가 생겼다며 지휘관에게 행선지를 정하게 하고 함께 사건이 있는 곳으로 달려 나간다 / 선후·근거: novel_04 합류 뒤 공통 구간에서 두 사람의 수사 동행이 실행된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "novel_04",
+          "line_start": 186,
+          "line_end": 188,
+          "quote": "노벨: 사건이 있는 곳으로 가는 것입니다!\n노벨: 기왕 [명탐정의 감] 발동 만능키가 생겼으니,\n노벨: 여기저기 날뛰면서 명성을 쌓아두는 게 인지상정!"
+        },
+        {
+          "scene_id": "novel_04",
+          "line_start": 203,
+          "line_end": 210,
+          "quote": "노벨: 무시무시한 것입니다. 이런 쪽의 취향까지 비슷하다니···.\n노벨: 역시 왓슨은 제가 평생 끌고 다녀야겠다는 생각이 드는 것입니다.\n노벨: 그럼, 달려 볼까요?\n[CHOICE_START]\n  [OPTION TEXT=\"전속력으로.\"]\n  [OPTION_END]\n[CHOICE_END]\n바바바바-!!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__012",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_novel_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노벨이 오늘부터 지휘관과 같은 건물에서 지내게 된 동거인이라고 인사한다 / 선후·근거: blabla_novel_001 도입부에서 처음 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_novel_001",
+          "line_start": 6,
+          "line_end": 17,
+          "quote": "  [MSG SENDER=\"노벨\"]\n    오늘부터,같은,건물에서,지내게된,\n  [MSG_END]\n  [MSG SENDER=\"노벨\"]\n    노벨이라고,)@합니다,,,\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    반가워\n  [MSG_END]\n  [MSG SENDER=\"노벨\"]\n    동거인으로서,저의단점을,미리,말씀드리면,\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__013",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__107__012"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "blabla_novel_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 노벨의 인사에 반갑다고 답하고 시스템 지문으로 흥미로운 동거인이 생겼음이 확인된다 / 선후·근거: 앞 기록 D1__107__012의 인사 뒤 같은 대화 말미의 시스템 서술로 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_novel_001",
+          "line_start": 6,
+          "line_end": 14,
+          "quote": "  [MSG SENDER=\"노벨\"]\n    오늘부터,같은,건물에서,지내게된,\n  [MSG_END]\n  [MSG SENDER=\"노벨\"]\n    노벨이라고,)@합니다,,,\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    반가워\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_novel_001",
+          "line_start": 121,
+          "line_end": 123,
+          "quote": "  [MSG SENDER=\"시스템\" IS_SYSTEM=\"true\"]\n    ···아무래도 아주 흥미로운 동거인이 생긴 것 같다.\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__014",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_novel_001__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노벨이 같이 가도 되느냐는 지휘관에게 조수인 왓슨이 같이 가지 않으면 누가 명탐정과 함께하겠느냐며 조수로 여긴다 / 선후·근거: 개인 메신저 이야기 첫 장면(001)에서 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_novel_001",
+          "line_start": 86,
+          "line_end": 97,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    내가 같이 가도 되는 거야?\n  [MSG_END]\n  [MSG SENDER=\"노벨\"]\n    당연한,거십니다,\n  [MSG_END]\n  [MSG SENDER=\"노벨\"]\n    조수인,왓슨이,같이,가지않으면,\n  [MSG_END]\n  [MSG SENDER=\"노벨\"]\n    누가,명탐정과,함게한단,것입니까?\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__015",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__107__014"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "blabla_novel_005__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노벨이 가만히 있는 것보다 왓슨(지휘관)에게 도움이 되는 것이 더 보람차다고 말한다 / 선후·근거: 앞 기록 D1__107__014에 이어 같은 개인 메신저 이야기의 뒤 장면(005)에서 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_novel_005",
+          "line_start": 72,
+          "line_end": 77,
+          "quote": "  [MSG SENDER=\"노벨\"]\n    하지만,가만히,있는것,보단,\n  [MSG_END]\n  [MSG SENDER=\"노벨\"]\n    왓슨의,도움이,되는것이,더,보람찬,것입니다,,,\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__016",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_novel_005__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도와줬으면 하는 일이 산더미라며 바로 지휘관실로 와 달라는 지휘관의 요청에 노벨이 알겠다며 기다리라고 수락한다 / 선후·근거: blabla_novel_005에서 요청과 수락으로 업무 조력이 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_novel_005",
+          "line_start": 63,
+          "line_end": 65,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    도와줬으면 하는 일은 산더미지\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_novel_005",
+          "line_start": 72,
+          "line_end": 86,
+          "quote": "  [MSG SENDER=\"노벨\"]\n    하지만,가만히,있는것,보단,\n  [MSG_END]\n  [MSG SENDER=\"노벨\"]\n    왓슨의,도움이,되는것이,더,보람찬,것입니다,,,\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    그럼 바로 지휘관실로 와줘\n  [MSG_END]\n  [MSG SENDER=\"노벨\"]\n    ,,알겠읍니다,,\n  [MSG_END]\n  [MSG SENDER=\"노벨\"]\n    기다리십시오,,,\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__017",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_A.C.P.U.",
+          "name": "A.C.P.U.",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "one_more_time_05__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 키리가 A.C.P.U. 소속 대원으로 활동한다 / 선후·근거: 지휘관이 A.C.P.U.에 도움을 청하자 미란다·폴리와 함께 당사자로 응답하고 베이와 클레이가 A.C.P.U. 앞에서 시범을 보이는 지문으로 소속이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "one_more_time_05",
+          "line_start": 8,
+          "line_end": 22,
+          "quote": "  [OPTION TEXT=\"그래서 그런데 혹시 A.C.P.U. 가 도와줄 수 있을까?\"]\n  [OPTION_END]\n[CHOICE_END]\n미란다: 예? 저희가 말입니까?\n키리: 어··· 혹시 치어리딩 할 때 시력이 좋아야 하나요?\n키리: 제가 눈이 안 좋아서요···.\n베이: 체력과 유연성 그리고 담력정도만 있으면 돼.\n미란다: 오호.\n미란다: 대부분 경찰이 가지고 있어야 할 능력들입니다!\n폴리: 뭐··· 그렇긴 하졍.\n키리: 제가 이쪽으로는 문외한이라 그런데 보통 치어리딩은 어떻게 하는 건가요?\n클레이: 앗, 한 번 보여드릴까요옷~?\n키리: 와아~ 그럼 감사하죠!\n베이: 그럼 치어리딩이 어떤 건지 가볍게 보여줄게.\n베이와 클레이는 A.C.P.U. 앞에서 폼폼을 흔들며 짧은 치어리딩을 선보였다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__018",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_A.C.P.U.",
+          "name": "A.C.P.U.",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "a.c.p.u._freeze_03__rln_001",
+        "reborn_evil_06__rln_002",
+        "police_station_05__rln_001",
+        "quiry_02__rln_003",
+        "quiry_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 키리가 여러 장면에서 자신을 A.C.P.U. 소속 경찰관이라고 소개하고 A.C.P.U.를 저희 스쿼드로 부른다 / 선후·근거: 여러 이야기에서 같은 소속 진술이 변화 없이 되풀이되어 한 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_03",
+          "line_start": 89,
+          "line_end": 92,
+          "quote": "키리: 경찰관으로서 아주 흥미로운 이야기긴 하네요.\n노벨: 엇, 당신은···.\n키리: 안녕하세요, 노벨.\n키리: 저는 A.C.P.U.의 키리라고 합니다."
+        },
+        {
+          "scene_id": "reborn_evil_06",
+          "line_start": 37,
+          "line_end": 37,
+          "quote": "키리: A.C.P.U. 소속 키리라고 합니다."
+        },
+        {
+          "scene_id": "police_station_05",
+          "line_start": 111,
+          "line_end": 111,
+          "quote": "키리: 이건 저희 A.C.P.U.에서 사용하는 펜··· 이 아니네요!"
+        },
+        {
+          "scene_id": "quiry_02",
+          "line_start": 39,
+          "line_end": 39,
+          "quote": "키리: 저는 A.C.P.U. 소속 키리라고 합니다."
+        },
+        {
+          "scene_id": "quiry_03",
+          "line_start": 20,
+          "line_end": 20,
+          "quote": "키리: 저는 A.C.P.U. 소속 키리라고 합니다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__019",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_A.C.P.U.",
+          "name": "A.C.P.U.",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "quiry_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리가 A.C.P.U.에 자신·미란다와 함께 행정 업무 처리 능력이 뛰어난 키리라는 니케가 있다고 설명한다 / 선후·근거: 제3자인 폴리의 진술로 다른 이야기 기록들과 작중 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "quiry_00",
+          "line_start": 90,
+          "line_end": 91,
+          "quote": "폴리: 저희 A.C.P.U.에는 저랑 미란다, 그리고 키리라는 니케가 있어영.\n폴리: 행정 업무 처리 능력이 뛰어나서 현장에는 거의 나오지 않는답니당."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__020",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "a.c.p.u._freeze_05__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 키리가 시력은 나쁘지만 지휘관만큼은 잘 보여 순찰 업무에서 자신과 지휘관을 한 팀으로 배정했다고 말하며 잘 부탁한다고 인사한다 / 선후·근거: a.c.p.u._freeze_05에서 순찰 팀 편성을 알리며 처음 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_05",
+          "line_start": 26,
+          "line_end": 29,
+          "quote": "키리: 둘 다 저희가 미리 정해왔어요.\n키리: 일단 저와 지휘관이 한 팀이에요.\n키리: 제가 시력은 나쁘지만 지휘관만큼은 잘 보이기 때문에 어쩔 수 없이 같은 팀으로 배정하였어요.\n키리: 잘 부탁드립니다, 지휘관."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__021",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__107__020"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "a.c.p.u._freeze_05__rln_001",
+        "a.c.p.u._freeze_06__rln_001",
+        "a.c.p.u._freeze_11__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 인사를 받아 키리와 한 팀으로 구역 순찰을 출발하고, 순찰 중 떨어지지 않고 붙어 다니기로 합의하며, 사건 발생 뒤 함께 디저트 존으로 범인을 잡으러 나선다 / 선후·근거: 앞 기록 D1__107__020의 팀 배정 안내 뒤 같은 이야기 05·06·11장면에 걸쳐 한 팀 협력 행동이 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_05",
+          "line_start": 27,
+          "line_end": 33,
+          "quote": "키리: 일단 저와 지휘관이 한 팀이에요.\n키리: 제가 시력은 나쁘지만 지휘관만큼은 잘 보이기 때문에 어쩔 수 없이 같은 팀으로 배정하였어요.\n키리: 잘 부탁드립니다, 지휘관.\n[CHOICE_START]\n  [OPTION TEXT=\"잘 부탁해.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "a.c.p.u._freeze_05",
+          "line_start": 108,
+          "line_end": 114,
+          "quote": "키리: 저희도 출발할까요, 지휘관?\n[CHOICE_START]\n  [OPTION TEXT=\"그래, 가자.\"]\n  [OPTION_END]\n[CHOICE_END]\n그렇게 우리는 세 팀으로 나뉘었고.\n각자의 구역을 순찰하러 흩어졌다."
+        },
+        {
+          "scene_id": "a.c.p.u._freeze_06",
+          "line_start": 137,
+          "line_end": 145,
+          "quote": "키리: ···그래도 전 괜찮아요!\n키리: 지휘관이 있으니까요.\n키리: 이 흐릿한 세상에 선명한 사람이 한 명 있다는 사실 만으로도 엄청 든든하거든요.\n자신 있게 웃어 보이는 키리의 표정에서 두려움이라고는 전혀 찾아볼 수 없었다.\n[CHOICE_START]\n  [OPTION TEXT=\"그래, 그럼 떨어지지 말고 잘 붙어있자.\"]\n  [OPTION_END]\n[CHOICE_END]\n키리: 네!"
+        },
+        {
+          "scene_id": "a.c.p.u._freeze_11",
+          "line_start": 107,
+          "line_end": 121,
+          "quote": "  [OPTION TEXT=\"어서 디저트 존으로 가서 범인을 잡자.\"]\n  [OPTION_END]\n[CHOICE_END]\n키리: 하, 하지만···.\n[CHOICE_START]\n  [OPTION TEXT=\"키리.\"]\n  [OPTION_END]\n[CHOICE_END]\n키리: ··· ···.\n키리: ···알겠어요.\n키리: 지휘관.\n키리: 만약 지휘관의 미각이 진짜 사라진 거라면.\n키리: 제가 어떻게 해서든 책임질게요.\n키리: ···빨리 가요···!\n키리는 앞으로 빠르게 달려 나갔다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__022",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "a.c.p.u._freeze_05__rln_002",
+        "a.c.p.u._freeze_11__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 키리가 지휘관의 안전을 최우선으로 하겠다고 다짐하고, 지휘관의 미각이 정말 사라진 거라면 어떻게 해서든 책임지겠다고 거듭 다짐한다 / 선후·근거: a.c.p.u._freeze_05와 11에서 지휘관을 지키고 책임지겠다는 같은 방향의 다짐이 되풀이된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_05",
+          "line_start": 97,
+          "line_end": 97,
+          "quote": "키리: 저도 지휘관의 안전을 최우선으로 할 테니 믿고 맡겨주세요, 라피!"
+        },
+        {
+          "scene_id": "a.c.p.u._freeze_11",
+          "line_start": 117,
+          "line_end": 119,
+          "quote": "키리: 지휘관.\n키리: 만약 지휘관의 미각이 진짜 사라진 거라면.\n키리: 제가 어떻게 해서든 책임질게요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__023",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "a.c.p.u._freeze_06__rln_001",
+        "quiry_04__rln_002",
+        "liars_end_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 키리가 흐릿한 세상에 선명하게 보이는 지휘관이 있어 든든하다고 말하고, 반짝반짝 선명하게 보이는 지휘관이 소문대로 잘생겼다고 호감을 표하며, 지휘관과 함께 일하는 것이 좋다고 동의한다 / 선후·근거: 여러 이야기에서 지휘관에 대한 호감과 의지가 변화 없이 되풀이되며 이야기 간 작중 선후 근거가 없어 독립 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_06",
+          "line_start": 137,
+          "line_end": 139,
+          "quote": "키리: ···그래도 전 괜찮아요!\n키리: 지휘관이 있으니까요.\n키리: 이 흐릿한 세상에 선명한 사람이 한 명 있다는 사실 만으로도 엄청 든든하거든요."
+        },
+        {
+          "scene_id": "quiry_04",
+          "line_start": 118,
+          "line_end": 120,
+          "quote": "키리는 찌푸린 눈빛이 아닌 또렷한 눈으로 나를 쳐다보며 말했다.\n키리: 요즘 반짝반짝 지휘관 얼굴이 엄청 선명하게 잘 보이는데요.\n키리: 진짜 소문대로 잘 생기셨어요!"
+        },
+        {
+          "scene_id": "liars_end_04",
+          "line_start": 43,
+          "line_end": 44,
+          "quote": "미란다: 지휘관과 함께 일하는 건 똑같으니 전 뭐든 좋습니다!\n키리: 헤헤, 저도요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__024",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_갓데스_스쿼드",
+          "name": "갓데스 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "red_ash_lost_07",
+            "line_start": 19,
+            "line_end": 22,
+            "quote": "라푼젤: 그러던 중 여러분의 이야기를 전해 들었어요.\n라푼젤: 이 세상에 빛과 희망을 가져다주는 여러분들의 이야기를요.\n라푼젤: 함께 하고 싶다고 생각했어요.\n라푼젤: 그래서 찾아왔어요. 승리의 여신인 니케가 되어."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_lost_07__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라푼젤이 니케가 되기 전 세상에 빛과 희망을 주는 갓데스 스쿼드의 이야기를 전해 듣고 함께하고 싶어 니케가 되어 찾아왔다고 밝힌다 / 선후·근거: 합류하기 전 시점의 동경과 합류 의지를 원문 문장이 직접 가리킨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_lost_07",
+          "line_start": 19,
+          "line_end": 22,
+          "quote": "라푼젤: 그러던 중 여러분의 이야기를 전해 들었어요.\n라푼젤: 이 세상에 빛과 희망을 가져다주는 여러분들의 이야기를요.\n라푼젤: 함께 하고 싶다고 생각했어요.\n라푼젤: 그래서 찾아왔어요. 승리의 여신인 니케가 되어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__025",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_갓데스_스쿼드",
+          "name": "갓데스 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__107__024"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "red_ash_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라푼젤이 갓데스 스쿼드의 일원인 것이 자랑스럽다고 자부심을 밝힌다 / 선후·근거: 합류 전 동경을 말한 앞 기록 D1__107__024보다 뒤인 스쿼드 일원 활동 시점의 대사다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_01",
+          "line_start": 11,
+          "line_end": 12,
+          "quote": "릴리바이스: 자, 라푼젤도 자랑스러워해봐.\n라푼젤: 가, 갓데스 스쿼드의 일원인 게 자, 자랑스러워요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__026",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_갓데스_스쿼드",
+          "name": "갓데스 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "rapunzel_03__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라푼젤이 과거 갓데스 스쿼드로 싸우던 시절 서로 믿고 의지할 수 있는 동료와 사명감이 있어 힘들었지만 즐거웠다고 회고한다 / 선후·근거: 스쿼드 활동기 전반을 돌아보는 회고 평가로 특정 성립 시점 장면 없이 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rapunzel_03",
+          "line_start": 85,
+          "line_end": 96,
+          "quote": "라푼젤: 우린 [갓데스] 스쿼드라 불렸어요. 후후, 조금 장난 같은 이름이죠?\n[CHOICE_START]\n  [OPTION TEXT=\"구성 인원은?\"]\n  [OPTION_END]\n[CHOICE_END]\n라푼젤: 저와 스노우 화이트, 홍련, 도로시, 레드 후드.\n라푼젤: ···릴리스가 있었죠.\n라푼젤: 즐거웠던 것 같아요.\n라푼젤: 너무 힘들고 고통스러운 나날이었지만.\n라푼젤: 서로 믿고 의지할 수 있는 동료가 있었고.\n라푼젤: 인류를 위해 싸운다는 사명감도 가지고 있었으니까요.\n라푼젤: 음. 예. 지금 와서 생각해 보면··· 즐거웠던 것 같아요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__027",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_갓데스_스쿼드",
+          "name": "갓데스 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_lost_07__rln_001",
+        "hongryeon_blackshadow_00__rln_002",
+        "ark_guardian_13__rln_001",
+        "rapunzel_03__rln_003",
+        "redhood_00__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라푼젤이 갓데스 스쿼드에 합류해 대원으로 소속·활동한다 / 선후·근거: red_ash_lost_07에서 합류 인사를 받아들여 맞이하고 hongryeon_blackshadow_00·ark_guardian_13에서 대원으로 활동하며, rapunzel_03·redhood_00은 앞서 성립한 소속을 다시 전하는 회고·전언이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_lost_07",
+          "line_start": 3,
+          "line_end": 4,
+          "quote": "라푼젤: 오, 오늘부터 갓데스 스쿼드에 합류하게 된 페어리 테일 모델 3번, 라푼젤이라고 합니다.\n라푼젤: 자, 잘 부탁드려요."
+        },
+        {
+          "scene_id": "red_ash_lost_07",
+          "line_start": 28,
+          "line_end": 30,
+          "quote": "라푼젤: 그러니 앞으로 잘 부탁드립니다.\n지휘관: 좋아. 라푼젤.\n지휘관: 너는 어떤 능력이 있지?"
+        },
+        {
+          "scene_id": "hongryeon_blackshadow_00",
+          "line_start": 11,
+          "line_end": 13,
+          "quote": "릴리바이스: 어쩔 수 없네. 우리가 인사하자.\n릴리바이스: 먼저 나. 릴리바이스. 갓데스 스쿼드의 리더를 맡고 있어.\n라푼젤: 라푼젤이라고 해요."
+        },
+        {
+          "scene_id": "ark_guardian_13",
+          "line_start": 3,
+          "line_end": 10,
+          "quote": "릴리바이스: 라푼젤. 상황은?\n라푼젤: ···사망자 34명. 부상자 84명이에요.\n릴리바이스: ···그래. 알겠어.\n라푼젤: 일단 사망자분들을 수습하고\n지휘관: 잠깐. 뭔가 있는 것 같은데.\n릴리바이스: 예?\n푸슝--!!\n라푼젤이 쓰러진다."
+        },
+        {
+          "scene_id": "ark_guardian_13",
+          "line_start": 28,
+          "line_end": 30,
+          "quote": "검은 니케가 가볍게 지상에 착지한다. 갓데스를 바라본다.\n릴리바이스: ···단독으로 빔 병기를 폭격 규모로 사용. 자가 부상 능력.\n릴리바이스: 니케의 외형. 보조와 회복 담당을 먼저 저격한 전술 이해력."
+        },
+        {
+          "scene_id": "rapunzel_03",
+          "line_start": 82,
+          "line_end": 91,
+          "quote": "라푼젤: 저를 포함한 수 명이 적합자로 판명되었고.\n라푼젤: 얼마 지나지 않아 우리들은 니케로 다시 태어났어요.\n라푼젤: 그리고 우린 싸웠어요. 인류를 멸망 직전까지 몰고 간 랩쳐들과.\n라푼젤: 우린 [갓데스] 스쿼드라 불렸어요. 후후, 조금 장난 같은 이름이죠?\n[CHOICE_START]\n  [OPTION TEXT=\"구성 인원은?\"]\n  [OPTION_END]\n[CHOICE_END]\n라푼젤: 저와 스노우 화이트, 홍련, 도로시, 레드 후드.\n라푼젤: ···릴리스가 있었죠."
+        },
+        {
+          "scene_id": "redhood_00",
+          "line_start": 113,
+          "line_end": 119,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"아니. 갓데스 멤버들한테.\"]\n  [OPTION_END]\n[CHOICE_END]\n레드 후드: ··· ···.\n아니스: ···우리 직접 만난 적이 몇 번 있어.\n아니스: 스노우 화이트, 라푼젤, 홍련이랑."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__028",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_갓데스_스쿼드",
+          "name": "갓데스 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_lost_07__rln_001",
+        "red_ash_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라푼젤이 오늘부터 갓데스 스쿼드에 합류하게 되었다고 소개하고 자신이 갓데스 스쿼드의 일원이라고 말한다 / 선후·근거: 라푼젤 본인의 소속 진술이 두 장면에서 변화 없이 이어져 한 기록에 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_lost_07",
+          "line_start": 3,
+          "line_end": 4,
+          "quote": "라푼젤: 오, 오늘부터 갓데스 스쿼드에 합류하게 된 페어리 테일 모델 3번, 라푼젤이라고 합니다.\n라푼젤: 자, 잘 부탁드려요."
+        },
+        {
+          "scene_id": "red_ash_01",
+          "line_start": 12,
+          "line_end": 12,
+          "quote": "라푼젤: 가, 갓데스 스쿼드의 일원인 게 자, 자랑스러워요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__029",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_갓데스_스쿼드",
+          "name": "갓데스 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_릴리바이스",
+          "name": "릴리바이스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "ark_guardian_13__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 릴리바이스가 갓데스 일행 중 먼저 저격당한 라푼젤을 스쿼드의 보조와 회복 담당으로 언급한다 / 선후·근거: ark_guardian_13에서 릴리바이스의 전황 분석 대사로 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ark_guardian_13",
+          "line_start": 9,
+          "line_end": 10,
+          "quote": "푸슝--!!\n라푼젤이 쓰러진다."
+        },
+        {
+          "scene_id": "ark_guardian_13",
+          "line_start": 28,
+          "line_end": 30,
+          "quote": "검은 니케가 가볍게 지상에 착지한다. 갓데스를 바라본다.\n릴리바이스: ···단독으로 빔 병기를 폭격 규모로 사용. 자가 부상 능력.\n릴리바이스: 니케의 외형. 보조와 회복 담당을 먼저 저격한 전술 이해력."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__030",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_릴리바이스",
+          "name": "릴리바이스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레드_후드",
+          "name": "레드 후드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_릴리바이스",
+          "name": "릴리바이스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_05__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 릴리바이스가 자신을 포함한 스쿼드원들과 레드 후드를 서로 소중한 동료들로 지칭한다 / 선후·근거: red_ash_05(연표 20)에서 릴리바이스의 대사로 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_05",
+          "line_start": 32,
+          "line_end": 36,
+          "quote": "릴리바이스: 그런데 우리 모두 그렇게 생각하고 있어.\n릴리바이스: 스노우 화이트가 너보고 여기 계속 있으라는 이유가 뭐겠어?\n릴리바이스: 넌 여기 있는 게 가장 어울리는 사람이라는 의미야.\n릴리바이스: 그러니 다시 한번 잘 생각해 봐.\n릴리바이스: 마지막을 소중한 동료들 곁에서 보내는 거."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__031",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_릴리바이스",
+          "name": "릴리바이스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레드_후드",
+          "name": "레드 후드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_릴리바이스",
+          "name": "릴리바이스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_05__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 릴리바이스가 레드 후드만큼 갓데스에 어울리는 사람은 없다며 마지막을 동료들 곁에서 보내는 것을 다시 생각해 보라고 권유한다 / 선후·근거: red_ash_05(연표 20)에서 처음 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_05",
+          "line_start": 29,
+          "line_end": 36,
+          "quote": "릴리바이스: 후후. 글쎄. 내가 보기엔 너만큼 갓데스에 어울리는 사람은 없는 것 같은데.\n레드 후드: 비아냥거리는 솜씨가 늘었네, 릴리스.\n릴리바이스: 네가 아니라고 생각한다면 어쩔 수 없지.\n릴리바이스: 그런데 우리 모두 그렇게 생각하고 있어.\n릴리바이스: 스노우 화이트가 너보고 여기 계속 있으라는 이유가 뭐겠어?\n릴리바이스: 넌 여기 있는 게 가장 어울리는 사람이라는 의미야.\n릴리바이스: 그러니 다시 한번 잘 생각해 봐.\n릴리바이스: 마지막을 소중한 동료들 곁에서 보내는 거."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__032",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레드_후드",
+          "name": "레드 후드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_릴리바이스",
+          "name": "릴리바이스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레드_후드",
+          "name": "레드 후드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__107__031"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "red_ash_05__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 레드 후드가 동료들 곁에서 마지막을 보내라는 릴리바이스의 권유를 일 없다며 거절하고 고향으로 돌아가 조용히 눈 감겠다고 말한다 / 선후·근거: 앞 기록 D1__107__031 바로 다음 줄에서 그 권유를 거절한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_05",
+          "line_start": 35,
+          "line_end": 38,
+          "quote": "릴리바이스: 그러니 다시 한번 잘 생각해 봐.\n릴리바이스: 마지막을 소중한 동료들 곁에서 보내는 거.\n레드 후드: 일 없어. 난 고향으로 돌아가서 조용히 눈 감을 거니까.\n레드 후드: 오래된 노래나 들으면서 말이지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__033",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_릴리바이스",
+          "name": "릴리바이스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레드_후드",
+          "name": "레드 후드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_릴리바이스",
+          "name": "릴리바이스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__107__031"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "red_ash_20__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 릴리바이스가 동료들의 손에 마지막을 맡기지 않으려 도망치듯 이별한 레드 후드의 결정을 이해하며 그 이별을 안타까워한다 / 선후·근거: 공식 연표 20인 앞 기록 D1__107__031 뒤에 공식 연표 40이자 같은 이야기 뒤 장면인 red_ash_20에서 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_20",
+          "line_start": 52,
+          "line_end": 61,
+          "quote": "릴리바이스: 안타깝지.\n스노우 화이트: 안타까워요? 레드 후드가?\n릴리바이스: 아니. 너희들 모두.\n릴리바이스: 레드 후드가 내린 결정이 이해가 안 되는 건 아냐.\n릴리바이스: 몸이 점점 죽어가고 있는 것은 누구보다 잘 알았을 테고, 마지막이 어떻게 될지도 잘 알았겠지.\n릴리바이스: 최악은 마지막을 남의 손에 맡겨야 한다는 거였을 거야.\n릴리바이스: 다른 사람도 아닌, 너희들 손에.\n릴리바이스: 그런 상황에서 할 수 있는 선택이 뭐가 있었을까?\n릴리바이스: 도망치듯이 이별하는 것이 최선의 방법은 아니었겠지만\n릴리바이스: 누구도 상처받지 않는 방법 중 하나였을 거야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__034",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_V.T.C.",
+          "name": "V.T.C.",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_lost_07__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라푼젤이 거대 교단에서 운용하는 의료 센터 V.T.C.에서 왔다고 과거 소속 출신을 밝힌다 / 선후·근거: V.T.C. 가입 시점 장면이 원문에 없어 성립 시점을 특정하지 않고 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_lost_07",
+          "line_start": 9,
+          "line_end": 12,
+          "quote": "지휘관: 어디에서 왔다고 했지?\n라푼젤: 아, 예. V.T.C.에서 왔어요.\n도로시: V.T.C.라면 거대 교단에서 운용하는 의료 센터군요.\n라푼젤: 예. 맞아요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__035",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_V.T.C.",
+          "name": "V.T.C.",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도로시",
+          "name": "도로시",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_lost_07__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도로시가 거대 교단 의료 센터 V.T.C.에서 온 라푼젤이 차기 여교황으로 유력했던 인물이라고 말한다 / 선후·근거: 제3자인 도로시의 과거 지위 언급이며 성립 시점 장면이 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_lost_07",
+          "line_start": 10,
+          "line_end": 14,
+          "quote": "라푼젤: 아, 예. V.T.C.에서 왔어요.\n도로시: V.T.C.라면 거대 교단에서 운용하는 의료 센터군요.\n라푼젤: 예. 맞아요.\n도로시: ···그러고 보니 당신, 얼굴이 낯이 익네요.\n도로시: 분명 차기여교황으로 유력한···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__036",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_V.T.C.",
+          "name": "V.T.C.",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_lost_07__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라푼젤이 V.T.C.가 속한 거대 교단에서 차기 여교황으로 유력했던 직책을 모두 버려두고 왔다고 밝힌다 / 선후·근거: 발화 이전 직책을 내려놓은 사실을 말하며 성립 시점 장면이 따로 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_lost_07",
+          "line_start": 10,
+          "line_end": 15,
+          "quote": "라푼젤: 아, 예. V.T.C.에서 왔어요.\n도로시: V.T.C.라면 거대 교단에서 운용하는 의료 센터군요.\n라푼젤: 예. 맞아요.\n도로시: ···그러고 보니 당신, 얼굴이 낯이 익네요.\n도로시: 분명 차기여교황으로 유력한···.\n라푼젤: 그 직책은 모두 버려두고 왔어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__037",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_V.T.C.",
+          "name": "V.T.C.",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_07__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라푼젤이 랩쳐와 니케의 융합 및 침식 관련 이상 정황을 V.T.C.에 보고하겠다고 말한다 / 선후·근거: red_ash_07(연표 20)에서 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_07",
+          "line_start": 48,
+          "line_end": 50,
+          "quote": "지휘관: ···랩쳐 놈들이 이상한 짓을 하기 시작했다는 말이다.\n지휘관: 침식도 그렇고, 요즘 심상치가 않아.\n라푼젤: V.T.C.에게 보고할게요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__038",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_V.T.C.",
+          "name": "V.T.C.",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_09__rln_005",
+        "red_ash_lost_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라푼젤이 자신과 V.T.C.가 밤낮으로 침식 치료법을 연구하고 있으며 약 복용 경과를 봐서 V.T.C. 쪽에도 연락해 주기로 했다고 협력 관계를 밝힌다 / 선후·근거: red_ash_09와 유실물 기록 red_ash_lost_01에서 같은 침식 연구·연락 협력이 되풀이된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_09",
+          "line_start": 117,
+          "line_end": 118,
+          "quote": "라푼젤: 알려진지 얼마 되지 않았으니까요.\n라푼젤: 저도 그렇고, V.T.C.도 그렇고 밤낮으로 치료법을 연구하고 있어요."
+        },
+        {
+          "scene_id": "red_ash_lost_01",
+          "line_start": 17,
+          "line_end": 23,
+          "quote": "라푼젤: 제가 한 게 아니에요.\n라푼젤: V.T.C.에서 꾸준히 연구하고 있었으니까요.\n라푼젤: 제 역할은 그저, 레드 후드의 데이터를 분석해서 전달하는 것뿐이었어요.\n레드 후드: 뭐든 하긴 했다는 거 아냐~ 그럼 대단한 거지.\n레드 후드: 아아~ 내가 이렇게 대단하신 분들의 보살핌을 받아도 되는 건가?\n라푼젤: 자꾸 이상한 소리 말고 얼른 드셔보세요.\n라푼젤: 먹고 경과를 봐서, V.T.C. 쪽에도 연락해 주기로 했어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__039",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_V.T.C.",
+          "name": "V.T.C.",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_lost_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라푼젤이 프로토타입 침식 치료제를 만들어 내기까지 V.T.C.가 꾸준히 연구하고 자신은 레드 후드의 데이터를 분석해 전달하는 역할을 했다고 설명한다 / 선후·근거: 약 제작 이전의 데이터 전달 경위를 말하며 성립 시점 장면이 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_lost_01",
+          "line_start": 12,
+          "line_end": 19,
+          "quote": "라푼젤: 기존에 쌓여있던 데이터를 기반으로,\n라푼젤: 지난번에 레드 후드에게 얻은 혈액 등을 통해서,\n라푼젤: 프로토타입의 약을 만들어 냈어요.\n레드 후드: 벌써 프로토타입이 나왔다고?\n레드 후드: 성녀님 이거~ 알고 있던 것보다  훨씬 더 유능한 사람이었잖아!\n라푼젤: 제가 한 게 아니에요.\n라푼젤: V.T.C.에서 꾸준히 연구하고 있었으니까요.\n라푼젤: 제 역할은 그저, 레드 후드의 데이터를 분석해서 전달하는 것뿐이었어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__040",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신데렐라",
+          "name": "신데렐라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__149#E7",
+          "name": "페어리 테일 모델",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엔더슨",
+          "name": "엔더슨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_07__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관(엔더슨)이 페어리 테일 모델을 노린 연구소 습격 브리핑에서 준비 중이던 페어리 테일 모델 2기는 완파되고 완성된 신데렐라는 유리 구두와 함께 실종되었다고 말한다 / 선후·근거: 공식 연표 20인 red_ash_07에서 처음 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_07",
+          "line_start": 9,
+          "line_end": 16,
+          "quote": "릴리바이스: 페어리 테일 모델을 노린 것이라고 생각해도 되겠죠?\n지휘관: 그래. 명백하다.\n지휘관: 일단 시설은 궤멸 상태다.\n지휘관: 인간 및 니케는 전멸. 제대로 된 반항도 못 해보고 전멸했어.\n지휘관: 준비 중이던 페어리 테일 모델 2기는 완파.\n지휘관: 이렇게까지 할 필요가 있나 싶을 정도로 파괴됐어.\n지휘관: 악의가 느껴질 정도야.\n지휘관: 그리고 완성된 신데렐라는 실종됐다. 전용 무장인 유리 구두와 함께."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__041",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신데렐라",
+          "name": "신데렐라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__149#E7",
+          "name": "페어리 테일 모델",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_베르누이아",
+          "name": "베르누이아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__107__040"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "gingerbreadhouse_08__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 베르누이아가 신데렐라의 완벽한 힘 컨트롤을 보고 과연 페어리테일 타입 출신답다고 평가한다 / 선후·근거: 공식 연표 20인 앞 기록 D1__107__040 뒤에 공식 연표 855인 gingerbreadhouse_08에서 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "gingerbreadhouse_08",
+          "line_start": 12,
+          "line_end": 13,
+          "quote": "베르누이아: 예상했던 것, 아니 그 이상으로 니케로서 컨트롤은 완벽해.\n베르누이아: 과연 페어리테일 타입 출신답네."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__042",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신데렐라",
+          "name": "신데렐라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__149#E7",
+          "name": "페어리 테일 모델",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "비공식 보고서 작성자",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "old_tales_lost_12__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 비공식 침식 보고서 작성자가 양산형이 아닌 페어리 테일 모델의 니케가 침식에 걸리면 어떻게 될지 확인해야 한다며 신데렐라가 어떻게 될지 기대한다 / 선후·근거: 연표 번호가 없는 유실물 기록으로 다른 기록과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "old_tales_lost_12",
+          "line_start": 5,
+          "line_end": 10,
+          "quote": "양산형이 아닌, 페어리 테일 모델의 니케가 침식에 걸리면 어떻게 될지 확인해야 한다.\n내 예상이 맞다면, 랩쳐는 페어리 테일 모델의 니케를 일회성으로 소모하지 않을 것이다.\n그렇게나 강한 니케는 랩쳐 입장에서도 귀할 테니까.\n기대감에잠을이루지못할정도다.\n어떻게될까어떻게될까.\n신데렐라는어떻게될까"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": [
+        "레드 슈즈"
+      ]
+    },
+    {
+      "link_id": "D1__107__043",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "상부",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엔더슨",
+          "name": "엔더슨",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엔더슨",
+          "name": "엔더슨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_07__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관(엔더슨)이 살아 있는 랩쳐 융합 잔해 건을 상부에 보고를 올리고 상부에서 이를 회수해 가기 전까지 대기하겠다고 말해 상부의 지휘·관할 아래 있음을 드러낸다 / 선후·근거: red_ash_07(연표 20)에서 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_07",
+          "line_start": 33,
+          "line_end": 33,
+          "quote": "라푼젤: ···융합··· 되어 있군요."
+        },
+        {
+          "scene_id": "red_ash_07",
+          "line_start": 45,
+          "line_end": 46,
+          "quote": "릴리바이스: 응. 전후 사정은 잘 모르겠지만, 랩쳐가 니케와 융합을 시도했고.\n릴리바이스: 그 과정에서 쇼크가 와서 사망한 것으로 보여."
+        },
+        {
+          "scene_id": "red_ash_07",
+          "line_start": 51,
+          "line_end": 55,
+          "quote": "지휘관: 그래. 나도 상부에 보고를 올리겠다.\n레드 후드: 이거 이대로 그냥 냅둬?\n지휘관: 그래. 랩쳐가 살아있다는 건 중요한 점이다.\n지휘관: 좀 더 조사에 도움이 되겠지.\n지휘관: 우린 오늘 이곳에서 머물면서, 상부에서 이걸 회수해가기 전까지 대기한다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__044",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "상부",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엔더슨",
+          "name": "엔더슨",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엔더슨",
+          "name": "엔더슨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_lost_19__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관(엔더슨)이 상부의 호출을 받아 또 다른 리더와 함께 자리를 비워 갔다고 밝힌다 / 선후·근거: 연표 번호 없는 유실물 기록의 과거 호출 언급이라 성립 시점 anchor 없이 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_lost_19",
+          "line_start": 6,
+          "line_end": 9,
+          "quote": "지휘관: 돌아갈 때까지 시간이 좀 더 걸릴 것 같다.\n지휘관: 이해가 안 되겠지.\n지휘관: 아무리 상부에서 불렀다지만 리더 둘이 쪼르르 가버린 게.\n지휘관: 자세한 건 지금 말해줄 순 없지만, 별거 아닌 이유 때문은 아니었다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__045",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "상부",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레드_후드",
+          "name": "레드 후드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엔더슨",
+          "name": "엔더슨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_08__rln_002",
+        "red_ash_08__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 상부에서 침식에 오염된 불안 요소이자 사기 저하 원인이 될 레드 후드를 처분하되 전사로 처리하라는 명령을 내렸다고 지휘관(엔더슨)이 밝힌다 / 선후·근거: 회의실 대화 이전에 하달된 처분 명령을 전하며 명령 하달 장면이 따로 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_08",
+          "line_start": 18,
+          "line_end": 25,
+          "quote": "지휘관: 상부에서 명령이 떨어졌다.\n지휘관: 레드 후드를 처분하라더군.\n릴리바이스: ···이럴 땐 결정이 빠르네요.\n지휘관: 침식에 대해 잘 알지 못하는 상황에서 불안요소를 안고 가고 싶지 않은 거야.\n지휘관: 그리고 레드 후드는 갓데스다.\n지휘관: 승리의 여신이라는 상징이 침식에 오염되었다는 사실이 밝혀지면 사기가 미친 듯이 떨어질 거라는 얘기야.\n릴리바이스: ···처분하되, 전사로 처리하라?\n지휘관: 그래."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__046",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레드_후드",
+          "name": "레드 후드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_오스왈드",
+          "name": "오스왈드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레드_후드",
+          "name": "레드 후드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_17__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 레드 후드가 오스왈드에게 니케 자결용 권총을 건네며 자신의 목소리가 바뀌거나 눈이 붉어지는 등 상태가 이상해지면 바로 쏴 달라고 약속을 요청한다 / 선후·근거: red_ash_17(연표 40)에서 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_17",
+          "line_start": 14,
+          "line_end": 20,
+          "quote": "레드 후드는 권총을 오스왈드에게 건넸다.\n오스왈드: ??\n레드 후드: 혹시 내 상태가 좀 이상하다 싶으면 바로 쏴.\n레드 후드: 목소리가 바뀐다거나, 눈이 시뻘게진다거나 하면 말이야.\n레드 후드: 니케 자결용 권총이니까, 너도 쏠 수 있어.\n오스왈드: 무서운 소릴 하시는군요.\n레드 후드: 더 무서운 꼴 보기 전에, 그렇게 한다고 약속해."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__047",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레드_후드",
+          "name": "레드 후드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_오스왈드",
+          "name": "오스왈드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_17__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 레드 후드의 요청에 오스왈드가 그러겠다며 자결용 권총을 받아 상태가 이상해지면 쏘기로 하는 두 사람의 약속이 성립한다 / 선후·근거: red_ash_17(연표 40)에서 요청과 수락·물건 수령으로 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_17",
+          "line_start": 14,
+          "line_end": 22,
+          "quote": "레드 후드는 권총을 오스왈드에게 건넸다.\n오스왈드: ??\n레드 후드: 혹시 내 상태가 좀 이상하다 싶으면 바로 쏴.\n레드 후드: 목소리가 바뀐다거나, 눈이 시뻘게진다거나 하면 말이야.\n레드 후드: 니케 자결용 권총이니까, 너도 쏠 수 있어.\n오스왈드: 무서운 소릴 하시는군요.\n레드 후드: 더 무서운 꼴 보기 전에, 그렇게 한다고 약속해.\n오스왈드: ···그러죠.\n오스왈드는 레드 후드의 권총을 받았다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__048",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_오스왈드",
+          "name": "오스왈드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레드_후드",
+          "name": "레드 후드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_오스왈드",
+          "name": "오스왈드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "pretty_star_13__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 오스왈드가 장식장에 둔 레드 후드의 사인 가죽 장갑을 바라보며 레드 후드가 이어준 인연이라 여기고 여러 가지로 신세만 진다고 생각한다 / 선후·근거: pretty_star_13(연표 71)에서 오스왈드의 현재 독백으로 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "pretty_star_13",
+          "line_start": 10,
+          "line_end": 14,
+          "quote": "오스왈드는 장식장에 들어가 있는 낡은 가죽 장갑을 바라본다.\n삐뚤삐뚤하게 쓰인 레드 후드의 사인이 지워지기 직전이다.\n오스왈드: ··· ···.\n오스왈드: ···레드 후드가 이어준 인연이라고 할 수 있나.\n오스왈드: 여러 가지로, 신세만 지는군."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__049",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_오스왈드",
+          "name": "오스왈드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_중앙_정부",
+          "name": "중앙 정부",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_오스왈드",
+          "name": "오스왈드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_17__rln_002",
+        "ark_guardian_19__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 오스왈드가 자신이 인류연합군에서 바뀐 중앙 정부 소속이며 중앙 정부의 공무용 번호를 쓰는 입장임을 밝힌다 / 선후·근거: red_ash_17(연표 40)과 ark_guardian_19(연표 51)에서 같은 소속 진술이 이어져 한 기록에 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_17",
+          "line_start": 30,
+          "line_end": 31,
+          "quote": "레드 후드: 인류연합군의 높으신 분인가 보네.\n오스왈드: 이제는 중앙 정부죠."
+        },
+        {
+          "scene_id": "ark_guardian_19",
+          "line_start": 46,
+          "line_end": 46,
+          "quote": "오스왈드: 제 번호는 단순한 개인 번호가 아닙니다. 사실상 중앙 정부의 공무용 번호라 민간인에게 노출되면"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__050",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_오스왈드",
+          "name": "오스왈드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_중앙_정부",
+          "name": "중앙 정부",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "ark_guardian_06__rln_004",
+        "ark_guardian_19__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 오스왈드가 중앙 정부의 특무실장으로서 병사가 들고 온 보호자 동의서의 사인과 도장이 자신이 직접 한 것이라고 확인해 주고, 병사가 특무실장의 신원이 확실하니 서류가 정상적으로 접수될 것이라고 답하며, 공무용 번호를 민간인에게 노출한 병사의 사과를 받고 다음부터 주의하라고 한다 / 선후·근거: ark_guardian_06·19(연표 51)에서 특무실장 직책 수행이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ark_guardian_06",
+          "line_start": 96,
+          "line_end": 107,
+          "quote": "중앙 정부 병사: 수고 많으십니다. 특무원님, 아니 특무실장님.\n오스왈드: 수고 많으십니다. 무슨 일이시죠?\n중앙 정부 병사: 다른 게 아니라 이 아이가 특무실장님 사인과 도장이 찍힌 보호자 동의서를 들고 와서, 확인차 들렀습니다.\n프리시아: 맞다니까. 아저씨가 사인해 주고 도장 찍어줬어.\n중앙 정부 병사: ···일단 이 아이의 처분은 둘째치고, 특무실장님의 사인과 도장이 도용된 건에 대해서 철저하게 조사해 보도록 하겠습니다.\n오스왈드: 제가 사인했고, 도장을 찍었습니다.\n중앙 정부 병사: 예. 그 건에 대해 철저하게 조사를···.\n중앙 정부 병사: ···잘못 들었습니다?\n오스왈드: 제가 직접 사인했고, 도장을 찍었다고 말씀드렸습니다.\n중앙 정부 병사: ··· ···.\n중앙 정부 병사: 특무실장님이 직접, 말씀이십니까.\n오스왈드: 그렇습니다."
+        },
+        {
+          "scene_id": "ark_guardian_06",
+          "line_start": 121,
+          "line_end": 122,
+          "quote": "중앙 정부 병사: 하지만 특무실장님이라면 문제없습니다. 신원이 워낙 확실하셔서요.\n중앙 정부 병사: 서류는 정상적으로 접수될 겁니다."
+        },
+        {
+          "scene_id": "ark_guardian_19",
+          "line_start": 46,
+          "line_end": 60,
+          "quote": "오스왈드: 제 번호는 단순한 개인 번호가 아닙니다. 사실상 중앙 정부의 공무용 번호라 민간인에게 노출되면\n중앙 정부 병사: 아, 압니다. 아는데···.\n중앙 정부 병사: 그 아이, 하루 종일 특무실장님이 있던 자리에서 쪼그리고 앉아 있었습니다.\n중앙 정부 병사: 올 때까지 기다릴 거라고, 계속 거기 있었습니다.\n오스왈드: 그렇다고 제 번호를\n중앙 정부 병사: 하지만 특무실장님.\n중앙 정부 병사: 아, 아이지 않습니까.\n중앙 정부 병사: 그 작은, 어린아이가 당장 울어도 이상하지 않을 표정으로.\n중앙 정부 병사: 울음을 꾹 참으면서 얘기했습니다.\n중앙 정부 병사: 아, 아저씨 어디 갔냐고. 전화 한 번만 할 수 있냐고.\n중앙 정부 병사: 이걸, 이걸 저보고 어떡하라는 겁니까.\n오스왈드: ··· ···.\n중앙 정부 병사: ···죄송합니다. 모든 책임을 지고 어떤 처벌이라도 받겠습\n오스왈드: 알겠습니다.\n오스왈드: 다음부터는 주의해 주십시오."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__051",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_오스왈드",
+          "name": "오스왈드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_중앙_정부",
+          "name": "중앙 정부",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "중앙 정부 병사",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "ark_guardian_06__rln_004",
+        "ark_guardian_19__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 중앙 정부 병사가 오스왈드를 특무원님이라 부르려다 고쳐 특무실장님이라 거듭 부른다 / 선후·근거: ark_guardian_06·19에서 같은 직책 호칭이 이어져 한 기록에 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ark_guardian_06",
+          "line_start": 96,
+          "line_end": 98,
+          "quote": "중앙 정부 병사: 수고 많으십니다. 특무원님, 아니 특무실장님.\n오스왈드: 수고 많으십니다. 무슨 일이시죠?\n중앙 정부 병사: 다른 게 아니라 이 아이가 특무실장님 사인과 도장이 찍힌 보호자 동의서를 들고 와서, 확인차 들렀습니다."
+        },
+        {
+          "scene_id": "ark_guardian_19",
+          "line_start": 48,
+          "line_end": 51,
+          "quote": "중앙 정부 병사: 그 아이, 하루 종일 특무실장님이 있던 자리에서 쪼그리고 앉아 있었습니다.\n중앙 정부 병사: 올 때까지 기다릴 거라고, 계속 거기 있었습니다.\n오스왈드: 그렇다고 제 번호를\n중앙 정부 병사: 하지만 특무실장님."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__052",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_오스왈드",
+          "name": "오스왈드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_중앙_정부",
+          "name": "중앙 정부",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "담당 형사",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "pretty_star_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 담당 형사가 오스왈드가 중앙 정부 요직에서 오래 근무해 니케화에 큰 어드밴티지가 붙는다고 말한다 / 선후·근거: 장기 근무 경력을 말하는 제3자 진술로 특정 성립 시점 없이 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "pretty_star_01",
+          "line_start": 16,
+          "line_end": 18,
+          "quote": "담당 형사: 어··· 보호자께서 중앙 정부 요직에서 오래 근무하셨더군요.\n담당 형사: 그럼 니케화에 큰 어드밴티지가 붙습니다. 회사를 고를 수도 있고···.\n담당 형사: 양산형이 되지 않는다면 배치 희망 스쿼드도 고를 수 있습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__053",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프리시아",
+          "name": "프리시아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_갓데스_스쿼드",
+          "name": "갓데스 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프리시아",
+          "name": "프리시아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_19__rln_003",
+        "pretty_star_05__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 프리시아가 갓데스를 보고 있으면 힘이 난다며 갓데스 같은 니케가 되겠다고 말하고, 니케가 된 뒤에도 어렸을 때 본 갓데스 언니들처럼 사람들에게 희망을 주는 존재가 되고 싶어 열심히 활동한다고 밝힌다 / 선후·근거: red_ash_19(연표 40)와 pretty_star_05(연표 71)에서 같은 동경과 지향이 변화 없이 이어져 한 기록에 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_19",
+          "line_start": 92,
+          "line_end": 96,
+          "quote": "프리시아: 나 있잖아.\n프리시아: 나중에 갓데스 같은 니케가 될 거야.\n레드 후드: ···엉?\n프리시아: 갓데스 보고 있으면 힘이 나거든. 엄마랑 아빠도 그렇다고 했어.\n프리시아: 그래서 나도 그러고 싶어."
+        },
+        {
+          "scene_id": "pretty_star_05",
+          "line_start": 91,
+          "line_end": 98,
+          "quote": "프리시아: 어렸을 때. 방주로 피난 갈 때 본 적 있어.\n프리시아: 집에 레드 후드 사인도 있다?\n한슨: ···대단한데. 거짓말 같아.\n프리시아: 거짓말 아니야.\n프리시아: 아무튼, 내가 열심히 하는 이유는 그거야.\n프리시아: 갓데스 언니들처럼, 사람들한테 희망을 주고 싶어서.\n프리시아: 보고 있으면, 있어만 줘도 사람들한테 희망을 주는.\n프리시아: 그런 존재가 되고 싶어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__054",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신데렐라",
+          "name": "신데렐라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__011#E19",
+          "name": "랩쳐",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도로시",
+          "name": "도로시",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_23__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도로시가 방주 입구를 향해 진격하는 대량의 랩쳐 부대와 함께 코드 네임 아나키오르(신데렐라)가 이동하고 있다고 전한다 / 선후·근거: red_ash_23(연표 40)에서 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_23",
+          "line_start": 3,
+          "line_end": 3,
+          "quote": "도로시: 대량의 랩쳐 부대가 갑작스럽게 방주 입구를 향해 진격해오기 시작했어요."
+        },
+        {
+          "scene_id": "red_ash_23",
+          "line_start": 11,
+          "line_end": 12,
+          "quote": "도로시: 그리고.\n도로시: 코드 네임 아나키오르가 랩쳐 부대와 함께 이동하고 있다고 해요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__055",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신데렐라",
+          "name": "신데렐라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__011#E19",
+          "name": "랩쳐",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "홍보물 시안",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "old_tales_mini_memory_09__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 폐기된 홍보물 시안이 갓데스를 뛰어넘을 새로운 니케가 랩쳐의 것이 되었으며 랩쳐가 된 하얀 니케를 맞이하라고 적고 있다 / 선후·근거: 원문에는 하얀 니케로만 표기되어 다른 장면과 결합해야 신데렐라로 특정되고 연표 번호도 없어 가능성·독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "old_tales_mini_memory_09",
+          "line_start": 3,
+          "line_end": 5,
+          "quote": "갓데스 스쿼드조차 이겨내지 못했습니다.\n갓데스를 뛰어넘을 새로운 니케는 랩쳐의 것입니다!!\n랩쳐가 된 하얀 니케를 두 팔을 벌려 맞이하세요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": [
+        "하얀 니케",
+        "신데렐라"
+      ]
+    },
+    {
+      "link_id": "D1__107__056",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_27__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 양산형 니케(라피)가 이름을 묻는 레드 후드에게 인식표를 내밀고 RR-15436이 이름이라는 물음에 고개를 끄덕여 식별 번호가 RR-15436임이 드러난다 / 선후·근거: red_ash_27(연표 40)에서 인식표 제시로 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_27",
+          "line_start": 68,
+          "line_end": 71,
+          "quote": "레드 후드: 그··· 뭐라고 부르면 될까? 이름 말이야.\n양산형 니케는 조용히 인식표를 내밀었다.\n레드 후드: 양산형 니케···. ···RR-15436? 이게 이름이라고?\n양산형 니케는 고개를 끄덕였다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__057",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "red_ash_27__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 양산형 니케(라피)가 식별 번호가 진짜 이름일 리 없다는 말에 양산형인 자신에게는 이름 같은 것은 없다고 말한다 / 선후·근거: red_ash_27에서 이름 유무를 부정하는 첫 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_27",
+          "line_start": 70,
+          "line_end": 73,
+          "quote": "레드 후드: 양산형 니케···. ···RR-15436? 이게 이름이라고?\n양산형 니케는 고개를 끄덕였다.\n레드 후드: ···이게 진짜 이름일리가 없잖아.\n양산형 니케: ···양산형인 저에겐 이름 같은 건 없습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__058",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__107__057"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "red_ash_27__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 레드 후드가 자신의 이름을 밝힌 뒤 거듭 이름을 묻자 양산형 니케(라피)가 자신의 이름이 라피라고 밝힌다 / 선후·근거: 이름 같은 건 없다던 앞 기록 D1__107__057 직후에 본래 이름을 털어놓으며 앞 진술을 뒤집는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "red_ash_27",
+          "line_start": 74,
+          "line_end": 81,
+          "quote": "레드 후드: 뻥치지 마. 그래도 이름은 있을 것 아냐.\n레드 후드: 나는 레드 후드.\n양산형 니케: 본명입니까.\n레드 후드: ···뭐어··· 그래.\n레드 후드: 그래서, 네 이름.\n양산형 니케: ··· ···.\n양산형 니케: 라피.\n양산형 니케: 라피라고 합니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__059",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루드밀라",
+          "name": "루드밀라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "alone_survivor_01__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루드밀라가 북부의 추위 속에서 지휘관(시종)의 안전을 지키는 데 도움이 되도록 신입 토브를 보조로 붙이겠다고 말한다 / 선후·근거: alone_survivor_01에서 루드밀라의 보조 배정 발언으로 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "alone_survivor_01",
+          "line_start": 78,
+          "line_end": 86,
+          "quote": "루드밀라: 그래서 신입을 시종의 보조로 붙일까 한다만.\n[CHOICE_START]\n  [OPTION TEXT=\"신입이라고?\"]\n  [OPTION_END]\n[CHOICE_END]\n루드밀라: ···이름은 토브. 미실리스에서 생산된 기체로,\n루드밀라: 오지에서의 생존 활동에 관심이 많다기에 북부에 배정되었지.\n루드밀라: 다소 엉뚱한 면은 있지만,\n루드밀라: 필히 그대의 안전을 지키는 데 도움이 될 거라 생각한다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__060",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "alone_survivor_02__rln_002",
+        "alone_survivor_06__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 토브가 생존 전문가인 자신이 붙어 있는 이상 지휘관(생존가님)을 반드시 살아남게 해 주겠다고 장담하고, 썰매 하강 직전에도 자신을 놓지 않으면 어떻게든 살려주겠다고 다짐한다 / 선후·근거: 조난 이전인 alone_survivor_02·06에서 같은 보호 장담이 되풀이된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "alone_survivor_02",
+          "line_start": 40,
+          "line_end": 43,
+          "quote": "토브: 전혀 겁 먹으실 필요는 없어요!\n토브: 언리미티드 스쿼드의 일원이자 생존 전문가인 제가 붙어 있는 이상,\n토브: 아무리 생존가 님이 이 분야의 문외한이시더라도\n토브: 반드시 살아남게 해드릴 테니까요! 이히힛."
+        },
+        {
+          "scene_id": "alone_survivor_06",
+          "line_start": 126,
+          "line_end": 129,
+          "quote": "토브: 바로 저예요.\n토브: 무슨 일이 있어도 절 놓지 않고 계시면,\n토브: 제가 어떻게든 생존가님을 살려드릴 거예요. 아시겠죠?\n토브: 그러니까 이 손은 절대 놓으시면 안 돼요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__061",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "alone_survivor_07__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 조난 상황에서 당황한 토브가 아직도 자신을 전문가라고 생각해 주느냐며 지휘관(생존가님)이 정말 좋은 분이라고 호평한다 / 선후·근거: alone_survivor_07에서 지휘관의 다독임에 대한 호평 진술로 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "alone_survivor_07",
+          "line_start": 111,
+          "line_end": 116,
+          "quote": "  [OPTION TEXT=\"생존 전문가라고 하지 않았어?\"]\n  [OPTION_END]\n[CHOICE_END]\n토브: ··· ···.\n토브: 아직도 절 전문가라고 생각해 주시는 건가요?\n토브: 생존가님 정말 좋은 분이시네요···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__062",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__107__060"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "alone_survivor_09__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 토브가 지휘관에게 못난 모습을 많이 보였지만 구조하고 살려내려는 마음만은 지지 않는다며 자신에게 좀 더 편하게 의지해 달라고 말한다 / 선후·근거: 같은 이야기의 앞 기록 D1__107__060 뒤에 조난 야영 장면(09)에서 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "alone_survivor_09",
+          "line_start": 68,
+          "line_end": 73,
+          "quote": "토브: 구조하고 살려내는 일.\n토브: 그게 우리들이 하는 일이잖아요?\n토브: 물론 제가 생존가님한테 좀 못난 모습을 많이 보이기는 했습니다만···.\n토브: 그 마음만은 다른 스쿼드원에게 지지 않는다고 생각해요.\n토브: 그러니까 이럴 땐 저한테 좀 더 편하게 의지해 주셔도 돼요!\n토브: 그래야 제 마음이 더 편하기도 하고요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__063",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "alone_survivor_10",
+            "line_start": 104,
+            "line_end": 107,
+            "quote": "토브: 그동안 생존가님한테 생각 외로 많이 의지했으니까.\n토브: 이제부턴 제가 정신 똑바로 차려야죠.\n토브: ··· ···.\n토브: 큰소리 친 만큼, 꼭 살려서 보내 드릴 테니까."
+          }
+        ]
+      },
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__107__060"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "alone_survivor_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 토브가 처음 큰소리쳤던 것과 달리 그동안 오히려 지휘관(생존가님)에게 생각 외로 많이 의지해 왔다고 인정한다 / 선후·근거: 앞 기록 D1__107__060의 장담 이후 조난을 겪는 동안 지휘관에게 의지하게 된 변화를 원문이 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "alone_survivor_10",
+          "line_start": 103,
+          "line_end": 107,
+          "quote": "토브: 괜찮아요.\n토브: 그동안 생존가님한테 생각 외로 많이 의지했으니까.\n토브: 이제부턴 제가 정신 똑바로 차려야죠.\n토브: ··· ···.\n토브: 큰소리 친 만큼, 꼭 살려서 보내 드릴 테니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__064",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__107__063"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "alone_survivor_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 몸살이 난 지휘관을 업은 토브가 이제부터는 자신이 정신을 똑바로 차려 큰소리친 만큼 지휘관을 꼭 살려서 보내 드리겠다고 다짐한다 / 선후·근거: 지휘관에게 의지하던 앞 기록 D1__107__063에서 이제부터 자신이 정신 차려 살려 보내겠다는 태도로 전환된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "alone_survivor_10",
+          "line_start": 104,
+          "line_end": 108,
+          "quote": "토브: 그동안 생존가님한테 생각 외로 많이 의지했으니까.\n토브: 이제부턴 제가 정신 똑바로 차려야죠.\n토브: ··· ···.\n토브: 큰소리 친 만큼, 꼭 살려서 보내 드릴 테니까.\n토브: 마지막까지 절대 포기하시면 안 돼요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__065",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__107__064"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "alone_survivor_13__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 토브가 팔을 데이는 과격한 방법으로 선배들을 불러 지휘관(생존가님)을 포함한 사람들의 목숨을 건졌으니 후회하지 않으며 그거면 됐다고 말한다 / 선후·근거: 앞 기록 D1__107__064에 이어 같은 이야기 뒤 장면(13)에서 구조대 합류 후 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "alone_survivor_13",
+          "line_start": 52,
+          "line_end": 59,
+          "quote": "토브: 구조 신호를 흔들다가 좀 데였··· 앗, 따가!\n루드밀라: ···무모한 짓을 했군. 팔이 완전히 만신창이가 되었어.\n토브: 어··· 죄송해요.\n토브: 그냥 너무 간절하니까, 이런 과격한 방법 밖에 안 떠오르더라고요.\n토브: 뭐··· 그래도 후회는 안 해요. 결국 이렇게 선배님들이 오셨잖아요?\n토브: 이걸로 목숨을 건질 사람들이 생겼고요.\n토브: ···우리 생존가님 포함해서요. 헤헤.\n토브: 그거면 됐어요, 전."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__066",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "alone_survivor_06__rln_003",
+        "alone_survivor_09__rln_002",
+        "alone_survivor_10__rln_001",
+        "alone_survivor_13__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 토브가 끈과 자신의 허리로 지휘관을 고정해 썰매를 타고 내려가고, 지휘관의 수락 아래 불침번을 맡으며, 아픈 지휘관을 등에 업어 이동하고, 팔이 만신창이가 되도록 구조 신호를 흔들어 선배들을 불러들인다 / 선후·근거: alone_survivor 06·09·10장면에서 지휘관을 보호하는 행동이 실행되고, 13장면은 직전에 팔을 데며 구조 신호를 흔들어 선배들을 불러들인 결과를 되짚어 확인한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "alone_survivor_06",
+          "line_start": 123,
+          "line_end": 137,
+          "quote": "토브가 썰매 틀에 고정된 끈을 당겨와 우리의 몸을 묶었다.\n토브: 그리고 2차 안전 벨트는···.\n토브가 내 손을 잡아, 자신의 허리에 단단하게 둘렀다.\n토브: 바로 저예요.\n토브: 무슨 일이 있어도 절 놓지 않고 계시면,\n토브: 제가 어떻게든 생존가님을 살려드릴 거예요. 아시겠죠?\n토브: 그러니까 이 손은 절대 놓으시면 안 돼요.\n[CHOICE_START]\n  [OPTION TEXT=\"명심할게.\"]\n  [OPTION_END]\n[CHOICE_END]\n토브: 멋진 대답이에요. 그럼···.\n토브: 갑니닷!\n토브가 내리막 끝에서 지면을 박차자,\n썰매가 기우뚱 기울어지며 아래로 미끄러지기 시작했다."
+        },
+        {
+          "scene_id": "alone_survivor_09",
+          "line_start": 70,
+          "line_end": 82,
+          "quote": "토브: 물론 제가 생존가님한테 좀 못난 모습을 많이 보이기는 했습니다만···.\n토브: 그 마음만은 다른 스쿼드원에게 지지 않는다고 생각해요.\n토브: 그러니까 이럴 땐 저한테 좀 더 편하게 의지해 주셔도 돼요!\n토브: 그래야 제 마음이 더 편하기도 하고요.\n[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"네가 그렇게까지 말한다면, 알겠어.\"]\n  [OPTION_END]\n[CHOICE_END]\n토브: ···넵! 그럼 푹 주무세요."
+        },
+        {
+          "scene_id": "alone_survivor_10",
+          "line_start": 94,
+          "line_end": 105,
+          "quote": "토브가 내 앞에 와서 쪼그려 앉았다.\n토브: ···자, 일단 제 등에 업히세요.\n토브: 건물이 있는 곳까지는 아직 거리가 좀 있으니까.\n토브: 저한테 딱 붙어서, 가는 길에 최소한의 체온 유지는 하자고요.\n···조용히 토브의 등에 업혔다.\n[CHOICE_START]\n  [OPTION TEXT=\"미안···.\"]\n  [OPTION_END]\n[CHOICE_END]\n토브: 괜찮아요.\n토브: 그동안 생존가님한테 생각 외로 많이 의지했으니까.\n토브: 이제부턴 제가 정신 똑바로 차려야죠."
+        },
+        {
+          "scene_id": "alone_survivor_13",
+          "line_start": 52,
+          "line_end": 58,
+          "quote": "토브: 구조 신호를 흔들다가 좀 데였··· 앗, 따가!\n루드밀라: ···무모한 짓을 했군. 팔이 완전히 만신창이가 되었어.\n토브: 어··· 죄송해요.\n토브: 그냥 너무 간절하니까, 이런 과격한 방법 밖에 안 떠오르더라고요.\n토브: 뭐··· 그래도 후회는 안 해요. 결국 이렇게 선배님들이 오셨잖아요?\n토브: 이걸로 목숨을 건질 사람들이 생겼고요.\n토브: ···우리 생존가님 포함해서요. 헤헤."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__067",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "tove_00",
+            "line_start": 7,
+            "line_end": 9,
+            "quote": "토브: 과거 생존가님과 함께 조난자들을 구했던···.\n토브: 극한 지대의 위대한 개척자이자 수호자, 언리미티드!\n토브: ···의 재기발랄 신입! 토브랍니다. 헤헤."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "tove_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 토브가 과거 지휘관(생존가님)과 함께 조난자들을 구했던 일을 언급하며 인사한다 / 선후·근거: tove_00 발화 시점보다 앞선 과거 공동 구조 경험을 원문 문장이 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "tove_00",
+          "line_start": 5,
+          "line_end": 9,
+          "quote": "토브: ···안녕하세요, 생존가님.\n토브: 저 기억하시나요?\n토브: 과거 생존가님과 함께 조난자들을 구했던···.\n토브: 극한 지대의 위대한 개척자이자 수호자, 언리미티드!\n토브: ···의 재기발랄 신입! 토브랍니다. 헤헤."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__068",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "tove_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 무엇을 위해 스쿼드에 들어왔는지 떠올려 보라고 조언하여 토브가 잊고 있던 진짜 목표를 되찾게 돕는다 / 선후·근거: tove_03에서 지휘관의 조언과 토브의 깨달음으로 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "tove_03",
+          "line_start": 80,
+          "line_end": 87,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"네가 뭘 위해 이 스쿼드에 들어왔는지 떠올려 봐.\"]\n  [OPTION_END]\n[CHOICE_END]\n토브: ··· ···.\n토브: 죄송해요, 저···.\n토브: 그동안 속도니 안정성이니 하는 데 정신이 팔려서,\n토브: 제 진짜 목표를 잊고 있었나 봐요."
+        },
+        {
+          "scene_id": "tove_03",
+          "line_start": 93,
+          "line_end": 96,
+          "quote": "토브: 생존가님.\n토브: 저 이번엔 정말 잘 해볼게요.\n토브: 활약하고 싶은 후배가 아니라··· 사람들을 살리는 구조자로서.\n토브: 도와주신 생존가님께 부끄럽지 않게, 진짜 잘 해 볼게요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__069",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "tove_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 토브가 도와준 지휘관(생존가님)에게 부끄럽지 않게 사람들을 살리는 구조자로서 잘해 보겠다고 다짐한다 / 선후·근거: 개인 에피소드 이야기 tove_03에서 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "tove_03",
+          "line_start": 93,
+          "line_end": 96,
+          "quote": "토브: 생존가님.\n토브: 저 이번엔 정말 잘 해볼게요.\n토브: 활약하고 싶은 후배가 아니라··· 사람들을 살리는 구조자로서.\n토브: 도와주신 생존가님께 부끄럽지 않게, 진짜 잘 해 볼게요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__070",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__107__067"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "tove_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 토브가 그동안 여러 일을 겪으며 이제 지휘관(생존가님)과 자신의 관계가 좀 더 끈끈하고 진득한 무언가로 엮이게 되었다고 말한다 / 선후·근거: 과거 함께 조난자를 구했던 인연을 말한 앞 기록 D1__107__067 이후 같은 이야기 마지막 장면(tove_04)에서 관계가 더 깊어졌음을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "tove_04",
+          "line_start": 146,
+          "line_end": 149,
+          "quote": "토브: 그동안 여러 일들이 있기도 했고.\n토브: 이제 생존가님이랑 제 관계는 좀 더 끈끈한 무언가로···.\n토브: 멘토? 이런 걸 멘토라고 하나요?\n토브: 아무튼! 더 진득한 뭔가로 엮이게 된 거니까요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__071",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__107__069"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "tove_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 토브가 자신을 아주 놓지 말라며 멘토라고 해야 할지 되물으면서 앞으로도 고민이 생기면 바로 지휘관에게 달려가겠다고 말한다 / 선후·근거: 같은 이야기의 앞 기록 D1__107__069 뒤에 다음 장면(tove_04)에서 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "tove_04",
+          "line_start": 145,
+          "line_end": 150,
+          "quote": "토브: 앗, 그렇다고 절 아주 놔 버리시면 안 돼요?\n토브: 그동안 여러 일들이 있기도 했고.\n토브: 이제 생존가님이랑 제 관계는 좀 더 끈끈한 무언가로···.\n토브: 멘토? 이런 걸 멘토라고 하나요?\n토브: 아무튼! 더 진득한 뭔가로 엮이게 된 거니까요.\n토브: 앞으로도 고민이 생기면 저, 바로 생존가님에게 달려갈 거라고요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__072",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "boom_the_ghost_08__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 토브가 모든 가능성을 염두에 두고 안전에 집착하는 모습이라며 지휘관(생존가님)을 존경한다고 말한다 / 선후·근거: 다른 기록들이 연표 번호 없는 다른 이야기들이라 작중 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "boom_the_ghost_08",
+          "line_start": 108,
+          "line_end": 108,
+          "quote": "토브: 모든 가능성을 염두에 두고 안전에 집착하시는 그 모습! 역시 생존가님이세요! 존경합니다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__073",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_survivor_001__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 어설픔 때문에 사람을 살리지 못할까 봐 고민하는 토브를 격려하여 망설임을 떨쳐내게 돕는다 / 선후·근거: blabla_survivor_001에서 상담과 격려로 망설임이 해소되며 다른 이야기와 작중 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_survivor_001",
+          "line_start": 9,
+          "line_end": 14,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    누구야?\n  [MSG_END]\n  [MSG SENDER=\"생존 전문가?\"]\n    저 토브인데요 ㅎㅎㅎ;;\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_survivor_001",
+          "line_start": 189,
+          "line_end": 203,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    그럼 더 망설일 게 있어?\n  [MSG_END]\n  [MSG SENDER=\"생존 전문가?\"]\n    아니요\n  [MSG_END]\n  [MSG SENDER=\"생존 전문가?\"]\n    아뇨 아뇨!!\n  [MSG_END]\n  [MSG SENDER=\"생존 전문가?\"]\n    없어요!!!\n  [MSG_END]\n  [MSG SENDER=\"생존 전문가?\"]\n    이젠 없어졌어요!\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_survivor_001",
+          "line_start": 210,
+          "line_end": 212,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    그래 힘내\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__074",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_survivor_001__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 다른 이름으로 연락한 토브가 지휘관(생존가님)의 격려로 망설임이 사라졌다며 깊이 감사하고 다음에 더 전문가스러운 모습으로 보답하겠다고 다짐한다 / 선후·근거: 다른 이야기들과 작중 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_survivor_001",
+          "line_start": 9,
+          "line_end": 14,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    누구야?\n  [MSG_END]\n  [MSG SENDER=\"생존 전문가?\"]\n    저 토브인데요 ㅎㅎㅎ;;\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_survivor_001",
+          "line_start": 201,
+          "line_end": 209,
+          "quote": "  [MSG SENDER=\"생존 전문가?\"]\n    이젠 없어졌어요!\n  [MSG_END]\n  [MSG SENDER=\"생존 전문가?\"]\n    정말 감사합니다 생존가님! ㅎㅎ\n  [MSG_END]\n  [MSG SENDER=\"생존 전문가?\"]\n    다음에 더 전문가스러운 모습으로 보답할게요~!\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__107__075",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_alonesurviver_004__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 토브가 이미 지휘관(생존가님)은 자신의 온갖 모습들을 다 보았다며 자신이 운 사실이 알려져도 괜찮다고 친밀감을 드러낸다 / 선후·근거: 다른 이야기들과 작중 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_alonesurviver_004",
+          "line_start": 93,
+          "line_end": 98,
+          "quote": "  [MSG SENDER=\"토브\"]\n    아니에요 ㅠㅜㅠ 괜찮아요 ㅠㅜㅠㅜㅠ\n  [MSG_END]\n  [MSG SENDER=\"토브\"]\n    이미 생존가님은 제 온갖 모습들을 다 보신걸요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [],
+  "merge_suggestions": [
+    {
+      "suggestion_id": "D1__107__M01",
+      "unit_ids": [
+        "U015"
+      ],
+      "targets": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        },
+        {
+          "ref": "entity",
+          "entity_id": "char_생존_전문가",
+          "name": "생존 전문가?",
+          "entity_type": "character"
+        }
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "메신저 계정 '생존 전문가?'가 지휘관의 질문에 자신이 토브이며 원래 프로필로 할 수 없는 이야기를 하려 다른 이름으로 연락했다고 직접 인정한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_survivor_001",
+          "line_start": 9,
+          "line_end": 14,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    누구야?\n  [MSG_END]\n  [MSG SENDER=\"생존 전문가?\"]\n    저 토브인데요 ㅎㅎㅎ;;\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_survivor_001",
+          "line_start": 39,
+          "line_end": 44,
+          "quote": "  [MSG SENDER=\"생존 전문가?\"]\n    원래 프로필로는 이야기할 수 없는 이야기를 할 것 같아서\n  [MSG_END]\n  [MSG SENDER=\"생존 전문가?\"]\n    이렇게 다른 이름으로 연락을 드렸어요\n  [MSG_END]"
+        }
+      ]
+    }
+  ]
+}

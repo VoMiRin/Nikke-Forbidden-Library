@@ -2,7 +2,7 @@
   "schema_version": "pass2-d-merged-0.1.0",
   "kind": "merge_suggestions",
   "run": "main",
-  "generated_at": "2026-11-29T15:58:35.074Z",
+  "generated_at": "2026-11-30T06:18:42.970Z",
   "suggestions": [
     {
       "suggestion_id": "D1__005__M01",
@@ -123,6 +123,44 @@
       ],
       "bundle_id": "D1__068",
       "wave": 4
+    },
+    {
+      "suggestion_id": "D1__107__M01",
+      "unit_ids": [
+        "U015"
+      ],
+      "targets": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        },
+        {
+          "ref": "entity",
+          "entity_id": "char_생존_전문가",
+          "name": "생존 전문가?",
+          "entity_type": "character"
+        }
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "메신저 계정 '생존 전문가?'가 지휘관의 질문에 자신이 토브이며 원래 프로필로 할 수 없는 이야기를 하려 다른 이름으로 연락했다고 직접 인정한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_survivor_001",
+          "line_start": 9,
+          "line_end": 14,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    누구야?\n  [MSG_END]\n  [MSG SENDER=\"생존 전문가?\"]\n    저 토브인데요 ㅎㅎㅎ;;\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_survivor_001",
+          "line_start": 39,
+          "line_end": 44,
+          "quote": "  [MSG SENDER=\"생존 전문가?\"]\n    원래 프로필로는 이야기할 수 없는 이야기를 할 것 같아서\n  [MSG_END]\n  [MSG SENDER=\"생존 전문가?\"]\n    이렇게 다른 이름으로 연락을 드렸어요\n  [MSG_END]"
+        }
+      ],
+      "bundle_id": "D1__107",
+      "wave": 6
     }
   ]
 }

@@ -1,0 +1,1250 @@
+{
+  "schema_version": "pass2-audit-0.1.0",
+  "input_sha256": "70d926c2eb5f60a5b90f0042d512024f833510f0aca2140cb0caa082172d8856",
+  "auditor_family": "gpt",
+  "auditor_model": "gpt-6.2-astra",
+  "auditor_session": "01a22aa6-966e-7210-870c-ae689dc2ccb3",
+  "reviews": [
+    {
+      "audit_id": "D1__119:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "d.ark_hero_01에서 엑시아가 붐가이를 부르자 일레그가 답하고, blabla_boomsday_01_001에서는 붐가이가 일레그냐는 질문에 긍정한다. 두 메모 모두 이미 같은 노드에 붙은 계정명과 본명의 대응만 보여 주므로 관계 아님 제외가 맞다.",
+      "evidence": [
+        {
+          "scene_id": "d.ark_hero_01",
+          "line": 24,
+          "quote": "엑시아: [붐가이]는- 타이밍 맞춰서-"
+        },
+        {
+          "scene_id": "d.ark_hero_01",
+          "line": 26,
+          "quote": "일레그: 히히히, 알겠어여! BOOM-! 하고 터뜨리면 되는 거져?"
+        },
+        {
+          "scene_id": "blabla_boomsday_01_001",
+          "line": 19,
+          "quote": "    설마 일레그야??"
+        },
+        {
+          "scene_id": "blabla_boomsday_01_001",
+          "line": 22,
+          "quote": "    녜 지금 어딘가여"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "D1__119:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "d.ark_hero_02에서 T.Rony에게 지시하자 트로니가 답하고 같은 닉네임으로 키를 잘못 입력한다. clay_02에서는 T.Rony가 파티 지시에 응한다. 트로니와 게임 닉네임이 같은 노드이고, 두 장면 모두 작명 경위나 별도 호칭 합의를 담지 않아 각 제외가 맞다.",
+      "evidence": [
+        {
+          "scene_id": "d.ark_hero_02",
+          "line": 6,
+          "quote": "[사이코뮤] : T.Rony 이해함?"
+        },
+        {
+          "scene_id": "d.ark_hero_02",
+          "line": 7,
+          "quote": "트로니: 응. 집중할게."
+        },
+        {
+          "scene_id": "d.ark_hero_02",
+          "line": 8,
+          "quote": "[T.Rony] : wwwwwwwwwwqqqeehh"
+        },
+        {
+          "scene_id": "clay_02",
+          "line": 64,
+          "quote": "[T.Rony] : 알겠어."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "D1__102:U001",
+      "judgment": "틀림",
+      "problems": [
+        "evidence_not_support",
+        "confidence_too_high",
+        "wrong_relation_type"
+      ],
+      "reason": "D1__102__001에 묶은 wave_to_you_13__rln_002에서 티아가 이름을 대고 맞혔다고 한 뒤 세이렌에게 언제부터 선생님을 좋아했느냐고 묻는다. 티아 자신의 호감 고백으로 그 메모를 귀속한 근거와 확신도가 맞지 않는다. D1__102__020·D1__102__021(tia_03__rln_002·tia_03__rln_003)은 교사와 졸업반 학생이라는 신분으로 선을 긋고 확인하는 대화다. 명령권의 행사나 수락이 없어 사제 관계는 규칙 3.3의 kinship_or_creation에 해당한다. 같은 이유로 dazzling_cupid_10__rln_003의 보충수업 요청과 허락·실제 지도(D1__102__008·D1__102__009) 역시 가르치고 배우는 관계다. D1__102__012(dazzling_cupid_09__rln_003)에서도 반지를 손에 끼워주겠다는 말과 감사 대답은 있으나 손에 끼워 준 동작까지 완료했다고 쓰기에는 근거가 부족하다.",
+      "evidence": [
+        {
+          "scene_id": "wave_to_you_13",
+          "line": 23,
+          "quote": "티아: 맞췄다아~ 헤헤."
+        },
+        {
+          "scene_id": "wave_to_you_13",
+          "line": 27,
+          "quote": "티아: 세이렌은 선생님을 언제부터 좋아하게 된 거야?"
+        },
+        {
+          "scene_id": "tia_03",
+          "line": 46,
+          "quote": "  [OPTION TEXT=\"난 선생이고, 넌 학생이야.\"]"
+        },
+        {
+          "scene_id": "tia_03",
+          "line": 48,
+          "quote": "    티아: 맞아, 난 졸업반 학생이구."
+        },
+        {
+          "scene_id": "dazzling_cupid_10",
+          "line": 55,
+          "quote": "티아: 그러니까 나도 같이 보충 수업 들을래!"
+        },
+        {
+          "scene_id": "dazzling_cupid_10",
+          "line": 58,
+          "quote": "  [OPTION TEXT=\"들어도 돼.\"]"
+        },
+        {
+          "scene_id": "dazzling_cupid_09",
+          "line": 63,
+          "quote": "    티아: 내가 손에 끼워줄게, 헤헤."
+        },
+        {
+          "scene_id": "dazzling_cupid_09",
+          "line": 65,
+          "quote": "      [OPTION TEXT=\"아, 고마워.\"]"
+        }
+      ],
+      "minor_notes": [
+        "[전환] D1__102__001 / dazzling_cupid_01__rln_001 dazzling_cupid_01 L37–47. 티아가 함께 놀러 가자고 하고 지휘관이 수락해 같이 쇼핑몰로 가는 동행이 따로 기록되지 않았다.",
+        "D1__102__024 / blabla_tia_001__rln_004 blabla_tia_001 L61–71. 둘만의 비밀로 하자는 티아의 제안은 분기 전 공통 구간에 있다. 첫 선택지에서 성립한 약속과 별도로 제안 자체가 빠졌다.",
+        "[전환] D1__102__015 / dazzling_cupid_13__rln_002 dazzling_cupid_13 L185–203. 티아가 지휘관을 위해 준비한 디저트를 대접하고 지휘관이 맛있다고 답하는 행동이 따로 성립한다."
+      ]
+    },
+    {
+      "audit_id": "D1__102:U003",
+      "judgment": "틀림",
+      "problems": [
+        "wrong_relation_type",
+        "evidence_not_support",
+        "missed_change"
+      ],
+      "reason": "D1__102__040(school_of_lock_03__rln_001)의 L68 동의는 학생들의 모습을 직접 확인하라는 직전 말에 대한 답이다. L71은 숙소로 안내하겠다는 말까지여서 인용한 줄로 시험관 일정 수락과 숙소 안내 완료를 입증하지 못한다. D1__102__043(2x2_love_1ch_01__rln_001)은 기숙사 입소를 학교 조직 소속의 성립으로 잡았다. L69·146에 드러나는 것은 거주이고, 학생으로 전학 처리되는 갈래는 2x2_love_1ch_04__rln_002에서 따로 나온다. D1__102__046이 입소 뒤 학생 소속을 continues로 이은 것도 두 상태의 차이를 지운다.",
+      "evidence": [
+        {
+          "scene_id": "school_of_lock_03",
+          "line": 65,
+          "quote": "마르차나: 아마 숙소에 갈 때까지 마주칠 일이 있을 것이니."
+        },
+        {
+          "scene_id": "school_of_lock_03",
+          "line": 66,
+          "quote": "마르차나: 그때 직접 확인해 보시죠."
+        },
+        {
+          "scene_id": "school_of_lock_03",
+          "line": 68,
+          "quote": "  [OPTION TEXT=\"···음, 그래.\"]"
+        },
+        {
+          "scene_id": "school_of_lock_03",
+          "line": 71,
+          "quote": "마르차나: 그럼 숙소로 안내하겠습니다."
+        },
+        {
+          "scene_id": "2x2_love_1ch_01",
+          "line": 146,
+          "quote": "당분간 내가 지내야 하는 곳, 미미르 부속 고등학교 내부에 있는 기숙사로 들어왔다."
+        },
+        {
+          "scene_id": "2x2_love_1ch_04",
+          "line": 135,
+          "quote": "    아르카나: 공식적으로 입학할 시기는 아니라서, 전학으로 처리된다고 들었어요."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "D1__104:U004",
+      "judgment": "틀림",
+      "problems": [
+        "should_be_relation"
+      ],
+      "reason": "trendy_bar_07__rln_001(trendy_bar_07)를 일회성 행동으로 제외했으나 라이에게 필요한 것은 보호자 동반이다. 라이가 같이 들어가 달라고 청하고 지휘관이 명시적으로 수락한 뒤 손을 잡고 들어간다. 규칙 3.4의 동행 성립에 해당한다. rei_01의 반감에서 rei_04의 호감으로 이은 D1__104__026→D1__104__028과 재방문 약속은 원문에 맞는다.",
+      "evidence": [
+        {
+          "scene_id": "trendy_bar_07",
+          "line": 12,
+          "quote": "라이: 아니이, 훌쩍, 나는 3학년이라서 여기 혼자 들어갈 수 있는데··· 갑자기 보호자를 데리고 오라는 거야!"
+        },
+        {
+          "scene_id": "trendy_bar_07",
+          "line": 18,
+          "quote": "라이: 쿨쩍, 한 번만 같이 들어가주면 안 될까···?"
+        },
+        {
+          "scene_id": "trendy_bar_07",
+          "line": 20,
+          "quote": "  [OPTION TEXT=\"그래··· 같이 가자.\"]"
+        },
+        {
+          "scene_id": "trendy_bar_07",
+          "line": 24,
+          "quote": "나는 라이의 손을 잡고 바의 안쪽으로 들어갔다."
+        },
+        {
+          "scene_id": "rei_04",
+          "line": 176,
+          "quote": "라이: 전에는 아니었는데, 지금은 선생님이 좋아."
+        }
+      ],
+      "minor_notes": [
+        "[전환] D1__104__028 / rei_04__rln_002 rei_04 L178–194. 계속 남아 달라는 라이에게 지휘관이 떠나도 서클 활동에서 다시 만날 수 있다고 답해 잔류 요청을 받아들이지 않는 응답이 빠졌다.",
+        "D1__104__025 / hospital_05__rln_001 hospital_05 L3–6. 지휘관이 이가 아픈 라이를 병원까지 데려와 주었다는 라이의 회고는 담임 여부와 별도의 돌봄 진술이다."
+      ]
+    },
+    {
+      "audit_id": "D1__106:U002",
+      "judgment": "틀림",
+      "problems": [
+        "evidence_not_support",
+        "confidence_too_high"
+      ],
+      "reason": "D1__106__049에 넣은 wave_to_you_13__rln_001에서는 나가와 티아가 세이렌의 마음을 맞힌다. 나가가 자신의 연정을 고백했다고 단정할 직접 근거는 없다. D1__106__053(dazzling_cupid_07__rln_004)은 나가가 남에게 마음을 빼앗길까 무서웠던 게 아닐까 추측한 말을 투지의 확정된 동기로 바꿨다. D1__106__059(dazzling_cupid_13__rln_001)의 손 떨림은 L54에 나오지만 제출한 인용은 L53에서 끝난다. D1__106__037(dazzling_cupid_10__rln_002)은 보충수업을 하자는 수락까지만 인용하고 수업 진행까지 적었다. 실제 질문에 답해 주는 줄은 L68이다. D1__106__044(blabla_naga_002__rln_001)에서도 품목을 골라 수락하는 지휘관의 선택지 L154·156이 인용에서 빠졌다.",
+      "evidence": [
+        {
+          "scene_id": "wave_to_you_13",
+          "line": 22,
+          "quote": "나가: 후훗, 역시 그럴 줄 알았지."
+        },
+        {
+          "scene_id": "wave_to_you_13",
+          "line": 24,
+          "quote": "리틀 머메이드: [두 사람 다··· 어떻게 알았어?]"
+        },
+        {
+          "scene_id": "wave_to_you_13",
+          "line": 25,
+          "quote": "나가: 그렇게 티내는데 어떻게 모를 수가 있겠어~"
+        },
+        {
+          "scene_id": "dazzling_cupid_07",
+          "line": 119,
+          "quote": "    나가: 사실은 선생님의 마음을 다른 사람에게 빼앗길까 봐 무서웠던 게 아닐까~"
+        },
+        {
+          "scene_id": "dazzling_cupid_07",
+          "line": 120,
+          "quote": "    나가: 라는 생각이."
+        },
+        {
+          "scene_id": "dazzling_cupid_13",
+          "line": 54,
+          "quote": "    나가: 손이 자꾸 떨려서 머리도 잘 안 묶일 정도로."
+        },
+        {
+          "scene_id": "dazzling_cupid_10",
+          "line": 39,
+          "quote": "  [OPTION TEXT=\"맞아, 보충 수업하자.\"]"
+        },
+        {
+          "scene_id": "dazzling_cupid_10",
+          "line": 68,
+          "quote": "나가와 티아의 질문 세례에 차례차례로 답해주었다."
+        },
+        {
+          "scene_id": "blabla_naga_002",
+          "line": 154,
+          "quote": "      [OPTION TEXT=\"그럼 목걸이로 부탁해\"]"
+        },
+        {
+          "scene_id": "blabla_naga_002",
+          "line": 156,
+          "quote": "      [OPTION TEXT=\"그럼 시계로 부탁해\"]"
+        }
+      ],
+      "minor_notes": [
+        "D1__106__052 / dazzling_cupid_05__rln_002 dazzling_cupid_05 L38. 지휘관이 나가를 사려 깊다고 평가하는 반대 방향 진술이 빠졌다.",
+        "D1__106__058 / dazzling_cupid_13__rln_001 dazzling_cupid_13 L43–45. 지휘관이 시간을 내어 열정적으로 가르쳤다는 나가의 과거 평가는 지휘관→나가 방향으로도 드러난다.",
+        "[전환] D1__106__056 / dazzling_cupid_09__rln_004 dazzling_cupid_09 L81–94. 서로 선물을 주고받는 갈래에서 나가의 함께 먹자는 제안을 지휘관이 수락한다.",
+        "[전환] D1__106__059 / dazzling_cupid_13__rln_001 dazzling_cupid_13 L73–94. 지휘관이 나가를 선택해 화살을 주고, 잠시 안겨 있게 해 달라는 요청에도 머리를 쓰다듬어 응한 성립 기록이 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "D1__111:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "neverland_04의 문을 열고 손님을 맞는 행동과 hotel_06의 운영·서비스 개선 발언을 구분했다. ludmilla_winterowner_04에서는 일행이 이미 머무는 설온장에서 루드밀라가 앞으로는 일을 분담하겠다고 밝히므로 앞선 운영에서 관리 방침이 바뀐다는 claimed 전환이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "neverland_04",
+          "line": 244,
+          "quote": "루드밀라: 설온장에 온 걸 환영하지."
+        },
+        {
+          "scene_id": "neverland_04",
+          "line": 245,
+          "quote": "온천의 주인장처럼 차려입은 루드밀라가 우리를 반갑게 맞이했다."
+        },
+        {
+          "scene_id": "hotel_06",
+          "line": 7,
+          "quote": "루드밀라: 이왕 설온장을 운영하게 되었으니, 더욱 질 높은 서비스를 제공하고 싶어서 말이다."
+        },
+        {
+          "scene_id": "ludmilla_winterowner_04",
+          "line": 31,
+          "quote": "루드밀라: 다른 이들과 분담해서 설온장 관리를 할 거다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "D1__112:U003",
+      "judgment": "틀림",
+      "problems": [
+        "order_basis_wrong",
+        "evidence_not_support"
+      ],
+      "reason": "noise_04에서 노이즈는 자기 인터뷰가 나오는 TV를 지휘관과 함께 보다가 방을 나간다. D1__112__013(noise_04__rln_003)은 방송 뒷부분이 재생된 순서를 노이즈가 실제로 사랑 노래라고 답한 순서로 삼아, 방 안에서의 감사 D1__112__012(noise_04__rln_001·noise_04__rln_002) 뒤에 script로 이었다. 방송을 본 때와 발언한 때는 다르다. D1__112__015(new_year_new_sword_00__rln_001·new_year_new_sword_00__rln_002)의 사유에 쓴 콘서트 시점 ‘1년의 마지막 밤’도 제출 인용 밖 L3에 있다. 프로듀서의 지시를 받아들이고 연습한 것과 이후 항의·감사로 태도가 바뀐 것은 확인된다.",
+      "evidence": [
+        {
+          "scene_id": "noise_01",
+          "line": 32,
+          "quote": "노이즈: 다 생각이 있어서 그런 거겠지. 알겠어, 프로듀서."
+        },
+        {
+          "scene_id": "noise_03",
+          "line": 79,
+          "quote": "노이즈: 하지만 프로듀서를 믿으니까 따라가고 있는 거야."
+        },
+        {
+          "scene_id": "noise_03",
+          "line": 153,
+          "quote": "노이즈: 신곡을 만드는 데 도움을 달랬더니 일을 이렇게 처리하면 어떡···!!"
+        },
+        {
+          "scene_id": "noise_04",
+          "line": 97,
+          "quote": "노이즈: 결론적으로 그렇게 등을 떠밀어줬으니까."
+        },
+        {
+          "scene_id": "noise_04",
+          "line": 155,
+          "quote": "노이즈: 진심을 담은, 사랑 노래죠."
+        },
+        {
+          "scene_id": "new_year_new_sword_00",
+          "line": 52,
+          "quote": "노이즈는 볼에 짧게 입 맞춘 후, 다시 무대 위로 올라갔다."
+        },
+        {
+          "scene_id": "noise_04",
+          "line": 53,
+          "quote": "노이즈: 언제까지 TV만 보고 있을 거야?"
+        },
+        {
+          "scene_id": "noise_04",
+          "line": 110,
+          "quote": "그리고 켜져 있는 TV를 힐끔 쳐다봤다."
+        },
+        {
+          "scene_id": "noise_04",
+          "line": 125,
+          "quote": "노이즈는 허둥지둥 지휘관실을 나갔다."
+        },
+        {
+          "scene_id": "noise_04",
+          "line": 126,
+          "quote": "방에는 TV 소리만이 남았다."
+        },
+        {
+          "scene_id": "new_year_new_sword_00",
+          "line": 3,
+          "quote": "1년의 마지막 밤."
+        }
+      ],
+      "minor_notes": [
+        "D1__112__013 / noise_04__rln_003 noise_04 L128–137. 진행자가 곡에 담긴 애정과 의지를 평가하고 노이즈에게 사랑에 빠졌다고 말하는 제3자 해석이 빠졌다. 상대가 지휘관인지는 간접적이다.",
+        "[전환] D1__112__012 / noise_04__rln_002 noise_04 L103–109. 노이즈가 공연 관람을 청하고 지휘관이 꼭 가겠다고 약속해 노이즈가 표를 건넨 일은 독립된 성립 기록에 없다."
+      ]
+    },
+    {
+      "audit_id": "D1__113:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "lion_heart_10의 지문이 레오나의 그레이에 대한 신뢰를 직접 서술한다. lion_heart_12에서는 늑대 무리로 돌아가라는 말 뒤에 망설이던 동물들이 실제로 떠나므로, 돌보던 그레이를 놓아주는 변화까지 성립으로 본 기록이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "lion_heart_10",
+          "line": 70,
+          "quote": "레오나: 그레이니까."
+        },
+        {
+          "scene_id": "lion_heart_10",
+          "line": 71,
+          "quote": "신뢰에 가득 찬 눈빛이 부드럽게 호선을 그린다."
+        },
+        {
+          "scene_id": "lion_heart_12",
+          "line": 191,
+          "quote": "레오나: 아무도 없는 이곳 보다, 너의 진짜 가족이 되어줄 그곳으로 돌아가."
+        },
+        {
+          "scene_id": "lion_heart_12",
+          "line": 209,
+          "quote": "그런 티미의 걸음에 맞춰, 다른 동물들도 천천히 움직이기 시작했고."
+        },
+        {
+          "scene_id": "lion_heart_12",
+          "line": 210,
+          "quote": "이내 점점 빠른 속도로 나아가기 시작했다."
+        }
+      ],
+      "minor_notes": [
+        "D1__113__001 / lion_heart_10__rln_002 lion_heart_10 L65–71. 신뢰에 찬 눈빛과 별도로 레오나는 위험하지 않겠느냐는 질문에 그레이니까 괜찮을 거라고 말한다."
+      ]
+    },
+    {
+      "audit_id": "D1__113:U004",
+      "judgment": "틀림",
+      "problems": [
+        "missed_change",
+        "order_basis_wrong",
+        "evidence_not_support"
+      ],
+      "reason": "D1__113__021(dirty_backyard_06__rln_004)은 도움을 청하던 목단이 이번에는 지휘관이 위험에 처했을 때 지키겠다고 나서는 대목이다. 위험에 빠뜨릴 뻔했다는 인정과 ‘이젠 그러지 않을 거야’라는 결심을 D1__113__020의 감사가 계속된 것으로 이었다. D1__113__025(dirty_backyard_14__rln_003)는 기다렸다는 지휘관에게 지금까지의 신뢰를 재확인하는 응답을 과거에만 놓았다. D1__113__028(lord_for_justice_04__rln_005)은 부탁을 들어주는 이유와 정보 전달을 함께 서술하지만 인용이 수락 대사 L115에서 끝난다. 실제 전달은 D1__113__029의 L116–118이다.",
+      "evidence": [
+        {
+          "scene_id": "dirty_backyard_06",
+          "line": 72,
+          "quote": "목단: 동생을 위험에 빠뜨릴 뻔했어."
+        },
+        {
+          "scene_id": "dirty_backyard_06",
+          "line": 73,
+          "quote": "목단: 하지만 이젠 그러지 않을 거야."
+        },
+        {
+          "scene_id": "dirty_backyard_06",
+          "line": 74,
+          "quote": "목단: 내 목숨을 걸고 지켜줄게. 약속해."
+        },
+        {
+          "scene_id": "dirty_backyard_14",
+          "line": 112,
+          "quote": "  [OPTION TEXT=\"기다렸어, 계속.\"]"
+        },
+        {
+          "scene_id": "dirty_backyard_14",
+          "line": 117,
+          "quote": "목단: 동생은 항상 날 믿어줬지."
+        },
+        {
+          "scene_id": "lord_for_justice_04",
+          "line": 115,
+          "quote": "목단: 동생 부탁이니까 들어주는 거야."
+        },
+        {
+          "scene_id": "lord_for_justice_04",
+          "line": 118,
+          "quote": "목단: 방주에서 다시 [미스트]가 유통되고 있다는 정보를 얻었거든."
+        }
+      ],
+      "minor_notes": [
+        "D1__113__028·D1__113__029 / lord_for_justice_04__rln_005 lord_for_justice_04 L107–111. 지휘관이 직접 목단에게 정보 공유를 청하는 방향의 제안이 빠졌다.",
+        "[전환] D1__113__045 / blabla_queensorder_001__rln_003 blabla_queensorder_001 L202–205. 다음엔 자기 쪽 안전 가옥으로 데려가겠다는 목단에게 지휘관이 머뭇거리면서도 그래 하고 답한다.",
+        "[전환] D1__113__038 / moran_01__rln_001 moran_01 L28–43. 공통 구간에서 지휘관이 돈을 빌려주겠다고 제안하고, 분기 합류 뒤 목단이 마음만 받겠다며 거절한다.",
+        "D1__113__037 / blabla_lordforjustice_003__rln_001 blabla_lordforjustice_003 L25–28. 아르카나가 목단의 말을 지휘관에 대한 신뢰로 해석하고 목단 본인이 긍정한다. 제3자의 해석은 별도로 없다."
+      ]
+    },
+    {
+      "audit_id": "D1__113:U005",
+      "judgment": "틀림",
+      "problems": [
+        "other",
+        "should_exclude_memo"
+      ],
+      "reason": "D1__113__054(coin_rush_show_down_14__rln_001)는 주최 측의 주의를 받았다는 슈가의 회고와, 지금 몰래 찾아와 사라진 탈락자 정보를 직접 전하는 협력을 claimed 하나로 묶었다. 성립인데 주장으로 낮춤. D1__113__064(cafe_12__rln_001)에서 슈가가 말하는 기호의 대상은 슈가 커피이고 단골로 찾는 곳은 카페다. 그 말로 지휘관이 슈가에게 갖는 친교를 세울 수 없어 이 내용은 관계 아님으로 제외하는 것이 맞다. 파트너 호칭 자체는 다른 기록에서 확인된다. D1__113__049(dirty_backyard_02__rln_005)은 나중에 같은 의뢰 수락을 다시 전한 dirty_backyard_07__rln_003를 memo_ids에서 빠뜨렸다. 나중에 밝힌 보호 동기를 D1__113__050으로 나눈 것은 맞지만, 수락 자체를 되짚는 그 메모는 성립 기록에도 귀속해야 한다.",
+      "evidence": [
+        {
+          "scene_id": "coin_rush_show_down_14",
+          "line": 24,
+          "quote": "슈가: 다들 조용히. 지금 비밀리에 움직이고 있으니까."
+        },
+        {
+          "scene_id": "coin_rush_show_down_14",
+          "line": 30,
+          "quote": "슈가: 특정 팀에 특혜를 주는 걸로 오해할 수 있으니까, 앞으로는 자제하라고."
+        },
+        {
+          "scene_id": "coin_rush_show_down_14",
+          "line": 33,
+          "quote": "슈가: 아무튼, 신경 쓰이는 게 있어서 전하러 왔어."
+        },
+        {
+          "scene_id": "coin_rush_show_down_14",
+          "line": 34,
+          "quote": "슈가: 탈락자들이 보이지 않아."
+        },
+        {
+          "scene_id": "cafe_12",
+          "line": 12,
+          "quote": "백학: 우리 친구도 여기를 자주 이용하는 거잖아요, 그쵸?"
+        },
+        {
+          "scene_id": "cafe_12",
+          "line": 14,
+          "quote": "슈가: 그리고 특히, 나의 슈가 커피를 좋아하는 편이야."
+        },
+        {
+          "scene_id": "dirty_backyard_02",
+          "line": 108,
+          "quote": "슈가: 좋아, 의뢰를 받아들일게."
+        },
+        {
+          "scene_id": "dirty_backyard_07",
+          "line": 125,
+          "quote": "슈가: 그 의뢰를 수락했어."
+        }
+      ],
+      "minor_notes": [
+        "D1__113__051 / dirty_backyard_04__rln_002 dirty_backyard_04 L3–10. 슈가가 지휘관을 자기 쪽으로 끌어당겨 보호하는 행동이 별도로 성립한다.",
+        "[전환] D1__113__052 / coin_rush_show_down_10__rln_002 coin_rush_show_down_10 L52–64. 장난 속 슈가는 동료라고 부르면서도 신원을 의심하고 암호를 확인한 뒤 겨누던 것을 거둔다.",
+        "D1__113__061 / sugar_04__rln_002 sugar_04 L108–112. 다른 갈래에서 드러난 호감 외에 이 갈래 안에서 죽이지 말라는 요청에 슈가가 그래 하고 응한 내용도 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "D1__116:U002",
+      "judgment": "틀림",
+      "problems": [
+        "wrong_relation_type",
+        "missed_change"
+      ],
+      "reason": "D1__116__061(blabla_rewind_002__rln_001)에서 ‘리와인드의 꽃’이라고 칭찬한 대상은 베이의 퍼포먼스다. 베이 개인에게 칭호·등급·직위를 부여한 말로 기록할 수 없다. D1__116__050(bay_00__rln_001·clay_04__rln_005)은 여러 팀원과 활동하던 때와 두 명으로 다시 복귀한 때를 변함없는 소속 활동으로 합쳤다. 같은 단위 D1__116__054·D1__116__055(bay_01__rln_001·bay_04__rln_001)에 베이만 남은 시기가 명시되어 있어 리와인드에서 혼자 활동하던 때와 다시 팀으로 복귀한 때가 구분돼야 한다.",
+      "evidence": [
+        {
+          "scene_id": "blabla_rewind_002",
+          "line": 27,
+          "quote": "          베이의 멋진 퍼포먼스가"
+        },
+        {
+          "scene_id": "blabla_rewind_002",
+          "line": 30,
+          "quote": "          리와인드의 꽃이나 다름없으니까요옷~"
+        },
+        {
+          "scene_id": "bay_00",
+          "line": 69,
+          "quote": "베이와 치어리더 팀원들은 대기실로 돌아와 다음 공연을 준비하고 있었고."
+        },
+        {
+          "scene_id": "bay_01",
+          "line": 77,
+          "quote": "  [OPTION TEXT=\"···일이 없다 보니 팀원들도 자연스럽게 나가면서 지금 팀 안에는 베이만 남은 거고.\"]"
+        },
+        {
+          "scene_id": "bay_04",
+          "line": 33,
+          "quote": "남자 관객: 근데 혼자 하네."
+        },
+        {
+          "scene_id": "clay_04",
+          "line": 135,
+          "quote": "리와인드는 다시 두 명이 되어 성공적으로 복귀했다."
+        }
+      ],
+      "minor_notes": [
+        "D1__116__054 / bay_01__rln_001 bay_01 L73–80. 베이만 남았다는 정리를 먼저 말한 지휘관의 진술이 빠졌다.",
+        "D1__116__050·D1__116__051 / bay_00__rln_001 bay_00 L73–77. 휴대폰 기사도 베이를 리와인드 팀 리더로 지목한다.",
+        "[전환] D1__116__059 / one_more_time_13__rln_001 one_more_time_13 L165–166. 베이의 재도전 제안에 클레이가 다시 해보자고 화답한 팀의 합의가 빠졌다.",
+        "D1__116__055 / bay_04__rln_001 bay_04 L32–35. 베이가 혼자 무대에 섰다는 남자 관객의 관찰이 있고, 팀원들이 다 나간 모양이라는 추측을 한 사람은 여자 관객이다. 남자 관객의 관찰은 따로 없다."
+      ]
+    },
+    {
+      "audit_id": "D1__101:U007",
+      "judgment": "틀림",
+      "problems": [
+        "evidence_not_support",
+        "other"
+      ],
+      "reason": "D1__101__042(school_of_lock_13__rln_002)은 출석부에서 합격·리셋·영구 제명을 확인했다고 쓰지만 해당 장면 인용은 합격인 L58에서 멈춘다. 리셋·영구 제명은 L63·69에 있다. D1__101__043·D1__101__044(blabla_colorless_03_001__rln_001)는 담당 교사라는 소개와 보호 의사를 말하면서 실제 단체방 개설·교사 초대까지 claimed에 넣었다. 성립인데 주장으로 낮춤. 원문에는 마르차나가 두 교사를 초대한 시스템 메시지가 있다. D1__101__044(colorless_10__rln_004)의 무사 귀환 인솔 부탁도 인용 밖 L136–137이다.",
+      "evidence": [
+        {
+          "scene_id": "school_of_lock_13",
+          "line": 58,
+          "quote": "마르차나: ···합격."
+        },
+        {
+          "scene_id": "school_of_lock_13",
+          "line": 63,
+          "quote": "마르차나: ···탈락 후 리셋."
+        },
+        {
+          "scene_id": "school_of_lock_13",
+          "line": 69,
+          "quote": "마르차나: 영구 제명···!"
+        },
+        {
+          "scene_id": "blabla_colorless_03_001",
+          "line": 4,
+          "quote": "    마르차나님이 지휘관님을 초대하였습니다."
+        },
+        {
+          "scene_id": "blabla_colorless_03_001",
+          "line": 7,
+          "quote": "    마르차나님이 프리바티님을 초대하였습니다."
+        },
+        {
+          "scene_id": "colorless_10",
+          "line": 137,
+          "quote": "마르차나: 부디 학생들이 무사히 돌아올 수 있도록, 인솔해 주세요."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "D1__104:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "school_of_lock_05에서 에테르는 자신이 출제 인원 중 하나라고 설명하고, school_of_lock_13과 rei_00에서 교육과정 담당을 자처한다. 실제 조례를 끝내 학생들을 이동시키고 임시 교사를 소개하는 장면이 별도로 있어, 학교 학사 운영에 관한 자기 진술과 권한 행사를 나눈 판정이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "school_of_lock_05",
+          "line": 48,
+          "quote": "에테르: 난 그냥 시험 문제를 내는 인원 중 하나일 뿐이야."
+        },
+        {
+          "scene_id": "school_of_lock_13",
+          "line": 7,
+          "quote": "에테르: 여러분의 커리큘럼을 짜는 사람으로서, 신학기의 시작을 알리기 위해 왔답니다."
+        },
+        {
+          "scene_id": "school_of_lock_13",
+          "line": 12,
+          "quote": "에테르: 모두 이동~"
+        },
+        {
+          "scene_id": "rei_00",
+          "line": 12,
+          "quote": "에테르: 1학기 협동 평가 전까지 여러분의 임시 교사를 맡아주게 됐네."
+        },
+        {
+          "scene_id": "rei_00",
+          "line": 20,
+          "quote": "에테르: 그럼, 3학년부터 교실로 이동~"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "D1__105:U007",
+      "judgment": "틀림",
+      "problems": [
+        "wrong_relation_type",
+        "evidence_not_support"
+      ],
+      "reason": "D1__105__042(school_of_lock_14__rln_003·school_of_lock_14__rln_004)의 아군도 적도 아니라는 말과 학생들을 어디까지 지키는지 보고 싶다는 연구 동기는 마르차나에 대한 명령권이나 감독권을 주장한 내용이 아니다. 연구원과 니케라는 말만으로 위계를 세울 수 없다. D1__105__044(colorless_06__rln_001)의 대면 항의 자체는 지문·대사에 드러나지만 교무실이라는 장소를 밝히는 L47은 제출한 근거에서 빠졌다.",
+      "evidence": [
+        {
+          "scene_id": "school_of_lock_14",
+          "line": 66,
+          "quote": "에테르: 난 네 아군이 아닐 테지만, 적도 아니라고."
+        },
+        {
+          "scene_id": "school_of_lock_14",
+          "line": 80,
+          "quote": "에테르: 난 니케를 연구하는 연구원이고."
+        },
+        {
+          "scene_id": "school_of_lock_14",
+          "line": 83,
+          "quote": "에테르: 가능성을 보고 싶다고."
+        },
+        {
+          "scene_id": "school_of_lock_14",
+          "line": 85,
+          "quote": "에테르: 학생들을 어디까지 지켜낼 수 있는지."
+        },
+        {
+          "scene_id": "colorless_06",
+          "line": 47,
+          "quote": "그 시각. 교무실."
+        },
+        {
+          "scene_id": "colorless_06",
+          "line": 49,
+          "quote": "마르차나: 당신, 방금 뭐라고···!"
+        }
+      ],
+      "minor_notes": [
+        "D1__105__042 / school_of_lock_14__rln_004 school_of_lock_14 L73–78. 에테르가 위험을 경고하고 마르차나가 자신을 도운 이유를 묻는 우호 관계 진술이 빠졌다.",
+        "D1__105__045 / colorless_14__rln_002 colorless_14 L63–68. 에테르 자신도 마르차나가 언급한 도움을 두고 할 일을 했을 뿐이라고 응답한다.",
+        "D1__105__047 / colorless_14__rln_003 colorless_14 L75–79. 학생들을 잃기 전에 서두르라는 에테르의 독려가 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "D1__107:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "키리가 직접 A.C.P.U. 대원이라고 한 자기소개와 폴리가 키리를 소속 대원으로 열거한 소개의 화자가 구분된다. one_more_time_05에서는 A.C.P.U.에 도움을 청하자 키리가 다른 대원들과 응답하고, 지문도 시범을 본 이들을 A.C.P.U.로 지칭한다. 같은 구성원→스쿼드 방향의 소속이 확인된다.",
+      "evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_03",
+          "line": 92,
+          "quote": "키리: 저는 A.C.P.U.의 키리라고 합니다."
+        },
+        {
+          "scene_id": "one_more_time_05",
+          "line": 20,
+          "quote": "키리: 와아~ 그럼 감사하죠!"
+        },
+        {
+          "scene_id": "one_more_time_05",
+          "line": 22,
+          "quote": "베이와 클레이는 A.C.P.U. 앞에서 폼폼을 흔들며 짧은 치어리딩을 선보였다."
+        },
+        {
+          "scene_id": "reborn_evil_06",
+          "line": 37,
+          "quote": "키리: A.C.P.U. 소속 키리라고 합니다."
+        },
+        {
+          "scene_id": "quiry_00",
+          "line": 90,
+          "quote": "폴리: 저희 A.C.P.U.에는 저랑 미란다, 그리고 키리라는 니케가 있어영."
+        },
+        {
+          "scene_id": "quiry_02",
+          "line": 39,
+          "quote": "키리: 저는 A.C.P.U. 소속 키리라고 합니다."
+        },
+        {
+          "scene_id": "quiry_03",
+          "line": 20,
+          "quote": "키리: 저는 A.C.P.U. 소속 키리라고 합니다!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "D1__107:U008",
+      "judgment": "틀림",
+      "problems": [
+        "evidence_not_support"
+      ],
+      "reason": "red_ash_07의 보고·대기 계획과 red_ash_lost_19에서 회고한 호출 모두 상부→갓데스 지휘관 방향이며, main_43_10에서 엔더슨을 갓데스의 지휘관으로 직접 지목한다. 다만 D1__107__043(red_ash_07__rln_003)의 근거 L51–55는 랩쳐가 살아 있다는 점만 밝힌다. rationale의 ‘융합 잔해’는 해당 인용에 없으므로 무엇을 회수하는지 직접 확인하는 L33·45도 필요하다. D1__107__044(red_ash_lost_19__rln_001)의 과거 호출을 독립시킨 것은 맞다.",
+      "evidence": [
+        {
+          "scene_id": "red_ash_07",
+          "line": 33,
+          "quote": "라푼젤: ···융합··· 되어 있군요."
+        },
+        {
+          "scene_id": "red_ash_07",
+          "line": 51,
+          "quote": "지휘관: 그래. 나도 상부에 보고를 올리겠다."
+        },
+        {
+          "scene_id": "red_ash_07",
+          "line": 53,
+          "quote": "지휘관: 그래. 랩쳐가 살아있다는 건 중요한 점이다."
+        },
+        {
+          "scene_id": "red_ash_07",
+          "line": 55,
+          "quote": "지휘관: 우린 오늘 이곳에서 머물면서, 상부에서 이걸 회수해가기 전까지 대기한다."
+        },
+        {
+          "scene_id": "red_ash_lost_19",
+          "line": 8,
+          "quote": "지휘관: 아무리 상부에서 불렀다지만 리더 둘이 쪼르르 가버린 게."
+        },
+        {
+          "scene_id": "main_43_10",
+          "line": 88,
+          "quote": "프린세스: 엔더슨···! 갓데스의 지휘관···!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "D1__112:U011",
+      "judgment": "틀림",
+      "problems": [
+        "wrong_entity",
+        "evidence_not_support",
+        "other"
+      ],
+      "reason": "D1__112__057(blabla_happyzoo_002__rln_002)은 지휘관의 ‘둘 다 좋아해’를 비스킷과 네로 개인에 대한 호감으로 적었다. 양쪽 선택지에서 묻는 대상은 강아지와 고양이다. 네로의 개인적인 호감 L39와는 구분해야 한다. 같은 기록이 평생 좋아한다는 말에 대한 지휘관의 감사 L122도 인용하면서 바로 앞 다짐을 담은 blabla_happyzoo_002__rln_009를 귀속하지 않았다(규칙 3.2).",
+      "evidence": [
+        {
+          "scene_id": "blabla_happyzoo_002",
+          "line": 16,
+          "quote": "          집사는 강아지를 더 좋아하냥?"
+        },
+        {
+          "scene_id": "blabla_happyzoo_002",
+          "line": 24,
+          "quote": "          훈련사님은 고양이를 더 좋아하시나요? UㅜᴥㅜU"
+        },
+        {
+          "scene_id": "blabla_happyzoo_002",
+          "line": 30,
+          "quote": "    ㅋㅋㅋ 둘 다 좋아해"
+        },
+        {
+          "scene_id": "blabla_happyzoo_002",
+          "line": 39,
+          "quote": "    나도 집사 좋다냥"
+        },
+        {
+          "scene_id": "blabla_happyzoo_002",
+          "line": 90,
+          "quote": "    귀찮게 하지 않는다냥"
+        },
+        {
+          "scene_id": "blabla_happyzoo_002",
+          "line": 119,
+          "quote": "    나도다냥"
+        },
+        {
+          "scene_id": "blabla_happyzoo_002",
+          "line": 122,
+          "quote": "    고마워"
+        }
+      ],
+      "minor_notes": [
+        "D1__112__056 / nero_01__rln_002 nero_01 L174. 네로가 평가한 지휘관의 다정한 태도는 지휘관→네로의 claimed 기록으로도 드러난다.",
+        "D1__112__056 / blabla_happyzoo_002__rln_007 blabla_happyzoo_002 L77–90. 네로가 호감의 이유로 지휘관이 자신을 귀찮게 하지 않는다고 평한다. 지휘관→네로에 대한 네로의 진술이 따로 없다."
+      ]
+    },
+    {
+      "audit_id": "D1__113:U002",
+      "judgment": "틀림",
+      "problems": [
+        "missed_change"
+      ],
+      "reason": "D1__113__005와 D1__113__006은 모두 lion_heart_12__rln_001의 같은 문답이다. 레오나는 비스킷이 자기를 무서워하던 때를 말하고, 비스킷은 이번 일을 계기로 많이 편해졌다고 직접 전후를 구분한다. 이전의 어려움과 현재의 친밀감을 각각 standalone과 initial에 두어서 원문이 밝힌 변화를 놓쳤다. biscuit_04의 친구라는 주장과 겁이 난다는 말은 함께 성립할 수 있다.",
+      "evidence": [
+        {
+          "scene_id": "biscuit_04",
+          "line": 24,
+          "quote": "비스킷: 레오나는 좋은 친군데··· 조금 무서워요!! 항상 큰 친구들을 데리고 다니거든요···."
+        },
+        {
+          "scene_id": "lion_heart_12",
+          "line": 24,
+          "quote": "레오나: 비스킷이 나를 무서워하던 얘기?"
+        },
+        {
+          "scene_id": "lion_heart_12",
+          "line": 26,
+          "quote": "레오나: 하하! 내가 좀 어려웠었나 봐."
+        },
+        {
+          "scene_id": "lion_heart_12",
+          "line": 29,
+          "quote": "비스킷: 그, 그래도 이번 일을 계기로 많이 편해졌어요!"
+        },
+        {
+          "scene_id": "lion_heart_13",
+          "line": 87,
+          "quote": "비스킷: ···레오나니까요."
+        }
+      ],
+      "minor_notes": [
+        "D1__113__008 / lion_heart_13__rln_003 lion_heart_13 L89–90. 레오나는 감사에 이어 다음부터는 상의하고 진행하겠다고 다짐한다."
+      ]
+    },
+    {
+      "audit_id": "D1__118:U004",
+      "judgment": "틀림",
+      "problems": [
+        "missed_change"
+      ],
+      "reason": "D1__118__030(last_kingdom_32__rln_001)은 킬로가 왕국에 남겠다는 결정을 확인하고 차임이 환영하자 킬로도 화답해 동료 관계가 성립하는 기록이다. D1__118__027의 일방적인 호평과 D1__118__029의 구명 후 안도에서 continues로 이어, 양쪽이 새로 확인한 관계를 단순 유지로 처리했다. D1__118__028(last_kingdom_30__rln_001)의 과거 구명은 last_kingdom_21에서 킬로가 차임을 옮겨 치료에 착수할 때로 놓은 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "last_kingdom_32",
+          "line": 20,
+          "quote": "차임: 남기로 결정했다고 들었느니라."
+        },
+        {
+          "scene_id": "last_kingdom_32",
+          "line": 21,
+          "quote": "킬로: 아··· 예. 탈로스 덕분에 그렇게 마음먹었어요."
+        },
+        {
+          "scene_id": "last_kingdom_32",
+          "line": 25,
+          "quote": "차임: 환영하마. 킬로. 탈로스."
+        },
+        {
+          "scene_id": "last_kingdom_32",
+          "line": 26,
+          "quote": "킬로: 자, 잘 부탁드려요."
+        },
+        {
+          "scene_id": "last_kingdom_21",
+          "line": 33,
+          "quote": "킬로와 라푼젤은 차임을 데리고 왕성 안으로 들어갔다."
+        }
+      ],
+      "minor_notes": [
+        "[전환] D1__118__027 / last_kingdom_05__rln_005 last_kingdom_05 L78–82. 킬로가 유능한 것은 탈로스라고 하며 차임의 자기 평가를 반박한다.",
+        "D1__118__027 / last_kingdom_05__rln_002 last_kingdom_05 L21–23. 차임은 호평을 말하면서 실제로 킬로에게 어깨동무한다."
+      ]
+    },
+    {
+      "audit_id": "D1__118:U007",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "last_kingdom_20에서는 T.A.L.O.S., last_kingdom_35에서는 킬로가 같은 랩쳐를 특수 개체 토커티브로 식별한다. 등록된 특수 개체 부류에 해당한다는 두 화자의 진술로 나누고 연표 530에서 540으로 같은 분류를 이은 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "last_kingdom_20",
+          "line": 15,
+          "quote": "T.A.L.O.S.: 특수 개체 토커티브입니다."
+        },
+        {
+          "scene_id": "last_kingdom_35",
+          "line": 3,
+          "quote": "킬로: 특수 개체, 토커티브가 옵니다!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "D1__118:U011",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "last_kingdom_29에서 스노우 화이트가 버티겠다는 크라운에게 직접 신뢰를 표한다. last_kingdom_44에서는 크라운이 방어를 도운 일행에게 감사하고 스노우 화이트는 다음에도 부르라고 답한다. 세 기록의 방향·화자와 같은 이야기 안의 순서가 맞다.",
+      "evidence": [
+        {
+          "scene_id": "last_kingdom_29",
+          "line": 97,
+          "quote": "크라운: 그래도 버팁니다."
+        },
+        {
+          "scene_id": "last_kingdom_29",
+          "line": 98,
+          "quote": "스노우 화이트: 그래. 널 믿는다."
+        },
+        {
+          "scene_id": "last_kingdom_44",
+          "line": 29,
+          "quote": "크라운: 여러분들 덕에 왕국을 지킬 수 있었습니다."
+        },
+        {
+          "scene_id": "last_kingdom_44",
+          "line": 30,
+          "quote": "크라운: 왕으로서, 진심으로 감사를 표합니다."
+        },
+        {
+          "scene_id": "last_kingdom_44",
+          "line": 31,
+          "quote": "스노우 화이트: 위험해지면 또 불러라."
+        }
+      ],
+      "minor_notes": [
+        "D1__118__049 / last_kingdom_44__rln_001 last_kingdom_44 L29. 크라운이 스노우 화이트 일행에게 지난 방어의 공을 돌리는 스노우 화이트→크라운 방향의 회고가 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "D1__118:U012",
+      "judgment": "틀림",
+      "problems": [
+        "evidence_not_support",
+        "confidence_too_high"
+      ],
+      "reason": "D1__118__051의 second_affection_12__rln_004에서 외톨이가 아니라고 마리안에게 직접 말한 사람은 크라운이다. 차임의 ‘저도 있습니다요, 아가씨’는 크라운에게 한 말이고 크라운이 답한다. 마리안에 대한 간접 지지로 읽을 여지는 있지만, 차임이 마리안에게 직접 곁에 있겠다고 말한 것으로 단정해 last_kingdom_30__rln_005의 명시적 걱정과 같은 확신도로 묶기는 어렵다. eden_spear_12__rln_002에서 이마를 짚는 차임과 그 손에 뺨을 비비는 마리안의 행동을 나눈 것은 맞다.",
+      "evidence": [
+        {
+          "scene_id": "second_affection_12",
+          "line": 42,
+          "quote": "크라운: 당신은 외톨이가 아니에요."
+        },
+        {
+          "scene_id": "second_affection_12",
+          "line": 43,
+          "quote": "크라운: 제가 있으니까요."
+        },
+        {
+          "scene_id": "second_affection_12",
+          "line": 44,
+          "quote": "차임: 저도 있습니다요, 아가씨."
+        },
+        {
+          "scene_id": "second_affection_12",
+          "line": 45,
+          "quote": "크라운: 든든하군요. 차임."
+        },
+        {
+          "scene_id": "last_kingdom_30",
+          "line": 126,
+          "quote": "차임: 아가씨의 몸도 좋지 않고, 마리안도 걱정이니라."
+        },
+        {
+          "scene_id": "eden_spear_12",
+          "line": 112,
+          "quote": "마리안은 차임의 손을 잡고, 자신의 뺨에 가져다 댔다."
+        }
+      ],
+      "minor_notes": [
+        "D1__118__052 / second_affection_15__rln_010 second_affection_15 L67–70. 마리안이 차임 등에게 자신을 지켜 달라고 청하는 방향과 자신이 그들을 지키겠다는 방향이 구별된다. 차임에게 바라는 보호는 별도 기록에 없다."
+      ]
+    },
+    {
+      "audit_id": "D1__119:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "d.ark_hero_04에서 잉그리드가 붙잡은 대상을 넘겨줄 조직을 M.M.R. 산하 중앙정부군이라고 명시한다. ice_dragon_saga_23은 그 말을 재현한다. d.ark_hero_08의 에테르는 체포 명령이 떨어진 시점은 어제라고 하지만, 산하 조직이라는 표현은 현재도 그대로 쓰므로 화자별 소속 진술과 시점 처리가 맞다.",
+      "evidence": [
+        {
+          "scene_id": "d.ark_hero_04",
+          "line": 78,
+          "quote": "잉그리드: M.M.R. 산하 중앙정부군에 넘기라는 명령이 말이다."
+        },
+        {
+          "scene_id": "d.ark_hero_08",
+          "line": 38,
+          "quote": "에테르: 그래서야. 일레그가 M.M.R. 산하 중앙정부군에게 붙잡힌 건."
+        },
+        {
+          "scene_id": "d.ark_hero_08",
+          "line": 39,
+          "quote": "에테르: 어제부로 M.M.R. 산하 중앙정부군에게 명령이 떨어졌거든."
+        },
+        {
+          "scene_id": "ice_dragon_saga_23",
+          "line": 91,
+          "quote": "잉그리드: M.M.R. 산하 중앙정부군에 넘기라는 명령이 말이다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "D1__119:U005",
+      "judgment": "틀림",
+      "problems": [
+        "missed_change",
+        "evidence_not_support"
+      ],
+      "reason": "D1__119__012(ark_ranger_10__rln_003)은 레드가 도울 수 없는 실패한 선배라며 미안해한 말과 블랙의 반박을 들은 뒤의 감사를 한 기록에 묶었다. 중간의 D1__119__008(ark_ranger_10__rln_003)은 바로 그 실패 평가를 부정하지만 앞 장면의 감사 D1__119__007에 continues로만 연결돼 레드→블랙→레드의 문답을 건너뛴다. D1__119__013(ark_ranger_13__rln_001)의 인용은 L135부터여서 판단 사유에 적은 변신 촬영 내용(L129–134)이 빠졌다. 메신저에서 의견을 조율하는 두 선택지를 분리한 처리는 맞다.",
+      "evidence": [
+        {
+          "scene_id": "ark_ranger_10",
+          "line": 61,
+          "quote": "아크레인저 레드: 실패한 선배라서 미안하다."
+        },
+        {
+          "scene_id": "ark_ranger_10",
+          "line": 62,
+          "quote": "아크레인저 블랙: 나는 단 한 번도 그렇게 생각한 적 없다."
+        },
+        {
+          "scene_id": "ark_ranger_10",
+          "line": 63,
+          "quote": "아크레인저 블랙: 앞으로도 그럴 것이고."
+        },
+        {
+          "scene_id": "ark_ranger_10",
+          "line": 64,
+          "quote": "아크레인저 레드: ···눈물 나는구만. 고맙다."
+        },
+        {
+          "scene_id": "ark_ranger_13",
+          "line": 129,
+          "quote": "아크레인저 블랙: 변신!"
+        },
+        {
+          "scene_id": "ark_ranger_13",
+          "line": 138,
+          "quote": "아크레인저 블루: 어머. 뭔가요 그 질투와 선망이 공존하는 것 같은 눈빛은?"
+        }
+      ],
+      "minor_notes": [
+        "D1__119__013 / ark_ranger_13__rln_001 ark_ranger_13 L137–139. 블루가 먼저 레드의 눈빛을 질투와 선망으로 평가하고 레드가 동의한다. 블루의 제3자 평가가 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "D1__119:U008",
+      "judgment": "틀림",
+      "problems": [
+        "direction_wrong"
+      ],
+      "reason": "D1__119__031(d.ark_hero_07__rln_002)에서 엑시아는 메이든에게 동료가 되라고 먼저 권한다. 기존의 쌍방 동료 관계를 지칭한 말이 아니므로 제안은 엑시아→메이든 한 방향이다. 쌍방 동료 관계가 성립하는 것은 다음 줄에서 메이든이 수락한 D1__119__032다. D1__119__033의 마음을 열었다는 지문은 두 회고 장면에서 같은 일을 가리키며, elevator_01의 길드 레이드 협력은 실제 행동으로 확인된다.",
+      "evidence": [
+        {
+          "scene_id": "d.ark_hero_07",
+          "line": 18,
+          "quote": "엑시아: 메이든, 당신- 우리의 동료가 되세요-"
+        },
+        {
+          "scene_id": "d.ark_hero_07",
+          "line": 19,
+          "quote": "엑시아의 제안을 메이든이 흔쾌히 수락한 건."
+        },
+        {
+          "scene_id": "d.ark_hero_12",
+          "line": 203,
+          "quote": "엑시아, 일레그, 트로니에게 메이든이 마음을 연 건."
+        },
+        {
+          "scene_id": "elevator_01",
+          "line": 77,
+          "quote": "엑시아: 어그로 끌어 주세요-"
+        },
+        {
+          "scene_id": "elevator_01",
+          "line": 78,
+          "quote": "메이든: 네, 네! 갑니다!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "D1__120:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "cocoa_02에서는 코코아 본인이, golden_coin_rush_01에서는 소다가 코코아의 메이드장 직위를 말한다. romantic_valentine_08에서 프리바티가 스쿼드 사정을 전한 것과 anniversary_06에서 코코아가 메이드 포 유 대원들과 주방에서 일하는 모습도 구분되어 있다. 직위·소속의 방향과 사실·주장 구분이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "cocoa_02",
+          "line": 36,
+          "quote": "코코아: 나는 메이드 포 유의 메이드장 코코아."
+        },
+        {
+          "scene_id": "golden_coin_rush_01",
+          "line": 102,
+          "quote": "소다: 그럼 코코아는 메이드장이시니까 어쩔 수 없네요."
+        },
+        {
+          "scene_id": "romantic_valentine_08",
+          "line": 147,
+          "quote": "프리바티: ···아. 지금 계신 쪽 말고 메이드 포 유 스쿼드 쪽이에요."
+        },
+        {
+          "scene_id": "romantic_valentine_08",
+          "line": 154,
+          "quote": "프리바티: 덕분에 소다랑 코코아가 완전히 탈진해서 빠졌고."
+        },
+        {
+          "scene_id": "anniversary_06",
+          "line": 52,
+          "quote": "주방에서 메이드 포유 스쿼드가 얼굴을 살짝 내밀었다."
+        },
+        {
+          "scene_id": "anniversary_06",
+          "line": 55,
+          "quote": "코코아: 주인! 조금만 기다려!"
+        }
+      ],
+      "minor_notes": [
+        "D1__120__036 / golden_coin_rush_01__rln_001 golden_coin_rush_01 L95–103·115–116. 코코아가 카페를 비울 수 없다고 운영 방침을 정하고, 소다에게 스쿼드를 대표해 출전해 달라고 말하는 메이드장의 권한 행사가 빠졌다.",
+        "D1__120__035 / cocoa_02__rln_001 cocoa_02 L35–36. 코코아의 자기소개에는 메이드장 직위와 함께 메이드 포 유 소속이라는 코코아 자신의 진술도 있다."
+      ]
+    },
+    {
+      "audit_id": "override:D1__107:U014:red_ash_27__rln_001,red_ash_27__rln_002:subject",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "red_ash_27에서 인식표 RR-15436을 내민 양산형 니케가 이어지는 문답에서 자기 이름을 라피라고 직접 밝힌다. cand의 두 메모 모두 원래 subject가 미해소 표기 양산형 니케이며, 등록 인물 char_라피로 고친 쪽과 대상이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "red_ash_27",
+          "line": 69,
+          "quote": "양산형 니케는 조용히 인식표를 내밀었다."
+        },
+        {
+          "scene_id": "red_ash_27",
+          "line": 70,
+          "quote": "레드 후드: 양산형 니케···. ···RR-15436? 이게 이름이라고?"
+        },
+        {
+          "scene_id": "red_ash_27",
+          "line": 81,
+          "quote": "양산형 니케: 라피라고 합니다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "override:D1__112:U007:new_year_new_sword_11__rln_001:subject",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "new_year_new_sword_11에서 살아남을 생각이냐고 묻는 인류연합군 장교를 장화가 중위님이라고 부른다. 이어 장화에게 혼자 살아남으라고 종용하는 동일 화자다. cand의 원래 subject는 미해소 표기 인류연합군 장교이며 char2_중위는 이 스쿼드를 담당한 장교로 등록되어 있다.",
+      "evidence": [
+        {
+          "scene_id": "new_year_new_sword_11",
+          "line": 15,
+          "quote": "인류연합군 장교: 이, 이번 임무에서 얼마나 살아남을 수 있을 거 같냐고."
+        },
+        {
+          "scene_id": "new_year_new_sword_11",
+          "line": 16,
+          "quote": "장화: 와, 중위님은 저희한테 영~ 관심 없는 줄 알았는데."
+        },
+        {
+          "scene_id": "new_year_new_sword_11",
+          "line": 92,
+          "quote": "인류연합군 장교: 그럼 얌전히 너 혼자 살아나오면 될 것이지."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "override:D1__112:U007:new_year_new_sword_11__rln_002:target",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "new_year_new_sword_11에서 인류연합군 장교를 중위님이라고 불렀던 장화가 문 앞에서 다시 중위님을 찾는다. 이 메모의 원래 target이 미해소 표기 인류연합군 장교임을 cand에서 확인했고, 찾아간 상대는 등록 인물 char2_중위와 일치한다.",
+      "evidence": [
+        {
+          "scene_id": "new_year_new_sword_11",
+          "line": 16,
+          "quote": "장화: 와, 중위님은 저희한테 영~ 관심 없는 줄 알았는데."
+        },
+        {
+          "scene_id": "new_year_new_sword_11",
+          "line": 143,
+          "quote": "장화는 문 앞에 섰다."
+        },
+        {
+          "scene_id": "new_year_new_sword_11",
+          "line": 145,
+          "quote": "장화: 중위님. 장화예요."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "merge:D1__107__M01",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "blabla_survivor_001에서 생존 전문가? 계정의 발신자가 토브 본인이라고 답하고 원래 프로필로 하기 어려운 이야기여서 다른 이름으로 연락했다고 설명한다. 별도로 등록된 두 ID가 한 사람과 그 계정임을 직접 밝히므로 병합 제안이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "blabla_survivor_001",
+          "line": 12,
+          "quote": "  [MSG SENDER=\"생존 전문가?\"]"
+        },
+        {
+          "scene_id": "blabla_survivor_001",
+          "line": 13,
+          "quote": "    저 토브인데요 ㅎㅎㅎ;;"
+        },
+        {
+          "scene_id": "blabla_survivor_001",
+          "line": 40,
+          "quote": "    원래 프로필로는 이야기할 수 없는 이야기를 할 것 같아서"
+        },
+        {
+          "scene_id": "blabla_survivor_001",
+          "line": 43,
+          "quote": "    이렇게 다른 이름으로 연락을 드렸어요"
+        }
+      ],
+      "minor_notes": []
+    }
+  ]
+}
