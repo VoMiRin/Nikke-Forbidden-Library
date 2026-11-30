@@ -6,6 +6,8 @@
 # - 묶음마다 새 맥락의 판정자 하나(model="inherit": 감독관과 같은 모델). 판정자끼리, 스크립트와 맥락을 나누지 않는다
 # - 판정자 지시문은 GRAPH_RAG_PASS2_C_PILOT.md 1절에서 자기 점검 네 줄을 뺀 것이다(규칙 3.4~3.6절에 들어감, 2026-11-20).
 #   다른 점은 --run 값과 6번 보고 줄(finish 도구로 보고)이다
+# - 2026-11-30(D 본 실행 6회차부터, 사용자 결정): 따로 도는 점검 workflow를 빼고(주간 quota), 판정자가 D_CHECK을 함께 읽어
+#   출력을 쓰기 전에 그 2·3절로 스스로 확인한다. 다 쓴 출력을 다시 통째로 읽지 않게 한다(5회차 점검자가 shard를 세션당 약 5번 다시 읽음)
 # - 판정자가 보고한 뒤 스크립트가 status(읽기 전용)로 통과 여부를 확인한다. [done]이 아니면 같은 판정자에게 다시 맡긴다(최대 MAX_FOLLOWUPS번)
 #   validate는 스크립트가 돌리지 않는다(검증 기록이 늘어 파일럿과 검증 횟수를 비교할 수 없게 된다)
 # - 묶음 하나가 예외로 끝나도 나머지는 계속한다(parallel은 예외 하나에 전부 취소하므로 묶음마다 잡는다)
@@ -36,8 +38,10 @@ if not bundles:
     raise ValueError(f"고른 묶음이 없다(wave={wave}, bundles={sorted(only)})")
 
 JUDGE = """너는 GraphRAG Pass 2 D 판정자다. 묶음 하나만 판정한다.
-1. docs/graphrag/GRAPH_RAG_PASS2_D_RULES.md를 읽어라. 이 규칙이 전부다.
-   명세·설계·감독관 지시서·scripts 소스·다른 묶음의 출력·감사 파일은 읽지 마라.
+1. docs/graphrag/GRAPH_RAG_PASS2_D_RULES.md와 docs/graphrag/GRAPH_RAG_PASS2_D_CHECK.md를 읽어라.
+   판정 기준은 규칙이 전부다. 점검 지침은 놓치기 쉬운 곳을 다시 보는 순서다. 그 2·3절을 네 판정에 적용하고,
+   1·4절(따로 점검하는 사람의 할 일과 보고 형식)은 따르지 않는다.
+   명세·설계·감독관 지시서·scripts 소스·다른 묶음의 출력·감사 파일·data/graph/pass2/d/check/ 아래 파일은 읽지 마라.
 2. 입력 {input}, 발췌 {script}. 단위(units)는 엔티티 쌍이고 메모(memos)는 그 쌍의 Pass 1 관계 메모다.
    메모를 하나도 빠뜨리지 마라. 메모마다 관계 기록(candidate_links의 memo_ids)이나 excluded_memos 중 한쪽에 둔다.
    relation_or_change·호칭 요약·앞 단계 맥락·ambiguous_endpoints는 근거가 아니다. 원문으로 확인하라.
@@ -48,6 +52,8 @@ JUDGE = """너는 GraphRAG Pass 2 D 판정자다. 묶음 하나만 판정한다.
 4. 원문은 show, 단위·메모 요약은 cand, ID는 entity로 확인한다.
    검색은 node scripts/graph/pass2-d.mjs grep <검색어> --bundle={bundle_id} --unit=<unit_id> [--title=<title_id>[,…]] --run={run} 을 쓴다.
    쌍당 고유 검색어 최대 3개, 묶음 전체 40개, 같은 검색어·title·offset 재실행 금지.
+   출력을 쓰기 전에 단위마다 점검 지침 2절 순서(원문을 넓게 show, 3절 항목 A~J, 사슬)로 네 판정을 확인하고 고쳐서 써라.
+   다 쓴 출력 파일을 처음부터 다시 읽지 마라. 고칠 곳만 찾아 고친다.
 5. {validate}를 그대로 실행한다. 실패하면 최대 3회 수정·재시도한다.
    경고는 원문으로 확인하고 남긴 이유를 보고하라. 통과하려고 근거를 지어내거나 규칙을 고치지 마라.
 6. 규칙 7절 형식의 보고를 finish 도구로 한 번에 내라."""
