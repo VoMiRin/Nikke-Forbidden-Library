@@ -1,0 +1,4047 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__160",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U009",
+      "memo_ids": [
+        "trendy_bar_10__rln_003",
+        "fitness_club_09__rln_001"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "연구소",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "org_미실리스_군사_연구_센터",
+        "name": "미실리스 군사 연구 센터",
+        "entity_type": "organization"
+      },
+      "confidence": "가능성",
+      "rationale": "마나가 trendy_bar_10에서 제 연구소라 부르고 fitness_club_09에서 돌아가야 할 연구소라 일컬은 곳은 blabla_mana_001에서 자신이 소속 연구원이라고 밝힌 M.M.R. 연구소(미실리스 군사 연구 센터)를 가리킨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_mana_001",
+          "line_start": 39,
+          "line_end": 44,
+          "quote": "  [MSG SENDER=\"마나\"]\n    전 M.M.R. 스쿼드의 니케이지만\n  [MSG_END]\n  [MSG SENDER=\"마나\"]\n    그전에 M.M.R. 연구소 소속 연구원이기도 합니다\n  [MSG_END]"
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 174,
+          "line_end": 174,
+          "quote": "마나: 제 연구소에도 지휘관 같은 사람만 있으며언. 얼마나아 좋을까요."
+        },
+        {
+          "scene_id": "fitness_club_09",
+          "line_start": 236,
+          "line_end": 236,
+          "quote": "마나: 루마니에겐 급한 일이 있어 연구소로 돌아가야 한다고 메시지 보내놓겠습니다."
+        }
+      ]
+    },
+    {
+      "unit_id": "U011",
+      "memo_ids": [
+        "library_03__rln_001"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "오페라 하우스",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "term",
+        "term_key": "A2__043#E7",
+        "name": "로열 로드 오페라 하우스",
+        "entity_type": "location"
+      },
+      "confidence": "유력한 해석",
+      "rationale": "같은 장면 뒤 대사(L75)에서 아리아가 해당 오페라 하우스를 로열 로드의 오페라 하우스라고 직접 부른다",
+      "supporting_evidence": [
+        {
+          "scene_id": "library_03",
+          "line_start": 67,
+          "line_end": 67,
+          "quote": "아리아: 나는 오페라 하우스의 프리마돈나. 그리고 오페라는 구시대에서 전승된 것이지."
+        },
+        {
+          "scene_id": "library_03",
+          "line_start": 75,
+          "line_end": 75,
+          "quote": "아리아: 로열 로드의 오페라 하우스에서,  성대한 연주회를 여는 거야."
+        }
+      ]
+    },
+    {
+      "unit_id": "U011",
+      "memo_ids": [
+        "blabla_aria_003__rln_001"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "오페라 하우스",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "surface",
+        "name": "오페라 하우스 측",
+        "entity_type": null
+      },
+      "confidence": "유력한 해석",
+      "rationale": "아리아가 \"나와 오페라 하우스 측은\" 왜 그런 게 필요한지 모르겠다는 입장이었다고 하므로, 채널 운영 제안에 의견을 낸 쪽은 시설이 아니라 오페라 하우스를 운영하는 측이다. 제안한 사람은 따로 극단주로 나온다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_aria_003",
+          "line_start": 50,
+          "line_end": 61,
+          "quote": "  [MSG SENDER=\"아리아\"]\n    실은 얼마전에 극단주가 내게 제안했거든\n  [MSG_END]\n  [MSG SENDER=\"아리아\"]\n    공식 테트라넷 채널을 운영해 보라고\n  [MSG_END]\n  [MSG SENDER=\"아리아\"]\n    물론 나와 오페라 하우스 측은\n  [MSG_END]\n  [MSG SENDER=\"아리아\"]\n    왜 그런 게 필요한지 모르겠다는 입장이었지만\n  [MSG_END]"
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__160__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "brid_00__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 자신의 스케줄이 빡빡하다며 가벼운 이유로 찾아오려거든 메신저를 이용해 달라고 지휘관에게 선을 긋는다 / 선후·근거: 브리드 개인 에피소드 첫 장면(brid_00)에서 사적인 방문을 사양하며 거리를 두는 첫 태도다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_00",
+          "line_start": 103,
+          "line_end": 105,
+          "quote": "브리드: 지휘관이 생각하는 것 이상으로 제 스케줄은 빡빡하게 짜여 있습니다.\n브리드: 다음에도 이와 같은 가벼운 이유로 찾아오실 생각이라면.\n브리드: 메신저를 이용해 주시면 감사하겠습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__002",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "brid_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 지휘관을 정말로 무른 사람이라고 평한다 / 선후·근거: brid_01의 선택지 한 갈래에서만 나오는 단독 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_01",
+          "line_start": 47,
+          "line_end": 47,
+          "quote": "    브리드: 정말로 지휘관은 무른 사람이시군요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__003",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_brid_001__rln_001",
+        "brid_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 지휘관을 자신의 담당 지휘관이자 자신을 지휘하는 상관으로, 자신을 지휘관의 담당 니케로 일컫는다 / 선후·근거: blabla_brid_001과 brid_01에서 같은 상관·담당 니케 위계 상태를 거듭 말하며 변화 없이 유지되는 첫 상태다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_brid_001",
+          "line_start": 6,
+          "line_end": 17,
+          "quote": "  [MSG SENDER=\"브리드\"]\n    이번에 지휘관과 함께하게 된\n  [MSG_END]\n  [MSG SENDER=\"브리드\"]\n    아크 익스프레스 소속 기관사이자\n  [MSG_END]\n  [MSG SENDER=\"브리드\"]\n    인피니티 레일 소속 니케인\n  [MSG_END]\n  [MSG SENDER=\"브리드\"]\n    브리드라고 합니다\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_brid_001",
+          "line_start": 33,
+          "line_end": 47,
+          "quote": "  [MSG SENDER=\"브리드\"]\n    지휘관들에게 지원 요청을 받은 니케의 경우\n  [MSG_END]\n  [MSG SENDER=\"브리드\"]\n    담당 지휘관들에게 먼저 연락해\n  [MSG_END]\n  [MSG SENDER=\"브리드\"]\n    자신을 소개하고\n  [MSG_END]\n  [MSG SENDER=\"브리드\"]\n    지휘관에게 어떻게 자신을 지휘하게 해야 할지\n  [MSG_END]\n  [MSG SENDER=\"브리드\"]\n    알려야 할 의무가 있습니다\n  [MSG_END]"
+        },
+        {
+          "scene_id": "brid_01",
+          "line_start": 50,
+          "line_end": 51,
+          "quote": "브리드: 화를 내지 않으시는 겁니까?\n브리드: 담당 니케가 지휘관에게 건방진 태도로 대답을 했는데···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__004",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__160__001"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 업무시간만 방해받지 않는다면 언제든 찾아와도 좋다고 허락하고 지휘관이 알겠다고 받아들인다 / 선후·근거: 앞 기록 D1__160__001에서 메신저로 이야기하라며 방문을 사양했던 일을 사과한 뒤 이어지는 brid_01 장면에서 방문 허용으로 태도가 바뀌었다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_01",
+          "line_start": 16,
+          "line_end": 18,
+          "quote": "브리드: 메신저로 이야기하라고 했던 거 말입니다.\n브리드: 아무리 업무중이서 예민해져 있었다고는 하지만.\n브리드: 니케로서 지휘관에게 할 수 있는 이야기와 태도가 아니었다고 생각합니다."
+        },
+        {
+          "scene_id": "brid_01",
+          "line_start": 58,
+          "line_end": 63,
+          "quote": "브리드: 업무시간만 방해받지 않는다면 언제든 찾아오셔도 좋습니다.\n브리드: 그러니 더는 이렇게 마냥 기다리지 마십시오.\n[CHOICE_START]\n  [OPTION TEXT=\"···알겠어.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__005",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "brid_01__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 브리드에게 때로는 삶에 일탈이 필요하다며 매일 밤 한 시간만 투자해 함께 커피를 마시러 다니자고 제안한다 / 선후·근거: 지휘관이 브리드에게 함께 시간을 보내자고 처음 제안하는 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_01",
+          "line_start": 166,
+          "line_end": 179,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"그렇다면 매일 밤, 이렇게 커피를 마시러 다녀보자.\"]\n  [OPTION_END]\n[CHOICE_END]\n브리드: 매일 밤··· 말입니까?\n[CHOICE_START]\n  [OPTION TEXT=\"매일 한 시간만 투자해 보는 거야.\"]\n  [OPTION_END]\n[CHOICE_END]\n브리드: 매일 한 시간이라···.\n[CHOICE_START]\n  [OPTION TEXT=\"때로는 삶에 일탈이 필요한 법이라고.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__006",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__160__005"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_01__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 한 시간 동안 커피를 마시는 정도라면 나쁘지 않다며 수락해 두 사람이 이 일탈을 계속하기로 약속한다 / 선후·근거: 같은 장면 앞 줄의 일방 제안(D1__160__005)을 브리드가 받아들여 쌍방 약속으로 전환된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_01",
+          "line_start": 187,
+          "line_end": 190,
+          "quote": "브리드가 손에 든 커피를 한 모금 마셨다.\n브리드: 한 시간 동안 커피를 마시는 정도라면.\n브리드: 나쁘지 않겠네요.\n브리드: 계속해보죠. 이 일탈."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__007",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__160__004"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 많은 밤을 함께 보낸 지휘관을 생각보다 더 성실한 사람이라고 평한다 / 선후·근거: 방문을 허용한 앞 기록 D1__160__004 뒤 이어지는 brid_02 장면에서 지휘관에 대한 긍정적 인식이 깊어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_02",
+          "line_start": 44,
+          "line_end": 44,
+          "quote": "그리고 그보다 더 많은 밤을 함께 보낸 후."
+        },
+        {
+          "scene_id": "brid_02",
+          "line_start": 47,
+          "line_end": 47,
+          "quote": "브리드: 생각보다 더 성실한 사람이었군요. 지휘관은."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__008",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__160__005"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 먼저 그만두는 일은 없을 것이라며 브리드와 있어 재미있고 브리드를 알아가는 것이 즐겁다고 호감을 밝힌다 / 선후·근거: 커피 일탈을 제안한 앞 기록 D1__160__005 뒤 이어지는 brid_02 장면에서 호감을 직접 표현한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_02",
+          "line_start": 48,
+          "line_end": 62,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"먼저 그만두는 일은 없을 거야.\"]\n  [OPTION_END]\n[CHOICE_END]\n브리드: 지휘관은 정말 괜찮은 겁니까?\n브리드: 저와 있으면 재미도 없고 지루하기만 할 텐데···.\n[CHOICE_START]\n  [OPTION TEXT=\"난 재미있어.\"]\n  [OPTION_END]\n[CHOICE_END]\n브리드: 무엇이··· 말입니까?\n[CHOICE_START]\n  [OPTION TEXT=\"브리드를 알아가는 것이 즐거워.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__009",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__160__008"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 자신을 알아가는 것이 즐겁다는 지휘관의 말에 거짓말하지 말라며 그런 게 재미있을 리 없다고 부정한다 / 선후·근거: 같은 장면 바로 앞 지휘관의 호감 진술(D1__160__008) 직후 이어지는 대사로 반박한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_02",
+          "line_start": 63,
+          "line_end": 66,
+          "quote": "브리드: !!\n브리드: 거짓말하지 마십시오.\n브리드가 꺼진 태블릿을 문질 거렸다.\n브리드: 그런 게 재미있을 리가···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__010",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "brid_02__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 앞서 일하는 브리드를 보는 것도 즐거웠다고 말한다 / 선후·근거: 지난 만남들을 되짚는 과거 회고 진술로 단일 성립 장면을 특정할 수 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_02",
+          "line_start": 83,
+          "line_end": 91,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"···아쉽네.\"]\n  [OPTION_END]\n[CHOICE_END]\n브리드: 무엇이 말입니까?\n[CHOICE_START]\n  [OPTION TEXT=\"일하는 브리드를 보는 것도 즐거웠는데.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__011",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__160__007"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_02__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 자신에게는 일이 무엇보다 중요해 일을 줄일 수 없다며 지휘관과의 일탈을 포기하고 멈춰야겠다고 사과한다 / 선후·근거: 같은 장면 앞부분(D1__160__007)까지 만남을 이어오다가 일을 우선하며 멈추겠다고 돌아선다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_02",
+          "line_start": 230,
+          "line_end": 243,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"그만하고 싶어?\"]\n  [OPTION_END]\n[CHOICE_END]\n브리드: ···네. 일탈을 멈춰야 할 거 같습니다.\n[CHOICE_START]\n  [OPTION TEXT=\"일을 줄이는 건 불가능한 거지?\"]\n  [OPTION_END]\n[CHOICE_END]\n브리드: 불가능할 것 같습니다.\n브리드: 아무리 생각해도 제가 하는 일 중 한 가지라도 소홀히 할 수 있는 일이 없었습니다.\n브리드: 제겐 제 일이 무엇보다 중요합니다.\n브리드: 둘 중 하나를 포기해야 한다면, 일탈을··· 포기하는 것이 맞는 것 같습니다.\n브리드: 죄송합니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__012",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__160__006"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_02__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드의 일탈 중단 요청을 지휘관이 알겠다고 받아들여 함께하던 일탈을 멈춘다 / 선후·근거: 앞 기록 D1__160__006에서 맺은 일탈 약속이 뒤이은 brid_02 장면 끝에서 상호 합의로 종료된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_02",
+          "line_start": 234,
+          "line_end": 234,
+          "quote": "브리드: ···네. 일탈을 멈춰야 할 거 같습니다."
+        },
+        {
+          "scene_id": "brid_02",
+          "line_start": 242,
+          "line_end": 247,
+          "quote": "브리드: 둘 중 하나를 포기해야 한다면, 일탈을··· 포기하는 것이 맞는 것 같습니다.\n브리드: 죄송합니다.\n[CHOICE_START]\n  [OPTION TEXT=\"···알겠어.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__013",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__160__008"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 일하는 브리드와 함께 커피 자판기 투어를 하는 브리드 모두 좋아해 둘 다 포기할 수 없다며 일을 도와주러 왔다고 고백한다 / 선후·근거: 앞 기록 D1__160__008의 호감이 뒤이은 brid_03 장면에서 직접적인 고백으로 깊어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_03",
+          "line_start": 41,
+          "line_end": 54,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"일하는 브리드가 좋다고 했잖아.\"]\n  [OPTION_END]\n[CHOICE_END]\n브리드: 네?\n[CHOICE_START]\n  [OPTION TEXT=\"함께 커피 자판기 투어를 하는 브리드도 좋아해.\"]\n  [OPTION_END]\n[CHOICE_END]\n브리드: 아···.\n[CHOICE_START]\n  [OPTION TEXT=\"둘 다 포기할 수 없어서 일을 도와주러 왔어.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__014",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "brid_03__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 앞서 함께하는 그 시간이 즐거웠고 자신도 계속 함께하고 싶었다고 속마음을 털어놓는다 / 선후·근거: 중단하기 전 함께 보낸 기간에 대한 과거 회고 진술이라 단일 성립 장면을 특정하지 않고 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_03",
+          "line_start": 62,
+          "line_end": 68,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"브리드는 함께하는 그 시간이 즐겁지 않았어?\"]\n  [OPTION_END]\n[CHOICE_END]\n브리드: ··· ···.\n브리드: ···즐거웠습니다.\n브리드: 저도··· 계속 함께하고 싶었습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__015",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__160__012"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_03__rln_005",
+        "brid_04__rln_002",
+        "brid_silenttrack_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 브리드의 뺨을 닦아 주고 두 사람이 입을 맞춘 뒤 함께 커피 자판기로 향하며, 이후 열차에서도 입을 맞추고 휴가 날 손을 맞잡은 채 함께 소파 위로 쓰러진다 / 선후·근거: 일탈을 중단했던 앞 기록 D1__160__012 뒤 이어지는 brid_03에서 입맞춤과 동행 재개로 전환되고 brid_04와 brid_silenttrack_04에서도 같은 쌍방 친밀 행동이 되풀이된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_03",
+          "line_start": 112,
+          "line_end": 120,
+          "quote": "브리드의 뺨을 닦아주었다.\n브리드: !!\n브리드: 제, 제가 아니라··· 열차를···!\n눈이 마주쳤다.\n브리드: ··· ···.\n브리드: 이런 건··· 정말 직무유기라고 생각했는데···.\n브리드: 어쩔 수 없는 거였군요.\n입을 맞췄다.\n열차 청소가 끝난 후, 브리드와 함께 2층 커피 자판기로 향했다."
+        },
+        {
+          "scene_id": "brid_04",
+          "line_start": 110,
+          "line_end": 110,
+          "quote": "브리드와 입을 맞췄다."
+        },
+        {
+          "scene_id": "brid_silenttrack_04",
+          "line_start": 169,
+          "line_end": 174,
+          "quote": "브리드가 천천히 손을 맞잡았다.\n브리드: 천천히, 생각해 보겠습니다.\n브리드: 모처럼의··· 휴가니까요.\n내리쬐는 햇살 속에서.\n털썩.\n우리는 함께, 소파 위로 쓰러졌다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__016",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__160__011"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_04__rln_001",
+        "brid_04__rln_002",
+        "brid_silenttrack_00__rln_001",
+        "brid_silenttrack_00__rln_002",
+        "brid_silenttrack_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 지휘관을 좋아하는 사람이자 사랑하는 일만큼 소중한 사람·자신의 일탈이라 부르며 지휘관과의 소중한 시간을 일에 빼앗기고 싶지 않다고 밝힌다 / 선후·근거: 일을 우선해 일탈을 포기했던 앞 기록 D1__160__011에서 brid_04의 고백으로 바뀌고, brid_silenttrack_00에서 되풀이되며 brid_silenttrack_04에서는 그때의 일탈 상태를 회고로 되짚는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_04",
+          "line_start": 76,
+          "line_end": 78,
+          "quote": "브리드: 그렇군요. 저도 이제 알겠습니다.\n브리드: 왜 사람들이 자신이 좋아하는걸.\n브리드: 좋아하는 사람과 함께 하는 건지."
+        },
+        {
+          "scene_id": "brid_04",
+          "line_start": 86,
+          "line_end": 89,
+          "quote": "브리드: 그러니 지휘관.\n브리드: 지휘관의 귀중한 시간을 제 일을 돕는데 사용하지 말아주십시오.\n브리드: 지휘관이 귀하게 여겨주신 저의 시간만큼이나.\n브리드: 저 역시 지휘관의 시간을 소중하게 생각합니다."
+        },
+        {
+          "scene_id": "brid_04",
+          "line_start": 104,
+          "line_end": 109,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"내가 브리드의 일탈인 건가?\"]\n  [OPTION_END]\n[CHOICE_END]\n브리드: 네.\n브리드: 제가 사랑하는 일만큼이나 소중한 사람입니다."
+        },
+        {
+          "scene_id": "brid_silenttrack_00",
+          "line_start": 58,
+          "line_end": 59,
+          "quote": "브리드: 지휘관과의 소중한 시간을.\n브리드: 일에 빼앗기고 싶지는 않습니다."
+        },
+        {
+          "scene_id": "brid_silenttrack_00",
+          "line_start": 99,
+          "line_end": 100,
+          "quote": "브리드: 이런 시간만으로도 충분합니다.\n브리드: 지휘관과 함께 있는 시간 자체가··· 저에게는 일탈이니까요."
+        },
+        {
+          "scene_id": "brid_silenttrack_04",
+          "line_start": 135,
+          "line_end": 137,
+          "quote": "브리드: ···그때 지휘관은 제 일탈이셨습니다.\n브리드: 쳇바퀴처럼 이어지는 나날 속에서 잠시 쉬어가는.\n브리드: 그런 일탈 말입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__017",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__160__009"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_04__rln_001",
+        "brid_silenttrack_03__rln_001",
+        "brid_silenttrack_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 지휘관이 자신의 시간을 귀하게 여겨 주고 늘 자신을 지켜보며 응원하고 소중하게 생각해 준다고 인정한다 / 선후·근거: 지휘관의 호감을 부정하던 앞 기록 D1__160__009에서 뒤이은 brid_04와 사일런트 트랙 장면들을 거치며 지휘관의 애정을 받아들이는 인식으로 바뀌었다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_04",
+          "line_start": 88,
+          "line_end": 88,
+          "quote": "브리드: 지휘관이 귀하게 여겨주신 저의 시간만큼이나."
+        },
+        {
+          "scene_id": "brid_silenttrack_03",
+          "line_start": 118,
+          "line_end": 118,
+          "quote": "브리드: 지휘관 덕분에, 지휘관이 지켜보고 응원해 주신 덕분에···."
+        },
+        {
+          "scene_id": "brid_silenttrack_04",
+          "line_start": 41,
+          "line_end": 42,
+          "quote": "브리드: 그래도 늘 저를 바라봐 주시고.\n브리드: 또, 저를 소중하게 생각해 주는."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__018",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__160__016"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_silenttrack_00__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 지휘관이 필요해졌다며 내일 업무 시간에 자신과 함께 있어 달라고 청한다 / 선후·근거: 같은 장면 앞부분(D1__160__016)에서 지휘관과의 시간을 일탈로 소중히 여기던 마음이 업무 시간 동행 요청으로 깊어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_silenttrack_00",
+          "line_start": 104,
+          "line_end": 114,
+          "quote": "브리드: 조금 전에 제가 말씀드린.\n브리드: 지휘관을 일에 빼앗기고 싶지 않다는 말과는 모순됩니다만.\n브리드: ···내일, 업무 시간에 저와 함께 있어 주실 수 있을까요.\n[CHOICE_START]\n  [OPTION TEXT=\"일탈이 더 필요해졌어?\"]\n  [OPTION_END]\n[CHOICE_END]\n브리드: ··· ···.\n브리드가 천천히 고개를 가까이했다.\n브리드: ···네.\n브리드: 지휘관이··· 필요해졌습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__019",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "brid_silenttrack_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 업무가 끝난 뒤 지휘관실에서 브리드와 함께 편안히 쉴 수 있어서 좋았다고 말한다 / 선후·근거: brid_silenttrack_01의 선택지 한 갈래에서 지난 만남들을 돌아보는 회고 진술이라 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_silenttrack_01",
+          "line_start": 122,
+          "line_end": 124,
+          "quote": "브리드: 그렇네요. 그 이후로는 거의 지휘관실에서 봤으니까요.\n브리드: 서로 업무가 끝나고,\n브리드: 자기 전에 잠깐 커피 한 잔··· 하는 정도이긴 했지만."
+        },
+        {
+          "scene_id": "brid_silenttrack_01",
+          "line_start": 130,
+          "line_end": 130,
+          "quote": "  [OPTION TEXT=\"응. 브리드랑 같이 편안히 쉴 수 있어서 좋았어.\"]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__020",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "brid_silenttrack_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 어느샌가 업무 시간 동안 지휘관과 함께 보내는 시간만 기다리게 되었다고 말한다 / 선후·근거: brid_silenttrack_01의 선택지 한 갈래에서 지난 일상을 돌아보는 회고 진술이라 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_silenttrack_01",
+          "line_start": 131,
+          "line_end": 132,
+          "quote": "    브리드: 네. 저도 어느샌가,\n    브리드: 업무 시간 동안 지휘관과 함께 보내는 시간만 기다리게 되더군요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__021",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__160__018"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_silenttrack_03__rln_001",
+        "brid_silenttrack_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 자신에게 가장 소중하고 좋아하는 사람인 지휘관에게 성장한 모습을 보여 주고 싶었고 걱정시키고 싶지 않았다고 고백한다 / 선후·근거: 지휘관이 필요해졌다고 말한 앞 기록 D1__160__018 뒤 이어지는 brid_silenttrack_03·04 장면에서 애정이 이어지고 깊어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_silenttrack_03",
+          "line_start": 116,
+          "line_end": 119,
+          "quote": "브리드: ···여러 가지가 있습니다만.\n브리드: 우선 제게 가장 소중한 사람인 지휘관에게.\n브리드: 지휘관 덕분에, 지휘관이 지켜보고 응원해 주신 덕분에···.\n브리드: 성장한 저를 보여드리고 싶었습니다."
+        },
+        {
+          "scene_id": "brid_silenttrack_04",
+          "line_start": 44,
+          "line_end": 45,
+          "quote": "브리드: 제가, 좋아하는 사람을.\n브리드: ···걱정시키고 싶지 않다는 생각이 들었습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__022",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__160__004"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_silenttrack_04__rln_001",
+        "brid_silenttrack_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 지휘관의 손을 잡아 소파에 앉히고 어깨에 머리를 기대며 부드럽게 뺨을 감싸고 손끝으로 볼을 쓴다 / 선후·근거: 방문을 허용했던 앞 기록 D1__160__004 뒤로 이어지는 brid_silenttrack_04 장면에서 다정한 스킨십으로 깊어진 애정을 드러낸다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_silenttrack_04",
+          "line_start": 33,
+          "line_end": 34,
+          "quote": "브리드는 놀라서 벌떡 일어났던 내 손을 잡아, 다시 소파에 앉힌 뒤.\n내 어깨에 천천히 머리를 기댔다."
+        },
+        {
+          "scene_id": "brid_silenttrack_04",
+          "line_start": 43,
+          "line_end": 43,
+          "quote": "브리드가 부드럽게 내 뺨을 감쌌다."
+        },
+        {
+          "scene_id": "brid_silenttrack_04",
+          "line_start": 134,
+          "line_end": 134,
+          "quote": "브리드가 조심스럽게, 손끝으로 내 볼을 쓸었다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__023",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__160__016"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_silenttrack_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 함께하고 공유하는 시간이 많아지면서 지휘관이 어느새 언제 어디서 함께해도 자연스럽게 서로 녹아드는 자신의 일상이 되었다고 고백한다 / 선후·근거: 지휘관을 일탈로 여기던 앞 기록 D1__160__016에서 시간이 쌓이며 일상으로 관계의 의미가 바뀌었다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_silenttrack_04",
+          "line_start": 142,
+          "line_end": 147,
+          "quote": "브리드: 그런데 점점 지휘관과 함께하는···.\n브리드: 그리고 공유하는 시간이 많아지면서.\n브리드: 어느새, 지휘관은 제 일상이 되어 있으셨습니다.\n브리드: 모든 것을 항상 함께하는 일상은 아니지만.\n브리드: 언제, 어디서 함께해도 자연스럽게 서로 녹아들 수 있는.\n브리드: 그런 일상 말입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__024",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__160__023"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "brid_silenttrack_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 오늘 하루만은 무엇을 먹든 어디를 가든 무엇을 하든 모든 것을 전부 함께하는 지휘관의 일상이 되고 싶다고 고백한다 / 선후·근거: 같은 장면 바로 앞 기록 D1__160__023의 일상 고백에 이어 오늘 하루 모든 것을 함께하고 싶다는 바람으로 깊어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_silenttrack_04",
+          "line_start": 154,
+          "line_end": 159,
+          "quote": "브리드: 하고 싶은 게 있냐고 물어보셨죠.\n브리드: 저는··· 오늘 하루만.\n브리드: 지휘관의 일상이 되고 싶습니다.\n브리드: 무엇을 먹던, 어디를 가던.\n브리드: 그리고··· 무엇을 하던.\n브리드: 모든 것을 전부 함께하는, 그런··· 일상이."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__025",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "train_station_09__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 디젤·솔린과 더불어 지휘관에게 늘 감사드린다며 이후에도 잘 부탁드린다고 마음을 전한다 / 선후·근거: 기차역 돌발 스토리(train_station_09)로 다른 이야기들과 작중 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_09",
+          "line_start": 176,
+          "line_end": 178,
+          "quote": "브리드: 디젤, 솔린, 그리고 지휘관.\n브리드: 늘 감사드립니다.\n브리드: 이후에도 잘 부탁드리겠습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__026",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "train_station_10__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 지금까지 뒤처리까지 깔끔하게 끝내는 게 중요하다고 말해 준 분은 지휘관밖에 없었다며 생각이 통하는 사람으로 언급한다 / 선후·근거: 지휘관이 그 말을 한 과거 시점을 특정할 수 없는 회고 진술이라 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_10",
+          "line_start": 107,
+          "line_end": 110,
+          "quote": "브리드: 그렇죠. 뒤처리까지 깔끔하게 끝내는 게 중요하죠.\n브리드: 그래야 다음 업무를 진행할 때도 부드럽게 진행할 수 있을 테니까요.\n브리드: 지금까지 그렇게 말씀해 주시는 분은 지휘관 말고 없었는데···.\n브리드: 생각이 통하는 분을 또 만나게 됐군요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__027",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_brid_002__rln_001",
+        "blabla_brid_009__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 지휘관이 그렇게까지 말한다면 믿겠다고 하고 지휘관이 해 주는 칭찬은 늘 진심인 줄 알아 순수하게 기뻐할 수 있다며 지휘관의 말을 신뢰한다 / 선후·근거: 메신저 blabla_brid_002·009에서 같은 신뢰 태도가 되풀이되며 다른 이야기들과 작중 선후 근거가 없어 단독으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_brid_002",
+          "line_start": 156,
+          "line_end": 161,
+          "quote": "  [MSG SENDER=\"브리드\"]\n    지휘관이 그렇게까지 말씀해 주신다면\n  [MSG_END]\n  [MSG SENDER=\"브리드\"]\n    믿겠습니다\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_brid_009",
+          "line_start": 51,
+          "line_end": 56,
+          "quote": "  [MSG SENDER=\"브리드\"]\n    지휘관이 해주는 칭찬은 늘 진심인 걸 알고 있기에\n  [MSG_END]\n  [MSG SENDER=\"브리드\"]\n    들을 때마다 순수하게 기뻐할 수 있습니다만\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__028",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_infinityrail_004__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 자신의 옷이 괜찮다고 한 지휘관에게 감사하며 지휘관의 시선은 늘 신뢰가 간다고 말한다 / 선후·근거: 그룹 메신저 선택지 한 갈래에서만 나오는 단독 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_infinityrail_004",
+          "line_start": 126,
+          "line_end": 132,
+          "quote": "      [OPTION TEXT=\"브리드 옷이 괜찮지 않아?\"]\n        [MSG SENDER=\"브리드\"]\n          감사합니다\n        [MSG_END]\n        [MSG SENDER=\"브리드\"]\n          지휘관의 시선은 늘 신뢰가 가네요\n        [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__029",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_벨벳",
+          "name": "벨벳",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__049#E15",
+          "name": "메이드 카페",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_벨벳",
+          "name": "벨벳",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "train_station_10__rln_001",
+        "blabla_velvet_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 벨벳이 자신을 메이드 카페에서 최고로 잘 나가고 있는 메이드라고 소개하고 일할 시간이라 메이드 카페에 있다고 밝힌다 / 선후·근거: train_station_10과 blabla_velvet_001에서 같은 메이드 카페 소속 근무 상태를 거듭 말하며 단위 내 다른 기록과 작중 선후 근거가 없어 단독으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_10",
+          "line_start": 48,
+          "line_end": 49,
+          "quote": "브리드: 옆에 계신 분이 메이드 카페에 새로 오신 분인가요?\n벨벳: 지금 메이드 카페에서 최고로 잘 나가고 있는 메이드, 벨벳이야."
+        },
+        {
+          "scene_id": "blabla_velvet_001",
+          "line_start": 131,
+          "line_end": 136,
+          "quote": "  [MSG SENDER=\"벨벳\"]\n    메이드 카페에 있지~\n  [MSG_END]\n  [MSG SENDER=\"벨벳\"]\n    아직 일할 시간이잖아\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__030",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_벨벳",
+          "name": "벨벳",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__049#E15",
+          "name": "메이드 카페",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_벨벳",
+          "name": "벨벳",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "fitness_club_11__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 벨벳이 메이드 카페에만 머물러 있다 보니 몸이 찌뿌둥하다고 말한다 / 선후·근거: fitness_club_11 장면에서는 근무 진술 없이 메이드 카페에 상주해 지내는 상태만 드러나며 다른 기록과 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fitness_club_11",
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "벨벳: 메이드 카페에만 있다 보니. 몸이 너무 찌뿌둥하더라구~"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__031",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__154#E1",
+          "name": "필그림",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_센티",
+          "name": "센티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "workshop_00__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 센티가 노아가 내민 방패를 필그림의 방패라고 일컬어 노아가 필그림에 속한다고 말한다 / 선후·근거: 제3자인 센티의 진술로 노아 본인의 진술과 작중 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "workshop_00",
+          "line_start": 12,
+          "line_end": 13,
+          "quote": "노아: 그럼 여기 내 방패 보이지?\n노아: 이걸 뚫을 수 있는 드릴을 만들어 봐~"
+        },
+        {
+          "scene_id": "workshop_00",
+          "line_start": 38,
+          "line_end": 38,
+          "quote": "센티: 솔직히 엄두도 안남다.  필그림의 방패를 뚫을 드릴을 만들라니."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__032",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__154#E1",
+          "name": "필그림",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "workshop_00__rln_004",
+        "noah_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노아가 자신의 방패를 필그림의 방패라 부르고 자신을 위대하신 필그림이라고 일컬어 필그림 소속임을 밝힌다 / 선후·근거: workshop_00과 noah_00에서 노아가 같은 필그림 소속 진술을 되풀이하며 센티의 진술과 작중 선후를 잇지 않고 단독으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "workshop_00",
+          "line_start": 55,
+          "line_end": 56,
+          "quote": "노아: 아주 만약에 그 녀석이 진짜로 성공하면, 내 체면이 진짜 말이 아니게 되거든.\n노아: [Made in 땅굴] 드릴에 뚫려 버린 필그림의 방패!"
+        },
+        {
+          "scene_id": "noah_00",
+          "line_start": 11,
+          "line_end": 13,
+          "quote": "노아: 어, 그건 말이지.\n노아: 위대하신 나 필그림께서 지상을 순례하다가,\n노아: 땅 아래에 숨어 사는 나약한 인간들을 긍휼히 여기사···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__033",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_얀",
+          "name": "얀",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_달란트몰",
+          "name": "달란트몰",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "workshop_05__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 얀이 사람을 시켜 매장 제품을 가져오게 하고 달란트 몰의 직원이 얀을 사장님이라 부르며 제품을 가져와 내려놓음으로써 얀이 달란트몰을 운영하는 사장임이 확인된다 / 선후·근거: workshop_05의 지문과 직원 지시 실행으로 성립이 확인되며 다른 이야기 기록과 작중 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "workshop_05",
+          "line_start": 66,
+          "line_end": 77,
+          "quote": "얀: 그라믄 내가 그냥 사람 시켜서 여 가져오라 칼게.\n얀: 견물생심이라고. 실물을 봐야지 구매욕이 더 오르지.\n···잠시 후.\n지잉-\n직원: 사장님~! 여기 제품 가져왔습니다.\n얀: 잘 했다. 일로 갖고와 봐라.\n[CHOICE_START]\n  [OPTION TEXT=\"이건···.\"]\n  [OPTION_END]\n[CHOICE_END]\n달란트 몰의 직원이 내려놓은 건,\n커튼 봉에 걸 수 있는 형형색색의 금속 링이었다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__034",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_얀",
+          "name": "얀",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_달란트몰",
+          "name": "달란트몰",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_yan_001__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 얀을 달란트 몰의 사장님이라고 일컫는다 / 선후·근거: blabla_yan_001의 선택지 한 갈래에서만 나오는 제3자 호칭 진술이라 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_yan_001",
+          "line_start": 64,
+          "line_end": 66,
+          "quote": "  [MSG SENDER=\"얀\"]\n    내에 대해서는 좀 아나?\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_yan_001",
+          "line_start": 71,
+          "line_end": 72,
+          "quote": "      [OPTION TEXT=\"달란트 몰의 사장님\"]\n      [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__035",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_얀",
+          "name": "얀",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_달란트몰",
+          "name": "달란트몰",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_얀",
+          "name": "얀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_yan_002__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 얀이 달란트 몰 선착순 타임세일을 기다리는 지휘관에게 자신에게 바로 연락해 사고 싶은 리스트를 넘기면 재고가 있을 때 쟁여 놓겠다고 말하며 달란트몰 재고 운용 권한을 드러낸다 / 선후·근거: 메신저 blabla_yan_002의 진술로 workshop_05와 작중 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_yan_002",
+          "line_start": 9,
+          "line_end": 23,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    달란트 몰 선착순 타임세일을 기다리고 있어\n  [MSG_END]\n  [MSG SENDER=\"얀\"]\n    타임세일?\n  [MSG_END]\n  [MSG SENDER=\"얀\"]\n    아아 오늘이 최고로 많이 세일하는 날이제?\n  [MSG_END]\n  [MSG SENDER=\"얀\"]\n    만다꼬 그거 기다리노\n  [MSG_END]\n  [MSG SENDER=\"얀\"]\n    내한테 바로 연락하면 될 낀데\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_yan_002",
+          "line_start": 71,
+          "line_end": 79,
+          "quote": "  [MSG SENDER=\"얀\"]\n    그라믄 지금 사고 싶은 거 골라서\n  [MSG_END]\n  [MSG SENDER=\"얀\"]\n    내한테 함 리스트 넘겨봐라~\n  [MSG_END]\n  [MSG SENDER=\"얀\"]\n    재고 있으면 쟁여 놓을게\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__036",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "generator_02__rln_002",
+        "frima_04__rln_001",
+        "blabla_cafesweety_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 밀크가 프림을 리더라고 부르며 리더를 바꾸면 되지 않느냐는 말에도 귀찮은 건 하기 싫다며 반대해 프림이 자신의 리더임을 말한다 / 선후·근거: generator_02, frima_04, blabla_cafesweety_001에서 같은 리더 지칭 상태가 되풀이되며 다른 이야기 기록들과 작중 선후 근거가 없어 단독으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "generator_02",
+          "line_start": 86,
+          "line_end": 86,
+          "quote": "밀크: ···프림, 짜샤. 너도 리더면 뭐라고 말 좀 해 봐."
+        },
+        {
+          "scene_id": "frima_04",
+          "line_start": 12,
+          "line_end": 16,
+          "quote": "  [OPTION TEXT=\"프림은 의뢰를 나간 거야?\"]\n  [OPTION_END]\n[CHOICE_END]\n밀크: 아니. 자러 갔어.\n밀크: 불면증으로 못 잔 만큼 꼭 주무셔야겠대."
+        },
+        {
+          "scene_id": "frima_04",
+          "line_start": 28,
+          "line_end": 29,
+          "quote": "밀크: 맞아. 진짜 그때 마이티 툴즈를 안 불렀으면 단체 의뢰도 망치고.\n밀크: 지금쯤 리더 짜식 저거 리페어 센터에 감금 당했을 거 아냐."
+        },
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line_start": 42,
+          "line_end": 44,
+          "quote": "  [MSG SENDER=\"밀크\"]\n    왜 저게 리더인 거야!!\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line_start": 54,
+          "line_end": 62,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    그렇게 싫으면 리더를 바꾸면 되지 않아?\n  [MSG_END]\n  [MSG SENDER=\"밀크\"]\n    형씨 그건 안돼\n  [MSG_END]\n  [MSG SENDER=\"밀크\"]\n    난 저런 귀찮은 건 하기 싫어\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__037",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_cafesweety_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 프림이 리더를 바꾸자는 대화 속에서 리더를 바꿔 달라고 요청한다 / 선후·근거: blabla_cafesweety_001 안에서 바로 뒤 밀크의 거절이 이어지는 문답의 시작 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line_start": 54,
+          "line_end": 68,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    그렇게 싫으면 리더를 바꾸면 되지 않아?\n  [MSG_END]\n  [MSG SENDER=\"밀크\"]\n    형씨 그건 안돼\n  [MSG_END]\n  [MSG SENDER=\"밀크\"]\n    난 저런 귀찮은 건 하기 싫어\n  [MSG_END]\n  [MSG SENDER=\"슈가\"]\n    동감이다\n  [MSG_END]\n  [MSG SENDER=\"프림\"]\n    바꿔줘\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__038",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__160__037"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "blabla_cafesweety_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 밀크가 리더를 그만두고 싶으면 소파 산 돈을 다시 복구해 놓으라며 프림의 리더 교체 요청을 거부한다 / 선후·근거: 같은 장면 바로 앞 프림의 리더 교체 요청(D1__160__037)에 뒤이어 맞받아치는 반박이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line_start": 72,
+          "line_end": 77,
+          "quote": "  [MSG SENDER=\"밀크\"]\n    그만두고 싶으면 그 소파 산 돈 다시 복구해 놓던가\n  [MSG_END]\n  [MSG SENDER=\"밀크\"]\n    리더 된다고 해서 사준 거잖아\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__039",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_cafesweety_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 밀크가 과거 프림이 리더가 된다고 해서 소파를 사 주었다고 말한다 / 선후·근거: 프림이 리더가 되기로 했던 과거 시점을 특정할 수 없는 회고 진술이라 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line_start": 72,
+          "line_end": 77,
+          "quote": "  [MSG SENDER=\"밀크\"]\n    그만두고 싶으면 그 소파 산 돈 다시 복구해 놓던가\n  [MSG_END]\n  [MSG SENDER=\"밀크\"]\n    리더 된다고 해서 사준 거잖아\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__040",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "clay_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 프림이 카페를 봐야 하는 상황에서 밀크와 슈가에게 연락해 불렀다며 자신이 리더라고 말한다 / 선후·근거: 밀크의 수락이 확인되지 않은 채 핸드폰이 진동하는 장면(clay_01)의 프림 측 주장으로 다른 이야기 기록들과 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "clay_01",
+          "line_start": 52,
+          "line_end": 61,
+          "quote": "클레이: 무리하지 않으셔도 돼요옷 프림!\n클레이: 아까 분명 카페를 보고 계셔야 한다고 하셨잖아요옷.\n프림: 괜찮. 연락. 마침.\n프림: 밀크. 슈가. 부름.\n···프림의 핸드폰이 무서울 정도로 진동 중이다.\n[CHOICE_START]\n  [OPTION TEXT=\"···괜찮은거야?\"]\n  [OPTION_END]\n[CHOICE_END]\n프림: 괜찮. 나. 리더."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__041",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에이드",
+          "name": "에이드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "milk_bloomingbunny_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에이드가 프림은 평소 밀크와 투닥거리면서도 밀크를 소중하게 생각하고 있다고 평한다 / 선후·근거: milk_bloomingbunny_02에서 제3자인 에이드가 말한 평가 진술이라 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "milk_bloomingbunny_02",
+          "line_start": 82,
+          "line_end": 83,
+          "quote": "에이드: 슈가 아가씨랑 프림 아가씨는 항상 그렇게 투닥거리시면서도.\n에이드: 밀크 아가씨를 소중하게 생각하고 계셨군요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__042",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 슈엔이 전화로 마나에게 다음 주까지였던 연구 보고서를 빨리 봐야겠다며 내일까지 보내라고 강압적으로 명령한다 / 선후·근거: trendy_bar_01에서 슈엔이 직접 명령권을 행사하며 다른 이야기 기록들과 작중 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_01",
+          "line_start": 103,
+          "line_end": 108,
+          "quote": "???: 야, 너 어디서 뭐 하는 거야!\n???: 연구 보고서 보내 준다며, 왜 안 보내는데!\n마나: 저··· 슈엔. 보고서는 다음 주까지인 걸로 아는···.\n슈엔: 다음 주? 그때까지 나더러 기다리라고? 내일까지 보내!\n마나: 다음 주까지 였던 걸 어떻게 내일까지···.\n슈엔: 몰라! 난 빨리 봐야겠으니까 보내라면 보내!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__043",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에테르",
+          "name": "에테르",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "mana_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에테르가 마나가 연구실을 나서기 전에 슈엔에게 제대로 깨졌다고 말한다 / 선후·근거: mana_01 이전 연구실에서 있었던 문책을 전하는 제3자 에테르의 회고 진술로 그 장면이 따로 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mana_01",
+          "line_start": 27,
+          "line_end": 33,
+          "quote": "에테르: 안 그래도 연구실 나서기 전부터, 단단히 취할 작정이라고 호언장담하던데.\n에테르: 혼자서 괜찮을지 걱정이네.\n[CHOICE_START]\n  [OPTION TEXT=\"호언장담까지 했다고?\"]\n  [OPTION_END]\n[CHOICE_END]\n에테르: 아무래도 슈엔한테 제대로 깨졌으니까?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__044",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "mana_01__rln_006",
+        "blabla_mana_002__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마나가 사장·대표·CEO인 슈엔이 요새 성과가 필요하다며 시도 때도 없이 찾아오고 오타 같은 일로도 뭐라고 하는 상관이라고 말한다 / 선후·근거: mana_01과 blabla_mana_002에서 현재 이어지는 슈엔의 압박·간섭 상태를 거듭 말하며 다른 기록들과 작중 선후 근거가 없어 단독으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mana_01",
+          "line_start": 149,
+          "line_end": 150,
+          "quote": "마나: 요새 부쩍 더 그런 것 같습니다.\n마나: 성과가 필요하다며 슈엔이 시도 때도 없이 찾아오고 있어서···."
+        },
+        {
+          "scene_id": "blabla_mana_002",
+          "line_start": 148,
+          "line_end": 161,
+          "quote": "    어 또 오타가 났네\n  [MSG_END]\n  [MSG SENDER=\"마나\"]\n    음 굳이 삭제는 안 해도 되겠죠 후후후\n  [MSG_END]\n  [MSG SENDER=\"마나\"]\n    지휘관은 이런 거 신경 안 쓰실 거잖아요 그렇죠?\n  [MSG_END]\n  [MSG SENDER=\"마나\"]\n    슈엔이라던가 사장이라던가 대표라던가 CEO랑 다르게\n  [MSG_END]\n  [MSG SENDER=\"마나\"]\n    그렇죠? 막 이런 걸로 뭐라고 하지 않을 겆자나요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__045",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "mana_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마나가 지난번 슈엔이 마감일이 한참 남은 연구 보고서를 지금 바로 보내달라며 다른 연구원들이 다 있는 연구실에 직접 찾아와 누구 때문에 연구실이 유지되는지 아느냐고 고집을 부려 결국 작성해 보냈다고 말한다 / 선후·근거: mana_02에서 지난번 일화를 되짚는 과거 회고 진술로 그 사건 장면이 따로 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mana_02",
+          "line_start": 2,
+          "line_end": 4,
+          "quote": "마나: ···또 지난번엔 말이죠.\n마나: 마감일 한참 남은 연구 보고서를 보내달라는 겁니다.\n마나: 그것도 지금 바로."
+        },
+        {
+          "scene_id": "mana_02",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "마나: 당연히 안 된다고 했죠."
+        },
+        {
+          "scene_id": "mana_02",
+          "line_start": 23,
+          "line_end": 24,
+          "quote": "마나: 슈엔이 자기 말대로 하라고 고집부리는 바람에···.\n마나: 결국 작성해서 보내드렸습니다···."
+        },
+        {
+          "scene_id": "mana_02",
+          "line_start": 30,
+          "line_end": 32,
+          "quote": "마나: 아무리 그래도 연구실에 직접 찾아오는 건 아니지 않아요?\n마나: 누구 때문에 이 연구실이 유지되는지 아냐니···.\n마나: 다른 연구원들 다 있는 자리에서···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__046",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "mana_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마나가 슈엔이 다른 연구원들이 다 있는 연구실에 직접 찾아와 누구 때문에 연구실이 유지되는지 아느냐고 한 것은 아니지 않느냐며 불만을 드러낸다 / 선후·근거: mana_02 진행 시점에 마나가 드러내는 반감·불만 진술로 다른 기록들과 작중 선후를 잇지 않고 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mana_02",
+          "line_start": 30,
+          "line_end": 33,
+          "quote": "마나: 아무리 그래도 연구실에 직접 찾아오는 건 아니지 않아요?\n마나: 누구 때문에 이 연구실이 유지되는지 아냐니···.\n마나: 다른 연구원들 다 있는 자리에서···.\n마나: 하아아···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__047",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "mana_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마나가 예전에 슈엔이 얼토당토않은 일로 트집을 잡고 매일매일 자신을 휘두르며 뭐라 했다고 말한다 / 선후·근거: mana_03에서 과거를 돌아보는 회고 진술로 성립 장면을 특정하지 않고 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mana_03",
+          "line_start": 30,
+          "line_end": 33,
+          "quote": "마나: 생각해 보면 여느 때와 다를 바 없는 날이었습니다.\n마나: 얼토당토않은 걸로 트집 잡는 슈엔의 말을 한 귀로 듣고 한 귀로 흘리던 날이었죠.\n마나: 왜인진 모르겠는데, 갑자기 그런 생각이 들었습니다.\n마나: 매일매일 슈엔에게 휘둘리는 것도,"
+        },
+        {
+          "scene_id": "mana_03",
+          "line_start": 39,
+          "line_end": 39,
+          "quote": "마나: 그래서 제게 뭐라 하는 슈엔을 무시하고 무작정 M.M.R.을 뛰쳐나왔습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__048",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "mana_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마나가 예전에 매일 슈엔에게 휘둘리는 것 등을 전부 때려치우고 싶다며 자신에게 뭐라 하는 슈엔을 무시하고 무작정 M.M.R.을 뛰쳐나왔다고 말한다 / 선후·근거: mana_03에서 과거 반발 일화를 돌아보는 회고 진술로 그 장면이 따로 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mana_03",
+          "line_start": 33,
+          "line_end": 39,
+          "quote": "마나: 매일매일 슈엔에게 휘둘리는 것도,\n마나: 남들에겐 말하지 못할 비밀에 시달리는 것도,\n마나: 제 연구에 인류의 미래가 달려있단 사명감에 짓눌리는 것도,\n마나: 다 그만두고 싶다.\n마나: 전부 다 때려치우고 싶다.\n마나: 그런 생각이 말이죠.\n마나: 그래서 제게 뭐라 하는 슈엔을 무시하고 무작정 M.M.R.을 뛰쳐나왔습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__049",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_10__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마나와 브리드가 율하와 함께 모던 바에 모여 마나를 칭찬하며 몇 시간 동안 함께 술을 마신다 / 선후·근거: trendy_bar_10의 지문과 대화로 함께 술자리를 갖는 친교가 확인되며 다른 이야기 기록들과 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 22,
+          "line_end": 22,
+          "quote": "바에 도착하니, 술에 진탕 취한 율하와 브리드. 그리고 마나가 있었다."
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 103,
+          "line_end": 106,
+          "quote": "브리드: 좋습니다아.\n브리드: 마나느은 착합니다!\n율하: 그리고 일도 잘하지이.\n브리드: 똑똑하기도오 합니다!"
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 189,
+          "line_end": 189,
+          "quote": "그렇게 그들은 몇 시간 동안 술을 마셨고."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__050",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_10__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 셋이 자주 모이는지 묻자 저번 주와 저저번 주에도 모였을 만큼 마나·율하와 자주 모이는 사이라고 말한다 / 선후·근거: trendy_bar_10에서 현재도 이어지는 정기적 모임 관계를 말한 진술로 마나의 진술과 작중 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 133,
+          "line_end": 139,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"셋이서 자주 모이는 것 같네.\"]\n  [OPTION_END]\n[CHOICE_END]\n율하: 아아··· 자주 모이지이.\n브리드: 자주우 모입니다.\n브리드: 저번 주에도 모였고오··· 저저번 주에도 모였습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__051",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "mana_01__rln_005",
+        "mana_02__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마나가 브리드·율하와 일주일에 한 번씩 정기적으로 만나 이것저것 하소연하며 인당 다섯 병쯤 술을 마시는 게 보통인 사이라고 말한다 / 선후·근거: mana_01과 mana_02에서 같은 정기 술자리 관계를 거듭 말하며 trendy_bar_10과 작중 선후 근거가 없어 단독으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mana_01",
+          "line_start": 123,
+          "line_end": 126,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"대충 어림잡아도 인 당 다섯 병씩은 마신 거 같은데?\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "mana_01",
+          "line_start": 138,
+          "line_end": 144,
+          "quote": "마나: 율하, 브리드랑은 이렇게 마시는 게 보통이라,\n마나: 다들 저희처럼 마시는 줄 알았습니다.\n[CHOICE_START]\n  [OPTION TEXT=\"이게 보통이라고?\"]\n  [OPTION_END]\n[CHOICE_END]\n마나: 아무래도 이것저것 하소연하다 보면 술을 계속 마시게 되니까요."
+        },
+        {
+          "scene_id": "mana_02",
+          "line_start": 117,
+          "line_end": 123,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"평소에도 술 마시러 자주 와?\"]\n  [OPTION_END]\n[CHOICE_END]\n마나: 음···.\n마나: 그런 셈이죠.\n마나: 율하, 브리드랑은 일주일에 한 번씩 정기적으로 만나고 있으니까요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__052",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_10__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마나와 율하가 브리드와 함께 모던 바에 모여 마나를 칭찬하며 몇 시간 동안 함께 술을 마신다 / 선후·근거: trendy_bar_10의 지문과 대화로 함께 술자리를 갖는 친교가 확인되며 다른 이야기 기록들과 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 22,
+          "line_end": 22,
+          "quote": "바에 도착하니, 술에 진탕 취한 율하와 브리드. 그리고 마나가 있었다."
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 101,
+          "line_end": 107,
+          "quote": "율하: 오늘은 우리가아··· 마나를 칭찬해 주자!\n마나: 예에?\n브리드: 좋습니다아.\n브리드: 마나느은 착합니다!\n율하: 그리고 일도 잘하지이.\n브리드: 똑똑하기도오 합니다!\n율하: 멋있기도 하지이."
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 189,
+          "line_end": 189,
+          "quote": "그렇게 그들은 몇 시간 동안 술을 마셨고."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__053",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_10__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 율하가 마나·브리드와 술만 먹는 것이 아니라 직장에서 있었던 슬픔과 기쁨을 공유하려고 자주 모이는 사이라고 말한다 / 선후·근거: trendy_bar_10의 진술로 마나의 진술과 작중 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 133,
+          "line_end": 137,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"셋이서 자주 모이는 것 같네.\"]\n  [OPTION_END]\n[CHOICE_END]\n율하: 아아··· 자주 모이지이."
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 144,
+          "line_end": 146,
+          "quote": "율하: 술만 먹는 게 아니야아.\n율하: 직장에서 있었던 슬픔과 기쁨을 공유하려고 모이는거지이.\n율하: 직장인의 애환!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__054",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "mana_01__rln_004",
+        "mana_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마나가 율하·브리드와 일주일에 한 번씩 정기적으로 만나 이것저것 하소연하며 인당 다섯 병쯤 술을 마시는 게 보통인 사이라고 말한다 / 선후·근거: mana_01과 mana_02에서 같은 정기 술자리 관계를 거듭 말하며 trendy_bar_10과 작중 선후 근거가 없어 단독으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mana_01",
+          "line_start": 123,
+          "line_end": 126,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"대충 어림잡아도 인 당 다섯 병씩은 마신 거 같은데?\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "mana_01",
+          "line_start": 138,
+          "line_end": 144,
+          "quote": "마나: 율하, 브리드랑은 이렇게 마시는 게 보통이라,\n마나: 다들 저희처럼 마시는 줄 알았습니다.\n[CHOICE_START]\n  [OPTION TEXT=\"이게 보통이라고?\"]\n  [OPTION_END]\n[CHOICE_END]\n마나: 아무래도 이것저것 하소연하다 보면 술을 계속 마시게 되니까요."
+        },
+        {
+          "scene_id": "mana_02",
+          "line_start": 117,
+          "line_end": 123,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"평소에도 술 마시러 자주 와?\"]\n  [OPTION_END]\n[CHOICE_END]\n마나: 음···.\n마나: 그런 셈이죠.\n마나: 율하, 브리드랑은 일주일에 한 번씩 정기적으로 만나고 있으니까요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__055",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미실리스_군사_연구_센터",
+          "name": "미실리스 군사 연구 센터",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_10__rln_003",
+        "fitness_club_09__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 마나가 자신이 일하는 곳을 제 연구소라고 부르고 급한 일이 있어 연구소로 돌아가야 한다고 메시지를 보내 놓겠다며 소속 연구소를 언급한다 / 선후·근거: 두 장면에서 같은 소속 상태를 말하며 연구소가 미실리스 군사 연구 센터(M.M.R. 연구소)임을 보이려면 다른 장면을 결합해야 하므로 가능성으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 174,
+          "line_end": 174,
+          "quote": "마나: 제 연구소에도 지휘관 같은 사람만 있으며언. 얼마나아 좋을까요."
+        },
+        {
+          "scene_id": "fitness_club_09",
+          "line_start": 235,
+          "line_end": 236,
+          "quote": "마나: 도망가시죠.\n마나: 루마니에겐 급한 일이 있어 연구소로 돌아가야 한다고 메시지 보내놓겠습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__056",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_10__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 율하가 자신도 칭찬받고 싶은데 애드미가 해 주지 않아 서운할 때가 있다고 말한다 / 선후·근거: trendy_bar_10에서 평소의 서운함을 밝힌 진술로 다른 이야기 기록들과 작중 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 85,
+          "line_end": 86,
+          "quote": "율하: 아니지이! 부려도 돼! 칭찬은 고래도 춤추게 한다는 말이 괜히 있는 게 아니야.\n율하: 나도 칭찬받고 싶은데 프리바티랑 애드미가아··· 안 해줘서 서운할 때가 있다고오!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__057",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "admi_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 애드미가 율하가 지금도 자신과 프리바티가 해야 할 일들을 모두 감당하고 있다고 말한다 / 선후·근거: admi_00의 진술로 다른 이야기 기록들과 작중 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "admi_00",
+          "line_start": 90,
+          "line_end": 92,
+          "quote": "애드미: 게다가 제가 멋대로 굴면 율하가 더 힘들어질 거예요.\n애드미: 지금도 저랑 프리바티가 해야 할 일들을 모두 감당하고 있는데.\n애드미: 이 이상 부담을 줄 수는 없어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__058",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "admi_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 애드미가 자신이 멋대로 굴면 율하가 더 힘들어질 것이라며 율하에게 이 이상 부담을 줄 수는 없다고 배려한다 / 선후·근거: admi_00에서 애드미의 배려 태도를 밝힌 진술로 다른 이야기 기록들과 작중 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "admi_00",
+          "line_start": 90,
+          "line_end": 92,
+          "quote": "애드미: 게다가 제가 멋대로 굴면 율하가 더 힘들어질 거예요.\n애드미: 지금도 저랑 프리바티가 해야 할 일들을 모두 감당하고 있는데.\n애드미: 이 이상 부담을 줄 수는 없어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__059",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_admi_002__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 애드미가 자신이 숙소에 보이지 않자 율하가 걱정해 공원에 온 것 같다고 말한다 / 선후·근거: 메신저 blabla_admi_002의 진술로 다른 기록들과 작중 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_admi_002",
+          "line_start": 175,
+          "line_end": 180,
+          "quote": "  [MSG SENDER=\"애드미\"]\n    엇 지금 막 율하가 공원에 왔어요\n  [MSG_END]\n  [MSG SENDER=\"애드미\"]\n    아무래도 제가 숙소에 안 보여서 걱정해준 것 같아요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__060",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_admi_002__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 애드미가 율하가 말하고 있을 때 문자를 하면 엄청나게 잔소리를 할 것이라고 말한다 / 선후·근거: 메신저 blabla_admi_002의 진술로 선택지 갈래 기록과 섞지 않고 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_admi_002",
+          "line_start": 187,
+          "line_end": 192,
+          "quote": "  [MSG SENDER=\"애드미\"]\n    아무래도 율하가 말하고 있을 때 문자를 하면\n  [MSG_END]\n  [MSG SENDER=\"애드미\"]\n    엄청나게 잔소리를 할 거라서요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__061",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_admi_005__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 애드미가 율하에게는 일방적으로 혼나기만 한다고 말한다 / 선후·근거: blabla_admi_005의 선택지 한 갈래에서만 나오는 진술이라 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_admi_005",
+          "line_start": 37,
+          "line_end": 43,
+          "quote": "      [OPTION TEXT=\"율하한테 무슨 일 있어?\"]\n        [MSG SENDER=\"애드미\"]\n          아니요\n        [MSG_END]\n        [MSG SENDER=\"애드미\"]\n          율하에겐 일방적으로 혼나기만 해서\n        [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__062",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_triangle_002__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 애드미가 사람 많은 건 싫지만 율하와 지휘관도 같이 가는 거라며 외출에 같이 가겠다고 호감을 드러낸다 / 선후·근거: 그룹 메신저 blabla_triangle_002의 진술로 다른 이야기 기록들과 작중 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_triangle_002",
+          "line_start": 108,
+          "line_end": 119,
+          "quote": "  [MSG SENDER=\"애드미\"]\n    알겠어요\n  [MSG_END]\n  [MSG SENDER=\"애드미\"]\n    같이 가요\n  [MSG_END]\n  [MSG SENDER=\"애드미\"]\n    사람 많은 건 싫지만\n  [MSG_END]\n  [MSG SENDER=\"애드미\"]\n    그래도 율하랑 지휘관도 같이 가는 거니까\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__063",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_triangle_002__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 애드미가 율하도 같이 가는 거라며 같이 가자고 하자 율하가 가자고 받아들여 함께 외출하기로 한다 / 선후·근거: blabla_triangle_002에서 두 사람이 동행에 합의하며 다른 기록들과 작중 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_triangle_002",
+          "line_start": 108,
+          "line_end": 122,
+          "quote": "  [MSG SENDER=\"애드미\"]\n    알겠어요\n  [MSG_END]\n  [MSG SENDER=\"애드미\"]\n    같이 가요\n  [MSG_END]\n  [MSG SENDER=\"애드미\"]\n    사람 많은 건 싫지만\n  [MSG_END]\n  [MSG SENDER=\"애드미\"]\n    그래도 율하랑 지휘관도 같이 가는 거니까\n  [MSG_END]\n  [MSG SENDER=\"율하\"]\n    그래 가자 가\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__064",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__043#E7",
+          "name": "로열 로드 오페라 하우스",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "library_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아리아가 자신을 로열 로드 오페라 하우스의 프리마돈나라고 밝힌다 / 선후·근거: library_03에서 현재 소속과 프리마돈나 지위를 직접 밝힌 첫 상태다",
+      "supporting_evidence": [
+        {
+          "scene_id": "library_03",
+          "line_start": 67,
+          "line_end": 67,
+          "quote": "아리아: 나는 오페라 하우스의 프리마돈나. 그리고 오페라는 구시대에서 전승된 것이지."
+        },
+        {
+          "scene_id": "library_03",
+          "line_start": 73,
+          "line_end": 75,
+          "quote": "아리아: 대신 그 악보를 찾았을 땐 꼭, 당신과 나.\n아리아: 둘이서 공연을 하자.\n아리아: 로열 로드의 오페라 하우스에서,  성대한 연주회를 여는 거야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__065",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "오페라 하우스 측",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_aria_003__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아리아가 얼마 전 극단주가 공식 테트라넷 채널 운영을 제안했을 때 자신과 오페라 하우스 측은 왜 그런 게 필요한지 모르겠다는 같은 입장이었다고 말한다 / 선후·근거: 과거 제안 당시 아리아와 극장 운영 측이 같은 입장이었다는 회고 진술이며 다른 기록과 선후 근거가 없어 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_aria_003",
+          "line_start": 50,
+          "line_end": 61,
+          "quote": "  [MSG SENDER=\"아리아\"]\n    실은 얼마전에 극단주가 내게 제안했거든\n  [MSG_END]\n  [MSG SENDER=\"아리아\"]\n    공식 테트라넷 채널을 운영해 보라고\n  [MSG_END]\n  [MSG SENDER=\"아리아\"]\n    물론 나와 오페라 하우스 측은\n  [MSG_END]\n  [MSG SENDER=\"아리아\"]\n    왜 그런 게 필요한지 모르겠다는 입장이었지만\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__066",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마르차나",
+          "name": "마르차나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "library_05__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마르차나가 도서관에서 앤에게 고양이의 생태를 함께 알아보자며 책을 펼쳐 질문 하나하나에 답해 가르치고, 다음에도 또 가르쳐 달라는 앤의 요청을 언제든 환영한다고 받아들인다 / 선후·근거: library_05의 지문과 문답으로 스승·제자 교육이 실행되며 뒤 대사의 지속 설명과 선후를 나누지 않고 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "library_05",
+          "line_start": 61,
+          "line_end": 69,
+          "quote": "마르차나: ···당연하죠.\n마르차나: 앤, 더 배우고 싶은 건 없습니까?\nN102: ···전 사실 잘 몰라서요.\nN102: 마르차나 선생님한테 배우는 거라면 다 좋을 것 같아요!\n마르차나: ··· ···.\n마르차나: 그럼 같이 고양이의 생태에 대해서 알아볼까요?\nN102: 고양이···.\n앤은 빠르게 수첩을 펼쳐보았다.\nN102: 좋아요! 저 삼색 고양이도 좋아한다 했거든요."
+        },
+        {
+          "scene_id": "library_05",
+          "line_start": 110,
+          "line_end": 118,
+          "quote": "마르차나: ···책을 펼쳐봅시다.\n우리는 함께 책을 봤고.\nN102: 와아, 이 고양이는 신기하게 생겼어요!\n마르차나: 해당 고양이는 먼 과거에 신으로 숭배받기도 했습니다.\nN102: 진짜요?!\n마르차나: 네, 그렇습니다.\nN102: 그럼, 이 고양이는요?\n마르차나: 이 고양이는 말이죠··· ···.\n마르차나는 앤의 질문 하나하나 정성스레 답해주었다."
+        },
+        {
+          "scene_id": "library_05",
+          "line_start": 126,
+          "line_end": 127,
+          "quote": "N102: 다음에도 또 가르쳐주시면 안 돼요?\n마르차나: ···언제든 환영입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__067",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마르차나",
+          "name": "마르차나",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "library_05__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 앤이 마르차나 선생님한테 배우는 거라면 다 좋을 것 같다며 깊은 호감과 신뢰를 드러낸다 / 선후·근거: library_05에서 확인되는 앤→마르차나 방향의 첫 호감 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "library_05",
+          "line_start": 62,
+          "line_end": 64,
+          "quote": "마르차나: 앤, 더 배우고 싶은 건 없습니까?\nN102: ···전 사실 잘 몰라서요.\nN102: 마르차나 선생님한테 배우는 거라면 다 좋을 것 같아요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__068",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마르차나",
+          "name": "마르차나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마르차나",
+          "name": "마르차나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "library_05__rln_003",
+        "library_05__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마르차나가 전부터 주말 오후 이 시간대에 규칙적으로 도서관을 방문하는 앤의 시간에 맞춰 찾아와 앤을 학생으로 가르쳐 왔으며, 자신을 끝까지 기억하지 못하더라도 교육을 이어간다고 밝힌다 / 선후·근거: 전부터 현재까지 이어지는 스승·제자 관계를 마르차나가 설명한 진술이라 단독으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "library_05",
+          "line_start": 144,
+          "line_end": 150,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"전부터 앤을 가르쳐 왔구나.\"]\n  [OPTION_END]\n[CHOICE_END]\n마르차나: 네.\n마르차나: 저는 평소에도 자료 수집을 위해 도서관에 방문합니다.\n마르차나: 앤은 도서관을 방문할 때면 주말 오후 이 시간대에 규칙적으로 방문하더군요."
+        },
+        {
+          "scene_id": "library_05",
+          "line_start": 155,
+          "line_end": 160,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"그래서 마르차나도 이 시간에 온 거구나.\"]\n  [OPTION_END]\n[CHOICE_END]\n마르차나: ··· ···.\n마르차나: 네, 그렇습니다."
+        },
+        {
+          "scene_id": "library_05",
+          "line_start": 186,
+          "line_end": 189,
+          "quote": "마르차나: 그리고 앤은 배우고자 하는 열정이 있는 학생입니다.\n마르차나: 비록 저를 끝까지 기억하지 못하더라도\n마르차나: 언젠가 자신이 여러 번 학습했던 것은 기억할지도 모릅니다.\n마르차나: ···물론 그러지 못할 수도 있습니다만."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__160__069",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마르차나",
+          "name": "마르차나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마르차나",
+          "name": "마르차나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "library_05__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마르차나가 앤을 배우고자 하는 열정이 있는 학생이라고 높이 평하며 여러 번 학습했던 것은 언젠가 기억할지도 모른다고 기대를 밝힌다 / 선후·근거: library_05에서 확인되는 마르차나→앤 방향의 첫 호의·신뢰 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "library_05",
+          "line_start": 186,
+          "line_end": 189,
+          "quote": "마르차나: 그리고 앤은 배우고자 하는 열정이 있는 학생입니다.\n마르차나: 비록 저를 끝까지 기억하지 못하더라도\n마르차나: 언젠가 자신이 여러 번 학습했던 것은 기억할지도 모릅니다.\n마르차나: ···물론 그러지 못할 수도 있습니다만."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [
+    {
+      "unit_id": "U002",
+      "item_id": "flower_park_06__rln_001",
+      "reason": "관계 아님",
+      "note": "메이드 포 유가 메이드 카페 주변에 꽃을 심을 것이라며 생화 공원 견학을 다녀오라고 했다는 말로, 메이드 카페는 꽃을 심을 장소로만 언급될 뿐 이 대사에 벨벳과 메이드 카페 사이의 관계는 직접 드러나지 않는다"
+    },
+    {
+      "unit_id": "U002",
+      "item_id": "blabla_velvet_002__rln_003",
+      "reason": "끝점 오추출",
+      "note": "원문 L137-L142는 소란 때 도움을 준 동료 메이드들끼리 더 깊은 관계를 맺으려 선물을 고른다는 말이지 장소인 메이드 카페와의 관계가 아니다"
+    }
+  ],
+  "merge_suggestions": []
+}
