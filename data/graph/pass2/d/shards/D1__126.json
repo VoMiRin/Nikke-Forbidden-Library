@@ -1,0 +1,4489 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__126",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U002",
+      "memo_ids": [
+        "delta_ninjathief_01__rln_002"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "entity",
+        "entity_id": "char_지휘관",
+        "name": "지휘관",
+        "entity_type": "character"
+      },
+      "to": {
+        "ref": "term",
+        "term_key": "A2__127#E6",
+        "name": "지휘관실",
+        "entity_type": "location"
+      },
+      "confidence": "유력한 해석",
+      "rationale": "델타의 대사는 인물 지휘관이 아니라 장소인 지휘관실이 괴도단의 기지라고 말하고 있다",
+      "supporting_evidence": [
+        {
+          "scene_id": "delta_ninjathief_01",
+          "line_start": 54,
+          "line_end": 56,
+          "quote": "델타: ···다들 무슨 일로 오신 겁니까?\n델타: 괴도단의 기지는 지휘관실이 아니었습니까?\n델타: 오늘은 왜 이곳에···."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__126__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "phantom_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 만난 지 얼마 되지는 않았지만 지휘관을 믿을 만한 자로 여겨 말해 주겠다고 신뢰를 밝힌다 / 선후·근거: 팬텀 개인 에피소드 02장면에서 지휘관에 대한 신뢰가 처음 드러난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "phantom_02",
+          "line_start": 67,
+          "line_end": 68,
+          "quote": "팬텀: 만난 지 얼마 되지는 않았지만.\n팬텀: 그대는 믿을 만한 자인 것 같으니 말해주겠소."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__002",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__001"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "phantom_03__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 지휘관과 괴도에 관한 토론을 나눌 수 있어 죽어도 여한이 없을 것 같다며 기뻐한다 / 선후·근거: 같은 이야기의 앞 기록 D1__126__001 뒤로 이어지는 03장면에서 팬텀의 호감이 깊어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "phantom_03",
+          "line_start": 106,
+          "line_end": 111,
+          "quote": "  [OPTION TEXT=\"팬텀은 괴도의 어떤 점이 좋아?\"]\n  [OPTION_END]\n[CHOICE_END]\n팬텀: 세상에···!\n팬텀: 이렇게 괴도에 관한 토론을 나눌 수 있는 자가 있다니!\n팬텀: 나는 죽어도 여한이 없을 것 같소!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__003",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__002"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "phantom_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도서관이 한동안 지휘관과 팬텀이 함께 괴도 토론회를 여는 장소가 된다 / 선후·근거: 같은 이야기의 앞 기록 D1__126__002에 이어 04장면 지문에서 두 사람의 지속적인 교류가 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "phantom_04",
+          "line_start": 198,
+          "line_end": 198,
+          "quote": "···도서관은 한동안 나와 팬텀의 괴도 토론회가 열리는 장소가 되었다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__004",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__003"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "phantom_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관은 괴도 팬텀에 관한 것을 나름 열심히 숨기고 있는 것 같아 자신도 모르는 척하기로 다짐한다 / 선후·근거: 같은 장면 앞 기록 D1__126__003 바로 뒤 독백에서 지휘관의 배려가 드러난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "phantom_04",
+          "line_start": 199,
+          "line_end": 200,
+          "quote": "그리고, 괴도 팬텀에 관한 것은···.\n나름 열심히 숨기고 있는 것 같아서, 나도 모르는 척 하기로 했다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__005",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__003"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "phantom_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 자신도 아직 읽어보지 못한 신간을 특별히 지휘관에게 먼저 빌려주겠다고 호의를 표한다 / 선후·근거: 같은 장면 앞 기록 D1__126__003 뒤 대사에서 팬텀의 호의가 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "phantom_04",
+          "line_start": 202,
+          "line_end": 204,
+          "quote": "팬텀: 그대! 오늘은 신간이 나왔소!\n팬텀: 나도 아직 읽어보지 못했지만, 특별히 그대에게 먼저 빌려주도록 하겠소!\n팬텀: 알고 있겠지만 반납은 이틀 뒤니, 기간을 꼭 지켜주시오."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__006",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_phantom_m_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 대부분의 이들은 자신의 메시지를 잘 못 알아듣곤 하는데 지휘관은 바로 이해하는 것을 보니 둘이 뭔가 잘 맞을 것만 같다고 말한다 / 선후·근거: 개인 메신저 선택지 한 갈래 안 진술이고 다른 기록과의 작중 순서 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_phantom_m_001",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "[MESSENGER_START TITLE=\"팬텀\" PARTICIPANTS=\"팬텀,지휘관\"]"
+        },
+        {
+          "scene_id": "blabla_phantom_m_001",
+          "line_start": 21,
+          "line_end": 35,
+          "quote": "        [MSG SENDER=\"팬텀\"]\n          대부부내 이드른\n        [MSG_END]\n        [MSG SENDER=\"팬텀\"]\n          나와 매시지를 주고 밪으면\n        [MSG_END]\n        [MSG SENDER=\"팬텀\"]\n          잘 몾 알아듯곤 하는대\n        [MSG_END]\n        [MSG SENDER=\"팬텀\"]\n          그데는 바로 이헤를 하는걸 보니\n        [MSG_END]\n        [MSG SENDER=\"팬텀\"]\n          우리는 몬가 잘 맏을겆만 갓쏘\n        [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__007",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_phantomthiefvsdetective_002__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 반지를 되찾으러 가는 중에 지휘관이 제일 걱정된다고 하고, 그래도 퀀시가 도망가기 전에 지휘관을 찾으러 가겠다고 했다고 말한다 / 선후·근거: 반지 회수 작전 도중 단체방 메시지에서 지휘관의 안위를 걱정한 진술이다. 일행에게 한 감사는 D1__126__011",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_phantomthiefvsdetective_002",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "[MESSENGER_START TITLE=\"정의 과도방\" PARTICIPANTS=\"팬텀,지휘관,퀀시\"]"
+        },
+        {
+          "scene_id": "blabla_phantomthiefvsdetective_002",
+          "line_start": 27,
+          "line_end": 40,
+          "quote": "  [MSG SENDER=\"팬텀\"]\n    그대가 재일 걱쩡이오\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    그레도 퀀시가 도망가기 전애\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    그대를 찻으러 가겟따 하엿으니\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    곧 만날수 잇쓸것이오\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    반지는 내가 반듯이 대찯고 말태니"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__008",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_phantomthiefvsdetective_002__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 지휘관을 포함한 일행이 자신을 믿고 여기까지 함께 와 주었다고 말한다 / 선후·근거: 발화 시점 이전에 있었던 일이나 성립 시점을 특정할 수 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_phantomthiefvsdetective_002",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "[MESSENGER_START TITLE=\"정의 과도방\" PARTICIPANTS=\"팬텀,지휘관,퀀시\"]"
+        },
+        {
+          "scene_id": "blabla_phantomthiefvsdetective_002",
+          "line_start": 48,
+          "line_end": 53,
+          "quote": "  [MSG SENDER=\"팬텀\"]\n    나를 밎고 여기까지 와준 모두애개\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    다시 한번 감사에 인사를 표하고 십쏘\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__009",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "phantom_thief_vs_detective_13__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 퀀시가 지휘관도 팬텀과 미란다를 많이 걱정하길래 따라와 봤다고 전한다 / 선후·근거: 합류 직전 지휘관이 걱정하던 모습을 전하는 제3자 회고로 성립 장면을 특정할 수 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "phantom_thief_vs_detective_13",
+          "line_start": 4,
+          "line_end": 18,
+          "quote": "퀀시: 구멍 안에서 길을 잃진 않았을까~ 걱정되기도 하고.\n퀀시: 교관님도 팬텀이랑 미란다 걱정 많이 하길래~\n퀀시: 궁금해서 따라와 봤어~!\n[CHOICE_START]\n  [OPTION TEXT=\"무사해서 다행이야.\"]\n  [OPTION_END]\n[CHOICE_END]\n폴리: 지, 지휘관이 왜 저기엥···.\n키리: 아, 지휘관은 팬텀 잡는 걸 도와주러 왔다고 했어요!\n폴리: ···아무리 봐도 그렇게 보이지는 않는데영.\n노벨: 왓슨!\n노벨: 왓슨도 팬텀에게 넘어가 버린 것입니까?!\n노벨: 절대 용서할 수 없다는 것입니다!\n미란다: 퀀시! 지휘관!\n미란다: 다들 보고 싶었습니다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__010",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "phantom_thief_vs_detective_13__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 팬텀을 다시 만나 무사해서 다행이라며 안도를 표한다 / 선후·근거: 13장면 합류 시점에 지휘관이 직접 밝힌 마음이며 다른 지휘관 발화 기록과의 작중 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "phantom_thief_vs_detective_13",
+          "line_start": 3,
+          "line_end": 10,
+          "quote": "팬텀: 이곳을 떠나라고 했을 텐데, 어찌···.\n퀀시: 구멍 안에서 길을 잃진 않았을까~ 걱정되기도 하고.\n퀀시: 교관님도 팬텀이랑 미란다 걱정 많이 하길래~\n퀀시: 궁금해서 따라와 봤어~!\n[CHOICE_START]\n  [OPTION TEXT=\"무사해서 다행이야.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__011",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_phantomthiefvsdetective_002__rln_003",
+        "phantom_thief_vs_detective_13__rln_014"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 반지를 되찾으러 가는 중에 자신을 믿고 여기까지 와 준 모두에게 다시 한번 감사의 인사를 표하고, 반지를 돌려주고 임무를 마친 뒤에도 진귀한 경험을 하게 해 준 그대들에게 진심으로 감사한다고 같은 감사를 되풀이한다 / 선후·근거: blabla_phantomthiefvsdetective_002와 phantom_thief_vs_detective_13에서 일행을 향한 같은 감사를 되풀이해 한 기록에 묶는다. 그 사이 바뀌었다고 밝힌 것은 괴도 활동에 대한 팬텀의 생각이지 일행을 향한 감사가 아니다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_phantomthiefvsdetective_002",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "[MESSENGER_START TITLE=\"정의 과도방\" PARTICIPANTS=\"팬텀,지휘관,퀀시\"]"
+        },
+        {
+          "scene_id": "blabla_phantomthiefvsdetective_002",
+          "line_start": 39,
+          "line_end": 53,
+          "quote": "  [MSG SENDER=\"팬텀\"]\n    반지는 내가 반듯이 대찯고 말태니\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    대도록 모믈 숨기도록 하시오\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    그리고\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    나를 밎고 여기까지 와준 모두애개\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    다시 한번 감사에 인사를 표하고 십쏘\n  [MSG_END]"
+        },
+        {
+          "scene_id": "phantom_thief_vs_detective_13",
+          "line_start": 198,
+          "line_end": 207,
+          "quote": "그렇게 우리는 반지를 무사히 주인에게 돌려주었고.\n마침내 정의 괴도단의 임무가 마무리되었다.\n팬텀: 정말 고생 많았소.\n퀀시: 아냐~ 나도 간만에 너무 재미있었는걸.\n퀀시: 보람도 있었고 말이야! 히힛.\n팬텀: ···괴도란, 절대 들켜서는 안 되고.\n팬텀: 들킨다면 최선을 다해 도망쳐야 하는 몸이라고 생각했소.\n팬텀: 그러나 괴도단을 모아, 팀으로서 활동을 해보니 생각이 바뀌었소.\n팬텀: 앞에서 나의 정의를 보여주는 것이 이리도 기분 좋은 것일 줄은 몰랐소.\n팬텀: 이런 진귀한 경험을 하게 해준 그대들에게 진심으로 감사를 표하고 싶소."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__012",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "phantom_thief_vs_detective_13__rln_011",
+        "go_ninja_thief_00__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 팬텀·퀀시·미란다와 함께 정의 괴도단의 4인 구성원으로 모여 활동한다 / 선후·근거: 괴도단 VS 탐정 13장면의 공동 선언과 임무 완수 지문 및 닌자 시프 00장면의 4인 집결에서 같은 소속 상태가 거듭 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "phantom_thief_vs_detective_13",
+          "line_start": 138,
+          "line_end": 147,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"···나, 나는 괴도 지휘관.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"괴도들의 기지를 제공하고 있지···!\"]\n  [OPTION_END]\n[CHOICE_END]\n정의 괴도단: 이렇게 넷이 합쳐, 방주의 정의를 지키는 우리가 바로!\n정의 괴도단: 정의 괴도단이오!"
+        },
+        {
+          "scene_id": "phantom_thief_vs_detective_13",
+          "line_start": 198,
+          "line_end": 199,
+          "quote": "그렇게 우리는 반지를 무사히 주인에게 돌려주었고.\n마침내 정의 괴도단의 임무가 마무리되었다."
+        },
+        {
+          "scene_id": "go_ninja_thief_00",
+          "line_start": 32,
+          "line_end": 42,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"악한 자들의 시간이다···!\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"우리들을 위한 완벽한 무대라는 것이지···!!\"]\n  [OPTION_END]\n[CHOICE_END]\n팬텀: 좋소.\n팬텀: 정의 괴도단, 넷이 다 모였군.\n팬텀: 그리고 여기에서, 우리 괴도단의 새로운 괴도를 소개하도록 하겠소."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__013",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "phantom_thief_vs_detective_13__rln_011",
+        "chocolate_please_00__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 정의 괴도단에 기지를 제공해 주고 있다고 스스로 밝힌다 / 선후·근거: 괴도단 VS 탐정 13장면과 초콜릿 도둑 00장면에서 같은 화자가 같은 지원 역할을 되풀이해 말하며 다른 사슬과 선후를 잇지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "phantom_thief_vs_detective_13",
+          "line_start": 142,
+          "line_end": 147,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"괴도들의 기지를 제공하고 있지···!\"]\n  [OPTION_END]\n[CHOICE_END]\n정의 괴도단: 이렇게 넷이 합쳐, 방주의 정의를 지키는 우리가 바로!\n정의 괴도단: 정의 괴도단이오!"
+        },
+        {
+          "scene_id": "chocolate_please_00",
+          "line_start": 220,
+          "line_end": 220,
+          "quote": "  [OPTION TEXT=\"좋아. 그럼 정의 괴도단을 소집해 보실까!\"]"
+        },
+        {
+          "scene_id": "chocolate_please_00",
+          "line_start": 296,
+          "line_end": 302,
+          "quote": "델타: 다시 소개 드리겠습니다.\n델타: 괴도단에서 수습을 맡고 있는 델타라고 합니다.\n델타: 아직 수습이지만, 선배님들의 명성에 누가 되지 않게 최선을 다해보겠습니다.\n[CHOICE_START]\n  [OPTION TEXT=\"어··· 난 기지를 제공해 주고 있어.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__014",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_phantomthiefvsdetective_001__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 퀀시가 팬텀·퀀시·미란다·지휘관이 초대된 단체방 일행을 정의 괴도단이라 부른다 / 선후·근거: 단체 메신저 001장면에서 퀀시가 말한 내용으로 다른 기록과의 작중 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_phantomthiefvsdetective_001",
+          "line_start": 2,
+          "line_end": 11,
+          "quote": "[MESSENGER_START TITLE=\"정의 과도방\" PARTICIPANTS=\"팬텀,퀀시,미란다,지휘관\"]\n  [MSG SENDER=\"시스템\" IS_SYSTEM=\"true\"]\n    팬텀님이 지휘관님을 초대하였습니다.\n  [MSG_END]\n  [MSG SENDER=\"시스템\" IS_SYSTEM=\"true\"]\n    팬텀님이 퀀시님을 초대하였습니다.\n  [MSG_END]\n  [MSG SENDER=\"시스템\" IS_SYSTEM=\"true\"]\n    팬텀님이 미란다님을 초대하였습니다.\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_phantomthiefvsdetective_001",
+          "line_start": 42,
+          "line_end": 47,
+          "quote": "  [MSG SENDER=\"퀀시\"]\n    우리가 정의 괴도단인 걸 티 내면 안 되니까\n  [MSG_END]\n  [MSG SENDER=\"퀀시\"]\n    일부러 숨기려고 과도방이라고 한 거잖아~\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__015",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "go_ninja_thief_08__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 지휘관을 포함한 일행 모두가 복숭아나무 아래에서 한 번 정의 괴도단은 영원한 정의 괴도단이라고 약속했다고 주장한다 / 선후·근거: 과거에 그런 약속이 있었다는 팬텀의 주장으로 성립 시점을 특정할 수 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "go_ninja_thief_08",
+          "line_start": 9,
+          "line_end": 16,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"수습 괴도 닌자라고 썼어도 그냥 정의 괴도단이 나서면 되는 거 아냐?\"]\n  [OPTION_END]\n[CHOICE_END]\n쾅!!\n팬텀: 그게, 무슨 소리오 그대!\n팬텀: 우리 모두 복숭아나무 아래에서 약속하지 않았소!\n팬텀: 한 번 정의 괴도단은 영원한 정의 괴도단!!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__016",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__126__015"
+      ],
+      "order_basis": "unknown",
+      "memo_ids": [
+        "go_ninja_thief_08__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 복숭아나무 아래에서 영원한 정의 괴도단을 약속한 적이 없다고 부인한다 / 선후·근거: 같은 장면 앞 기록 D1__126__015의 과거 약속 주장을 부정하며 과거 성립 시점 anchor가 없어 unknown으로 잇는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "go_ninja_thief_08",
+          "line_start": 15,
+          "line_end": 20,
+          "quote": "팬텀: 우리 모두 복숭아나무 아래에서 약속하지 않았소!\n팬텀: 한 번 정의 괴도단은 영원한 정의 괴도단!!\n[CHOICE_START]\n  [OPTION TEXT=\"한 적 없어 그런 거.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__017",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "go_ninja_thief_14__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 델타가 이러니저러니 해도 지휘관이 정의 괴도단을 애정하고 있다고 평가한다 / 선후·근거: 닌자 시프 14장면에서 델타가 먼저 내놓은 평가다",
+      "supporting_evidence": [
+        {
+          "scene_id": "go_ninja_thief_14",
+          "line_start": 38,
+          "line_end": 39,
+          "quote": "팬텀: 그게 정의 괴도단이니 말이오.\n델타: 역시, 최강의 팀이지 말입니다. 닌닌!"
+        },
+        {
+          "scene_id": "go_ninja_thief_14",
+          "line_start": 75,
+          "line_end": 76,
+          "quote": "델타: ···훗.\n델타: 이러니저러니 해도, 역시 지휘관은 이 괴도단을 애정하고 계시지 말입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__018",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__126__017"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "go_ninja_thief_14__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 정의 괴도단을 애정하고 있다는 말에 내가 뭘 그렇냐며 부인한다 / 선후·근거: 같은 장면 앞 기록 D1__126__017 직후 선택지에서 지휘관이 곧바로 부정한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "go_ninja_thief_14",
+          "line_start": 38,
+          "line_end": 39,
+          "quote": "팬텀: 그게 정의 괴도단이니 말이오.\n델타: 역시, 최강의 팀이지 말입니다. 닌닌!"
+        },
+        {
+          "scene_id": "go_ninja_thief_14",
+          "line_start": 76,
+          "line_end": 80,
+          "quote": "델타: 이러니저러니 해도, 역시 지휘관은 이 괴도단을 애정하고 계시지 말입니다.\n[CHOICE_START]\n  [OPTION TEXT=\"내가 뭘.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__019",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 어제의 괴도 탐색의 연장으로 지휘관이 정의 괴도단과 함께 수상한 대상을 찾는 임무를 수행한다 / 선후·근거: 02장면 지문에서 합동 임무 수행이 확인되며 다른 이야기 기록과의 작중 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_02",
+          "line_start": 49,
+          "line_end": 59,
+          "quote": "팬텀: 흐음. 그대도 따로 임무를 받은 것이오?\n[CHOICE_START]\n  [OPTION TEXT=\"응. 갑자기 나타난 수상한 사람··· 이나 뭔가를 찾아야 해.\"]\n  [OPTION_END]\n[CHOICE_END]\n미란다: 알겠습니다! 탐문을 시작하겠습니다!\n[CHOICE_START]\n  [OPTION TEXT=\"으, 으응.\"]\n  [OPTION_END]\n[CHOICE_END]\n어쩌다 보니 어제의 괴도 탐색의 연장이 되어, 정의 괴도단과 함께 임무를 수행하게 되었는데···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__020",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__127#E6",
+          "name": "지휘관실",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "delta_ninjathief_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 델타가 정의 괴도단의 기지는 지휘관실이라고 말한다 / 선후·근거: 끝점 보정 뒤 정의 괴도단과 지휘관실 쌍의 단일 기록이므로 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "delta_ninjathief_01",
+          "line_start": 54,
+          "line_end": 56,
+          "quote": "델타: ···다들 무슨 일로 오신 겁니까?\n델타: 괴도단의 기지는 지휘관실이 아니었습니까?\n델타: 오늘은 왜 이곳에···."
+        },
+        {
+          "scene_id": "delta_ninjathief_01",
+          "line_start": 68,
+          "line_end": 68,
+          "quote": "팬텀: 정의 괴도단의 1급 기밀문서를 도둑맞았소."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__021",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "life_again_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 재활 운동을 시작하려는 새로운 회원 나디아를 자신이 맡게 되었다고 밝힌다 / 선후·근거: 01장면에서 루마니가 나디아 담당 트레이너 관계를 처음 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_01",
+          "line_start": 43,
+          "line_end": 50,
+          "quote": "루마니: 제가 아니라. 제가 맡을 회원님의 멘탈케어요.\n루마니: 이번에 새로운 회원님을 맡게 됐는데.\n루마니: 사고로 다리를 마음대로 쓰지 못하게 된 회원님이세요. 이름은 나디아.\n루마니: 사고와 관련된 수술은 잘 됐는데.\n루마니: 어느 순간부터 다리에 힘이 풀리더니 일어나지 못하게 됐다더라고요.\n루마니: 그렇다고 마비는 아니에요.\n루마니: 그래서 원인은 불명.\n루마니: 치료를 해도 차도가 보이지 않아, 재활 운동을 시작하려는 분이에요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__022",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__021"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_01__rln_004",
+        "life_again_02__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 나디아를 나쁜 사람이라 생각하거나 안 좋게 보지 않으며 걷지 못하는 상황을 받아들이기 힘들어하는 것이라 이해하고 자극이 필요하다고 말한다 / 선후·근거: 앞 기록 D1__126__021 뒤 01장면과 이어지는 02장면에서 같은 태도를 거듭 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_01",
+          "line_start": 99,
+          "line_end": 107,
+          "quote": "루마니: 나디아 회원님이 나쁜 사람이라고 생각하지 않아요.\n루마니: ···물론 앞에서는 성격이 안 좋다고 이야기했지만.\n루마니: 제가 생각했을 땐.\n루마니: 이 상황을 받아들이기 싫은 거 아닐까 싶거든요.\n루마니: 내가 걷지 못한다는 상황 말이에요.\n루마니: 걷지 못한다는 것도 아직 받아들이지 못했는데.\n루마니: 주변에서는 이것저것 시키지. 성과는 안 보이지.\n루마니: 짜증 날 수 밖에요.\n루마니: 왜냐하면 저도 그랬으니까."
+        },
+        {
+          "scene_id": "life_again_02",
+          "line_start": 93,
+          "line_end": 95,
+          "quote": "루마니: 전 나디아 회원님 안 좋게 안 봐요.\n루마니: 나디아 회원님은 지금 자극이 필요해요.\n루마니: 이 자극들이 현재 나디아 회원님의 상황을 바꿀 수 있는 원동력이 될 수 있거든요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__023",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__021"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 체육관에서 나디아를 만나 이번 재활 트레이너로서 인사하고 다리 상태를 직접 살핀다 / 선후·근거: 앞 기록 D1__126__021에서 말한 담당 트레이너 역할이 02장면에서 실제로 시작된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_02",
+          "line_start": 3,
+          "line_end": 17,
+          "quote": "그곳에는 휠체어에 앉아 있는 나디아가 있었다.\n루마니는 나디아에게 다가가 눈높이를 맞췄다.\n루마니: 안녕하세요, 나디아 회원님 맞으시죠?\n루마니: 저는 이번 재활 트레이너를 맡은 루마니예요.\n루마니: 이쪽은···.\n[CHOICE_START]\n  [OPTION TEXT=\"심리치료를 맡은 지휘관 이야.\"]\n  [OPTION_END]\n[CHOICE_END]\n루마니: 이번 재활 운동에 저희와 함께하실 분이에요.\n루마니: 저는 편하게 이름 불러주시고. 심리치료를 맡은 분께는 선생님이라고 불러 주시면 돼요.\n루마니: 우선 본격적인 재활을 들어가기 전에.\n루마니: 다리 한 번만 만져 볼게요.\n나디아: ··· ···.\n루마니: ···음."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__024",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "life_again_02__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나디아가 걷게 해 주겠다는 루마니의 말도 이전과 똑같은 거짓말이며 돈만 벌면 끝 아니냐며 불신한다 / 선후·근거: 02장면 첫 만남에서 나디아가 루마니에 대한 불신을 처음 드러낸다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_02",
+          "line_start": 35,
+          "line_end": 43,
+          "quote": "나디아: 왜 다들 저한테 거짓말하세요?\n루마니: 아니에요, 나디아 회원님. 저는 무조건 걷게 해 드릴···.\n나디아: 아, 지긋지긋해. 여기도 똑같네.\n[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]\n나디아: 결국 돈 벌고 싶어서 그런 거 아니에요?\n나디아: 솔직히 그쪽은 돈만 벌면 끝이니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__025",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__126__023"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 진심으로 걷고 싶은 마음이 들 때까지 본격적인 재활 시작을 미루고 그때까지 말을 편하게 하겠다며 나디아를 반말과 이름으로 부른다 / 선후·근거: 앞 기록 D1__126__023에서 나디아 회원님이라 부르며 재활에 들어가려던 상태에서 03장면에서 재활 보류와 반말 전환이 이루어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_03",
+          "line_start": 126,
+          "line_end": 129,
+          "quote": "루마니: 그러니 진심으로 걷고 싶은 마음 들면 이야기해요.\n루마니: 그때부터 본격적인 재활 시작할 테니까.\n루마니: 그리고 재활 시작하기 전까지 말 편하게 할게요.\n루마니: 나디아."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__026",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__024"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_03__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나디아가 루마니는 어제부터 제멋대로라며 첫 만남부터 지금까지 마음에 드는 게 하나도 없다고 반감을 드러낸다 / 선후·근거: 앞 기록 D1__126__024의 첫 만남 불신에 이어 다음 날인 03장면에서도 나디아의 반감이 계속된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_03",
+          "line_start": 130,
+          "line_end": 131,
+          "quote": "나디아: 와··· 진짜 어제부터 제멋대로네요.\n나디아: 그쪽은 첫 만남부터 지금까지 마음에 드는 게 하나도 없어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__027",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__126__022"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_03__rln_002",
+        "life_again_03__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 마음에 드는 게 하나도 없다는 나디아의 말에 자신도 마찬가지라고 맞받아친다 / 선후·근거: 나디아를 안 좋게 보지 않는다고 한 앞 기록 D1__126__022와 표면상 부딪히는 응수를 03장면에서 한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_03",
+          "line_start": 131,
+          "line_end": 132,
+          "quote": "나디아: 그쪽은 첫 만남부터 지금까지 마음에 드는 게 하나도 없어요.\n루마니: 그건 나도 마찬가지야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__028",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "life_again_06",
+            "line_start": 143,
+            "line_end": 144,
+            "quote": "루마니: 솔직히 처음에는 과거의 내 모습과 겹쳐 보여서 너에게 매달린 것도 있어.\n루마니: 하지만 지금은 네가 육상 했다는 이야기를 들으니까."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "life_again_06__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 처음에는 과거 자신의 모습과 겹쳐 보여서 나디아에게 매달린 것도 있었다고 회고한다 / 선후·근거: 06장면 대사에서 처음에는 그랬다고 발화 이전 초기 동기를 직접 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_06",
+          "line_start": 143,
+          "line_end": 143,
+          "quote": "루마니: 솔직히 처음에는 과거의 내 모습과 겹쳐 보여서 너에게 매달린 것도 있어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__029",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__126__028"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_06__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 지금은 나디아가 육상을 했다는 이야기를 듣고 진심으로 다시 육상을 할 수 있도록 도와주고 싶으며 나디아가 계속 신경 쓰인다고 고백한다 / 선후·근거: 앞 기록 D1__126__028의 처음 동기와 대비해 지금은 진심으로 돕고 싶어졌다고 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_06",
+          "line_start": 144,
+          "line_end": 148,
+          "quote": "루마니: 하지만 지금은 네가 육상 했다는 이야기를 들으니까.\n루마니: 진심으로 다시 육상을 할 수 있도록 도와주고 싶어.\n루마니: 난 원래 누구한테 이렇게 매달리지 않아.\n루마니: 나한테 재활받기 싫다고 하면 쿨하게 포기하는 편인데.\n루마니: 나디아 네가 계속 신경 쓰여."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__030",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__029"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_06__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 나디아에게 자신을 믿고 좋아하는 육상도 함께 하면서 재활을 받아 보라고 제안한다 / 선후·근거: 같은 장면 앞 기록 D1__126__029의 고백에 이어 재활 치료를 직접 제안한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_06",
+          "line_start": 189,
+          "line_end": 199,
+          "quote": "루마니: 그래서 그런데, 이번엔 나를 믿어보는 건 어때.\n루마니: 내가 도와줄 테니까, 나한테 재활받아봐.\n루마니: 네가 걸을 수 있도록 도와줄게.\n나디아: ···어떻게 재활할 건데요?\n루마니: 그건 재활하면 알려줄게.\n나디아: 뭐요?\n루마니: 지금 알려줬는데. 안 해요! 하고 가버리면 나는 더 이상 깔 수 있는 패가 없잖아.\n나디아: 하··· 참. 머리가 좋은 건지···.\n루마니: 궁금하면 재활받아보던가.\n루마니: 확실한 건 지금까지 네가 받아왔던 재활이랑은 다를 거야.\n루마니: 그리고 네가 좋아하는 육상도 함께 하면서 재활할 생각이야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__031",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__126__025",
+        "D1__126__030"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_06__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나디아가 한번 받아보겠다고 수락하고 루마니가 앞으로 잘 부탁한다고 답해 본격적인 재활 치료 협력이 성립한다 / 선후·근거: 재활을 미뤘던 앞 기록 D1__126__025와 루마니의 제안 기록 D1__126__030 뒤 상호 수락으로 전환된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_06",
+          "line_start": 200,
+          "line_end": 204,
+          "quote": "나디아: 육상을 하면서 재활한다고요?\n나디아: ··· ···.\n나디아: ···알겠어요. 한번 받아볼게요.\n루마니: 좋은 생각이야.\n루마니: 앞으로 잘 부탁해."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__032",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__030"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_07__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 나디아의 트라우마를 재활로 극복하게 하겠다며 이번 재활을 이곳에서 진행하고 폴크방과 에피넬에게 도움을 청한다 / 선후·근거: 앞 기록 D1__126__030 뒤 이어지는 07장면에서 재활 지원 계획을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_07",
+          "line_start": 58,
+          "line_end": 66,
+          "quote": "루마니: 이번 나디아의 재활은 이곳에서 진행할 거예요.\n루마니: 오늘 폴크방과 에피넬을 이곳에 부른 이유는 나디아의 재활을 도와줬으면 해서야.\n루마니: 나디아의 상태를 간단하게 설명하자면.\n루마니: 현재 나디아는 근육은 물론 신경도 아무 이상이 없는. 심리적인 문제로 걷지 못하는 상태야.\n루마니는 나디아의 상태를 폴크방과 에피넬에게 전달했다.\n에피넬: ···트라우마로 자리 잡은 건가.\n루마니: 응, 맞아.\n루마니: 트라우마는 몸에 남아.\n루마니: 그래서 우리는 나디아의 트라우마를 재활로 극복하게 할 거야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__033",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__032"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_08__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 시뮬레이션 룸 가동은 온전히 자신의 욕심이고 선택이라며 재활 비용의 100배가량 드는 가동 비용을 나디아에게 따로 받지 않겠다고 밝힌다 / 선후·근거: 앞 기록 D1__126__032 뒤 이어지는 08장면에서 나디아를 위한 헌신이 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_08",
+          "line_start": 55,
+          "line_end": 62,
+          "quote": "루마니: 이 시뮬레이션 룸을 가동하는 데만 드는 비용이 얼만지 알아?\n루마니: 네 재활 비용의 100배 정도는 들어.\n나디아: 네?!\n나디아: ···그래서요? 지금 이 비용을 저한테 달라는 거예요?\n나디아: 제가 해달라고 한 것도 아닌데?\n루마니: 아니, 난 이 비용은 따로 받지 않을 생각이야.\n루마니: 네 말대로 네가 해달라고 한 것도 아닐뿐더러.\n루마니: 온전히 내 욕심이고 내 선택이니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__034",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__026"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_09__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나디아가 직접 뛰어보라는 루마니에게 매번 자신을 약 올리고 싶어 안달 난 것 같다고 반발한다 / 선후·근거: 앞 기록 D1__126__026 뒤 09장면 재활 중에도 루마니를 향한 나디아의 반발이 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_09",
+          "line_start": 79,
+          "line_end": 82,
+          "quote": "루마니: 답답하면 직접 뛰어봐도 돼.\n나디아: ···지금 그걸 말이라고 하는 거예요?\n나디아: 제가 어떻게 뛰어요!\n나디아: 그쪽은 매번 저를 약 올리고 싶어 안달 난 것 같아요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__035",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__031"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 이번 이어달리기에서 나디아와 자신이 한 팀이라고 선언한다 / 선후·근거: 앞 기록 D1__126__031의 재활 협력 위에서 10장면 이어달리기 팀 구성을 선언한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_10",
+          "line_start": 62,
+          "line_end": 62,
+          "quote": "루마니: 아무튼 이번 이어달리기에선 너와 내가 한 팀이야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__036",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__126__035"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나디아가 루마니와 한 팀을 하는 것이 싫다고 거절한다 / 선후·근거: 같은 장면 앞 기록 D1__126__035의 한 팀 선언 직후 곧바로 거부한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_10",
+          "line_start": 62,
+          "line_end": 63,
+          "quote": "루마니: 아무튼 이번 이어달리기에선 너와 내가 한 팀이야.\n나디아: 네? 왜요? 싫어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__037",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__126__036"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 자신이 나디아의 재활 트레이너이므로 싫어도 어쩔 수 없다며 한 팀 구성을 재주장한다 / 선후·근거: 같은 장면 앞 기록 D1__126__036의 거절을 재반박한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_10",
+          "line_start": 63,
+          "line_end": 65,
+          "quote": "나디아: 네? 왜요? 싫어요.\n루마니: 싫어도 어쩔 수 없어.\n루마니: 난 네 재활 트레이너니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__038",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__126__036"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 이어달리기에서 첫 주자 루마니의 뒤를 이어 두 번째 주자인 나디아가 실제로 한 팀으로 경기에 나선다 / 선후·근거: 같은 장면 앞 기록 D1__126__036의 거절 뒤 실제로 한 팀으로 경기를 수행한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_10",
+          "line_start": 93,
+          "line_end": 98,
+          "quote": "루마니: ···후우, 후우! 나디아-!\n나디아: 너무 느리신 거 아니에요?\n루마니: 네가 따라잡아.\n루마니: 육상 했으니까.\n나디아: 선생님은 충분히 따라잡아요.\n나디아의 아바타는 빠르게 나를 쫓아오기 시작했다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__039",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__033"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_11__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 온전히 나디아에게 집중하고 싶어서 다른 회원은 받지 않고 나디아만 재활하고 있다고 밝힌다 / 선후·근거: 앞 기록 D1__126__033 뒤 11장면에서도 나디아 재활에 전념하는 상태가 유지된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_11",
+          "line_start": 32,
+          "line_end": 34,
+          "quote": "루마니: 예, 제가 지금 재활하고 있는 회원이 나디아 밖에 없거든요.\n루마니: 온전히 나디아에게 집중하고 싶어서 다른 회원은 받고 있지 않아요.\n루마니: 혹시 몰라, 회원 아이디를 추적해 보니 나디아가 맞더라고요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__040",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "life_again_11",
+            "line_start": 132,
+            "line_end": 133,
+            "quote": "나디아: ···어제의 일이 너무 약 올라서···.\n나디아: 그쪽에게 복수하고 싶은 마음에 그냥 가볍게 남긴 거예요."
+          }
+        ]
+      },
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__034"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_11__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나디아가 어제의 일이 너무 약 올라 루마니에게 복수하고 싶은 마음에 거짓말이 섞인 리뷰를 남겼다고 털어놓는다 / 선후·근거: 앞 기록 D1__126__034 뒤 어제 일 직후 리뷰를 남겼음을 대사에서 직접 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_11",
+          "line_start": 130,
+          "line_end": 135,
+          "quote": "루마니: 네 리뷰로 일어난 일이야. 어떻게 생각해? 할 말 없어?\n나디아: 아, 아니··· 저는··· 그냥···.\n나디아: ···어제의 일이 너무 약 올라서···.\n나디아: 그쪽에게 복수하고 싶은 마음에 그냥 가볍게 남긴 거예요.\n나디아: ···일이 이렇게 커질 줄은 몰랐다고요.\n루마니: 그럼 적어도 리뷰에서 거짓말은 하지 말았어야지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__041",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "life_again_11__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 그동안 자신은 나디아를 진심으로 대했다고 회고한다 / 선후·근거: 발화 이전 기간 전체를 돌아보는 말로 단일 성립 시점 anchor 없이 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_11",
+          "line_start": 137,
+          "line_end": 137,
+          "quote": "루마니: 나는 너를 진심으로 대했는데 넌 아니었나 보네."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__042",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "life_again_11__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 나디아는 자신을 진심으로 대하지 않았다며 나디아의 마음을 잘 알겠다고 판단한다 / 선후·근거: 나디아의 태도에 대한 루마니의 평가로 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_11",
+          "line_start": 137,
+          "line_end": 138,
+          "quote": "루마니: 나는 너를 진심으로 대했는데 넌 아니었나 보네.\n루마니: 네 마음 잘 알겠어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__043",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__126__031",
+        "D1__126__038",
+        "D1__126__039"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_11__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 여기서 그만하자고 선언하고 시뮬레이션룸을 나가 두 사람의 재활 협력이 중단된다 / 선후·근거: 앞 기록 D1__126__031·D1__126__038·D1__126__039의 재활 협력 상태에서 11장면 일방 종료 행위로 중단된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_11",
+          "line_start": 139,
+          "line_end": 145,
+          "quote": "루마니: 그럼 우리 여기서 그만하자.\n나디아: !!\n[CHOICE_START]\n  [OPTION TEXT=\"루마니···!\"]\n  [OPTION_END]\n[CHOICE_END]\n루마니는 시뮬레이션룸을 나갔다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__044",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "life_again_12__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 루마니는 처음 만났을 때부터 지금까지 나디아가 일어나기를 진심으로 원했던 것밖에 없다고 평가한다 / 선후·근거: 제3자인 지휘관이 지난 과정을 돌아보며 한 평가로 단일 성립 시점 anchor 없이 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_12",
+          "line_start": 34,
+          "line_end": 41,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"선생님이 보기엔 아닌 것 같거든.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"루마니를 처음 만났을 때부터 지금까지를 잘 생각해 봐. 네가 일어나기를 진심으로 원했던 것밖에 없어.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__045",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__126__043"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_12__rln_002",
+        "life_again_12__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 자신의 회원을 절대 포기하지 않는다며 나디아에게 단 한 번도 진심이 아니었던 적이 없고 지금도 나디아가 걸어서 육상대회에 나가는 모습을 보고 싶다고 밝힌다 / 선후·근거: 그만하자고 선언했던 앞 기록 D1__126__043 뒤 12장면에서 그만두지 않고 나디아의 재활을 이어가겠다는 진심을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_12",
+          "line_start": 96,
+          "line_end": 100,
+          "quote": "루마니: ···흐음.\n루마니: 에이~ 그만두겠어요?\n루마니: 전 제 회원 절대 포기 안 해요.\n루마니: 그리고 조금만 더하면 나디아가 걸을 것 같아서요.\n루마니: 저는 꼭 나디아가 육상대회 나가는 걸 보고 싶거든요."
+        },
+        {
+          "scene_id": "life_again_12",
+          "line_start": 163,
+          "line_end": 171,
+          "quote": "루마니: 나디아.\n루마니: 난 너에게 단 한 번도 진심이 아니었던 적 없어.\n루마니: 네가 진심으로 걷길 바랬고 지금도 그 마음은 변함이 없기도 해.\n나디아: ··· ···.\n루마니: 그러니까.\n루마니: 걷는 모습으로 보답해.\n나디아: ···아까는 재활 안 할 거라면서요.\n루마니: 안 할까 했는데.\n루마니: 생각해 보니까 나는 네가 꼭 걸었으면 좋겠더라고."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__046",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__126__040",
+        "D1__126__043"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_12__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나디아가 이번 일에 대해 정중히 사과하고 루마니가 알면 됐다며 걷는 모습으로 보답하라고 받아들여 화해한다 / 선후·근거: 복수심으로 리뷰를 남긴 앞 기록 D1__126__040과 결별 선언 기록 D1__126__043 뒤 12장면에서 사과와 용서로 전환된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_12",
+          "line_start": 208,
+          "line_end": 212,
+          "quote": "나디아: ···그리고 이번 일은 정말 죄송합니다.\n루마니: 알면 됐어.\n루마니: 걷는 모습으로 보답해.\n루마니: 걸어서 네가 다시 체육관 돌려놔.\n루마니: 그거면 될 것 같으니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__047",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴크방",
+          "name": "폴크방",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "life_again_13__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴크방이 루마니와 나디아가 미운 정이 들어 친해진 것 같다고 평가한다 / 선후·근거: 13장면에서 제3자 폴크방이 내놓은 단일 평가로 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_13",
+          "line_start": 8,
+          "line_end": 9,
+          "quote": "폴크방: 루마니랑 나디아 친해진 거 같지 않아요?\n폴크방: 뭐랄까~ 미운 정이 든 것 같네요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__048",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__045"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_13__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 걸음마를 뗀 나디아에게 이제 육상 대회 출전을 목표로 함께 재활하자고 제안한다 / 선후·근거: 앞 기록 D1__126__045에 이어 13장면에서 다음 단계 재활을 제안한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_13",
+          "line_start": 145,
+          "line_end": 146,
+          "quote": "루마니: 그래도 일어나는 거나 걷는 건 문제없어서 다행이다.\n루마니: 이젠 육상 대회를 나가는 걸 목표로 재활하자."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__049",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__046"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_13__rln_001",
+        "life_again_13__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니와 나디아의 재활 훈련이 재개되어 며칠간 함께 재활에 몰두하고 나디아가 걸은 뒤에는 육상 대회 출전을 목표로 재활을 이어가기로 합의한다 / 선후·근거: 화해 기록 D1__126__046에 이어 13장면 지문과 상호 수락으로 재활 협력이 재개·지속된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_13",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "루마니와 나디아의 재활 훈련은 다시 시작됐다."
+        },
+        {
+          "scene_id": "life_again_13",
+          "line_start": 16,
+          "line_end": 16,
+          "quote": "나디아와 루마니는 며칠 동안 재활에 몰두했고 그동안 시뮬레이션룸의 불은 꺼지지 않았다."
+        },
+        {
+          "scene_id": "life_again_13",
+          "line_start": 146,
+          "line_end": 147,
+          "quote": "루마니: 이젠 육상 대회를 나가는 걸 목표로 재활하자.\n나디아: 네! 저도 욕심이 더 나기 시작했어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__050",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__126__040"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_13__rln_002",
+        "life_again_13__rln_004",
+        "blabla_lifeagain_004__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나디아가 자신에게 희망을 알려 주고 동굴에서 꺼내 새로운 출발을 하고 꿈을 이룰 수 있게 도와준 루마니에게 거듭 고마움을 전한다 / 선후·근거: 복수심을 드러냈던 앞 기록 D1__126__040과 달리 13장면에서 걸음을 내디딘 뒤와 육상대회 1등 뒤인 단체방 004장면에서 감사로 태도가 바뀌어 되풀이된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_13",
+          "line_start": 124,
+          "line_end": 125,
+          "quote": "나디아: ···고마워요, 루마니.\n나디아: 저에게 희망을 알려줘서 고마워요."
+        },
+        {
+          "scene_id": "life_again_13",
+          "line_start": 138,
+          "line_end": 142,
+          "quote": "나디아: 네, 루마니 말처럼 전 무섭고 두려워서 회피만 하고 있었던 것 같아요.\n나디아: 루마니가 아니었다면, 계속 동굴 안에 갇혀 있었겠죠.\n나디아: 저를 꺼내줘서 고마워요.\n루마니: 아니야, 네가 스스로 부수고 나온 거야.\n나디아: 루마니가 있었기 때문에 가능했던 일이에요."
+        },
+        {
+          "scene_id": "blabla_lifeagain_004",
+          "line_start": 2,
+          "line_end": 8,
+          "quote": "[MESSENGER_START TITLE=\"재활방\" PARTICIPANTS=\"루마니,지휘관,폴크방,에피넬,나디아\"]\n  [MSG SENDER=\"시스템\" IS_SYSTEM=\"true\"]\n    루마니 님이 나디아 님을 초대하였습니다.\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    초대했어\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_lifeagain_004",
+          "line_start": 45,
+          "line_end": 47,
+          "quote": "  [MSG SENDER=\"나디아\"]\n    저 오늘 육상대회에서 1등 한 거 자랑하려구요\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_lifeagain_004",
+          "line_start": 96,
+          "line_end": 109,
+          "quote": "  [MSG SENDER=\"나디아\"]\n    여러분들 아니었으면\n  [MSG_END]\n  [MSG SENDER=\"나디아\"]\n    제 꿈을 이루지 못했을 것 같다는 생각이 문득 들더라고요\n  [MSG_END]\n  [MSG SENDER=\"나디아\"]\n    어떻게 보면 여러분들은\n  [MSG_END]\n  [MSG SENDER=\"나디아\"]\n    제가 새로운 출발을 할 수 있게 도와준 분들이잖아요\n  [MSG_END]\n  [MSG SENDER=\"나디아\"]\n    감사하다는 말을 다시 한번 더 전하고 싶었어요"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__051",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__045"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_13__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 끝까지 포기하지 않아 준 나디아에게 고마움을 밝힌다 / 선후·근거: 앞 기록 D1__126__045 뒤 13장면에서 걸음을 내디딘 나디아에게 감사를 전한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_13",
+          "line_start": 126,
+          "line_end": 128,
+          "quote": "루마니: ··· ···.\n루마니: 나도 고마워.\n루마니: 끝까지 포기하지 않아 줘서."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__052",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_lifeagain_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 앞으로 나디아의 상태와 재활 이야기를 나누기 위해 단체방을 만들었다며 나디아가 트라우마를 극복하도록 열심히 해 보자고 말한다 / 선후·근거: 단체 메신저 001장면의 진술로 본편 장면들과의 정확한 선후를 잇지 않고 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_lifeagain_001",
+          "line_start": 24,
+          "line_end": 38,
+          "quote": "  [MSG SENDER=\"루마니\"]\n    앞으로 나디아의 상태나\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    재활에 대한 이야기를 나눌 때가 많아질 거 같아서\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    하나 만들었어요\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    나디아에 대해 이야기할 게 있으면\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    이 방에서 언제든 말해주세요\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_lifeagain_001",
+          "line_start": 104,
+          "line_end": 106,
+          "quote": "  [MSG SENDER=\"루마니\"]\n    잘 극복할 수 있도록 우리가 열심히 해보자\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__053",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "rumani_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 아무리 지휘관이 중요한 사람이라도 진지하게 운동할 생각이 없으면 자신도 진지하게 응해 줄 생각이 없다고 말한다 / 선후·근거: 루마니 개인 에피소드 00장면 전반부에서 처음 드러난 태도다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rumani_00",
+          "line_start": 136,
+          "line_end": 146,
+          "quote": "루마니: 트레이닝을 맡고 있는 사람만 해도 50명이 넘어.\n루마니: 아, 물론 진지하게 몸을 만드는 사람 50명이야.\n루마니: 그러니 아무리 회원님이 중요한 사람이라고 해도.\n루마니: 진지하게 할 생각이 없으면, 나도 딱히 진지하게 응해줄 생각은 없어.\n아니스: 단호하네.\n루마니: 단호한 게 아니라, 오랜 경험에서 나온 지혜라고 해줘.\n루마니: 그럼 가볼게. 회원님. 나중에 또 볼 수 있으면 봐요~\n루마니는 가버렸다.\n아니스: ···지휘관님. 자세 기억하고 있지?\n[CHOICE_START]\n  [OPTION TEXT=\"기억하고 있어.\"]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__054",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__126__053"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "rumani_00__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 고작 2주 만에 몸을 만든 지휘관을 보고 타고났을지도 모른다며 머슬 오브 아크 페스티벌 출전을 제안한다 / 선후·근거: 진지하게 응하지 않겠다던 앞 기록 D1__126__053 뒤 2주 만의 변화를 보고 태도가 바뀌어 대회 출전을 제안한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rumani_00",
+          "line_start": 190,
+          "line_end": 199,
+          "quote": "루마니: 고작 2주 만에 이 정도 몸을 만들다니···.\n루마니: 이건 어쩌면···.\n루마니: ···타고났을지도.\n[CHOICE_START]\n  [OPTION TEXT=\"인사차 들린 것이니, 이만 가볼게.\"]\n  [OPTION_END]\n[CHOICE_END]\n루마니: 회원님. 잠시만요.\n루마니: 혹시.\n루마니: [머슬 오브 아크 페스티벌]에 출전해 볼 생각 없으세요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__055",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__054"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "rumani_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관과 루마니가 함께 본격적인 운동과 트레이닝을 진행한다 / 선후·근거: 앞 기록 D1__126__054의 대회 출전 제안 뒤 이어지는 01장면 지문에서 함께 운동을 시작한 지 3일째임이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rumani_01",
+          "line_start": 36,
+          "line_end": 45,
+          "quote": "루마니와 함께 운동을 시작한 지 3일.\n오늘, 나는 또 한 번 한계를 넘었다.\n루마니: 진짜 진짜 하나만 더!\n[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]\n1시간 후.\n루마니: 자, 여기 있어요.\n루마니가 건네준 프로틴 셰이크를 마셨다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__056",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__054"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "rumani_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 2달 뒤 열리는 머슬 오브 아크 페스티벌 출전과 입상이 자신과 지휘관의 공동 목적이라며 자신의 트레이닝과 지휘관의 피지컬로 승산이 있다고 말한다 / 선후·근거: 앞 기록 D1__126__054 뒤 이어지는 01장면에서 공동 목표를 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rumani_01",
+          "line_start": 47,
+          "line_end": 52,
+          "quote": "루마니: [머슬 오브 아크 페스티벌]의 개최는 2달 뒤.\n루마니: 우리의 목적은 그곳에 출전해 입상하는 거예요.\n루마니: 우승하면 더 좋겠지만, 그 대회는 말 그대로 근육의 향연.\n루마니: 세월이 쌓은 근육의 무게는 쉽사리 이길 수 없어요.\n루마니: 입상은 15위 까지니까, 지금부터 열심히 한다면 승산이 없는 건 아니죠.\n루마니: 제 트레이닝과, 회원님의 타고난 피지컬이 있다면요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__057",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__056"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "rumani_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 입상을 향해 열심히 하겠다는 지휘관에게 믿고 있다고 말한다 / 선후·근거: 앞 기록 D1__126__056 뒤 02장면에서 지휘관에 대한 신뢰를 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rumani_02",
+          "line_start": 49,
+          "line_end": 55,
+          "quote": "루마니: 지금까지는 목표치에 순조롭게 도달 중이네요.\n루마니: 이대로 아무런 일 없이 간다면, 입상도 정말 꿈은 아니겠어요.\n[CHOICE_START]\n  [OPTION TEXT=\"열심히 할게.\"]\n  [OPTION_END]\n[CHOICE_END]\n루마니: 예. 믿고 있어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__058",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "rumani_02__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 군소리 없이 따라주는 지휘관에게 오히려 고맙다며 얼굴과 근육 모양도 완전 자기 취향이라고 호감을 드러낸다 / 선후·근거: 02장면 선택지 한 갈래 안 대사이므로 배타 갈래 규칙에 따라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rumani_02",
+          "line_start": 100,
+          "line_end": 104,
+          "quote": "  [OPTION TEXT=\"고마워.\"]\n    루마니: 별말씀을요.\n    루마니: 제가 오히려 회원님한테 고맙죠.\n    루마니: 사실 이렇게까지 군소리 없이 따라주는 사람이 잘 없거든요.\n    루마니: 얼굴이랑 근육 모양도 완전 제 취향이고···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__059",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "rumani_02__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 지휘관 사진을 가보로 삼겠다며 매일 찍은 사진을 집에서 보는 것이 낙이고 하루하루 자기 취향의 몸으로 바뀌어 간다고 호감을 드러낸다 / 선후·근거: 02장면 선택지의 다른 배타 갈래 안 대사이므로 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rumani_02",
+          "line_start": 106,
+          "line_end": 110,
+          "quote": "  [OPTION TEXT=\"가보로 간직할게.\"]\n    루마니: 에이~ 가보는 무슨.\n    루마니: 저야말로 회원님 사진을 가보로 삼을게요.\n    루마니: 매일매일 회원님 사진 찍은 것 있죠? 저 집에 가서 그거 보는 게 낙이거든요.\n    루마니: 하루하루 다르게 제 취향의 몸으로 바뀌어가는 게 너무···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__060",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "rumani_02__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 루마니의 운동법이 옳다는 것을 증명할 사람이라며 루마니를 위해 힘낼 수 있다고 말한다 / 선후·근거: 루마니 개인 에피소드에서 지휘관이 루마니를 향한 신뢰와 의지를 처음 직접 말한 기록이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rumani_02",
+          "line_start": 123,
+          "line_end": 132,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"루마니를 위해 힘낼 수 있어.\"]\n  [OPTION_END]\n[CHOICE_END]\n루마니: 응? 저요?\n루마니: ···왜요?\n[CHOICE_START]\n  [OPTION TEXT=\"난 루마니의 운동법이 옳다는 것을 증명할 사람이니까.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__061",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__057"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "rumani_02__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 지휘관의 성격도 자기 취향이라며 호감을 드러낸다 / 선후·근거: 갈래 밖 앞 기록 D1__126__057에 이어 합류 뒤 공통 구간에서 호감이 깊어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rumani_02",
+          "line_start": 133,
+          "line_end": 136,
+          "quote": "루마니: ··· ···.\n루마니: 큰일 났네. 성격도 취향이야.\n[CHOICE_START]\n  [OPTION TEXT=\"미안. 못 들었어.\"]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__062",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__061"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "rumani_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 지휘관이 좋다며 우리 사귀자고 고백하고 제안한다 / 선후·근거: 앞 기록 D1__126__061의 호감에서 이어져 04장면에서 직접 교제를 제안한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rumani_04",
+          "line_start": 96,
+          "line_end": 102,
+          "quote": "루마니: 사귀어요 우리.\n[CHOICE_START]\n  [OPTION TEXT=\"!!\"]\n  [OPTION_END]\n[CHOICE_END]\n루마니: 뭘 놀라는 척을 해요.\n루마니: 저는 회원님이 좋은데, 회원님은 저 어떤가요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__063",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__060"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "rumani_04__rln_001",
+        "rumani_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 루마니를 좋아한다고 마음을 밝힌다 / 선후·근거: 앞 기록 D1__126__060 뒤 이어지는 04장면에서 루마니의 질문에 연정을 직접 고백한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rumani_04",
+          "line_start": 103,
+          "line_end": 106,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"좋아해.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__064",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__126__055",
+        "D1__126__062",
+        "D1__126__063"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "rumani_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니의 오늘부터 시작하자는 말에 지휘관이 물론이라며 수락해 두 사람이 연인으로 사귀게 된다 / 선후·근거: 앞선 트레이닝 파트너 관계 D1__126__055와 양측 고백 D1__126__062·D1__126__063 뒤 상호 수락으로 연인 관계가 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "rumani_04",
+          "line_start": 107,
+          "line_end": 115,
+          "quote": "루마니: 그럼 오늘부터 시작인 거로 해도 괜찮죠?\n[CHOICE_START]\n  [OPTION TEXT=\"물론이야. 잘 부탁해.\"]\n  [OPTION_END]\n[CHOICE_END]\n루마니: 하하. 회원님 얼굴 빨개졌네요.\n루마니: ···아마 저도 그럴 것 같지만.\n루마니: 그럼 우리 사귀게 된 기념으로.\n루마니: 가는 길에 맛있는 거라도 좀 먹죠."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__065",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "blabla_rumani_001",
+            "line_start": 36,
+            "line_end": 44,
+            "quote": "  [MSG SENDER=\"루마니\"]\n    그전에는 정말 단순 트레이너와 회원으로서\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    간단한 조언밖에 해드리지 못했지만\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    이제 정식으로 팀을 이룰 수 있게 되었으니\n  [MSG_END]"
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_rumani_001__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 그전에는 단순 트레이너와 회원으로서 지휘관에게 간단한 조언밖에 해 주지 못했다고 말한다 / 선후·근거: 정식으로 팀을 이루기 이전 시점의 관계를 메시지에서 직접 회고한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_rumani_001",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "[MESSENGER_START TITLE=\"루마니\" PARTICIPANTS=\"루마니,지휘관\"]"
+        },
+        {
+          "scene_id": "blabla_rumani_001",
+          "line_start": 36,
+          "line_end": 41,
+          "quote": "  [MSG SENDER=\"루마니\"]\n    그전에는 정말 단순 트레이너와 회원으로서\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    간단한 조언밖에 해드리지 못했지만\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__066",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__126__065"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "blabla_rumani_001__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 이제 지휘관과 정식으로 팀을 이룰 수 있게 되었다고 말한다 / 선후·근거: 단순 트레이너와 회원이던 앞 기록 D1__126__065에서 이제 정식으로 팀을 이룬 상태로 바뀌었다고 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_rumani_001",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "[MESSENGER_START TITLE=\"루마니\" PARTICIPANTS=\"루마니,지휘관\"]"
+        },
+        {
+          "scene_id": "blabla_rumani_001",
+          "line_start": 42,
+          "line_end": 44,
+          "quote": "  [MSG SENDER=\"루마니\"]\n    이제 정식으로 팀을 이룰 수 있게 되었으니\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__067",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__126__065"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "blabla_rumani_001__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 지휘관 옆에 제대로 붙어서 PT를 해 주겠다고 다짐한다 / 선후·근거: 간단한 조언만 하던 앞 기록 D1__126__065에서 밀착 PT를 맡겠다는 다짐으로 전환된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_rumani_001",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "[MESSENGER_START TITLE=\"루마니\" PARTICIPANTS=\"루마니,지휘관\"]"
+        },
+        {
+          "scene_id": "blabla_rumani_001",
+          "line_start": 45,
+          "line_end": 47,
+          "quote": "  [MSG SENDER=\"루마니\"]\n    제대로 붙어서 PT를 해드릴게요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__068",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__067"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "blabla_rumani_002__rln_001",
+        "blabla_rumani_002__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 컨디션이 안 좋은 지휘관을 걱정하며 자신은 지휘관의 트레이너이므로 지휘관이 완벽하게 숨겼다 한들 상태를 알아차렸어야 했다고 자책한다 / 선후·근거: 같은 개인 메신저의 앞 기록 D1__126__067에 이어지는 002장면에서 트레이너로서의 걱정과 책임감을 드러낸다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_rumani_002",
+          "line_start": 54,
+          "line_end": 59,
+          "quote": "  [MSG SENDER=\"루마니\"]\n    본인의 몸 상태는 스스로가 가장 잘 아실 거란 생각이 되지만\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    그래도 걱정이 되네요\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_rumani_002",
+          "line_start": 87,
+          "line_end": 101,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    내가 숨긴 거였는데 뭘\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    아뇨\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    회원님께서 완벽하게 숨기셨다 한들\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    저는 알았어야 했어요\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    트레이너니까요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__069",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "life_again_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 지휘관이 제일 믿음직스럽고 멘탈케어에 적합한 사람으로 떠올랐다며 나디아의 멘탈케어와 중재자 역할을 부탁한다 / 선후·근거: 라이프 어게인 01장면에서 루마니가 지휘관에 대한 신뢰와 부탁을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_01",
+          "line_start": 82,
+          "line_end": 91,
+          "quote": "루마니: 그럴 때마다 회원님께서 나디아 회원님의 멘탈케어를 해주시면 좋을 것 같아서요.\n루마니: 제가 운동만 할 줄 알지 멘탈케어에는 소질이 없거든요.\n루마니: 멘탈케어에 적합한 사람이 누가 있을까 생각했을 때.\n루마니: 막상 떠오르는 게 회원님밖에 없더라고요.\n루마니: 제일 믿음직스럽기도 하고요.\n루마니: 겸사겸사 중재자 역할도 해주시면 더 좋고요.\n루마니: 가능할까요?\n[CHOICE_START]\n  [OPTION TEXT=\"해줄 수야 있지만···.\"]\n  [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__070",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__069"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "life_again_05__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 지휘관과 말하다 보면 계속 자신의 이야기를 많이 하게 된다며 편안한 신뢰를 드러낸다 / 선후·근거: 같은 이야기의 앞 기록 D1__126__069에 이어 05장면에서 지휘관에게 속내를 털어놓는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_05",
+          "line_start": 83,
+          "line_end": 88,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]\n루마니: 회원님과 말하다 보면 계속 제 이야기를 많이 하게 되네요.\n루마니: 일단 가죠."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__071",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "life_again_01__rln_001",
+        "fitness_club_08__rln_004",
+        "outdoor_swimming_pool_09__rln_003",
+        "blabla_lifetonic_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 바디X바디 트레이너로서 지휘관을 회원님이라 부르며 평소 체육관 출석과 PT 및 운동 흥미를 챙긴다 / 선후·근거: 여러 일화에서 같은 담당 트레이너·회원 상태가 되풀이되며 다른 이야기 사슬과의 작중 선후 근거가 없어 독립 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_01",
+          "line_start": 25,
+          "line_end": 31,
+          "quote": "루마니: 그래도 건강관리 하시려는 거 같아서 좋네요.\n루마니: 그렇게 꾸준히 해주세요.\n[CHOICE_START]\n  [OPTION TEXT=\"···응.\"]\n  [OPTION_END]\n[CHOICE_END]\n루마니: 오늘은 트레이너로 회원님을 만나러 온 게 아니에요."
+        },
+        {
+          "scene_id": "fitness_club_08",
+          "line_start": 8,
+          "line_end": 18,
+          "quote": "루마니: 요새 운동에 대한 흥미가 많이 떨어지신 것 같더라고.\n루마니: 그러니 우리가 도와드려야지.\n[CHOICE_START]\n  [OPTION TEXT=\"하하, 그렇게까지 안 해줘도 되는데···.\"]\n  [OPTION_END]\n[CHOICE_END]\n루마니: 아뇨, 회원님.\n루마니: 이런 상황을 위해 존재하는 것이 저희 라이프 토닉이니까요.\n루마니: 그리고, 저라고 모든 운동에 대해 다 잘 아는 건 아니에요..\n루마니: 그래서 더 많은 걸 알려드리고 싶지만, 그러지 못하는 경우도 많죠.\n루마니: 이번 기회에 다양한 운동을 알아가시면 서로에게 좋은 자극이 될 거라 생각해요."
+        },
+        {
+          "scene_id": "outdoor_swimming_pool_09",
+          "line_start": 22,
+          "line_end": 32,
+          "quote": "  [OPTION TEXT=\"수영장에는 무슨 일이야?\"]\n  [OPTION_END]\n[CHOICE_END]\n루마니: 당연히 저도 쉬러 왔죠.\n루마니: 옆에는··· 메티스의 맥스웰 맞죠?\n루마니: 저는 바디x바디 트레이너, 루마니에요.\n맥스웰: 반가워, 루마니.\n맥스웰: 루마니가 잘 가르친다는 얘기 많이 들었어.\n루마니: 하하, 그래요?\n루마니: 그러고보니 회원님이 요즘 체육관을 안 오신다 했는데,\n루마니: 수영장에서 놀고 계셨군요."
+        },
+        {
+          "scene_id": "blabla_lifetonic_001",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "[MESSENGER_START TITLE=\"라이프 토닉\" PARTICIPANTS=\"루마니,지휘관,에피넬\"]"
+        },
+        {
+          "scene_id": "blabla_lifetonic_001",
+          "line_start": 15,
+          "line_end": 17,
+          "quote": "  [MSG SENDER=\"루마니\"]\n    회원님 오늘 예약하신 PT 하는 날인데요?\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_lifetonic_001",
+          "line_start": 36,
+          "line_end": 47,
+          "quote": "  [MSG SENDER=\"루마니\"]\n    그런 의미에서 오늘 운동하러 나오지 않으실래요?\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    어떻게 얘기가 이렇게 되는지 모르겠는데\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    회원님\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    운동은 쉬면 안 되는 거예요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__072",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "fitness_club_13__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 과거 지휘관을 만났을 때 자신이 두근거렸다고 회고한다 / 선후·근거: 전초기지 일화에서 과거 만남을 돌아보는 진술이며 성립 장면을 특정할 수 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fitness_club_13",
+          "line_start": 97,
+          "line_end": 102,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"빚는다니···.\"]\n  [OPTION_END]\n[CHOICE_END]\n루마니: 아아···.\n루마니: 날 이렇게 두근거리게 만든 건, 회원님을 만난 이후로 프리카가 처음인데···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__073",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "life_again_02__rln_002",
+        "blabla_lifeagain_003__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 나디아의 심리치료를 맡은 선생님으로서 나디아의 재활 지원에 함께하겠다고 거듭 밝힌다 / 선후·근거: 02장면 자기소개와 단체방 003장면 다짐에서 같은 화자가 같은 지원 역할을 되풀이해 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_02",
+          "line_start": 5,
+          "line_end": 11,
+          "quote": "루마니: 안녕하세요, 나디아 회원님 맞으시죠?\n루마니: 저는 이번 재활 트레이너를 맡은 루마니예요.\n루마니: 이쪽은···.\n[CHOICE_START]\n  [OPTION TEXT=\"심리치료를 맡은 지휘관 이야.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "blabla_lifeagain_003",
+          "line_start": 105,
+          "line_end": 107,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    나디아의 선생님으로서 나도 빠질 수 없지\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__074",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "life_again_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 지휘관을 나디아의 심리치료를 맡아 이번 재활 운동에 함께할 선생님으로 소개한다 / 선후·근거: 02장면에서 제3자인 루마니가 소개한 진술로 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_02",
+          "line_start": 5,
+          "line_end": 13,
+          "quote": "루마니: 안녕하세요, 나디아 회원님 맞으시죠?\n루마니: 저는 이번 재활 트레이너를 맡은 루마니예요.\n루마니: 이쪽은···.\n[CHOICE_START]\n  [OPTION TEXT=\"심리치료를 맡은 지휘관 이야.\"]\n  [OPTION_END]\n[CHOICE_END]\n루마니: 이번 재활 운동에 저희와 함께하실 분이에요.\n루마니: 저는 편하게 이름 불러주시고. 심리치료를 맡은 분께는 선생님이라고 불러 주시면 돼요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__075",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_lifeagain_004__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나디아가 지휘관을 포함한 재활방 일원이 아니었으면 꿈을 이루지 못했을 것이라며 새로운 출발을 할 수 있게 도와준 데 대해 다시 한번 감사를 전한다 / 선후·근거: 단체방 004장면에서 나디아가 직접 밝힌 감사로 다른 나디아 발화 기록이 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_lifeagain_004",
+          "line_start": 2,
+          "line_end": 11,
+          "quote": "[MESSENGER_START TITLE=\"재활방\" PARTICIPANTS=\"루마니,지휘관,폴크방,에피넬,나디아\"]\n  [MSG SENDER=\"시스템\" IS_SYSTEM=\"true\"]\n    루마니 님이 나디아 님을 초대하였습니다.\n  [MSG_END]\n  [MSG SENDER=\"루마니\"]\n    초대했어\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    ?? 나디아?\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_lifeagain_004",
+          "line_start": 96,
+          "line_end": 109,
+          "quote": "  [MSG SENDER=\"나디아\"]\n    여러분들 아니었으면\n  [MSG_END]\n  [MSG SENDER=\"나디아\"]\n    제 꿈을 이루지 못했을 것 같다는 생각이 문득 들더라고요\n  [MSG_END]\n  [MSG SENDER=\"나디아\"]\n    어떻게 보면 여러분들은\n  [MSG_END]\n  [MSG SENDER=\"나디아\"]\n    제가 새로운 출발을 할 수 있게 도와준 분들이잖아요\n  [MSG_END]\n  [MSG SENDER=\"나디아\"]\n    감사하다는 말을 다시 한번 더 전하고 싶었어요"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__076",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에피넬",
+          "name": "에피넬",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "life_again_08__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 나디아의 재활을 도와줄 트레이너 중 한 명으로 에피넬을 소개한다 / 선후·근거: 08장면에서 제3자인 루마니가 소개한 진술로 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "life_again_08",
+          "line_start": 2,
+          "line_end": 5,
+          "quote": "루마니: 나디아, 오늘 네 재활을 도와줄 두 명의 트레이너를 소개할게.\n루마니: 폴크방이랑 에피넬이야.\n폴크방: 안녕하세요, 폴크방이에요. 잘 부탁해요~\n에피넬: 안녕, 에피넬이야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__077",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에피넬",
+          "name": "에피넬",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에피넬",
+          "name": "에피넬",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_lifeagain_001__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에피넬이 나디아가 트라우마를 잘 극복했으면 좋겠다고 응원한다 / 선후·근거: 재활 단체방 001장면에서 에피넬이 나디아를 향한 호의를 처음 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_lifeagain_001",
+          "line_start": 95,
+          "line_end": 97,
+          "quote": "  [MSG SENDER=\"에피넬\"]\n    나디아가 트라우마를 잘 극복했으면 좋겠네\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__078",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에피넬",
+          "name": "에피넬",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에피넬",
+          "name": "에피넬",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__126__077"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "blabla_lifeagain_003__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에피넬이 나디아가 육상대회에 참가하는 날까지 도와줄 수 있는 것은 최대한 도와주겠다고 다짐한다 / 선후·근거: 같은 단체방 이야기의 앞 기록 D1__126__077에 이어 003장면에서 직접적인 지원 의지로 깊어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_lifeagain_003",
+          "line_start": 93,
+          "line_end": 104,
+          "quote": "  [MSG SENDER=\"폴크방\"]\n    나디아가 육상대회에 참가하는 그날까지!\n  [MSG_END]\n  [MSG SENDER=\"폴크방\"]\n    또 열심히 달려봐요!\n  [MSG_END]\n  [MSG SENDER=\"폴크방\"]\n    저도 옆에서 계속 도와드릴테니까요!\n  [MSG_END]\n  [MSG SENDER=\"에피넬\"]\n    나도 도와줄 수 있는 건 최대한 도와줄게\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__126__079",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에피넬",
+          "name": "에피넬",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나디아",
+          "name": "나디아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_lifeagain_004__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나디아가 에피넬을 포함한 재활방 일원이 아니었으면 꿈을 이루지 못했을 것이라며 새로운 출발을 할 수 있게 도와준 데 대해 다시 한번 감사를 전한다 / 선후·근거: 단체방 004장면에서 나디아가 직접 밝힌 감사로 다른 나디아 발화 기록이 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_lifeagain_004",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "[MESSENGER_START TITLE=\"재활방\" PARTICIPANTS=\"루마니,지휘관,폴크방,에피넬,나디아\"]"
+        },
+        {
+          "scene_id": "blabla_lifeagain_004",
+          "line_start": 69,
+          "line_end": 71,
+          "quote": "  [MSG SENDER=\"에피넬\"]\n    나디아 진짜 멋있었어\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_lifeagain_004",
+          "line_start": 96,
+          "line_end": 109,
+          "quote": "  [MSG SENDER=\"나디아\"]\n    여러분들 아니었으면\n  [MSG_END]\n  [MSG SENDER=\"나디아\"]\n    제 꿈을 이루지 못했을 것 같다는 생각이 문득 들더라고요\n  [MSG_END]\n  [MSG SENDER=\"나디아\"]\n    어떻게 보면 여러분들은\n  [MSG_END]\n  [MSG SENDER=\"나디아\"]\n    제가 새로운 출발을 할 수 있게 도와준 분들이잖아요\n  [MSG_END]\n  [MSG SENDER=\"나디아\"]\n    감사하다는 말을 다시 한번 더 전하고 싶었어요"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [],
+  "merge_suggestions": []
+}
