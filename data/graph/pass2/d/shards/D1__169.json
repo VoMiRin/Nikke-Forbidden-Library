@@ -1,0 +1,2616 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__169",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U009",
+      "memo_ids": [
+        "main_16_09__rln_001"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "지휘관",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "char_지휘관",
+        "name": "지휘관",
+        "entity_type": "character"
+      },
+      "confidence": "가능성",
+      "rationale": "크로우가 앞 장면에서 신입 지휘관의 친절을 위선이라 불렀고, 이 장면 직후 자칼이 지휘관을 불러 등대 기호가 체크된 지도를 보게 하므로 크로우가 지도로 응징하려는 거슬리는 위선자는 주인공 지휘관을 가리킨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_16_03",
+          "line_start": 30,
+          "line_end": 31,
+          "quote": "크로우: 유사시엔 널 총알받이로나 쓰는 주제에,\n크로우: 안전할 땐 널 위하는 척 같잖은 친절을 베푸는 위선이지."
+        },
+        {
+          "scene_id": "main_16_03",
+          "line_start": 38,
+          "line_end": 38,
+          "quote": "크로우: 저 신입 지휘관이 조금 친절하게 대해줬다고 해서, 동료라도 된 줄 아나 본데."
+        },
+        {
+          "scene_id": "main_16_09",
+          "line_start": 23,
+          "line_end": 25,
+          "quote": "크로우: 그보다 이 지도다. 이걸로 뭔가 재밌는 일을 벌일 수 있을 것 같은데.\n바이퍼: 예를 들어··· 어떤 거?\n크로우: 글쎄. 거슬리는 위선자 하나를 응징해 준다거나?"
+        },
+        {
+          "scene_id": "main_16_10",
+          "line_start": 2,
+          "line_end": 3,
+          "quote": "자칼: 지~휘~관! 여기 좀 와 봐!\n자칼: 우리가 필그림의 흔적을 찾았어!"
+        },
+        {
+          "scene_id": "main_16_10",
+          "line_start": 22,
+          "line_end": 22,
+          "quote": "네온: ···등대 기호가 체크되어 있네요."
+        }
+      ]
+    },
+    {
+      "unit_id": "U016",
+      "memo_ids": [
+        "main_20_10__rln_003"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "지휘관",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "char_지휘관",
+        "name": "지휘관",
+        "entity_type": "character"
+      },
+      "confidence": "가능성",
+      "rationale": "이사벨이 니케의 해방을 위해 싸우고 싶다고 했다며 언급한 '그 사람'을 도로시가 방주의 지휘관으로 받으며, 앞 이야기에서 이사벨이 있는 자리에서 언체인드로 니케를 해방시키겠다고 답한 인물이 주인공 지휘관이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_19_04",
+          "line_start": 65,
+          "line_end": 68,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"나는··· 방주의 지휘관이다.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "main_19_04",
+          "line_start": 78,
+          "line_end": 86,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"니케를 해방시키기 위해서.\"]\n  [OPTION_END]\n[CHOICE_END]\n요한: ··· ···.\n요한: 무슨 헛소리지, 이건?\n이사벨: ···언체인드는 헬레틱 체내의 나노머신을 파괴해요.\n이사벨: 그렇게 해서 그들의 무한한 자가 수복 기능을 마비시키죠.\n이사벨: 그러니 같은 원리로, 언체인드를 방주의 니케에게 사용하면···."
+        },
+        {
+          "scene_id": "main_20_10",
+          "line_start": 45,
+          "line_end": 50,
+          "quote": "이사벨: ···게다가 그 사람.\n이사벨: 니케의 해방을 위해 싸우고 싶다고 했어.\n이사벨: 난 만일··· 좀 더 일찍 그런 사람과 만났다면.\n이사벨: 이곳으로 오는 대신, 방주를 택했을지도 몰라.\n도로시: 방주.  ···방주라.\n도로시: 말 한번 잘 꺼냈군요, 이사벨."
+        },
+        {
+          "scene_id": "main_20_10",
+          "line_start": 54,
+          "line_end": 54,
+          "quote": "도로시: 그러니까 당신이 방주의 지휘관 하나 이용한다고 해서."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__169__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_버닝엄",
+          "name": "버닝엄",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_시지_패러리스",
+          "name": "시지 패러리스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엔더슨",
+          "name": "엔더슨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_14_09__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 엔더슨이 부사령관인 버닝엄에게 트라이앵글은 물론 시지 패러리스까지 멋대로 굴렸다고 질책한다 / 선후·근거: main_14_09 L2-L3에서 발화 시점 이전에 버닝엄이 시지 패러리스를 동원한 일을 말하며 명령이 내려진 시점은 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_14_09",
+          "line_start": 2,
+          "line_end": 3,
+          "quote": "엔더슨: 트라이앵글은 물론 시지 패러리스까지 멋대로 굴리다니.\n엔더슨: 자네는 어찌 날이 갈수록 철이 없어지는군. 부사령관이나 되어서 그러면 되겠나?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__002",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "term",
+          "term_key": "A2__154#E1",
+          "name": "필그림",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_14_14__rln_007"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 셋의 순례자가 마리안을 감싸 진정시킨 뒤 스노우 화이트가 정신을 잃은 마리안을 둘러업고 믿고 맡기라고 답하며 필그림이 마리안을 데리고 안개와 함께 떠난다 / 선후·근거: main_14_14 L95-L97, L109, L123-L126에서 필그림이 마리안을 맡아 동행하는 것이 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_14_14",
+          "line_start": 95,
+          "line_end": 97,
+          "quote": "셋의 순례자가 마리안을 감싸자 백색의 빛이 뿜어져 나왔다.\n검은빛은 사그라들었고.\n마리안은 정신을 잃었다."
+        },
+        {
+          "scene_id": "main_14_14",
+          "line_start": 109,
+          "line_end": 109,
+          "quote": "스노우 화이트는 마리안을 둘러업고 동료들과 함께 걸어갔다."
+        },
+        {
+          "scene_id": "main_14_14",
+          "line_start": 123,
+          "line_end": 126,
+          "quote": "스노우 화이트: ··· ···.\n스노우 화이트: 그래.\n스노우 화이트: 믿고 맡겨라.\n필그림은 안개와 함께 사라졌다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__003",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__143#E2",
+          "name": "테트라 TV",
+          "entity_type": "concept"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도라",
+          "name": "도라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_15_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도라가 방주에서 가장 큰 쇼핑몰 대표인 루피가 테트라TV BJ를 겸하며 본인 쇼핑몰 간접 광고를 하고 있다고 설명한다 / 선후·근거: main_15_01 L19-L28에서 방송 멘트를 한 루피에 대해 도라가 현재 활동을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_15_01",
+          "line_start": 19,
+          "line_end": 28,
+          "quote": "루피: 어쨌든! 오늘은 우리가 이 오빠의 보호를 받아서, 초 하이 테크놀로지 아티팩트를 얻을 수 있을지.\n루피: 다들 채널 고정하고, 마지막까지 지켜봐 줘야 해☆\n[CHOICE_START]\n  [OPTION TEXT=\"지금 뭘 찍은 거지?\"]\n  [OPTION_END]\n[CHOICE_END]\n도라: 내버려 둬.\n도라: 쇼핑몰 사장들이 종종 하는 그거야.\n도라: 테트라TV BJ 겸, 본인 쇼핑몰 간접 광고.\n도라: 루피가 저래 봬도 나름 방주에서 가장 큰 쇼핑몰의 대표거든."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__004",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_상인_연합",
+          "name": "상인 연합",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미실리스",
+          "name": "미실리스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도라",
+          "name": "도라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_15_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도라가 상인 연합인 자신들도 주가가 반토막 나 투자자들이 천문학적인 금액을 잃은 미실리스의 투자자 중 하나여서 손해를 메우려 리스크를 감수해야 했다고 말한다 / 선후·근거: main_15_03 L3-L4, L13-L18에서 발화 시점 이전의 투자 및 손실을 회고하며 성립 시점은 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_15_03",
+          "line_start": 3,
+          "line_end": 4,
+          "quote": "아니스: 너희들 왜 갑자기 지상에 올라올 결심을 한 거야?\n아니스: 상인 연합 정도면, 굳이 이런 위험한 일 안 해도 잘 먹고 잘 살 수 있잖아."
+        },
+        {
+          "scene_id": "main_15_03",
+          "line_start": 13,
+          "line_end": 18,
+          "quote": "도라: 미실리스의 주가가 반토막 나고.\n도라: 그 투자자들도 천문학적인 금액을 잃어 버린 걸로.\n아니스: 뭐? 그 망할 꼬맹··· ··· 아니, 슈엔네 회사가?\n도라: 그래.\n도라: 불행하게도 우리도 그 투자자들 중 하나였고···.\n도라: 급하게 손해를 메우려면, 어느 정도의 리스크는 감수해야 했거든."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__005",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_스노우_화이트",
+          "name": "스노우 화이트",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "timeline",
+        "scene_id": "main_07_08",
+        "evidence": [
+          {
+            "scene_id": "main_07_08",
+            "line_start": 25,
+            "line_end": 28,
+            "quote": "스노우 화이트: 받아라.\n스노우 화이트는 탄환 하나를 건네줬다.\n스노우 화이트: 조사해봐라.\n스노우 화이트: 반드시 도움이 될거다."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_15_12__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 아니스가 스노우 화이트가 자신들에게 처음 언체인드를 넘겨준 장본인이라고 회고하며 연락해 보자고 제안한다 / 선후·근거: main_15_12 L13-L18에서 과거 양도를 회고하고 실제 탄환 전달 시점은 main_07_08 L25-L28로 확인되며, '우리'가 카운터스임은 main_15_08 L16과 결합해 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_15_12",
+          "line_start": 13,
+          "line_end": 18,
+          "quote": "라피: 사실 우리도 언체인드를 운 좋게 양도 받았을 뿐.\n라피: 그 물질의 출처에 대해서는 아는 바가 없으니까요.\n아니스: ··· ···음.\n아니스: 우선 스노우 화이트한테 연락해 보는 건 어때?\n아니스: 우리한테 처음 언체인드를 넘겨준 장본인이잖아.\n아니스: 분명 뭔가 알고 있을 거야."
+        },
+        {
+          "scene_id": "main_15_08",
+          "line_start": 16,
+          "line_end": 16,
+          "quote": "루피: 뒤이어 핸섬한 지휘관 오빠와 카운터스가 보물을 오픈할 예정이야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__006",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_16_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라피가 크로우의 말을 살인마의 자기합리화일 뿐이라고 규정하며 아니스에게 귀 기울이지 말라고 경계한다 / 선후·근거: main_16_01 L36-L41에서 크로우의 발언 직후 라피가 적대적 평가를 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_16_01",
+          "line_start": 36,
+          "line_end": 41,
+          "quote": "크로우: 일이십대의 어린애와 여자들을 병기로 개조해서 랩쳐가 드글거리는 지상에 던져 놓은 뒤,\n크로우: 본인들은 두 다리 뻗고 평화롭게 사는 그 방관자들이 무고하다.\n크로우: 이거 듣던 중 참신한 소린데?\n아니스: ··· ···.\n라피: 아니스. 귀 기울이지 마.\n라피: ···네 말대로, 살인마의 자기합리화일 뿐이야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__007",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "방주 총사령관",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "dream_or_hypothetical",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_16_03__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 크로우가 방주에 내려가면 고철 덩어리로 전락하는 쪽과 그 공로로 영웅이 되는 쪽이 동료라면 방주 총사령관과 자신도 참 사이좋은 동료겠다며 반어적으로 가정한다 / 선후·근거: main_16_03 L43-L47에서 상대의 동료 정의를 비꼬기 위해 세운 반사실 가정이므로 가정 맥락의 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_16_03",
+          "line_start": 43,
+          "line_end": 47,
+          "quote": "크로우: 뭐, 다 같이 개고생 한다는 점에선 동료가 맞지.\n크로우: 하지만 방주에 내려가면 어떨까?\n크로우: 누군 말하는 고철 덩어리로 전락하고,\n크로우: 누구는 그 고철이 세운 공로로 떵떵거리는 영웅이 될 텐데.\n크로우: 그런 게 너희가 말하는 동료라면,  방주 총사령관과 나도 참 사이좋은 동료겠군."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__008",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__090#E1",
+          "name": "아웃로",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_16_06__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라피가 아웃로들은 날 때부터 망가져 있고 다른 인간들도 망가져야 한다고 믿어 입으로든 무력 행사로든 남의 약점을 들쑤시고 다닌다고 부정적으로 규정한다 / 선후·근거: main_16_06 L10-L14에서 라피가 아웃로 집단에 대한 불신과 경계를 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_16_06",
+          "line_start": 10,
+          "line_end": 14,
+          "quote": "라피: ···지휘관. 좀 전에 크로우가 한 말은 잊어버리십쇼.\n라피: 아웃로들은 원래 저런 식입니다.\n라피: 날 때부터 망가져 있고.  그만큼 다른 인간들도 망가져야 한다고 믿죠.\n라피: 그러니 기회가 생길 때마다 남의 약점을 들쑤시고 다니는 겁니다.\n라피: 입으로든, 무력 행사로든."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__009",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_16_09__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 크로우가 발견한 지도를 이용해 거슬리는 위선자 하나를 응징해 주자며 지휘관에 대한 적대적 의도를 드러낸다 / 선후·근거: main_16_09 L23-L25에서 응징 의도를 말하며, 그 대상이 주인공 지휘관임은 main_16_03 L30-L31, L38과 main_16_10 L2-L3, L22를 결합해 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_16_09",
+          "line_start": 23,
+          "line_end": 25,
+          "quote": "크로우: 그보다 이 지도다. 이걸로 뭔가 재밌는 일을 벌일 수 있을 것 같은데.\n바이퍼: 예를 들어··· 어떤 거?\n크로우: 글쎄. 거슬리는 위선자 하나를 응징해 준다거나?"
+        },
+        {
+          "scene_id": "main_16_03",
+          "line_start": 30,
+          "line_end": 31,
+          "quote": "크로우: 유사시엔 널 총알받이로나 쓰는 주제에,\n크로우: 안전할 땐 널 위하는 척 같잖은 친절을 베푸는 위선이지."
+        },
+        {
+          "scene_id": "main_16_03",
+          "line_start": 38,
+          "line_end": 38,
+          "quote": "크로우: 저 신입 지휘관이 조금 친절하게 대해줬다고 해서, 동료라도 된 줄 아나 본데."
+        },
+        {
+          "scene_id": "main_16_10",
+          "line_start": 2,
+          "line_end": 3,
+          "quote": "자칼: 지~휘~관! 여기 좀 와 봐!\n자칼: 우리가 필그림의 흔적을 찾았어!"
+        },
+        {
+          "scene_id": "main_16_10",
+          "line_start": 22,
+          "line_end": 22,
+          "quote": "네온: ···등대 기호가 체크되어 있네요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__010",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엔터_헤븐",
+          "name": "엔터 헤븐",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_바이퍼",
+          "name": "바이퍼",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_바이퍼",
+          "name": "바이퍼",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_16_18__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 바이퍼가 [JohnD] 알리바이를 만든 일을 두고 엔터 헤븐 애들이 생각보다 [JohnD] 역할을 잘 해줘서 사람들도 미실리스를 의심하기 시작했다고 협력 성과를 말한다 / 선후·근거: main_16_18 L6-L10에서 발화 시점 이전에 수행된 엔터 헤븐의 조력을 말하며 성립 시점은 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_16_18",
+          "line_start": 6,
+          "line_end": 10,
+          "quote": "자칼: [JohnD]에 대한 알리바이도 만들었고~!\n자칼: 아. 진짜 최고잖아!!\n바이퍼: 그러네.\n바이퍼: 생각보다 엔터 헤븐 애들이 [JohnD] 역할을 잘 해줬어.\n바이퍼: 덕분에 사람들도 점점 더 적극적으로 미실리스를 의심하기 시작했고♡"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__011",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_18_14__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 머스탱이 슈엔에게 에닉이 심판하지 않았다고 해도 슈엔의 죄를 아는 이들이 모두 죄가 아니라고 인정한 건 아니라며 너무 자만하지 말라고 경고한다 / 선후·근거: main_18_14 L32-L36에서 머스탱이 슈엔에게 직접 경고를 건넨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_18_14",
+          "line_start": 32,
+          "line_end": 36,
+          "quote": "머스탱: 슈엔.\n머스탱: 너무 그렇게 자만하지 않는 게 좋을 거예Yo.\n머스탱: ENIKK이 심판하지 않았다고 해도.\n머스탱: You의 죄를 아는 사람은 어디에나 있Go.\n머스탱: 그들이 모두 You의 죄가  죄가 아니라고 인정한 건 아니니까Yo."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__012",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__169__011"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "main_18_14__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 슈엔이 정의가 자기 곁에 있는데 누가 자신을 심판하느냐고 일축하며, 머스탱에게 게임 센터에 하이에나들이 어슬렁거린다던데 갖고 있는 것들 관리나 잘하라고 맞받아친다 / 선후·근거: main_18_14 L37-L41에서 앞 기록 D1__169__011 직후 슈엔이 머스탱의 죄 지적을 부정하며 역으로 조롱한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_18_14",
+          "line_start": 37,
+          "line_end": 41,
+          "quote": "슈엔: 하하! 누가 나를 심판해?\n슈엔: 정의가 내 곁에 있는데.\n슈엔: 그러는 너나 갖고 있는 것들 관리 잘하셔.\n슈엔: 게임 센터인지 뭔지 하는 곳에 왠 하이에나들이 어슬렁 거린다던데.\n슈엔: 그러다 토끼 뱃속에 있는 황금들을 다 파 먹혀 버릴 테니까!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__013",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_18_17__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 크로우가 지상까지 올라가 IP를 바꿔가며 NIMPH가 없는 니케의 위험성을 알린 최초의 발의자로 여론을 만들 때 신원 미상의 시체를 뜻하는 존 도(John Doe)에서 딴 [JohnD]라는 가명을 썼음을 밝힌다 / 선후·근거: main_18_17 L36-L47에서 발화 시점 이전 여론 조성 때 사용한 가명과 그 뜻을 회고하며 정확한 시점은 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_18_17",
+          "line_start": 36,
+          "line_end": 47,
+          "quote": "크로우: 기껏 지상까지 올라가.\n크로우: IP까지 바꿔가며 여론을 만들어놨는데.\n크로우: 슈엔이 랩쳐를 끌어들이는 강수를 둘 줄이야.\n[CHOICE_START]\n  [OPTION TEXT=\"설마 네가···.\"]\n  [OPTION_END]\n[CHOICE_END]\n크로우: [JohnD].\n크로우: 존 도(John Doe). 신원 미상의 시체.\n크로우: NIMPH가 없는 니케의 위험성을 알린.\n크로우: 최초의 발의자.\n크로우: 누구일 거 같아?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__014",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_유니",
+          "name": "유니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미실리스",
+          "name": "미실리스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_18_19__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 크로우가 유니에게 서로 같은 미실리스 소속이라고 말한다 / 선후·근거: main_18_19 L38-L41에서 크로우가 현재 유니의 미실리스 소속을 언급한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_18_19",
+          "line_start": 38,
+          "line_end": 41,
+          "quote": "유니: 넌···!\n크로우: 우린 서로 같은 미실리스 소속이잖아?\n크로우: 어차피 싸울 수 없는데,  힘 빼지 말자고.\n크로우: 피차 슈엔의 [고철] 신세인데."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__015",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미실리스",
+          "name": "미실리스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_18_19__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 크로우가 유니에게 자신과 유니가 서로 같은 미실리스 소속이라고 말한다 / 선후·근거: main_18_19 L38-L41에서 크로우가 현재 자신의 미실리스 소속을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_18_19",
+          "line_start": 38,
+          "line_end": 41,
+          "quote": "유니: 넌···!\n크로우: 우린 서로 같은 미실리스 소속이잖아?\n크로우: 어차피 싸울 수 없는데,  힘 빼지 말자고.\n크로우: 피차 슈엔의 [고철] 신세인데."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__016",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_세실",
+          "name": "세실",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__154#E1",
+          "name": "필그림",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도로시",
+          "name": "도로시",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_19_09__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도로시가 요한과 함께 있던 에덴 소속 니케 3기가 모두 에덴의 중앙 연구실에서 세실의 손에 의해 태어난 첨단 기술의 필그림이라고 설명한다 / 선후·근거: main_19_09 L87-L96에서 과거 세실이 해당 필그림 3기를 제작한 사실을 말하며 제작 시점은 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_19_09",
+          "line_start": 87,
+          "line_end": 96,
+          "quote": "도로시: ···이곳은 에덴의 중앙 연구실이에요.\n도로시: 에덴으로 오시는 길에,  이곳 소속의 니케 3기를 만나셨겠죠?\n도로시: 요한과 함께 있던 그 아이들이요.\n[CHOICE_START]\n  [OPTION TEXT=\"만났어.\"]\n  [OPTION_END]\n[CHOICE_END]\n도로시: 눈치 채셨을지 모르겠지만,\n도로시: 그들 모두 아득한 첨단 기술로 제작된 필그림이랍니다.\n도로시: 모두 이곳에서,  세실의 손에 의해 태어났죠."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__017",
+      "unit_id": "U016",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_이사벨",
+          "name": "이사벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_이사벨",
+          "name": "이사벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_20_10__rln_003"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 이사벨이 니케의 해방을 위해 싸우고 싶다고 한 지휘관을 두고 만일 좀 더 일찍 그런 사람과 만났다면 이곳으로 오는 대신 방주를 택했을지도 모른다며 호의를 드러낸다 / 선후·근거: main_20_10 L45-L50에서 현재 이사벨의 호의적 평가를 밝히며, 그 대상이 주인공 지휘관임은 main_20_10 L54와 main_19_04 L65-L68, L78-L86을 결합해 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_20_10",
+          "line_start": 45,
+          "line_end": 50,
+          "quote": "이사벨: ···게다가 그 사람.\n이사벨: 니케의 해방을 위해 싸우고 싶다고 했어.\n이사벨: 난 만일··· 좀 더 일찍 그런 사람과 만났다면.\n이사벨: 이곳으로 오는 대신, 방주를 택했을지도 몰라.\n도로시: 방주.  ···방주라.\n도로시: 말 한번 잘 꺼냈군요, 이사벨."
+        },
+        {
+          "scene_id": "main_20_10",
+          "line_start": 54,
+          "line_end": 54,
+          "quote": "도로시: 그러니까 당신이 방주의 지휘관 하나 이용한다고 해서."
+        },
+        {
+          "scene_id": "main_19_04",
+          "line_start": 65,
+          "line_end": 68,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"나는··· 방주의 지휘관이다.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "main_19_04",
+          "line_start": 78,
+          "line_end": 86,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"니케를 해방시키기 위해서.\"]\n  [OPTION_END]\n[CHOICE_END]\n요한: ··· ···.\n요한: 무슨 헛소리지, 이건?\n이사벨: ···언체인드는 헬레틱 체내의 나노머신을 파괴해요.\n이사벨: 그렇게 해서 그들의 무한한 자가 수복 기능을 마비시키죠.\n이사벨: 그러니 같은 원리로, 언체인드를 방주의 니케에게 사용하면···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__018",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_A.C.P.U.",
+          "name": "A.C.P.U.",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_22_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리가 에닉을 만나러 간다는 말을 듣고 에닉이라면 모든 상황을 파악할 수 있을 것이라며 A.C.P.U.가 카운터스와 동행하겠다고 나선다 / 선후·근거: main_22_01 L60-L68에서 폴리가 동행 의사를 먼저 제안한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_01",
+          "line_start": 60,
+          "line_end": 68,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"에닉을 만날 거야.\"]\n  [OPTION_END]\n[CHOICE_END]\n미란다: ···아.\n미란다: 맞습니다! 그런 방법이 있었습니다!\n폴리: 그렇네영. 에닉이라면 모든 상황을 파악할 수 있을거예영.\n폴리: 알겠습니당.\n폴리: A.C.P.U.가 카운터스와 동행하겠습니닷!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__019",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_A.C.P.U.",
+          "name": "A.C.P.U.",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__169__018"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "main_22_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리의 동행 제안에 지휘관이 가자고 답해 A.C.P.U.와 카운터스의 동행이 성립한다 / 선후·근거: main_22_01 L67-L72에서 앞 기록 D1__169__018의 제안 직후 수락으로 상호 동행이 확정된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_01",
+          "line_start": 67,
+          "line_end": 72,
+          "quote": "폴리: 알겠습니당.\n폴리: A.C.P.U.가 카운터스와 동행하겠습니닷!\n[CHOICE_START]\n  [OPTION TEXT=\"응. 가자.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__020",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__011#E2",
+          "name": "니케",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_22_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에닉이 상황 발생 10분 전 인근 인간들에게는 긴급 피난 명령을 보냈으나 침략할 랩쳐와 전투하는 것이 존재 의의인 니케에게는 피난 명령을 보내지 않았다고 밝힌다 / 선후·근거: main_22_04 L43-L48에서 발화 시점 이전의 긴급 피난 명령 배제 조치를 설명하므로 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_04",
+          "line_start": 43,
+          "line_end": 48,
+          "quote": "에닉: 상황 발생 10분 전 인근의 모든 인간에게 긴급 피난 명령을 통해 쉘터로 피난시켰기 때문입니다.\n에닉: 메티스 스쿼드의 승전 행사 덕분에 대다수의 인간들이 모여있어 비교적 수월했습니다.\n폴리: 저희는 긴급 피난 명령 같은 건 들은 적 없는데영.\n에닉: 니케에겐 보내진 않았습니다.\n아니스: ···뭐?\n에닉: 니케는 침략할 랩쳐와 전투를 해야 했기 때문입니다. 니케의 존재 의의는 그것입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__021",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_헤도니아",
+          "name": "헤도니아",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__136#E2",
+          "name": "코인 러시",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_로산나",
+          "name": "로산나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "main_22_05",
+            "line_start": 2,
+            "line_end": 3,
+            "quote": "3일 전.\n방주의 거대 게임 센터. [코인 러시]."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_22_05__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 로산나가 헤도니아의 엄선된 조직원들이 일반인 코스프레로 코인 러시에 상시 주둔해 문제를 처리해 주는 대가로 순수익의 60% 정도를 요구하며 도장을 찍자고 제안한다 / 선후·근거: main_22_05 L2-L3에 명시된 3일 전 회상 장면의 L31-L33, L52-L55에서 먼저 조건을 제시한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_05",
+          "line_start": 31,
+          "line_end": 33,
+          "quote": "로산나: 우리 헤도니아의 엄선된 조직원들이 일반인 코스프레로 이곳. 코인 러시에 상시 주둔해.\n로산나: 뭐, 우리 애들이 심심하지 않게 게임비 정도만 좀 챙겨줘.\n로산나: 그러다가 문제가 생기면, 우리만의 방식으로 처리해 준다. 끝."
+        },
+        {
+          "scene_id": "main_22_05",
+          "line_start": 52,
+          "line_end": 55,
+          "quote": "블랑: ···얼마나 원하나요?\n로산나: 순수익의 60% 정도?\n블랑&누아르: ···예?\n로산나: 괜찮지? 그럼 바로 도장 찍···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__022",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_헤도니아",
+          "name": "헤도니아",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__136#E2",
+          "name": "코인 러시",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_블랑",
+          "name": "블랑",
+          "entity_type": "character"
+        },
+        {
+          "ref": "entity",
+          "entity_id": "char_누아르",
+          "name": "누아르",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "main_22_05",
+            "line_start": 2,
+            "line_end": 3,
+            "quote": "3일 전.\n방주의 거대 게임 센터. [코인 러시]."
+          }
+        ]
+      },
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__169__021"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "main_22_05__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 블랑과 누아르가 순수익 60%는 터무니없고 게임 센터 운용에 지장이 생긴다며 헤도니아의 조건을 거절한다 / 선후·근거: main_22_05 L2-L3의 3일 전 회상 장면 안 L56-L63에서 앞 기록 D1__169__021의 제안 직후 거절한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_05",
+          "line_start": 56,
+          "line_end": 63,
+          "quote": "블랑&누아르: 거절할게요.\n로산나: 음?\n로산나: 왜? 이 정도 조건이면 괜찮잖아?\n블랑: 60%라니 터무니없어요.\n누아르: 아무리 곤란한 손님들이 와봤자 60%나 되는 손해를 입히진 않으니까요.\n블랑: 그리고 그 정도를 줘버리면 게임 센터 운용에 지장이 생겨요.\n누아르: 직원분들 봉급도 물론이고 머신들 점검도 힘들어질 테니까요.\n블랑&누아르: 그러니 절대 안 돼요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__023",
+      "unit_id": "U020",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_세이메이카이",
+          "name": "세이메이카이",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__136#E2",
+          "name": "코인 러시",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_사쿠라",
+          "name": "사쿠라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "main_22_06",
+            "line_start": 2,
+            "line_end": 2,
+            "quote": "하루 전. 코인 러시."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_22_06__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 사쿠라가 세이메이카이가 코인 러시의 호위를 맡되 무상이 아니라 순수익의 3할을 취하겠다고 제안한다 / 선후·근거: main_22_06 L2에 명시된 하루 전 회상 장면의 L29-L31, L53-L56에서 호위 대가를 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_06",
+          "line_start": 29,
+          "line_end": 31,
+          "quote": "사쿠라: 해서, 이곳 코인 러시의 호위는 우리 세이메이카이가 맡기로 했습니다.\n로산나: 뭐라고?\n블랑: 아직 확정난 건 아니지만요."
+        },
+        {
+          "scene_id": "main_22_06",
+          "line_start": 53,
+          "line_end": 56,
+          "quote": "사쿠라: 무상으로 하겠다고 말한 기억은 없습니다.\n블랑&누아르: ···예?\n사쿠라: 저희는 순수익의 3할을 취하도록 하죠.\n블랑&누아르: 30%라고요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__024",
+      "unit_id": "U020",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_세이메이카이",
+          "name": "세이메이카이",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__136#E2",
+          "name": "코인 러시",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_블랑",
+          "name": "블랑",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "main_22_06",
+            "line_start": 2,
+            "line_end": 2,
+            "quote": "하루 전. 코인 러시."
+          }
+        ]
+      },
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__169__023"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "main_22_06__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 블랑이 둘 다 필요 없다며 이곳은 자신들의 힘으로 지키겠다고 세이메이카이의 유상 호위 제안을 거절한다 / 선후·근거: main_22_06 L2의 하루 전 회상 장면 안 L64-L67에서 앞 기록 D1__169__023의 제안 뒤에 거절한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_06",
+          "line_start": 64,
+          "line_end": 67,
+          "quote": "로산나: 그래서, 어딜 쓸 거야?\n로산나: 15%씩 나눠서 주는 방법도 있고.\n블랑: ···둘 다 필요 없어요.\n블랑: 여긴 우리의 힘으로 지킬 테니까요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__025",
+      "unit_id": "U021",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_모란회",
+          "name": "모란회",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__136#E2",
+          "name": "코인 러시",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_목단",
+          "name": "목단",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_22_07__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 목단이 블랑과 누아르에게 이곳은 모란회가 공짜로 보호해 주겠다고 선언한다 / 선후·근거: main_22_07 L56-L63 회상 구간에서 목단이 무상 보호를 제안하고 수락 전에 장면이 끝나 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_07",
+          "line_start": 56,
+          "line_end": 63,
+          "quote": "목단: 블랑. 누아르. 걱정하지 마.\n목단: 여긴 우리 모란회가 보호해 줄게.\n블랑: ···이제 세 조직이 다 달려드는 건가요. 그렇게 우리가 만만하게 보였···!\n목단: 공짜로 해줄게.\n블랑: 예?\n누아르: 저, 정말요?\n목단: 그래. 위기에 처한 사람을 득실 따지지 않고 돕는 것.\n목단: 그게 협객이니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__026",
+      "unit_id": "U022",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_777_스쿼드",
+          "name": "777 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__136#E2",
+          "name": "코인 러시",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_22_07__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리가 777스쿼드가 머스탱 사장의 숙원인 게임 센터 코인 러시를 운용하고 있다고 설명한다 / 선후·근거: main_22_07 L4-L7에서 현재 운용 관계를 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_07",
+          "line_start": 4,
+          "line_end": 7,
+          "quote": "폴리: 777스쿼드가 운용하는 게임 센터 [코인 러시]는.\n폴리: 방주 내에서 가장 많은 돈을 벌어들이고 있는 곳 중 하나에영.\n폴리: 머스탱 사장님의 숙원이라고 할 수 있는 곳으로, 온갖 게임들이 즐비해있는 일종의 테마 파크졍.\n폴리: 말 그대로 엔터테인먼트의 성지라고 할 수 있어영."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__027",
+      "unit_id": "U023",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_A.C.P.U.",
+          "name": "A.C.P.U.",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_언더월드_퀸",
+          "name": "언더월드 퀸",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_22_07__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리가 방주 내 어두운 세력들을 통솔하는 언더월드 퀸이 교묘하게 법망을 피해 거친 일들을 하고 있어 A.C.P.U.에서도 눈여겨보고 있다고 밝힌다 / 선후·근거: main_22_07 L8-L11에서 현재 A.C.P.U.의 주시 상태를 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_07",
+          "line_start": 8,
+          "line_end": 11,
+          "quote": "폴리: 언더월드 퀸 스쿼드는···.\n폴리: 방주 내 어두운 세력들을 통솔하는 스쿼드에영.\n아니스: 뒷골목의 여왕들이지.\n폴리: 교묘하게 법망을 피해서 거친 일들을 하고 있는 분들이신뎅, 덕분에 A.C.P.U.에서도 눈여겨보고 있졍."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__028",
+      "unit_id": "U024",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도라",
+          "name": "도라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_사쿠라",
+          "name": "사쿠라",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_22_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도라가 세이메이카이 응접실에서 사쿠라에게 블랙넷을 통해 판매된 대량의 니케용 총기와 굴착용 폭탄 정보를 알려준다 / 선후·근거: main_22_10 L2-L8, L25-L26, L48 회상 장면에서 도라의 정보 제공이 직접 이뤄지며 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_10",
+          "line_start": 2,
+          "line_end": 8,
+          "quote": "사건 발생 3시간 전. 세이메이카이 응접실.\n도라: 얼마 전, 대량의 신식 개인용 화기와 탄환이 블랙넷을 통해 판매됐어.\n사쿠라: 얼마나 팔렸죠?\n도라: 소총 200정이야.\n사쿠라: 총만? 기괴하군요.\n도라: 더 기괴한 게 뭔지 알아?\n도라: 판매된 총기들은 모두 니케용이야."
+        },
+        {
+          "scene_id": "main_22_10",
+          "line_start": 25,
+          "line_end": 26,
+          "quote": "도라: 응. 그런데 이게 좀 신기해.\n도라: 굴착용 폭탄이야."
+        },
+        {
+          "scene_id": "main_22_10",
+          "line_start": 48,
+          "line_end": 48,
+          "quote": "사쿠라: 정보는 감사합니다. 저희 식솔들 역시 이런 쪽으로 정통하다고 자부했습니다만."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__029",
+      "unit_id": "U024",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_사쿠라",
+          "name": "사쿠라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도라",
+          "name": "도라",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_사쿠라",
+          "name": "사쿠라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "main_22_10",
+            "line_start": 2,
+            "line_end": 2,
+            "quote": "사건 발생 3시간 전. 세이메이카이 응접실."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_22_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 사쿠라가 도라를 한패로 의심한 것을 사과하고 정보에 감사하며, 오늘의 일을 잊지 않겠으니 추후 얼마든지 도움을 요청하러 오라고 제안한다 / 선후·근거: main_22_10 L2에 명시된 사건 발생 3시간 전 회상 장면의 L46-L53에서 먼저 보답을 제안한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_10",
+          "line_start": 46,
+          "line_end": 53,
+          "quote": "도라: 그러니 한패로 의심하는 것은 그만둬주면 좋겠어.\n사쿠라: 후후. 보통이 아니신 분. 실례했습니다.\n사쿠라: 정보는 감사합니다. 저희 식솔들 역시 이런 쪽으로 정통하다고 자부했습니다만.\n사쿠라: 취미로 삼는 자는 이길 수 없는 법이군요.\n도라: 별말씀을.\n도라: 내 입장에서도 세이메이카이에 빚을 만들어두는 편이 좋으니까.\n사쿠라: 오늘의 일은 잊지 않겠습니다.\n사쿠라: 추후, 얼마든지 도움을 요청하러 와주시길."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__030",
+      "unit_id": "U024",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_사쿠라",
+          "name": "사쿠라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도라",
+          "name": "도라",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "main_22_10",
+            "line_start": 2,
+            "line_end": 2,
+            "quote": "사건 발생 3시간 전. 세이메이카이 응접실."
+          }
+        ]
+      },
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__169__029"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "main_22_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 추후 얼마든지 도움을 요청하러 오라는 사쿠라의 제안에 도라가 알겠고 기억하겠다고 답해 사쿠라가 추후 도라를 돕기로 하는 약속이 성립한다 / 선후·근거: main_22_10 L2의 사건 발생 3시간 전 회상 장면 안 L52-L54에서 앞 기록 D1__169__029의 제안 직후 도라의 수락으로 약속이 맺어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_10",
+          "line_start": 52,
+          "line_end": 54,
+          "quote": "사쿠라: 오늘의 일은 잊지 않겠습니다.\n사쿠라: 추후, 얼마든지 도움을 요청하러 와주시길.\n도라: 알겠어. 기억할게."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__031",
+      "unit_id": "U025",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "term",
+          "term_key": "A2__011#E7",
+          "name": "아우터 림",
+          "entity_type": "location"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "지상",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_진",
+          "name": "진",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_22_11__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 진이 아우터 림은 방주에서 아무것도 못 받으니 지상으로 눈을 돌린 곳이라 지상의 랩쳐를 피해 다니는 노하우는 차고 넘칠 것이라고 설명한다 / 선후·근거: main_22_11 L24-L28 회상 장면에서 아우터 림과 지상의 관계를 설명하므로 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_11",
+          "line_start": 24,
+          "line_end": 28,
+          "quote": "목단: 지상에 랩쳐 있잖아. 그걸 사람이 뚫고 가는 게 가능하냐고.\n진: 아우터 림이 어떤 곳입니까.\n진: 방주에서 아무것도 못 받으니 지상으로 눈을 돌린 곳입니다.\n진: 랩쳐를 때려 부수진 못해도 피해 다니는 노하우 정도는 차고 넘치겠죠.\n진: 엔터 헤븐은 뭐 말할 것도 없고요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__032",
+      "unit_id": "U026",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_사쿠라",
+          "name": "사쿠라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_E_H",
+          "name": "E.H.",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_사쿠라",
+          "name": "사쿠라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_22_12__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 사쿠라가 E.H.에게 무기를 버리고 아우터 림으로 돌아가라고 설득하며 뒷일과 책임은 자신들이 지고 원하는 미래가 반드시 오게 하겠다고 자신과 조직의 명예를 걸고 약속을 선언한다 / 선후·근거: main_22_12 L94-L99, L110-L115 회상 장면에서 사쿠라가 다짐하나 E.H.가 답을 끝맺기 전에 총알에 맞아 쓰러져 수락은 확인되지 않은 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_12",
+          "line_start": 94,
+          "line_end": 99,
+          "quote": "사쿠라: 무기를 버리십시오.\n사쿠라: 그리고 아무 일도 없었다는 듯, 엘리베이터를 타고 아우터 림으로 돌아가십시오.\n사쿠라: 뒷 일과 책임은 우리가 지겠습니다.\n사쿠라: 살아남으십시오.\n사쿠라: 그대가 원하는 미래는 반드시 옵니다.\n사쿠라: 이 사쿠라가, 저와 조직의 명예를 걸고 약속드리지요."
+        },
+        {
+          "scene_id": "main_22_12",
+          "line_start": 110,
+          "line_end": 115,
+          "quote": "E.H.: 너흴 믿···.\n사쿠라: ···!\n사쿠라: 엎드ㄹ···!\n투두두두--!!\n빗발치는 총알 사이에서.\nE.H.는 피를 흘리며 쓰러졌다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__033",
+      "unit_id": "U027",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "굴착용 폭탄",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_22_14__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 굴착용 폭탄의 작은 화면에 크로우의 가명인 [JohnD] 글자가 출력되며 섬광과 함께 폭탄이 작동한다 / 선후·근거: main_22_14 L15-L21 회상 구간에서 [JohnD] 표식 출력과 작동이 묘사되고, [JohnD]가 크로우임은 main_18_17 L43-L47과 결합해 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_22_14",
+          "line_start": 15,
+          "line_end": 21,
+          "quote": "E.H.: ···굴착용 폭탄이··· 왜···.\n삐-삐-삐-삐-\n굴착용 폭탄의 작은 화면에.\n글자가 출력됐다.\n[JohnD]\nE.H.: ···!!\n섬광이 터져 나왔다."
+        },
+        {
+          "scene_id": "main_18_17",
+          "line_start": 43,
+          "line_end": 47,
+          "quote": "크로우: [JohnD].\n크로우: 존 도(John Doe). 신원 미상의 시체.\n크로우: NIMPH가 없는 니케의 위험성을 알린.\n크로우: 최초의 발의자.\n크로우: 누구일 거 같아?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__035",
+      "unit_id": "U029",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_E_H",
+          "name": "E.H.",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_23_05__rln_007"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라피가 자신들 입장에서 E.H.는 어떤 이상과 수단을 가졌든 방주를 위협하는 테러리스트의 수장일 뿐이라고 규정한다 / 선후·근거: main_23_05 L140-L142에서 라피가 E.H.에 대한 적대적 규정을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_23_05",
+          "line_start": 140,
+          "line_end": 142,
+          "quote": "라피: ···우리 입장에서 E.H.는 테러리스트의 수장. 그 이상도 이하도 아냐.\n라피: 어떤 이상을 가졌든, 어떤 수단을 쓰던.\n라피: E.H.는 테러리스트야. 방주를 위협하는."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__036",
+      "unit_id": "U030",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_목단",
+          "name": "목단",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_E_H",
+          "name": "E.H.",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_목단",
+          "name": "목단",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_23_05__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 목단이 E.H.는 사람들이 안 다치는 선에서 아우터 림을 사람 사는 곳으로 만들기 위해 열심히 했고 조금만 알면 절대 그럴 녀석이 아니라는 걸 알 수 있을 텐데 사람들이 믿어주지 않고 다른 길을 가보기도 전에 죽어버렸다며 씁쓸해한다 / 선후·근거: main_23_05 L132-L139, L145-L147에서 현재 목단이 E.H.에 대한 신뢰와 안타까움을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_23_05",
+          "line_start": 132,
+          "line_end": 139,
+          "quote": "목단: 좀 씁쓸해서.\n목단: E.H.는 진짜 열심히 했거든.\n목단: 열심히 하는 테러리스트라니 말이 좀 이상하지만···.\n목단: 사람들이 안 다치는 선에서, 아우터 림의 메시지를 전달하는 데 힘썼단 말이야.\n목단: 물론 그것 때문에 내부에서 큰 반발이 일어나 일이 더 최악으로 흘러간 경우도 많지만···.\n목단: 열심히 했어. 여길 사람 사는 곳으로 만들기 위해.\n목단: 그랬는데, 안 믿어주네.\n목단: E.H.에 대해 조금만 알면, 절대 그럴 녀석이 아니라는 것쯤 알 수 있을 텐데."
+        },
+        {
+          "scene_id": "main_23_05",
+          "line_start": 145,
+          "line_end": 147,
+          "quote": "목단: 그건 E.H.도 잘 알고 있었어.\n목단: 그래서 다른 길을 가보려 했었는데, 한 걸음을 내딛기도 전에 죽어버렸어.\n목단: 그게 씁쓸해."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__037",
+      "unit_id": "U031",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "아우터 림 주민",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엔터_헤븐",
+          "name": "엔터 헤븐",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_목단",
+          "name": "목단",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_23_05__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 엔터 헤븐의 본거지를 묻는 자리에서 목단이 아우터 림 주민에게 하바리긴 하지만 일단은 엔터 헤븐의 간부라고 말한다 / 선후·근거: main_23_05 L107-L113에서 현재 소속과 직책을 지목한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_23_05",
+          "line_start": 107,
+          "line_end": 113,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"엔터 헤븐의 본거지를 알 수 있어?\"]\n  [OPTION_END]\n[CHOICE_END]\n아우터 림 주민: ··· ···.\n목단: 말해봐. 너 하바리긴 하지만 일단은 거기 간부잖아.\n아우터 림 주민: ···말해주면, 우린 안 건드는 거요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__038",
+      "unit_id": "U032",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도반",
+          "name": "도반",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "양산형 니케",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "양산형 니케",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_23_06__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 양산형 니케가 도반 부사령관의 명령으로 이곳에 왔다고 밝힌다 / 선후·근거: main_23_06 L63-L64에서 발화 시점 이전에 도반의 명령을 받아 이동해 온 일을 말하며 명령 시점은 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_23_06",
+          "line_start": 63,
+          "line_end": 64,
+          "quote": "라피: 너희들. 누구 명령으로 이곳에 왔지?\n양산형 니케: 도, 도반 부사령관님의 명령으로 왔습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__039",
+      "unit_id": "U033",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_세이메이카이",
+          "name": "세이메이카이",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "아우터 림 주민",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_사쿠라",
+          "name": "사쿠라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_23_12__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 사쿠라가 자신의 조직 세이메이카이가 도반으로부터 아우터 림 주민들을 지킬 것이라 손가락 하나 대지 못한다고 보호를 선언한다 / 선후·근거: main_23_12 L25-L29에서 현재 세이메이카이의 보호 의지를 선언한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_23_12",
+          "line_start": 25,
+          "line_end": 29,
+          "quote": "사쿠라: 도반은 당신들에게 손가락 하나 대지 못합니다.\n사쿠라: 저 사쿠라의 조직 세이메이카이가 당신들을 지킬 테니까요.\n사쿠라: 도반뿐만이 아닙니다.\n사쿠라: 그 누구라 할지라도, 아우터 림 전체에 테러의 책임을 묻는다면.\n사쿠라: 그 말의 무게를 짊어져야 할 것입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__040",
+      "unit_id": "U034",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_24_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 디젤이 AFX를 터트렸다고 인정한 크로우가 과거 그 짓으로 자신들과 동생을 해친 범인이라며 원망한다 / 선후·근거: main_24_01 L30-L31, L36-L38, L67-L68에서 과거 AFX 폭발 사건의 가해를 지목하며 사건 시점은 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_24_01",
+          "line_start": 30,
+          "line_end": 31,
+          "quote": "솔린: 네가 AFX를 터트렸어?\n크로우: 그래."
+        },
+        {
+          "scene_id": "main_24_01",
+          "line_start": 36,
+          "line_end": 38,
+          "quote": "디젤: ···당신이군요.\n디젤: ···당신이!!\n디젤: 우리를···!! 내 동생을···!!"
+        },
+        {
+          "scene_id": "main_24_01",
+          "line_start": 67,
+          "line_end": 68,
+          "quote": "디젤: 당신만 아니었다면! 당신이 그런 짓만 하지 않았다면!\n디젤: 내 동생은···!!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__041",
+      "unit_id": "U034",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_24_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 크로우가 AFX를 터트렸다고 인정하자 디젤이 총을 쏴 크로우의 발밑에 탄흔을 남긴다 / 선후·근거: main_24_01 L30-L35에서 사격 행동으로 현재 적대가 직접 드러난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_24_01",
+          "line_start": 30,
+          "line_end": 35,
+          "quote": "솔린: 네가 AFX를 터트렸어?\n크로우: 그래.\n솔린: ···!!\n투두두두-!!\n솔린: 디젤!!\n디젤의 총구에서 연기가 뿜어져 나오고 있었고, 크로우의 발밑에는 탄흔이 남았다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__042",
+      "unit_id": "U034",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__169__041"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "main_24_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 디젤이 크로우에게 복수로 죽이겠다고 적대 의사를 밝힌다 / 선후·근거: main_24_01 L36-L38, L49-L52에서 앞 기록 D1__169__041의 사격 직후 말로 복수 의지를 이어 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_24_01",
+          "line_start": 36,
+          "line_end": 38,
+          "quote": "디젤: ···당신이군요.\n디젤: ···당신이!!\n디젤: 우리를···!! 내 동생을···!!"
+        },
+        {
+          "scene_id": "main_24_01",
+          "line_start": 49,
+          "line_end": 52,
+          "quote": "크로우: 나를 죽일 건가?\n디젤: 예.\n크로우: 왜?\n디젤: 복수예요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__169__043",
+      "unit_id": "U035",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엘리시온",
+          "name": "엘리시온",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_24_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 크로우가 엘리시온이 열차 테러로 죽은 인간인 디젤 일행을 열차를 관리하는 니케로 만들어 과거의 기억을 담보로 붙잡아 놓았다고 말한다 / 선후·근거: main_24_01 L36-L47에서 과거 니케 제작 경위를 말하며 제작 시점은 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_24_01",
+          "line_start": 36,
+          "line_end": 47,
+          "quote": "디젤: ···당신이군요.\n디젤: ···당신이!!\n디젤: 우리를···!! 내 동생을···!!\n크로우: ··· ···.\n크로우: 그런가. 너희들이.\n크로우: 악취미로군. 엘리시온도.\n디젤: ···뭐라고요?\n크로우: 열차 테러로 죽은 인간을, 열차를 관리하는 니케로 만들었다.\n크로우: 이것이 악취미가 아니면 뭐지?\n크로우: 너희는 주박에 걸린 거다.\n크로우: 인간일 때의 강렬한 감정을 이용당하는 주박에.\n크로우: 과거의 기억을 담보로 너희를 붙잡아 놓고, 벗어나지 못하게 만든 거다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [
+    {
+      "unit_id": "U028",
+      "item_id": "main_23_00__rln_001",
+      "reason": "관계 아님",
+      "note": "폴리가 지상 기록상 필그림은 호의적이지도 적대적이지도 않았고 방주에 해를 끼치러 온 건 아닐 거라고 추측한다. 우호·신뢰도 적대도 긍정하지 않는 위험 평가라 두 대상 사이의 관계 상태로 기록하지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_23_00",
+          "line_start": 9,
+          "line_end": 10,
+          "quote": "폴리: 필그림 분들은 호의적이진 않지만 적대적이지도 않았으니까영.\n폴리: 모르긴 몰라도 방주에 해를 끼치러 온 건 아니겠졍. 헬레틱도 공격했고영."
+        }
+      ]
+    }
+  ],
+  "merge_suggestions": [
+    {
+      "suggestion_id": "D1__169__M01",
+      "unit_ids": [
+        "U009"
+      ],
+      "targets": [
+        {
+          "ref": "surface",
+          "name": "지휘관",
+          "entity_type": null
+        },
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "confidence": "가능성",
+      "rationale": "16챕터에서 크로우가 지도를 이용해 응징하려는 거슬리는 위선자(미해소 표기 지휘관)는 앞 장면에서 크로우가 위선이라 평한 신입 지휘관이자 직후 조작된 지도를 확인하게 되는 주인공 지휘관과 동일 인물이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_16_03",
+          "line_start": 30,
+          "line_end": 31,
+          "quote": "크로우: 유사시엔 널 총알받이로나 쓰는 주제에,\n크로우: 안전할 땐 널 위하는 척 같잖은 친절을 베푸는 위선이지."
+        },
+        {
+          "scene_id": "main_16_03",
+          "line_start": 38,
+          "line_end": 38,
+          "quote": "크로우: 저 신입 지휘관이 조금 친절하게 대해줬다고 해서, 동료라도 된 줄 아나 본데."
+        },
+        {
+          "scene_id": "main_16_09",
+          "line_start": 23,
+          "line_end": 25,
+          "quote": "크로우: 그보다 이 지도다. 이걸로 뭔가 재밌는 일을 벌일 수 있을 것 같은데.\n바이퍼: 예를 들어··· 어떤 거?\n크로우: 글쎄. 거슬리는 위선자 하나를 응징해 준다거나?"
+        },
+        {
+          "scene_id": "main_16_10",
+          "line_start": 2,
+          "line_end": 3,
+          "quote": "자칼: 지~휘~관! 여기 좀 와 봐!\n자칼: 우리가 필그림의 흔적을 찾았어!"
+        },
+        {
+          "scene_id": "main_16_10",
+          "line_start": 22,
+          "line_end": 22,
+          "quote": "네온: ···등대 기호가 체크되어 있네요."
+        }
+      ]
+    },
+    {
+      "suggestion_id": "D1__169__M02",
+      "unit_ids": [
+        "U016"
+      ],
+      "targets": [
+        {
+          "ref": "surface",
+          "name": "지휘관",
+          "entity_type": null
+        },
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "confidence": "가능성",
+      "rationale": "20챕터에서 이사벨이 니케의 해방을 위해 싸우고 싶다고 했다며 언급한 '그 사람'(미해소 표기 지휘관)은 도로시가 방주의 지휘관으로 지칭하며, 앞 이야기에서 언체인드로 니케를 해방시키겠다고 답한 주인공 지휘관과 동일 인물이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_19_04",
+          "line_start": 65,
+          "line_end": 68,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"나는··· 방주의 지휘관이다.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "main_19_04",
+          "line_start": 78,
+          "line_end": 86,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"니케를 해방시키기 위해서.\"]\n  [OPTION_END]\n[CHOICE_END]\n요한: ··· ···.\n요한: 무슨 헛소리지, 이건?\n이사벨: ···언체인드는 헬레틱 체내의 나노머신을 파괴해요.\n이사벨: 그렇게 해서 그들의 무한한 자가 수복 기능을 마비시키죠.\n이사벨: 그러니 같은 원리로, 언체인드를 방주의 니케에게 사용하면···."
+        },
+        {
+          "scene_id": "main_20_10",
+          "line_start": 45,
+          "line_end": 50,
+          "quote": "이사벨: ···게다가 그 사람.\n이사벨: 니케의 해방을 위해 싸우고 싶다고 했어.\n이사벨: 난 만일··· 좀 더 일찍 그런 사람과 만났다면.\n이사벨: 이곳으로 오는 대신, 방주를 택했을지도 몰라.\n도로시: 방주.  ···방주라.\n도로시: 말 한번 잘 꺼냈군요, 이사벨."
+        },
+        {
+          "scene_id": "main_20_10",
+          "line_start": 54,
+          "line_end": 54,
+          "quote": "도로시: 그러니까 당신이 방주의 지휘관 하나 이용한다고 해서."
+        }
+      ]
+    }
+  ]
+}

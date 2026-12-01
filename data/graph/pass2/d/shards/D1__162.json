@@ -1,0 +1,4503 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__162",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U003",
+      "memo_ids": [
+        "flower_park_00__rln_002",
+        "flower_park_01__rln_001"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "공원",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "term",
+        "term_key": "A2__075#E2",
+        "name": "생화 공원",
+        "entity_type": "location"
+      },
+      "confidence": "가능성",
+      "rationale": "flower_park_00과 flower_park_01에서 플로라와 트리나가 관리하는 이 공원은 같은 이야기의 flower_park_04에서 트리나가 머무는 생화 공원으로 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "flower_park_00",
+          "line_start": 19,
+          "line_end": 20,
+          "quote": "플로라: 공원을 가꾸고 있었답니다.\n플로라: 이제부터 저희가 이곳을 본격적으로 관리하기로 했기 때문이죠."
+        },
+        {
+          "scene_id": "flower_park_01",
+          "line_start": 85,
+          "line_end": 87,
+          "quote": "아인: 트리나라고 하셨죠?\n아인: 죄송해요.\n아인: 여길 관리하시는 분인 줄도 모르고···."
+        },
+        {
+          "scene_id": "flower_park_04",
+          "line_start": 2,
+          "line_end": 4,
+          "quote": "생화 공원 근처를 지나던 어느 날.\n익숙한 바이올린 소리에 이끌려, 공원 안쪽으로 향했다.\n트리나: 어머나~ 햇님이 오셧군요~"
+        }
+      ]
+    },
+    {
+      "unit_id": "U018",
+      "memo_ids": [
+        "crow_01__rln_004"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "term",
+        "term_key": "A2__090#E1",
+        "name": "아웃로",
+        "entity_type": "faction_or_species"
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "char2_잭",
+        "name": "잭",
+        "entity_type": "character"
+      },
+      "confidence": "가능성",
+      "rationale": "crow_01에서 폴리가 1년쯤 전부터 크로우와 접촉해 온 총기 난사범 개인을 가리키며, 이어지는 crow_02에서 그 총기 난사범의 이름이 잭(또는 재키)임이 밝혀진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "crow_01",
+          "line_start": 201,
+          "line_end": 209,
+          "quote": "  [MSG SENDER=\"폴리\"]\n    사실 어제 저희가 총기 난사범 신병을 확보했는데\n  [MSG_END]\n  [MSG SENDER=\"폴리\"]\n    아무래도 이 사람\n  [MSG_END]\n  [MSG SENDER=\"폴리\"]\n    1년쯤 전부터 크로우랑 주기적으로 접촉해왔던 거 같거든용\n  [MSG_END]"
+        },
+        {
+          "scene_id": "crow_02",
+          "line_start": 13,
+          "line_end": 18,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"과거 총기 난사범과 접촉한 적 있지?\"]\n  [OPTION_END]\n[CHOICE_END]\n크로우: ··· ···.\n크로우: 있다고 하면 어쩌게."
+        },
+        {
+          "scene_id": "crow_02",
+          "line_start": 56,
+          "line_end": 58,
+          "quote": "크로우: 그 아웃로, 이름이 아마··· 잭인가, 재키인가. 그 비슷했던 것 같은데.\n크로우: 편의상 잭이라고 부르지.\n크로우: 아무튼 잭이 처음 날 찾아온 건 1년 전쯤이었어."
+        }
+      ]
+    },
+    {
+      "unit_id": "U023",
+      "memo_ids": [
+        "pepper_01__rln_007",
+        "pepper_04__rln_003"
+      ],
+      "side": "subject",
+      "from": {
+        "ref": "term",
+        "term_key": "A2__104#E7",
+        "name": "오렌지 퍼펙트",
+        "entity_type": "item"
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "char2_주황색_머리의_소녀",
+        "name": "주황색 머리의 소녀",
+        "entity_type": "character"
+      },
+      "confidence": "가능성",
+      "rationale": "메신저 발신자 오렌지 퍼펙트는 음식 아이템이 아니라 페퍼가 가짜 연애 소동을 벌여 수술받게 하고 오렌지 퍼펙트로 깨운 입원 환자 주황색 머리의 소녀다",
+      "supporting_evidence": [
+        {
+          "scene_id": "pepper_00",
+          "line_start": 62,
+          "line_end": 65,
+          "quote": "페퍼와 환자복을 입은 주황색 머리의 소녀가 보인다.\n페퍼: 딱 한 번만 더 검사 받아보자니까?\n페퍼: 이번엔 수술하면 나을 수 있을 거야.\n주황색 머리의 소녀: 어후~ 진짜! 언니가 연애하면 검사받겠다니까요?"
+        },
+        {
+          "scene_id": "pepper_01",
+          "line_start": 73,
+          "line_end": 87,
+          "quote": "  [MSG SENDER=\"오렌지 퍼펙트\"]\n    아저씨\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    페퍼 언니 남자친구 맞죠?\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    누구지?\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    어제 봤잖아요\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    페퍼 언니랑 사귀게 되었다면서 찾아왔었을 때\n  [MSG_END]"
+        },
+        {
+          "scene_id": "pepper_03",
+          "line_start": 249,
+          "line_end": 252,
+          "quote": "그날 이후, 페퍼는 매일 밤 소녀의 병실에 오렌지 퍼펙트를 가져다 놓았다.\n매일매일 소녀의 이름을 불렀다.\n그 노력에 보답하듯.\n며칠 뒤, 소녀가 깨어났다는 소식이 들려왔다."
+        },
+        {
+          "scene_id": "pepper_04",
+          "line_start": 22,
+          "line_end": 28,
+          "quote": "주황색 머리의 소녀: 그럼 얼른 나가서 잡아!\n주황색 머리의 소녀: 병원에만 있는 언니가 언제 그런 좋은 남자를 만나겠어요.\n주황색 머리의 소녀: 언니가 맨날 나한테 한 말이 뭐였어요. 1%의 가능성이 있으면!\n페퍼: 도전한다!\n주황색 머리의 소녀: 뛰어요!\n페퍼가 병실을 뛰쳐나갔다.\n퇴원 수속을 마치고 병원 밖으로 나왔다."
+        },
+        {
+          "scene_id": "pepper_04",
+          "line_start": 86,
+          "line_end": 94,
+          "quote": "  [MSG SENDER=\"오렌지 퍼펙트\"]\n    오렌지 퍼펙트 잘 받았어요\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    깨워줘서 고마워요 아저씨\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    언니랑 꼭 행복하세요\n  [MSG_END]"
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__162__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아크레인저_블랙",
+          "name": "아크레인저 블랙",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아크레인저_블랙",
+          "name": "아크레인저 블랙",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "fitness_club_14__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아크레인저 블랙이 오늘 루마니와 함께한 PT가 아주 의미 있고 소중한 시간이었다며 올바른 자세의 효과를 알게 되어 매우 기쁘다고 호의를 표한다 / 선후·근거: fitness_club_14에서 PT를 마친 직후 처음 밝히는 호의 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fitness_club_14",
+          "line_start": 146,
+          "line_end": 149,
+          "quote": "아크레인저 블랙: 루마니, 오늘 너와 함께 한 PT는 아주 의미있고 소중한 시간이었다.\n아크레인저 블랙: 그동안 잘못된 자세로 운동을 해왔다는 건 안타깝지만.\n아크레인저 블랙: 제대로 된 자세로 운동하면 그 효과도 배가 된다는 사실을 알게되어 매우 기쁘다.\n아크레인저 블랙: 앞으로는 꼭 올바른 자세로 운동할 수 있도록 하겠다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__002",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아크레인저_블랙",
+          "name": "아크레인저 블랙",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "fitness_club_14__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 간만에 열정 있는 회원을 만나 기분이 좋다며 어려운 자세가 있으면 언제든 편하게 연락하고 회원님과 함께 종종 들러 달라고 초대한다 / 선후·근거: fitness_club_14에서 루마니가 아크레인저 블랙에게 호의와 재방문 제안을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fitness_club_14",
+          "line_start": 150,
+          "line_end": 152,
+          "quote": "루마니: 혹시라도 헷갈리거나 어려운 자세가 있으면 언제든 편하게 연락주세요.\n루마니: 저도 간만에 열정있는 회원분을 만나 기분이 좋네요.\n루마니: 종종 회원님이랑 같이 들러주세요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__003",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아크레인저_블랙",
+          "name": "아크레인저 블랙",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__162__002"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "fitness_club_14__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 종종 들러 달라는 루마니의 말에 아크레인저 블랙이 시간 날 때 들르겠다고 수락하여 다음 방문을 기약한다 / 선후·근거: 앞 기록의 초대 제안 직후 이어지는 대사와 지문에서 수락과 다음 기약이 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fitness_club_14",
+          "line_start": 152,
+          "line_end": 153,
+          "quote": "루마니: 종종 회원님이랑 같이 들러주세요.\n아크레인저 블랙: 좋아, 시간날 때 들르도록 하지."
+        },
+        {
+          "scene_id": "fitness_club_14",
+          "line_start": 158,
+          "line_end": 158,
+          "quote": "루마니의 PT체험에 만족한 블랙은 흐뭇한 얼굴로 다음을 기약했고."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__004",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "outdoor_swimming_pool_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아리아가 자신에게는 열정이 없다며 열정이 넘치는 지휘관과 그 친구들이 물총으로 자신을 자극하고 불타오르게 해 주길 바라며 지휘관을 떠올렸다고 말한다 / 선후·근거: 다른 이야기 기록들과 작중 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "outdoor_swimming_pool_02",
+          "line_start": 57,
+          "line_end": 62,
+          "quote": "아리아: 하지만 세뇨르도 알다시피, 내게 이 여자 같은 열정은 없어.\n아리아: 그래서 세뇨르를 떠올린 거야.\n아리아: 나와 달리 열정이 넘치는 세뇨르와 그 친구들이.\n아리아: 지금 손에 쥔 그 물총으로.\n아리아: 나를 자극하고, 분노케 하고, 불타오르게 해줬으면 해서.\n아리아: 그래야만 비로소 난 이 오페라를 완성할 수 있을 거라고 믿거든."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__005",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "aria_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아리아를 위한 일이니 괜찮다는 지휘관에게 아리아가 고마워하며 소피아의 후견인처럼 다정하다고 말한다 / 선후·근거: aria_01 선택지 한 갈래 안에서만 성립하는 발언이므로 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "aria_01",
+          "line_start": 79,
+          "line_end": 81,
+          "quote": "  [OPTION TEXT=\"아리아를 위한 일이니 괜찮아.\"]\n    아리아: ···고마워.\n    아리아: 세뇨르는 다정하구나. 마치 소피아의 후견인 같아."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__006",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "aria_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 업무의 일환이니 괜찮다는 지휘관에게 아리아가 고마워하며 자신이 지휘관의 담당 니케라 다행이라고 호의를 표한다 / 선후·근거: aria_01 선택지 다른 갈래 안에서만 성립하는 발언이므로 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "aria_01",
+          "line_start": 83,
+          "line_end": 85,
+          "quote": "  [OPTION TEXT=\"이것도 업무의 일환이니 괜찮아.\"]\n    아리아: ···고마워.\n    아리아: 내가 세뇨르의 담당 니케라 다행이네."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__007",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "aria_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 초연 무대에 오르기 전 처음으로 긴장했다는 아리아에게 지휘관이 아리아를 믿는다고 말한다 / 선후·근거: aria_01 공통 진행 구간에서 처음 밝히는 지휘관의 신뢰 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "aria_01",
+          "line_start": 89,
+          "line_end": 93,
+          "quote": "아리아: 처음이야.\n아리아: 무대에 오르기 전에 긴장해본 건.\n[CHOICE_START]\n  [OPTION TEXT=\"나는 아리아를 믿어.\"]\n  [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__008",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "aria_01__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아리아가 지휘관의 신뢰를 저버리지 않기 위해서라도 언제나처럼 무대를 지배하겠다고 다짐한다 / 선후·근거: aria_01 두 번째 분기 선택지의 한쪽 옵션에서만 나오는 대사이므로 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "aria_01",
+          "line_start": 107,
+          "line_end": 111,
+          "quote": "  [OPTION TEXT=\"지금까지 쌓아온 내공.\"]\n    아리아: ···그래.\n    아리아: 원래 오페라 하우스는 내 홈그라운드지.\n    아리아: 나는 언제나처럼 무대를 지배할 거야.\n    아리아: 세뇨르의 신뢰를 저버리지 않기 위해서라도."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__009",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "aria_01__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아리아가 소피아가 후견인에게 의지한 이유를 조금은 알 것 같다며 비워 둔 2층 박스석에서 지켜봐 주면 지휘관을 위해 노래하겠다고 말한다 / 선후·근거: aria_01 선택지 합류 뒤 공통 구간에서 처음 드러나는 아리아의 의지와 호의다",
+      "supporting_evidence": [
+        {
+          "scene_id": "aria_01",
+          "line_start": 114,
+          "line_end": 121,
+          "quote": "아리아: ··· ···.\n아리아: 이제 조금은 알 것 같아.\n아리아: 소피아가 왜 후견인에게 그토록 의지했는지.\n아리아: 세뇨르 지휘관.\n아리아: 당신을 위해 2층의 박스석을 비워 두었어.\n아리아: 극중 후견인의 지정석과 같은 자리지.\n아리아: 그곳에서 나를 지켜봐주었으면 해.\n아리아: 그러면 나도··· 당신을 위해 노래할 테니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__010",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__162__009"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "aria_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노래 시작 전 그때 했던 말을 한 번만 더 들려달라고 청한 뒤, 고마워하며 꼭 마법의 주문 같아 덕분에 무슨 일이 생겨도 평정심을 유지할 수 있을 것 같다고 말한다 / 선후·근거: 같은 이야기의 앞 기록 D1__162__009에 이어 aria_03에서 지휘관에 대한 의지와 감사가 깊어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "aria_03",
+          "line_start": 42,
+          "line_end": 43,
+          "quote": "아리아: 세뇨르 지휘관. 노래를 시작하기 전에···.\n아리아: 그때 했던 말, 한번만 더 들려주지 않겠어?"
+        },
+        {
+          "scene_id": "aria_03",
+          "line_start": 56,
+          "line_end": 58,
+          "quote": "아리아: ···고마워. 꼭 마법의 주문 같네.\n아리아: 덕분에 무슨 일이 생겨도 평점심을 유지할 수 있을 것 같아.\n아리아: ···그럼."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__011",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__162__010"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "aria_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 모두가 배역을 망쳤다고 괴로워하는 자신을 괴짜 취급할 때 지휘관만은 자신의 세계를 알아주어 후견인에 대한 소피아의 애정 같은 감정을 느끼게 됐다며 지휘관만을 위한 피날레 곡을 불러도 될지 묻는다 / 선후·근거: 같은 이야기의 aria_03 뒤에 이어지는 aria_04에서 애정과 감사를 고백한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "aria_04",
+          "line_start": 110,
+          "line_end": 123,
+          "quote": "아리아: 맞아.\n아리아: 후견인에 대한 소피아의 애정이 담긴 노래지.\n아리아: 솔직히 지금까지 내겐 그런 감정을 느낄 대상이 없었어.\n아리아: 모두가 내 노래를 사랑한다고 말하지만.\n아리아: 정작 나 자신에 대해서는 아무것도 이해해주지 않았거든.\n아리아: 이번 [소피아]만 해도 그래.\n아리아: 내가 소피아의 배역을 망쳤다고 괴로워할 때도,\n아리아: 공연이 흥행했는데 무슨 상관이냐며 괴짜 취급했지.\n아리아: ···세뇨르, 당신만 제외하고 말이야.\n아리아: 예술가는 누구나가 자신의 세계를 알아줄 사람을 원해.\n아리아: 그리고 이번 공연에선 당신이 내게 그런 이였어.\n아리아: 그 감사의 의미라고 하긴 뭣하지만.\n아리아: 내가 세뇨르를 위해 그 피날레 곡을 불러도 될까?\n아리아: 당신만을 위한 앙코르 공연이라고 생각해도 좋아."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__012",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__162__011"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "aria_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 고개를 끄덕여 수락하자 아리아가 지휘관만을 위한 앙코르 공연으로 피날레 곡을 실제로 불러 준다 / 선후·근거: 앞 기록의 앙코르 제안 직후 지휘관의 수락과 아리아의 가창으로 실행이 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "aria_04",
+          "line_start": 122,
+          "line_end": 134,
+          "quote": "아리아: 내가 세뇨르를 위해 그 피날레 곡을 불러도 될까?\n아리아: 당신만을 위한 앙코르 공연이라고 생각해도 좋아.\n[CHOICE_START]\n  [OPTION TEXT=\"고개를 끄덕인다.\"]\n  [OPTION_END]\n[CHOICE_END]\n아리아: ··· ···.\n아리아: 나의 시작과 끝에 당신이 있었으니,\n아리아: 나는 당신으로 하여금 완성되었어요.\n아리아: 그러매 나의 음악도 당신의 것.\n아리아: 그러나 음악이 나를 버려도,\n아리아: 내 귀가 멀고 목소리가 나오지 않아도,\n아리아: 나는 여전히 당신과 함께할 거예요···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__013",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_aria_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아리아가 지휘관과 함께하게 되어 영광이라며 호의를 표한다 / 선후·근거: 개인 메신저 첫 장면인 blabla_aria_001에서 처음 밝히는 호의 진술이고 다른 이야기와는 선후 근거가 없다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_aria_001",
+          "line_start": 6,
+          "line_end": 8,
+          "quote": "  [MSG SENDER=\"아리아\"]\n    함께 하게 되어 영광이야\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__014",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_aria_001__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아리아가 앞으로 지휘관과 함께 해나갈 일들을 함께 큰 공연을 치러내는 것에 비유하며 두 사람의 협력 관계를 말한다 / 선후·근거: blabla_aria_001에서 아리아가 우리로 묶어 말한 쌍방 협력 진술이며 다른 이야기와 선후 근거가 없다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_aria_001",
+          "line_start": 35,
+          "line_end": 43,
+          "quote": "  [MSG SENDER=\"아리아\"]\n    앞으로 우리가 함께 해나갈 일들이\n  [MSG_END]\n  [MSG SENDER=\"아리아\"]\n    그다지 예술적이거나 낭만적이진 않겠지만\n  [MSG_END]\n  [MSG SENDER=\"아리아\"]\n    함께 큰 공연을 치러내는 것과 궤가 다르진 않다고 봐\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__015",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_aria_001__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아리아가 무대 위의 자신을 보면 자신을 어떻게 지휘해야 할지 느끼는 바가 있을 것이라며 지휘관이 자신을 지휘하는 위치임을 말한다 / 선후·근거: blabla_aria_001에서 단독으로 언급된 지휘 관계 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_aria_001",
+          "line_start": 67,
+          "line_end": 75,
+          "quote": "  [MSG SENDER=\"아리아\"]\n    만일 세뇨르가 무대 위의 나를 본다면\n  [MSG_END]\n  [MSG SENDER=\"아리아\"]\n    백 마디 말을 섞는 것보다 더 나를 잘 알게 될 거야\n  [MSG_END]\n  [MSG SENDER=\"아리아\"]\n    나를 어떻게 지휘해야 할지에 대해서도 느끼는 바가 있겠지\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__016",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__162__013"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "blabla_aria_002__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 남성 지인이 많지 않아 대기실에 꽃을 보낸 남성이 기왕이면 지휘관이었으면 했는데 아니라서 조금 실망이라며 호감을 드러낸다 / 선후·근거: 같은 메신저 이야기의 blabla_aria_001에 이어지는 blabla_aria_002에서 호감이 더 깊어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_aria_002",
+          "line_start": 9,
+          "line_end": 14,
+          "quote": "  [MSG SENDER=\"아리아\"]\n    내 대기실에 꽃을 보낸 게\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    ?? 아니야\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_aria_002",
+          "line_start": 18,
+          "line_end": 32,
+          "quote": "  [MSG SENDER=\"아리아\"]\n    스태프의 말로는 꽃을 보낸 사람이\n  [MSG_END]\n  [MSG SENDER=\"아리아\"]\n    남성이라고 했거든\n  [MSG_END]\n  [MSG SENDER=\"아리아\"]\n    그리고 나에겐 남성 지인이 그리 많지 않아\n  [MSG_END]\n  [MSG SENDER=\"아리아\"]\n    그래서 기왕이면 세뇨르였으면 했는데\n  [MSG_END]\n  [MSG SENDER=\"아리아\"]\n    아니었다니 조금 실망이네\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__017",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_aria_005__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 아리아가 나오면 그게 무엇이든 좋다고 호감을 표현한다 / 선후·근거: blabla_aria_005에서 지휘관이 밝힌 호감 진술이며 다른 이야기 기록과 작중 선후 근거가 없다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_aria_005",
+          "line_start": 107,
+          "line_end": 109,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    사실 아리아가 나오면 그게 뭐든 좋아\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__018",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_트리나",
+          "name": "트리나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__075#E2",
+          "name": "생화 공원",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_플로라",
+          "name": "플로라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "flower_park_00__rln_002"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 플로라가 트리나와 함께 공원을 가꾸고 있었다며 이제부터 이곳 생화 공원을 본격적으로 관리하기로 했다고 밝힌다 / 선후·근거: flower_park_00에서 처음 밝히는 관리 진술이며 flower_park_04와 결합해 생화 공원임이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "flower_park_00",
+          "line_start": 8,
+          "line_end": 9,
+          "quote": "트리나: 어머, 누가 오셨나 했더니.\n트리나: 햇님이셨군요~?"
+        },
+        {
+          "scene_id": "flower_park_00",
+          "line_start": 19,
+          "line_end": 20,
+          "quote": "플로라: 공원을 가꾸고 있었답니다.\n플로라: 이제부터 저희가 이곳을 본격적으로 관리하기로 했기 때문이죠."
+        },
+        {
+          "scene_id": "flower_park_00",
+          "line_start": 53,
+          "line_end": 54,
+          "quote": "플로라: 트리나, 이어서 마무리 짓도록 하지요.\n트리나: 네에 좋아요~"
+        },
+        {
+          "scene_id": "flower_park_04",
+          "line_start": 2,
+          "line_end": 4,
+          "quote": "생화 공원 근처를 지나던 어느 날.\n익숙한 바이올린 소리에 이끌려, 공원 안쪽으로 향했다.\n트리나: 어머나~ 햇님이 오셧군요~"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__019",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_트리나",
+          "name": "트리나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__075#E2",
+          "name": "생화 공원",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "flower_park_00__rln_002"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 트리나가 실제로 생화 공원의 병든 식물을 돌보고 가꾸는 작업을 마무리해 공원이 이전보다 활기를 띤다 / 선후·근거: flower_park_00의 행동과 지문으로 관리 실행이 확인되며 flower_park_04와 결합해 생화 공원임이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "flower_park_00",
+          "line_start": 19,
+          "line_end": 20,
+          "quote": "플로라: 공원을 가꾸고 있었답니다.\n플로라: 이제부터 저희가 이곳을 본격적으로 관리하기로 했기 때문이죠."
+        },
+        {
+          "scene_id": "flower_park_00",
+          "line_start": 53,
+          "line_end": 54,
+          "quote": "플로라: 트리나, 이어서 마무리 짓도록 하지요.\n트리나: 네에 좋아요~"
+        },
+        {
+          "scene_id": "flower_park_00",
+          "line_start": 60,
+          "line_end": 63,
+          "quote": "트리나: 으음···.\n트리나: 이쪽이 완전히 병들었구나.\n트리나: 조금 따끔할 테니 잘 참아야 해. 알겠지?\n트리나: 착하지~ 옳지~"
+        },
+        {
+          "scene_id": "flower_park_00",
+          "line_start": 70,
+          "line_end": 70,
+          "quote": "공원은 이전보다 더 활기를 띠고 있다."
+        },
+        {
+          "scene_id": "flower_park_00",
+          "line_start": 113,
+          "line_end": 113,
+          "quote": "트리나: 그럼요~ 방금 마무리까지 모두 끝났답니다~"
+        },
+        {
+          "scene_id": "flower_park_04",
+          "line_start": 2,
+          "line_end": 4,
+          "quote": "생화 공원 근처를 지나던 어느 날.\n익숙한 바이올린 소리에 이끌려, 공원 안쪽으로 향했다.\n트리나: 어머나~ 햇님이 오셧군요~"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__020",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_트리나",
+          "name": "트리나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__075#E2",
+          "name": "생화 공원",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아인",
+          "name": "아인",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "flower_park_01__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 아인이 트리나가 이곳 생화 공원을 관리하는 사람임을 언급하며 사과한다 / 선후·근거: flower_park_01에서 제3자인 아인이 말한 진술이며 flower_park_04와 결합해 생화 공원임이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "flower_park_01",
+          "line_start": 85,
+          "line_end": 87,
+          "quote": "아인: 트리나라고 하셨죠?\n아인: 죄송해요.\n아인: 여길 관리하시는 분인 줄도 모르고···."
+        },
+        {
+          "scene_id": "flower_park_04",
+          "line_start": 2,
+          "line_end": 4,
+          "quote": "생화 공원 근처를 지나던 어느 날.\n익숙한 바이올린 소리에 이끌려, 공원 안쪽으로 향했다.\n트리나: 어머나~ 햇님이 오셧군요~"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__021",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_보타닉_가든",
+          "name": "보타닉 가든",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_쿠킹오일",
+          "name": "쿠킹오일",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_플로라",
+          "name": "플로라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "flower_park_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 보타닉 가든과 쿠킹오일이 서로 많은 도움을 주고 있다고 플로라가 말한다 / 선후·근거: flower_park_02에서 플로라가 밝힌 두 스쿼드 사이의 상호 협력 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "flower_park_02",
+          "line_start": 31,
+          "line_end": 32,
+          "quote": "플로라: 저희 스쿼드 멤버들은 모두 알고 있답니다.\n플로라: 보타닉 가든과 쿠킹오일은 서로 많은 도움을 주고 있으니까요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__022",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_보타닉_가든",
+          "name": "보타닉 가든",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_쿠킹오일",
+          "name": "쿠킹오일",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브래디",
+          "name": "브래디",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "flower_park_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 음식 재료 중 식물에서 나오는 것들이 많아 쿠킹오일이 보타닉 가든으로부터 도움을 많이 받는 편이라고 브래디가 말한다 / 선후·근거: flower_park_02에서 브래디가 보타닉 가든에서 쿠킹오일로 향하는 조력을 따로 진술한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "flower_park_02",
+          "line_start": 32,
+          "line_end": 34,
+          "quote": "플로라: 보타닉 가든과 쿠킹오일은 서로 많은 도움을 주고 있으니까요.\n브래디: 음식 재료들은 식물에서 나오는 것들도 많으니까.\n브래디: 우리는 그쪽으로 도움을 많이 받는 편이야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__023",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_보타닉_가든",
+          "name": "보타닉 가든",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_쿠킹오일",
+          "name": "쿠킹오일",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크러스트",
+          "name": "크러스트",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "crust_01__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 비옥한 지상 환경을 지키는 데 보타닉 가든으로부터 많은 도움을 받았다고 크러스트가 말한다 / 선후·근거: crust_01 이전의 과거 조력 회고이며 성립 시점을 특정할 수 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "crust_01",
+          "line_start": 121,
+          "line_end": 124,
+          "quote": "크러스트: 애초에 여기는 비옥한 땅이었고, 여러 열매랑 작물들이 많이 자란 상태였죠.\n브래디: 사람의 손을 타지 않고도, 이만큼이나 자랐다는 거니까.\n브래디: 괜히 이런저런 시도하지 않고, 이 환경을 최대한 지키려고 했지.\n크러스트: 보타닉 가든 분들이 많은 도움을 주셨어요, 헤헤."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__024",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엘리시온",
+          "name": "엘리시온",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "delta_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 열람한 델타의 프로파일에 제조사가 엘리시온으로 기록되어 있다 / 선후·근거: delta_01의 프로파일 지문으로 확인되는 제조 관계다",
+      "supporting_evidence": [
+        {
+          "scene_id": "delta_01",
+          "line_start": 89,
+          "line_end": 90,
+          "quote": "혹시나 하는 생각에,  델타의 프로파일을 열람해 보았다.\n··· ···이름, 델타. 제조사, 엘리시온.  소속 스쿼드, 스카우팅."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__025",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엘리시온",
+          "name": "엘리시온",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_delta_001__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메신저 자기소개에서 델타가 자신의 제조사가 엘리시온이라고 밝힌다 / 선후·근거: blabla_delta_001에서 델타가 대사로 진술하며 delta_01과는 다른 이야기라 선후 근거가 없다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_delta_001",
+          "line_start": 36,
+          "line_end": 41,
+          "quote": "  [MSG SENDER=\"델타\"]\n    스카우팅 스쿼드의 델타입니다\n  [MSG_END]\n  [MSG SENDER=\"델타\"]\n    제조사는 엘리시온이며 전투시 주된 역할은\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__026",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_로잘린",
+          "name": "로잘린",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_실리아",
+          "name": "실리아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_실리아",
+          "name": "실리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "signal_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: TV 드라마 속 인물인 실리아가 연애 고민을 하는 로잘린을 친구라고 부르며 청신호인지 판단하고 고백하라고 조언한다 / 선후·근거: signal_01에서 드라마 속 실리아의 발화로 처음 확인되는 친구 관계다",
+      "supporting_evidence": [
+        {
+          "scene_id": "signal_01",
+          "line_start": 179,
+          "line_end": 185,
+          "quote": "TV로 시선을 돌렸다.\n로잘린: 난 그 선배 없인 못 살겠단 말야!\n실리아: 얼씨구, 뭘 했다고 벌써 죽고 못 사시겠어.\n실리아: 저런 걸 친구라고··· 어휴.\n실리아: 그래, 네 마음대로 해라. 고백해. 해버려.\n로잘린: 미안해. 막무가내여서···.\n실리아: 근데, 일단 청신호인지 아닌지는 판단하고 해."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__027",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_로잘린",
+          "name": "로잘린",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_실리아",
+          "name": "실리아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_로잘린",
+          "name": "로잘린",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__162__026"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "signal_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 드라마 속 로잘린이 올란도 앞에서 실리아를 자신의 친구라고 부른다 / 선후·근거: 같은 이야기에서 이어 시청하는 드라마 다음 전개(signal_04)에서 앞 기록 D1__162__026에 이어 로잘린도 친구 관계를 확인한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "signal_04",
+          "line_start": 20,
+          "line_end": 29,
+          "quote": "올란도: [아니. 내가 좋아하는 건 실리아야.]\n로잘린: [시, 실리아? 제 친구 실리아요?]\n올란도: [미안. 처음엔 분명히 널 좋아하는 것 같았지만 아니었어.]\n올란도: [난 네 오퍼레이팅이 점점 집착처럼 느껴져서··· 더는 좋아할 수 없을 거 같다.]\n로잘린: [말도 안 돼! 그렇다고 갑자기 내 친구를 좋아한다고요?]\n로잘린: [이 바람둥이!]\n시그널: 흐에에! 말도 안 돼! 분명히 청신호였는데!\n시그널: 여주가 싫어져서 갑자기 친구를 좋아한다고?\n시그널: 니케도 아니고 친구?\n시그널: 흐에에··· 드라마 보면서 대리만족하려고 했는데. 전개가 망했어!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__028",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_로잘린",
+          "name": "로잘린",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_올란도",
+          "name": "올란도",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_로잘린",
+          "name": "로잘린",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "signal_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 드라마 속 로잘린이 선배인 올란도를 좋아한다고 고백하며 전장에서뿐만 아니라 일상도 오퍼레이팅하게 해 달라고 요청한다 / 선후·근거: signal_04 드라마 장면에서 먼저 나오는 고백과 요청이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "signal_04",
+          "line_start": 15,
+          "line_end": 17,
+          "quote": "로잘린: [선배. 좋아해요.]\n로잘린: [선배 주위에 아무리 많은 니케가 있어도 괜찮아요. 그래도 선배가 좋아요!]\n로잘린: [전장에서뿐만 아니라 선배의 일상도 오퍼레이팅 할 수 있게 해주시면 안 될까요?]"
+        },
+        {
+          "scene_id": "signal_04",
+          "line_start": 29,
+          "line_end": 29,
+          "quote": "시그널: 흐에에··· 드라마 보면서 대리만족하려고 했는데. 전개가 망했어!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__029",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_올란도",
+          "name": "올란도",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_로잘린",
+          "name": "로잘린",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_올란도",
+          "name": "올란도",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__162__028"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "signal_04__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 드라마 속 올란도가 자신이 좋아하는 사람은 실리아라며 처음엔 로잘린을 좋아하는 것 같았지만 아니었고 오퍼레이팅이 점점 집착처럼 느껴져 더는 좋아할 수 없다고 거절한다 / 선후·근거: 같은 장면에서 앞 기록 D1__162__028의 요청 직후 이어지는 거절이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "signal_04",
+          "line_start": 18,
+          "line_end": 23,
+          "quote": "올란도: [···미안. 나 사실 좋아하는 사람이 있어.]\n로잘린: [아··· 역시 그 니케를···!]\n올란도: [아니. 내가 좋아하는 건 실리아야.]\n로잘린: [시, 실리아? 제 친구 실리아요?]\n올란도: [미안. 처음엔 분명히 널 좋아하는 것 같았지만 아니었어.]\n올란도: [난 네 오퍼레이팅이 점점 집착처럼 느껴져서··· 더는 좋아할 수 없을 거 같다.]"
+        },
+        {
+          "scene_id": "signal_04",
+          "line_start": 29,
+          "line_end": 29,
+          "quote": "시그널: 흐에에··· 드라마 보면서 대리만족하려고 했는데. 전개가 망했어!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__030",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_로잘린",
+          "name": "로잘린",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_올란도",
+          "name": "올란도",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_로잘린",
+          "name": "로잘린",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__162__028"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "signal_04__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 드라마 속 로잘린이 갑자기 자기 친구 실리아를 좋아한다니 말도 안 된다며 올란도를 바람둥이라고 비난한다 / 선후·근거: 같은 장면에서 앞 기록 D1__162__028 직후 올란도의 거절 말을 듣고 비난으로 태도가 바뀐다",
+      "supporting_evidence": [
+        {
+          "scene_id": "signal_04",
+          "line_start": 20,
+          "line_end": 29,
+          "quote": "올란도: [아니. 내가 좋아하는 건 실리아야.]\n로잘린: [시, 실리아? 제 친구 실리아요?]\n올란도: [미안. 처음엔 분명히 널 좋아하는 것 같았지만 아니었어.]\n올란도: [난 네 오퍼레이팅이 점점 집착처럼 느껴져서··· 더는 좋아할 수 없을 거 같다.]\n로잘린: [말도 안 돼! 그렇다고 갑자기 내 친구를 좋아한다고요?]\n로잘린: [이 바람둥이!]\n시그널: 흐에에! 말도 안 돼! 분명히 청신호였는데!\n시그널: 여주가 싫어져서 갑자기 친구를 좋아한다고?\n시그널: 니케도 아니고 친구?\n시그널: 흐에에··· 드라마 보면서 대리만족하려고 했는데. 전개가 망했어!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__031",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "poli_00__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 잉그리드 사장님이 무심하고 시크하게 자신의 머리를 툭툭 만져 준다고 폴리가 말한다 / 선후·근거: poli_00에서 폴리가 밝힌 잉그리드의 평소 태도 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "poli_00",
+          "line_start": 90,
+          "line_end": 96,
+          "quote": "폴리: 사장님 손길과는 또 다른 매력이에여~\n[CHOICE_START]\n  [OPTION TEXT=\"사장님? 잉그리드도 쓰다듬어줘?\"]\n  [OPTION_END]\n[CHOICE_END]\n폴리: 넹! 막 지휘관처럼 쓰담쓰담은 아니지만.\n폴리: 무심 시크하게 툭툭 만져 주세여~"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__032",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "poli_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리가 잉그리드를 엄격하지만 좋은 분이라 여기며 새 몸을 만들어 준 회사의 사장님이어서인지 이상하게 지켜드리고 싶다고 말한다 / 선후·근거: poli_01에서 처음 드러나는 폴리의 호감과 보호 의지다",
+      "supporting_evidence": [
+        {
+          "scene_id": "poli_01",
+          "line_start": 210,
+          "line_end": 218,
+          "quote": "폴리: 엄격하시긴 해도 좋은 분이니까영.\n폴리: 그리고···.\n폴리: 이상하게 사장님은 지켜드리고 싶더라고여.\n[CHOICE_START]\n  [OPTION TEXT=\"왜?\"]\n  [OPTION_END]\n[CHOICE_END]\n폴리: 음··· 어째서인지는 모르겠어여.\n폴리: 아마 새 몸을 만들어준 회사의 사장님이어서 아닐까여?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__033",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__162__032"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "poli_02__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 잉그리드를 가장 인간다움을 추구하는 멋진 분으로 존경해 왔으나, 키메라 의혹과 사건 연관 가능성 때문에 자신의 신뢰가 인간 폴리가 아닌 강아지 폴리로부터 시작된 건 아닌지 두려워하며 흔들린다 / 선후·근거: 같은 이야기의 poli_01에서 온전히 호의를 보이던 상태가 poli_02에서 의혹으로 동요한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "poli_02",
+          "line_start": 107,
+          "line_end": 120,
+          "quote": "폴리: 저 사장님을 꽤 존경하고 있었거든여.\n폴리: 3대 기업 사장님들 중에 가장 인간다움을 추구하는···.\n폴리: 멋진 분이라고 생각했어여.\n[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]\n폴리: 그런데 제가 키메라일지도 모르고.\n폴리: 사장님이 이 사건에 연관되어 있을지도 모른다고 생각하니까.\n폴리: 그분에 대한 이 신뢰가.\n폴리: 인간 폴리가 아닌 강아지 폴리로부터 시작된 건 아닌지.\n폴리: 무서워지더라고여.\n폴리: 그래서 모든 게 사장님이 범인이라고 말하는데도.\n폴리: 진실을 외면하고 도망치고 싶었는지도 몰라여."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__034",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "poli_02__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 형사 폴리의 이름을 걸고 진짜 범인을 반드시 찾아내겠다는 폴리에게 잉그리드가 믿겠다고 말한다 / 선후·근거: poli_02에서 잉그리드가 직접 밝히는 폴리에 대한 신뢰다",
+      "supporting_evidence": [
+        {
+          "scene_id": "poli_02",
+          "line_start": 205,
+          "line_end": 208,
+          "quote": "폴리: 형사 폴리의 이름을 걸고 반드시 찾아내겠습니당.\n폴리: 진짜 범인을!\n잉그리드: ···그래.\n잉그리드: 믿겠다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__035",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미란다",
+          "name": "미란다",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "poli_03__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 과거 잉그리드 사장의 강아지 수색 의뢰를 맡았던 담당 형사가 폴리였다고 미란다가 밝힌다 / 선후·근거: poli_03 이전의 과거 수색 의뢰 담당 사실이며 성립 장면이 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "poli_03",
+          "line_start": 155,
+          "line_end": 163,
+          "quote": "  [MSG SENDER=\"폴리\"]\n    그래서 사장님의 강아지 수색 의뢰 담당자 누군가여!\n  [MSG_END]\n  [MSG SENDER=\"미란다\"]\n    담당 형사는!\n  [MSG_END]\n  [MSG SENDER=\"미란다\"]\n    폴리였습니다!\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__036",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "poli_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 테러가 있던 날 폴리가 잉그리드를 구해 주었다고 잉그리드가 밝힌다 / 선후·근거: poli_04 이전 테러 당일의 과거 구명 사실이며 성립 시점 장면이 따로 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "poli_04",
+          "line_start": 55,
+          "line_end": 58,
+          "quote": "잉그리드: 그래.\n잉그리드: 네가 왜 빠르게 니케가 되었을까.\n잉그리드: 이유는 간단하다.\n잉그리드: 테러가 있던 날. 네가 날 구했기 때문이다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__037",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "poli_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 테러가 있던 날 자신을 구한 폴리가 원한다면 니케로 살게 해 주겠다고 하여 빠르게 니케가 되게 해 주었다고 잉그리드가 밝힌다 / 선후·근거: poli_04 이전의 과거 사건 진술이며 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "poli_04",
+          "line_start": 55,
+          "line_end": 58,
+          "quote": "잉그리드: 그래.\n잉그리드: 네가 왜 빠르게 니케가 되었을까.\n잉그리드: 이유는 간단하다.\n잉그리드: 테러가 있던 날. 네가 날 구했기 때문이다."
+        },
+        {
+          "scene_id": "poli_04",
+          "line_start": 67,
+          "line_end": 69,
+          "quote": "잉그리드: 네가 원한다면 니케로 살게 해주겠다.\n잉그리드: 선택해라.\n잉그리드: 니케가 되어서라도 다시 살기 원하나?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__038",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__162__034"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "poli_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 잉그리드가 테러 당일 진상을 밝히며 폴리 덕분에 강아지 폴리에게 죽지 않을 수 있었다고 목숨을 지켜줘서 고맙다고 감사를 표한다 / 선후·근거: 같은 이야기의 poli_02 신뢰 표명에 이어 poli_04에서 현재의 감사를 전한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "poli_04",
+          "line_start": 55,
+          "line_end": 58,
+          "quote": "잉그리드: 그래.\n잉그리드: 네가 왜 빠르게 니케가 되었을까.\n잉그리드: 이유는 간단하다.\n잉그리드: 테러가 있던 날. 네가 날 구했기 때문이다."
+        },
+        {
+          "scene_id": "poli_04",
+          "line_start": 75,
+          "line_end": 77,
+          "quote": "잉그리드: 나야말로 네 덕분에 폴리에게 죽지 않을 수 있었다.\n잉그리드: 그 애가 주인을 죽이는 불명예를 얻지 않게 해주고.\n잉그리드: 이 목숨을 지켜줘서 고맙다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__039",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__162__033"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "poli_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 진상을 들은 폴리가 살려주셔서 감사하고 사장님 손에 다시 태어나 영광이었다며 앞으로도 강아지 폴리의 몫까지 꼭 지켜드리겠다고 다짐한다 / 선후·근거: poli_02의 의혹과 두려움이 poli_04에서 해소되어 확고한 감사와 수호 다짐으로 바뀐다",
+      "supporting_evidence": [
+        {
+          "scene_id": "poli_04",
+          "line_start": 73,
+          "line_end": 74,
+          "quote": "폴리: 살려주셔서 감사해여. 사장님.\n폴리: 덕분에 사건을 마무리할 수 있었어여."
+        },
+        {
+          "scene_id": "poli_04",
+          "line_start": 78,
+          "line_end": 81,
+          "quote": "폴리: 으으··· 계속 고맙다는 이야기를 들으니까 쑥스럽네여!\n폴리: 저 있죠, 사장님 손에 다시 태어날 수 있어서 영광이라고 생각했어여!\n폴리: 앞으로도.\n폴리: 폴리의 몫까지 꼭 지켜드릴게여!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__040",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_아크_익스프레스",
+          "name": "아크 익스프레스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "brid_00__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아크 익스프레스에서는 장거리 운행 후 쉬라고 하는데 브리드가 다음 운행을 준비한다며 쉬지 않고 일한다고 솔린이 말한다 / 선후·근거: brid_00에서 솔린이 말한 소속 근무 진술이며 다른 이야기와 선후 근거가 없다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_00",
+          "line_start": 24,
+          "line_end": 25,
+          "quote": "솔린: 아크 익스프레스에서는 원래, 장거리 운행하고 난 후에는 꼭 쉬라고 하는데.\n솔린: 브리드가 그런 때에도 다음 운행을 준비해야 한다면서 안 쉬는 거란 말야!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__041",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_아크_익스프레스",
+          "name": "아크 익스프레스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_brid_001__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 메신저 자기소개에서 자신을 아크 익스프레스 소속 기관사라고 밝힌다 / 선후·근거: blabla_brid_001에서 브리드 본인이 밝힌 소속 진술이며 brid_00과 선후 근거가 없다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_brid_001",
+          "line_start": 9,
+          "line_end": 17,
+          "quote": "  [MSG SENDER=\"브리드\"]\n    아크 익스프레스 소속 기관사이자\n  [MSG_END]\n  [MSG SENDER=\"브리드\"]\n    인피니티 레일 소속 니케인\n  [MSG_END]\n  [MSG SENDER=\"브리드\"]\n    브리드라고 합니다\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__042",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_아크_익스프레스",
+          "name": "아크 익스프레스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "brid_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아크 익스프레스에서는 장거리 운행 후 꼭 쉬라고 하여 자신은 쉬라고 할 때 쉬는 것뿐이라며 소속 근무 중임을 솔린이 말한다 / 선후·근거: brid_00은 솔린 개인 에피소드와 다른 이야기라 선후 근거가 없으므로 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_00",
+          "line_start": 22,
+          "line_end": 25,
+          "quote": "솔린: 그런 적 없거든!\n솔린: 그, 그냥··· 쉬라고 할 때 쉬는 거뿐이야!\n솔린: 아크 익스프레스에서는 원래, 장거리 운행하고 난 후에는 꼭 쉬라고 하는데.\n솔린: 브리드가 그런 때에도 다음 운행을 준비해야 한다면서 안 쉬는 거란 말야!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__043",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_아크_익스프레스",
+          "name": "아크 익스프레스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "soline_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 소속처인 아크 익스프레스에서 계속 아무 연락도 오지 않아 처음엔 휴가 같아 좋았지만 기분이 이상해졌다고 솔린이 말한다 / 선후·근거: soline_01에서 확인되는 업무 연락 두절 상태다",
+      "supporting_evidence": [
+        {
+          "scene_id": "soline_01",
+          "line_start": 40,
+          "line_end": 42,
+          "quote": "솔린: 아크 익스프레스에서 연락이 안 와!\n솔린: 처음엔 그냥 마냥 휴가 같아서 좋았는데.\n솔린: 계속 아무 연락도 안 오니까 기분이 이상해져서···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__044",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_아크_익스프레스",
+          "name": "아크 익스프레스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__162__043"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "soline_04__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아크 익스프레스에서 이제 일해도 된다는 연락이 왔다고 솔린이 말한다 / 선후·근거: 같은 이야기의 soline_01 연락 두절 상태에서 soline_04의 업무 재개 허락 연락을 받은 상태로 바뀐다",
+      "supporting_evidence": [
+        {
+          "scene_id": "soline_04",
+          "line_start": 114,
+          "line_end": 116,
+          "quote": "솔린: 연락··· 왔어.\n솔린: 아크 익스프레스에서 연락 왔어!\n솔린: 나 이제 일해도 된대!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__045",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_동생",
+          "name": "동생",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "dream_or_hypothetical",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "diesel_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관의 꿈속에서 디젤이 노래가 최악이라는 아이의 말에 자신의 동생도 그러곤 했다며 동생이 있었음을 말한다 / 선후·근거: diesel_00의 꿈 장면 속 과거 언급이므로 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "diesel_00",
+          "line_start": 47,
+          "line_end": 47,
+          "quote": "잠이 들었다."
+        },
+        {
+          "scene_id": "diesel_00",
+          "line_start": 58,
+          "line_end": 59,
+          "quote": "어린 아이: 으으 그만···! 누나 노래 진짜 최악이야!\n디젤: 어머, 제 동생도 그러던데. 제가 그 정도로 못 부르나요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__046",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_동생",
+          "name": "동생",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "diesel_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아주 예전에 동생이 있었으나 AFX 테러 때 함께 열차에 타고 있다가 동생이 하늘로 가버렸다고 디젤이 밝힌다 / 선후·근거: diesel_02 이전의 과거 가족 및 사별 회고이며 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "diesel_02",
+          "line_start": 70,
+          "line_end": 77,
+          "quote": "디젤: 아주 예전에, 동생이 있었기도 했고요.\n[CHOICE_START]\n  [OPTION TEXT=\"예전에?\"]\n  [OPTION_END]\n[CHOICE_END]\n디젤: 네. 하늘로 가버렸어요.\n디젤: 저 혼자 이곳에 두고.\n디젤: 저랑 동생이랑 AFX 테러 때 열차에 타고 있었거든요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__047",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_동생",
+          "name": "동생",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "diesel_03__rln_001",
+        "diesel_wintersweets_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 생전 사탕을 좋아하던 동생을 위해 직접 사탕을 만들어 본 뒤 동생이 화를 내자 자주 사서 먹기로 했고, 자장가를 들려줄 때 칭얼거리는 동생을 재우려 동생이 좋아할 만한 것을 전부 해 주며 아꼈다고 디젤이 회상한다 / 선후·근거: 두 장면 모두 생전 동생을 챙겼던 과거 회고로 되풀이되며 성립 시점을 특정할 수 없어 독립 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "diesel_03",
+          "line_start": 129,
+          "line_end": 131,
+          "quote": "디젤: 아, 동생이 하도 좋아해서 직접 만들어 본 적은 있는데.\n디젤: 세상에, 한 번 먹어보더니 다시는 만들지 말라면서 화를 내는 거 있죠!\n디젤: 그래서 그다음부터는 그냥 자주자주 사서 먹기로 했답니다."
+        },
+        {
+          "scene_id": "diesel_wintersweets_04",
+          "line_start": 9,
+          "line_end": 14,
+          "quote": "디젤: 동생이 있었을 때.\n디젤: 동생이 저랑 자는 걸 좋아했었어요.\n디젤: ··· ···.\n디젤: 자장가를 들려줄 때마다 항상 칭얼거려서,\n디젤: 이것저것 동생이 좋아할 만한 건 전부 다 해봤죠.\n디젤: 그러다 어느 순간부터 푹 잠들었던 기억이 있어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__048",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_동생",
+          "name": "동생",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "diesel_wintersweets_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 동생이 있었을 때 동생이 디젤과 함께 자는 것을 좋아했다고 디젤이 회상한다 / 선후·근거: diesel_wintersweets_04 이전 생전의 과거 애정 회고이며 시점을 특정할 수 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "diesel_wintersweets_04",
+          "line_start": 9,
+          "line_end": 10,
+          "quote": "디젤: 동생이 있었을 때.\n디젤: 동생이 저랑 자는 걸 좋아했었어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__049",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_얀",
+          "name": "얀",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_센티",
+          "name": "센티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_얀",
+          "name": "얀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "centi_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 얀이 센티는 이런 일을 한두 번 해본 게 아닐 것이라며 매장 재시공을 믿고 맡겨도 되겠느냐고 신뢰를 표하며 의뢰를 제안한다 / 선후·근거: centi_01 공사 현장에서 얀이 먼저 밝힌 신뢰와 제안이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "centi_01",
+          "line_start": 89,
+          "line_end": 91,
+          "quote": "얀: 그냥 기존에 있던 걸 참고하되, 아니다 싶은 건 임의로 처리하는 편이 빠를 기다.\n얀: 그래도 센티는 이런 일 한두 번 해본 기 아닐 테니까.\n얀: 믿고 맡겨도 되겠제?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__050",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_센티",
+          "name": "센티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_얀",
+          "name": "얀",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__162__049"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "centi_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 얀의 시공 의뢰 제안에 센티가 물론이라며 수락하고 실제로 인테리어 공사를 진행한다 / 선후·근거: 앞 기록의 제안 직후 센티의 수락과 공사 진행 지문으로 의뢰·시공 협력이 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "centi_01",
+          "line_start": 91,
+          "line_end": 93,
+          "quote": "얀: 믿고 맡겨도 되겠제?\n센티: 넵! 물론임다!\n얀: 대답이 시원시원해서 좋네."
+        },
+        {
+          "scene_id": "centi_01",
+          "line_start": 108,
+          "line_end": 111,
+          "quote": "···얼마 후, 인테리어 공사가 한창인 현장.\n탕! 탕! 탕!\n위이이이이잉---!!\n센티: 반장님! 이제 자재를 선택해야 하는데 말임다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__051",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_센티",
+          "name": "센티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_얀",
+          "name": "얀",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_센티",
+          "name": "센티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "centi_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 말씀은 저렇게 하셔도 공사 대금을 칼같이 입금해 준 얀은 아주 좋은 사람이라고 센티가 호평한다 / 선후·근거: centi_02에서 센티가 얀에 대해 밝히는 현재 평가다",
+      "supporting_evidence": [
+        {
+          "scene_id": "centi_02",
+          "line_start": 52,
+          "line_end": 57,
+          "quote": "센티: ···말씀은 저렇게 하셔도, 얀은 아주 좋은 사람임다!\n[CHOICE_START]\n  [OPTION TEXT=\"왜 그렇게 생각해?\"]\n  [OPTION_END]\n[CHOICE_END]\n센티: 공사 대금을 칼 같이 입금해 줬기 때문임다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__052",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "liter_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 리타가 아니스를 어지럽히는 원흉이라 지목하며 밀착 마크해 전초기지를 청정 구역으로 만들겠다고 선언한다 / 선후·근거: liter_01에서 리타가 먼저 선언한 감시·대립 의지다",
+      "supporting_evidence": [
+        {
+          "scene_id": "liter_01",
+          "line_start": 120,
+          "line_end": 123,
+          "quote": "아니스: 그래서, 내가 원흉이라는 얘기야?\n리타: 당연한 말이니라!\n리타: 그러니 난 네놈을 밀착마크해서!\n리타: 이 전초기지를 청정 구역으로 만들고 말 것이다!!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__053",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__162__052"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "liter_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 리타의 밀착 마크 선언에 아니스가 누가 이기나 해보자며 맞서고 리타도 응수해 두 사람의 대립 구도가 성립한다 / 선후·근거: 앞 기록의 일방 선언 직후 아니스의 응수로 쌍방 대결 상태가 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "liter_01",
+          "line_start": 122,
+          "line_end": 133,
+          "quote": "리타: 그러니 난 네놈을 밀착마크해서!\n리타: 이 전초기지를 청정 구역으로 만들고 말 것이다!!\n아니스: ··· ···.\n아니스: 좋아.\n아니스: 누가 이기나 해보자고.\n아니스: 밀착 마크든 뭐든 맘대로 해봐.\n아니스: 내가 1, 2년 어지럽히고 다닌 줄 알아? 넌 날 못 막아.\n리타: 하하. 건방진 녀석이로고.\n리타: 네놈과는 살아온 인생의 길이가 다르다.\n리타: 수십 년 동안 쌓인 관록이라는 것을, 내 네놈에게 알려주겠다.\n아니스: 재밌겠네.\n리타: 암, 재밌고 말고."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__054",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "liter_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 리타와 아니스 중 누구도 잘못하지 않았고 둘의 관점이 너무 다른 것이 싸움의 원인이므로 서로의 관점을 이해하면 해소될 것 같다고 라피가 평가한다 / 선후·근거: liter_03에서 제3자인 라피가 밝힌 갈등 진단이므로 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "liter_03",
+          "line_start": 12,
+          "line_end": 14,
+          "quote": "라피: 저는 리타와 아니스 그 누구도 잘못하지 않았다고 생각합니다.\n라피: 둘의 관점이 너무 다른 것이 싸움의 원인이라 봅니다.\n라피: 그러니 서로의 관점을 이해하게 되면 해소될 것 같습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__055",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "liter_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 리타가 아니스가 좋은 녀석이라는 것을 잘 알기에 아니스의 죽음이 완성되기를 바란다고 진심을 밝힌다 / 선후·근거: liter_04에서 리타가 아니스에 대해 갖고 있던 호의를 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "liter_04",
+          "line_start": 89,
+          "line_end": 90,
+          "quote": "리타: ···나는 잘 안다. 아니스 네놈이 좋은 녀석이라는 것을.\n리타: 그렇기에, 난 네놈의 죽음이 완성되길 바란다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__056",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__162__053"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "liter_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 리타의 진심 어린 말과 청소 제안 뒤에 아니스가 리타와 함께 전초기지 곳곳을 청소한다 / 선후·근거: 같은 이야기의 앞 기록 D1__162__053 대립 구도가 liter_04의 공동 청소 실행으로 전환된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "liter_04",
+          "line_start": 89,
+          "line_end": 95,
+          "quote": "리타: ···나는 잘 안다. 아니스 네놈이 좋은 녀석이라는 것을.\n리타: 그렇기에, 난 네놈의 죽음이 완성되길 바란다.\n아니스: ··· ···.\n아니스는 천천히 몸을 일으켰다.\n아니스: 당장은, 힘들 거야.\n리타: 그래. 그러면 되었다.\n리타: 그럼 청소하자꾸나."
+        },
+        {
+          "scene_id": "liter_04",
+          "line_start": 113,
+          "line_end": 114,
+          "quote": "4시간 후.\n아니스는 리타와 함께 전초기지 곳곳을 청소했다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__057",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_베스티",
+          "name": "베스티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "vesti_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네온이 작전에서 본 베스티의 화력이 단연 최고였다며 선생님이라 부르고 한 수 가르쳐 달라고 요청한다 / 선후·근거: vesti_01에서 네온이 처음 건네는 경탄과 가르침 요청이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "vesti_01",
+          "line_start": 88,
+          "line_end": 91,
+          "quote": "네온: 엇, 당신은···!\n네온: 스승님. 재야의 고수를 데려 오셨군요.\n네온: 작전에서는 잘 봤습니다. 선생님의 화력, 단연 최고던걸요.\n네온: 괜찮으시다면, 저한테도 한 수 가르쳐 주실래요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__058",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_베스티",
+          "name": "베스티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__162__057"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "vesti_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 한 수 가르쳐 달라는 네온의 요청에 베스티가 뭐든 물어봐도 좋다며 수락하고 네온이 질문을 시작해 질의응답이 성립한다 / 선후·근거: 앞 기록의 요청 직후 베스티의 수락과 질문 개시로 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "vesti_01",
+          "line_start": 91,
+          "line_end": 94,
+          "quote": "네온: 괜찮으시다면, 저한테도 한 수 가르쳐 주실래요?\n베스티: 무, 물론이지! 뭐든 물어봐도 좋아.\n네온: 네. 그렇다면 곧바로.\n네온: 선생님께서 처음으로 화력의 궁극 오의를 깨지게 된 계기는 무엇이었나요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__059",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_베스티",
+          "name": "베스티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__162__057"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "vesti_01__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 베스티의 답을 들은 네온이 회의감과 상대적 박탈감을 느껴 더는 못 견디겠다며 자신은 여기까지인가 보다고 말한다 / 선후·근거: 같은 장면에서 가르침을 청하던 태도가 상대적 박탈감과 질문 포기로 바뀐다",
+      "supporting_evidence": [
+        {
+          "scene_id": "vesti_01",
+          "line_start": 131,
+          "line_end": 136,
+          "quote": "네온: 네. 힘낼게요. 그럼 다음 질문은···.\n네온: 어··· ··· 그러니까 다음 질문은···.\n네온: ··· ···스승님. 아무래도 전 여기까지인가 봐요.\n네온: 갑자기 무념무상의 경지가···.\n네온: 아니, 회의감이···. 아니, 상대적 박탈감이···.\n네온: 죄송합니다. 아무튼 더는 못 견디겠어요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__060",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_베스티",
+          "name": "베스티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__162__058"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "vesti_01__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네온이 더는 못 견디겠다며 여기까지라고 선언해 두 사람의 질의응답이 중단된다 / 선후·근거: 같은 장면에서 수락으로 시작된 문답이 네온의 중단 선언으로 끝난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "vesti_01",
+          "line_start": 131,
+          "line_end": 138,
+          "quote": "네온: 네. 힘낼게요. 그럼 다음 질문은···.\n네온: 어··· ··· 그러니까 다음 질문은···.\n네온: ··· ···스승님. 아무래도 전 여기까지인가 봐요.\n네온: 갑자기 무념무상의 경지가···.\n네온: 아니, 회의감이···. 아니, 상대적 박탈감이···.\n네온: 죄송합니다. 아무튼 더는 못 견디겠어요!\n베스티: 지, 지휘관님···.\n베스티: 혹시 나 또 뭔가 잘못했어?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__061",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_베스티",
+          "name": "베스티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_베스티",
+          "name": "베스티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "vesti_01__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 처음 니케가 되고 무기를 받아 한 발 쏜 자리에서 잉그리드 사장님이 베스티를 SSR급이라고 판정했다고 베스티가 말한다 / 선후·근거: vesti_01 이전 과거의 등급 평가 회고이며 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "vesti_01",
+          "line_start": 97,
+          "line_end": 99,
+          "quote": "베스티: 그냥 적성이 높아서··· 처음부터 이랬거든.\n네온: 처음부터요?\n베스티: 응. 처음 니케가 되고, 무기를 받아서, 한 발 쏘고 나니 그 자리에서 잉그리드 사장님이 SSR급이라고···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__062",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_베스티",
+          "name": "베스티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_베스티",
+          "name": "베스티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_absolut_006__rln_001",
+        "blabla_absolut_006__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 조금 전 잉그리드 사장님을 만나러 갔다가 눈을 감고 가만히 앉아 한숨을 쉬는 모습을 처음 보고 걱정된다고 베스티가 말한다 / 선후·근거: blabla_absolut_006의 한 대화에서 목격 경위와 그로 인한 걱정을 함께 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_absolut_006",
+          "line_start": 57,
+          "line_end": 68,
+          "quote": "  [MSG SENDER=\"베스티\"]\n    조금 전에 잉그리드 사장님을\n  [MSG_END]\n  [MSG SENDER=\"베스티\"]\n    만나러 갓엇는데\n  [MSG_END]\n  [MSG SENDER=\"베스티\"]\n    사장님이 눈을 감고는 가만히 앉아서\n  [MSG_END]\n  [MSG SENDER=\"베스티\"]\n    한숨을 쉬고 잇는 거야 ㅜ\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_absolut_006",
+          "line_start": 81,
+          "line_end": 86,
+          "quote": "  [MSG SENDER=\"베스티\"]\n    처음 보는 모습이라\n  [MSG_END]\n  [MSG SENDER=\"베스티\"]\n    걱정되는 거 있지···\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__063",
+      "unit_id": "U016",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_은화",
+          "name": "은화",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_사관학교",
+          "name": "사관학교",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_은화",
+          "name": "은화",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "eunhwa_02__rln_004",
+        "eunhwa_tactical_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 인간 지휘관이 되기 전 지상 탈환의 꿈을 이루려 사관학교 부속 도서관에서 밤을 새우며 다녔고 사관학교를 수석 졸업했다고 은화가 밝힌다 / 선후·근거: 두 장면 모두 과거 사관학교 재학·졸업 이력을 되풀이 회고하며 성립 시점 장면이 없어 독립 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "eunhwa_02",
+          "line_start": 148,
+          "line_end": 160,
+          "quote": "은화: 아. 사실 내가 네 오랜 선배라.\n[CHOICE_START]\n  [OPTION TEXT=\"사관학교··· 졸업생?\"]\n  [OPTION_END]\n  [OPTION TEXT=\"사관학교··· 선배님?\"]\n  [OPTION_END]\n[CHOICE_END]\n은화: 그래.\n은화: 지금은 이렇게 너희들 뒤치다꺼리나 하고 있지만.\n은화: 나한테도 한때는 실력을 갈고 닦아서,\n은화: 지상 탈환에 한 몫 해보겠다는 꿈이 있었거든.\n은화: ···지금은 고이 접어서 관짝에 쳐넣었지만.\n은화: 그걸 어떻게든 이뤄 보겠다고, 사관학교 부속 도서관에서 며칠 밤을 새기도 하고."
+        },
+        {
+          "scene_id": "eunhwa_tactical_02",
+          "line_start": 103,
+          "line_end": 106,
+          "quote": "은화: 사관학교를 수석 졸업하고,\n은화: 수많은 작전을 성공적으로 이끌었던 기대주였지만,\n은화: 휘하 니케들의 명령 불복종으로 인해 랩쳐에게 허무하게 개죽음을 당한,\n은화: [인간 지휘관]이었던 내가 죽은 곳."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__064",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_주인_할머니",
+          "name": "주인 할머니",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_주인_할머니",
+          "name": "주인 할머니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "drake_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 과거 니케였던 자신의 딸을 드레이크가 몇 번이나 살려준 적이 있고, 딸이 다른 작전에서 죽은 이후 자신을 위로하러 오는 건지 잊을 만하면 찾아와 음식을 먹고 간다고 주인 할머니가 말한다 / 선후·근거: drake_01에서 주인 할머니가 현재까지 이어지는 드레이크의 방문을 설명한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "drake_01",
+          "line_start": 161,
+          "line_end": 175,
+          "quote": "주인 할머니: ···드레이크는.\n주인 할머니: 제 딸을 몇 번이나 살려준 적이 있어요.\n[CHOICE_START]\n  [OPTION TEXT=\"딸을···?\"]\n  [OPTION_END]\n[CHOICE_END]\n주인 할머니: 니케였거든요.\n주인 할머니: 작전 중 드레이크한테 많이 도움받았다고 했어요.\n주인 할머니: 다른 작전에서 죽었지만.\n[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]\n주인 할머니: 그 이후에 이 늙은이를 위로하러 오는 건지.\n주인 할머니: 잊을만하면 찾아와서 음식을 먹고 가요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__065",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_주인_할머니",
+          "name": "주인 할머니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_주인_할머니",
+          "name": "주인 할머니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "drake_01__rln_003",
+        "drake_01__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 주인 할머니가 음식을 대접해 은혜를 갚을 수 있어 천만다행이라 여기며 드레이크는 좋은 아이니 잘 부탁한다고 호의를 표한다 / 선후·근거: drake_01에서 주인 할머니가 보은의 마음과 아끼는 태도를 함께 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "drake_01",
+          "line_start": 176,
+          "line_end": 177,
+          "quote": "주인 할머니: 보다시피 장사가 잘 안돼서 그럴듯한 건 대접하지 못하지만.\n주인 할머니: 이렇게라도 은혜를 갚을 수 있으니 천만다행이지 뭐예요."
+        },
+        {
+          "scene_id": "drake_01",
+          "line_start": 186,
+          "line_end": 187,
+          "quote": "주인 할머니: 드레이크를 잘 부탁해요.\n주인 할머니: 좋은 아이에요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__066",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__090#E1",
+          "name": "아웃로",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "crow_00__rln_002",
+        "crow_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 크로우가 자신이 방주의 모든 오물이 흘러드는 곳에서 태어난 아웃로 출신임을 거듭 인정한다 / 선후·근거: crow_00과 crow_01에서 같은 과거 출신 배경을 되풀이 말하며 성립 시점 장면이 없어 독립 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "crow_00",
+          "line_start": 26,
+          "line_end": 26,
+          "quote": "크로우: 아웃로 출신에, 전직 테러리스트 집단 리더로 추정되는 니케가."
+        },
+        {
+          "scene_id": "crow_01",
+          "line_start": 135,
+          "line_end": 135,
+          "quote": "  [OPTION TEXT=\"네가 이런 생각을 하는 건, 과거에 너 또한 아웃로였기 때문이냐?\"]"
+        },
+        {
+          "scene_id": "crow_01",
+          "line_start": 151,
+          "line_end": 154,
+          "quote": "크로우: 내 이야길 늘어놓는 건 썩 좋아하지 않지만, 굳이 답하자면···.\n크로우: 대답은 [YES]다.\n크로우: 나는 방주의 모든 오물이 흘러드는 곳에서 태어나서,\n크로우: 그 오물이 어떻게 가장 순수한 인간을 더럽히는지 지켜봐 왔어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__067",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_잭",
+          "name": "잭",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "crow_01__rln_004"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 폴리가 크로우의 전적으로 보아 크로우가 총기 난사범을 충동질해 범행을 유도했을 가능성이 아주 없지는 않다고 의심한다(crow_01 L213-L221). 1년쯤 전부터 주기적으로 접촉해 온 것 같다는 말(L201-L209)은 의심의 계기일 뿐 우호를 말하지 않는다. 유도 의혹의 방향은 크로우→잭이다 / 선후·근거: crow_01 이전의 과거 일에 대한 폴리의 의혹이고, crow_02 L56-L58에서 크로우가 그 아웃로를 잭이라 부르며 1년 전쯤 처음 찾아왔다고 해 대상이 잭으로 정해진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "crow_01",
+          "line_start": 201,
+          "line_end": 209,
+          "quote": "  [MSG SENDER=\"폴리\"]\n    사실 어제 저희가 총기 난사범 신병을 확보했는데\n  [MSG_END]\n  [MSG SENDER=\"폴리\"]\n    아무래도 이 사람\n  [MSG_END]\n  [MSG SENDER=\"폴리\"]\n    1년쯤 전부터 크로우랑 주기적으로 접촉해왔던 거 같거든용\n  [MSG_END]"
+        },
+        {
+          "scene_id": "crow_01",
+          "line_start": 213,
+          "line_end": 221,
+          "quote": "  [MSG SENDER=\"폴리\"]\n    지금까지 크로우의 전적으로 미뤄봤을때\n  [MSG_END]\n  [MSG SENDER=\"폴리\"]\n    크로우가 이 사람을 충동질해서 범행을 유도했을 가능성이\n  [MSG_END]\n  [MSG SENDER=\"폴리\"]\n    아주 없지는 않아서영\n  [MSG_END]"
+        },
+        {
+          "scene_id": "crow_02",
+          "line_start": 51,
+          "line_end": 58,
+          "quote": "크로우: ···그래서, 궁금한 게 나와 그 아웃로 사이의 대화라 했던가.\n[CHOICE_START]\n  [OPTION TEXT=\"맞아.\"]\n  [OPTION_END]\n[CHOICE_END]\n크로우: 그 아웃로, 이름이 아마··· 잭인가, 재키인가. 그 비슷했던 것 같은데.\n크로우: 편의상 잭이라고 부르지.\n크로우: 아무튼 잭이 처음 날 찾아온 건 1년 전쯤이었어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__068",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_중앙_정부",
+          "name": "중앙 정부",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__090#E1",
+          "name": "아웃로",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "crow_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아웃로에게만 시민권을 지급하지 않고 아우터 림에 몰아넣으며 인공 식량도 보급하지 않는 차별이 중앙 정부의 방침이라고 지휘관이 답한다 / 선후·근거: crow_01에서 지휘관이 밝힌 중앙 정부의 현행 방침이며 다른 이야기와 선후 근거가 없다",
+      "supporting_evidence": [
+        {
+          "scene_id": "crow_01",
+          "line_start": 65,
+          "line_end": 72,
+          "quote": "크로우: 그렇다면 왜 아웃로를 차별하지?\n크로우: 그들도 유전자상 너희들과 100% 동일한 인간인데.\n크로우: 왜 그들에게만 시민권을 지급하지 않고,\n크로우: 빛 한 줄기 안 드는 아우터 림에 몰아 넣고서는,\n크로우: 그 흔하디 흔한 인공 식량 하나 보급하지 않느냔 말이다.\n[CHOICE_START]\n  [OPTION TEXT=\"원튼 원치 않든, 그게 중앙 정부의 방침이니까.\"]\n  [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__069",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_중앙_정부",
+          "name": "중앙 정부",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__090#E1",
+          "name": "아웃로",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_바이퍼",
+          "name": "바이퍼",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_exotic_001__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 중앙 정부는 테러 집단 소속 아웃로들을 인간 취급도 하지 않아 구색만 적당히 갖추면 니케가 그들을 좀 갖고 놀아도 대충 넘겨줄 것이라고 바이퍼가 말한다 / 선후·근거: blabla_exotic_001에서 바이퍼가 밝힌 진술이며 crow_01과 선후 근거가 없다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_exotic_001",
+          "line_start": 113,
+          "line_end": 124,
+          "quote": "  [MSG SENDER=\"바이퍼\"]\n    상대가 테러 집단 소속 아웃로잖아~\n  [MSG_END]\n  [MSG SENDER=\"바이퍼\"]\n    중앙 정부는 얘네들 인간 취급도 안 해\n  [MSG_END]\n  [MSG SENDER=\"바이퍼\"]\n    구색만 적당히 갖추면 니케가 인간을 좀 갖고 놀아도\n  [MSG_END]\n  [MSG SENDER=\"바이퍼\"]\n    대충 넘겨줄걸? ㅎㅎ\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__070",
+      "unit_id": "U020",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_9s2ba2",
+          "name": "9s2ba2",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_9s2ba2",
+          "name": "9s2ba2",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "n102_02__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 9s2ba2가 자신이 N102(앤)의 실험을 맡은 담당 연구원이라고 밝힌다 / 선후·근거: n102_02에서 처음 밝히는 담당 연구원 재직 상태다",
+      "supporting_evidence": [
+        {
+          "scene_id": "n102_02",
+          "line_start": 110,
+          "line_end": 124,
+          "quote": "  [MSG SENDER=\"9s2ba2\"]\n    N102 담당 연구원\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    앤\n  [MSG_END]\n  [MSG SENDER=\"9s2ba2\"]\n    ??\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    앤이다\n  [MSG_END]\n  [MSG SENDER=\"9s2ba2\"]\n    그래그래 앤\n  [MSG_END]"
+        },
+        {
+          "scene_id": "n102_02",
+          "line_start": 128,
+          "line_end": 130,
+          "quote": "  [MSG SENDER=\"9s2ba2\"]\n    내 실험이 망가지거든\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__071",
+      "unit_id": "U020",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_9s2ba2",
+          "name": "9s2ba2",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앤",
+          "name": "앤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_9s2ba2",
+          "name": "9s2ba2",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__162__070"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "n102_04__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: NIMPH를 사용한 주기적 자동 기억 소거 프로젝트가 폐기되면서 오늘부로 일을 그만두어 실직자가 되었다며 앤의 수첩을 지휘관에게 넘긴다 / 선후·근거: 같은 이야기의 n102_02 담당 연구원 상태에서 n102_04의 프로젝트 폐기·실직으로 담당 관계가 끝난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "n102_04",
+          "line_start": 147,
+          "line_end": 158,
+          "quote": "  [MSG SENDER=\"9s2ba2\"]\n    방금 준 수첩\n  [MSG_END]\n  [MSG SENDER=\"9s2ba2\"]\n    그거 앤의 수첩이야\n  [MSG_END]\n  [MSG SENDER=\"9s2ba2\"]\n    앞으로는 네가 그걸 채워줘\n  [MSG_END]\n  [MSG SENDER=\"9s2ba2\"]\n    난 오늘부로 그만두게 됐으니까\n  [MSG_END]"
+        },
+        {
+          "scene_id": "n102_04",
+          "line_start": 162,
+          "line_end": 173,
+          "quote": "  [MSG SENDER=\"9s2ba2\"]\n    프로젝트는 폐기됐어\n  [MSG_END]\n  [MSG SENDER=\"9s2ba2\"]\n    NIMPH를 사용한 주기적인 자동 기억 소거는\n  [MSG_END]\n  [MSG SENDER=\"9s2ba2\"]\n    불안정하다는 게 방금 증명돼버려서\n  [MSG_END]\n  [MSG SENDER=\"9s2ba2\"]\n    덕분에 나는 실직자가 됐고\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__072",
+      "unit_id": "U021",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "상부",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_9s2ba2",
+          "name": "9s2ba2",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "n102_04__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 앤의 향후 처우에 대해 상부에서 그 지휘관에게 맡기라는 지시가 내려왔다고 9s2ba2가 전한다 / 선후·근거: n102_04 메신저 대화 이전에 내려온 상부의 배정 지시 전언이며 다른 이야기와 선후 근거가 없다",
+      "supporting_evidence": [
+        {
+          "scene_id": "n102_04",
+          "line_start": 174,
+          "line_end": 185,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    그럼 앞으로 앤은 어떻게 되는 거지?\n  [MSG_END]\n  [MSG SENDER=\"9s2ba2\"]\n    네가 알아서 해\n  [MSG_END]\n  [MSG SENDER=\"9s2ba2\"]\n    상부에서 지시가 내려왔어\n  [MSG_END]\n  [MSG SENDER=\"9s2ba2\"]\n    그 지휘관에게 맡기라고\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__073",
+      "unit_id": "U021",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "상부",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_yulha_001__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 상부에서 지휘관을 주목한다는 말을 들어 이번엔 좀 다른가 싶었다고 율하가 말한다 / 선후·근거: blabla_yulha_001에서 율하가 전한 상부의 관심이며 n102_04와 선후 근거가 없다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_yulha_001",
+          "line_start": 30,
+          "line_end": 35,
+          "quote": "  [MSG SENDER=\"율하\"]\n    하도 상부에서 주목한다길래\n  [MSG_END]\n  [MSG SENDER=\"율하\"]\n    이번엔 좀 다른가 싶었더니\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__074",
+      "unit_id": "U022",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메어리",
+          "name": "메어리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "블랙박스",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "블랙박스",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "mary_00__rln_002",
+        "mary_03__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 블랙박스가 메어리를 \"나랑 같이 그런 일을 했던\" 사람이라 하고(mary_00 L134-L136), 메어리의 물음에 그걸 왜 기억하고 있냐며 돈 받고 팔았으면 끝이라고 답해(mary_03 L114-L119) 둘이 함께 한 과거 공모를 말한다 / 선후·근거: mary_00과 mary_03에서 같은 화자 블랙박스가 같은 과거 공범 관계를 되풀이 언급하며 성립 시점 장면이 없어 독립 기록으로 묶는다. 메어리 쪽 진술은 따로 둔다. 현재의 위선자 비난은 D1__162__075다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mary_00",
+          "line_start": 134,
+          "line_end": 136,
+          "quote": "  [MSG SENDER=\"블랙박스\"]\n    나랑 같이 그런 일을 했던 게 천사라닠ㅋㅋㅋㅋㅋㅋㅋㅋㅋ\n  [MSG_END]"
+        },
+        {
+          "scene_id": "mary_03",
+          "line_start": 114,
+          "line_end": 119,
+          "quote": "  [MSG SENDER=\"블랙박스\"]\n    그걸 왜 기억하고 있어?\n  [MSG_END]\n  [MSG SENDER=\"블랙박스\"]\n    돈 받고 팔았으면 끝이지\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__078",
+      "unit_id": "U022",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메어리",
+          "name": "메어리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "블랙박스",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메어리",
+          "name": "메어리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "mary_03__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메어리가 블랙박스에게 \"우리가 조작한 사람들의 이름\"의 진짜 이름을 기억하고 있느냐고 물어 둘이 함께 이름을 조작한 과거를 말한다(mary_03 L99-L107) / 선후·근거: mary_03에서 메어리가 말한 과거 공모로 성립 시점 장면이 없어 독립 기록으로 둔다. 이 물음은 블랙박스의 답(L114-L119, mary_03__rln_002)을 끌어낸 같은 대화라 그 메모에 귀속한다. 블랙박스 쪽 진술은 D1__162__074다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mary_03",
+          "line_start": 99,
+          "line_end": 107,
+          "quote": "  [MSG SENDER=\"메어리\" IS_SENDER=\"true\"]\n    당신은 우리가 조작한 사람들의 이름을\n  [MSG_END]\n  [MSG SENDER=\"블랙박스\"]\n    ?\n  [MSG_END]\n  [MSG SENDER=\"메어리\" IS_SENDER=\"true\"]\n    조작된 게 아닌 진짜 이름을 기억하고 있나요?\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__075",
+      "unit_id": "U022",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "블랙박스",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메어리",
+          "name": "메어리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "블랙박스",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "mary_00__rln_002",
+        "mary_03__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 과거 죽었던 메어리가 니케로 살아 백의의 천사로 불리고 조작한 사람들의 진짜 이름을 묻자 블랙박스가 감성 팔이를 한다며 위선자라고 거듭 조롱하고 비난한다 / 선후·근거: mary_00에서 처음 드러난 적대와 위선자 비난이 mary_03에서도 변화 없이 되풀이되어 한 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mary_00",
+          "line_start": 131,
+          "line_end": 145,
+          "quote": "  [MSG SENDER=\"블랙박스\"]\n    백의의 천사?ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ\n  [MSG_END]\n  [MSG SENDER=\"블랙박스\"]\n    나랑 같이 그런 일을 했던 게 천사라닠ㅋㅋㅋㅋㅋㅋㅋㅋㅋ\n  [MSG_END]\n  [MSG SENDER=\"블랙박스\"]\n    계단에서 떨어져 기억을 잃었다고?\n  [MSG_END]\n  [MSG SENDER=\"블랙박스\"]\n    그럴 리가\n  [MSG_END]\n  [MSG SENDER=\"블랙박스\"]\n    너 그때 죽었잖아\n  [MSG_END]"
+        },
+        {
+          "scene_id": "mary_00",
+          "line_start": 155,
+          "line_end": 166,
+          "quote": "  [MSG SENDER=\"블랙박스\"]\n    니케지?\n  [MSG_END]\n  [MSG SENDER=\"블랙박스\"]\n    맞지?\n  [MSG_END]\n  [MSG SENDER=\"블랙박스\"]\n    ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ\n  [MSG_END]\n  [MSG SENDER=\"블랙박스\"]\n    이 위선자\n  [MSG_END]"
+        },
+        {
+          "scene_id": "mary_03",
+          "line_start": 111,
+          "line_end": 113,
+          "quote": "  [MSG SENDER=\"블랙박스\"]\n    갑자기 뭔 감성 팔이야\n  [MSG_END]"
+        },
+        {
+          "scene_id": "mary_03",
+          "line_start": 120,
+          "line_end": 128,
+          "quote": "  [MSG SENDER=\"블랙박스\"]\n    그래 넌 예전부터 그런 놈이었지\n  [MSG_END]\n  [MSG SENDER=\"블랙박스\"]\n    인류의 새로운 가치는 무슨ㅋㅋㅋㅋㅋㅋㅋㅋㅋ\n  [MSG_END]\n  [MSG SENDER=\"블랙박스\"]\n    하여튼 위선자 자식 ㅋㅋㅋㅋㅋㅋㅋㅋㅋ\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__076",
+      "unit_id": "U023",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_페퍼",
+          "name": "페퍼",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_주황색_머리의_소녀",
+          "name": "주황색 머리의 소녀",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_주황색_머리의_소녀",
+          "name": "주황색 머리의 소녀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "pepper_01__rln_007"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 페퍼가 환자들을 살려준 것도 고마운데 자신들을 진짜 가족처럼 걱정해 주고 살 수 있다고, 고칠 수 있다고 격려해 준다고 주황색 머리의 소녀가 말한다 / 선후·근거: pepper_01에서 밝힌 페퍼의 돌봄과 격려이며 다른 장면과 결합해 발신자가 주황색 머리의 소녀임이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "pepper_00",
+          "line_start": 62,
+          "line_end": 65,
+          "quote": "페퍼와 환자복을 입은 주황색 머리의 소녀가 보인다.\n페퍼: 딱 한 번만 더 검사 받아보자니까?\n페퍼: 이번엔 수술하면 나을 수 있을 거야.\n주황색 머리의 소녀: 어후~ 진짜! 언니가 연애하면 검사받겠다니까요?"
+        },
+        {
+          "scene_id": "pepper_01",
+          "line_start": 249,
+          "line_end": 260,
+          "quote": "  [MSG SENDER=\"오렌지 퍼펙트\"]\n    살려준 것도 고마운데\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    우릴 진짜 가족처럼 걱정해 주니까요\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    살 수 있다고 고칠 수 있다고 격려해 주니까\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    좋아할 수밖에 없죠\n  [MSG_END]"
+        },
+        {
+          "scene_id": "pepper_04",
+          "line_start": 86,
+          "line_end": 94,
+          "quote": "  [MSG SENDER=\"오렌지 퍼펙트\"]\n    오렌지 퍼펙트 잘 받았어요\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    깨워줘서 고마워요 아저씨\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    언니랑 꼭 행복하세요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__162__077",
+      "unit_id": "U023",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_주황색_머리의_소녀",
+          "name": "주황색 머리의 소녀",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_페퍼",
+          "name": "페퍼",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_주황색_머리의_소녀",
+          "name": "주황색 머리의 소녀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "pepper_01__rln_007",
+        "pepper_04__rln_003"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 페퍼가 가족처럼 걱정하고 격려해 주어 좋아할 수밖에 없으며 자신이 가장 좋아하는 언니라며 페퍼의 진짜 연애와 행복을 주황색 머리의 소녀가 거듭 응원한다 / 선후·근거: pepper_01과 pepper_04에서 같은 애정과 응원이 변화 없이 되풀이되며 다른 장면과 결합해 발신자가 주황색 머리의 소녀임이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "pepper_00",
+          "line_start": 62,
+          "line_end": 65,
+          "quote": "페퍼와 환자복을 입은 주황색 머리의 소녀가 보인다.\n페퍼: 딱 한 번만 더 검사 받아보자니까?\n페퍼: 이번엔 수술하면 나을 수 있을 거야.\n주황색 머리의 소녀: 어후~ 진짜! 언니가 연애하면 검사받겠다니까요?"
+        },
+        {
+          "scene_id": "pepper_01",
+          "line_start": 249,
+          "line_end": 260,
+          "quote": "  [MSG SENDER=\"오렌지 퍼펙트\"]\n    살려준 것도 고마운데\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    우릴 진짜 가족처럼 걱정해 주니까요\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    살 수 있다고 고칠 수 있다고 격려해 주니까\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    좋아할 수밖에 없죠\n  [MSG_END]"
+        },
+        {
+          "scene_id": "pepper_01",
+          "line_start": 267,
+          "line_end": 269,
+          "quote": "  [MSG SENDER=\"오렌지 퍼펙트\"]\n    언니를 잘 부탁할게요\n  [MSG_END]"
+        },
+        {
+          "scene_id": "pepper_04",
+          "line_start": 71,
+          "line_end": 85,
+          "quote": "  [MSG SENDER=\"오렌지 퍼펙트\"]\n    이제부터 거기로 가는 거\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    제가 가장 좋아하는 거니까\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    이번에는 정말로\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    진짜로\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    연애해야 해요 알겠죠?\n  [MSG_END]"
+        },
+        {
+          "scene_id": "pepper_04",
+          "line_start": 86,
+          "line_end": 94,
+          "quote": "  [MSG SENDER=\"오렌지 퍼펙트\"]\n    오렌지 퍼펙트 잘 받았어요\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    깨워줘서 고마워요 아저씨\n  [MSG_END]\n  [MSG SENDER=\"오렌지 퍼펙트\"]\n    언니랑 꼭 행복하세요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [
+    {
+      "unit_id": "U015",
+      "item_id": "blabla_vesti_005__rln_002",
+      "reason": "일회성 행동",
+      "note": "엠마만큼 크기를 키울 수 있을지 잉그리드 사장님에게 물어보려 한다는 단발 질문 의향에 그치며 지휘관의 답을 듣고 넘어간다"
+    }
+  ],
+  "merge_suggestions": []
+}

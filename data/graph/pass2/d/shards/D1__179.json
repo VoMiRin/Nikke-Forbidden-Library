@@ -1,0 +1,2428 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__179",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U009",
+      "memo_ids": [
+        "bluewater_wisland_24__rln_003"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "entity",
+        "entity_id": "org_중앙_정부",
+        "name": "중앙 정부",
+        "entity_type": "organization"
+      },
+      "to": {
+        "ref": "surface",
+        "name": "정부의 부패한 관리",
+        "entity_type": null
+      },
+      "confidence": "유력한 해석",
+      "rationale": "메어리가 결탁했다고 말한 상대는 \"정부의 부패한 관리\"(L114) 개인이다. 중앙 정부 조직이 공모했다는 말은 없어 조직 노드가 아니라 그 표기로 보정한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "bluewater_wisland_24",
+          "line_start": 113,
+          "line_end": 115,
+          "quote": "    메어리: 그 의사는 말이죠.\n    메어리: 정부의 부패한 관리와 결탁해서.\n    메어리: 죽음을 앞둔 환자들의 서류를 조작하고."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__179__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_보석을_두른_재력가",
+          "name": "보석을 두른 재력가",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_붉은_덤불",
+          "name": "붉은 덤불",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_콘실리에리",
+          "name": "콘실리에리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "queen's_order_13__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 콘실리에리가 마담이라 부른 보석을 두른 재력가가 붉은 덤불이라는 갱단에게 많은 돈을 주었다고 말한다 / 선후·근거: queen's_order_13 L117-L120에서 콘실리에리가 과거의 자금 제공을 언급하나 성립 시점을 특정할 근거가 없어 독립 과거 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "queen's_order_13",
+          "line_start": 117,
+          "line_end": 120,
+          "quote": "콘실리에리: 실례하겠습니다. 마담.\n콘실리에리: 마담께서 붉은 덤불이라는 갱단에게 많은 돈을 주셨다고 하여,\n콘실리에리: 저희 보스께서 안부를 전해달라고 하십니다.\n보석을 두른 재력가: !!!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__002",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_버닝엄",
+          "name": "버닝엄",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "bluewater_wisland_00__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 머스탱이 가문에 전해지는 서면 기록을 설명한 버닝엄에게 다른 누구도 아닌 버닝엄이 하는 말이니 신뢰할 수 있겠다고 말한다 / 선후·근거: bluewater_wisland_00 L55-L59에서 처음 확인되는 현재 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "bluewater_wisland_00",
+          "line_start": 55,
+          "line_end": 59,
+          "quote": "버닝엄: 우리 가문에 저, 전해지는 서면 기록이야.\n버닝엄: 중앙 정부의 전신에서 사무관으로 일했던 분이 남긴 기록이니,\n버닝엄: 자료로서 충분한 궈, 권위는 있을 거라고 생각해.\n머스탱: ···Hmm.\n머스탱: 다른 누구도 아닌 You가 하는 말이니, Trust는 가능하겠Jyo."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__003",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "부사령관",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__095#E10",
+          "name": "어드마이어 호",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메어리",
+          "name": "메어리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "bluewater_wisland_07__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메어리가 자신이 아는 한 어드마이어 호는 부사령관 라인의 결재로 움직이며 부사령관을 설득해 사용 허가를 따내야 한다고 말한다 / 선후·근거: bluewater_wisland_07 L23-L26에서 메어리가 설명하는 현재 운용 결재 체계다",
+      "supporting_evidence": [
+        {
+          "scene_id": "bluewater_wisland_07",
+          "line_start": 23,
+          "line_end": 26,
+          "quote": "메어리: 제가 아는 한, 어드마이어 호는 부사령관 라인의 결재로 움직여요.\n메어리: 지휘관도 없이, 니케 두 사람만이 가서.\n메어리: 부사령관을 설득해 어드마이어 호 사용 허가를 따낸다는 건,\n메어리: 아마 호락호락하지 않겠죠. 애초에 만나 주리란 보장도 없고요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__004",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_페퍼",
+          "name": "페퍼",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "timeline",
+        "scene_id": "bluewater_wisland_09",
+        "evidence": [
+          {
+            "scene_id": "bluewater_wisland_09",
+            "line_start": 102,
+            "line_end": 106,
+            "quote": "페퍼: 혹시 저 두 분께 부탁 하나만 해도 될까요?\n페퍼: 이 은혜는 어떻게든 갚을 테니까요. 배양육을 사서라도요.\n네온: 음···.\n네온: 대가는 딱히 신경 안 쓰셔도 될 것 같은데요.\n네온: 우린 이미 이 진료소에서 충분히 신세를 졌으니까요."
+          },
+          {
+            "scene_id": "bluewater_wisland_09",
+            "line_start": 113,
+            "line_end": 118,
+            "quote": "페퍼가 우리에게 가까이 다가왔다.\n소곤소곤소곤···.\n메어리: 거기, 뭘 하고 계신 거예요~?\n페퍼: 앗, 선배 왔다.\n페퍼: 그럼, 지휘관··· 지금 말씀드린 거, 잘 부탁해요.\n페퍼: 진료소는 제가 대신 보고 있을 테니 그쪽은 걱정 마시고요."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "bluewater_wisland_11__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 페퍼에게 따로 부탁을 받은 것 아니냐는 메어리의 물음에 네온이 부탁을 받은 것은 맞으나 그것과 상관없이 처음부터 메어리와 놀고 싶었다고 답한다 / 선후·근거: bluewater_wisland_11 L74-L81에서 앞선 장면 bluewater_wisland_09 L102-L106, L113-L118의 부탁을 되짚어 인정한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "bluewater_wisland_11",
+          "line_start": 74,
+          "line_end": 81,
+          "quote": "메어리: ···혹시 페퍼에게 따로 부탁을 받으신 건 아니죠?\n[CHOICE_START]\n  [OPTION TEXT=\"음, 그게···.\"]\n  [OPTION_END]\n[CHOICE_END]\n네온: 예, 받았어요. 받긴 했는데.\n네온: 딱히 그런 거랑은 상관 없었어요.\n네온: 저랑 스승님은 처음부터 메어리랑 놀고 싶었거든요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__005",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "bluewater_wisland_16__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네온이 사실 리타를 스승님 다음으로 존경하고 있었다고 말한다 / 선후·근거: bluewater_wisland_16 L26에서 리타의 발표 직후 존경심을 표하는 현재 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "bluewater_wisland_16",
+          "line_start": 24,
+          "line_end": 26,
+          "quote": "리타: 뭐··· 괜한 설레발을 치게 하기 싫었던 게지.\n리타: 희망이든 뭐든, 줬다 뺏는 게 가장 못할 짓이니까 말이다.\n네온: 와, 와! 사실 전 리타를 스승님 다음으로 존경하고 있었어요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__006",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__179__005"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "bluewater_wisland_16__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 리타가 앞서 자신을 비겁하다고 타박하던 네온이 존경하고 있었다고 하자 말 뒤집는 것은 잘한다며 일축한다 / 선후·근거: 앞 기록 D1__179__005 바로 뒤 줄(bluewater_wisland_16 L27)에서 이어지는 반박이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "bluewater_wisland_16",
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "네온: 비겁해요! 아무리 칭찬하기가 싫어도 세대 차이의 벽 뒤에 숨다니!"
+        },
+        {
+          "scene_id": "bluewater_wisland_16",
+          "line_start": 26,
+          "line_end": 27,
+          "quote": "네온: 와, 와! 사실 전 리타를 스승님 다음으로 존경하고 있었어요!\n리타: 에잉··· 저놈 저거. 말 뒤집는 거 하나는 잘 하지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__007",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "bluewater_wisland_18__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네온이 수력이라는 분야에는 단 한 명의 권위자만 존재한다며 자신을 아쿠아 갓 마스터 갓네온이라 칭한다 / 선후·근거: bluewater_wisland_18 L111-L114에서 수력 호흡법의 출처를 묻는 말에 자칭 호칭을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "bluewater_wisland_18",
+          "line_start": 111,
+          "line_end": 114,
+          "quote": "메어리: 혹시 출처가 어디일까요?\n네온: 앗, 모르셨나요?\n네온: 수력이라는 분야에는 오로지 한 명의 권위자만이 존재합니다.\n네온: 바로 저, 아쿠아 갓 마스터 갓네온이죠."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__008",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "탈출선",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "timeline",
+        "scene_id": "bluewater_wisland_16",
+        "evidence": [
+          {
+            "scene_id": "bluewater_wisland_16",
+            "line_start": 17,
+            "line_end": 19,
+            "quote": "리타: 그래서 내가, 작업 도중 틈틈이 설계를 해 보았다.\n리타: 니케의 하중을 버틸 수 있으면서도.\n리타: 이 섬에 있는 재료만으로도 만들어낼 수 있는··· 탈출용 선박을."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "bluewater_wisland_21__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 리타가 자신이 탈출선을 만들 수 있다고 말했었다고 회고한다 / 선후·근거: bluewater_wisland_21 L129-L131에서 앞선 장면 bluewater_wisland_16 L17-L19의 탈출용 선박 설계·제작 가능 발표를 되짚는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "bluewater_wisland_21",
+          "line_start": 129,
+          "line_end": 131,
+          "quote": "리타: ···애송이 네놈. 기억은 하고 있는 게냐?\n리타: 내가 탈출선을 만들 수 있다고 했을 때,\n리타: 가장 신이 나서 달려든 게 애송이 네놈이었다는 걸."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__009",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메어리",
+          "name": "메어리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "bluewater_wisland_22__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 리타가 메어리에게 후회 남지 않게 푹 쉬고 돌아가라며 또 일한다며 노는 것을 게을리하면 용서치 않겠다고 당부한다 / 선후·근거: bluewater_wisland_22 L104-L106에서 메어리의 휴식을 챙기며 건넨 당부다",
+      "supporting_evidence": [
+        {
+          "scene_id": "bluewater_wisland_22",
+          "line_start": 104,
+          "line_end": 106,
+          "quote": "리타: 기왕 이렇게 된 거, 후회 같은 건 안 남게 푹~ 쉬고 돌아가려무나.\n리타: 이번에 네가 또 일한다며 노는 걸 게을리 하면,\n리타: 이제는 우리가 용서치 않을 게야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__010",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메어리",
+          "name": "메어리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__179__009"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "bluewater_wisland_22__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 후회 남지 않게 푹 쉬고 노는 것을 게을리하지 말라는 리타의 당부를 메어리가 네, 그럴게요라고 받아들여 약속한다 / 선후·근거: 앞 기록 D1__179__009의 당부에 메어리가 바로 뒤 줄(bluewater_wisland_22 L107-L108)에서 수락해 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "bluewater_wisland_22",
+          "line_start": 104,
+          "line_end": 108,
+          "quote": "리타: 기왕 이렇게 된 거, 후회 같은 건 안 남게 푹~ 쉬고 돌아가려무나.\n리타: 이번에 네가 또 일한다며 노는 걸 게을리 하면,\n리타: 이제는 우리가 용서치 않을 게야.\n메어리: ···네.\n메어리: 그럴게요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__011",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메어리",
+          "name": "메어리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "정부의 부패한 관리",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메어리",
+          "name": "메어리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "bluewater_wisland_24__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메어리가 과거 의사였던 자신이 정부의 부패한 관리와 결탁해 죽음을 앞둔 환자들의 서류를 조작하고 뇌를 적출해 기계 몸에 가두어 싸우게 만들었다고 고백한다(bluewater_wisland_24 L113-L118). 결탁은 두 당사자의 상호 협력이라 쌍방으로 적는다 / 선후·근거: 선택지 한 갈래(L113-L118)와 합류 뒤 자신의 죄임을 확인한 대사(L138-L140)에 나온 과거 진술이며 성립 시점을 특정할 근거가 없고 선택 갈래 기록이므로 독립으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "bluewater_wisland_24",
+          "line_start": 113,
+          "line_end": 118,
+          "quote": "    메어리: 그 의사는 말이죠.\n    메어리: 정부의 부패한 관리와 결탁해서.\n    메어리: 죽음을 앞둔 환자들의 서류를 조작하고.\n    메어리: 그들의 뇌를 적출한 뒤.\n    메어리: 강제로 영원한 건강을 얻게 될 기계 몸에 가두었답니다.\n    메어리: 그리고 남은 평생을 싸우게 만들었어요."
+        },
+        {
+          "scene_id": "bluewater_wisland_24",
+          "line_start": 138,
+          "line_end": 140,
+          "quote": "메어리: 그건 인정할 수 없네요.\n메어리: 애초에 환자들의 동의마저 받지 않았으니까.\n메어리: 제가 저지른 죄는 절대로, 어떤 방식으로도 정당화할 수 없는 걸요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__012",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "군부",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엔더슨",
+          "name": "엔더슨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "bluewater_wisland_27__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 엔더슨이 지휘관이 제출한 사전조사 보고로 블루워터 아일랜드가 채굴 포인트 가치를 인정받고 선발대가 성과를 보고해 지금 지휘관에 대한 군부의 여론이 아주 좋으며 마땅한 보상이 지급되어야 한다는 여론마저 있다고 전한다 / 선후·근거: bluewater_wisland_27 L3-L4, L10-L14에서 처음 확인되는 현재 여론 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "bluewater_wisland_27",
+          "line_start": 3,
+          "line_end": 4,
+          "quote": "엔더슨: 자네가 제출한 사전조사 보고를 토대로,\n엔더슨: [블루워터 아일랜드]는 비로소 채굴 포인트로서의 가치를 인정 받았다네."
+        },
+        {
+          "scene_id": "bluewater_wisland_27",
+          "line_start": 10,
+          "line_end": 14,
+          "quote": "엔더슨: 이미 셋 이상의 전용 자원 채굴 부대가 편성되었고.\n엔더슨: 그들 중의 선발대가 놀라운 성과를 보고해주고 있으니 말일세.\n엔더슨: 때문에 지금 자네에 대한 군부의 여론은 아주 좋아.\n엔더슨: 특히 이번 건은 규모가 컸던 만큼,\n엔더슨: 자네에게 마땅한 보상이 지급되어야 한다는 여론마저 있을 정도지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__013",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "가벼워 보이는 남자",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루루",
+          "name": "루루",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "가벼워 보이는 남자",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "nya_nya_paradise_00",
+            "line_start": 25,
+            "line_end": 26,
+            "quote": "가벼워 보이는 남자: 어차피 갓태어난 길고양이 집어온 거니까 모를거야.\n가벼워 보이는 남자: 처음부터 인식표도 없었고."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "nya_nya_paradise_00__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 가벼워 보이는 남자가 인식표도 없던 갓 태어난 길고양이였던 루루를 집어 왔다고 말한다 / 선후·근거: nya_nya_paradise_00 L25-L26에서 갓 태어난 때 집어 왔다고 시점을 밝힌 과거 상태다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_00",
+          "line_start": 25,
+          "line_end": 26,
+          "quote": "가벼워 보이는 남자: 어차피 갓태어난 길고양이 집어온 거니까 모를거야.\n가벼워 보이는 남자: 처음부터 인식표도 없었고."
+        },
+        {
+          "scene_id": "nya_nya_paradise_00",
+          "line_start": 32,
+          "line_end": 33,
+          "quote": "남자와 여자는 축축한 땅에 상자를 내려놓았다.\n흰옷의 여성: 루루야, 넌 귀엽게 생겨서 누군가가 꼭 다시 데려가 줄 거야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__014",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "가벼워 보이는 남자",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루루",
+          "name": "루루",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__179__013"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "nya_nya_paradise_00__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루루의 주인 중 한 명인 가벼워 보이는 남자가 축축한 땅에 상자를 내려놓고 얼른 가자고 재촉한 뒤 뒤도 돌아보지 않고 쓰레기장을 벗어나 루루를 유기한다 / 선후·근거: 앞 기록 D1__179__013에서 갓 태어났을 때 데려온 뒤에 nya_nya_paradise_00 L32-L43에서 일방적으로 보호 관계를 끊고 떠난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_00",
+          "line_start": 32,
+          "line_end": 43,
+          "quote": "남자와 여자는 축축한 땅에 상자를 내려놓았다.\n흰옷의 여성: 루루야, 넌 귀엽게 생겨서 누군가가 꼭 다시 데려가 줄 거야.\n흰옷의 여성: 그러니까 여기서 움직이지 말고 있어.\n여자는 루루의 머리를 쓰다듬으며 이야기했고.\n루루는 여자의 손에 머리를 비비며 애교를 부렸다.\n가벼워 보이는 남자: 야, 얼른 가자. 배고프다.\n흰옷의 여성: 집가서 뭐 먹을래? 내가 며칠 전에···.\n남자와 여자는 뒤도 돌아보지 않고 쓰레기장을 벗어났고.\n꼬르르륵-\n루루: ··· ···야옹.\n루루는 상자에서 고개를 내민 채.\n자신에게서 멀어지는 주인들의 뒷모습을 하염없이 바라봤다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__015",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "흰옷의 여성",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루루",
+          "name": "루루",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "흰옷의 여성",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "nya_nya_paradise_00",
+            "line_start": 24,
+            "line_end": 25,
+            "quote": "흰옷의 여성: 근데··· 우리가 버린 거 들키면 어떡하지?\n가벼워 보이는 남자: 어차피 갓태어난 길고양이 집어온 거니까 모를거야."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "nya_nya_paradise_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 흰옷의 여성이 루루를 키우는 데 돈이 많이 든다며 괜히 데려왔다고 과거 양육 사실을 말한다 / 선후·근거: nya_nya_paradise_00 L24-L25에서 갓 태어난 길고양이일 때 집어 왔다고 시점을 밝힌 과거 상태다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_00",
+          "line_start": 18,
+          "line_end": 19,
+          "quote": "흰옷의 여성: 키우는 데 돈도 많이 들고.\n흰옷의 여성: 괜히 데려왔어."
+        },
+        {
+          "scene_id": "nya_nya_paradise_00",
+          "line_start": 24,
+          "line_end": 25,
+          "quote": "흰옷의 여성: 근데··· 우리가 버린 거 들키면 어떡하지?\n가벼워 보이는 남자: 어차피 갓태어난 길고양이 집어온 거니까 모를거야."
+        },
+        {
+          "scene_id": "nya_nya_paradise_00",
+          "line_start": 32,
+          "line_end": 33,
+          "quote": "남자와 여자는 축축한 땅에 상자를 내려놓았다.\n흰옷의 여성: 루루야, 넌 귀엽게 생겨서 누군가가 꼭 다시 데려가 줄 거야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__016",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "흰옷의 여성",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루루",
+          "name": "루루",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__179__015"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "nya_nya_paradise_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루루의 주인 중 한 명인 흰옷의 여성이 앞으로 내 생에 고양이 같은 건 없다고 말한 뒤 축축한 땅에 상자를 내려놓고 루루에게 여기서 움직이지 말고 있으라 한 뒤 뒤도 돌아보지 않고 쓰레기장을 벗어나 루루를 유기한다 / 선후·근거: 앞 기록 D1__179__015의 과거 양육 뒤에 nya_nya_paradise_00 L31-L43에서 일방적으로 보호 관계를 끊고 떠난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_00",
+          "line_start": 31,
+          "line_end": 43,
+          "quote": "흰옷의 여성: 아무튼, 앞으로 내 생에 고양이 같은 건 없어.\n남자와 여자는 축축한 땅에 상자를 내려놓았다.\n흰옷의 여성: 루루야, 넌 귀엽게 생겨서 누군가가 꼭 다시 데려가 줄 거야.\n흰옷의 여성: 그러니까 여기서 움직이지 말고 있어.\n여자는 루루의 머리를 쓰다듬으며 이야기했고.\n루루는 여자의 손에 머리를 비비며 애교를 부렸다.\n가벼워 보이는 남자: 야, 얼른 가자. 배고프다.\n흰옷의 여성: 집가서 뭐 먹을래? 내가 며칠 전에···.\n남자와 여자는 뒤도 돌아보지 않고 쓰레기장을 벗어났고.\n꼬르르륵-\n루루: ··· ···야옹.\n루루는 상자에서 고개를 내민 채.\n자신에게서 멀어지는 주인들의 뒷모습을 하염없이 바라봤다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__017",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루루",
+          "name": "루루",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "흰옷의 여성",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "nya_nya_paradise_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루루가 자신의 머리를 쓰다듬는 흰옷의 여성의 손에 머리를 비비며 애교를 부리고 멀어지는 주인들의 뒷모습을 하염없이 바라본다 / 선후·근거: nya_nya_paradise_00 L33-L36, L42-L43에서 드러나는 루루의 애착 행동이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_00",
+          "line_start": 33,
+          "line_end": 36,
+          "quote": "흰옷의 여성: 루루야, 넌 귀엽게 생겨서 누군가가 꼭 다시 데려가 줄 거야.\n흰옷의 여성: 그러니까 여기서 움직이지 말고 있어.\n여자는 루루의 머리를 쓰다듬으며 이야기했고.\n루루는 여자의 손에 머리를 비비며 애교를 부렸다."
+        },
+        {
+          "scene_id": "nya_nya_paradise_00",
+          "line_start": 42,
+          "line_end": 43,
+          "quote": "루루는 상자에서 고개를 내민 채.\n자신에게서 멀어지는 주인들의 뒷모습을 하염없이 바라봤다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__018",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "강아지들",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루루",
+          "name": "루루",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_비스킷",
+          "name": "비스킷",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "nya_nya_paradise_05__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 비스킷이 루루를 핥기 시작한 강아지들을 보고 강아지들도 루루가 좋은가 보다고 말한다 / 선후·근거: nya_nya_paradise_05 L61-L65에서 비스킷이 밝힌 현재 평가다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_05",
+          "line_start": 61,
+          "line_end": 65,
+          "quote": "강아지들: 킁킁킁···.\n맥스와 강아지들은 천천히 루루 주변으로 다가가 냄새를 맡았고.\n핥짝-\n이내 루루를 사정없이 핥기 시작했다.\n비스킷: 헤헤. 강아지들도 루루가 좋나 봐~"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__019",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루루",
+          "name": "루루",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "주인",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네로",
+          "name": "네로",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "nya_nya_paradise_07__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네로가 쓰레기장 입구를 보며 우는 루루의 울음을 옮겨 루루가 주인을 엄마·아빠라 부르며 보고 싶다고 찾고 비싼 장난감도 필요 없고 밥도 조금만 먹을 테니 버리지 말라고 말한다고 전한다 / 선후·근거: nya_nya_paradise_07 L18-L30, L38, L45-L57에서 네로가 루루의 현재 울음 뜻을 전달한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nya_nya_paradise_07",
+          "line_start": 18,
+          "line_end": 30,
+          "quote": "네로: 엄마.\n네로: 아빠.\n[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]\n루루: 야오옹-\n루루: ···야옹.\n네로: 나 여기 있어요.\n네로: 언제와요.\n루루: ··· ···.\n루루: 야옹···.\n네로: 보고 싶어요."
+        },
+        {
+          "scene_id": "nya_nya_paradise_07",
+          "line_start": 38,
+          "line_end": 38,
+          "quote": "네로: 주인이 들을 수 있을 만큼 더 크게 울어라냥."
+        },
+        {
+          "scene_id": "nya_nya_paradise_07",
+          "line_start": 45,
+          "line_end": 57,
+          "quote": "루루: 야옹.\n루루: 야오옹-\n루루: 야옹··· 야옹!\n네로: ··· ···.\n네로: 여전히 너는 착한 고양이 구냥.\n[CHOICE_START]\n  [OPTION TEXT=\"···왜?\"]\n  [OPTION_END]\n[CHOICE_END]\n네로: 비싼 장난감 필요 없어요.\n네로: 밥도 조금만 먹을게요.\n네로: 그러니까···.\n네로: 버리지 마세요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__020",
+      "unit_id": "U016",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_맥",
+          "name": "맥",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__105#E4",
+          "name": "오션 하이웨이 호",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마스트",
+          "name": "마스트",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "golden_ship_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 해적들이 남긴 항해 일지를 읽고 이 배가 해적 맥의 오션 하이웨이 호라고 말한다 / 선후·근거: golden_ship_10 L56-L63에서 과거 해적이 남긴 일지를 통해 확인되나 성립 시점을 특정할 근거가 없어 독립 과거 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "golden_ship_10",
+          "line_start": 56,
+          "line_end": 63,
+          "quote": "마스트는 황급히 노트를 들여다보았다.\n마스트: 정말이야··· 이건 해적들이 남긴 항해 일지요.\n마스트: 이 배의 이름은··· [오션 하이웨이 호].\n[CHOICE_START]\n  [OPTION TEXT=\"!!\"]\n  [OPTION_END]\n[CHOICE_END]\n마스트: 해적 맥의 오션 하이웨이 호요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__021",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_캡틴_앨리게이터",
+          "name": "캡틴 앨리게이터",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__161#E9",
+          "name": "황금 배",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마스트",
+          "name": "마스트",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "golden_ship_13__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 해무 속 함선의 황금빛 그림자를 보고 캡틴 앨리게이터의 황금 배는 전설이 아니라 이 세상에 존재하는 것이었다고 말한다 / 선후·근거: golden_ship_13 L146-L149, L156-L158에서 언급되나 성립 시점을 특정할 근거가 없어 독립 과거 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "golden_ship_13",
+          "line_start": 146,
+          "line_end": 149,
+          "quote": "에메랄드빛 바다의 끝에 희뿌연 해무가 드리워져 있고,\n그 속에 황금빛이···.\n거대한 함선의 황금빛 그림자가 있었다.\n바다를 유유히 유영하던 그 그림자는 얼마 지나지 않아 사라져 버렸다."
+        },
+        {
+          "scene_id": "golden_ship_13",
+          "line_start": 156,
+          "line_end": 158,
+          "quote": "마스트: 저, 정말로 있었수.\n마스트: 캡틴 앨리게이터의 황금 배는··· 전설이 아니었수다···!\n마스트: 이 세상에 존재하는 것이었수다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__022",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_버닝엄",
+          "name": "버닝엄",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__095#E10",
+          "name": "어드마이어 호",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sea_you_again_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 버닝엄이 어드마이어 호의 지상 출전 허가를 요청한 헬름에게 일주일 뒤 예정된 선상 파티와 유지 비용 문제, 단순 임무에 올려보내는 리스크를 이유로 지상 출전을 불허하고 헬름이 이를 받아들인다 / 선후·근거: sea_you_again_03 L47, L53-L55, L58-L70, L84-L85에서 출전 허가권 행사로 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sea_you_again_03",
+          "line_start": 47,
+          "line_end": 55,
+          "quote": "헬름: 그래서 어드마이어 호의 지상 출전 허가를 받고 싶습니다.\n버닝엄: 지, 지상 바다 수색?\n버닝엄: 나는 처음 듣는 이야기인데?\n헬름: 저도 방금 임무를 듣고 오는 길입니다.\n헬름: 바다에 이상 신호가 잡혀 그 주변을 간단하게 수색하는 임무라고 합니다.\n헬름: 임무 자체는 간단하긴 합니다만.\n헬름: 혹시 모르는 상황을 대비하여 어드마이어 호의 지상 출전을 희망합니다.\n버닝엄: 흠.\n버닝엄: 미, 미안하지만 그건 불가능해."
+        },
+        {
+          "scene_id": "sea_you_again_03",
+          "line_start": 58,
+          "line_end": 70,
+          "quote": "버닝엄: 당장 이, 일주일 뒤에 선상 파티가 예정되어 있어.\n버닝엄: 이미 파티 준비도 다 와, 완료된 상태지.\n버닝엄: 아마 마스트와 앵커가 마, 마무리 정리 중이었을 텐데.\n헬름: ···그래서 둘 다 어드마이어 호에 있었던 거구나···.\n앵커: 응.\n버닝엄: 그리고 그, 그런 단순한 임무에 어드마이어 호를 올려보내기엔 리스크가 너무 커.\n헬름: 하지만 처음으로 바다 자체를 수색하는 임무입니다.\n헬름: 어떤 돌발 상황이 벌어질지 모릅니다.\n헬름: 그러니 이번에야말로 어드마이어 호가 출전해서 활약을···!\n버닝엄: 만약 활, 활약을 하지 못하면 어떻게 할 거냐.\n버닝엄: 지금 유지하는 비용도 못 채워서 꾸역꾸역 파티를 열고 있는데.\n버닝엄: 무, 무리하게 출전했다가 아무 일도 일어나지 않으면?\n버닝엄: 그 이후는 가, 감당할 수 있고?"
+        },
+        {
+          "scene_id": "sea_you_again_03",
+          "line_start": 84,
+          "line_end": 85,
+          "quote": "헬름: ···알겠습니다.\n헬름: 무리한 부탁을 드려 죄송합니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__023",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_페퍼",
+          "name": "페퍼",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_페퍼",
+          "name": "페퍼",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sea_you_again_12__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 무리하지 말라는 말을 듣는 헬름에게 페퍼가 자신들이 조금 미덥지 않을 수도 있겠지만 같은 동료라고 말한다 / 선후·근거: sea_you_again_12 L111-L117에서 페퍼가 밝힌 동료 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sea_you_again_12",
+          "line_start": 111,
+          "line_end": 117,
+          "quote": "아니스: 헬름.\n아니스: 대장 놀이 하면서 어드마이어 호를 기다리는 건 좋은데.\n아니스: 너무 무리하지 말라는 얘기야.\n아니스: 여기엔 너만 있는 게 아니잖아.\n리타: 그러게 말이다.\n리타: 세상 다 산 늙은이처럼 굴지 말거라.\n페퍼: 저희가 조금 미덥지 않으실 수도 있겠지만, 같은 동료니까요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__024",
+      "unit_id": "U020",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_점검_담당_31호",
+          "name": "점검 담당 31호",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__095#E10",
+          "name": "어드마이어 호",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_점검_담당_31호",
+          "name": "점검 담당 31호",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sea_you_again_14__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 양산형 니케가 자신을 어드마이어 호 점검 담당 31호라고 소개하며 빠른 보급 및 출전을 위해 상시 대기 중이고 오늘 새벽 출전 소식을 듣고 작업을 진행 중이라고 말한다 / 선후·근거: sea_you_again_14 L91-L92, L98-L102, L107-L108에서 확인되는 현재 담당 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sea_you_again_14",
+          "line_start": 91,
+          "line_end": 92,
+          "quote": "양산형 니케: 만나서 반갑습니다.\n양산형 니케: 저는 어드마이어 호 점검 담당 31호입니다."
+        },
+        {
+          "scene_id": "sea_you_again_14",
+          "line_start": 98,
+          "line_end": 102,
+          "quote": "양산형 니케: 어드마이어 호는 거대한 군함으로서 출전 시에 많은 준비가 필요합니다.\n양산형 니케: 그래서 저희는 빠른 보급 및 출전을 위해 상시 대기 중인 양산형 니케들입니다.\n양산형 니케: 크게 나누어서 어드마이어 호 점검팀과 엘리베이터 점검팀으로 나뉘어져 있고요.\n양산형 니케: 오늘 새벽, 어드마이어 호의 출전 소식을 듣고 다 함께 작업을 진행 중에 있었고.\n양산형 니케: 3시간 이내로 완료될 예정입니다."
+        },
+        {
+          "scene_id": "sea_you_again_14",
+          "line_start": 107,
+          "line_end": 108,
+          "quote": "양산형 니케: 그럼 점검이 마무리되면 다시 말씀드리도록 하겠습니다!\n스스로를 점검 담당 31호라고 말한 니케는 뒤를 돌아 어드마이어 호로 돌아갔다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__025",
+      "unit_id": "U021",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엔더슨",
+          "name": "엔더슨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마스트",
+          "name": "마스트",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sea_you_again_14__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 엔더슨이 어드마이어 호의 출전이 결정되었다며 부재중인 리더 헬름 대신 마스트와 앵커에게 고립된 인원들의 무사 생환 임무를 전적으로 맡기고 마스트가 이를 수락한다 / 선후·근거: sea_you_again_14 L21-L28, L35-L36에서 명령 하달과 수락으로 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sea_you_again_14",
+          "line_start": 21,
+          "line_end": 28,
+          "quote": "엔더슨: 지상 바다에 타일런트 급 랩쳐 [크라켄]의 출연으로 카운터스 스쿼드 및 관련 니케들이 고립되어 있는 상태일세.\n엔더슨: 결론적으로 어드마이어 호의 출전이 결정 되었네.\n마스트: ··· ···!\n앵커: ··· ···.\n엔더슨: 이지스 스쿼드의 리더인 헬름이 부재중이므로 너희 둘에게 이 임무를 전적으로 맡기도록 하지.\n엔더슨: 최종 목표는 그들의 무사 생환일세.\n엔더슨: 그 과정에서 필요하다면 크라켄을 쓰러뜨려야겠지.\n엔더슨: 필요한 인원, 물자 등을 잘 모아서 다녀오게."
+        },
+        {
+          "scene_id": "sea_you_again_14",
+          "line_start": 35,
+          "line_end": 36,
+          "quote": "엔더슨: 알겠는가.\n마스트: 아, 알겠수다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__026",
+      "unit_id": "U022",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엔더슨",
+          "name": "엔더슨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앵커",
+          "name": "앵커",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sea_you_again_14__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 엔더슨이 어드마이어 호의 출전이 결정되었다며 부재중인 리더 헬름 대신 마스트와 앵커에게 고립된 인원들의 무사 생환 임무를 전적으로 맡기고 앵커가 이를 수락한다 / 선후·근거: sea_you_again_14 L21-L28, L35-L37에서 명령 하달과 수락으로 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sea_you_again_14",
+          "line_start": 21,
+          "line_end": 28,
+          "quote": "엔더슨: 지상 바다에 타일런트 급 랩쳐 [크라켄]의 출연으로 카운터스 스쿼드 및 관련 니케들이 고립되어 있는 상태일세.\n엔더슨: 결론적으로 어드마이어 호의 출전이 결정 되었네.\n마스트: ··· ···!\n앵커: ··· ···.\n엔더슨: 이지스 스쿼드의 리더인 헬름이 부재중이므로 너희 둘에게 이 임무를 전적으로 맡기도록 하지.\n엔더슨: 최종 목표는 그들의 무사 생환일세.\n엔더슨: 그 과정에서 필요하다면 크라켄을 쓰러뜨려야겠지.\n엔더슨: 필요한 인원, 물자 등을 잘 모아서 다녀오게."
+        },
+        {
+          "scene_id": "sea_you_again_14",
+          "line_start": 35,
+          "line_end": 37,
+          "quote": "엔더슨: 알겠는가.\n마스트: 아, 알겠수다!\n앵커: 알겠어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__027",
+      "unit_id": "U023",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_어드마이어_호_점검팀",
+          "name": "어드마이어 호 점검팀",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__095#E10",
+          "name": "어드마이어 호",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_점검_담당_31호",
+          "name": "점검 담당 31호",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sea_you_again_14__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 자신을 어드마이어 호 점검 담당 31호라 소개한 양산형 니케가 어드마이어 호의 빠른 보급 및 출전을 위해 상시 대기 중인 인력이 크게 어드마이어 호 점검팀과 엘리베이터 점검팀으로 나뉘어 있으며 오늘 새벽 출전 소식을 듣고 작업을 진행 중이라고 설명한다 / 선후·근거: sea_you_again_14 L91-L92, L98-L102에서 확인되는 현재 운용 조직 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sea_you_again_14",
+          "line_start": 91,
+          "line_end": 92,
+          "quote": "양산형 니케: 만나서 반갑습니다.\n양산형 니케: 저는 어드마이어 호 점검 담당 31호입니다."
+        },
+        {
+          "scene_id": "sea_you_again_14",
+          "line_start": 98,
+          "line_end": 102,
+          "quote": "양산형 니케: 어드마이어 호는 거대한 군함으로서 출전 시에 많은 준비가 필요합니다.\n양산형 니케: 그래서 저희는 빠른 보급 및 출전을 위해 상시 대기 중인 양산형 니케들입니다.\n양산형 니케: 크게 나누어서 어드마이어 호 점검팀과 엘리베이터 점검팀으로 나뉘어져 있고요.\n양산형 니케: 오늘 새벽, 어드마이어 호의 출전 소식을 듣고 다 함께 작업을 진행 중에 있었고.\n양산형 니케: 3시간 이내로 완료될 예정입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__028",
+      "unit_id": "U024",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메어리",
+          "name": "메어리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메어리",
+          "name": "메어리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sea_you_again_26__rln_008"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메어리가 아니스와 네온의 말은 전혀 신뢰가 안 가지만 헬름은 믿음직하다고 평가한다 / 선후·근거: sea_you_again_26 L228-L229에서 메어리가 밝힌 현재 신뢰 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sea_you_again_26",
+          "line_start": 228,
+          "line_end": 229,
+          "quote": "메어리: 음~\n메어리: 아니스와 네온의 말은 전혀 신뢰가 안 가지만 헬름은 믿음직하니까 특별히 허락해 드릴게요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__029",
+      "unit_id": "U024",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메어리",
+          "name": "메어리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sea_you_again_26__rln_008"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 무리는 안 할 테니 같이 놀아도 되겠냐는 헬름의 요청에 메어리가 자신이 허락하기 전까지 수영은 안 된다는 조건을 붙여 특별히 허락하고 헬름이 알겠다고 따른다 / 선후·근거: sea_you_again_26 L222, L228-L231에서 허락 권한 행사와 수락으로 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sea_you_again_26",
+          "line_start": 222,
+          "line_end": 222,
+          "quote": "헬름: 메어리, 무리는 안 할 테니까 같이 놀아도 될까?"
+        },
+        {
+          "scene_id": "sea_you_again_26",
+          "line_start": 228,
+          "line_end": 231,
+          "quote": "메어리: 음~\n메어리: 아니스와 네온의 말은 전혀 신뢰가 안 가지만 헬름은 믿음직하니까 특별히 허락해 드릴게요.\n메어리: 단, 제가 허락하기 전까지 수영은 안 돼요.\n헬름: 알겠어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__030",
+      "unit_id": "U025",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_이지스_스쿼드",
+          "name": "이지스 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__001#E1",
+          "name": "방주",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sea_you_again_27__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 어드마이어 호와 자신들 넷은 방주의 유일무이한 해군인 이지스 스쿼드라고 말한다 / 선후·근거: sea_you_again_27 L76-L79에서 헬름이 밝힌 현재 소속 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sea_you_again_27",
+          "line_start": 76,
+          "line_end": 79,
+          "quote": "헬름: 어드마이어 호는 넓은 대양을 가로지를 거고.\n헬름: 우린 그 위에서 전투를 준비하고 있겠지.\n헬름: 우리 넷은 방주의 유일무이한 해군.\n헬름: 이지스 스쿼드니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__031",
+      "unit_id": "U026",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라이",
+          "name": "라이",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__030#E1",
+          "name": "나루",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라이",
+          "name": "라이",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "school_of_lock_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라이가 자신은 나루들이랑 같이 있으면 엄청 강하다고 말한다 / 선후·근거: school_of_lock_04 L46-L48에서 라이가 밝힌 현재 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "school_of_lock_04",
+          "line_start": 46,
+          "line_end": 48,
+          "quote": "라이: 그러니까 나도 안 해도 되지 않을까?\n라이: 나는 나루들이랑 같이 있으면 엄청 강하니까!\n라이: 필기시험 정도는 망쳐도 되는 거 아닐까?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__032",
+      "unit_id": "U027",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_디에스",
+          "name": "디에스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_통합_P반",
+          "name": "통합 P반",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "school_of_lock_13__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 한 학기가 끝나며 마르차나가 통합 P반의 출석부를 훑어 트레이시와 함께 디에스의 이름을 부른 뒤 출석부를 움켜쥐며 영구 제명 처분을 확인한다 / 선후·근거: school_of_lock_13 L54, L58-L72에서 학기 종료 시점에 확정된 영구 제명이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "school_of_lock_13",
+          "line_start": 54,
+          "line_end": 54,
+          "quote": "마르차나의 손가락이 통합 P반의 출석부를 훑고 내려갔다."
+        },
+        {
+          "scene_id": "school_of_lock_13",
+          "line_start": 58,
+          "line_end": 72,
+          "quote": "마르차나: ···합격.\n마르차나: ···우노.\n마르차나: 베니···.\n찍-\n들고 있는 사인펜으로 학생들의 이름에 빗금을 쳤다.\n마르차나: ···탈락 후 리셋.\n마르차나: 트레이시···.\n마르차나: 디에스···.\n마르차나: ··· ···.\n꾸깃-\n마르차나의 두 손이 출석부를 움켜쥐었다.\n마르차나: 영구 제명···!\n짧은 듯 길었던 한 학기가 끝이 나고,\n마르차나의 두 손에는 지켜낸 학생들과,\n지켜내지 못한 학생들이 가려졌다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__033",
+      "unit_id": "U028",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_베니",
+          "name": "베니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_통합_P반",
+          "name": "통합 P반",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "school_of_lock_13__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 한 학기가 끝나며 마르차나가 통합 P반의 출석부에서 우노와 함께 베니의 이름을 부르고 사인펜으로 이름에 빗금을 치며 탈락 후 리셋 처분을 확인한다 / 선후·근거: school_of_lock_13 L54-L63, L70-L72에서 학기 종료 시점에 확정된 탈락 후 리셋 처분이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "school_of_lock_13",
+          "line_start": 54,
+          "line_end": 63,
+          "quote": "마르차나의 손가락이 통합 P반의 출석부를 훑고 내려갔다.\n마르차나: 아인···.\n마르차나: 카르히···.\n마르차나: 트리세라···.\n마르차나: ···합격.\n마르차나: ···우노.\n마르차나: 베니···.\n찍-\n들고 있는 사인펜으로 학생들의 이름에 빗금을 쳤다.\n마르차나: ···탈락 후 리셋."
+        },
+        {
+          "scene_id": "school_of_lock_13",
+          "line_start": 70,
+          "line_end": 72,
+          "quote": "짧은 듯 길었던 한 학기가 끝이 나고,\n마르차나의 두 손에는 지켜낸 학생들과,\n지켜내지 못한 학생들이 가려졌다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__034",
+      "unit_id": "U029",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_우노",
+          "name": "우노",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_통합_P반",
+          "name": "통합 P반",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "school_of_lock_13__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 한 학기가 끝나며 마르차나가 통합 P반의 출석부에서 우노의 이름을 부르고 베니와 함께 사인펜으로 이름에 빗금을 치며 탈락 후 리셋 처분을 확인한다 / 선후·근거: school_of_lock_13 L54-L63, L70-L72에서 학기 종료 시점에 확정된 탈락 후 리셋 처분이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "school_of_lock_13",
+          "line_start": 54,
+          "line_end": 63,
+          "quote": "마르차나의 손가락이 통합 P반의 출석부를 훑고 내려갔다.\n마르차나: 아인···.\n마르차나: 카르히···.\n마르차나: 트리세라···.\n마르차나: ···합격.\n마르차나: ···우노.\n마르차나: 베니···.\n찍-\n들고 있는 사인펜으로 학생들의 이름에 빗금을 쳤다.\n마르차나: ···탈락 후 리셋."
+        },
+        {
+          "scene_id": "school_of_lock_13",
+          "line_start": 70,
+          "line_end": 72,
+          "quote": "짧은 듯 길었던 한 학기가 끝이 나고,\n마르차나의 두 손에는 지켜낸 학생들과,\n지켜내지 못한 학생들이 가려졌다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__035",
+      "unit_id": "U030",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_트레이시",
+          "name": "트레이시",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_통합_P반",
+          "name": "통합 P반",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "school_of_lock_13__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 한 학기가 끝나며 마르차나가 통합 P반의 출석부를 훑어 트레이시의 이름을 부르고 디에스와 함께 출석부를 움켜쥐며 영구 제명 처분을 확인한다 / 선후·근거: school_of_lock_13 L54, L58-L72에서 학기 종료 시점에 확정된 영구 제명이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "school_of_lock_13",
+          "line_start": 54,
+          "line_end": 54,
+          "quote": "마르차나의 손가락이 통합 P반의 출석부를 훑고 내려갔다."
+        },
+        {
+          "scene_id": "school_of_lock_13",
+          "line_start": 58,
+          "line_end": 72,
+          "quote": "마르차나: ···합격.\n마르차나: ···우노.\n마르차나: 베니···.\n찍-\n들고 있는 사인펜으로 학생들의 이름에 빗금을 쳤다.\n마르차나: ···탈락 후 리셋.\n마르차나: 트레이시···.\n마르차나: 디에스···.\n마르차나: ··· ···.\n꾸깃-\n마르차나의 두 손이 출석부를 움켜쥐었다.\n마르차나: 영구 제명···!\n짧은 듯 길었던 한 학기가 끝이 나고,\n마르차나의 두 손에는 지켜낸 학생들과,\n지켜내지 못한 학생들이 가려졌다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__036",
+      "unit_id": "U031",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나가",
+          "name": "나가",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_L반",
+          "name": "L반",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "dazzling_cupid_00__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 맡은 졸업반 L반 교실 앞에서 만난 학생 나가가 수업 시작 종소리가 울리고 일단 들어가자는 지휘관의 말에 알았다고 답하며 함께 들어가 첫 수업이 시작된다 / 선후·근거: dazzling_cupid_00 L19-L21, L50, L60-L69에서 L반 학생 소속이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "dazzling_cupid_00",
+          "line_start": 19,
+          "line_end": 21,
+          "quote": "수업 시작 약 5분 전, 교실 앞에 겨우 도착했다.\n여기구나. 내가 맡을 반이.\n졸업반, L반."
+        },
+        {
+          "scene_id": "dazzling_cupid_00",
+          "line_start": 50,
+          "line_end": 50,
+          "quote": "티아의 뒤에서 나타나, 티아를 혼내는 이 어른스러운 학생의 이름은 [나가]다."
+        },
+        {
+          "scene_id": "dazzling_cupid_00",
+          "line_start": 60,
+          "line_end": 69,
+          "quote": "딩동댕동-\n수업 시작 종소리!\n[CHOICE_START]\n  [OPTION TEXT=\"일단 들어가자!\"]\n  [OPTION_END]\n[CHOICE_END]\n티아: 응!\n나가: 알았어~\n이리하여.\n나, 지휘관의 설레는 첫 수업이 시작되었다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__037",
+      "unit_id": "U032",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_티아",
+          "name": "티아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_L반",
+          "name": "L반",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "dazzling_cupid_00__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 맡은 졸업반 L반 교실 앞에서 만난 학생 티아가 수업 시작 종소리가 울리고 일단 들어가자는 지휘관의 말에 응이라고 답하며 함께 들어가 첫 수업이 시작된다 / 선후·근거: dazzling_cupid_00 L19-L21, L34, L60-L69에서 L반 학생 소속이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "dazzling_cupid_00",
+          "line_start": 19,
+          "line_end": 21,
+          "quote": "수업 시작 약 5분 전, 교실 앞에 겨우 도착했다.\n여기구나. 내가 맡을 반이.\n졸업반, L반."
+        },
+        {
+          "scene_id": "dazzling_cupid_00",
+          "line_start": 34,
+          "line_end": 34,
+          "quote": "이 학생은 [티아]."
+        },
+        {
+          "scene_id": "dazzling_cupid_00",
+          "line_start": 60,
+          "line_end": 69,
+          "quote": "딩동댕동-\n수업 시작 종소리!\n[CHOICE_START]\n  [OPTION TEXT=\"일단 들어가자!\"]\n  [OPTION_END]\n[CHOICE_END]\n티아: 응!\n나가: 알았어~\n이리하여.\n나, 지휘관의 설레는 첫 수업이 시작되었다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__038",
+      "unit_id": "U033",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "a.c.p.u._freeze_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 키리가 카운터스 분들을 편견 없이 자신을 봐 준 분들이라고 말한다 / 선후·근거: a.c.p.u._freeze_02 L111-L112에서 키리가 밝힌 카운터스의 태도에 대한 인식이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_02",
+          "line_start": 111,
+          "line_end": 112,
+          "quote": "키리: 네!\n키리: ···편견 없이 저를 봐주신 카운터스 분들과 더 친해지고 싶기도 하고···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__039",
+      "unit_id": "U033",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "a.c.p.u._freeze_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 키리가 카운터스 분들과 더 친해지고 싶고 겸사겸사 쇼핑도 도와주고 싶다며 자신이 같이 가도 괜찮을지 묻는다 / 선후·근거: a.c.p.u._freeze_02 L106-L113에서 키리가 밝힌 호감과 동행 제안이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_02",
+          "line_start": 106,
+          "line_end": 113,
+          "quote": "키리: 아, 그러면 제가 같이 가도 괜찮을까요?\n[CHOICE_START]\n  [OPTION TEXT=\"키리가?\"]\n  [OPTION_END]\n[CHOICE_END]\n키리: 네!\n키리: ···편견 없이 저를 봐주신 카운터스 분들과 더 친해지고 싶기도 하고···.\n키리: 겸사겸사 쇼핑도 도와드리고 싶고요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__040",
+      "unit_id": "U033",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__179__039"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "a.c.p.u._freeze_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 쇼핑을 도와주고 싶다며 같이 가도 될지 물은 키리의 제안에 아니스가 우리는 상관없다고 답하고 지휘관이 폴리의 허락을 확인한 뒤 알겠다고 수락해 함께 쇼핑몰로 향한다 / 선후·근거: 앞 기록 D1__179__039의 동행 제안이 a.c.p.u._freeze_02 L114-L124의 수락과 동행 출발로 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_02",
+          "line_start": 106,
+          "line_end": 106,
+          "quote": "키리: 아, 그러면 제가 같이 가도 괜찮을까요?"
+        },
+        {
+          "scene_id": "a.c.p.u._freeze_02",
+          "line_start": 111,
+          "line_end": 124,
+          "quote": "키리: 네!\n키리: ···편견 없이 저를 봐주신 카운터스 분들과 더 친해지고 싶기도 하고···.\n키리: 겸사겸사 쇼핑도 도와드리고 싶고요.\n아니스: 뭐어, 우리는 상관없긴 한데···.\n[CHOICE_START]\n  [OPTION TEXT=\"괜찮겠어, 폴리?\"]\n  [OPTION_END]\n[CHOICE_END]\n폴리: 넹! 준비도 미리 다 끝냈공, 급한 일도 없으니 같이 다녀오세여.\n[CHOICE_START]\n  [OPTION TEXT=\"알겠어.\"]\n  [OPTION_END]\n[CHOICE_END]\n우리는 폴리의 배웅을 받으며 쇼핑몰로 향했다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__041",
+      "unit_id": "U034",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__001#E1",
+          "name": "방주",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "a.c.p.u._freeze_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 키리가 드레이크를 메티스의 드레이크이자 방주의 영웅, 히어로 드레이크라 부르며 아까는 오해해서 죄송하다고 말한다 / 선후·근거: a.c.p.u._freeze_04 L75-L78에서 키리가 밝힌 칭호 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_04",
+          "line_start": 75,
+          "line_end": 78,
+          "quote": "키리: 네!\n키리: 저분이 그 유명한 메티스의 드레이크였군요!\n키리: 방주의 영웅, 히어로 드레이크!\n키리: 아까는 오해해서 죄송해요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__042",
+      "unit_id": "U034",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__001#E1",
+          "name": "방주",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__179__041"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "a.c.p.u._freeze_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 드레이크가 자신을 방주의 영웅, 히어로 드레이크라 부르며 오해했다고 사과한 키리에게 오해가 아니니 사과하지 말라며 자신은 빌런이 맞다고 반박한다 / 선후·근거: 앞 기록 D1__179__041 바로 뒤 줄(a.c.p.u._freeze_04 L79-L80)에서 이어지는 본인 반박이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_04",
+          "line_start": 77,
+          "line_end": 80,
+          "quote": "키리: 방주의 영웅, 히어로 드레이크!\n키리: 아까는 오해해서 죄송해요.\n드레이크: 오해가 아니니까 사과하지 마라!\n드레이크: 나는 빌런이 맞다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__179__043",
+      "unit_id": "U035",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미란다",
+          "name": "미란다",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "a.c.p.u._freeze_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아니스가 미란다가 하는 말이라 신뢰도가 좀 떨어진다고 말한다 / 선후·근거: a.c.p.u._freeze_10 L69-L72에서 미란다의 보고 직후 밝힌 불신 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_10",
+          "line_start": 69,
+          "line_end": 72,
+          "quote": "미란다: 게다가 그 사탕들을 키리가 들고 있다고 합니다!\n폴리: !!\n아니스: ··· ···.\n아니스: 미란다가 하는 말이라 신뢰도가 좀 떨어지는데···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [
+    {
+      "unit_id": "U015",
+      "item_id": "golden_ship_09__rln_001",
+      "reason": "관계 아님",
+      "note": "화자 표기 '투구를 쓴 소녀'가 꼬마가 아니라 '차임'이라는 어엿한 이름이 있다고 본명을 밝히는 동일 인물의 표기 대응만 담고 있어 별칭 유래·개명·작명 관계가 아니다."
+    }
+  ],
+  "merge_suggestions": []
+}
