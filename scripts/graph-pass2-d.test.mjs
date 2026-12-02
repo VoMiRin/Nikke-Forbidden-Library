@@ -13,6 +13,7 @@ import {
   CLAIM_MANY_MEMOS,
   appendPart,
   sampleDAudit,
+  resolveDAuditRate,
   effectiveDEntries,
   effectiveMemoPairs,
   canonStoredKey,
@@ -395,4 +396,20 @@ test('점검 패스 전후 비교: link_id로 추가·지움·고친 칸, item_i
   // 칸 순서만 다른 것은 고침이 아니다
   const same = diffDShards({ candidate_links: [{ link_id: 'a', unit_id: 'U1', x: 1, y: 2 }] }, { candidate_links: [{ y: 2, x: 1, unit_id: 'U1', link_id: 'a' }] });
   assert.equal(same.changed.length, 0);
+});
+
+test('정리·증분 회차 감사는 rate=1 고정, 본 실행 회차는 기본 0.1(설계 2.10절)', () => {
+  const main = [{ bundle_id: 'D1__001', wave: 3 }, { bundle_id: 'D1__002', wave: 3 }];
+  const dr = [{ bundle_id: 'DR1__001', wave: 12, cleanup_round: 1 }, { bundle_id: 'DR1__002', wave: 12, cleanup_round: 1 }];
+  const di = [{ bundle_id: 'DI1__001', wave: 14 }];
+  assert.equal(resolveDAuditRate(main, null), 0.1);
+  assert.equal(resolveDAuditRate(main, '0.2'), 0.2);
+  assert.equal(resolveDAuditRate(dr, null), 1);
+  assert.equal(resolveDAuditRate(dr, '1'), 1);
+  assert.equal(resolveDAuditRate(di, null), 1);
+  assert.throws(() => resolveDAuditRate(dr, '0.1'), /rate=1로 고정/);
+  assert.throws(() => resolveDAuditRate(di, '0.5'), /rate=1로 고정/);
+  assert.throws(() => resolveDAuditRate([...main, dr[0]], null), /섞여/);
+  assert.throws(() => resolveDAuditRate(main, '0'), /0보다 크고/);
+  assert.throws(() => resolveDAuditRate(main, 'abc'), /0보다 크고/);
 });

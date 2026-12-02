@@ -1142,6 +1142,17 @@ export const diffDShards = (before, after) => {
 // ---------------------------------------------------------------------------
 // 감사 표본(2.10절)
 
+/** 정리 회차(DR<k>__)·증분 회차(DI<k>__)는 단위·병합 제안·끝점 변경을 모두 감사한다(설계 2.10절, rate=1 고정) */
+export const FULL_AUDIT_BUNDLE_RE = /^D[RI]\d+__/;
+export const resolveDAuditRate = (selected, rateArg) => {
+  const full = selected.filter((b) => FULL_AUDIT_BUNDLE_RE.test(b.bundle_id) || b.cleanup_round != null);
+  const rate = rateArg == null ? (full.length ? 1 : 0.1) : Number(rateArg);
+  if (!(rate > 0 && rate <= 1)) throw new Error(`--rate는 0보다 크고 1 이하여야 한다(받은 값 ${rateArg})`);
+  if (full.length && full.length !== selected.length) throw new Error(`정리·증분 묶음과 본 실행 묶음이 한 회차에 섞여 있다(${full.map((b) => b.bundle_id).join(', ')})`);
+  if (full.length && rate !== 1) throw new Error(`정리·증분 회차(${full[0].bundle_id} 등)는 --rate=1로 고정이다(설계 2.10절, 받은 값 ${rate})`);
+  return rate;
+};
+
 const rankOf = (seed, id) => sha256(`${seed}|${id}`);
 export const sampleDAudit = ({ units, linksByUnit, memosByUnit, overrides, merges, rate, seed, includeIds = [], bundlePaths }) => {
   const strata = new Map();
@@ -1678,11 +1689,11 @@ const main = async () => {
 
   if (cmd === 'audit-input') {
     const wave = Number(argValue(args, 'wave'));
-    const rate = Number(argValue(args, 'rate') ?? 0.1);
     const judgeFamily = argValue(args, 'judge-family') ?? 'gemini';
     const plan = JSON.parse(fs.readFileSync(P.plan, 'utf8'));
     const ctx = makeCtx();
     const selected = selectWave(plan, wave);
+    const rate = resolveDAuditRate(selected, argValue(args, 'rate'));
     const entries = doneEntries(P, plan, ctx, wave).filter((e) => e.wave === wave);
     if (entries.length !== selected.length) throw new Error(`회차 ${wave} 묶음 중 미완료·검증 실패가 있다(${selected.length - entries.length}개)`);
     const inputPath = path.join(P.audit, `wave_${pad(wave)}_input.json`);
@@ -1748,7 +1759,7 @@ const main = async () => {
     return;
   }
 
-  console.log('사용법: build --all --run=main | build --select="D1__001,…;D1__010,…" --run=pilot | status [--wave=N] | validate <bundle_id> | append-shard <bundle_id> --from=<part.json> | cand <bundle_id> [<unit_id>] | show <scene_id> [시작 끝] | grep <낱말> --bundle= --unit= [--title=a,b] | entity <이름> | finish | check-diff [--wave=N] | audit-input --wave=N [--rate=0.1] | audit-check --wave=N  [--run=pilot|retest|main]');
+  console.log('사용법: build --all --run=main | build --select="D1__001,…;D1__010,…" --run=pilot | status [--wave=N] | validate <bundle_id> | append-shard <bundle_id> --from=<part.json> | cand <bundle_id> [<unit_id>] | show <scene_id> [시작 끝] | grep <낱말> --bundle= --unit= [--title=a,b] | entity <이름> | finish | check-diff [--wave=N] | audit-input --wave=N [--rate=0.1, 정리·증분 회차는 1 고정] | audit-check --wave=N  [--run=pilot|retest|main]');
   process.exitCode = 1;
 };
 
