@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { GRAPH_DATA_DIR, writeJsonAtomic } from './lib.mjs';
 import { selectWave } from './pass2-b-plan.mjs';
@@ -1153,6 +1154,33 @@ export const resolveDAuditRate = (selected, rateArg) => {
   return rate;
 };
 
+/**
+ * 정리 회차 전후 쌍 상태 비교(읽기 전용, DR 지시서 검수 5번, 12-02).
+ * before·after: D_pair_status.json 내용. merges: D_merge_suggestions.json의 suggestions
+ */
+export const diffPairStatus = (before, after, merges = []) => {
+  const cross = (s) => new Map((s.pair_merge_needed ?? []).filter((x) => x.kind === 'cross_bundle').map((x) => [x.pair_key, x.owners.map((o) => `${o.bundle_id}:${o.unit_id}`).join(',')]));
+  const B = cross(before);
+  const A = cross(after);
+  const same = (s) => (s.pair_merge_needed ?? []).filter((x) => x.kind === 'same_bundle').length;
+  const memoSum = (s) => (s.pairs ?? []).reduce((n, x) => n + (x.memos ?? 0), 0);
+  const bySource = {};
+  for (const m of merges) { const k = /^D[RI]\d+__/.test(m.bundle_id) ? m.bundle_id.split('__')[0] : '본 실행'; bySource[k] = (bySource[k] ?? 0) + 1; }
+  return {
+    cross_before: B.size,
+    cross_after: A.size,
+    same_before: same(before),
+    same_after: same(after),
+    memos_before: memoSum(before),
+    memos_after: memoSum(after),
+    added: [...A].filter(([k]) => !B.has(k)).map(([pair_key, owners]) => ({ pair_key, owners })),
+    owner_changed: [...A].filter(([k, v]) => B.has(k) && B.get(k) !== v).map(([pair_key, owners]) => ({ pair_key, before: B.get(pair_key), after: owners })),
+    resolved: [...B.keys()].filter((k) => !A.has(k)),
+    merges_total: merges.length,
+    merges_by_source: bySource,
+  };
+};
+
 const rankOf = (seed, id) => sha256(`${seed}|${id}`);
 export const sampleDAudit = ({ units, linksByUnit, memosByUnit, overrides, merges, rate, seed, includeIds = [], bundlePaths }) => {
   const strata = new Map();
@@ -1727,6 +1755,21 @@ const main = async () => {
     return;
   }
 
+  if (cmd === 'pair-diff') {
+    // 읽기 전용: git 기준(기본 HEAD)의 D_pair_status.json과 지금 것을 비교한다. 정리 회차 보고서 5번용
+    const base = argValue(args, 'base') ?? 'HEAD';
+    const rel = relPath(path.join(P.merged, 'D_pair_status.json'));
+    const before = JSON.parse(execFileSync('git', ['show', `${base}:${rel}`], { encoding: 'utf8', maxBuffer: 1 << 28 }));
+    const after = JSON.parse(fs.readFileSync(path.join(P.merged, 'D_pair_status.json'), 'utf8'));
+    const merges = readJsonIfExists(path.join(P.merged, 'D_merge_suggestions.json'))?.suggestions ?? [];
+    const d = diffPairStatus(before, after, merges);
+    console.log(`[pair-diff] 기준 ${base}: 다른 묶음 겹침 ${d.cross_before} → ${d.cross_after}(해소 ${d.resolved.length}, 새로 ${d.added.length}, 주인 바뀜 ${d.owner_changed.length}), 같은 묶음 겹침 ${d.same_before} → ${d.same_after}, 쌍 메모 합 ${d.memos_before} → ${d.memos_after}`);
+    for (const x of d.added) console.log(`  새 겹침 ${x.pair_key} ← ${x.owners}`);
+    for (const x of d.owner_changed) console.log(`  주인 바뀜 ${x.pair_key}: ${x.before} → ${x.after}`);
+    console.log(`[pair-diff] 병합 제안 누계 ${d.merges_total} ${JSON.stringify(d.merges_by_source)}`);
+    return;
+  }
+
   if (cmd === 'audit-check') {
     const wave = Number(argValue(args, 'wave'));
     const plan = JSON.parse(fs.readFileSync(P.plan, 'utf8'));
@@ -1759,7 +1802,7 @@ const main = async () => {
     return;
   }
 
-  console.log('사용법: build --all --run=main | build --select="D1__001,…;D1__010,…" --run=pilot | status [--wave=N] | validate <bundle_id> | append-shard <bundle_id> --from=<part.json> | cand <bundle_id> [<unit_id>] | show <scene_id> [시작 끝] | grep <낱말> --bundle= --unit= [--title=a,b] | entity <이름> | finish | check-diff [--wave=N] | audit-input --wave=N [--rate=0.1, 정리·증분 회차는 1 고정] | audit-check --wave=N  [--run=pilot|retest|main]');
+  console.log('사용법: build --all --run=main | build --select="D1__001,…;D1__010,…" --run=pilot | status [--wave=N] | validate <bundle_id> | append-shard <bundle_id> --from=<part.json> | cand <bundle_id> [<unit_id>] | show <scene_id> [시작 끝] | grep <낱말> --bundle= --unit= [--title=a,b] | entity <이름> | finish | check-diff [--wave=N] | audit-input --wave=N [--rate=0.1, 정리·증분 회차는 1 고정] | audit-check --wave=N | pair-diff [--base=HEAD]  [--run=pilot|retest|main]');
   process.exitCode = 1;
 };
 

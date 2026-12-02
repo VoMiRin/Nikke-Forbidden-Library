@@ -11,6 +11,7 @@
 # - 판정자가 보고한 뒤 스크립트가 status(읽기 전용)로 통과 여부를 확인한다. [done]이 아니면 같은 판정자에게 다시 맡긴다(최대 MAX_FOLLOWUPS번)
 #   validate는 스크립트가 돌리지 않는다(검증 기록이 늘어 파일럿과 검증 횟수를 비교할 수 없게 된다)
 # - 묶음 하나가 예외로 끝나도 나머지는 계속한다(parallel은 예외 하나에 전부 취소하므로 묶음마다 잡는다)
+# - 2026-12-02: 정리 회차 묶음(plan의 cleanup_round)이면 지시 1번에 DR 보충 규칙 두 줄을 더한다
 # - 판정자 보고·턴 수·시간은 <run root>/workflow/<bundle_id>.json에 쓰고, 감독관에게는 요약만 출력한다
 
 import json
@@ -41,7 +42,7 @@ JUDGE = """너는 GraphRAG Pass 2 D 판정자다. 묶음 하나만 판정한다.
 1. docs/graphrag/GRAPH_RAG_PASS2_D_RULES.md와 docs/graphrag/GRAPH_RAG_PASS2_D_CHECK.md를 읽어라.
    판정 기준은 규칙이 전부다. 점검 지침은 놓치기 쉬운 곳을 다시 보는 순서다. 그 2·3절을 네 판정에 적용하고,
    1·4절(따로 점검하는 사람의 할 일과 보고 형식)은 따르지 않는다.
-   명세·설계·감독관 지시서·scripts 소스·다른 묶음의 출력·감사 파일·data/graph/pass2/d/check/ 아래 파일은 읽지 마라.
+   명세·설계·감독관 지시서·scripts 소스·다른 묶음의 출력·감사 파일·data/graph/pass2/d/check/ 아래 파일은 읽지 마라.{dr}
 2. 입력 {input}, 발췌 {script}. 단위(units)는 엔티티 쌍이고 메모(memos)는 그 쌍의 Pass 1 관계 메모다.
    메모를 하나도 빠뜨리지 마라. 메모마다 관계 기록(candidate_links의 memo_ids)이나 excluded_memos 중 한쪽에 둔다.
    relation_or_change·호칭 요약·앞 단계 맥락·ambiguous_endpoints는 근거가 아니다. 원문으로 확인하라.
@@ -57,6 +58,11 @@ JUDGE = """너는 GraphRAG Pass 2 D 판정자다. 묶음 하나만 판정한다.
 5. {validate}를 그대로 실행한다. 실패하면 최대 3회 수정·재시도한다.
    경고는 원문으로 확인하고 남긴 이유를 보고하라. 통과하려고 근거를 지어내거나 규칙을 고치지 마라.
 6. 규칙 7절 형식의 보고를 finish 도구로 한 번에 내라."""
+
+# 정리 회차(DR<k>__) 묶음은 보충 규칙을 더 읽는다(2026-12-02). 판정 규칙(D_RULES)은 도장에 들어가 고치지 않는다
+DR_LINE = """
+   이 묶음은 정리 회차 묶음이다. docs/graphrag/GRAPH_RAG_PASS2_D_DR_RULES.md도 읽고 그대로 따르라.
+   예전 판정 묶음(prior_owner·prior_owners)의 출력·도장·감사 파일은 찾아 읽지 마라."""
 
 REPORT = {"type": "string"}
 
@@ -75,7 +81,7 @@ def status_line(bundle_id):
 async def judge(b):
     bid = b["bundle_id"]
     rec = {"bundle_id": bid, "started_at": time.time(), "turns": [], "error": None}
-    prompt = JUDGE.format(run=RUN, **b)
+    prompt = JUDGE.format(run=RUN, dr=DR_LINE if b.get("cleanup_round") is not None else "", **b)
     judge_agent = agent(prompt, schema=REPORT, role=f"D 판정자 {bid}", model="inherit")
     try:
         report = await judge_agent("지시대로 이 묶음을 판정하라.")

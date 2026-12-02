@@ -14,6 +14,7 @@ import {
   appendPart,
   sampleDAudit,
   resolveDAuditRate,
+  diffPairStatus,
   effectiveDEntries,
   effectiveMemoPairs,
   canonStoredKey,
@@ -412,4 +413,29 @@ test('정리·증분 회차 감사는 rate=1 고정, 본 실행 회차는 기본
   assert.throws(() => resolveDAuditRate([...main, dr[0]], null), /섞여/);
   assert.throws(() => resolveDAuditRate(main, '0'), /0보다 크고/);
   assert.throws(() => resolveDAuditRate(main, 'abc'), /0보다 크고/);
+});
+
+test('pair-diff: 정리 회차 전후 다른 묶음 겹침의 해소·새로·주인 바뀜과 병합 제안 출처를 나눈다', () => {
+  const o = (b, u) => ({ bundle_id: b, unit_id: u });
+  const before = {
+    pairs: [{ memos: 5 }, { memos: 3 }],
+    pair_merge_needed: [
+      { pair_key: 'a || b', kind: 'cross_bundle', owners: [o('D1__001', 'U001'), o('D1__002', 'U003')] },
+      { pair_key: 'c || d', kind: 'cross_bundle', owners: [o('D1__004', 'U001'), o('D1__005', 'U002')] },
+      { pair_key: 'e || f', kind: 'same_bundle', owners: [o('D1__006', 'U001'), o('D1__006', 'U002')] },
+    ],
+  };
+  const after = {
+    pairs: [{ memos: 8 }],
+    pair_merge_needed: [
+      { pair_key: 'c || d', kind: 'cross_bundle', owners: [o('D1__004', 'U001'), o('DR1__002', 'U001')] },
+      { pair_key: 'g || h', kind: 'cross_bundle', owners: [o('D1__007', 'U001'), o('DR1__001', 'U001')] },
+    ],
+  };
+  const d = diffPairStatus(before, after, [{ bundle_id: 'D1__003' }, { bundle_id: 'DR1__001' }, { bundle_id: 'DR1__002' }]);
+  assert.deepEqual([d.cross_before, d.cross_after, d.same_before, d.same_after, d.memos_before, d.memos_after], [2, 2, 1, 0, 8, 8]);
+  assert.deepEqual(d.resolved, ['a || b']);
+  assert.deepEqual(d.added.map((x) => x.pair_key), ['g || h']);
+  assert.deepEqual(d.owner_changed.map((x) => x.pair_key), ['c || d']);
+  assert.deepEqual(d.merges_by_source, { '본 실행': 1, DR1: 2 });
 });
