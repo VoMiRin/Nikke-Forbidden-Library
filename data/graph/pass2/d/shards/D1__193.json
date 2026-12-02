@@ -1,0 +1,2135 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__193",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U002",
+      "memo_ids": [
+        "persona_on_frontline_09__rln_002"
+      ],
+      "side": "subject",
+      "from": {
+        "ref": "surface",
+        "name": "퀸이라 불린 소녀",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "char_퀸_마코토",
+        "name": "퀸(마코토)",
+        "entity_type": "character"
+      },
+      "confidence": "유력한 해석",
+      "rationale": "53~55줄의 '퀸이라 불린 소녀'가 지휘관을 보며 제대로 인사하겠다고 말한 직후 56줄에서 화자 표기가 '퀸(마코토)'로 바뀌며 코드네임 '퀸'으로 자기소개를 한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_09",
+          "line_start": 53,
+          "line_end": 56,
+          "quote": "퀸이라 불린 소녀: ···그러면.\n소녀가 나를 본다.\n퀸이라 불린 소녀: 제대로 인사할게.\n퀸(마코토): 반가워. [퀸]이라고 부르면 돼."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__193__001",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_모르가나",
+          "name": "모르가나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀸_마코토",
+          "name": "퀸(마코토)",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_모르가나",
+          "name": "모르가나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 모나가 자신을 포함한 '우리 괴도단'에서 퀸이 참모를 맡고 있는 동료라고 밝힌다 / 선후·근거: 10장면 L111-112에서 똑똑하다는 미란다의 말에 모나가 직접 답한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_10",
+          "line_start": 111,
+          "line_end": 112,
+          "quote": "미란다: 그렇습니다! 똑똑합니다!\n모나: 당연하지. 퀸은 우리 괴도단의 참모니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__002",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__075#E3",
+          "name": "섀도",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_11__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아이기스가 자신은 섀도를 섬멸하기 위한 병기이며 다른 세계의 존재나 섀도와 비슷한 다른 존재라도 그 점은 변하지 않는다고 밝힌다 / 선후·근거: 11장면 L220에서 아이기스가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_11",
+          "line_start": 220,
+          "line_end": 220,
+          "quote": "아이기스: 저는 섀도를 섬멸하기 위한 병기입니다. 설령 다른 세계의 존재라 하더라도, 그리고 섀도와 비슷한 다른 존재라고 해도, 그것은 변하지 않습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__003",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_프로토콜",
+          "name": "프로토콜",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_12__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 정보 처리가 특기인 프로토콜 스쿼드에 CCTV 영상에 나온 사람들과 방주의 모든 인물 정보를 대조해 데이터베이스에 없는 사람을 찾아달라고 부탁해 두었다고 말한다 / 선후·근거: 12장면 L48-61에서 그 전에 해 둔 부탁을 지휘관이 전하나 정확한 요청 시점은 원문에 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_12",
+          "line_start": 48,
+          "line_end": 61,
+          "quote": "  [OPTION TEXT=\"···일단 프로토콜 스쿼드에 부탁해 놨어.\"]\n  [OPTION_END]\n[CHOICE_END]\n퀸(마코토): 프로토콜 스쿼드?\n[CHOICE_START]\n  [OPTION TEXT=\"정보 처리가 특기인 스쿼드야.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"CCTV 영상에 나온 사람들이랑, 방주의 모든 인물 정보를 대조해서,\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"데이터베이스에 없는 사람을 찾아달라고 부탁했어.\"]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__004",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_앨든",
+          "name": "앨든",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_16__rln_002"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 팬텀이 일행이 애초에 들어오지 못할 것이라 생각했을 그 남자(앨든)를 아주 오만한 자라고 평가한다 / 선후·근거: 16장면 L61·L146-147에서 팬텀이 '그 남자'를 두고 말하며, 그 남자의 이름이 앨든임은 20장면 L11·L19 결합으로 확인되므로 가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_16",
+          "line_start": 61,
+          "line_end": 61,
+          "quote": "팬텀: ···그 남자는 거미줄을 자신의 수족처럼 부린다고 했소."
+        },
+        {
+          "scene_id": "persona_on_frontline_16",
+          "line_start": 146,
+          "line_end": 147,
+          "quote": "팬텀: 애초에 우리가 들어오지 못할 거라고 생각한 걸 테지.\n팬텀: 아주 오만한 자요."
+        },
+        {
+          "scene_id": "persona_on_frontline_20",
+          "line_start": 11,
+          "line_end": 19,
+          "quote": "퀸(마코토): 이름은 앨든.\n퀸(마코토): 아우터 림 출신···. ···그렇네. [기어 올라왔다]는 표현이 맞을지도 몰라.\n퀸(마코토): 복잡한 세력들 속에서 빠르게 힘을 길렀네.\n[CHOICE_START]\n  [OPTION TEXT=\"엄청나게 신중한 성격이야.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"처음 이 남자를 잡을 때 그래서 좀 고생했어.\"]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__005",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "소중한 사람",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_16__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아이기스가 소중한 사람을 지키고 그 곁에 있는 것이 가장 중요하며 자신에게 있어 그를 소중한 사람으로 인식하고 있다고 밝힌다 / 선후·근거: 16장면 L45-47·L51에서 아이기스가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_16",
+          "line_start": 45,
+          "line_end": 47,
+          "quote": "아이기스: 소중한 사람을 지키는 것···. ···소중한 사람의 곁에 있는 것이, 가장 중요합니다.\n퀀시: 소중한 사람?\n아이기스: 네."
+        },
+        {
+          "scene_id": "persona_on_frontline_16",
+          "line_start": 51,
+          "line_end": 51,
+          "quote": "아이기스: ···저에게 있어 그는, 소중한 사람···. 저는 그렇게 인식하고 있습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__006",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "소중한 사람",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_16__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 퀀시가 아이기스가 말한 '소중한 사람'이 남자친구냐며 연인 관계를 짐작한다 / 선후·근거: 16장면 L46-48에서 퀀시가 묻는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_16",
+          "line_start": 46,
+          "line_end": 48,
+          "quote": "퀀시: 소중한 사람?\n아이기스: 네.\n퀀시: 뭐야~ 남자친구?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__007",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "소중한 사람",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__193__006"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "persona_on_frontline_16__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아이기스가 소중한 사람과 자신이 남자친구 같은 종류의 관계는 아니라고 부정한다 / 선후·근거: 앞 기록 D1__193__006 직후인 16장면 L48-49에서 아이기스가 바로 부인한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_16",
+          "line_start": 48,
+          "line_end": 49,
+          "quote": "퀀시: 뭐야~ 남자친구?\n아이기스: 아니요. 그런 종류의 것은 아닙니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__008",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_브라이언",
+          "name": "브라이언",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_재정부",
+          "name": "재정부",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_19__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 책을 살펴보고 브라이언이 재정부 소속이었다고 말한다 / 선후·근거: 19장면 선택 갈래 L79-84에서 과거 소속으로 언급되며 성립 시점을 특정할 수 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_19",
+          "line_start": 79,
+          "line_end": 84,
+          "quote": "      [OPTION TEXT=\"브라이언··· 이었던 것 같아.\"]\n      [OPTION_END]\n    [CHOICE_END]\n    팬텀: 잠시만 기다리시오.\n    팬텀이 책 하나를 꺼내 살핀다.\n    팬텀: 여기 있소. 재정부 소속이었군."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__009",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_Mr_0",
+          "name": "Mr. 0",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "인간",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미란다",
+          "name": "미란다",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_19__rln_008"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 미란다가 감사부 팀장(Mr. 0)은 니케가 아니라 인간이라고 답한다 / 선후·근거: 19장면 선택 갈래 L265-266에서 미란다가 말하며, 감사부 팀장이 Mr. 0임은 miranda_00 L153-155 결합으로 확인되므로 가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_19",
+          "line_start": 265,
+          "line_end": 266,
+          "quote": "    아이기스: 감사부 팀장님도, 미란다처럼 니케이십니까?\n    미란다: 아닙니다! 인간이십니다!"
+        },
+        {
+          "scene_id": "miranda_00",
+          "line_start": 153,
+          "line_end": 155,
+          "quote": "  [MSG SENDER=\"Mr. 0\"]\n    감사부 팀장입니다\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__010",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미란다",
+          "name": "미란다",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미란다",
+          "name": "미란다",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_19__rln_010"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 미란다가 아이기스와는 친해져서 자신이 니케라는 비밀을 말해도 괜찮다고 신뢰를 밝히고 자신도 영광이라고 답한다 / 선후·근거: 19장면 선택 갈래 L269-273에서 미란다가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_19",
+          "line_start": 269,
+          "line_end": 273,
+          "quote": "    미란다: 제가 니케인 건 비밀이기 때문입니다!\n    아이기스: 저한테는 괜찮습니까?\n    미란다: 예! 아이기스와는 친해져서 괜찮습니다!\n    아이기스: 친해져서··· 그건 매우 영광입니다.\n    미란다: 저도 영광입니다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__011",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미란다",
+          "name": "미란다",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_19__rln_010"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아이기스가 자신과 친해졌다는 미란다의 말에 매우 영광이라며 호의를 표한다 / 선후·근거: 19장면 선택 갈래 L271-272에서 아이기스가 답한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_19",
+          "line_start": 271,
+          "line_end": 272,
+          "quote": "    미란다: 예! 아이기스와는 친해져서 괜찮습니다!\n    아이기스: 친해져서··· 그건 매우 영광입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__012",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미란다",
+          "name": "미란다",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__011#E2",
+          "name": "니케",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미란다",
+          "name": "미란다",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_19__rln_009"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 미란다가 대외적으로는 인간으로 되어 있으나 자신이 니케이며 그것이 비밀이라고 밝힌다 / 선후·근거: 19장면 선택 갈래 L267-269에서 미란다가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_19",
+          "line_start": 267,
+          "line_end": 269,
+          "quote": "    미란다: 아, 저도 대외적으로는 인간으로 되어 있습니다!\n    아이기스: 어째서입니까?\n    미란다: 제가 니케인 건 비밀이기 때문입니다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__013",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_중앙_정부",
+          "name": "중앙 정부",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__125#E15",
+          "name": "중앙 정부 청사",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_19__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아이기스가 도착한 중앙 정부 청사가 중앙 정부의 주요 조직이 모여 있는 장소라고 말한다 / 선후·근거: 19장면 선택 갈래 L185-186에서 아이기스가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_19",
+          "line_start": 185,
+          "line_end": 186,
+          "quote": "    방주로 올라와, 중앙 정부 청사에 도착했다.\n    아이기스: 이곳이 중앙 정부의 주요 조직이 모여있는 장소이군요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__014",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_중앙_정부",
+          "name": "중앙 정부",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__125#E15",
+          "name": "중앙 정부 청사",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미란다",
+          "name": "미란다",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_19__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 미란다가 중앙 정부 청사가 중앙 정부의 주요 조직이 모여 있는 장소라는 말에 그렇다고 확인한다 / 선후·근거: 19장면 선택 갈래 L185-187에서 미란다가 확인해 답한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_19",
+          "line_start": 185,
+          "line_end": 187,
+          "quote": "    방주로 올라와, 중앙 정부 청사에 도착했다.\n    아이기스: 이곳이 중앙 정부의 주요 조직이 모여있는 장소이군요.\n    미란다: 그렇습니다! 저도 오랜만에 왔습니다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__015",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_앨든",
+          "name": "앨든",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__001#E1",
+          "name": "방주",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_20__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 앨든이 아우터 림에서 세력이 너무 커져 다른 조직들에게 위협을 받게 되자 즉시 방주로 활동처를 옮겼다고 말한다 / 선후·근거: 20장면 L11·L22-23에서 과거 경위로 언급되며 성립 시점을 특정할 수 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_20",
+          "line_start": 11,
+          "line_end": 11,
+          "quote": "퀸(마코토): 이름은 앨든."
+        },
+        {
+          "scene_id": "persona_on_frontline_20",
+          "line_start": 22,
+          "line_end": 23,
+          "quote": "팬텀: 세력이 너무 커져서, 아우터 림에서 다른 조직들에게 위협을 받게 되자,\n팬텀: 즉시 방주로 활동처를 옮겼소."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__016",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_앨든",
+          "name": "앨든",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__011#E7",
+          "name": "아우터 림",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀸_마코토",
+          "name": "퀸(마코토)",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_20__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 퀸이 자료를 훑어보며 앨든이 아우터 림 출신이고 복잡한 세력들 속에서 빠르게 힘을 길렀다고 말한다 / 선후·근거: 20장면 L10-13에서 과거 이력으로 언급되며 성립 시점을 특정할 수 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_20",
+          "line_start": 10,
+          "line_end": 13,
+          "quote": "퀸이 자료를 훑어본다.\n퀸(마코토): 이름은 앨든.\n퀸(마코토): 아우터 림 출신···. ···그렇네. [기어 올라왔다]는 표현이 맞을지도 몰라.\n퀸(마코토): 복잡한 세력들 속에서 빠르게 힘을 길렀네."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__017",
+      "unit_id": "U016",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_곰",
+          "name": "곰",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_23__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 곰을 같은 뜻을 가진 훌륭한 괴도로 성장했다며 괜찮다면 정의 괴도단의 일원으로 받아주겠다고 제안한다 / 선후·근거: 23장면 L167-169에서 팬텀이 가입을 권유한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_23",
+          "line_start": 167,
+          "line_end": 169,
+          "quote": "팬텀: 그리고 유키코와 곰, 아이기스도 우리와 같은 뜻을 가진, 훌륭한 괴도로 성장했소.\n팬텀: 보통 사람은 아니라는 뜻이오.\n팬텀: 그대들이 괜찮다면, 정의 괴도단의 일원으로 받아주겠소."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__018",
+      "unit_id": "U016",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_곰",
+          "name": "곰",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__193__017"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "persona_on_frontline_23__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 곰이 이제 괴도가 되었다며 정의 괴도단으로서 열심히 하겠다고 수락하고 팬텀이 원래 세계로 돌아갈 때까지 함께하는 일원으로 받아들여 임시 소속이 성립한다 / 선후·근거: 앞 기록 D1__193__017에 이어 23장면 L173-176·L185-186에서 수락과 확인으로 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_23",
+          "line_start": 173,
+          "line_end": 176,
+          "quote": "곰: 야호! 해냈어곰! 곰도 이제 괴도야곰!\n유키코: 잠깐··· 곰?!\n곰: 유키짱도 곰이랑 같이 정의 괴도단으로서 열심히 하자곰.\n곰: 나쁜 녀석들을 쓰러뜨리고, 선생님들이 있는 곳으로 돌아가는 거야곰!"
+        },
+        {
+          "scene_id": "persona_on_frontline_23",
+          "line_start": 185,
+          "line_end": 186,
+          "quote": "곰: 곰도! 곰도 잘부탁해곰~!\n팬텀: 좋소. 그렇다면 그대들이 다시 원래 세계로 돌아갈 때까지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__019",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_23__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 아이기스를 같은 뜻을 가진 훌륭한 괴도로 성장했다며 괜찮다면 정의 괴도단의 일원으로 받아주겠다고 제안한다 / 선후·근거: 23장면 L167-169에서 팬텀이 가입을 권유한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_23",
+          "line_start": 167,
+          "line_end": 169,
+          "quote": "팬텀: 그리고 유키코와 곰, 아이기스도 우리와 같은 뜻을 가진, 훌륭한 괴도로 성장했소.\n팬텀: 보통 사람은 아니라는 뜻이오.\n팬텀: 그대들이 괜찮다면, 정의 괴도단의 일원으로 받아주겠소."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__020",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__193__019"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "persona_on_frontline_23__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아이기스가 이 세계에서 활동하는 동안 정의 괴도단에 소속되는 것이 이치에 맞다며 돌아가기 전까지 괴도로서 협력하겠다고 수락하고 팬텀이 받아들여 임시 소속이 성립한다 / 선후·근거: 앞 기록 D1__193__019에 이어 23장면 L179-186에서 동의·수락과 확인으로 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_23",
+          "line_start": 179,
+          "line_end": 186,
+          "quote": "아이기스: 저의 소속은 [특별과외활동부]이지만···. 팬텀 씨의 생각에는 동의할 수 있습니다.\n아이기스: 따라서, 이 세계에서 활동하는 동안 정의 괴도단에 소속되는 것은, 이치에 맞다고 느낍니다.\n팬텀: 하하. 말씀 고맙소.\n유키코: ···응. 나도, 정의 괴도단이 될게!\n유키코: 다시 한 번, 잘 부탁해!\n아이기스: 알겠습니다. 돌아가기 전까지, 괴도로서 협력하겠습니다.\n곰: 곰도! 곰도 잘부탁해곰~!\n팬텀: 좋소. 그렇다면 그대들이 다시 원래 세계로 돌아갈 때까지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__021",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_특별과외활동부",
+          "name": "특별과외활동부",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아이기스",
+          "name": "아이기스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_23__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아이기스가 자신의 소속은 특별과외활동부라고 밝힌다 / 선후·근거: 23장면 L179에서 아이기스가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_23",
+          "line_start": 179,
+          "line_end": 179,
+          "quote": "아이기스: 저의 소속은 [특별과외활동부]이지만···. 팬텀 씨의 생각에는 동의할 수 있습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__022",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_유키코",
+          "name": "유키코",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_23__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 유키코를 같은 뜻을 가진 훌륭한 괴도로 성장했다며 괜찮다면 정의 괴도단의 일원으로 받아주겠다고 제안한다 / 선후·근거: 23장면 L167-169에서 팬텀이 가입을 권유한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_23",
+          "line_start": 167,
+          "line_end": 169,
+          "quote": "팬텀: 그리고 유키코와 곰, 아이기스도 우리와 같은 뜻을 가진, 훌륭한 괴도로 성장했소.\n팬텀: 보통 사람은 아니라는 뜻이오.\n팬텀: 그대들이 괜찮다면, 정의 괴도단의 일원으로 받아주겠소."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__023",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_유키코",
+          "name": "유키코",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__193__022"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "persona_on_frontline_23__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 유키코가 자신도 정의 괴도단이 되겠다며 잘 부탁한다고 수락하고 팬텀이 원래 세계로 돌아갈 때까지 함께하는 일원으로 받아들여 임시 소속이 성립한다 / 선후·근거: 앞 기록 D1__193__022에 이어 23장면 L182-186에서 수락과 확인으로 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_23",
+          "line_start": 182,
+          "line_end": 186,
+          "quote": "유키코: ···응. 나도, 정의 괴도단이 될게!\n유키코: 다시 한 번, 잘 부탁해!\n아이기스: 알겠습니다. 돌아가기 전까지, 괴도로서 협력하겠습니다.\n곰: 곰도! 곰도 잘부탁해곰~!\n팬텀: 좋소. 그렇다면 그대들이 다시 원래 세계로 돌아갈 때까지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__024",
+      "unit_id": "U020",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀸_마코토",
+          "name": "퀸(마코토)",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_마음의_괴도단",
+          "name": "마음의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_모르가나",
+          "name": "모르가나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_23__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 퀸이 소속된 괴도단이 마음의 괴도단이냐는 팬텀의 물음에 모나가 팬텀의 말대로 자신들은 마음의 괴도단이라고 확인한다 / 선후·근거: 23장면 L155-160에서 모나가 직접 답한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_23",
+          "line_start": 155,
+          "line_end": 160,
+          "quote": "팬텀: 그렇다면 퀸이 소속된 괴도단은, [마음의 괴도단]인 것이오?\n퀸(마코토): 어···.\n모나: 엇···?\n팬텀: 왜 그러시오?\n모나: 아니, 이렇게 단박에 맞출 줄은 몰라서.\n모나: 팬텀의 말대로 우리는 [마음의 괴도단]이야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__025",
+      "unit_id": "U021",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_심판의_괴도단",
+          "name": "심판의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_23__rln_007"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 새로 합류한 일행이 원래 세계로 돌아갈 때까지 방주를 해하려는 악당에게 심판을 내린다는 뜻으로 팬텀이 자신들을 심판의 괴도단이라 명명한다 / 선후·근거: 23장면 L184-193에서 팬텀이 임시 명칭을 선포하고 뜻을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_23",
+          "line_start": 184,
+          "line_end": 193,
+          "quote": "아이기스: 알겠습니다. 돌아가기 전까지, 괴도로서 협력하겠습니다.\n곰: 곰도! 곰도 잘부탁해곰~!\n팬텀: 좋소. 그렇다면 그대들이 다시 원래 세계로 돌아갈 때까지.\n팬텀: 우리는··· [심판의 괴도단]이오.\n미란다: ?? 심판을 봐야 합니까?\n모나: 아니아니. 갑자기 시합 같은 게 열리지는 않잖아.\n모나: 팬텀이 말하는 심판이라는 건, 역할이 아니라···.\n퀀시: 아, 그렇네~ 아하하. 악당한테 심판을 내린다, 인거지~?\n팬텀: 그렇소. 단순히 정의의 편일 뿐 아니라.\n팬텀: 방주를 해하려는 악당에게 심판을 내릴 시간이오."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__026",
+      "unit_id": "U022",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_유키코",
+          "name": "유키코",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_코노하나사쿠야",
+          "name": "코노하나사쿠야",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_유키코",
+          "name": "유키코",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_24__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 페르소나를 불러내 싸우는 모습을 홀로그램으로 재현했다는 팬텀의 말에 유키코가 사쿠야를 '내 사쿠야'라 부르며 자신이 불러내는 페르소나임을 밝힌다 / 선후·근거: 24장면 L43-45에서 유키코가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_24",
+          "line_start": 43,
+          "line_end": 45,
+          "quote": "팬텀: 다만, 그대들이 페르소나를 불러내 싸우는 보습이 인상깊었기에,\n팬텀: 홀로그램 기술을 이용해 비슷한 느낌으로 만들어 보았소.\n유키코: 홀로그램 기술···?! 대단해. 정말 내 사쿠야처럼 나타나는 것처럼 보여!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__027",
+      "unit_id": "U023",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_은화",
+          "name": "은화",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_곰",
+          "name": "곰",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_곰",
+          "name": "곰",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "timeline",
+        "scene_id": "persona_on_frontline_22",
+        "evidence": [
+          {
+            "scene_id": "persona_on_frontline_22",
+            "line_start": 176,
+            "line_end": 179,
+            "quote": "은화: 여러분의 기초 전술 훈련을 담당하게 된 은화라고 한다.\n은화: 대강의 사정은 꼴ㅌ··· 다시.\n은화: ···대강의 사정은 너희 옆의 지휘관에게 들었다.\n은화: 다만, 니케가 아니라 해도 내가 훈련을 맡은 이상, 봐주지는 않는다."
+          },
+          {
+            "scene_id": "persona_on_frontline_22",
+            "line_start": 258,
+            "line_end": 268,
+            "quote": "곰: 서, 서른곰···!\n[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]\n···이렇게 될 거였으니까.\n곰: ···!!!\n은화: 다시 30회. 실시.\n베스티: 지, 집중해야 돼.\n베스티: 이, 일부러 마지막 가까워오면 아, 압박하는 거니까···.\n곰: 히, 힘들어곰···."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_25__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 곰이 은화에게 단련받은 힘을 보여주겠다고 말하며 훈련을 담당한 은화와의 사제 관계를 회고한다 / 선후·근거: 실제 훈련은 앞선 22장면 L176-179·L258-268에서 이뤄졌고 25장면 L216-217에서 곰이 이를 되짚는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_25",
+          "line_start": 216,
+          "line_end": 217,
+          "quote": "곰: 곰도 전력을 다할게곰~!\n곰: 은화짱에게 단련받은 힘, 보여줄거야곰!!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__028",
+      "unit_id": "U024",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_마음의_괴도단",
+          "name": "마음의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_모르가나",
+          "name": "모르가나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_25__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 모나가 마음의 괴도단과 정의 괴도단의 공동 전선이라고 선언한다 / 선후·근거: 25장면 L218에서 모나가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_25",
+          "line_start": 218,
+          "line_end": 218,
+          "quote": "모나: 좋아! 우리들 [마음의 괴도단]과 [정의 괴도단]의 공동 전선이다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__029",
+      "unit_id": "U025",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_앨든",
+          "name": "앨든",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_아내__b86f2e",
+          "name": "아내",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_앨든",
+          "name": "앨든",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_26__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 인자해 보이는 남자(앨든)가 상대를 자신의 '아내'라고 부르며 부부 관계임을 밝힌다 / 선후·근거: 26장면 L93-95에서 남자가 직접 말하며, 인자해 보이는 남자가 앨든임은 20장면 L11·L19 결합으로 확인되므로 가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_26",
+          "line_start": 93,
+          "line_end": 95,
+          "quote": "인자해 보이는 남자: 아내는 평범한, 선량한 사람입니다.\n인자해 보이는 남자: 저 같은 인간에게는 어울리지 않는 사람이죠.\n인자해 보이는 남자: 면목 없지만··· 아내에게 피해가 가지 않도록, 힘을 써주실 수 있으십니까."
+        },
+        {
+          "scene_id": "persona_on_frontline_20",
+          "line_start": 11,
+          "line_end": 19,
+          "quote": "퀸(마코토): 이름은 앨든.\n퀸(마코토): 아우터 림 출신···. ···그렇네. [기어 올라왔다]는 표현이 맞을지도 몰라.\n퀸(마코토): 복잡한 세력들 속에서 빠르게 힘을 길렀네.\n[CHOICE_START]\n  [OPTION TEXT=\"엄청나게 신중한 성격이야.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"처음 이 남자를 잡을 때 그래서 좀 고생했어.\"]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__030",
+      "unit_id": "U025",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_앨든",
+          "name": "앨든",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_아내__b86f2e",
+          "name": "아내",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_앨든",
+          "name": "앨든",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_26__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 인자해 보이는 남자(앨든)가 아내를 자신 같은 인간에게는 어울리지 않는 평범하고 선량한 사람이라 아끼며 아내에게 피해가 가지 않도록 힘을 써 달라고 부탁한다 / 선후·근거: 26장면 L93-95에서 남자가 말하며, 인자해 보이는 남자가 앨든임은 20장면 L11·L19 결합으로 확인되므로 가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_26",
+          "line_start": 93,
+          "line_end": 95,
+          "quote": "인자해 보이는 남자: 아내는 평범한, 선량한 사람입니다.\n인자해 보이는 남자: 저 같은 인간에게는 어울리지 않는 사람이죠.\n인자해 보이는 남자: 면목 없지만··· 아내에게 피해가 가지 않도록, 힘을 써주실 수 있으십니까."
+        },
+        {
+          "scene_id": "persona_on_frontline_20",
+          "line_start": 11,
+          "line_end": 19,
+          "quote": "퀸(마코토): 이름은 앨든.\n퀸(마코토): 아우터 림 출신···. ···그렇네. [기어 올라왔다]는 표현이 맞을지도 몰라.\n퀸(마코토): 복잡한 세력들 속에서 빠르게 힘을 길렀네.\n[CHOICE_START]\n  [OPTION TEXT=\"엄청나게 신중한 성격이야.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"처음 이 남자를 잡을 때 그래서 좀 고생했어.\"]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__031",
+      "unit_id": "U028",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_그레이브",
+          "name": "그레이브",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_신_빌런_연합",
+          "name": "신 빌런 연합",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "great_villain_union_03__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 드레이크에게 '그레그레'라 불리는 그레이브가 면접 합격을 거쳐 빌런 연합을 지탱하는 두 날개 중 하나로 신 빌런 연합에 합류해 주둔지에서 소소한 악행을 함께 시작한다 / 선후·근거: 03장면 L140-145·L174-184 대화와 지문으로 합류 및 활동 개시가 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "great_villain_union_03",
+          "line_start": 140,
+          "line_end": 145,
+          "quote": "그레이브: 하아-\n[CHOICE_START]\n  [OPTION TEXT=\"그레이브?!\"]\n  [OPTION_END]\n[CHOICE_END]\n드레이크: 그레그레! 네 녀석!"
+        },
+        {
+          "scene_id": "great_villain_union_03",
+          "line_start": 174,
+          "line_end": 184,
+          "quote": "드레이크: 합격이다! 그레그레!\n그레이브: 갑자기 돌아가고 싶어졌다.\n[CHOICE_START]\n  [OPTION TEXT=\"이런 게··· 면접?\"]\n  [OPTION_END]\n[CHOICE_END]\n우여곡절 끝에, 신 빌런 연합은 마침내 완성되었다.\n위대한 악의 카리스마, 드레이크.\n빌런 연합을 지탱하는 두 날개, 그레그레와 지즈.\n그리고 작전 참모인 나, 지휘관까지.\n그렇게 우린 주둔지에서 소소한 악행을 저지르기 시작했다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__032",
+      "unit_id": "U029",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레비아탄",
+          "name": "레비아탄",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레비아탄",
+          "name": "레비아탄",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "great_villain_union_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 레비아탄이 드레이크는 맨날 이상한 짓만 골라서 한다며 어떻게 믿고 맡기느냐고 불신을 드러낸다 / 선후·근거: 04장면 L52-53에서 레비아탄이 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "great_villain_union_04",
+          "line_start": 52,
+          "line_end": 53,
+          "quote": "레비아탄: 마음은 고맙긴 한데, 어떻게 믿고 맡기냐고.\n레비아탄: 더군다나 저 드레이크는 맨날 이상한 짓만 골라서 하는···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__033",
+      "unit_id": "U032",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__017#E1",
+          "name": "갱생관",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "coin_rush_show_down_02__rln_011"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마나가 CEO 직속 명령에 따라 겸직으로 갱생관의 갱생 프로그램도 담당하고 있다고 밝힌다 / 선후·근거: 02장면 L113-115에서 현재 담당 중인 직무임을 마나가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "coin_rush_show_down_02",
+          "line_start": 113,
+          "line_end": 115,
+          "quote": "마나: 저는 M.M.R.의 연구원이 메인 잡입니다만.\n마나: 겸직으로 갱생관의 갱생 프로그램도 담당하고 있습니다.\n마나: CEO 직속 명령이었으니까요. 거부권은 없었습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__034",
+      "unit_id": "U033",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_플로라",
+          "name": "플로라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_플로라",
+          "name": "플로라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "coin_rush_show_down_02__rln_009"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 플로라가 코인 러시에 주기적으로 꽃을 납품해 정원의 위상을 높여 로벨리아 님(슈엔)이 함부로 할 수 없게 만들고, 변덕이 심한 로벨리아 님에게서 살아남기 위해 다음을 준비한다고 경계심을 드러낸다 / 선후·근거: 02장면 L93-101에서 플로라가 말하며, '로벨리아 님'이 미실리스 사장 슈엔을 가리킴은 secret_garden_00 L28-34·L42·L64-65와 coin_rush_show_down_02 L40-41 결합으로 확인되므로 가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "coin_rush_show_down_02",
+          "line_start": 93,
+          "line_end": 101,
+          "quote": "플로라: 코인 러시는 방주에서 둘째라면 서러울 정도로 언제나 북적이는 곳.\n플로라: 그곳에 주기적으로 꽃을 납품할 수 있기를 바래요.\n플로라: 그렇게 되면 정원의 위상이 더 올라갈 것이고, 로벨리아 님도 함부로 할 수 없게 될 테니까요.\n플로라: 이번 시합을 통해 꽃의 아름다움을 적극적으로 어필해, 카네이션 님의 눈에 드는 것이 목적이죠.\n[CHOICE_START]\n  [OPTION TEXT=\"야심가구나.\"]\n  [OPTION_END]\n[CHOICE_END]\n플로라: 변덕이 심한 로벨리아 님에게서 살아남기 위해서는 저도 다음을 준비해야 하니까요."
+        },
+        {
+          "scene_id": "coin_rush_show_down_02",
+          "line_start": 40,
+          "line_end": 41,
+          "quote": "마나: 슈엔 CEO는 이 시합에서 반드시 이기고 싶어 심혈을 기울였습니다.\n마나: 플랜 A. 미실리스 최강의 스쿼드 메티스의 참가."
+        },
+        {
+          "scene_id": "secret_garden_00",
+          "line_start": 28,
+          "line_end": 34,
+          "quote": "리안: 제가 이곳에 온 이유는.\n리안: 사장님의 지시사항을 전달하기 위해서입니다.\n톡- 토독- 토도독-!\n리안은 태블릿을 두드렸다.\n리안: 이것을.\n플로라는 리안에게 태블릿을 전달받았고. 태블릿에 적힌 서류를 읽기 시작했다.\n플로라: ···보타닉 가든 스쿼드는 2주 내에 정원을 처분하도록 한다. 이유는 아래와 같다."
+        },
+        {
+          "scene_id": "secret_garden_00",
+          "line_start": 42,
+          "line_end": 42,
+          "quote": "플로라: 그래도 로벨리아 님이 직접 쓰신 거기도 하고. 샐비어님께서 여기까지 오셨으니 다 읽어주는 게 예의 아닐까요?"
+        },
+        {
+          "scene_id": "secret_garden_00",
+          "line_start": 64,
+          "line_end": 65,
+          "quote": "리안: 사장님께서는 이번 연간 보고서를 보시고서는 이런 판단을 내린 게 아닐까 싶습니다.\n리안: 미실리스 정기 연간 보고서에 따르면. 정원 유지에 많은 돈이 쓰이고 있는 건 사실이니까요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__035",
+      "unit_id": "U034",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_스쿨_서클",
+          "name": "스쿨 서클",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미미르_부속_고등학교",
+          "name": "미미르 부속 고등학교",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "coin_rush_show_down_02__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마나가 스쿨 서클이 미미르 부속 고교 소속이며 학생 신분인 니케들이라고 설명한다 / 선후·근거: 02장면 L50-51에서 마나가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "coin_rush_show_down_02",
+          "line_start": 50,
+          "line_end": 51,
+          "quote": "마나: 미미르 부속 고교 소속의 스쿨 서클 및 다즐링 펄의 참가.\n마나: 학생 신분인 니케에게 엔터테인먼트한 복장을 입힐 수 없어 참가 불가합니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__036",
+      "unit_id": "U035",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_리얼_카인드니스",
+          "name": "리얼 카인드니스",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미실리스",
+          "name": "미실리스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마나",
+          "name": "마나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "coin_rush_show_down_02__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마나가 슈엔 CEO가 시합 참가를 위해 미실리스 스쿼드들을 검토한 끝에 플랜 C로 리얼 카인드니스 스쿼드가 참가하는 것으로 결정되었다고 설명한다 / 선후·근거: 02장면 L40-41·L56-58에서 미실리스 측 참가 후보로 선정된 현재 소속 스쿼드임을 마나가 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "coin_rush_show_down_02",
+          "line_start": 40,
+          "line_end": 41,
+          "quote": "마나: 슈엔 CEO는 이 시합에서 반드시 이기고 싶어 심혈을 기울였습니다.\n마나: 플랜 A. 미실리스 최강의 스쿼드 메티스의 참가."
+        },
+        {
+          "scene_id": "coin_rush_show_down_02",
+          "line_start": 56,
+          "line_end": 58,
+          "quote": "마나: 이외의 니케들은 모두 파견 형태로 뿔뿔히 흩어져 있는 상태라, 제대로 된 팀워크를 발휘할 수 없는 상태입니다.\n마나: 결국 플랜 C까지 내려오게 되었고,\n마나: 리얼 카인드니스 스쿼드가 참가하는 것으로 결정되었습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__193__037",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_유키코",
+          "name": "유키코",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_유키코",
+          "name": "유키코",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "persona_on_frontline_09__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 유키코가 성명 아마기 유키코를 밝히며 앞으로 '유키코'라고 불러 달라고 호칭을 정하고, 퀸(마코토)이 곧바로 그 호칭으로 부른다. 한 대상 안의 호칭 제안과 채택이다 / 선후·근거: persona_on_frontline_09 L76 제안, L79 채택",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_09",
+          "line_start": 76,
+          "line_end": 76,
+          "quote": "유키코: 아마기 유키코입니다. 유키코라고 불러 주시면 돼요."
+        },
+        {
+          "scene_id": "persona_on_frontline_09",
+          "line_start": 79,
+          "line_end": 79,
+          "quote": "퀸(마코토): 팬텀, 퀀시, 미란다. 그리고 유키코, 쿠마, 아이기스군. 반가워."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [
+    {
+      "unit_id": "U002",
+      "item_id": "persona_on_frontline_09__rln_002",
+      "reason": "관계 아님",
+      "note": "서술 표기 '퀸이라 불린 소녀'가 코드네임 '퀸'으로 자기소개하며 '퀸(마코토)'로 표기되는 동일 인물의 표기 전환만 담고 있어 별칭 유래나 개명이 아니다"
+    },
+    {
+      "unit_id": "U015",
+      "item_id": "persona_on_frontline_21__rln_001",
+      "reason": "일회성 행동",
+      "note": "시프티가 지휘관의 필요 장비 목록을 슈엔에게 전달하겠다고 말하는 단발 업무 연락에 그치며 두 인물 사이의 지속적인 관계 상태는 드러나지 않는다"
+    },
+    {
+      "unit_id": "U026",
+      "item_id": "persona_on_frontline_26__rln_004",
+      "reason": "관계 아님",
+      "note": "지금까지 코드 네임으로 불리던 '모나'의 본명이 '모르가나'라는 동일 인물의 두 표기 대응만 밝히며 별칭 유래나 개명은 없다"
+    },
+    {
+      "unit_id": "U027",
+      "item_id": "persona_on_frontline_26__rln_003",
+      "reason": "관계 아님",
+      "note": "지금까지 쓰던 코드 네임 '퀸' 대신 본명이 '니지마 마코토'이며 이름인 '마코토'로 불러 달라는 동일 인물의 표기 대응만 밝히고 별칭 유래나 개명은 없다"
+    },
+    {
+      "unit_id": "U030",
+      "item_id": "coin_rush_show_down_00__rln_003",
+      "reason": "관계 아님",
+      "note": "잉그리드가 미실리스를 '미사일스'라고 비꼬아 부르고 슈엔이 그만하라며 반발하는 대화로 미실리스 자체의 별칭 유래나 개명·호칭 합의가 아니다"
+    },
+    {
+      "unit_id": "U031",
+      "item_id": "coin_rush_show_down_01__rln_001",
+      "reason": "일회성 행동",
+      "note": "광합성 농담을 주고받으며 플로라가 마나를 '아스타님'이라 부르나 호칭의 유래나 합의가 없고 지속되는 관계 상태나 변화도 드러나지 않는다"
+    }
+  ],
+  "merge_suggestions": [
+    {
+      "suggestion_id": "D1__193__M01",
+      "unit_ids": [
+        "U002"
+      ],
+      "targets": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀸_마코토",
+          "name": "퀸(마코토)",
+          "entity_type": "character"
+        },
+        {
+          "ref": "surface",
+          "name": "퀸이라 불린 소녀",
+          "entity_type": null
+        }
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "53~55줄의 '퀸이라 불린 소녀'가 지휘관을 보며 제대로 인사하겠다고 말한 직후 56줄에서 화자 표기가 '퀸(마코토)'로 바뀌며 코드네임 '퀸'으로 자기소개를 하므로 동일 인물이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "persona_on_frontline_09",
+          "line_start": 53,
+          "line_end": 56,
+          "quote": "퀸이라 불린 소녀: ···그러면.\n소녀가 나를 본다.\n퀸이라 불린 소녀: 제대로 인사할게.\n퀸(마코토): 반가워. [퀸]이라고 부르면 돼."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2595 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__188",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U019",
+      "memo_ids": ["goddess_fall_23__rln_004"],
+      "side": "subject",
+      "from": {
+        "ref": "surface",
+        "name": "퀸",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "char2_퀸",
+        "name": "퀸",
+        "entity_type": "character"
+      },
+      "confidence": "가능성",
+      "rationale": "니힐리스타가 거부할 수 없는 명령을 내린 주체를 '위대하신 어머니'라 부르며, 뒤 장면에서 '위대하신 어머니'의 몸이 곧 개체 '퀸'임이 드러난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_23",
+          "line_start": 187,
+          "line_end": 189,
+          "quote": "니힐리스타: [명령]이거든.\n니힐리스타: 거부할 수 없는, 거지 같은 명령.\n니힐리스타: 하하. 죽음을 각오하고 싸우라신다. 위대하신 어머니께서."
+        },
+        {
+          "scene_id": "goddess_fall_25",
+          "line_start": 30,
+          "line_end": 34,
+          "quote": "니힐리스타: 이거나 쳐드십쇼--!! 어머니--!!\n붉은 용은 스스로가 독잔이 되어.\n위대하신 어머니의 몸에 달려들었다.\n콰아아아앙--!!\n머리 둘의 붉은 용이 퀸에게 들이받는다."
+        }
+      ]
+    },
+    {
+      "unit_id": "U020",
+      "memo_ids": ["goddess_fall_23__rln_001"],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "퀸",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "term",
+        "term_key": "A2__138#E2",
+        "name": "퀸",
+        "entity_type": "faction_or_species"
+      },
+      "confidence": "유력한 해석",
+      "rationale": "미러가 마리안은 개체 퀸의 다음 바디가 아니라 '차기 퀸'이라는 나유타에게 한 말이 맞다고 밝혀 수장 지위·등급으로서의 퀸을 가리킨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_23",
+          "line_start": 4,
+          "line_end": 10,
+          "quote": "장화: 마리안 얘기야.\n장화: 나유타에게는 차기 퀸. 토커티브에게는 퀸의 다음 바디.\n장화: 어느 쪽이 맞는 거야?\n미러: 그야 당연히.\n미러: 나유타 쪽이 맞죠.\n장화: 토커티브를 속인 거네?\n미러: 예. 안 그럴 이유가 없거든요."
+        }
+      ]
+    },
+    {
+      "unit_id": "U027",
+      "memo_ids": ["blank_ticket_07__rln_001"],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "할머니",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "char_노라",
+        "name": "노라",
+        "entity_type": "character"
+      },
+      "confidence": "유력한 해석",
+      "rationale": "같은 장면 뒤에서 지휘관이 솔린이 걱정하며 찾는 그 할머니가 '노라 할머니'였지 않느냐고 묻고 솔린이 맞다고 답한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blank_ticket_07",
+          "line_start": 36,
+          "line_end": 41,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"걱정되는 거지? 할머니가.\"]\n  [OPTION_END]\n[CHOICE_END]\n솔린: 으···.\n솔린: 으응···."
+        },
+        {
+          "scene_id": "blank_ticket_07",
+          "line_start": 81,
+          "line_end": 85,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"노라 할머니였지?\"]\n  [OPTION_END]\n[CHOICE_END]\n솔린: 응, 맞아!"
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__188__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_클레어",
+          "name": "클레어",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_데이파라",
+          "name": "데이파라",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_클레어",
+          "name": "클레어",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["reborn_evil_24__rln_009"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 클레어가 바이러스에 감염됐더라도 백신만 있으면 치료할 수 있을 테니 데이파라를 이대로 내버려 둘 수 없다며 포기하지 않겠다고 말하고, 기침하는 데이파라에게 지금 도와주겠다고 말한다 / 선후·근거: 이 장면에서 처음 확인되는 클레어의 구호 의지 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "reborn_evil_24",
+          "line_start": 199,
+          "line_end": 205,
+          "quote": "클레어: 상관없어요!\n클레어: 이 아이를 이대로 내버려 둘 순 없잖아요.\n클레어: 그리고, 바이러스에 감염됐더라도\n클레어: 백신만 있으면···\n클레어: 어떻게든 치료할 수 있을 테니까···.\n클레어: 백신이란 게 이 세계에 있을지는 모르겠지만···.\n클레어: 아무것도 하지 않고 포기하는 것보다는···."
+        },
+        {
+          "scene_id": "reborn_evil_24",
+          "line_start": 226,
+          "line_end": 229,
+          "quote": "데이파라: 콜록, 콜록.\n클레어: 데이파라, 정신이 들어요?!\n클레어: 가만히 있어요. 지금 도와드릴 테니까요.\n클레어: 살짝 따끔할 거예요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__002",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_구원의_성화",
+          "name": "구원의 성화",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엄브렐러_사",
+          "name": "엄브렐러 사",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_질",
+          "name": "질",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["reborn_evil_25__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 질이 엄브렐라 사를 찬양하는 내용으로 가득한 경전을 훑어보며, [구원의 성화] 사람들이 제단 위에 널브러져 있던 T 바이러스 연구 보고서들을 신이 내린 계시로 여겨 엄브렐러 사의 문서들을 신격화한 것 같다고 추측한다 / 선후·근거: 발화 시점 이전의 일을 추측하나 정확한 성립 시점이 원문에 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "reborn_evil_25",
+          "line_start": 83,
+          "line_end": 93,
+          "quote": "질은 경전을 쭉 훑어 내려갔다.\n질: 어느 날, 제단 위에 문서들이 널브러져 있었대요.\n질: T 바이러스의 개발 과정과 그 성과가 자세히 적혀 있던 연구 보고서들이 말이죠.\n질: 그걸 [구원의 성화] 사람들은\n질: 자신들의 숙명을 이루어주기 위해\n질: 신이 내린 계시라고 여겼나 봐요.\n우산이 우리에게 새로운 길을 열어줄 것이다.\n란 문장을 시작으로 뒤는 엄브렐라 사를 찬양하는 내용으로 가득하다.\n질: D-WAVE나 다른 세계에 대한 정보가 없다 보니,\n질: 엄브렐러 사의 문서들을 신격화한 것 같네요.\n질: 그 사람들 입장에선 필요했던 정보가 눈앞에 갑자기 나타난 셈이니까요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__003",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에이다",
+          "name": "에이다",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_X",
+          "name": "X",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_D",
+          "name": "D",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["reborn_evil_26__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: D가 이 주 전부터 방주에 와 있던 에이다에게 X와는 어떤 거래를 했는지 추궁하며 두 사람 사이에 과거 거래가 있었음을 전제하고, 에이다는 말하지 않을 것임을 알지 않느냐며 답변을 거부한다 / 선후·근거: 발화 시점 이전의 거래를 가리키나 거래가 성립한 시점은 원문에 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "reborn_evil_26",
+          "line_start": 99,
+          "line_end": 106,
+          "quote": "D: K에게 들었어.\nD: 몇 시간 전 D-WAVE에 휘말려 이 세계로 넘어온 질과 클레어와 달리\nD: 넌 이 주 전부터 방주에 와 있었단 걸.\n에이다: 맞아.\n에이다: 덕분에 방주 이곳저곳을 구경할 수 있었지.\n에이다: 생각보다도 더 신기한 곳이더라고.\nD: ···X와는 어떤 거래를 했지?\n에이다: 알잖아. 말하지 않을 거란 걸."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__004",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_질",
+          "name": "질",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_A.C.P.U.",
+          "name": "A.C.P.U.",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_질",
+          "name": "질",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["reborn_evil_26__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 다시는 같은 사태가 벌어지지 않게 지켜보겠다는 폴리의 말에 질이 A.C.P.U. 같은 이들이 방주를 지키고 있어 든든하다며 응원하겠다고 신뢰를 표한다 / 선후·근거: 이 장면에서 처음 확인되는 호감·신뢰 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "reborn_evil_26",
+          "line_start": 26,
+          "line_end": 34,
+          "quote": "폴리: 저희 A.C.P.U.도 두 눈 부릅뜨고 지켜볼게여.\n폴리: 다음에 또 이런 사태가 벌어지지 않도록영.\n질: 든든하네요.\n질: 당신들 같은 분들이 방주를 지키고 있어서.\n폴리: 헤헹.\n폴리: 시민분들도 그렇게 느낄 수 있도록 좀 더 열심히 해야졍.\n미란다: 맞습니다!\n미란다: 다음번엔 떨지 않도록 더 열심히 할 겁니다!\n질: 응원할게요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__005",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_X",
+          "name": "X",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_구원의_성화",
+          "name": "구원의 성화",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_K",
+          "name": "K",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["reborn_evil_27__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: K가 에이다가 준 USB가 X가 [구원의 성화]를 만들고 T 바이러스 실험 과정이 적힌 연구 보고서를 지상의 제단 위에 올려 이번 일을 꾸몄다는 것을 증명하기에 충분할 것이라고 말한다 / 선후·근거: 발화 시점 이전에 X가 구원의 성화를 만든 일을 말하나 창설 시점이 원문에 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "reborn_evil_27",
+          "line_start": 213,
+          "line_end": 216,
+          "quote": "K: 에이다가 줬다고 했지? 이 USB.\nK: 충분할 거야.\nK: X가 [구원의 성화]를 만들었고.\nK: T 바이러스 실험 과정이 적힌 연구 보고서를 지상의 제단 위에 올려, 이번 일을 꾸몄다는 걸 증명하기엔."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__006",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__127#E6",
+          "name": "지휘관실",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["go_ninja_thief_02__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관실에서 대기하던 델타가 이곳은 정의 괴도단의 기지라고 들어 수습 괴도로서 기지 방문에 문제가 없다고 생각했다고 말한다 / 선후·근거: 이 장면에서 처음 제시되는 델타의 전언 기반 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "go_ninja_thief_02",
+          "line_start": 41,
+          "line_end": 42,
+          "quote": "델타: 지휘관이 지휘관실로 복귀하기 약 1시간 전부터 대기했습니다.\n델타: 닌자는 들켜서는 안 되기 때문입니다."
+        },
+        {
+          "scene_id": "go_ninja_thief_02",
+          "line_start": 58,
+          "line_end": 59,
+          "quote": "델타: 이곳은 정의 괴도단의 기지라고 들었지 말입니다.\n델타: 수습 괴도로서, 기지 방문에 문제가 없다고 생각했습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__007",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__127#E6",
+          "name": "지휘관실",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미란다",
+          "name": "미란다",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__188__006"],
+      "order_basis": "script",
+      "memo_ids": ["go_ninja_thief_02__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 미란다가 지휘관실이 정의 괴도단의 기지라는 말에 맞는 말씀이라며 여기는 괴도들의 공용 공간이라 무단 침입이 아니라고 주장한다 / 선후·근거: 같은 장면에서 앞 기록 D1__188__006 직후 이어지는 대사다",
+      "supporting_evidence": [
+        {
+          "scene_id": "go_ninja_thief_02",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "일주일 후, 지휘관실."
+        },
+        {
+          "scene_id": "go_ninja_thief_02",
+          "line_start": 58,
+          "line_end": 63,
+          "quote": "델타: 이곳은 정의 괴도단의 기지라고 들었지 말입니다.\n델타: 수습 괴도로서, 기지 방문에 문제가 없다고 생각했습니다.\n미란다: 오오!\n미란다: 맞는 말씀입니다!\n미란다: 여기는 괴도들의 공용 공간입니다.\n미란다: 무단 침입이 아닙니다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__008",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["go_ninja_thief_09__rln_003"],
+      "confidence": "가능성",
+      "rationale": "상태: 폴리가 예고장을 쓴 수습 괴도 닌자에 대해 화약 냄새가 많이 났다며 총이나 무기를 다루는 위험인물일 확률이 높고 괴도를 사칭하는 못된 범죄자일 수도 있으니 조심해야 한다고 경계한다 / 선후·근거: 이 장면에서 확인되는 경계 발언이며, 수습 괴도 닌자가 델타임은 다른 장면과 결합해 정해진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "go_ninja_thief_09",
+          "line_start": 12,
+          "line_end": 23,
+          "quote": "폴리: 며칠 전 밤에 미란다가 없던 날, 공원에서 신고가 엄청 들어왔었거든영.\n폴리: 검은 옷에 가면을 쓴 수상한 사람이 있었다고 했는뎅, 그 사람이 예고장을 쓴 수습 괴도 닌자일 것 같아서영.\n미란다: 시민들에게 잃어버린 물건을 찾아줬습니다!\n미란다: 정의로운 사람입니다!\n폴리: 라고 하기엔, 그때 화약 냄새가 엄청 많이 났었거든영.\n폴리: 총이나 무기를 다루는 자라면 위험인물일 확률이 높아영.\n미란다: 괴도는 정의를 위해서 움직입니다···!\n폴리: 정의 괴도단의 행적으로 봤을 때는 그랬었졍.\n폴리: 하지만, 수습 괴도 닌자는 이번에 처음 들어보는 걸영.\n폴리: 괴도를 사칭하는 못된 범죄자일 수도 있어영.\n미란다: ··· ···!\n폴리: 그러니까, 조심해야 해영."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__009",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__030#E8",
+          "name": "에덴",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_00__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에덴과의 연합 논의에서 라푼젤이 에덴과 목적은 같지만 수단에서 좁힐 수 없는 간극이 있으며, 유효하다면 에덴이 방주 사람들을 제물로 바쳤을 것이라 불신한다 / 선후·근거: 이 장면에서 처음 확인되는 라푼젤의 에덴 불신 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_00",
+          "line_start": 50,
+          "line_end": 56,
+          "quote": "홍련: 소집을 걸었길래 만사를 제쳐두고 왔다만 뜬금없이 에덴과의 연합이라니 무슨 말인가.\n홍련: 자네도 알다시피 에덴과 우리는 목적 자체가 다르네.\n나유타: 목적은 같지 않소.\n라푼젤: ···그래요. 목적은 같죠.\n라푼젤: 하지만 그 수단에서 좁힐 수 없는 간극이 있어요.\n나유타: 아니 뭐 에덴이 방주 사람들을 제물로 바친 것도 아니지 않소.\n라푼젤: 그게 유효하다면 그렇게 했겠죠."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__010",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_홍련",
+          "name": "홍련",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__030#E8",
+          "name": "에덴",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_홍련",
+          "name": "홍련",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_00__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 홍련이 에덴과 자신들은 목적 자체가 다르다며 뜬금없는 에덴과의 연합에 이의를 제기하고, 에덴에 있는 도로시의 목적에 이용될 수 있다는 우려에 그 계략을 꿰뚫을 자도 없다며 경계한다 / 선후·근거: 이 장면에서 처음 확인되는 홍련의 연합 반대·경계 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_00",
+          "line_start": 48,
+          "line_end": 51,
+          "quote": "스노우 화이트: 거절한다.\n나유타: 당연히 그리 대답할 줄 알았소.\n홍련: 소집을 걸었길래 만사를 제쳐두고 왔다만 뜬금없이 에덴과의 연합이라니 무슨 말인가.\n홍련: 자네도 알다시피 에덴과 우리는 목적 자체가 다르네."
+        },
+        {
+          "scene_id": "goddess_fall_00",
+          "line_start": 57,
+          "line_end": 59,
+          "quote": "스노우 화이트: 그리고 에덴에는 도로시가 있다.\n스노우 화이트: 우리도 모르는 사이 도로시의 목적에 이용될 수 있다.\n홍련: 안타깝게도 우리 중에 그 계략을 꿰뚫을 자도 없고 말일세."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__011",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_스노우_화이트",
+          "name": "스노우 화이트",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "인류",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_스노우_화이트",
+          "name": "스노우 화이트",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_02__rln_011"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 스노우 화이트가 자신들보다 인류가 중요하다고 말하며, 인류를 위해 퀸을 잡으러 지상을 떠돌고 아직도 인류를 사랑하느냐는 질문에 그렇다고 답한다 / 선후·근거: 이 장면에서 처음 확인되는 인류에 대한 애정·수호 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_02",
+          "line_start": 132,
+          "line_end": 144,
+          "quote": "하란: 왜 복수하지 않니?\n스노우 화이트: 우리보다 인류가 중요하니까.\n하란: 그럼 왜 방주로 돌아가지 않니?\n스노우 화이트: 우리는 아무것도 이루지 못했다. 이대로 돌아가면 방주가 곤란해질 테니까.\n하란: 어째서니.\n스노우 화이트: 우릴 그렇게 쳐낸 것에는 이유가 있을 거다.\n스노우 화이트: 그 이유는 궁금하지만, 굳이 찾아가서 따지고 싶지는 않다.\n하란: 너흴 배신한 방주지만, 너희는 방주가 곤란할까 봐 찾아가지도 않고.\n하란: 방주를, 인류를 위해 퀸을 잡으러 지상을 떠도는 것이니?\n스노우 화이트: 그래.\n하란: 스노우 화이트야.\n하란: 아직도 인류를 사랑하니?\n스노우 화이트: 그래."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__012",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_홍련",
+          "name": "홍련",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_이사벨",
+          "name": "이사벨",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_홍련",
+          "name": "홍련",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_02__rln_005"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 홍련이 이사벨과 함께 싸울 통로를 살피며 몸으로 같이 구르는 처지에 함께 힘내 보자고 협력을 권유한다 / 선후·근거: 이 장면에서 처음 확인되는 홍련의 협력 권유 대사다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_02",
+          "line_start": 44,
+          "line_end": 46,
+          "quote": "홍련: 이사벨 낭자는 공중전이 특기인데, 괜히 나와 엮여 손해를 보는 것 아닌가?\n이사벨: 무장의 사거리가 짧아 반쯤은 접근전을 해야 해. 손해 볼 것까진 아니니 걱정 마.\n홍련: 뭐 몸으로 같이 구르는 처지에 함께 힘내 보세."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__013",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_홍련",
+          "name": "홍련",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_이사벨",
+          "name": "이사벨",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": ["D1__188__012"],
+      "order_basis": "script",
+      "memo_ids": ["goddess_fall_02__rln_005"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 함께 싸울 통로 높이를 조율한 뒤 함께 힘내 보자는 말에 이사벨이 잘 부탁한다고 화답해 두 사람의 전투 협력이 성립한다 / 선후·근거: 같은 장면에서 앞 기록 D1__188__012 직후 이사벨의 수락으로 상호 협력이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_02",
+          "line_start": 42,
+          "line_end": 47,
+          "quote": "이사벨: 이 정도 높이의 통로라면 어때?\n홍련: 흠. 나쁘지 않네. 조금 무리는 해야겠지만 뛰어내리는 것도 뛰어오르는 것도 가능하겠어.\n홍련: 이사벨 낭자는 공중전이 특기인데, 괜히 나와 엮여 손해를 보는 것 아닌가?\n이사벨: 무장의 사거리가 짧아 반쯤은 접근전을 해야 해. 손해 볼 것까진 아니니 걱정 마.\n홍련: 뭐 몸으로 같이 구르는 처지에 함께 힘내 보세.\n이사벨: ···그래. 잘 부탁해."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__014",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_홍련",
+          "name": "홍련",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_이사벨",
+          "name": "이사벨",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_홍련",
+          "name": "홍련",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__188__013"],
+      "order_basis": "script",
+      "memo_ids": ["goddess_fall_02__rln_005"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 홍련이 이사벨과의 관계를 잠시 동안의 동맹이라 규정하며 궁금한 게 있다면 물어보라고 말한다 / 선후·근거: 같은 장면에서 앞 기록 D1__188__013의 수락 뒤에 이어진 홍련의 대사다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_02",
+          "line_start": 50,
+          "line_end": 51,
+          "quote": "홍련: 궁금한 게 많은 얼굴이군.\n홍련: 잠시 동안의 동맹이겠으나 궁금한 게 있다면 괘념치 말고 물어보시게."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__015",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_하란",
+          "name": "하란",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "인류",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_하란",
+          "name": "하란",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_02__rln_007"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 하란이 자신들도 퀸을 잡고 인류에게 지상을 돌려준다는 목적은 같지 않느냐며 인류를 위한 목적을 내세운다 / 선후·근거: 이 장면에서 처음 제시되는 하란의 주장이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_02",
+          "line_start": 119,
+          "line_end": 120,
+          "quote": "하란: 나는 예전부터 그것이 궁금했단다.\n하란: 퀸을 잡고 인류에게 지상을 돌려준다는 목적은 같지 않니."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__016",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_하란",
+          "name": "하란",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "인류",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_스노우_화이트",
+          "name": "스노우 화이트",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": ["D1__188__015"],
+      "order_basis": "script",
+      "memo_ids": ["goddess_fall_02__rln_007"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 스노우 화이트가 하란 일행의 목적은 인류가 하지 못한 일을 해낸 다음 인류를 깔아뭉개고 인류에게 복수하는 것이라고 반박한다 / 선후·근거: 같은 장면에서 앞 기록 D1__188__015 바로 뒤에 이어지는 반박 대사다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_02",
+          "line_start": 120,
+          "line_end": 123,
+          "quote": "하란: 퀸을 잡고 인류에게 지상을 돌려준다는 목적은 같지 않니.\n스노우 화이트: 너희는 인류에게 복수하는 것이 목적이니까.\n하란: ··· ···.\n스노우 화이트: 인류가 하지 못한 일을 너희가 해낸 다음, 인류를 깔아뭉개는 것이 목적이니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__017",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나유타",
+          "name": "나유타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__049#E8",
+          "name": "만트라",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나유타",
+          "name": "나유타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_03__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나유타가 만트라를 자신의 발이 되어 주는 소중한 친우라고 소개한다 / 선후·근거: 이 장면에서 처음 확인되는 친우 소개 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_03",
+          "line_start": 36,
+          "line_end": 37,
+          "quote": "니힐리스타: ···뭐냐 이건.\n나유타: 만트라라고 하외다. 소인의 발이 되어주는 소중한 친우요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__018",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나유타",
+          "name": "나유타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__049#E8",
+          "name": "만트라",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_03__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나유타가 니힐리스타와 함께 낙타인 만트라에 올라타 눈으로 쫓기 힘든 속도로 평야를 질주하며 이동 수단으로 운용한다 / 선후·근거: 같은 장면 지문에서 실제 탑승·운용이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_03",
+          "line_start": 59,
+          "line_end": 60,
+          "quote": "하지만 곧, 그것이 낙타에 타고 있는 나유타와 후드를 뒤집어쓴 누군가라는 사실을 알아챘다.\n만트라는 나유타와 니힐리스타를 태우고, 눈으로 쫓기 힘든 속도로 평야를 질주했다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__019",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나유타",
+          "name": "나유타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_릴리바이스",
+          "name": "릴리바이스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나유타",
+          "name": "나유타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_04__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나유타가 릴리바이스의 몸을 보며 우리의 승리의 여신이라 부르며 흐느끼고 최대한 소중히 다루고 싶다고 경애를 표한다 / 선후·근거: 이 장면에서 처음 확인되는 나유타의 경애 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_04",
+          "line_start": 97,
+          "line_end": 104,
+          "quote": "머리 없는 여신.\n릴리바이스의 몸은 그곳에 있었다.\n나유타: 릴리··· 바이스···.\n나유타: 우리의··· 승리의··· 여신···!\n나유타: 윽···! 으흑···!\n니힐리스타: 질질 짜고 난리야.\n나유타: 미, 미안하오. 꺼내는 걸 도와주시겠소?\n나유타: 최대한 소중히 다루고 싶소."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__020",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크라운",
+          "name": "크라운",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_T_A_L_O_S",
+          "name": "T.A.L.O.S.",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크라운",
+          "name": "크라운",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_05__rln_010"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 크라운이 T.A.L.O.S.를 비롯한 일행을 자신의 신하들로 일컫는다 / 선후·근거: 회상 장면 안에서 이미 성립해 있던 군신 관계를 말하나 처음 신하가 된 시점은 원문에 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_05",
+          "line_start": 62,
+          "line_end": 64,
+          "quote": "T.A.L.O.S.: 차임과 킬로는 지금 마리안의 안부가 걱정되어 동행하고 싶지만 속도가 느려질 것을 염려해 말을 아끼고 있는 것이라 판단됩니다.\nT.A.L.O.S.: 저도 마찬가지입니다.\n크라운: ···저는 좋은 신하들을 뒀군요. 새삼 느낍니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__021",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크라운",
+          "name": "크라운",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_T_A_L_O_S",
+          "name": "T.A.L.O.S.",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크라운",
+          "name": "크라운",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_05__rln_010"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 크라운이 속도가 느려질까 염려해 말을 아꼈던 T.A.L.O.S. 등에게 좋은 신하들을 두었다고 새삼 느낀다며 호평한다 / 선후·근거: 회상 장면에서 확인되는 크라운의 단방향 평가로 다른 기록과 순서로 잇지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_05",
+          "line_start": 62,
+          "line_end": 64,
+          "quote": "T.A.L.O.S.: 차임과 킬로는 지금 마리안의 안부가 걱정되어 동행하고 싶지만 속도가 느려질 것을 염려해 말을 아끼고 있는 것이라 판단됩니다.\nT.A.L.O.S.: 저도 마찬가지입니다.\n크라운: ···저는 좋은 신하들을 뒀군요. 새삼 느낍니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__022",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_T_A_L_O_S",
+          "name": "T.A.L.O.S.",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크라운",
+          "name": "크라운",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_T_A_L_O_S",
+          "name": "T.A.L.O.S.",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "goddess_fall_05",
+            "line_start": 2,
+            "line_end": 2,
+            "quote": "며칠 전, 크라운 왕국."
+          },
+          {
+            "scene_id": "goddess_fall_05",
+            "line_start": 77,
+            "line_end": 77,
+            "quote": "현재, 에덴 인근의 지상."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_05__rln_010"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 혼자 트롬베를 타고 가려는 크라운에게 T.A.L.O.S.가 자신도 차임·킬로와 마찬가지로 속도가 느려질 것을 염려해 말을 아끼고 있으나 마리안의 안부가 걱정되어 동행하고 싶다고 밝힌다 / 선후·근거: 에덴 인근 지상 시점으로부터 며칠 전 크라운 왕국 회상 장면에서 처음 제시되는 동행 희망 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_05",
+          "line_start": 57,
+          "line_end": 63,
+          "quote": "크라운: 다녀오겠습니다. 크라운 왕국을 부탁해요. 차임, 킬로, 탈로스.\n차임: 호, 혼자 가시는 겁니까?\n크라운: 예. 저 혼자 트롬베를 타고 가는 게 가장 빠르니까요.\n차임: ··· ···.\n킬로: ··· ···.\nT.A.L.O.S.: 차임과 킬로는 지금 마리안의 안부가 걱정되어 동행하고 싶지만 속도가 느려질 것을 염려해 말을 아끼고 있는 것이라 판단됩니다.\nT.A.L.O.S.: 저도 마찬가지입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__023",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_T_A_L_O_S",
+          "name": "T.A.L.O.S.",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크라운",
+          "name": "크라운",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "goddess_fall_05",
+            "line_start": 2,
+            "line_end": 2,
+            "quote": "며칠 전, 크라운 왕국."
+          },
+          {
+            "scene_id": "goddess_fall_05",
+            "line_start": 77,
+            "line_end": 77,
+            "quote": "현재, 에덴 인근의 지상."
+          }
+        ]
+      },
+      "progression": "changes_from",
+      "prev_link_ids": ["D1__188__022"],
+      "order_basis": "script",
+      "memo_ids": ["goddess_fall_05__rln_010"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 크라운이 함께 가자고 동행을 수락하고 T.A.L.O.S.도 출발 대비로 하이퍼 푸드 창고의 물리적 보안을 강화해 놓겠다며 동행이 성립한다 / 선후·근거: 며칠 전 크라운 왕국 회상 장면에서 앞 기록 D1__188__022 직후 크라운의 수락으로 전환된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_05",
+          "line_start": 62,
+          "line_end": 65,
+          "quote": "T.A.L.O.S.: 차임과 킬로는 지금 마리안의 안부가 걱정되어 동행하고 싶지만 속도가 느려질 것을 염려해 말을 아끼고 있는 것이라 판단됩니다.\nT.A.L.O.S.: 저도 마찬가지입니다.\n크라운: ···저는 좋은 신하들을 뒀군요. 새삼 느낍니다.\n크라운: 함께 가죠."
+        },
+        {
+          "scene_id": "goddess_fall_05",
+          "line_start": 72,
+          "line_end": 72,
+          "quote": "T.A.L.O.S.: 저는 하이퍼 푸드 창고의 물리적 보안을 강화해 놓겠습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__024",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_10__rln_005"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 코어 동력이 바닥나 앞으로 고꾸라지기 직전인 라푼젤의 옷깃을 노아가 잡아끌어 자신의 뒤로 내팽개친 뒤 홀로 출력을 올려 불길한 붉은 빛과 불의 비를 막아내 라푼젤을 지킨다 / 선후·근거: 이 장면 지문에서 직접 확인되는 보호 행위다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_10",
+          "line_start": 116,
+          "line_end": 120,
+          "quote": "라푼젤의 황금색 벽이 한층 더 강하게 발광한다.\n그리고 그 순간, 라푼젤은 코어의 동력이 바닥난 것을 확신했다.\n앞으로 고꾸라지기 전, 누군가가 자신의 옷깃을 잡아당기는 것을 느꼈다.\n노아는 쓰러지기 직전의 라푼젤을 잡아끌어, 자신의 뒤로 던지듯 내팽개쳤다.\n라푼젤: 노··· 아 자매··· 님···!"
+        },
+        {
+          "scene_id": "goddess_fall_10",
+          "line_start": 128,
+          "line_end": 130,
+          "quote": "노아: 내가 바로!\n노아: 지상 최강의 방패다아아아ㅡㅡ!!\n불길한 붉은 빛이 멎고, 불의 비가 그쳤다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__025",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": ["D1__188__024"],
+      "order_basis": "script",
+      "memo_ids": ["goddess_fall_10__rln_005"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노아가 누군가를 지키는 방패는 뭐든 막아낼 수 있다는 라푼젤의 말을 헛소리라 부정하며, 자신은 아무도 지키지 않고 최강인 것만 증명할 테니 자신에게 빌붙으면서 목숨이나 건지길 기도하라고 외친다 / 선후·근거: 같은 장면에서 라푼젤을 뒤로 빼내 보호하는 행동(D1__188__024)과 달리 말로는 보호 의도를 부인한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_10",
+          "line_start": 120,
+          "line_end": 126,
+          "quote": "라푼젤: 노··· 아 자매··· 님···!\n노아: 야! 네가 말했지!\n노아: 누군가를 지키는 방패는 뭐든 막아낼 수 있다고!\n노아: 헛소리하지 마! 그딴 게 어딨어!\n노아: 내가 최강이다! 내가 최강이야!\n노아: 나는 아무도 안 지켜! 내가 최강인 것만 증명하면 되는 거야!\n노아: 그러니 너희는 나한테 빌붙으면서! 목숨이나 건지길 기도하라고!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__026",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라푼젤",
+          "name": "라푼젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_10__rln_005"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라푼젤이 자신을 뒤로 빼내고 홀로 방어에 나선 노아를 부르며 그 이상 출력을 올리면 안 된다고 걱정한다 / 선후·근거: 이 장면에서 확인되는 라푼젤의 단방향 걱정 대사다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_10",
+          "line_start": 119,
+          "line_end": 120,
+          "quote": "노아는 쓰러지기 직전의 라푼젤을 잡아끌어, 자신의 뒤로 던지듯 내팽개쳤다.\n라푼젤: 노··· 아 자매··· 님···!"
+        },
+        {
+          "scene_id": "goddess_fall_10",
+          "line_start": 127,
+          "line_end": 127,
+          "quote": "라푼젤: 노아! 그 이상 출력을 올리면···!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__027",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_요한",
+          "name": "요한",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_요한",
+          "name": "요한",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_15__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 요한이 마리안은 추후 무슨 문제가 생길지 모르나 지금은 아무 문제가 되지 않으므로 전력으로 활용하겠다고 밝힌다 / 선후·근거: 이 장면에서 처음 확인되는 요한의 마리안 전력 활용 방침이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_15",
+          "line_start": 16,
+          "line_end": 18,
+          "quote": "요한: 마리안의 경우 [지금은] 아무 문제가 되지 않는다.\n요한: 추후, 무슨 문제가 생길지는 모르나 지금은 아니다.\n요한: 그러므로 전력으로 활용한다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__028",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_요한",
+          "name": "요한",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_요한",
+          "name": "요한",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_15__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 요한이 정체를 숨기고 싶어 한 알량한 나약함 때문에 에덴으로 오는 시간이 늦어져 노아를 잃은 점을 마리안에게 따지고 싶지만, 그 고민의 깊이를 가늠할 수 없어 입 밖으로 꺼내지 않겠다고 말한다 / 선후·근거: 전력 활용 방침과 양립하는 별개 측면의 불만 및 자제 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_15",
+          "line_start": 19,
+          "line_end": 24,
+          "quote": "요한: 마리안에게 따지고 싶은 것은. 정체를 숨기고 싶어 한 그 알량한 나약함 때문에.\n요한: 에덴으로 오는 시간이 늦어졌고, 그 탓에 노아를 잃었다는 것뿐이다.\n하란: ··· ···.\n이사벨: ··· ···.\n요한: 하지만 입 밖으로 꺼내진 않겠다.\n요한: 그 고민의 깊이를 가늠할 수 없으니, 함부로 말할 수 없다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__029",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_퀸",
+          "name": "퀸",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_니힐리스타",
+          "name": "니힐리스타",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_니힐리스타",
+          "name": "니힐리스타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_23__rln_004"],
+      "confidence": "가능성",
+      "rationale": "상태: 니힐리스타가 위대하신 어머니께서 죽음을 각오하고 싸우라는 거부할 수 없는 명령을 내려 자신이 나유타 일행과 싸워야 한다고 말한다 / 선후·근거: 현재 그 명령에 구속된 상태를 말하며, 위대하신 어머니가 퀸임은 다른 장면과 결합해 정해진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_23",
+          "line_start": 184,
+          "line_end": 189,
+          "quote": "니힐리스타: 나 너희랑 싸워야 해.\n니힐리스타: 아무런 승산도 없고, 그냥 단순히 시간 끌기밖에 안 되는 개죽음인데.\n니힐리스타: 그래도 싸워야 해.\n니힐리스타: [명령]이거든.\n니힐리스타: 거부할 수 없는, 거지 같은 명령.\n니힐리스타: 하하. 죽음을 각오하고 싸우라신다. 위대하신 어머니께서."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__030",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_니힐리스타",
+          "name": "니힐리스타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_퀸",
+          "name": "퀸",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_니힐리스타",
+          "name": "니힐리스타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_23__rln_004"],
+      "confidence": "가능성",
+      "rationale": "상태: 니힐리스타가 아무 승산도 없는 개죽음인데도 싸우라 한 위대하신 어머니의 명령을 거지 같은 명령이라 부르며 비꼬고 반감을 드러낸다 / 선후·근거: 이 장면에서 확인되는 니힐리스타의 단방향 반감 진술이며, 대상이 퀸임은 다른 장면과 결합해 정해진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_23",
+          "line_start": 185,
+          "line_end": 189,
+          "quote": "니힐리스타: 아무런 승산도 없고, 그냥 단순히 시간 끌기밖에 안 되는 개죽음인데.\n니힐리스타: 그래도 싸워야 해.\n니힐리스타: [명령]이거든.\n니힐리스타: 거부할 수 없는, 거지 같은 명령.\n니힐리스타: 하하. 죽음을 각오하고 싸우라신다. 위대하신 어머니께서."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__031",
+      "unit_id": "U020",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__138#E2",
+          "name": "퀸",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미러",
+          "name": "미러",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_23__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마리안에 대해 차기 퀸과 퀸의 다음 바디 중 어느 쪽이 맞느냐는 질문에 미러가 차기 퀸이라고 한 나유타 쪽이 맞으며 토커티브는 속인 것이라고 밝힌다 / 선후·근거: 이 장면에서 처음 확인되는 마리안의 차기 퀸 지위 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_23",
+          "line_start": 4,
+          "line_end": 10,
+          "quote": "장화: 마리안 얘기야.\n장화: 나유타에게는 차기 퀸. 토커티브에게는 퀸의 다음 바디.\n장화: 어느 쪽이 맞는 거야?\n미러: 그야 당연히.\n미러: 나유타 쪽이 맞죠.\n장화: 토커티브를 속인 거네?\n미러: 예. 안 그럴 이유가 없거든요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__032",
+      "unit_id": "U021",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_니힐리스타",
+          "name": "니힐리스타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_파이오니아_스쿼드",
+          "name": "파이오니아 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_니힐리스타",
+          "name": "니힐리스타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_24__rln_002"],
+      "confidence": "가능성",
+      "rationale": "상태: 니힐리스타가 퀸을 죽이기 위해 지금 퀸을 상대하고 있는 '그 하얀 놈들'에게 합류할 테니 자신을 쏘지 않도록 잘 말하라고 나유타에게 말한다 / 선후·근거: 이 장면에서 처음 밝힌 합류 의사이며, '그 하얀 놈들'이 퀸 공략에 참여한 파이오니아 스쿼드를 가리킴은 외양 호칭 추론을 거친다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_24",
+          "line_start": 43,
+          "line_end": 47,
+          "quote": "니힐리스타: 퀸을 죽인다.\n나유타: 오, 그거 다행이외다. 소인은 또 힘을 찾은 화룡 소저가 다른 마음을 먹었을까 봐 불안했소.\n니힐리스타: 지금 그 하얀 놈들이 퀸을 상대하고 있지?\n니힐리스타: 합류할 테니, 네가 잘 말해.\n니힐리스타: 나를 쏘면 안 될 것 아냐."
+        },
+        {
+          "scene_id": "goddess_fall_24",
+          "line_start": 62,
+          "line_end": 62,
+          "quote": "파이오니아 스쿼드는 나유타의 분신들과 함께 퀸 공략에 참여했다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__033",
+      "unit_id": "U022",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_이사벨",
+          "name": "이사벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_인헤르트_스쿼드",
+          "name": "인헤르트 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_요한",
+          "name": "요한",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_26__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 요한이 인헤르트가 전멸했으며 소속 대원이던 이사벨은 전사했다고 알린다 / 선후·근거: 발화 시점 이전에 인헤르트 소속으로 활동하다 전사한 일을 전하나 스쿼드 소속 성립 시점은 원문에 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_26",
+          "line_start": 94,
+          "line_end": 98,
+          "quote": "요한: ···인헤르트는 전멸했다.\n도로시: !!\n파피용: ···전멸.\n요한: 노아의 뇌만 브레인 셀터에 보관 중이다.\n요한: 이사벨과 하란은··· 전사했다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__034",
+      "unit_id": "U023",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_하란",
+          "name": "하란",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_인헤르트_스쿼드",
+          "name": "인헤르트 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_요한",
+          "name": "요한",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_26__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 요한이 인헤르트가 전멸했으며 소속 대원이던 하란은 전사했다고 알린다 / 선후·근거: 발화 시점 이전에 인헤르트 소속으로 활동하다 전사한 일을 전하나 스쿼드 소속 성립 시점은 원문에 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_26",
+          "line_start": 94,
+          "line_end": 98,
+          "quote": "요한: ···인헤르트는 전멸했다.\n도로시: !!\n파피용: ···전멸.\n요한: 노아의 뇌만 브레인 셀터에 보관 중이다.\n요한: 이사벨과 하란은··· 전사했다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__035",
+      "unit_id": "U024",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "작은 소녀",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "젊은 남자",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "작은 소녀",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blank_ticket_00__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 작은 소녀가 젊은 남자를 아빠라고 부르며 창문 밖 풍경을 보라고 말한다 / 선후·근거: 이 장면에서 처음 확인되는 작은 소녀의 부녀 호칭 대사다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blank_ticket_00",
+          "line_start": 36,
+          "line_end": 38,
+          "quote": "작은 소녀: 아빠, 저기 봐!\n작은 소녀: 창문 밖 풍경이 너무 예뻐!\n젊은 남자: 그러게."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__036",
+      "unit_id": "U024",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "젊은 남자",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "작은 소녀",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "젊은 남자",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blank_ticket_00__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 작은 소녀가 노라와 부딪히자 젊은 남자가 작은 소녀를 저희 애라고 부르며 너무 신나서 그만 그랬다고 대신 사과한다 / 선후·근거: 같은 장면에서 확인되는 젊은 남자의 반대 방향 부녀 관계 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blank_ticket_00",
+          "line_start": 45,
+          "line_end": 48,
+          "quote": "작은 소녀: 으앗!\n노라: ··· ···.\n젊은 남자: 어이쿠, 괜찮으세요?\n젊은 남자: 죄송합니다, 저희 애가 너무 신나서 그만···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__037",
+      "unit_id": "U025",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_인피니티_레일_스쿼드",
+          "name": "인피니티 레일 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blank_ticket_03__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 디젤이 사장님이라 부르는 잉그리드가 인피니티 레일 스쿼드에게 자동 운행 시스템을 가동하고 지상 열차 운행 건으로 자신의 방에 오라고(불안하면 셋 중 둘만 와도 된다고) 직접 지시한다 / 선후·근거: 이 장면 대화에서 잉그리드의 지휘권 행사가 직접 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blank_ticket_03",
+          "line_start": 103,
+          "line_end": 117,
+          "quote": "잉그리드: 음, 혹시 들리나.\n디젤: 어머, 잉그리드 사장님.\n디젤: 네, 잘 들린답니다.\n잉그리드: 인피니티 레일 스쿼드.\n잉그리드: 조금 갑작스럽긴 하나, 잠시 내 방으로 오도록.\n브리드: 지금 말입니까?\n잉그리드: 그래.\n브리드: 곧 첫차 운행 시간입니다만···.\n잉그리드: 긴급한 상황이다.\n잉그리드: 자동 운행 시스템을 가동하도록.\n디젤: 시간이 얼마나 걸릴까요?\n잉그리드: 그건 알 수 없지만, 많이 길어질 거다.\n디젤: 음···.\n잉그리드: 관리자가 아무도 없는 것이 불안하다면, 셋 중 둘만 와도 상관없다.\n잉그리드: 단, 지상 열차 운행에 관한 일이니 빠르게 결정해서 와주길 바란다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__038",
+      "unit_id": "U026",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blank_ticket_06__rln_001"],
+      "confidence": "가능성",
+      "rationale": "상태: 디젤이 솔린에게 오늘도 사장님에게 가봐야 할 것 같다고 말하며 상급자인 사장님의 호출에 따르는 관계임을 드러낸다 / 선후·근거: 이 장면에서 확인되는 디젤의 진술이며, '사장님'이 잉그리드임은 다른 장면과 결합해 정해진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blank_ticket_06",
+          "line_start": 2,
+          "line_end": 5,
+          "quote": "디젤: 미안해요, 솔린.\n디젤: 오늘도 사장님에게 가봐야 할 것 같아요.\n솔린: 얘기가 많이 길어지나 보네.\n솔린: 괜찮아, 다녀와~!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__039",
+      "unit_id": "U027",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노라",
+          "name": "노라",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blank_ticket_07__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 할머니가 걱정되는 것이냐고 묻자, 솔린이 경찰을 불러도 뻔뻔하게 찾아오던 노라 할머니가 갑자기 말도 없이 안 오고 나이도 있어 무슨 일이 있나 걱정된다고 털어놓는다 / 선후·근거: 이 장면에서 처음 확인되는 솔린의 걱정 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blank_ticket_07",
+          "line_start": 36,
+          "line_end": 46,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"걱정되는 거지? 할머니가.\"]\n  [OPTION_END]\n[CHOICE_END]\n솔린: 으···.\n솔린: 으응···.\n솔린: 아니, 솔직히 그렇잖아!\n솔린: 소리치고 짜증 내고 경찰을 불러도 뻔뻔하게 찾아오던 사람이.\n솔린: 갑자기 말도 없이 안 오니까···.\n솔린: ···그, 나이도 있고 하니까.\n솔린: 무슨 일 있나, 싶기도 하고."
+        },
+        {
+          "scene_id": "blank_ticket_07",
+          "line_start": 81,
+          "line_end": 85,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"노라 할머니였지?\"]\n  [OPTION_END]\n[CHOICE_END]\n솔린: 응, 맞아!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__040",
+      "unit_id": "U027",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노라",
+          "name": "노라",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": ["D1__188__039"],
+      "order_basis": "script",
+      "memo_ids": ["blank_ticket_07__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 솔린이 지휘관과 함께 하루 종일 열차를 돌아다니며 이름이 비슷한 승객의 좌석을 확인해 노라 할머니를 찾아보았으나 찾지 못한다 / 선후·근거: 같은 장면에서 앞 기록 D1__188__039의 걱정 토로 뒤에 실제로 찾아 나선 행동 지문이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blank_ticket_07",
+          "line_start": 81,
+          "line_end": 86,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"노라 할머니였지?\"]\n  [OPTION_END]\n[CHOICE_END]\n솔린: 응, 맞아!\n솔린: 바로 확인해 보러 가자!"
+        },
+        {
+          "scene_id": "blank_ticket_07",
+          "line_start": 143,
+          "line_end": 144,
+          "quote": "나와 솔린은 하루 종일 열차를 돌아다니며, 이름이 비슷한 승객의 좌석을 확인했지만.\n노라 할머니를 찾지는 못했다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__041",
+      "unit_id": "U029",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노라",
+          "name": "노라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__006#E15",
+          "name": "AZX",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["terminus_ticket_14__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 방주로 돌아가자고 말하며 노라가 지상에서 운행 중인 AZX에 탑승한 유일한 민간인이라고 밝힌다 / 선후·근거: 이 장면에서 처음 확인되는 AZX 탑승 민간인 승객 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "terminus_ticket_14",
+          "line_start": 26,
+          "line_end": 31,
+          "quote": "브리드: 방주로 돌아가시죠.\n노라: !!\n노라: 방주로···?\n브리드: 예, 노라 님은 AZX에 탑승하신 유일한 민간인이십니다.\n브리드: 그리고 이곳은 지상, 어떤 일이 일어날지 모르는 곳이죠.\n브리드: 기억의 변수는 저희에게 너무 위험한 일입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__042",
+      "unit_id": "U030",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노라",
+          "name": "노라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__001#E1",
+          "name": "방주",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노라",
+          "name": "노라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["terminus_ticket_15__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노라가 방주를 감옥이라 부르며 다시 그 감옥에 갇히느니 차라리 여기서 혀라도 깨물고 죽겠다고 방주 귀환에 대한 강한 거부감과 반감을 드러낸다 / 선후·근거: 이 장면에서 처음 확인되는 노라의 방주 혐오 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "terminus_ticket_15",
+          "line_start": 26,
+          "line_end": 32,
+          "quote": "노라: 방주로 돌아갈 거라면, 차라리 여기서 죽을 게다.\n노라: 혀라도 깨물 게야!\n디젤: 하, 할머니.\n브리드: 방주로 돌아가는 것이 죽기보다 싫으신 겁니까.\n노라: 그래!\n노라: 어떻게 왔는데, 얼마나 기다렸는데!\n노라: 나를 다시 그 감옥에 가두려는 게야!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__043",
+      "unit_id": "U031",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "중앙 정부 소대장",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_릴리바이스",
+          "name": "릴리바이스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "중앙 정부 소대장",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["ark_guardian_04__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 중앙 정부 소대장이 인류를 위해 힘쓰는 릴리바이스와 지휘관을 평소 존경하던 분들이라 부르며 만나 뵙게 되어 영광이라고 말하고, 불편 사항이 있으면 무슨 수를 쓰더라도 해결하겠다고 경외를 표한다 / 선후·근거: 이 장면에서 처음 확인되는 존경·호의 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ark_guardian_04",
+          "line_start": 34,
+          "line_end": 45,
+          "quote": "일부가 험악한 표정으로 바뀌었으나, 그 앞에 서 있는 릴리바이스와 지휘관을 확인하고 표정이 바뀌었다.\n중앙 정부 소대장: 가, 갓데스···!\n소대장과 병사들이 일제히 절도 있는 경례를 한다.\n지휘관: 아, 음.\n릴리바이스: 수고가 많아요.\n중앙 정부 소대장: 마, 만나!\n중앙 정부 소대장: 마, 만나 뵙게 되어서 여영광, 영광! 영광!!\n지휘관: 뭔 영광이 그렇게 많아. 종교도 아니고.\n중앙 정부 소대장: 죄송합니드악! 평소 존경하던 분들을 만나뵙게 되어 혀가 꼬인 모양입니드악! 지금 당장 이 비천한 혀를 자르겠습니드악!\n지휘관: 아··· 난 이런 타입의 팬이 제일 힘들더라.\n릴리바이스: 저도 그래요.\n중앙 정부 소대장: 언제나 인류를 위해 힘써주고 계시는 두 분께! 이렇게 인사를 드릴 수 있어 정말 영광입니드악!"
+        },
+        {
+          "scene_id": "ark_guardian_04",
+          "line_start": 52,
+          "line_end": 52,
+          "quote": "중앙 정부 소대장: 두 분께 어떤 불편 사항이 있었는지 말씀해 주시면! 제가 무슨 수를 쓰더라도 해결하겠습니드악!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__044",
+      "unit_id": "U032",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "중앙 정부 소대장",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엔더슨",
+          "name": "엔더슨",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "중앙 정부 소대장",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["ark_guardian_04__rln_002"],
+      "confidence": "가능성",
+      "rationale": "상태: 중앙 정부 소대장이 릴리바이스와 함께 서 있는 지휘관을 평소 존경하던 분이라 부르며 만나 뵙게 되어 영광이라고 말하고, 불편 사항이 있으면 무슨 수를 쓰더라도 해결하겠다고 경외를 표한다 / 선후·근거: 이 장면에서 확인되는 존경 진술이며, 원문에는 '지휘관'으로만 지칭되어 엔더슨과의 동일성은 다른 장면 결합을 거친다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ark_guardian_04",
+          "line_start": 34,
+          "line_end": 45,
+          "quote": "일부가 험악한 표정으로 바뀌었으나, 그 앞에 서 있는 릴리바이스와 지휘관을 확인하고 표정이 바뀌었다.\n중앙 정부 소대장: 가, 갓데스···!\n소대장과 병사들이 일제히 절도 있는 경례를 한다.\n지휘관: 아, 음.\n릴리바이스: 수고가 많아요.\n중앙 정부 소대장: 마, 만나!\n중앙 정부 소대장: 마, 만나 뵙게 되어서 여영광, 영광! 영광!!\n지휘관: 뭔 영광이 그렇게 많아. 종교도 아니고.\n중앙 정부 소대장: 죄송합니드악! 평소 존경하던 분들을 만나뵙게 되어 혀가 꼬인 모양입니드악! 지금 당장 이 비천한 혀를 자르겠습니드악!\n지휘관: 아··· 난 이런 타입의 팬이 제일 힘들더라.\n릴리바이스: 저도 그래요.\n중앙 정부 소대장: 언제나 인류를 위해 힘써주고 계시는 두 분께! 이렇게 인사를 드릴 수 있어 정말 영광입니드악!"
+        },
+        {
+          "scene_id": "ark_guardian_04",
+          "line_start": 52,
+          "line_end": 52,
+          "quote": "중앙 정부 소대장: 두 분께 어떤 불편 사항이 있었는지 말씀해 주시면! 제가 무슨 수를 쓰더라도 해결하겠습니드악!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__045",
+      "unit_id": "U033",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "상부",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_오스왈드",
+          "name": "오스왈드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["ark_guardian_05__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 오스왈드는 상부의 지저분한 명령도 단 한 번도 거부하거나 항명하지 않고 무조건 따라왔으며, 방주 밀봉 업무에서도 언제나처럼 상부의 명령을 따라 그대로 이행하는 위치에 있다 / 선후·근거: 과거부터 이어져 현재 방주 밀봉 총책임자 직무에서도 유지되는 지휘·복종 관계가 지문으로 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ark_guardian_05",
+          "line_start": 25,
+          "line_end": 32,
+          "quote": "상부의 명령이라면 가리지 않고 무조건 따랐다.\n대부분이 지저분한 일이었지만, 단 한 번도 거부하거나 항명하지 않았다.\n모든 죄책감은 상부에 떠넘기면 되는 일이었으니까.\n그렇게 일을 계속해 온 결과, 어느샌가 헬하운드라는 별명까지 붙어 있었다.\n영광과는 거리가 있는 별명이었지만 만족했다. 인정받는다는 느낌이 들었으니까.\n헬하운드 오스왈드는 방주 밀봉의 총책임자로서 자신만 한 적임자가 없다고 생각했다.\n언제나처럼 상부의 명령을 따라, 그대로 이행하기만 하면 되는 일이었으므로.\n쉬운 일이다. [닫아라]라고만 명령하면 되는 일."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__046",
+      "unit_id": "U034",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_오스왈드",
+          "name": "오스왈드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__001#E1",
+          "name": "방주",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["ark_guardian_05__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 오스왈드가 5번에 걸쳐 완전히 밀봉되는 지하 도시 방주의 밀봉 총책임자로 임명되어, 때가 오면 방주의 문을 닫는 직무를 맡고 있다 / 선후·근거: 임명 이후 현재 방주 밀봉 총책임자로 재직 중인 상태가 지문으로 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ark_guardian_05",
+          "line_start": 11,
+          "line_end": 22,
+          "quote": "패배를 인정한 인류는 지하 도시 방주로 숨어 들어가기로 결정했다.\n5번에 걸쳐 방주는 완전히 밀봉되며, 그 이후는 안에서도 밖에서도 열리지 않는다.\n인류는 패배하지만 살아남는다.\n말 그대로 인류의 존망이 달려있는 일.\n오스왈드는 그 방주 밀봉의 총책임자가 된 자신의 처지를 생각하며 다시 한번 아찔함을 느낀다.\n방주 밀봉의 총책임자로 임명되던 날.\n축하한다며 손을 내미는 동기와 선배들의 웃음 뒤에 숨은 열등감과 질투를 느꼈다.\n하지만 그런 것쯤은 아무래도 좋았다.\n방주를 밀봉한다는 말은, 안에서 열리지 않으며.\n밖에서도 들어갈 수 없다는 얘기다.\n5차 밀봉 이후, 방주의 입구를 찾아온 이들은 그저 대답 없는 낙원의 문을 앞에 두고 죽을 뿐이다.\n때가 오면, 오스왈드는 문을 닫아야 한다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__188__047",
+      "unit_id": "U035",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레드_후드",
+          "name": "레드 후드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프리시아",
+          "name": "프리시아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프리시아",
+          "name": "프리시아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "timeline",
+        "scene_id": "red_ash_19",
+        "evidence": [
+          {
+            "scene_id": "red_ash_19",
+            "line_start": 46,
+            "line_end": 50,
+            "quote": "남자 피난민: 레드 후드! 레드 후드 맞죠?\n여자 피난민: 세상에···! 갓데스를 여기서 만나게 될 줄은···!\n남자 피난민: 감사합니다! 덕분에 살았어요!\n여자 피난민: 이 은혜를 어떻게 갚아야 할지···!\n레드 후드: ···미안. 조금만 일찍 왔으면 좋았을 텐데."
+          },
+          {
+            "scene_id": "red_ash_19",
+            "line_start": 78,
+            "line_end": 79,
+            "quote": "레드 후드: 꼬맹이. 이름이 뭐야?\n소녀: 프리시아."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["ark_guardian_06__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 프리시아가 오스왈드에게 과거 레드 후드 언니가 자신들을 구해줬을 때 본 적이 있다고 말한다 / 선후·근거: 발화 장면(연표 51) 이전인 red_ash_19(연표 40)에서 레드 후드가 프리시아 일행을 구하고 이름을 물은 일을 회고한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ark_guardian_06",
+          "line_start": 3,
+          "line_end": 7,
+          "quote": "오스왈드: 누굽니까.\n프리시아: 프리시아.\n프리시아: 그때 본 적 있잖아. 레드 후드 언니가 우리 구해줬을 때.\n레드 후드: 꼬맹이. 이름이 뭐야?\n프리시아: 프리시아."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [
+    {
+      "unit_id": "U016",
+      "item_id": "goddess_fall_08__rln_008",
+      "reason": "관계 아님",
+      "note": "장화가 부른 '련이'를 나유타가 '홍련 소저'로 받아 말하며 같은 인물의 두 표기임만 드러낼 뿐 별칭의 유래나 호칭 합의가 없다"
+    },
+    {
+      "unit_id": "U028",
+      "item_id": "terminus_ticket_13__rln_001",
+      "reason": "관계 아님",
+      "note": "메어리가 노라의 뇌 이상 증상으로 처음 깨어났을 때 자신을 기억하지 못했다가 잠깐 기억한 뒤 다시 기억하지 못하는 상태라고 검사 결과를 설명하는 대사로, 두 인물 사이의 관계 상태가 아니다"
+    }
+  ],
+  "merge_suggestions": [
+    {
+      "suggestion_id": "D1__188__M01",
+      "unit_ids": ["U027"],
+      "targets": [
+        {
+          "ref": "surface",
+          "name": "할머니",
+          "entity_type": null
+        },
+        {
+          "ref": "entity",
+          "entity_id": "char_노라",
+          "name": "노라",
+          "entity_type": "character"
+        }
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "같은 장면 뒤에서 지휘관이 솔린이 걱정하며 찾는 그 할머니가 '노라 할머니'였지 않느냐고 묻고 솔린이 맞다고 답하며 함께 노라 할머니를 찾아 나선다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blank_ticket_07",
+          "line_start": 36,
+          "line_end": 41,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"걱정되는 거지? 할머니가.\"]\n  [OPTION_END]\n[CHOICE_END]\n솔린: 으···.\n솔린: 으응···."
+        },
+        {
+          "scene_id": "blank_ticket_07",
+          "line_start": 81,
+          "line_end": 85,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"노라 할머니였지?\"]\n  [OPTION_END]\n[CHOICE_END]\n솔린: 응, 맞아!"
+        }
+      ]
+    }
+  ]
+}

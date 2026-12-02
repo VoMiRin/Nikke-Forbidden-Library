@@ -1,0 +1,3020 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__200",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U005",
+      "memo_ids": [
+        "train_station_00__rln_001"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "기차역",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "term",
+        "term_key": "A2__120#E9",
+        "name": "전초기지 역",
+        "entity_type": "location"
+      },
+      "confidence": "유력한 해석",
+      "rationale": "앞 대사에서 인피니티 레일 스쿼드가 대청소하려는 이 기차역을 전초기지 역이라 부른다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_00",
+          "line_start": 32,
+          "line_end": 32,
+          "quote": "디젤: 미래에 유명해질 전초기지 역의 대청소를 시작해 볼까요?"
+        },
+        {
+          "scene_id": "train_station_00",
+          "line_start": 68,
+          "line_end": 68,
+          "quote": "인피니티 레일 스쿼드와 함께 기차역을 열심히 청소했다."
+        }
+      ]
+    },
+    {
+      "unit_id": "U014",
+      "memo_ids": [
+        "workshop_04__rln_001"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "나루 1호",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "term",
+        "term_key": "A2__030#E2",
+        "name": "나루 1호",
+        "entity_type": "item"
+      },
+      "confidence": "유력한 해석",
+      "rationale": "라이와 함께 다니며 공방에서 건전지를 교체해 수리받은 기계가 공식 등록 아이템 나루 1호다",
+      "supporting_evidence": [
+        {
+          "scene_id": "workshop_04",
+          "line_start": 16,
+          "line_end": 16,
+          "quote": "나루 1호를 붙잡고 우는 라이가 보였다."
+        },
+        {
+          "scene_id": "workshop_04",
+          "line_start": 102,
+          "line_end": 103,
+          "quote": "나루 1호: 나루 1호.\n나루 1호: 동작 확인."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__200__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_코코아",
+          "name": "코코아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엠마",
+          "name": "엠마",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "maid_cafe_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 코코아가 엠마에게 요리를 알려주기로 약속하고 만드는 법을 알려준다 / 선후·근거: L0010-L0013에서 코코아와 엠마가 요리를 알려주기로 한 사실을 함께 확인하고 L0037-L0038에서 코코아가 만드는 법을 알려주기 시작한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "maid_cafe_00",
+          "line_start": 10,
+          "line_end": 13,
+          "quote": "코코아: 응! 코코아. 엠마한테 요리 알려주기로 해써.\n엠마: 후후. 맞아~\n엠마: 요즘 새로운 요리를 도전해보고 싶었는데. 엄두가 잘 안 났거든~\n엠마: 마침 코코아가 알려준다지 뭐야."
+        },
+        {
+          "scene_id": "maid_cafe_00",
+          "line_start": 37,
+          "line_end": 38,
+          "quote": "엠마: 정말~? 그럼 어떻게 만드는지 알려줄래?\n코코아: 응! 먼저 손을 씻어야대!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__002",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_코코아",
+          "name": "코코아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_로산나",
+          "name": "로산나",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_코코아",
+          "name": "코코아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "maid_cafe_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 코코아가 로산나를 보스라 부르며 멋있다고 동경하고 보스처럼 악당을 물리치고 누군가를 지켜주는 멋있는 사람이 되겠다고 다짐한다 / 선후·근거: L0183-L0187에서 로산나 앞으로 달려간 코코아가 직접 동경과 다짐을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "maid_cafe_04",
+          "line_start": 183,
+          "line_end": 187,
+          "quote": "코코아: 우오옷··· 짱 머시써.\n코코아는 로산나 앞으로 달려갔다.\n코코아: 코코아. 꿈이 생겨써.\n코코아: 보스처럼 악당을 물리치고 누군가를 지켜주는 머싯는 사람이 될 거야.\n코코아: 나도 보스같이 멋있는 무기도 있거든. 코코렐라."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__003",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_벨로타",
+          "name": "벨로타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_벨로타",
+          "name": "벨로타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "toy_shop_00__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 벨로타가 솔린을 미카 외에 새로 놀려먹을 상대로 여기며 반긴다 / 선후·근거: L0090-L0092에서 솔린이 떠나가고 미카가 새 친구가 생겼다며 기뻐하자 벨로타가 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "toy_shop_00",
+          "line_start": 90,
+          "line_end": 92,
+          "quote": "솔린이 떠나갔다.\n미카: 우와아! 친구! 새 친구가 생겼어요!\n벨로타: 흐흥~ 미카 말고 또 놀려먹을 애가 생겼네♡"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__004",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네로",
+          "name": "네로",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_애드미",
+          "name": "애드미",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네로",
+          "name": "네로",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "toy_shop_05__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네로가 보호소에 고양이 장난감을 기부하려는 애드미를 아군으로 여긴다 / 선후·근거: L0056-L0058에서 애드미가 새로 입고된 고양이 장난감을 보호소에 기부하려고 사러 왔다고 말하자 네로가 아군이라고 반응한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "toy_shop_05",
+          "line_start": 56,
+          "line_end": 58,
+          "quote": "애드미: 아··· 실은 저도 고양이 장난감을 사러 왔어요.\n애드미: 새로 입고된 게 있다고 들어서, 보호소에 기부하려고요.\n네로: ···!! 아군이다냥."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__005",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_인피니티_레일_스쿼드",
+          "name": "인피니티 레일 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__120#E9",
+          "name": "전초기지 역",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "train_station_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 인피니티 레일 스쿼드가 청소 로봇이 없는 전초기지 역을 직접 청소하며 관리한다 / 선후·근거: L0032·L0039-L0040에서 전초기지 역에 청소 로봇이 없어 직접 청소해 줘야 한다고 설명한 뒤 L0068에서 인피니티 레일 스쿼드가 기차역을 청소한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_00",
+          "line_start": 32,
+          "line_end": 32,
+          "quote": "디젤: 미래에 유명해질 전초기지 역의 대청소를 시작해 볼까요?"
+        },
+        {
+          "scene_id": "train_station_00",
+          "line_start": 39,
+          "line_end": 40,
+          "quote": "디젤: 네! 여긴 방주랑 다르게 청소 로봇이 없어서.\n디젤: 우리가 직접 청소해 줘야 하거든요."
+        },
+        {
+          "scene_id": "train_station_00",
+          "line_start": 68,
+          "line_end": 68,
+          "quote": "인피니티 레일 스쿼드와 함께 기차역을 열심히 청소했다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__006",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "term",
+          "term_key": "A2__006#E15",
+          "name": "AZX",
+          "entity_type": "item"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__095#E10",
+          "name": "어드마이어 호",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "train_station_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: AZX와 어드마이어 호가 서로 자매기 관계라고 헬름이 말한다 / 선후·근거: L0045-L0046에서 헬름이 AZX가 어드마이어 호의 자매기라 자주 보러 오게 된다고 직접 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_03",
+          "line_start": 45,
+          "line_end": 46,
+          "quote": "헬름: AZX를 보러 왔어. 아무래도 어드마이어의 자매기라 자주 오게 되네.\n헬름: ···어드마이어 호는 내가 보고 싶다고 볼 수 있는 게 아니니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__007",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_D",
+          "name": "D",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_코코아",
+          "name": "코코아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_D",
+          "name": "D",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "train_station_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: D가 스파이를 보고 싶어 미행하는 코코아를 저울의 선한 쪽에 있는 대상으로 보아 상식 선에서 대한다고 말한다 / 선후·근거: L0035-L0036·L0052-L0054에서 코코아를 위해 스파이 상황극을 하려 하자 L0061 지휘관의 선택지 말에 L0062-L0064로 답한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_04",
+          "line_start": 35,
+          "line_end": 36,
+          "quote": "코코아: 그런 사람은 일단 쫓고 봐야 대.\n코코아: 정보부에서 나온 스파이인 게 틀림 없으니깐."
+        },
+        {
+          "scene_id": "train_station_04",
+          "line_start": 52,
+          "line_end": 54,
+          "quote": "D: 꼬마가 보고 싶은 건 스파이야.\nD: ···암살자가 아니라.\nD: 그러니까 너와 나는 그에 맞는 상황극을 한다."
+        },
+        {
+          "scene_id": "train_station_04",
+          "line_start": 61,
+          "line_end": 64,
+          "quote": "  [OPTION TEXT=\"어린이에겐 친절하네.\"]\n    D: 나라고 모두에게 가차없는 건 아냐.\n    D: 저울의 선한 쪽에 올라가 있는 쪽에게는.\n    D: 대체로 상식 선에서 대하고 있지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__008",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프리바티",
+          "name": "프리바티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "train_station_06__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 디젤이 AZX를 거의 다 청소해 준 프리바티에게 감사하며 다음 청소 때도 도와달라고 부탁한다 / 선후·근거: L0097-L0098·L0101에서 감사를 표하며 다음 청소를 부탁하고 L0114-L0115에서 거듭 감사한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_06",
+          "line_start": 97,
+          "line_end": 98,
+          "quote": "디젤: 혼자서 AZX 전체를 거의 다 청소해 주셨잖아요~\n디젤: 너무너무 감사해요~"
+        },
+        {
+          "scene_id": "train_station_06",
+          "line_start": 101,
+          "line_end": 101,
+          "quote": "디젤: 혹시 다음 청소 때도 부탁드리고 싶은데, 괜찮을까요~?"
+        },
+        {
+          "scene_id": "train_station_06",
+          "line_start": 114,
+          "line_end": 115,
+          "quote": "디젤: 어머, 정말요~?\n디젤: 감사해요~"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__009",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프리바티",
+          "name": "프리바티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프리바티",
+          "name": "프리바티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "train_station_06__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 프리바티가 유능함을 알아줘 다행이고 자신은 아가씨들을 위한 메이드라며 원한다면 언제든 불러달라고 말한다 / 선후·근거: L0110-L0113에서 직접 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_06",
+          "line_start": 110,
+          "line_end": 113,
+          "quote": "프리바티: ···뭐!\n프리바티: 제 유능함을 아신 것 같아 다행이네요.\n프리바티: 여러분들이 원하신다면 언제든 불러주세요!\n프리바티: 전 아가씨들을 위한 메이드니까요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__010",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프리바티",
+          "name": "프리바티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__200__009"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "train_station_06__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 프리바티가 다음 청소 요청을 수락해 한동안 기차역 청소날마다 꼬박꼬박 나와 도와준다 / 선후·근거: D1__200__009의 다짐에 이어 L0101·L0112의 부탁과 수락 뒤 L0118에서 지속적인 청소 조력이 실행된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_06",
+          "line_start": 101,
+          "line_end": 101,
+          "quote": "디젤: 혹시 다음 청소 때도 부탁드리고 싶은데, 괜찮을까요~?"
+        },
+        {
+          "scene_id": "train_station_06",
+          "line_start": 112,
+          "line_end": 112,
+          "quote": "프리바티: 여러분들이 원하신다면 언제든 불러주세요!"
+        },
+        {
+          "scene_id": "train_station_06",
+          "line_start": 118,
+          "line_end": 118,
+          "quote": "한동안 기차역의 청소날에는 프리바티가 꼬박꼬박 나와서 도와주었다고 한다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__011",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프리바티",
+          "name": "프리바티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "train_station_06__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 솔린이 프리바티가 청소를 잘할 줄 몰랐다며 계속 도와주면 엄청 든든할 것 같다고 인정한다 / 선후·근거: L0104-L0106에서 다음 청소도 도와주면 든든하겠다고 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_06",
+          "line_start": 104,
+          "line_end": 106,
+          "quote": "솔린: 응.\n솔린: 프리바티가 청소를 이렇게 잘할 줄은 몰랐어.\n솔린: 계속 이렇게 도와주면 엄청 든든할 것 같긴 해."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__012",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프리바티",
+          "name": "프리바티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프리바티",
+          "name": "프리바티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "train_station_06__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 프리바티가 유능함을 알아줘 다행이고 자신은 아가씨들을 위한 메이드라며 원한다면 언제든 불러달라고 말한다 / 선후·근거: L0110-L0113에서 직접 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_06",
+          "line_start": 110,
+          "line_end": 113,
+          "quote": "프리바티: ···뭐!\n프리바티: 제 유능함을 아신 것 같아 다행이네요.\n프리바티: 여러분들이 원하신다면 언제든 불러주세요!\n프리바티: 전 아가씨들을 위한 메이드니까요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__013",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프리바티",
+          "name": "프리바티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__200__012"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "train_station_06__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 프리바티가 계속 도와달라는 요청을 받아들여 한동안 기차역 청소날마다 꼬박꼬박 나와 도와준다 / 선후·근거: D1__200__012의 다짐에 이어 L0104-L0106·L0112의 부탁과 수락 뒤 L0118에서 지속적인 청소 조력이 실행된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_06",
+          "line_start": 104,
+          "line_end": 106,
+          "quote": "솔린: 응.\n솔린: 프리바티가 청소를 이렇게 잘할 줄은 몰랐어.\n솔린: 계속 이렇게 도와주면 엄청 든든할 것 같긴 해."
+        },
+        {
+          "scene_id": "train_station_06",
+          "line_start": 112,
+          "line_end": 112,
+          "quote": "프리바티: 여러분들이 원하신다면 언제든 불러주세요!"
+        },
+        {
+          "scene_id": "train_station_06",
+          "line_start": 118,
+          "line_end": 118,
+          "quote": "한동안 기차역의 청소날에는 프리바티가 꼬박꼬박 나와서 도와주었다고 한다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__014",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아인",
+          "name": "아인",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아인",
+          "name": "아인",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "train_station_07__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아인이 디젤의 노래와 목소리가 완전 취향 저격이고 사기라며 호감을 표하고 노래방에 함께 가자고 제안한다 / 선후·근거: L0079-L0082에서 노래와 목소리를 극찬한 뒤 L0089-L0091에서 노래방 동행을 제안한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_07",
+          "line_start": 79,
+          "line_end": 82,
+          "quote": "디젤: 제 노래가 마음에 드셨나 봐요~\n아인: 아, 당연하죠!\n아인: 마음에 드는 정도가 아니고 그냥 완전 취저예요!\n아인: 목소리가 완전 사긴데요?"
+        },
+        {
+          "scene_id": "train_station_07",
+          "line_start": 89,
+          "line_end": 91,
+          "quote": "아인: 우리 빨리 노래방 가요!\n아인: 디젤도 같이!\n아인: 아, 디젤 지금 바쁜 거 아니예요? 시간 괜찮아요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__015",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아인",
+          "name": "아인",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__200__014"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "train_station_07__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 디젤이 아인의 노래방 제안을 수락해 함께 노래방에 간다 / 선후·근거: D1__200__014의 제안에 L0092-L0094에서 디젤이 좋다고 수락하고 L0103-L0105에서 노래방에 함께 간다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_07",
+          "line_start": 90,
+          "line_end": 94,
+          "quote": "아인: 디젤도 같이!\n아인: 아, 디젤 지금 바쁜 거 아니예요? 시간 괜찮아요?\n디젤: 어머, 노래방요~?\n디젤: 재밌겠네요, 후후.\n디젤: 마침 청소도 다 끝났고, 좋아요~"
+        },
+        {
+          "scene_id": "train_station_07",
+          "line_start": 103,
+          "line_end": 105,
+          "quote": "아인: 노래방으로 고고!\n결국 나는 노래방으로 끌려갔고.\n디젤의 노래를 한 시간 내내 듣고 있어야 했다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__016",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_벨벳",
+          "name": "벨벳",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "train_station_10__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 벨벳을 대화가 잘 통하는 분은 처음이라며 호감을 표하고 역무실에서 더 이야기를 나누자고 제안한다 / 선후·근거: L0139-L0144에서 브리드가 직접 호감과 대화 제안을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_10",
+          "line_start": 139,
+          "line_end": 144,
+          "quote": "브리드: 전혀 느껴지지 않습니다.\n브리드: 오히려 더 얘기를 나누고 싶을 정도예요.\n브리드: 그래서 말인데요, 벨벳 님.\n브리드: 시간이 좀 늦긴 했는데··· 잠깐 괜찮으실까요?\n브리드: 괜찮으시다면 역무실에서 좀 더 얘기를 나눠보고 싶어요.\n브리드: 이렇게 대화가 잘 통하는 분은 처음이라···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__017",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_벨벳",
+          "name": "벨벳",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_벨벳",
+          "name": "벨벳",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "train_station_10__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 벨벳이 나중에 메이드 카페에 와서 오므라이스까지 먹어준다고 하면 성실하게 대답해 주겠다고 조건을 걸어 제안한다 / 선후·근거: L0145-L0146·L0149에서 조건부 수락 의사를 제시한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_10",
+          "line_start": 145,
+          "line_end": 146,
+          "quote": "벨벳: 음··· 어쩔까?\n벨벳: 나중에 메이드 카페에 와준다고 하면, 생각해 봐도 괜찮은데~"
+        },
+        {
+          "scene_id": "train_station_10",
+          "line_start": 149,
+          "line_end": 149,
+          "quote": "벨벳: 오므라이스까지 먹어준다고 하면 더 성실하게 대답해 주고♥"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__018",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_벨벳",
+          "name": "벨벳",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__200__016",
+        "D1__200__017"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "train_station_10__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 메이드 카페에서 오므라이스와 디저트까지 주문하겠다는 벨벳의 조건을 수락하고 첫차가 출발할 때까지 기차역에서 긴 이야기를 나눈다 / 선후·근거: D1__200__016과 D1__200__017의 제안·조건에 이어 L0147·L0151-L0152에서 상호 합의하고 L0153에서 긴 대화를 나눈다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_10",
+          "line_start": 146,
+          "line_end": 153,
+          "quote": "벨벳: 나중에 메이드 카페에 와준다고 하면, 생각해 봐도 괜찮은데~\n브리드: 네, 좋습니다.\n브리드: 저도 메이드 카페에 커피를 마시러 종종 가거든요.\n벨벳: 오므라이스까지 먹어준다고 하면 더 성실하게 대답해 주고♥\n브리드: 이렇게 홍보까지 덧붙이는 프로 정신···.\n브리드: 알겠습니다. 오므라이스에 디저트까지 주문하도록 하죠.\n벨벳: 꺄하, 고마워♥\n그렇게 첫 차가 출발해야 할 때까지, 벨벳과 브리드는 기차역에서 긴 이야기를 나누었고."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__019",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_센티",
+          "name": "센티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "workshop_00__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노아가 다음번엔 센티가 진짜로 해낼까 봐 겁난다며 따라잡는 속도를 인정하고 다음에 제대로 된 주문을 넣으러 올 때까지 실력을 갈고닦아 두라고 말한다 / 선후·근거: L0134-L0144에서 실망시켰느냐는 센티의 물음에 노아가 직접 인정과 다음 주문 기약을 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "workshop_00",
+          "line_start": 134,
+          "line_end": 144,
+          "quote": "센티: 역시··· 제가. 저희 마이티 툴즈가.\n센티: 손님을 실망시켜 드린 검까?\n노아: 아니, 오히려···.\n노아: 다음 번엔 네가 진짜로 해낼까봐 겁나서 그런다, 왜.\n센티: !!\n노아: 진짜 징글맞은 녀석들.\n노아: 지금은 약해 빠졌어도, 따라잡는 속도 보면 소름이 돋는다니깐.\n노아: ··· ···그럼 난 이만 가 볼게.\n노아: 참, 그리고···.\n노아: 다음엔 좀 제대로 된 주문을 넣으러 올 테니깐,\n노아: 그때까지 실력이나 더 갈고 닦아 놓으라고."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__020",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_리타",
+          "name": "리타",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "workshop_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리가 업그레이드된 경찰봉을 바로 만들어 준 리타를 믿고 맡기는 사이라며 신뢰와 감사를 표한다 / 선후·근거: L0050-L0056에서 완성된 경찰봉을 확인한 폴리가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "workshop_01",
+          "line_start": 50,
+          "line_end": 56,
+          "quote": "한층 더 업그레이드된 경찰봉이 완성됐다.\n리타: 한 번 들어보거라.\n폴리: 오오옹~\n폴리: 지난번 것보다 훨씬 가볍군용!\n리타: 그리고 웬만한 무기에는 부러질 일도 없을 게야.\n폴리: 역시 믿고 맡기는 리타입니당.\n폴리: 이렇게 바로 만들어 주시다닛, 감사해용~!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__021",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라이",
+          "name": "라이",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__030#E2",
+          "name": "나루 1호",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라이",
+          "name": "라이",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "workshop_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라이와 나루 1호가 과거에 한평생 같이 살기로 했다고 라이가 말한다 / 선후·근거: L0005-L0007에서 과거 약속을 회고하나 구체적 성립 시점은 알 수 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "workshop_04",
+          "line_start": 5,
+          "line_end": 7,
+          "quote": "나루 1호: ···뜨고··· 있다.\n라이: 나 두고 먼저 가면 안 돼!\n라이: 우리 한 평생 같이 살기로 했잖아··· 훌쩍."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__022",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라이",
+          "name": "라이",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__030#E2",
+          "name": "나루 1호",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라이",
+          "name": "라이",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "workshop_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라이가 나루 1호를 붙잡고 울며 앞으로 더 잘하고 간식도 안 뺏어 먹으며 숙제와 화장실 청소도 직접 다 하겠다고 다짐한다 / 선후·근거: L0008-L0010·L0016-L0021에서 라이가 직접 다짐을 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "workshop_04",
+          "line_start": 8,
+          "line_end": 10,
+          "quote": "라이: 내가 더 잘할게···!\n라이: 앞으로 간식도 안 뺏어 먹고.\n라이: 숙제도 대신 안 시킬게!"
+        },
+        {
+          "scene_id": "workshop_04",
+          "line_start": 16,
+          "line_end": 21,
+          "quote": "나루 1호를 붙잡고 우는 라이가 보였다.\n라이: 그리고!\n라이: ···그리고오!\n라이: ··· ···화.\n나루 1호: ···화?\n라이: 화, 화장실 청소도 내가 다 할게!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__023",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라이",
+          "name": "라이",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__030#E2",
+          "name": "나루 1호",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__200__022"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "workshop_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라이가 간식·숙제·청소를 직접 맡기로 나루 1호와 약속한다 / 선후·근거: D1__200__022의 다짐을 L0021-L0023에서 나루 1호가 약속으로 받아들이고 수리 뒤 L0113-L0123에서 두 당사자가 다시 확인한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "workshop_04",
+          "line_start": 21,
+          "line_end": 23,
+          "quote": "라이: 화, 화장실 청소도 내가 다 할게!\n나루 1호: !!\n나루 1호: 라이··· 약··· 속."
+        },
+        {
+          "scene_id": "workshop_04",
+          "line_start": 113,
+          "line_end": 123,
+          "quote": "나루 1호: 라이 약속.\n나루 1호: 기억한다.\n라이: 으응···?\n라이: 그, 그렇지. 약속했지···!\n나루 1호: 간식. 숙제. 청소.\n나루 1호: 라이 몫.\n라이: 어, 그래도 간식이랑 숙제는 가끔씩···.\n나루 1호: 삐이이익-!\n라이: !!\n라이: 아, 알겠어. 알겠어!\n라이: 앞으로 내가 알아서 다 할게!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__024",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "직원",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_달란트몰",
+          "name": "달란트몰",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "workshop_05__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 직원이 달란트몰 소속 직원으로 일한다 / 선후·근거: L0070-L0071·L0076-L0077에서 사장인 얀에게 제품을 가져온 달란트 몰의 직원으로 지문에 명시된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "workshop_05",
+          "line_start": 70,
+          "line_end": 71,
+          "quote": "직원: 사장님~! 여기 제품 가져왔습니다.\n얀: 잘 했다. 일로 갖고와 봐라."
+        },
+        {
+          "scene_id": "workshop_05",
+          "line_start": 76,
+          "line_end": 77,
+          "quote": "달란트 몰의 직원이 내려놓은 건,\n커튼 봉에 걸 수 있는 형형색색의 금속 링이었다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__025",
+      "unit_id": "U016",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엘리시온",
+          "name": "엘리시온",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "무기 연구소",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엠마",
+          "name": "엠마",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "armory_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 니케가 만들어지기 전 엘리시온의 무기 연구소에서 온갖 실험적인 무기들이 쏟아져 나왔다는 이야기를 엠마가 전한다 / 선후·근거: L0009-L0011에서 과거 이야기를 전하나 연구소 설립 시점은 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "armory_00",
+          "line_start": 9,
+          "line_end": 11,
+          "quote": "엠마: 때는 니케가 만들어지기 전···.\n엠마: 인간들이 아직, 랩쳐에 대항할 수단을 찾지 못해 헤매던 시절.\n엠마: 엘리시온의 무기 연구소에서는 온갖 실험적인 무기들이 쏟아져 나왔대."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__026",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_앱솔루트",
+          "name": "앱솔루트",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "무기고",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "armory_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 앱솔루트 스쿼드가 무기고의 관리자라고 네온이 말한다 / 선후·근거: L0003-L0006에서 무기고에 들어선 네온이 직접 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "armory_01",
+          "line_start": 3,
+          "line_end": 6,
+          "quote": "네온: 호오, 여기가 무기고로군요.\n네온: 누구 계십니까~\n은화: ··· ···.\n네온: 앱솔루트 스쿼드가 무기고의 관리자라니, 믿음직스럽네요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__027",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엘리시온",
+          "name": "엘리시온",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__009#E5",
+          "name": "ELY-AR-17C",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_은화",
+          "name": "은화",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "armory_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 엘리시온이 마스터피스 총기 ELY-AR-17C를 만들었다고 은화가 말한다 / 선후·근거: L0041-L0047에서 과거 제작 사실을 말하나 구체적 제작 시점은 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "armory_02",
+          "line_start": 41,
+          "line_end": 47,
+          "quote": "잠시 후, 은화는 총 하나를 가져왔다.\n은화: 이걸 써.\n은화: 엘리시온에서 만든 마스터피스다. 재원 같은 건 관심 없어 보이니 그냥 써.\n은화: 지금 그 총 같지도 않은 것보단 훨씬 나을 테니까.\n스노우 화이트: ELY-AR-14 시리즈처럼 보이는데. 맞나?\n은화: ···알아보는군. 맞아.\n은화: ELY-AR-17C라고 하지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__028",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "무기고",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "armory_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 델타가 앱솔루트 스쿼드가 작전에 투입되어 잠시 무기고를 봐주기로 했다고 말한다 / 선후·근거: L0011·L0014-L0015에서 무기고에 있는 이유를 묻자 직접 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "armory_04",
+          "line_start": 11,
+          "line_end": 11,
+          "quote": "  [OPTION TEXT=\"그러는 델타는 왜 무기고에 있어?\"]"
+        },
+        {
+          "scene_id": "armory_04",
+          "line_start": 14,
+          "line_end": 15,
+          "quote": "델타: 앱솔루트 스쿼드가 작전에 투입되어 잠시 이곳을 봐주기로 했지 말입니다.\n델타: 은화의 말로는 [이상한 녀석들이 오면 쫓아내라]고 했습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__029",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "무기고",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__200__028"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "armory_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 델타가 무기고를 찾아온 손님의 용건을 묻고 요청 물품 재고를 찾아 안내하며 임시로 무기고를 관리한다 / 선후·근거: D1__200__028의 설명에 이어 L0029-L0038에서 실제로 무기고 물품을 찾아보고 안내한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "armory_04",
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "델타: 두 분이 무기고에는 어쩐 일이십니까."
+        },
+        {
+          "scene_id": "armory_04",
+          "line_start": 29,
+          "line_end": 38,
+          "quote": "델타: 그래서 지휘관과 사쿠라는 왜 오신 겁니까?\n사쿠라: 방탄 효과가 있는 비단을 구할 수 있을까 하여 왔습니다.\n델타: 굉장히 생소한 조합입니다.\n사쿠라: 제가 입고 있는 의복이 그렇게 만들어졌지요.\n사쿠라: 허리 부분이 살짝 찢어져 직접 손을 볼까 하여 찾아왔습니다.\n사쿠라: 새롭게 맞추면 그만이나, 이 정도로 새로 맞추는 것은 유난인 것 같은지라.\n델타: 알겠습니다. 그럼 찾아보겠습니다.\n잠시 후.\n델타: 음··· 역시 없습니다.\n델타: 방탄 효과가 있는 천은 있는데, 이거라도 쓰십니까?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__030",
+      "unit_id": "U020",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "armory_05__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 자신을 위해 총 하나하나를 봐준 네온을 기특하고 고맙게 여긴다 / 선후·근거: L0106의 질문에 L0109-L0110에서 헬름이 직접 고마움을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "armory_05",
+          "line_start": 106,
+          "line_end": 106,
+          "quote": "  [OPTION TEXT=\"그런데 왜 네온에게 쓸만하다고 말한 거야?\"]"
+        },
+        {
+          "scene_id": "armory_05",
+          "line_start": 109,
+          "line_end": 110,
+          "quote": "헬름: 나를 위해서 총 하나하나를 봐주는 게 기특하고, 고맙잖아.\n헬름: 다른 총들에 비하면 내가 말한 조건과 가장 유사하기도 했고."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__031",
+      "unit_id": "U022",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_언리미티드",
+          "name": "언리미티드",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "지상",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_은화",
+          "name": "은화",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "armory_07__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 언리미티드는 잠시라도 한눈을 팔았다간 머리가 날아가는 지상에서 활동하는 스쿼드라고 은화가 말한다 / 선후·근거: L0098-L0099에서 은화가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "armory_07",
+          "line_start": 98,
+          "line_end": 99,
+          "quote": "은화: 언리미티드는 잠시라도 한눈을 팔았다간 머리가 날아가는 지상에서 활동하는 스쿼드다.\n은화: 그 무게감은 네가 누구보다 잘 알 텐데?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__032",
+      "unit_id": "U023",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_앱솔루트",
+          "name": "앱솔루트",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_은화",
+          "name": "은화",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "armory_08__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 앱솔루트 스쿼드의 새로운 무기를 제대로 보려면 잉그리드의 허가를 받아야 한다고 은화가 말한다 / 선후·근거: L0036에서 앱솔루트 스쿼드로 지칭된 세 사람의 무기를 구경해도 되냐는 L0083 질문에 L0084에서 은화가 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "armory_08",
+          "line_start": 36,
+          "line_end": 36,
+          "quote": "앱솔루트 스쿼드는 라피의 총을 이리저리 만지며 관찰했다."
+        },
+        {
+          "scene_id": "armory_08",
+          "line_start": 83,
+          "line_end": 84,
+          "quote": "라피: 대신, 다음에 나도 세 사람의 새로운 무기를 구경해 봐도 될까?\n은화: 우리의 무기를 제대로 보려면, 잉그리드의 허가를 받아야 한다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__033",
+      "unit_id": "U024",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_은화",
+          "name": "은화",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엘리시온",
+          "name": "엘리시온",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "armory_09__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 은화가 엘리시온 소속 니케라고 아니스가 말한다 / 선후·근거: L0083-L0085에서 광학 병기를 이단이라 한 은화를 두고 아니스가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "armory_09",
+          "line_start": 83,
+          "line_end": 85,
+          "quote": "아니스: 광학 병기는 이단이래.\n아니스: 누가 엘리시온 소속 니케 아니랄까 봐, 자기네 사장님이 할 법한 소리를 하네.\n은화: ···쓸데없는 소리 하지 말고 잘 들어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__034",
+      "unit_id": "U025",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_맥스웰",
+          "name": "맥스웰",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루드밀라",
+          "name": "루드밀라",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_맥스웰",
+          "name": "맥스웰",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "generator_00__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 맥스웰이 루드밀라의 손을 견딜 무기나 전파를 막아주는 장갑 제작 테스트를 도와달라고 제안한다 / 선후·근거: L0068-L0071에서 맥스웰이 직접 테스트 협조를 요청한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "generator_00",
+          "line_start": 68,
+          "line_end": 71,
+          "quote": "맥스웰: 아, 그래도 테스트는 좀 도와줄 수 있어?\n맥스웰: 당신의 손을 견딜 수 있는 무기를 만들어 내거나.\n맥스웰: 당신의 전파를 막아주는 장갑을 만들어보는 것도.\n맥스웰: 꽤 재미있을 것 같아서 말야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__035",
+      "unit_id": "U025",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루드밀라",
+          "name": "루드밀라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_맥스웰",
+          "name": "맥스웰",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__200__034"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "generator_00__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루드밀라와 맥스웰이 무기·장갑 제작 테스트를 위해 필요할 때 연락해 협조하기로 약속한다 / 선후·근거: D1__200__034의 제안에 L0072-L0076에서 루드밀라가 얼마든지 협조하겠다고 수락하고 맥스웰도 연락하겠다고 답한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "generator_00",
+          "line_start": 68,
+          "line_end": 76,
+          "quote": "맥스웰: 아, 그래도 테스트는 좀 도와줄 수 있어?\n맥스웰: 당신의 손을 견딜 수 있는 무기를 만들어 내거나.\n맥스웰: 당신의 전파를 막아주는 장갑을 만들어보는 것도.\n맥스웰: 꽤 재미있을 것 같아서 말야.\n루드밀라: 그런 일이라면 얼마든지 협조하겠다.\n루드밀라: 전초기지에 오는 날은 많지 않지만.\n루드밀라: 그대가 연락하는 날.\n루드밀라: 이 몸이 이곳에 있다면 언제든 함께하도록 하지.\n맥스웰: 좋아. 나도 필요하면 연락할게."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__036",
+      "unit_id": "U026",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "generator_07__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 퀀시가 토브에게 탈출 수업을 계속 가르쳐 토브가 환풍구를 통해 이동할 수 있게 된다 / 선후·근거: L0111-L0113 지문에서 탈출 수업이 이어진 사제 지도가 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "generator_07",
+          "line_start": 111,
+          "line_end": 113,
+          "quote": "퀀시: 알겠어~\n퀀시의 탈출 수업은 계속되었고,\n어느새 토브는 나름대로 자유롭게 환풍구를 통해 이동할 수 있게 되었다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__037",
+      "unit_id": "U026",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "generator_07__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 토브가 자신의 실력이 많이 늘어난 것이 탈출 왕님인 퀀시의 가르침 덕분이라고 말한다 / 선후·근거: L0015-L0016에서 탈출 왕이라 소개한 퀀시가 L0114에서 칭찬하자 L0115에서 토브가 직접 공을 돌린다",
+      "supporting_evidence": [
+        {
+          "scene_id": "generator_07",
+          "line_start": 15,
+          "line_end": 16,
+          "quote": "퀀시: 사람들이 나를 탈옥···\n퀀시: 아니, 탈출 왕이라고 부르거든~"
+        },
+        {
+          "scene_id": "generator_07",
+          "line_start": 114,
+          "line_end": 115,
+          "quote": "퀀시: 오~ 진짜 많이 늘었다, 너~\n토브: 헤헤, 이게 다 탈출 왕님 덕이죠!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__038",
+      "unit_id": "U026",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_토브",
+          "name": "토브",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__200__036"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "generator_07__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 퀀시가 토브의 실력 향상을 칭찬하며 스승이 된 기분이라며 뿌듯해한다 / 선후·근거: D1__200__036의 수업 진행 뒤 L0114·L0116에서 퀀시가 직접 소감을 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "generator_07",
+          "line_start": 114,
+          "line_end": 114,
+          "quote": "퀀시: 오~ 진짜 많이 늘었다, 너~"
+        },
+        {
+          "scene_id": "generator_07",
+          "line_start": 116,
+          "line_end": 116,
+          "quote": "퀀시: 크~ 뿌듯해, 이게 스승이 된 기분인가?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__039",
+      "unit_id": "U027",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도라",
+          "name": "도라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_00__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도라가 위조 시민권 칩 73개를 사흘 내로 조달하기로 하고 크로우가 받아들여 거래가 성립한다 / 선후·근거: L0104-L0108에서 기한을 포함한 조달 조건에 두 당사자가 상호 합의한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_00",
+          "line_start": 104,
+          "line_end": 108,
+          "quote": "도라: ···좋아. 그렇다면 나야 반대할 이유가 없지.\n도라: 위조 시민권 칩 73개, 너희가 원하는 시일 내에 조달해 줄게.\n크로우: 사흘 내로도 가능하나?\n도라: 고객님께서 원하시는 대로.\n크로우: 좋아. 완벽해."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__040",
+      "unit_id": "U027",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도라",
+          "name": "도라",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_00__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 크로우가 도라가 가격에는 좀 깐깐하지만 수완에는 매번 만족하고 있다고 말한다 / 선후·근거: L0109에서 크로우가 지속적인 만족감을 직접 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_00",
+          "line_start": 109,
+          "line_end": 109,
+          "quote": "크로우: 가격에는 좀 깐깐한 것 같지만, 네 수완에는 매번 만족하고 있어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__041",
+      "unit_id": "U027",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도라",
+          "name": "도라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도라",
+          "name": "도라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_00__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도라가 크로우에게 매번 이용해 줘서 고맙다고 감사를 표한다 / 선후·근거: L0109의 말에 L0110에서 도라가 직접 응수한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_00",
+          "line_start": 109,
+          "line_end": 110,
+          "quote": "크로우: 가격에는 좀 깐깐한 것 같지만, 네 수완에는 매번 만족하고 있어.\n도라: 이쪽이야말로, 매번 이용해줘서 고마워."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__042",
+      "unit_id": "U028",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_방주_중앙_정부",
+          "name": "방주 중앙 정부",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_홍련",
+          "name": "홍련",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 방주 중앙 정부 소속이라고 홍련이 말한다 / 선후·근거: L0131에서 지휘관이 자신도 직장인이라고 하자 L0134에서 홍련이 방주 중앙 정부 소속임을 떠올려 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_01",
+          "line_start": 131,
+          "line_end": 131,
+          "quote": "  [OPTION TEXT=\"나 역시 직장인이야.\"]"
+        },
+        {
+          "scene_id": "trendy_bar_01",
+          "line_start": 134,
+          "line_end": 134,
+          "quote": "홍련: 맞군! 자네 여기 방주 중앙 정부 소속이었지? 도령이랑 자주 노닥거리다 보니 자꾸 잊는군그래."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__043",
+      "unit_id": "U029",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_누아르",
+          "name": "누아르",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에이드",
+          "name": "에이드",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_누아르",
+          "name": "누아르",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_06__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 누아르가 완성된 맛이 모두 에이드 덕분이라며 에이드에게 감사한다 / 선후·근거: L0102-L0106에서 직접 맛을 본 뒤 에이드에게 감사를 표한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_06",
+          "line_start": 102,
+          "line_end": 106,
+          "quote": "호록-\n누아르: 아···!\n누아르: 정말 맛있어요.\n누아르: 이게 다 에이드 덕분이에요.\n누아르: 감사합니다···!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__044",
+      "unit_id": "U030",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에이드",
+          "name": "에이드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "메이드",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에이드",
+          "name": "에이드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_06__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에이드가 술에 약한 것을 눈치채지 못했다며 메이드 실격이라고 자책해 자신의 직분을 메이드로 둔다 / 선후·근거: L0144-L0146에서 에이드가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_06",
+          "line_start": 144,
+          "line_end": 146,
+          "quote": "에이드: 술이 많이 약하셨군요···.\n에이드: 그래서 맛을 거의 보지 않고 만드셨던 거고요.\n에이드: ···눈치를 챘어야 했는데··· 메이드 실격이네요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__045",
+      "unit_id": "U031",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라이",
+          "name": "라이",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_소다",
+          "name": "소다",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라이",
+          "name": "라이",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_07__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라이가 소다의 품에 안긴 채 토끼 바텐더인 소다가 안아주고 머리를 쓰다듬으며 칭찬해 준 것을 좋아하고 아인과 츠바이에게 자랑하고 싶어 한다 / 선후·근거: L0118-L0119·L0126-L0127에서 라이가 직접 호감을 표현한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_07",
+          "line_start": 118,
+          "line_end": 119,
+          "quote": "고개를 돌리니 소다의 품에 안긴 라이가 있었다.\n라이: 헤헤헤헤. 토끼 바텐더님이 안아줬다··· 부드럽고 폭신하다아···."
+        },
+        {
+          "scene_id": "trendy_bar_07",
+          "line_start": 126,
+          "line_end": 127,
+          "quote": "라이: 머리 쓰다듬과 칭찬까지 받았다···.\n라이: 흐헤헤헤, 빨리 가서 아인이랑 츠바이한테 자랑하고 싶다아···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__046",
+      "unit_id": "U031",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_소다",
+          "name": "소다",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라이",
+          "name": "라이",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_소다",
+          "name": "소다",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_07__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 소다가 옷이 다 젖었음에도 참고 넘어가겠다는 라이를 정말 의젓하다고 칭찬한다 / 선후·근거: L0120-L0124에서 세탁 제안을 사양하며 의젓하게 구는 라이에게 소다가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_07",
+          "line_start": 120,
+          "line_end": 124,
+          "quote": "소다: 라, 라이! 얼굴은 닦였는데 옷이 다 젖어있어요···.\n소다: 제가 세탁해 드려도 될까요···?\n라이: 괜찮아! 토끼 바텐더님!\n라이: 나는 3학년이니까~ 이런 것도 참고 넘어갈 수 있어!\n소다: 정말요오···? 라이는 정말 의젓하네요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__047",
+      "unit_id": "U032",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_소다",
+          "name": "소다",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "프로 메이드",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_소다",
+          "name": "소다",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_07__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 소다가 자신을 프로 메이드라고 칭한다 / 선후·근거: L0052-L0053에서 소다가 직접 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_07",
+          "line_start": 52,
+          "line_end": 53,
+          "quote": "소다: 헤헤~ 그럼요~\n소다: 지금 같은 상황도 다 준비가 되어있답니다~ 저는 프로 메이드니까요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__048",
+      "unit_id": "U033",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도라",
+          "name": "도라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_09__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도라와 퀀시가 만나 퀀시는 갱생관 안에서 들은 정보를 구두로 전달하고 도라는 퀀시가 부탁한 만큼 넣은 검은색 가방을 건네 거래를 성사시킨다 / 선후·근거: L0051-L0054에서 거래를 시작해 L0064-L0066에서 정보를 귀엣말로 전하고 L0072-L0080에서 대가가 든 가방을 건네 확인한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_09",
+          "line_start": 51,
+          "line_end": 54,
+          "quote": "도라: 시간이 많지 않으니, 바로 시작하자고.\n도라: 정보는 준비해 온 거지?\n퀀시: 그러엄~\n퀀시: 내가 갱생관 안에서 직접 듣고, 특~별히 내 입으로 전달해 주는 보증된 정보야."
+        },
+        {
+          "scene_id": "trendy_bar_09",
+          "line_start": 64,
+          "line_end": 66,
+          "quote": "퀀시: 좋아~\n퀀시: 이쪽으로 가까이 와봐~\n퀀시는 도라의 귀에 가까이 다가가 소곤거린다."
+        },
+        {
+          "scene_id": "trendy_bar_09",
+          "line_start": 72,
+          "line_end": 80,
+          "quote": "퀀시: 그래서~\n퀀시: 내가 부탁한 건 가져왔겠지?\n도라: 물론이지.\n쿵-\n책상 위로 묵직한 검은색 가방이 올려졌다.\n도라: 확인해 봐도 좋아.\n달칵-\n퀀시: 오오~\n퀀시: 진짜 내가 부탁한 만큼 넣어줬네?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__049",
+      "unit_id": "U034",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_10__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드와 율하가 마나와 함께 바에 모여 술을 마시며 저번 주와 저저번 주에도 자주 모이는 사이임을 서로 확인한다 / 선후·근거: L0022에서 함께 모여 있음이 지문으로 제시되고 L0134의 물음에 L0137-L0139에서 율하와 브리드 두 당사자가 모두 자주 모인다고 확인한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 22,
+          "line_end": 22,
+          "quote": "바에 도착하니, 술에 진탕 취한 율하와 브리드. 그리고 마나가 있었다."
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 134,
+          "line_end": 134,
+          "quote": "  [OPTION TEXT=\"셋이서 자주 모이는 것 같네.\"]"
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 137,
+          "line_end": 139,
+          "quote": "율하: 아아··· 자주 모이지이.\n브리드: 자주우 모입니다.\n브리드: 저번 주에도 모였고오··· 저저번 주에도 모였습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__050",
+      "unit_id": "U034",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__200__049"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "trendy_bar_10__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 술만 먹는 것이 아니라 직장에서 있었던 슬픔과 기쁨을 공유하려고 모이는 것이라고 율하가 말한다 / 선후·근거: D1__200__049의 모임 확인에 이어 L0141의 질문에 L0144-L0146에서 율하가 모임 취지를 설명한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 141,
+          "line_end": 141,
+          "quote": "  [OPTION TEXT=\"···술 먹으려고?\"]"
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 144,
+          "line_end": 146,
+          "quote": "율하: 술만 먹는 게 아니야아.\n율하: 직장에서 있었던 슬픔과 기쁨을 공유하려고 모이는거지이.\n율하: 직장인의 애환!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__051",
+      "unit_id": "U035",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__052#E10",
+          "name": "모던 바",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_13__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 신이 모던 바에서 당분간 바니걸 바텐더로 일하게 됐다며 시그니처 칵테일을 만들고 싶다고 말한다 / 선후·근거: L0002에서 모던 바로 부른 신이 L0009-L0010에서 직접 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_13",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "신의 부탁을 받아 모던 바에 왔다."
+        },
+        {
+          "scene_id": "trendy_bar_13",
+          "line_start": 9,
+          "line_end": 10,
+          "quote": "신: 내가 당분간 바니걸 바텐더로 일하게 됐는데,\n신: 나만의 시그니처 칵테일이 있으면 좋을 것 같아서."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__200__052",
+      "unit_id": "U035",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__052#E10",
+          "name": "모던 바",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__200__051"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "trendy_bar_13__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 신이 모던 바에서 술을 만들고 며칠 뒤 시그니처 바니 칵테일을 선보여 한동안 모던 바에 손님이 끊이지 않는다 / 선후·근거: D1__200__051의 설명에 이어 L0051·L0184 지문에서 바텐더 업무 실행이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_13",
+          "line_start": 51,
+          "line_end": 51,
+          "quote": "신이 생각에 잠긴 채 중얼거리며 다시 술을 만들기 시작했다."
+        },
+        {
+          "scene_id": "trendy_bar_13",
+          "line_start": 184,
+          "line_end": 184,
+          "quote": "며칠 뒤, 신이 만든 시그니처 바니 칵테일은 홀리는 기분이라며 입소문을 타, 한동안 모던 바에 손님이 끊이지 않았다고 한다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [
+    {
+      "unit_id": "U021",
+      "item_id": "armory_06__rln_002",
+      "reason": "관계 아님",
+      "note": "킬로가 거대 로봇 T.A.L.O.S.를 한글 발음 '탈로스'로 소개한 한 대상의 두 표기 대응일 뿐 별칭 유래나 두 개체 사이의 관계가 아니다",
+      "supporting_evidence": [
+        {
+          "scene_id": "armory_06",
+          "line_start": 83,
+          "line_end": 88,
+          "quote": "킬로: 이 친구가 탈로스예요.\n킬로: 여기 오른팔에 있는 무기를 대신할만한 게 있나 해서요.\n은화: ···쯧, 진짜 상식 밖의 녀석이 나타났네.\n은화: 여기는 일반 니케용 무기들 뿐이다. 이렇게 큰 로봇한테 맞는 무기는 없어.\nT.A.L.O.S.: 무기고 안쪽에서 거대 무기의 반응 확인.\nT.A.L.O.S.: 스캔합니까?"
+        }
+      ]
+    }
+  ],
+  "merge_suggestions": [
+    {
+      "suggestion_id": "D1__200__M01",
+      "unit_ids": [
+        "U014"
+      ],
+      "targets": [
+        {
+          "ref": "surface",
+          "name": "나루 1호",
+          "entity_type": null
+        },
+        {
+          "ref": "term",
+          "term_key": "A2__030#E2",
+          "name": "나루 1호",
+          "entity_type": "item"
+        }
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "공방 장면에서 라이와 함께 다니며 수리받은 미해소 표기 '나루 1호'는 등록 아이템 '나루 1호'와 같은 개체다",
+      "supporting_evidence": [
+        {
+          "scene_id": "workshop_04",
+          "line_start": 16,
+          "line_end": 16,
+          "quote": "나루 1호를 붙잡고 우는 라이가 보였다."
+        },
+        {
+          "scene_id": "workshop_04",
+          "line_start": 102,
+          "line_end": 103,
+          "quote": "나루 1호: 나루 1호.\n나루 1호: 동작 확인."
+        }
+      ]
+    },
+    {
+      "suggestion_id": "D1__200__M02",
+      "unit_ids": [
+        "U021"
+      ],
+      "targets": [
+        {
+          "ref": "entity",
+          "entity_id": "char_T_A_L_O_S",
+          "name": "T.A.L.O.S.",
+          "entity_type": "character"
+        },
+        {
+          "ref": "surface",
+          "name": "탈로스",
+          "entity_type": null
+        }
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "킬로가 데려와 '탈로스'라 소개한 거대 로봇이 곧바로 화자명 'T.A.L.O.S.'로 말하고 '탈로스, 콕핏 오픈' 지시에 반응해 동일 개체임이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "armory_06",
+          "line_start": 83,
+          "line_end": 88,
+          "quote": "킬로: 이 친구가 탈로스예요.\n킬로: 여기 오른팔에 있는 무기를 대신할만한 게 있나 해서요.\n은화: ···쯧, 진짜 상식 밖의 녀석이 나타났네.\n은화: 여기는 일반 니케용 무기들 뿐이다. 이렇게 큰 로봇한테 맞는 무기는 없어.\nT.A.L.O.S.: 무기고 안쪽에서 거대 무기의 반응 확인.\nT.A.L.O.S.: 스캔합니까?"
+        },
+        {
+          "scene_id": "armory_06",
+          "line_start": 101,
+          "line_end": 102,
+          "quote": "킬로: 탈로스, 콕핏 오픈.\n푸슈슉--"
+        }
+      ]
+    }
+  ]
+}
