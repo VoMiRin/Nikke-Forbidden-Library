@@ -14,6 +14,10 @@ import {
   appendPart,
   sampleDAudit,
   effectiveDEntries,
+  effectiveMemoPairs,
+  canonStoredKey,
+  planCleanup,
+  scopedAliasesOf,
   evidenceScenesOf,
   makeCanon,
   memosExclusive,
@@ -195,6 +199,51 @@ test('새 주인: 같은 쌍을 뒤 회차 묶음이 맡으면 앞 묶음의 그
   const r = effectiveDEntries([e('D1__001', 1), e('DR1__001', 12)], null);
   assert.equal(r.entries.find((x) => x.bundle.bundle_id === 'D1__001').shard.candidate_links.length, 0);
   assert.equal(r.entries.find((x) => x.bundle.bundle_id === 'DR1__001').shard.candidate_links.length, 1);
+});
+
+test('새 주인(메모 단위): 정리 묶음이 보정으로 옮겨 간 메모만 맡으면 앞 단위는 남은 메모 판정을 그대로 둔다', () => {
+  const old = { wave: 1, bundle: { bundle_id: 'D1__001', units: [{ unit_id: 'U001', pair_key: 'a || b', memo_ids: ['m1', 'm2'] }], memos: [{ item_id: 'm1', unit_id: 'U001', scene_id: 'x_00' }, { item_id: 'm2', unit_id: 'U001', scene_id: 'x_00' }] }, shard: { candidate_links: [{ link_id: 'D1__001__001', unit_id: 'U001', memo_ids: ['m1'] }, { link_id: 'D1__001__002', unit_id: 'U001', memo_ids: ['m2'] }], excluded_memos: [], endpoint_overrides: [{ unit_id: 'U001', memo_ids: ['m2'], side: 'target', to: { ref: 'entity', entity_id: 'c' } }] } };
+  const dr = { wave: 12, bundle: { bundle_id: 'DR1__001', units: [{ unit_id: 'U001', pair_key: 'a || c', memo_ids: ['m2', 'm3'] }], memos: [{ item_id: 'm2', unit_id: 'U001', scene_id: 'x_00' }, { item_id: 'm3', unit_id: 'U001', scene_id: 'y_00' }] }, shard: { candidate_links: [{ link_id: 'DR1__001__001', unit_id: 'U001', memo_ids: ['m2', 'm3'] }], excluded_memos: [], endpoint_overrides: [] } };
+  const r = effectiveDEntries([dr, old], null);
+  const o = r.entries.find((x) => x.bundle.bundle_id === 'D1__001');
+  assert.deepEqual(o.shard.candidate_links.map((l) => l.link_id), ['D1__001__001']);
+  assert.deepEqual(o.removed, []);
+  assert.deepEqual(o.moved, [{ unit_id: 'U001', memo_ids: ['m2'] }]);
+  assert.equal(o.shard.endpoint_overrides.length, 0);
+  assert.equal(r.entries.find((x) => x.bundle.bundle_id === 'DR1__001').shard.candidate_links.length, 1);
+});
+
+test('정규화: 저장된 끝을 사용자 ID 병합·이야기별 별칭(미해소·일반 명사 끝)으로 지금 노드에 맞춘다', () => {
+  const um = readJsonIfExists(path.join(GRAPH_DATA_DIR, 'pass2', 'user_entity_merges.json')) ?? {};
+  const scoped = scopedAliasesOf(um, canon);
+  const k = (key, title = null) => canonStoredKey(key, title, { canon, scoped });
+  assert.equal(k('entity:squad_특수별동대'), 'entity:squad_카운터스');
+  assert.equal(k('unres:side_stories__pretty_star:여학생'), 'entity:char_리스');
+  assert.equal(k('unres:event_lost_relics__fading_affection:화자'), 'unres:event_lost_relics__fading_affection:화자'); // 보류한 별칭
+  assert.equal(k('gen:불쌍한아이', 'main_story__chapter_43'), 'entity:char_네온');
+  assert.equal(k('gen:불쌍한아이', 'main_story__chapter_42'), 'gen:불쌍한아이');
+});
+
+test('정리 회차 대상: 보정·정규화 뒤 쌍이 다른 묶음에 걸치면 넣고, 한 묶음 안 겹침은 넣지 않는다', () => {
+  const mk = (id, wave, units, memos, overrides = []) => ({ wave, bundle: { bundle_id: id, units, memos }, shard: { candidate_links: [], excluded_memos: [], endpoint_overrides: overrides } });
+  const e1 = mk('D1__001', 1, [{ unit_id: 'U001', pair_key: 'entity:char_라피 || entity:squad_특수별동대' }, { unit_id: 'U002', pair_key: 'entity:char_라피 || entity:squad_카운터스' }], [
+    { item_id: 'a1', unit_id: 'U001', scene_id: 'main_27_04', subject_node: 'entity:char_라피', target_node: 'entity:squad_특수별동대' },
+    { item_id: 'a2', unit_id: 'U002', scene_id: 'main_27_04', subject_node: 'entity:char_라피', target_node: 'entity:squad_카운터스' },
+  ]);
+  const e2 = mk('D1__002', 2, [{ unit_id: 'U001', pair_key: 'entity:char_아니스 || entity:char_라피' }], [
+    { item_id: 'b1', unit_id: 'U001', scene_id: 'main_27_04', subject_node: 'entity:char_아니스', target_node: 'entity:char_라피' },
+  ], [{ unit_id: 'U001', memo_ids: ['b1'], side: 'subject', to: { ref: 'entity', entity_id: 'squad_특수별동대_카운터스' } }]);
+  const eff = effectiveDEntries([e1, e2], null);
+  const um = readJsonIfExists(path.join(GRAPH_DATA_DIR, 'pass2', 'user_entity_merges.json')) ?? {};
+  const pairs = effectiveMemoPairs(eff.entries, { canon, scoped: scopedAliasesOf(um, canon), titleOf: (sid) => store.meta(sid)?.title_id });
+  assert.equal(pairs.get('b1').pair, 'entity:char_라피 || entity:squad_카운터스');
+  const t = planCleanup(eff.entries, pairs);
+  assert.equal(t.length, 1);
+  assert.equal(t[0].pair_key, 'entity:char_라피 || entity:squad_카운터스');
+  assert.deepEqual(t[0].owners.map((o) => `${o.bundle_id}:${o.unit_id}`), ['D1__001:U001', 'D1__001:U002', 'D1__002:U001']);
+  // D1__002가 없으면 같은 묶음 안 겹침뿐이라 대상이 아니다
+  const only = effectiveDEntries([e1], null);
+  assert.equal(planCleanup(only.entries, effectiveMemoPairs(only.entries, { canon, scoped: scopedAliasesOf(um, canon), titleOf: (sid) => store.meta(sid)?.title_id })).length, 0);
 });
 
 test('evidence_scenes: 반박 근거·anchor 장면·anchor 인용 장면을 모두 넣는다(8.2-5)', () => {
