@@ -1,0 +1,3872 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__205",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U004",
+      "memo_ids": [
+        "noah_01__rln_002"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "북방",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "term",
+        "term_key": "A2__066#E9",
+        "name": "북부",
+        "entity_type": "location"
+      },
+      "confidence": "가능성",
+      "rationale": "noah_01에서 북방에 조난된 니케를 구하는 전문 스쿼드 언리미티드의 기지가 있다고 말하며, main_05_07과 alone_survivor_00에서 같은 역할의 언리미티드 스쿼드가 주둔하는 지역을 북부라 부르므로 두 표기가 같은 지역을 가리킨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "noah_01",
+          "line_start": 71,
+          "line_end": 75,
+          "quote": "  [OPTION TEXT=\"그녀를 북방의 기지로 데려가자.\"]\n  [OPTION_END]\n[CHOICE_END]\n노아: ···아. [언리미티드] 말이지? 그러고 보니 걔들이 있었네.\n노아: 걔들은 조난된 니케 구하는 덴 전문이니까."
+        },
+        {
+          "scene_id": "noah_01",
+          "line_start": 129,
+          "line_end": 131,
+          "quote": "노아: ···와. 이제야 북방이네.\n노아: 그 약해 빠진 걸 업고 가려니까 평소의 열 배는 더 걸리잖아!\n노아: 이러다 언리미티드 기지까진 또 어느 세월에 도착하냐고요~"
+        },
+        {
+          "scene_id": "main_05_07",
+          "line_start": 15,
+          "line_end": 19,
+          "quote": "루드밀라: 언리미티드 스쿼드의 루드밀라다. 저 아이는 앨리스.\n루드밀라: 지상에서 길을 잃은 니케를 구출, 방주로 무사히 보내는 일을 맡고 있지.\n루드밀라: 즉, 길잡이라고 할 수 있겠군.\n루드밀라: [지상에서 길을 잃었다면 북부로 가라.] 는 말을 들어본 적 있을 거다.\n루드밀라: 우리 언리미티드가 있기 때문이지."
+        },
+        {
+          "scene_id": "alone_survivor_00",
+          "line_start": 4,
+          "line_end": 4,
+          "quote": "TV 소리: 특히 언리미티드 스쿼드가 주둔하는 북부의"
+        }
+      ]
+    },
+    {
+      "unit_id": "U006",
+      "memo_ids": [
+        "ether_03__rln_001"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "연구소",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "org_미실리스_군사_연구_센터",
+        "name": "미실리스 군사 연구 센터",
+        "entity_type": "organization"
+      },
+      "confidence": "가능성",
+      "rationale": "ether_03에서 에테르가 지상의 병에 걸리면 오는 곳이라 앞서 얘기했다며 가리킨 우리 연구소는 ether_00에서 지상의 병에 걸려 와야 한다고 설명한 M.M.R. 연구소(미실리스 군사 연구 센터)다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ether_00",
+          "line_start": 78,
+          "line_end": 84,
+          "quote": "에테르: 흐암~ M.M.R. 연구소야.\n[CHOICE_START]\n  [OPTION TEXT=\"연구소? 병원이 아니라?\"]\n  [OPTION_END]\n[CHOICE_END]\n에테르: 왠 병원?\n에테르: 지상에서 병에 걸려왔다며. 그럼 당연히 여기로 와야지."
+        },
+        {
+          "scene_id": "ether_03",
+          "line_start": 55,
+          "line_end": 55,
+          "quote": "에테르: 난 분명히 얘기했어. 우리 연구소는 지상의 병이 걸리면 오는 곳이라고."
+        }
+      ]
+    },
+    {
+      "unit_id": "U007",
+      "memo_ids": [
+        "ether_04__rln_001"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "회사",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "org_미실리스",
+        "name": "미실리스",
+        "entity_type": "organization"
+      },
+      "confidence": "가능성",
+      "rationale": "ether_00에서 에테르가 일하는 연구소가 M.M.R. 연구소이고, novel_03과 wordless_02에서 M.M.R.(미실리스 군사 연구 센터)이 미실리스 소속임이 드러나므로 ether_04에서 에테르가 말한 회사는 미실리스를 가리킨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ether_00",
+          "line_start": 78,
+          "line_end": 78,
+          "quote": "에테르: 흐암~ M.M.R. 연구소야."
+        },
+        {
+          "scene_id": "novel_03",
+          "line_start": 210,
+          "line_end": 210,
+          "quote": "오후 08:00, M.M.R.(미실리스 군사 연구 센터)."
+        },
+        {
+          "scene_id": "wordless_02",
+          "line_start": 16,
+          "line_end": 19,
+          "quote": "마나: 방주 테러 사건의 주범들이 미실리스의 니케들이란 게 밝혀진 후,\n마나: 회사의 위상이 너무 많이 떨어져, 저희는 어떻게 해서든 성과를 내야 하는 상황이 되었습니다.\n마나: 그래서 메티스와 M.M.R.은 물론이고  마이티 툴즈, 일렉트릭 쇼크 스쿼드 등.\n마나: 미실리스의 모든 스쿼드들에게,"
+        },
+        {
+          "scene_id": "ether_04",
+          "line_start": 112,
+          "line_end": 114,
+          "quote": "에테르: 그 니케들은 다 회사 소속 공공 재고 난 그 회사의 일개 직장인일 뿐이야.\n에테르: 내가 짜증 난다고 걔들을 마음대로 죽일 수 있는 게 아니라고.\n에테르: 연구소에 정해진 규칙대로, 절차대로 마무리할 뿐이지."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__205__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_홍련",
+          "name": "홍련",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__001#E1",
+          "name": "방주",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_홍련",
+          "name": "홍련",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "hongryeon_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 홍련이 지상이 자신에게는 낙원이나 마찬가지라 지하로 내려갈 이유가 없다며 방주로 돌아올 생각이 없다고 밝힌다 / 선후·근거: hongryeon_04에서 방주로 돌아올 생각이 없느냐는 물음에 홍련이 거절 의사를 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "hongryeon_04",
+          "line_start": 40,
+          "line_end": 44,
+          "quote": "  [OPTION TEXT=\"방주로 돌아올 생각은 없어?\"]\n  [OPTION_END]\n[CHOICE_END]\n홍련: 없네.\n홍련: 난 여기가 마음에 들어."
+        },
+        {
+          "scene_id": "hongryeon_04",
+          "line_start": 53,
+          "line_end": 58,
+          "quote": "홍련: 이런 끝내주는 술안주가 지천에 널려있는데, 지하로 내려갈 이유가 있겠는가.\n홍련: 물론 랩쳐라는 흉한 것들이 있으나.\n홍련: 나에겐 그것들은 별문제가 되지 않네.\n홍련: 그러니 지상은.\n홍련: 나에게 있어선 낙원이나 마찬가질세.\n홍련: 그러니 다시는 그런 말 말게."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__002",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_이사벨",
+          "name": "이사벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_이사벨",
+          "name": "이사벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "isabel_03__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 이사벨이 카운터스를 뻔뻔하고 끔찍한 족속이라 부르며 지휘관을 빼앗으러 찾아온 그들을 지휘관 모르게 처리하려 했으나 지휘관이 도망쳐 엉망이 됐다고 적대감을 드러낸다 / 선후·근거: isabel_03에서 신호탄을 올린 카운터스를 향한 현재의 적대감과 앞서 시도한 처리 의도를 함께 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "isabel_03",
+          "line_start": 140,
+          "line_end": 150,
+          "quote": "이사벨: 당신의 저 뻔뻔한 카운터스가 신호탄을 올리기 전까지는요.\n[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]\n이사벨: 정말 끔찍한 족속들 아닌가요?\n이사벨: 연인이 있는 사람에게 엉겨 붙기에 떼어 놨더니,\n이사벨: 또 염치 없게 여기까지 찾아와 당신을 빼앗으려 하다니.\n이사벨: 그래서 가능하면, 당신이 모르게 처리하고 오려던 거였어요.\n이사벨: 그런데 그 노력들이 전부···.\n이사벨: 당신이 도망치는 바람에, 엉망이 되어 버렸네요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__003",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_언리미티드",
+          "name": "언리미티드",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__066#E9",
+          "name": "북부",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노아",
+          "name": "노아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "noah_01__rln_002"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 노아가 북방(북부)의 기지에 조난된 니케를 구하는 전문인 언리미티드가 있다고 말한다 / 선후·근거: noah_01에서 북방의 기지로 데려가자는 말에 노아가 언리미티드를 떠올리고, main_05_07·alone_survivor_00과 결합해 북방이 북부를 가리킴을 확인한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "noah_01",
+          "line_start": 71,
+          "line_end": 75,
+          "quote": "  [OPTION TEXT=\"그녀를 북방의 기지로 데려가자.\"]\n  [OPTION_END]\n[CHOICE_END]\n노아: ···아. [언리미티드] 말이지? 그러고 보니 걔들이 있었네.\n노아: 걔들은 조난된 니케 구하는 덴 전문이니까."
+        },
+        {
+          "scene_id": "noah_01",
+          "line_start": 129,
+          "line_end": 131,
+          "quote": "노아: ···와. 이제야 북방이네.\n노아: 그 약해 빠진 걸 업고 가려니까 평소의 열 배는 더 걸리잖아!\n노아: 이러다 언리미티드 기지까진 또 어느 세월에 도착하냐고요~"
+        },
+        {
+          "scene_id": "main_05_07",
+          "line_start": 15,
+          "line_end": 19,
+          "quote": "루드밀라: 언리미티드 스쿼드의 루드밀라다. 저 아이는 앨리스.\n루드밀라: 지상에서 길을 잃은 니케를 구출, 방주로 무사히 보내는 일을 맡고 있지.\n루드밀라: 즉, 길잡이라고 할 수 있겠군.\n루드밀라: [지상에서 길을 잃었다면 북부로 가라.] 는 말을 들어본 적 있을 거다.\n루드밀라: 우리 언리미티드가 있기 때문이지."
+        },
+        {
+          "scene_id": "alone_survivor_00",
+          "line_start": 4,
+          "line_end": 4,
+          "quote": "TV 소리: 특히 언리미티드 스쿼드가 주둔하는 북부의"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__004",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에테르",
+          "name": "에테르",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__095#E1",
+          "name": "양산형 니케",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에테르",
+          "name": "에테르",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "ether_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에테르가 침대에 구속되어 대답하지 못하는 양산형 니케들을 두고 니케용으로 개량한 바이러스가 약해졌는지 의문을 품으며 치사율에 이르는 정도를 보기 위해 자신이 골라 바이러스를 더 넣겠다고 말한다 / 선후·근거: ether_01에서 에테르가 독백으로 추가 주입 의사를 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ether_01",
+          "line_start": 174,
+          "line_end": 184,
+          "quote": "에테르: 흠. 이 정도면 충분할 거라고 생각했는데··· 아니었네.\n에테르: 니케용으로 개량할 때, 바이러스가 약해진 건가.\n에테르: 아··· 얼마나 병이 악화되어야 치사율에 이르는지 보고 싶은데···.\n에테르: 조금 더 넣어보면 확인할 수 있으려나?\n에테르가 탁상 위에서 주사기를 들어 올렸다.\n에테르: 혹시 한 몸 희생해서 바이러스를 더 주입받고 싶다 하는 사람 있어?\n에테르: 아··· 맞다. 다들 대답 못하는 상태지.\n에테르: 그냥 내가 알아서 선택해서 넣을게.\n에테르가 주사기를 든 채 어디론가 걸어갔다.\n???: 읍··· 콜록··· 으읍!\n그곳에는 침대에 구속되어 있는 양산형 니케들이···!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__005",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에테르",
+          "name": "에테르",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__095#E1",
+          "name": "양산형 니케",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__205__004"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "ether_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 양산형 니케들이 기침하며 침대에 구속되어 있고 에테르가 탁상 위에서 주사기를 들어 그쪽으로 걸어간다 / 선후·근거: 앞 기록 D1__205__004의 독백과 맞물려 ether_01 지문에서 주사기를 들고 침대에 구속된 양산형 니케들 쪽으로 이동하는 모습이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ether_01",
+          "line_start": 178,
+          "line_end": 184,
+          "quote": "에테르가 탁상 위에서 주사기를 들어 올렸다.\n에테르: 혹시 한 몸 희생해서 바이러스를 더 주입받고 싶다 하는 사람 있어?\n에테르: 아··· 맞다. 다들 대답 못하는 상태지.\n에테르: 그냥 내가 알아서 선택해서 넣을게.\n에테르가 주사기를 든 채 어디론가 걸어갔다.\n???: 읍··· 콜록··· 으읍!\n그곳에는 침대에 구속되어 있는 양산형 니케들이···!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__006",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에테르",
+          "name": "에테르",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미실리스_군사_연구_센터",
+          "name": "미실리스 군사 연구 센터",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에테르",
+          "name": "에테르",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "ether_03__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 에테르가 지상의 병에 걸리면 오는 우리 연구소(M.M.R. 연구소)에서 한 층당 한 가지 바이러스를 연구해 치료제를 개발하고 최초 감염체 오리지널을 치료해 방주로 되돌려 보내는 일을 맡고 있다고 밝힌다 / 선후·근거: ether_00에서 M.M.R. 연구소임을 밝힌 뒤 ether_03에서 자신의 담당 업무를 설명한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ether_00",
+          "line_start": 78,
+          "line_end": 84,
+          "quote": "에테르: 흐암~ M.M.R. 연구소야.\n[CHOICE_START]\n  [OPTION TEXT=\"연구소? 병원이 아니라?\"]\n  [OPTION_END]\n[CHOICE_END]\n에테르: 왠 병원?\n에테르: 지상에서 병에 걸려왔다며. 그럼 당연히 여기로 와야지."
+        },
+        {
+          "scene_id": "ether_03",
+          "line_start": 55,
+          "line_end": 69,
+          "quote": "에테르: 난 분명히 얘기했어. 우리 연구소는 지상의 병이 걸리면 오는 곳이라고.\n에테르: 말하지 않은 건, 한 층당 한 가지의 바이러스를 연구하고 있다는 거 정도?\n에테르: 근데 그건 네가 알 필요 없는 거잖아.\n[CHOICE_START]\n  [OPTION TEXT=\"그 바이러스가··· 내 병을 말하는 거야?\"]\n  [OPTION_END]\n[CHOICE_END]\n에테르: 맞아. 네 병. 네가 지상에서 가져온 그 바이러스.\n에테르: 그게 어떻게 생겨먹었는지. 신체에 어떤 악영향을 끼치는지.\n에테르: 악화되면 어떻게 변화하고 어느 정도의 전파력을 가졌는지.\n에테르: 치료제 제조 방법. 치료제 복용에 따른 부작용.\n에테르: 그 하나하나를 [CASE]로 만들고 세세하게 연구해서 치료제를 개발해.\n에테르: 바이러스의 최초 감염체.\n에테르: [오리지널]을 무사히 치료해 방주로 되돌려 보내는 것.\n에테르: 그게 이 층의 목표이자, 내가 하는 일이야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__007",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에테르",
+          "name": "에테르",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미실리스",
+          "name": "미실리스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에테르",
+          "name": "에테르",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "ether_04__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 에테르가 자신은 그 회사(미실리스)의 일개 직장인일 뿐이라 연구소에 정해진 규칙과 절차대로 마무리할 뿐이라고 밝힌다 / 선후·근거: ether_04에서 회사 소속 직장인임을 말하고, ether_00·novel_03·wordless_02를 결합해 연구소 M.M.R.의 소속 회사가 미실리스임을 확인한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ether_00",
+          "line_start": 78,
+          "line_end": 78,
+          "quote": "에테르: 흐암~ M.M.R. 연구소야."
+        },
+        {
+          "scene_id": "novel_03",
+          "line_start": 210,
+          "line_end": 210,
+          "quote": "오후 08:00, M.M.R.(미실리스 군사 연구 센터)."
+        },
+        {
+          "scene_id": "wordless_02",
+          "line_start": 16,
+          "line_end": 19,
+          "quote": "마나: 방주 테러 사건의 주범들이 미실리스의 니케들이란 게 밝혀진 후,\n마나: 회사의 위상이 너무 많이 떨어져, 저희는 어떻게 해서든 성과를 내야 하는 상황이 되었습니다.\n마나: 그래서 메티스와 M.M.R.은 물론이고  마이티 툴즈, 일렉트릭 쇼크 스쿼드 등.\n마나: 미실리스의 모든 스쿼드들에게,"
+        },
+        {
+          "scene_id": "ether_04",
+          "line_start": 112,
+          "line_end": 114,
+          "quote": "에테르: 그 니케들은 다 회사 소속 공공 재고 난 그 회사의 일개 직장인일 뿐이야.\n에테르: 내가 짜증 난다고 걔들을 마음대로 죽일 수 있는 게 아니라고.\n에테르: 연구소에 정해진 규칙대로, 절차대로 마무리할 뿐이지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__008",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아리아",
+          "name": "아리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__043#E7",
+          "name": "로열 로드 오페라 하우스",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "직원",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "aria_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 로열 로드 오페라 하우스 내 대기실 복도에서 직원이 아리아를 저희 극장이자 방주 전체의 프리마돈나라 소개한다 / 선후·근거: aria_00 첫머리에서 직원이 출입을 제지하며 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "aria_00",
+          "line_start": 2,
+          "line_end": 4,
+          "quote": "···로열 로드 오페라 하우스 내 대기실 복도.\n직원: 다짜고짜 이러시면 정말 곤란합니다.\n직원: 아리아 씨는 저희 극장의, 아니 방주 전체의 프리마돈나세요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__009",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미실리스",
+          "name": "미실리스",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노이즈",
+          "name": "노이즈",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노이즈",
+          "name": "노이즈",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "noise_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노이즈가 과거에 미실리스에서 4만 개 정도의 미묘하게 다른 패턴을 만들어 주는 사인 기계를 만들어 주어 앨범에 사인할 때 잘 사용했다고 말한다 / 선후·근거: noise_02 회상 대화에서 과거 일을 언급하나 제작 시점은 특정되지 않아 독립 과거 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "noise_02",
+          "line_start": 50,
+          "line_end": 55,
+          "quote": "  [OPTION TEXT=\"사인 기계··· 라고?\"]\n  [OPTION_END]\n[CHOICE_END]\n노이즈: 응. 미실리스에서 만들어준 건데.\n노이즈: 4만 개 정도의 미묘하게 다른 패턴의 사인을 만들어줘.\n노이즈: 일일이 팔 아프게 사인 안 해도 돼서, 앨범에 사인할 때 잘 사용했지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__010",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "소년 팬",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노이즈",
+          "name": "노이즈",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "소년 팬",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "noise_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 소년 팬이 노이즈 때문에 곡 쓰는 연습을 하고 있으며 노이즈처럼 되고 싶어서 악수하는 꿈까지 꾼다고 동경과 팬심을 밝힌다 / 선후·근거: noise_02 악수회에서 소년 팬이 노이즈에게 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "noise_02",
+          "line_start": 185,
+          "line_end": 189,
+          "quote": "소년 팬: 와 누나. 나 악수 한 번만 더 해주면 안 돼요?\n소년 팬: 나 어제 노이즈 누나랑 악수하는 꿈꿨거든요. 아직 꿈인지 생시인지 분간이 잘 안 가서 그래요.\n노이즈: 꿈까지 꿨어요?\n소년 팬: 누나가 이런 거 잘, 아니 아예 안 하잖아요. 나 누나 때문에 곡 쓰는 거 연습하고 있거든요.\n소년 팬: 누나처럼 되고 싶어서, 꿈까지 꾼다니까요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__011",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "스태프",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_볼륨",
+          "name": "볼륨",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "스태프",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "volume_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 스태프가 볼륨이 너무 싫고 한 대 치고 싶었다며 반감을 드러낸다 / 선후·근거: volume_01의 회상 구간에서 스태프가 뒷담화로 말하며 성립 시점이 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "volume_01",
+          "line_start": 13,
+          "line_end": 15,
+          "quote": "스태프: 난 볼륨 너무 싫어.\n스태프: 투덜거리는것도 많고. 랩만 잘하면 뭐하냐? 예의가 없는데.\n스태프: 만날 때마다 난리야 난리. 스탭이 아주 봉이지. 진짜 한대 치고 싶더라니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__012",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_볼륨",
+          "name": "볼륨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "스태프",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "스태프",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "volume_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 스태프가 볼륨이 투덜거림이 많고 예의가 없으며 만날 때마다 난리를 피우고 스태프를 봉으로 대한다고 주장한다 / 선후·근거: volume_01의 회상 구간에서 스태프가 볼륨의 평소 태도를 말하며 성립 시점이 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "volume_01",
+          "line_start": 13,
+          "line_end": 15,
+          "quote": "스태프: 난 볼륨 너무 싫어.\n스태프: 투덜거리는것도 많고. 랩만 잘하면 뭐하냐? 예의가 없는데.\n스태프: 만날 때마다 난리야 난리. 스탭이 아주 봉이지. 진짜 한대 치고 싶더라니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__013",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_볼륨",
+          "name": "볼륨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "스태프",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_볼륨",
+          "name": "볼륨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "volume_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 스태프의 뒷담화를 들은 볼륨이 죽었다고 중얼거린 뒤 문을 벌컥 열고 다시 한번 지껄여 보라며 적대적으로 다그친다 / 선후·근거: volume_01의 회상 구간에서 볼륨 본인이 발화한 적대 진술로 화자가 달라 따로 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "volume_01",
+          "line_start": 13,
+          "line_end": 15,
+          "quote": "스태프: 난 볼륨 너무 싫어.\n스태프: 투덜거리는것도 많고. 랩만 잘하면 뭐하냐? 예의가 없는데.\n스태프: 만날 때마다 난리야 난리. 스탭이 아주 봉이지. 진짜 한대 치고 싶더라니까."
+        },
+        {
+          "scene_id": "volume_01",
+          "line_start": 22,
+          "line_end": 25,
+          "quote": "볼륨: ···You Are Dead.\n스태프: 맨날 스웨그 넘치는 척 행동하는 것도 볼수록 웃···.\n벌컥!\n볼륨: 야. 다시 한번 지껄여봐."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__014",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_lovelove",
+          "name": "lovelove",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_볼륨",
+          "name": "볼륨",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_lovelove",
+          "name": "lovelove",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "volume_02",
+            "line_start": 80,
+            "line_end": 82,
+            "quote": "  [MSG SENDER=\"lovelove\"]\n    지금까지 대충 만든 노래 좋아한 내가 바보 같네 탈덕한다\n  [MSG_END]"
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "volume_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: lovelove가 지금까지 볼륨의 노래를 좋아하며 팬으로 지냈음을 밝힌다 / 선후·근거: volume_02 실시간 채팅창에서 생방송 토크쇼 논란 직전인 지금까지 좋아했다고 시점을 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "volume_02",
+          "line_start": 63,
+          "line_end": 63,
+          "quote": "아나운서: 오늘 래퍼 볼륨씨가 생방송 토크쇼에서 돌발행동을 취해 논란이 있었습니다."
+        },
+        {
+          "scene_id": "volume_02",
+          "line_start": 80,
+          "line_end": 82,
+          "quote": "  [MSG SENDER=\"lovelove\"]\n    지금까지 대충 만든 노래 좋아한 내가 바보 같네 탈덕한다\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__015",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_lovelove",
+          "name": "lovelove",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_볼륨",
+          "name": "볼륨",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_lovelove",
+          "name": "lovelove",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__205__014"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "volume_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: lovelove가 대충 만든 노래를 좋아한 자신이 바보 같다며 볼륨에 대한 탈덕을 선언한다 / 선후·근거: 앞 기록 D1__205__014의 팬 상태가 생방송 토크쇼 논란 뒤 탈덕 선언으로 바뀐다",
+      "supporting_evidence": [
+        {
+          "scene_id": "volume_02",
+          "line_start": 63,
+          "line_end": 63,
+          "quote": "아나운서: 오늘 래퍼 볼륨씨가 생방송 토크쇼에서 돌발행동을 취해 논란이 있었습니다."
+        },
+        {
+          "scene_id": "volume_02",
+          "line_start": 80,
+          "line_end": 82,
+          "quote": "  [MSG SENDER=\"lovelove\"]\n    지금까지 대충 만든 노래 좋아한 내가 바보 같네 탈덕한다\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__016",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_볼륨",
+          "name": "볼륨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_테트라_라인",
+          "name": "테트라 라인",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "아나운서",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "volume_03__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 토크쇼 발언으로 볼륨에게 공개사과를 요구하는 팬 백여 명의 시위가 테트라 본사 앞에서 열리고 볼륨과 매니저가 그 앞에서 해명한 정황으로 볼륨이 테트라 라인 소속임을 시사한다 / 선후·근거: volume_03에서 아나운서가 테트라 본사 앞 볼륨 시위 현장을 보도한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "volume_03",
+          "line_start": 131,
+          "line_end": 133,
+          "quote": "아나운서: 다음은 연예계 소식입니다. 테트라 본사 앞, 볼륨의 시위 현장입니다.\n아나운서: 토크쇼 발언 때문인데요. 팬들 백여 명은 볼륨에게 공개사과를 요청했습니다.\n아나운서: 매니저와 볼륨은 팬들 앞에서 해명을 한 상태지만 팬들의 흥분은 좀처럼 가라앉지···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__017",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "죄수",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_길티",
+          "name": "길티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "죄수",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "guilty_01",
+            "line_start": 238,
+            "line_end": 239,
+            "quote": "시프티: 갱생관 CCTV 영상을 보고 싶으시다고요?\n시프티: 그것도 길티가 독방에 갇히게 된 사건 당시 CCTV를요?"
+          },
+          {
+            "scene_id": "guilty_01",
+            "line_start": 254,
+            "line_end": 254,
+            "quote": "시프티: 구해지는 대로 바로 전송해 드릴게요."
+          },
+          {
+            "scene_id": "guilty_02",
+            "line_start": 2,
+            "line_end": 2,
+            "quote": "시프티가 보내준 길티의 영상을 틀어보았다."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "guilty_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 죄수가 길티를 믿고 죄가 없다고 말하며 길티를 감당할 수 있으니 따르는 세력을 모아 폭동을 일으켜 갱생관 밖으로 이끌어 달라고 주장한다 / 선후·근거: guilty_01과 guilty_02에서 확인되는 길티가 독방에 갇히게 된 사건 당시 CCTV 영상 첫머리의 발언이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "guilty_02",
+          "line_start": 2,
+          "line_end": 4,
+          "quote": "시프티가 보내준 길티의 영상을 틀어보았다.\n치치직-\n죄수: 전 당신을 믿어요! 당신의 그 힘으로, 우리를 갱생관 밖으로 이끌어 줄 거라고요."
+        },
+        {
+          "scene_id": "guilty_02",
+          "line_start": 10,
+          "line_end": 18,
+          "quote": "죄수: 맞습니다. 당신은 죄가 없어요! 그 억울함을 더는 참아서는 안됩···!\n길티: 정말?\n죄수: 네?\n길티: 정말 그렇게 생각해에···? 내가··· 죄가 없다고···?\n죄수: 당연하죠! 그러니까 당신을 따르는 세력을 모아서 폭동을 일으켜야 합니다!\n길티: 그러다가 내가 너희를 죽여버리면 어떻게 해···?\n길티: 나 힘 조절을 못해서··· 가까이 있으면 다 죽을지도 모르는데···.\n죄수: 저희는 바깥에 있는 나약한 녀석들과는 달라요!\n죄수: 저흰 길티를 감당할 수 있습니다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__018",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_길티",
+          "name": "길티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "죄수",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_길티",
+          "name": "길티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "guilty_01",
+            "line_start": 238,
+            "line_end": 239,
+            "quote": "시프티: 갱생관 CCTV 영상을 보고 싶으시다고요?\n시프티: 그것도 길티가 독방에 갇히게 된 사건 당시 CCTV를요?"
+          },
+          {
+            "scene_id": "guilty_01",
+            "line_start": 254,
+            "line_end": 254,
+            "quote": "시프티: 구해지는 대로 바로 전송해 드릴게요."
+          },
+          {
+            "scene_id": "guilty_02",
+            "line_start": 2,
+            "line_end": 2,
+            "quote": "시프티가 보내준 길티의 영상을 틀어보았다."
+          }
+        ]
+      },
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__205__017"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "guilty_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 길티가 자신이 다가가자 뒷걸음질 치는 죄수를 보고 자신을 무서워하면서 믿는다고 자꾸 거짓말을 한다며 불신하고 추궁한다 / 선후·근거: 같은 CCTV 영상에서 앞 기록 D1__205__017의 신뢰 주장에 이어 죄수가 뒷걸음질 치자 반박한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "guilty_02",
+          "line_start": 36,
+          "line_end": 43,
+          "quote": "죄수가 다시 뒷걸음질 쳤다.\n길티: 뭐지···? 아니라고 했으면서 자꾸 피해···.\n길티: 방금 전에 안 피한다고··· 날 믿는다고 했는데···.\n길티: 나한테 죄가 없다고··· 그저 강한 힘을 타고난 것뿐이라고 했는데···.\n죄수: 그, 그게··· 바, 반사적으로···! 전 스킨십은 별로 안 좋아해서···.\n길티: 거짓말. 내가 무서우면서···.\n길티: 맞으면서 아니라고 하고··· 왜 자꾸 거짓말을 하지···?\n길티: 이상해··· 분명히 무서워하는데··· 내가 죄가 없다는 걸 믿고 있대···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__019",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "죄수",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_길티",
+          "name": "길티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "죄수",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "guilty_01",
+            "line_start": 238,
+            "line_end": 239,
+            "quote": "시프티: 갱생관 CCTV 영상을 보고 싶으시다고요?\n시프티: 그것도 길티가 독방에 갇히게 된 사건 당시 CCTV를요?"
+          },
+          {
+            "scene_id": "guilty_01",
+            "line_start": 254,
+            "line_end": 254,
+            "quote": "시프티: 구해지는 대로 바로 전송해 드릴게요."
+          },
+          {
+            "scene_id": "guilty_02",
+            "line_start": 2,
+            "line_end": 2,
+            "quote": "시프티가 보내준 길티의 영상을 틀어보았다."
+          }
+        ]
+      },
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__205__018"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "guilty_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 죄수가 거짓말이 아니며 지금은 당황했을 뿐이니 믿어 달라고 부인하며 해명한다 / 선후·근거: 같은 CCTV 영상에서 앞 기록 D1__205__018의 거짓말 추궁에 바로 맞서 부인한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "guilty_02",
+          "line_start": 44,
+          "line_end": 47,
+          "quote": "죄수: 거짓말이 아니에요! 믿어주세요. 지금은 그냥 당황해서···!\n길티: ···아.\n길티: 알겠어. 네 믿음이 뭔지···.\n죄수: 이, 이제야 믿어주시는군요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__020",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_길티",
+          "name": "길티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "죄수",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_길티",
+          "name": "길티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "guilty_01",
+            "line_start": 238,
+            "line_end": 239,
+            "quote": "시프티: 갱생관 CCTV 영상을 보고 싶으시다고요?\n시프티: 그것도 길티가 독방에 갇히게 된 사건 당시 CCTV를요?"
+          },
+          {
+            "scene_id": "guilty_01",
+            "line_start": 254,
+            "line_end": 254,
+            "quote": "시프티: 구해지는 대로 바로 전송해 드릴게요."
+          },
+          {
+            "scene_id": "guilty_02",
+            "line_start": 2,
+            "line_end": 2,
+            "quote": "시프티가 보내준 길티의 영상을 틀어보았다."
+          }
+        ]
+      },
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__205__019"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "guilty_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 길티가 죄수가 힘센 범죄자에게 가식으로 위로해 통하는지 보려 한 것이라 재반박하며, 힘을 감당할 수 있다고 했으니 자신이 무죄가 될 수 있게 잘 버텨 달라고 적대적으로 몰아붙인다 / 선후·근거: 같은 CCTV 영상에서 앞 기록 D1__205__019의 해명을 가식으로 규정하며 재반박한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "guilty_02",
+          "line_start": 48,
+          "line_end": 62,
+          "quote": "길티: 응··· 알 거 같아··· 네가 날 어떻게 믿고 있는지···.\n투두둑-\n죄수: 어···? 구속 끈이···?!\n길티가 빠르게 다가가 죄수를 끌어안았다.\n텁석-\n길티: 저 힘센 범죄자에게 가식으로 위로해 보자···.\n길티: 가식이 통하면 죄가 없다고 믿고 통하지 않으면 죄가 있다고 믿어야지!\n길티: 그렇게 생각했지? 맞지?\n콰득-\n죄수: 컥-!\n길티: 내 힘 감당할 수 있다고 했잖아··· 그치이···?\n길티: 잘 버텨줬으면 좋겠다아···.\n콰드득-!\n죄수: 끄윽···! 살려···!\n길티: 내가 무죄가 될 수 있게에···!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__021",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_길티",
+          "name": "길티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "죄수",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "guilty_01",
+            "line_start": 238,
+            "line_end": 239,
+            "quote": "시프티: 갱생관 CCTV 영상을 보고 싶으시다고요?\n시프티: 그것도 길티가 독방에 갇히게 된 사건 당시 CCTV를요?"
+          },
+          {
+            "scene_id": "guilty_01",
+            "line_start": 254,
+            "line_end": 254,
+            "quote": "시프티: 구해지는 대로 바로 전송해 드릴게요."
+          },
+          {
+            "scene_id": "guilty_02",
+            "line_start": 2,
+            "line_end": 2,
+            "quote": "시프티가 보내준 길티의 영상을 틀어보았다."
+          }
+        ]
+      },
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__205__020"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "guilty_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 길티가 구속 끈을 끊고 빠르게 다가가 살려 달라고 비명을 지르는 죄수를 끌어안아 괴력으로 몸을 부순다 / 선후·근거: 같은 CCTV 영상에서 앞 기록 D1__205__020의 적대 발언과 함께 실제 물리적 가해가 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "guilty_02",
+          "line_start": 49,
+          "line_end": 57,
+          "quote": "투두둑-\n죄수: 어···? 구속 끈이···?!\n길티가 빠르게 다가가 죄수를 끌어안았다.\n텁석-\n길티: 저 힘센 범죄자에게 가식으로 위로해 보자···.\n길티: 가식이 통하면 죄가 없다고 믿고 통하지 않으면 죄가 있다고 믿어야지!\n길티: 그렇게 생각했지? 맞지?\n콰득-\n죄수: 컥-!"
+        },
+        {
+          "scene_id": "guilty_02",
+          "line_start": 60,
+          "line_end": 64,
+          "quote": "콰드득-!\n죄수: 끄윽···! 살려···!\n길티: 내가 무죄가 될 수 있게에···!\n콰드드드득-!!\n죄수: 끄아아아아악!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__022",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sin_04__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 갱생관 3대 흉악범 중 한 명인 신이 기지에 와서 같은 숙소에서 냉장고를 나눠 쓰고 잠도 같이 잔다는 말에 네온이 이건 좀 아닌 것 같다며 거부감을 드러낸다 / 선후·근거: sin_04에서 신이 기지에 온 직후 네온이 처음 보인 반응이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sin_04",
+          "line_start": 159,
+          "line_end": 170,
+          "quote": "네온: ··· ···.\n라피: ··· ···.\n아니스: ··· ···.\n신: ··· ···.\n아니스: 지금 내가 잘못 보고 있는 거 아니지?\n아니스: 갱생관 3대 흉악범 중 한 명이 우리 기지에 와서.\n아니스: 같은 숙소에서 냉장고도 나눠 쓰고, 잠도 같이 잘 거라고?\n[CHOICE_START]\n  [OPTION TEXT=\"그래.\"]\n  [OPTION_END]\n[CHOICE_END]\n네온: 이건 좀 아닌 것 같은데요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__023",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sin_04__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 신이 네온을 포함한 일행을 새 친구들이라 지칭한다 / 선후·근거: sin_04에서 신이 일행 앞에서 쌍방 친구 호칭을 일방적으로 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sin_04",
+          "line_start": 159,
+          "line_end": 162,
+          "quote": "네온: ··· ···.\n라피: ··· ···.\n아니스: ··· ···.\n신: ··· ···."
+        },
+        {
+          "scene_id": "sin_04",
+          "line_start": 177,
+          "line_end": 178,
+          "quote": "신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__024",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sin_04__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 신이 어색해지는 것이 싫다며 퍼펙트 바를 주겠다고 말하고, 꾸준히 말만 나누면 다 같이 사이 좋아지는 데 오래 걸리지 않을 것이라 친근감을 표한다 / 선후·근거: sin_04에서 신이 네온을 포함한 일행에게 호의적인 의사를 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sin_04",
+          "line_start": 159,
+          "line_end": 162,
+          "quote": "네온: ··· ···.\n라피: ··· ···.\n아니스: ··· ···.\n신: ··· ···."
+        },
+        {
+          "scene_id": "sin_04",
+          "line_start": 176,
+          "line_end": 178,
+          "quote": "신은 깔끔하게 포장된 퍼펙트 바를 내밀었다.\n신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···."
+        },
+        {
+          "scene_id": "sin_04",
+          "line_start": 188,
+          "line_end": 188,
+          "quote": "신: ▣▣□※꾸□□준히 말만 나누면, 다 같이 사이 좋아지는□데 그렇게 오래 안 걸리※※□▣걸."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__025",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__205__024"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "sin_04__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 신이 깔끔하게 포장된 퍼펙트 바를 내밀고 네온이 음식에는 죄가 없다며 받아들인다 / 선후·근거: 앞 기록 D1__205__024의 호의 제안에 이어 sin_04 지문과 네온·아니스의 대사로 전달과 수락이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sin_04",
+          "line_start": 176,
+          "line_end": 181,
+          "quote": "신은 깔끔하게 포장된 퍼펙트 바를 내밀었다.\n신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···.\n네온: ··· ···.\n네온: 음식에는 죄가 없긴 하죠.\n아니스: 너무 쉽게 받아들이는 거 아냐? 그 안에 뭐가 들었을 줄 알고···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__026",
+      "unit_id": "U016",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sin_04__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 신이 라피를 포함한 일행을 새 친구들이라 지칭한다 / 선후·근거: sin_04에서 신이 일행 앞에서 쌍방 친구 호칭을 일방적으로 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sin_04",
+          "line_start": 159,
+          "line_end": 162,
+          "quote": "네온: ··· ···.\n라피: ··· ···.\n아니스: ··· ···.\n신: ··· ···."
+        },
+        {
+          "scene_id": "sin_04",
+          "line_start": 177,
+          "line_end": 178,
+          "quote": "신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__027",
+      "unit_id": "U016",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sin_04__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 신이 어색해지는 것이 싫다며 이것을 주겠다고 말하고, 꾸준히 말만 나누면 다 같이 사이 좋아지는 데 오래 걸리지 않을 것이라 호의를 밝힌다 / 선후·근거: sin_04에서 신이 라피를 포함한 일행에게 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sin_04",
+          "line_start": 159,
+          "line_end": 162,
+          "quote": "네온: ··· ···.\n라피: ··· ···.\n아니스: ··· ···.\n신: ··· ···."
+        },
+        {
+          "scene_id": "sin_04",
+          "line_start": 177,
+          "line_end": 178,
+          "quote": "신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···."
+        },
+        {
+          "scene_id": "sin_04",
+          "line_start": 188,
+          "line_end": 188,
+          "quote": "신: ▣▣□※꾸□□준히 말만 나누면, 다 같이 사이 좋아지는□데 그렇게 오래 안 걸리※※□▣걸."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__028",
+      "unit_id": "U016",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__205__027"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "sin_04__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 신이 라피를 포함한 일행에게 깔끔하게 포장된 퍼펙트 바를 내밀며 친근하게 다가간다 / 선후·근거: 앞 기록 D1__205__027의 호의 발언과 함께 sin_04 지문에서 퍼펙트 바를 내민 행동이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sin_04",
+          "line_start": 159,
+          "line_end": 162,
+          "quote": "네온: ··· ···.\n라피: ··· ···.\n아니스: ··· ···.\n신: ··· ···."
+        },
+        {
+          "scene_id": "sin_04",
+          "line_start": 176,
+          "line_end": 176,
+          "quote": "신은 깔끔하게 포장된 퍼펙트 바를 내밀었다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__029",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sin_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아니스가 갱생관 3대 흉악범 중 한 명인 신과 같은 숙소에서 냉장고를 나눠 쓰고 잠도 같이 자게 된 상황을 못마땅해하며, 신이 내민 퍼펙트 바 안에 무엇이 들었을 줄 아느냐며 경계하고 의심한다 / 선후·근거: sin_04에서 신이 기지에 온 뒤 퍼펙트 바를 내밀 때까지 아니스가 일관되게 경계를 드러낸다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sin_04",
+          "line_start": 162,
+          "line_end": 165,
+          "quote": "신: ··· ···.\n아니스: 지금 내가 잘못 보고 있는 거 아니지?\n아니스: 갱생관 3대 흉악범 중 한 명이 우리 기지에 와서.\n아니스: 같은 숙소에서 냉장고도 나눠 쓰고, 잠도 같이 잘 거라고?"
+        },
+        {
+          "scene_id": "sin_04",
+          "line_start": 174,
+          "line_end": 181,
+          "quote": "아니스: 그래도···.\n신: ··· ···.\n신은 깔끔하게 포장된 퍼펙트 바를 내밀었다.\n신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···.\n네온: ··· ···.\n네온: 음식에는 죄가 없긴 하죠.\n아니스: 너무 쉽게 받아들이는 거 아냐? 그 안에 뭐가 들었을 줄 알고···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__030",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sin_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 신이 아니스를 포함한 일행을 새 친구들이라 지칭한다 / 선후·근거: sin_04에서 신이 일행 앞에서 쌍방 친구 호칭을 일방적으로 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sin_04",
+          "line_start": 161,
+          "line_end": 162,
+          "quote": "아니스: ··· ···.\n신: ··· ···."
+        },
+        {
+          "scene_id": "sin_04",
+          "line_start": 177,
+          "line_end": 178,
+          "quote": "신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__031",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sin_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 신이 어색해지는 것이 싫다며 퍼펙트 바를 주겠다고 말하고, 아니스가 받아 놓겠다고 하자 잘 생각했다며 꾸준히 말만 나누면 다 같이 사이 좋아지는 데 오래 걸리지 않을 것이라 친근감을 표한다 / 선후·근거: sin_04에서 신이 아니스에게 일관되게 호의를 보인다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sin_04",
+          "line_start": 161,
+          "line_end": 162,
+          "quote": "아니스: ··· ···.\n신: ··· ···."
+        },
+        {
+          "scene_id": "sin_04",
+          "line_start": 176,
+          "line_end": 188,
+          "quote": "신은 깔끔하게 포장된 퍼펙트 바를 내밀었다.\n신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···.\n네온: ··· ···.\n네온: 음식에는 죄가 없긴 하죠.\n아니스: 너무 쉽게 받아들이는 거 아냐? 그 안에 뭐가 들었을 줄 알고···.\n신: 받기 싫어? 그럼 내가 먹을게.\n아니스: ··· ···.\n아니스: 아냐, 그냥 줘. 받아는 놓을게.\n신: 잘 생□※□각했어~\n신: ※□□내가 아무리 흉아▣※범이라지만 랩쳐도 아니□▣※고···.\n신: □▣□※※결국 말이 통한다는 게 ▣□중요▣한 거 아니겠어?\n신: ▣▣□※꾸□□준히 말만 나누면, 다 같이 사이 좋아지는□데 그렇게 오래 안 걸리※※□▣걸."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__032",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__205__031"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "sin_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 신이 내민 퍼펙트 바를 받기 싫으면 자신이 먹겠다고 하자 아니스가 그냥 달라며 받아 놓겠다고 수락한다 / 선후·근거: 앞 기록 D1__205__031의 일방 제안이 sin_04에서 아니스의 수락으로 성사된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sin_04",
+          "line_start": 176,
+          "line_end": 185,
+          "quote": "신은 깔끔하게 포장된 퍼펙트 바를 내밀었다.\n신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···.\n네온: ··· ···.\n네온: 음식에는 죄가 없긴 하죠.\n아니스: 너무 쉽게 받아들이는 거 아냐? 그 안에 뭐가 들었을 줄 알고···.\n신: 받기 싫어? 그럼 내가 먹을게.\n아니스: ··· ···.\n아니스: 아냐, 그냥 줘. 받아는 놓을게.\n신: 잘 생□※□각했어~"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__033",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "협력자",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "협력자",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "quency_01",
+            "line_start": 118,
+            "line_end": 118,
+            "quote": "협력자: 감옥에 있을 때 퀀시님께 많은 신세를 졌으니 앞으로도 물심양면 지원하겠습니다."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "quency_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 협력자가 과거 감옥에 있을 때 퀀시에게 많은 신세를 졌다고 말한다 / 선후·근거: quency_01에서 협력자가 감옥에 있을 때라는 시점을 직접 밝혀 회고한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "quency_01",
+          "line_start": 118,
+          "line_end": 118,
+          "quote": "협력자: 감옥에 있을 때 퀀시님께 많은 신세를 졌으니 앞으로도 물심양면 지원하겠습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__034",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "협력자",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "quency_01",
+            "line_start": 143,
+            "line_end": 144,
+            "quote": "퀀시: 응~ 갱생관에 새로 들어온 신입이었는데. 이곳에 적응을 못하는 거야.\n퀀시: 그래서 내가 며칠동안 도와줬거든. 먹을 것도 좀 주고~ 병뚜껑도 빌려주고~"
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "quency_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 퀀시가 갱생관에 새로 들어와 적응하지 못하던 협력자에게 며칠 동안 먹을 것을 주고 병뚜껑도 빌려주며 적응을 도왔다고 말한다 / 선후·근거: quency_01에서 협력자가 갱생관에 새로 들어왔을 때라는 시점을 직접 말하며 회고한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "quency_01",
+          "line_start": 119,
+          "line_end": 119,
+          "quote": "퀀시: 에이~ 내가 뭐 한 게 있다고··· 적응 잘하게 도와준 것뿐인걸."
+        },
+        {
+          "scene_id": "quency_01",
+          "line_start": 138,
+          "line_end": 144,
+          "quote": "퀀시: 나한테 신세 진 사람?\n[CHOICE_START]\n  [OPTION TEXT=\"신세?\"]\n  [OPTION_END]\n[CHOICE_END]\n퀀시: 응~ 갱생관에 새로 들어온 신입이었는데. 이곳에 적응을 못하는 거야.\n퀀시: 그래서 내가 며칠동안 도와줬거든. 먹을 것도 좀 주고~ 병뚜껑도 빌려주고~"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__035",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "협력자",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "quency_01",
+            "line_start": 143,
+            "line_end": 145,
+            "quote": "퀀시: 응~ 갱생관에 새로 들어온 신입이었는데. 이곳에 적응을 못하는 거야.\n퀀시: 그래서 내가 며칠동안 도와줬거든. 먹을 것도 좀 주고~ 병뚜껑도 빌려주고~\n퀀시: 그러다가 친해져서 이런저런 이야기 하는데. 알고 보니 방주 내에서 꽤 큰 기업을 운영하고 있더라고!"
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "quency_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 퀀시가 갱생관에서 협력자를 도와주다가 서로 친해져 이야기를 나누는 사이가 되었다고 말한다 / 선후·근거: quency_01에서 며칠 동안 도와준 뒤 친해졌다고 시점을 직접 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "quency_01",
+          "line_start": 143,
+          "line_end": 145,
+          "quote": "퀀시: 응~ 갱생관에 새로 들어온 신입이었는데. 이곳에 적응을 못하는 거야.\n퀀시: 그래서 내가 며칠동안 도와줬거든. 먹을 것도 좀 주고~ 병뚜껑도 빌려주고~\n퀀시: 그러다가 친해져서 이런저런 이야기 하는데. 알고 보니 방주 내에서 꽤 큰 기업을 운영하고 있더라고!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__036",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "협력자",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "quency_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 협력자가 통로를 통해 퀀시가 말한 물품들과 병뚜껑을 실제로 건네며 퀀시를 돕고 거래 루트를 넓혀 준다 / 선후·근거: quency_01 현재 시점에 물품과 병뚜껑을 전달하고 퀀시가 수령하는 실행이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "quency_01",
+          "line_start": 115,
+          "line_end": 120,
+          "quote": "협력자: 여기. 말씀하신 물품들과 병뚜껑입니다.\n퀀시: 와! 고마워! 이 정도면 충분해~\n협력자: 또 필요한 게 있으면 언제든 말씀해 주시죠.\n협력자: 감옥에 있을 때 퀀시님께 많은 신세를 졌으니 앞으로도 물심양면 지원하겠습니다.\n퀀시: 에이~ 내가 뭐 한 게 있다고··· 적응 잘하게 도와준 것뿐인걸.\n퀀시: 뭐, 덕분에 거래 루트가 확장돼서···."
+        },
+        {
+          "scene_id": "quency_01",
+          "line_start": 146,
+          "line_end": 146,
+          "quote": "퀀시: 그래서 지금은 날 좀 도와주고 있지~ 갱생관에 있었을 땐 모범수였거든."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__037",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "협력자",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "협력자",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__205__036"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "quency_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 협력자가 필요한 것이 있으면 언제든 말하라며 앞으로도 퀀시를 물심양면 지원하겠다고 다짐한다 / 선후·근거: 앞 기록 D1__205__036의 물품 전달 직후 이어지는 지원 다짐이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "quency_01",
+          "line_start": 117,
+          "line_end": 118,
+          "quote": "협력자: 또 필요한 게 있으면 언제든 말씀해 주시죠.\n협력자: 감옥에 있을 때 퀀시님께 많은 신세를 졌으니 앞으로도 물심양면 지원하겠습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__038",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "협력자",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__205__034"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "quency_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 퀀시가 물품을 가져온 협력자에게 거듭 고마움을 표하고 착한 애라며 호의적으로 평가한다 / 선후·근거: 앞 기록 D1__205__034의 과거 인연에 이어 quency_01 현재 시점에서도 호감과 감사가 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "quency_01",
+          "line_start": 115,
+          "line_end": 116,
+          "quote": "협력자: 여기. 말씀하신 물품들과 병뚜껑입니다.\n퀀시: 와! 고마워! 이 정도면 충분해~"
+        },
+        {
+          "scene_id": "quency_01",
+          "line_start": 130,
+          "line_end": 131,
+          "quote": "협력자: ···그럼 저는 이만 가보도록 하겠습니다.\n퀀시: 응~ 고마워. 다음에 또 보자!"
+        },
+        {
+          "scene_id": "quency_01",
+          "line_start": 146,
+          "line_end": 147,
+          "quote": "퀀시: 그래서 지금은 날 좀 도와주고 있지~ 갱생관에 있었을 땐 모범수였거든.\n퀀시: 저렇게 착한애가 어쩌다 갱생관에 들어오게 된 건지~"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__039",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "리더 죄수",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "리더 죄수",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "quency_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 리더 죄수가 퀀시가 아지트를 일구어 놓은 덕분에 자신과 재소자들이 돈도 벌고 취미생활도 가지며 방주처럼 생활하고 있다고 말한다 / 선후·근거: quency_02에서 리더 죄수가 아지트를 소개하며 퀀시에게 받은 도움을 설명한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "quency_02",
+          "line_start": 130,
+          "line_end": 132,
+          "quote": "리더 죄수: 어이~ 교관, 우리 아지트 어때? 꽤 괜찮지? 이거 다 퀀시가 일구어 놓은 거야.\n리더 죄수: 정말 대단하지 않아? 이곳에서 물건도 사고 재소자들끼리 이야기를 나눌 수 있을 줄이야.\n리더 죄수: 퀀시 덕분에 돈도 벌고 취미생활도 가지면서 나름 방주처럼 [생활]이라는 걸 하고 있어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__040",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "리더 죄수",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "리더 죄수",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "quency_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 리더 죄수가 병뚜껑을 화폐로 쓸 생각을 한 퀀시를 정말 대단하다며 갱생관의 큰 손이라 치켜세운다 / 선후·근거: quency_02에서 리더 죄수가 퀀시에 대한 감탄을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "quency_02",
+          "line_start": 137,
+          "line_end": 137,
+          "quote": "리더 죄수: 정말··· 퀀시는 대단하다니까. 어떻게 병뚜껑을 화폐로 쓸 생각을 했는지··· 역시 갱생관의 큰 손이야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__041",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_퀀시",
+          "name": "퀀시",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "리더 죄수",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "리더 죄수",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "quency_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 리더 죄수가 퀀시가 갱생관의 경제를 꽉 쥐고 있어 자신을 포함한 재소자들이 퀀시의 말에 꼼짝 못 한다고 밝힌다 / 선후·근거: quency_02에서 큰 손의 의미를 설명하며 퀀시의 영향력 아래 있음을 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "quency_02",
+          "line_start": 137,
+          "line_end": 142,
+          "quote": "리더 죄수: 정말··· 퀀시는 대단하다니까. 어떻게 병뚜껑을 화폐로 쓸 생각을 했는지··· 역시 갱생관의 큰 손이야.\n[CHOICE_START]\n  [OPTION TEXT=\"큰 손?\"]\n  [OPTION_END]\n[CHOICE_END]\n리더 죄수: 응. 퀀시가 갱생관의 경제를 꽉 쥐고 있거든. 그래서 재소자들은 퀀시의 말에 꼼짝 못해. 나도 그렇고."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__042",
+      "unit_id": "U020",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "리더 죄수",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "취한 죄수",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "quency_02__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 리더 죄수가 퀀시가 힘들게 물품을 공수해 온 것을 거론하며 취한 죄수에게 추방을 선고하고 다시는 아지트에 오지 말라고 내쫓는다 / 선후·근거: quency_02에서 리더 죄수가 그 자리에서 추방 결정을 공표한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "quency_02",
+          "line_start": 178,
+          "line_end": 179,
+          "quote": "리더 죄수: 야! 너 이 자식 당장 나가!\n취한 죄수: 아, 아니 난···!"
+        },
+        {
+          "scene_id": "quency_02",
+          "line_start": 185,
+          "line_end": 187,
+          "quote": "취한 죄수: 예전에 너희도 그렇게 생각한다고 말했···!\n리더 죄수: 이 자식··· 넌 추방이야! 다신 아지트에 오지 마.\n리더 죄수: 퀀시가 얼마나 힘들게 물품을 공수해 온 건데!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__043",
+      "unit_id": "U020",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "리더 죄수",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "취한 죄수",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "리더 죄수",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__205__042"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "quency_02__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 리더 죄수가 퀀시에게 자신이 책임지고 취한 죄수를 혼쭐내겠다고 말한다 / 선후·근거: 앞 기록 D1__205__042의 추방 결정 직후 이어서 처벌 의지를 말로 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "quency_02",
+          "line_start": 186,
+          "line_end": 189,
+          "quote": "리더 죄수: 이 자식··· 넌 추방이야! 다신 아지트에 오지 마.\n리더 죄수: 퀀시가 얼마나 힘들게 물품을 공수해 온 건데!\n퀀시: 오늘은 너무 힘들어서 좀 쉬어야겠어.\n리더 죄수: 그래, 퀀시! 고생했어. 내가 저 자식은 책임지고 혼쭐낼게."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__044",
+      "unit_id": "U021",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_니힐리스타",
+          "name": "니힐리스타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신데렐라",
+          "name": "신데렐라",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_니힐리스타",
+          "name": "니힐리스타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "nihilister_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 니힐리스타가 아나키오르를 자신과 함께 침식된 니케에서 시작해 특수한 공정을 거쳐 각자 그리는 이상적인 모습으로 탄생한 동족으로 묶어 말한다 / 선후·근거: nihilister_01에서 기원을 설명하며 현재의 동족 관계와 공통 탄생 경위를 함께 진술한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nihilister_01",
+          "line_start": 25,
+          "line_end": 29,
+          "quote": "니힐리스타: 나. 리버렐리오. 인디빌리아. 아나키오르. 너희들이 알지 못하는 나의 다른 동족들.\n니힐리스타: ···그리고 퀸까지.\n니힐리스타: 우리 모두는 침식된 니케에서 시작해,\n니힐리스타: 아무도 그 원리를 이해하지 못하는 특수한 공정을 거쳐서.\n니힐리스타: 각자가 그리는 가장 이상적인 모습으로 탄생했지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__045",
+      "unit_id": "U022",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_요한",
+          "name": "요한",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "nihilister_04__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아니스가 곧 도착할 요한과 인헤르트에게 니힐리스타와 대화하거나 협상·거래한 적 없이 하루 종일 게릴라전을 벌이며 고전했다고 미리 말을 맞추자고 일행에게 제안한다 / 선후·근거: nihilister_04에서 요한이 도착하기 전에 숨길 계획을 말로 제안한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "nihilister_04",
+          "line_start": 115,
+          "line_end": 125,
+          "quote": "아니스: 이제 곧 요한과 인헤르트가 올 텐데.\n아니스: 말은 미리 맞춰놓는 게 현명하겠지?\n아니스: 자, 다들 잘 들어.\n아니스: 우린 한번도 니힐리스타와 대화한 적이 없는 거야.\n아니스: 협상이나 거래는 어불성설이고,\n아니스: 마주치자마자 [화염 드래곤이 울부짖었다. 크아아아.]하는 바람에\n아니스: 지원을 부를 틈도 없이 교전에 들어간 거지.\n아니스: 물론 중간에 신호탄을 쏠 기회가 한번쯤 오긴 했지만?\n아니스: 아쉽게도 플레어 건을 용암 속에 빠뜨리는 바람에···.\n아니스: 다음 시도를 할 기회조차 날려버렸어.\n아니스: 그래서 하루 종일 니힐리스타와 게릴라전을 벌이면서 고전했던 거지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__046",
+      "unit_id": "U023",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마스트",
+          "name": "마스트",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__043#E1",
+          "name": "로열",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마스트",
+          "name": "마스트",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_01__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 화장실 청소를 시키며 손가락 하나 까딱 안 하는 헬름을 두고 로열 출신들은 세상 사람 모두를 자기 아래로 본다며 비난한다 / 선후·근거: helm_01 뒷정리 도중 마스트가 불만을 터뜨린다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_01",
+          "line_start": 108,
+          "line_end": 113,
+          "quote": "헬름: 아직 화장실 청소가 남았어.\n마스트: 아 그 정도는 직접 좀 하쇼. 손이 없나 발이 없나.\n앵커: 맞아 맞아.\n마스트: 어쩜 저렇게 손가락 하나 까딱 안 하실까.\n앵커: 우리 부려 먹을 땐 까딱까딱 잘 하던데.\n마스트: 이래서 로열 출신들은 안된다는 거요. 세상 사람 모두가 지 아래지 아주."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__047",
+      "unit_id": "U024",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_버닝엄",
+          "name": "버닝엄",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_이지스_스쿼드",
+          "name": "이지스 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_01__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 버닝엄 부사령관이 발 벗고 도와준 덕분에 방주의 부호들을 상대로 기부를 받아 어드마이어 호와 이지스 스쿼드를 유지하고 있다고 밝힌다 / 선후·근거: helm_01에서 헬름이 스쿼드 유지 경위를 설명한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_01",
+          "line_start": 76,
+          "line_end": 79,
+          "quote": "헬름: 결국 중앙 정부는 지원금을 대폭 삭감했고, 자금이 나올 구멍이 없던 우리는.\n헬름: 방주의 부호들을 상대로 기부를 받아 어드마이어 호를 유지하고 있어.\n헬름: ···버닝엄 부사령관께서 발 벗고 도와주셔서 가능한 일이야.\n헬름: 그리고 우릴 믿고 기부해 주는 분들 덕분에, 어드마이어 호는, 이지스 스쿼드는 아직 유지될 수 있어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__048",
+      "unit_id": "U025",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엘리시온",
+          "name": "엘리시온",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__095#E10",
+          "name": "어드마이어 호",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 엘리시온 사가 기술력을 과시하고 증명하기 위해 최강의 전함 어드마이어 호를 만들었다고 설명한다 / 선후·근거: helm_01에서 과거 건조 경위를 말하나 시점이 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_01",
+          "line_start": 67,
+          "line_end": 71,
+          "quote": "  [OPTION TEXT=\"그럼 왜 어드마이어 호를 만들었어?\"]\n  [OPTION_END]\n[CHOICE_END]\n헬름: 엘리시온 사의 기술력 과시야.\n헬름: 최강의 전함을 만들어 그 기술력을 증명하려 했고, 성공했어. 어드마이어 호는 실제로 최강이니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__049",
+      "unit_id": "U025",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엘리시온",
+          "name": "엘리시온",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__095#E10",
+          "name": "어드마이어 호",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 중앙 정부가 한 회사가 큰 힘을 독점하게 둘 수 없다며 엘리시온 사로부터 어드마이어 호를 헐값에 사들여 엘리시온의 보유가 끝났음을 설명한다 / 선후·근거: helm_01에서 과거 매입 사실을 전하나 시점이 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_01",
+          "line_start": 70,
+          "line_end": 73,
+          "quote": "헬름: 엘리시온 사의 기술력 과시야.\n헬름: 최강의 전함을 만들어 그 기술력을 증명하려 했고, 성공했어. 어드마이어 호는 실제로 최강이니까.\n헬름: 하지만 중앙 정부는 한 회사가 그런 큰 힘을 독점하게 둘 수 없었고.\n헬름: 어드마이어 호를 헐값에 사들였어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__050",
+      "unit_id": "U026",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_중앙_정부",
+          "name": "중앙 정부",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_이지스_스쿼드",
+          "name": "이지스 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 전과는 없고 유지 비용만 어마어마하게 드는 골칫덩이가 되자 중앙 정부가 이지스 스쿼드의 지원금을 대폭 삭감했다고 말한다 / 선후·근거: helm_01에서 과거의 지원금 삭감 조치를 설명하며 시점이 특정되지 않아 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_01",
+          "line_start": 75,
+          "line_end": 79,
+          "quote": "헬름: 전과는 없고, 증명할 수도 없지만. 유지 비용이 어마어마하게 드는 골칫덩이가 된 거지.\n헬름: 결국 중앙 정부는 지원금을 대폭 삭감했고, 자금이 나올 구멍이 없던 우리는.\n헬름: 방주의 부호들을 상대로 기부를 받아 어드마이어 호를 유지하고 있어.\n헬름: ···버닝엄 부사령관께서 발 벗고 도와주셔서 가능한 일이야.\n헬름: 그리고 우릴 믿고 기부해 주는 분들 덕분에, 어드마이어 호는, 이지스 스쿼드는 아직 유지될 수 있어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__051",
+      "unit_id": "U027",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_수상한_귀빈",
+          "name": "수상한 귀빈",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엔터_헤븐",
+          "name": "엔터 헤븐",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_수상한_귀빈",
+          "name": "수상한 귀빈",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 수상한 귀빈이 폭발 직전 엔터 헤븐에 영광이 있으라고 외치며 엔터 헤븐에 대한 충성을 드러낸다 / 선후·근거: helm_04에서 폭탄이 터지기 직전 수상한 귀빈이 직접 외친다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_04",
+          "line_start": 136,
+          "line_end": 138,
+          "quote": "수상한 귀빈: 히, 히히···! 가기 전에···! 한 명이라도 더···!\n수상한 귀빈: 엔터 헤븐에··· 영광 있으라!!\n콰아아앙-!!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__052",
+      "unit_id": "U027",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_수상한_귀빈",
+          "name": "수상한 귀빈",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엔터_헤븐",
+          "name": "엔터 헤븐",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "helm_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 어드마이어 호에 구멍을 내고 폭발을 일으킨 테러리스트(수상한 귀빈)가 엔터 헤븐 소속으로 초대된 사람의 인식칩을 훔쳐 이식한 것으로 확인됐다고 밝힌다 / 선후·근거: helm_04에서 폭발 사건 직후 헬름이 확인된 소속을 보고한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "helm_04",
+          "line_start": 136,
+          "line_end": 138,
+          "quote": "수상한 귀빈: 히, 히히···! 가기 전에···! 한 명이라도 더···!\n수상한 귀빈: 엔터 헤븐에··· 영광 있으라!!\n콰아아앙-!!"
+        },
+        {
+          "scene_id": "helm_04",
+          "line_start": 165,
+          "line_end": 167,
+          "quote": "헬름: 테러리스트는 엔터 헤븐 소속으로, 초대된 사람의 인식칩을 훔쳐 이식한 걸로 확인됐어.\n헬름: 기부할 때를 노려 귀빈들을 상대로 폭탄을 작동, 다들 줄을 서고 있을 때 한 번에 처리할 생각이었겠지.\n헬름: 기부 행사가 취소되자 계획이 틀어져 어드마이어 호에 구멍을 낸 것이었고."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__053",
+      "unit_id": "U028",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "term",
+          "term_key": "A2__011#E2",
+          "name": "니케",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "인간",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라플라스",
+          "name": "라플라스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "laplace_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라플라스가 니케는 응당 인간을 구해야 하며 모든 니케들은 힘없는 인간의 히어로가 되어야 한다고 주장한다 / 선후·근거: laplace_00 화재 현장에서 라플라스가 니케와 인간의 관계에 대한 신념을 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "laplace_00",
+          "line_start": 31,
+          "line_end": 31,
+          "quote": "라플라스: 니케는 응당 인간을 구해야 하는 법이다! 그러므로 모든 니케들은 힘없는 인간의 히어로가 되어야 한다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__054",
+      "unit_id": "U029",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_A.F.F.",
+          "name": "A.F.F.",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__001#E1",
+          "name": "방주",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "laplace_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 빠르게 대응하지 못한 A.F.F.를 탓하는 말에 네온이 A.F.F.가 방주의 소방관이라고 말한다 / 선후·근거: laplace_01 화재 진압 뒤 대화에서 네온이 A.F.F.의 방주 내 역할을 언급한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "laplace_01",
+          "line_start": 129,
+          "line_end": 130,
+          "quote": "아니스: 아잇··· 정말 A.F.F.는 뭐 하는 거야? 빠르게 대응도 못 하고!\n네온: 그러니까요! 방주의 소방관이면서···!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__055",
+      "unit_id": "U030",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라플라스",
+          "name": "라플라스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "인간",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라플라스",
+          "name": "라플라스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "laplace_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 스스로를 히어로라 여기는 라플라스가 인간은 자신들과 힘의 차이가 월등히 나므로 인간의 도움은 받지 않고 지켜줘야 한다고 밝힌다 / 선후·근거: laplace_02에서 돌봐주겠다는 제안을 사양하며 인간을 지켜야 한다는 입장을 거듭 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "laplace_02",
+          "line_start": 110,
+          "line_end": 110,
+          "quote": "라플라스: 인간의 도움은 사양한다. 히어로의 마지막 자존심마저 무너지게 할 순 없다!"
+        },
+        {
+          "scene_id": "laplace_02",
+          "line_start": 120,
+          "line_end": 122,
+          "quote": "라플라스: 인간은 우리와 힘의 차이가 월등히 난다.\n라플라스: 그런 인간에게 도움을 받을 순 없다!\n라플라스: 히어로는 인간에게 도움받는 게 아니라 지켜줘야 하는 거다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__056",
+      "unit_id": "U031",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라플라스",
+          "name": "라플라스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_방화범",
+          "name": "방화범",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "laplace_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라플라스가 불이 붙지 않은 손으로 방화범의 손을 맞잡아 조금 따뜻해지게 한다 / 선후·근거: laplace_04 지문과 이어지는 문답으로 손을 맞잡아 온기를 전한 행동이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "laplace_04",
+          "line_start": 56,
+          "line_end": 60,
+          "quote": "라플라스는 불이 붙지 않은 손으로 방화범의 손을 맞잡았다.\n라플라스: 지금은.\n방화범: ··· ···.\n라플라스: 따뜻해졌나?\n방화범: ···응. 조금은."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__057",
+      "unit_id": "U031",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라플라스",
+          "name": "라플라스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_방화범",
+          "name": "방화범",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라플라스",
+          "name": "라플라스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__205__056"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "laplace_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라플라스가 방화범에게 작은 일이라도 도움이 필요하면 언제든 히어로를 찾으라며 혼자가 아니고 곁에 언제나 히어로가 있다고 다독인다 / 선후·근거: 앞 기록 D1__205__056에서 손을 맞잡은 직후 방화범에게 건넨 위로와 보호 다짐이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "laplace_04",
+          "line_start": 61,
+          "line_end": 68,
+          "quote": "라플라스: 다행이다!\n라플라스: ···히어로는 인간이 추울 때 따뜻하게 해줄 수도 있다.\n라플라스: 그러니 작은 일이라도 도움이 필요하다면 언제든 히어로를 찾아라.\n라플라스: 히어로는···.\n라플라스: 인간이 힘들고 어려울 때, 혼자 내버려 두지 않는다.\n방화범: ···혼자.\n방화범: 난··· 혼자가 아니야?\n라플라스: 그렇다. 넌 혼자가 아니다. 네 곁엔 언제나 히어로가 있다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__058",
+      "unit_id": "U031",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라플라스",
+          "name": "라플라스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_방화범",
+          "name": "방화범",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_방화범",
+          "name": "방화범",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "laplace_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 방화범이 곁에 언제나 히어로가 있다는 라플라스의 말에 눈물을 흘리며 자신이 혼자가 아니라는 위로를 받아들인다 / 선후·근거: laplace_04에서 라플라스의 위로 직후 방화범이 보인 반응이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "laplace_04",
+          "line_start": 67,
+          "line_end": 71,
+          "quote": "방화범: 난··· 혼자가 아니야?\n라플라스: 그렇다. 넌 혼자가 아니다. 네 곁엔 언제나 히어로가 있다!\n방화범: ··· ···.\n방화범은 라플라스를 바라보며 눈물을 흘리기 시작했다.\n방화범: 그렇구나. 혼자가 아니구나··· 지금까지 난··· 혼자인 줄 알았는데."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__059",
+      "unit_id": "U032",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_방화범",
+          "name": "방화범",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미실리스",
+          "name": "미실리스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "아나운서",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "laplace_04",
+            "line_start": 72,
+            "line_end": 73,
+            "quote": "아나운서: 불을 낸 방화범은 과거 미실리스 책임 연구원으로써,\n아나운서: 실험 도중, 불의의 사고로 인해 신경이 손상되어 모든 직을 내려놓고 미실리스를 나왔다고 알려졌습니다."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "laplace_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아나운서가 방화범이 과거 미실리스 책임 연구원이었던 것으로 알려졌다고 보도한다 / 선후·근거: laplace_04 뉴스 보도에서 실험 도중 사고 이전 과거의 소속과 직책을 전한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "laplace_04",
+          "line_start": 72,
+          "line_end": 73,
+          "quote": "아나운서: 불을 낸 방화범은 과거 미실리스 책임 연구원으로써,\n아나운서: 실험 도중, 불의의 사고로 인해 신경이 손상되어 모든 직을 내려놓고 미실리스를 나왔다고 알려졌습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__060",
+      "unit_id": "U032",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_방화범",
+          "name": "방화범",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미실리스",
+          "name": "미실리스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "아나운서",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "laplace_04",
+            "line_start": 73,
+            "line_end": 74,
+            "quote": "아나운서: 실험 도중, 불의의 사고로 인해 신경이 손상되어 모든 직을 내려놓고 미실리스를 나왔다고 알려졌습니다.\n아나운서: 이후, 정처 없이 떠돌다 병세가 악화돼 이와 같은 범행을 저지르게 됐다고 전해졌는데요."
+          }
+        ]
+      },
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__205__059"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "laplace_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아나운서가 방화범이 실험 도중 불의의 사고로 신경이 손상되어 모든 직을 내려놓고 미실리스를 나왔다고 알려졌다고 보도한다 / 선후·근거: 앞 기록 D1__205__059의 책임 연구원 소속이 실험 사고 뒤 범행 이전에 퇴사로 바뀐다",
+      "supporting_evidence": [
+        {
+          "scene_id": "laplace_04",
+          "line_start": 72,
+          "line_end": 74,
+          "quote": "아나운서: 불을 낸 방화범은 과거 미실리스 책임 연구원으로써,\n아나운서: 실험 도중, 불의의 사고로 인해 신경이 손상되어 모든 직을 내려놓고 미실리스를 나왔다고 알려졌습니다.\n아나운서: 이후, 정처 없이 떠돌다 병세가 악화돼 이와 같은 범행을 저지르게 됐다고 전해졌는데요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__061",
+      "unit_id": "U033",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_A.C.P.U.",
+          "name": "A.C.P.U.",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_이그조틱",
+          "name": "이그조틱",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "jackal_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리가 A.C.P.U.와 이그조틱은 자주 부딪혀서 그렇게 좋은 사이가 아니라고 말한다 / 선후·근거: jackal_00에서 민원만 봐도 범행을 확신한 이유를 설명하며 두 스쿼드의 갈등 관계를 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "jackal_00",
+          "line_start": 65,
+          "line_end": 66,
+          "quote": "폴리: A.C.P.U.랑 이그조틱이 그렇게 좋은 사이는 아니잖아영?\n폴리: 자주 부딪히다 보니 민원 내용만 봐도 알 수 있졍."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__062",
+      "unit_id": "U034",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_자칼",
+          "name": "자칼",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_자칼",
+          "name": "자칼",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "jackal_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 작별 인사를 건네는 아니스와 네온에게 자칼이 으르렁거리며 너희와 무슨 상관이냐고 말 걸지 말라며 적대감을 드러낸다(L36-L40) / 선후·근거: jackal_04에서 자칼이 쏘아붙인 뒤 L50 지문에서 자칼과 함께 지휘관실을 나온다",
+      "supporting_evidence": [
+        {
+          "scene_id": "jackal_04",
+          "line_start": 36,
+          "line_end": 40,
+          "quote": "아니스: 잘 가 자칼~ 앞으로도 얌전히 살고.\n네온: 안녕히 가세요.\n자칼: 크르르릉···.\n자칼: 너희랑 그런 게 무슨 상관이야!\n자칼: 나한테 말 걸지 마!"
+        },
+        {
+          "scene_id": "jackal_04",
+          "line_start": 50,
+          "line_end": 50,
+          "quote": "자칼과 함께 지휘관실을 나왔다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__063",
+      "unit_id": "U035",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_자칼",
+          "name": "자칼",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_자칼",
+          "name": "자칼",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "jackal_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 작별 인사를 건네며 앞으로도 얌전히 살라고 말하는 아니스에게 자칼이 으르렁거리며 너희와 무슨 상관이냐고 말 걸지 말라며 적대감을 드러낸다 / 선후·근거: jackal_04에서 지휘관실을 떠나기 직전 자칼이 쏘아붙인다",
+      "supporting_evidence": [
+        {
+          "scene_id": "jackal_04",
+          "line_start": 36,
+          "line_end": 40,
+          "quote": "아니스: 잘 가 자칼~ 앞으로도 얌전히 살고.\n네온: 안녕히 가세요.\n자칼: 크르르릉···.\n자칼: 너희랑 그런 게 무슨 상관이야!\n자칼: 나한테 말 걸지 마!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__205__064",
+      "unit_id": "U035",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_자칼",
+          "name": "자칼",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "jackal_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아니스가 자칼이 자신들에게는 성격이 더 나빠졌다고 평가한다 / 선후·근거: jackal_04에서 자칼이 말을 걸지 말라고 쏘아붙인 직후 아니스가 평한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "jackal_04",
+          "line_start": 36,
+          "line_end": 42,
+          "quote": "아니스: 잘 가 자칼~ 앞으로도 얌전히 살고.\n네온: 안녕히 가세요.\n자칼: 크르르릉···.\n자칼: 너희랑 그런 게 무슨 상관이야!\n자칼: 나한테 말 걸지 마!\n아니스: ··· ···.\n아니스: 우리한테는 성격이 더 나빠졌네."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [
+    {
+      "unit_id": "U003",
+      "item_id": "noah_00__rln_002",
+      "reason": "관계 아님",
+      "note": "같은 순례자라도 자신들은 고분고분한 파이오니아 녀석들과 달리 인간을 해치는 데 망설임이 없다고 성향을 비교할 뿐 두 대상 사이의 관계를 말하지 않는다"
+    }
+  ],
+  "merge_suggestions": [
+    {
+      "suggestion_id": "D1__205__M01",
+      "unit_ids": [
+        "U004"
+      ],
+      "targets": [
+        {
+          "ref": "surface",
+          "name": "북방",
+          "entity_type": null
+        },
+        {
+          "ref": "term",
+          "term_key": "A2__066#E9",
+          "name": "북부",
+          "entity_type": "location"
+        }
+      ],
+      "confidence": "가능성",
+      "rationale": "noah_01에서 조난된 니케 구조 전문인 언리미티드의 기지가 있는 지역을 북방이라 부르고, main_05_07과 alone_survivor_00에서 같은 언리미티드 스쿼드가 주둔하는 지역을 북부라 부르므로 같은 지역을 가리킨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "noah_01",
+          "line_start": 71,
+          "line_end": 75,
+          "quote": "  [OPTION TEXT=\"그녀를 북방의 기지로 데려가자.\"]\n  [OPTION_END]\n[CHOICE_END]\n노아: ···아. [언리미티드] 말이지? 그러고 보니 걔들이 있었네.\n노아: 걔들은 조난된 니케 구하는 덴 전문이니까."
+        },
+        {
+          "scene_id": "noah_01",
+          "line_start": 129,
+          "line_end": 131,
+          "quote": "노아: ···와. 이제야 북방이네.\n노아: 그 약해 빠진 걸 업고 가려니까 평소의 열 배는 더 걸리잖아!\n노아: 이러다 언리미티드 기지까진 또 어느 세월에 도착하냐고요~"
+        },
+        {
+          "scene_id": "main_05_07",
+          "line_start": 15,
+          "line_end": 19,
+          "quote": "루드밀라: 언리미티드 스쿼드의 루드밀라다. 저 아이는 앨리스.\n루드밀라: 지상에서 길을 잃은 니케를 구출, 방주로 무사히 보내는 일을 맡고 있지.\n루드밀라: 즉, 길잡이라고 할 수 있겠군.\n루드밀라: [지상에서 길을 잃었다면 북부로 가라.] 는 말을 들어본 적 있을 거다.\n루드밀라: 우리 언리미티드가 있기 때문이지."
+        },
+        {
+          "scene_id": "alone_survivor_00",
+          "line_start": 4,
+          "line_end": 4,
+          "quote": "TV 소리: 특히 언리미티드 스쿼드가 주둔하는 북부의"
+        }
+      ]
+    }
+  ]
+}

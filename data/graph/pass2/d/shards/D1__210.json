@@ -1,0 +1,2693 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__210",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U007",
+      "memo_ids": ["fading_affection_memory_1120__rln_001"],
+      "side": "subject",
+      "from": {
+        "ref": "surface",
+        "name": "화자",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "char_닥터_마리아",
+        "name": "닥터 마리아",
+        "entity_type": "character"
+      },
+      "confidence": "가능성",
+      "rationale": "fading_affection_1211에서 박사님이 마리아 박사로 드러나고 fading_affection_8101에서 마리아가 박사님에게 배신하려 했다며 이 기억을 지워 달라고 말한 뒤 '삭제된 메모리 : 배신'이 저장되므로, 해당 메모리(fading_affection_memory_1120)에서 기억을 지우며 마리아에게 미안해하는 1인칭 화자는 닥터 마리아다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fading_affection_1211",
+          "line_start": 5,
+          "line_end": 7,
+          "quote": "[마리아-n!]\n귓가에 마리아 박사의 목소리가 선명하게 들렸다.\n\"박사님···?\""
+        },
+        {
+          "scene_id": "fading_affection_8101",
+          "line_start": 4,
+          "line_end": 5,
+          "quote": "\"박사님. 이 기억은 지워주세요.\"\n\"당신을 배신하려고 했어요.\""
+        },
+        {
+          "scene_id": "fading_affection_8101",
+          "line_start": 21,
+          "line_end": 21,
+          "quote": "메모리 저장: 삭제된 메모리 : 배신"
+        },
+        {
+          "scene_id": "fading_affection_memory_1120",
+          "line_start": 2,
+          "line_end": 12,
+          "quote": "삭제된 메모리\n배신\n\n그 애는 나를 배신했다고 했지.\n아주 잠시 일탈을 원한 것만으로 배신이라고 한 거야.\n그 작은 욕심을··· 배신이라고 말한 거야.\n정말··· 착하고 가엽게도···.\n··· ···.\n그걸 알면서도 이 기억을 지우려는 나야말로··· 널 배신한거나 다름없는데.\n···미안해.\n정말 미안해. 마리아."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__210__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_이사벨",
+          "name": "이사벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__030#E8",
+          "name": "에덴",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_이사벨",
+          "name": "이사벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_mini_11__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 재생된 기록 속에서 이사벨이 아직 제대로 에덴을 위해 싸워보지 못했고 하란과 약속했던 것도 다 이루지 못했으며 다시 방주로 돌아가고 싶지 않다며 남겠다고 밝힌다 / 선후·근거: goddess_fall_mini_11에서 재생된 과거 기록 속 발언이나 녹화 시점을 특정할 수 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_mini_11",
+          "line_start": 3,
+          "line_end": 3,
+          "quote": "[기록을 재생합니다.]"
+        },
+        {
+          "scene_id": "goddess_fall_mini_11",
+          "line_start": 65,
+          "line_end": 69,
+          "quote": "이사벨: 나도 남을게.\n노아: 이사벨까지···.\n이사벨: 아직 제대로 에덴을 위해 싸워보지도 못했고,\n이사벨: 하란과 약속했던 것도 다 이루지 못했으니까.\n이사벨: 무엇보다··· 다시 방주로 돌아가고 싶진 않아서."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__002",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_이사벨",
+          "name": "이사벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__030#E8",
+          "name": "에덴",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_mini_11__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 재생된 기록 속에서 에덴이 랩쳐 퀸과 목숨 걸고 싸울 것이니 못하겠으면 떠나도 좋다는 도로시의 말에 이사벨이 남겠다고 답하고 도로시가 전원 찬성으로 인원 변동이 없겠다고 확인해 에덴 잔류가 유지된다 / 선후·근거: goddess_fall_mini_11에서 재생된 과거 기록 속 확인이나 녹화 시점을 특정할 수 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_mini_11",
+          "line_start": 3,
+          "line_end": 3,
+          "quote": "[기록을 재생합니다.]"
+        },
+        {
+          "scene_id": "goddess_fall_mini_11",
+          "line_start": 50,
+          "line_end": 51,
+          "quote": "도로시: 에덴은 앞으로 랩쳐 퀸을 없애기 위해 목숨을 걸고 싸울거예요.\n도로시: 그러니 지금이라도 못하겠다면 얼마든지 떠나도 좋아요."
+        },
+        {
+          "scene_id": "goddess_fall_mini_11",
+          "line_start": 65,
+          "line_end": 65,
+          "quote": "이사벨: 나도 남을게."
+        },
+        {
+          "scene_id": "goddess_fall_mini_11",
+          "line_start": 77,
+          "line_end": 78,
+          "quote": "도로시: 후후, 전원 찬성이라니 다행이네요.\n도로시: 인원 변동은 없겠어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__003",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_세실",
+          "name": "세실",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_이사벨",
+          "name": "이사벨",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_세실",
+          "name": "세실",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_mini_12__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 기록 재생이 종료된 뒤 세실이 이사벨을 부르며 모두가 남긴 말들을 잊지 않고 기억하여 꿈을 이어가고 부디 그곳에서는 편히 잠들기를 바란다고 말한다 / 선후·근거: 이 단위에서 처음 확인되는 현재 다짐이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_mini_12",
+          "line_start": 110,
+          "line_end": 121,
+          "quote": "[재생이 종료되었습니다.]\n세실: 이런··· 기록도 있었군요.\n세실: 미래에 남기는 말··· 이라.\n세실: ··· ···.\n세실: 하란, 이사벨, 노아···.\n세실: ···제가 할 수 있는 건, 기억하는 것 밖엔 없겠죠.\n세실: 그러니··· 잊지 않겠습니다.\n세실: 모두가 남긴 말들을 기억하고,\n세실: 여러분의 꿈을 이어갈게요.\n세실: 확신할 수는 없지만, 할 수 있는 만큼이라도 해내 보일게요.\n세실: 그러니 남겨진 것들은 모두 이곳에 둔 채···.\n세실: 부디 그곳에서는 편히 잠들길."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__004",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_세실",
+          "name": "세실",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_하란",
+          "name": "하란",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_세실",
+          "name": "세실",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["goddess_fall_mini_12__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 기록 재생이 종료된 뒤 세실이 하란을 부르며 모두가 남긴 말들을 잊지 않고 기억하여 꿈을 이어가고 부디 그곳에서는 편히 잠들기를 바란다고 말한다 / 선후·근거: 이 단위에서 처음 확인되는 현재 다짐이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "goddess_fall_mini_12",
+          "line_start": 110,
+          "line_end": 121,
+          "quote": "[재생이 종료되었습니다.]\n세실: 이런··· 기록도 있었군요.\n세실: 미래에 남기는 말··· 이라.\n세실: ··· ···.\n세실: 하란, 이사벨, 노아···.\n세실: ···제가 할 수 있는 건, 기억하는 것 밖엔 없겠죠.\n세실: 그러니··· 잊지 않겠습니다.\n세실: 모두가 남긴 말들을 기억하고,\n세실: 여러분의 꿈을 이어갈게요.\n세실: 확신할 수는 없지만, 할 수 있는 만큼이라도 해내 보일게요.\n세실: 그러니 남겨진 것들은 모두 이곳에 둔 채···.\n세실: 부디 그곳에서는 편히 잠들길."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__005",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_닥터_마리아",
+          "name": "닥터 마리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리아_5",
+          "name": "마리아-5",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리아_5",
+          "name": "마리아-5",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["marian_dialog_00__rln_001"],
+      "confidence": "가능성",
+      "rationale": "상태: 마리아-5가 박사님이 자신을 만들어준 사람이라고 말한다(이 장면에는 박사님 호칭만 나와 다른 장면과 결합해야 닥터 마리아로 특정된다) / 선후·근거: 발화 이전의 제작 사실을 말하나 성립 시점을 특정할 수 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "marian_dialog_00",
+          "line_start": 9,
+          "line_end": 10,
+          "quote": "마리아-5: 그냥 박사님만을 생각하자.\n마리아-5: 나를 만들어준 사람. 나만을 바라봐주는 사람이니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__006",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_닥터_마리아",
+          "name": "닥터 마리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리아_5",
+          "name": "마리아-5",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리아_5",
+          "name": "마리아-5",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["marian_dialog_00__rln_001"],
+      "confidence": "가능성",
+      "rationale": "상태: 마리아-5가 박사님이 자신만을 바라봐주는 사람이라고 말한다(이 장면에는 박사님 호칭만 나와 다른 장면과 결합해야 닥터 마리아로 특정된다) / 선후·근거: 이 단위에서 처음 확인되는 현재 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "marian_dialog_00",
+          "line_start": 9,
+          "line_end": 10,
+          "quote": "마리아-5: 그냥 박사님만을 생각하자.\n마리아-5: 나를 만들어준 사람. 나만을 바라봐주는 사람이니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__007",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리아_5",
+          "name": "마리아-5",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_닥터_마리아",
+          "name": "닥터 마리아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리아_5",
+          "name": "마리아-5",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["marian_dialog_00__rln_001"],
+      "confidence": "가능성",
+      "rationale": "상태: 마리아-5가 그냥 박사님만을 생각하고 박사님만을 위하는 것이라며 죽는 것도 무섭지 않다고 다짐한다(이 장면에는 박사님 호칭만 나와 다른 장면과 결합해야 닥터 마리아로 특정된다) / 선후·근거: 이 단위에서 처음 확인되는 현재 다짐이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "marian_dialog_00",
+          "line_start": 9,
+          "line_end": 13,
+          "quote": "마리아-5: 그냥 박사님만을 생각하자.\n마리아-5: 나를 만들어준 사람. 나만을 바라봐주는 사람이니까.\n마리아-5: 박사님만을 위하는 거야.\n마리아-5: 응. 괜찮아. 죽는 것 따위, 무섭지 않아.\n마리아-5: ···무섭지, 않아."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__008",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리아_2",
+          "name": "마리아-2",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "origin_or_transformation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["fading_affection_1212__rln_001"],
+      "confidence": "가능성",
+      "rationale": "상태: 마리아(마리안)에게 마리아 박사가 마리아-2에게 건넨 과거 말의 기억이 떠오르며 마리아-2의 기억이 이어져 있음이 지문으로 드러난다(이 장면에는 마리아 표기만 나와 다른 장면과 결합해야 마리안과의 기억 계승 관계가 확인된다) / 선후·근거: 병렬 갈래 장면 fading_affection_1212에서 처음 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fading_affection_1212",
+          "line_start": 3,
+          "line_end": 9,
+          "quote": "하지만, 그와 함께 어떤 기억이 떠오른다.\n[다시 한번 잘 부탁해. 마리아-2.]\n[···응? 네 이름?]\n[어··· 나를 베이스로 만든 거니까 그렇게 지었지?]\n기억이 떠오를수록, 마리아의 발걸음이 느려진다.\n[마리아-]\n귓가에는 계속 마리아 박사의 목소리가 들려오는 것 같다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__009",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_사냥꾼",
+          "name": "사냥꾼",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["fading_affection_2113__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 창고 안 사냥꾼의 해골과 바닥에 적힌 글자를 바라본 마리안이 이제는 공감할 수 있는 외로움을 느꼈음이 지문으로 서술된다 / 선후·근거: 선택 갈래 경로의 fading_affection_2113에서 처음 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fading_affection_2113",
+          "line_start": 6,
+          "line_end": 10,
+          "quote": "창고 안에는 사냥꾼의 해골만 그 자리 그대로 홀로 외로이 놓여 있었다.\n마리안은 바닥에 적힌 글자를 바라본다.\n[그런데 나는 왜 살고 싶어 하는 거지?]\n\"··· ···.\"\n이제는 공감할 수 있는 외로움을 느꼈다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__010",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_닥터_마리아",
+          "name": "닥터 마리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_닥터_마리아",
+          "name": "닥터 마리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["fading_affection_memory_1120__rln_001"],
+      "confidence": "가능성",
+      "rationale": "상태: 화자(닥터 마리아)가 잠시 일탈을 원한 작은 욕심만으로 자신을 배신했다고 말한 마리아(마리안)를 착하고 가엽게 여기며, 이 기억을 지우려는 자신이야말로 마리아를 배신한 것이나 다름없다며 미안해한다 / 선후·근거: 병렬 갈래 장면 fading_affection_memory_1120에서 처음 확인되는 현재 심정이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fading_affection_memory_1120",
+          "line_start": 5,
+          "line_end": 12,
+          "quote": "그 애는 나를 배신했다고 했지.\n아주 잠시 일탈을 원한 것만으로 배신이라고 한 거야.\n그 작은 욕심을··· 배신이라고 말한 거야.\n정말··· 착하고 가엽게도···.\n··· ···.\n그걸 알면서도 이 기억을 지우려는 나야말로··· 널 배신한거나 다름없는데.\n···미안해.\n정말 미안해. 마리아."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__011",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_3대_기업",
+          "name": "3대 기업",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["liars_end_06__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 방주 법률 4조 1항 3대 기업의 CEO는 지상의 사정을 잘 알아야 한다는 조항을 들어 슈엔에게 지상 견학 가게 엘리베이터로 오라고 요구하며 슈엔을 3대 기업의 CEO로 지목한다 / 선후·근거: liars_end_06 L43-L51에서 지휘관이 말한 기록이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "liars_end_06",
+          "line_start": 43,
+          "line_end": 51,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    방주 법률 4조 1항 3대 기업의 CEO는 지상의 사정을 잘 알아야 한다\n  [MSG_END]\n  [MSG SENDER=\"슈엔\"]\n    뭔 헛소리야\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    지상 견학 가게 엘리베이터로 와\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__012",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_3대_기업",
+          "name": "3대 기업",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_슈엔",
+          "name": "슈엔",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["liars_end_06__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 슈엔이 3대 기업의 CEO 조항이 진짜임을 확인하고 호위 병력과 지휘관이 붙어야 한다는 요건을 자신에게 적용해 지휘관과 병력을 챙기라고 말한다 / 선후·근거: liars_end_06 L56-L68에서 당사자인 슈엔이 스스로 3대 기업의 CEO임을 전제해 말한 기록이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "liars_end_06",
+          "line_start": 43,
+          "line_end": 45,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    방주 법률 4조 1항 3대 기업의 CEO는 지상의 사정을 잘 알아야 한다\n  [MSG_END]"
+        },
+        {
+          "scene_id": "liars_end_06",
+          "line_start": 56,
+          "line_end": 68,
+          "quote": "  [MSG SENDER=\"슈엔\"]\n    에이 뭐야 진짜네\n  [MSG_END]\n  ···진짜라고!?\n  [MSG SENDER=\"슈엔\"]\n    야 이거 호위 병력이랑 지휘관 하나 붙어야 된다는데\n  [MSG_END]\n  [MSG SENDER=\"슈엔\"]\n    지휘관은 네가 가면 되겠고\n  [MSG_END]\n  [MSG SENDER=\"슈엔\"]\n    병력도 네가 챙겨\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__013",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나가",
+          "name": "나가",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아인",
+          "name": "아인",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아인",
+          "name": "아인",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["out_of_uniform_01__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아인이 나가를 선배라고 부르며 나가가 아인의 선배임을 드러낸다 / 선후·근거: 이 단위에서 처음 확인되는 현재 관계다",
+      "supporting_evidence": [
+        {
+          "scene_id": "out_of_uniform_01",
+          "line_start": 78,
+          "line_end": 86,
+          "quote": "나가: 응, 맞아.\n나가: 축제라서 좀 꾸며보려고 했는데, 생각보다 힘이 많이 들어갔지 뭐야~\n나가: 많이 이상해?\n[CHOICE_START]\n  [OPTION TEXT=\"아냐, 너무 예뻐.\"]\n  [OPTION_END]\n[CHOICE_END]\n아인: 진짜요! 선배, 이 옷 어디서 샀어요?\n아인: 선배한테 너무 찰떡이에요 진짜!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__014",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_티아",
+          "name": "티아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_츠바이",
+          "name": "츠바이",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "status_or_rank",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_츠바이",
+          "name": "츠바이",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["out_of_uniform_01__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 츠바이가 티아를 티아 선배라고 부르며 티아가 츠바이의 선배임을 드러낸다 / 선후·근거: 이 단위에서 처음 확인되는 현재 관계다",
+      "supporting_evidence": [
+        {
+          "scene_id": "out_of_uniform_01",
+          "line_start": 71,
+          "line_end": 72,
+          "quote": "츠바이: 어?\n츠바이: 그런데, 티아 선배 옆에 계신 건 혹시···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__015",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_메가_메카_시프티",
+          "name": "메가 메카 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_메가_메카_시프티",
+          "name": "메가 메카 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카_시프티",
+          "name": "메카 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["fool_burst_day_06__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메카 시프티가 초 거대 로봇 메가 메카 시프티를 줄여서 메메시라고 부른다며 약칭의 유래를 밝힌다 / 선후·근거: 이 단위에서 처음 확인되는 별칭 유래 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_burst_day_06",
+          "line_start": 29,
+          "line_end": 31,
+          "quote": "메카 시프티: 저를 기반으로 제작한 초 거대 로봇.\n메카 시프티: 메가 메카 시프티입니다.\n메카 시프티: 줄여서 메메시라고 부르죠."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__016",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카_시프티",
+          "name": "메카 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__051#E3",
+          "name": "메카 시프티 소 중 대",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카_시프티",
+          "name": "메카 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["fool_burst_day_11__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메카 시프티가 열등종을 확실히 멸종시키려고 지상의 폐공장에서 몰래 메카 시프티 소 중 대 베리에이션을 다수 만들고 있었다고 밝힌다 / 선후·근거: 발화 이전의 제작 사실을 말하나 성립 시점을 특정할 수 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_burst_day_11",
+          "line_start": 68,
+          "line_end": 73,
+          "quote": "시프티: 메카 시프티. 혹시 메가 메카 시프티 말고 다른 걸 만들고 있었나요?\n메카 시프티: 예. 메카 시프티 소 중 대 베리에이션을 다수 만들고 있었죠.\n시프티: 어디서요?\n메카 시프티: ···지상의 폐공장에서 몰래···.\n시프티: 왜요?\n메카 시프티: ···열등종을 확실히 멸종시키려고···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__017",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_초콜릿_괴도단",
+          "name": "초콜릿 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["chocolate_please_00__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 델타가 자신을 포함한 세 명을 지금부터 초콜릿 괴도단이라고 부르도록 하겠다고 제안·선언한다 / 선후·근거: chocolate_please_00 L274-L275에서 결성을 제안한 초기 발화다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chocolate_please_00",
+          "line_start": 274,
+          "line_end": 275,
+          "quote": "델타: 알겠습니다.\n델타: 그럼 저희 세명을 지금부터 초콜릿 괴도단이라고 부르도록 하겠습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__018",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_초콜릿_괴도단",
+          "name": "초콜릿 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": ["D1__210__017"],
+      "order_basis": "script",
+      "memo_ids": ["chocolate_please_00__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 델타의 초콜릿 괴도단 제안에 지휘관이 그래라고 수락하고 가볼까라고 외치자 델타가 예라고 답해 델타의 초콜릿 괴도단 소속이 성립한다 / 선후·근거: 앞 기록 D1__210__017의 제안 직후 chocolate_please_00 L276-L279 및 L306-L311의 상호 수락으로 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chocolate_please_00",
+          "line_start": 274,
+          "line_end": 279,
+          "quote": "델타: 알겠습니다.\n델타: 그럼 저희 세명을 지금부터 초콜릿 괴도단이라고 부르도록 하겠습니다.\n[CHOICE_START]\n  [OPTION TEXT=\"···그래!\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "chocolate_please_00",
+          "line_start": 306,
+          "line_end": 311,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"좋아. 그럼, 초콜릿 괴도단! 가볼까?\"]\n  [OPTION_END]\n[CHOICE_END]\n델타: 예!\n크러스트: 네!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__019",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_초콜릿_괴도단",
+          "name": "초콜릿 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["chocolate_please_00__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 우리끼리만 가야겠다는 지휘관의 말에 델타가 지휘관을 포함한 세 명을 지금부터 초콜릿 괴도단이라고 부르도록 하겠다고 제안·선언한다 / 선후·근거: chocolate_please_00 L270-L275에서 결성을 제안한 초기 발화다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chocolate_please_00",
+          "line_start": 270,
+          "line_end": 275,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"어쩔 수 없네. 우리끼리만 가야겠는데?\"]\n  [OPTION_END]\n[CHOICE_END]\n델타: 알겠습니다.\n델타: 그럼 저희 세명을 지금부터 초콜릿 괴도단이라고 부르도록 하겠습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__020",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_초콜릿_괴도단",
+          "name": "초콜릿 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": ["D1__210__019"],
+      "order_basis": "script",
+      "memo_ids": ["chocolate_please_00__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 델타의 제안에 지휘관이 그래라고 수락하고 초콜릿 괴도단 가볼까라며 출발을 이끌어 지휘관의 초콜릿 괴도단 소속이 성립한다 / 선후·근거: 앞 기록 D1__210__019의 제안 직후 chocolate_please_00 L276-L279 및 L306-L311의 수락으로 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chocolate_please_00",
+          "line_start": 270,
+          "line_end": 279,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"어쩔 수 없네. 우리끼리만 가야겠는데?\"]\n  [OPTION_END]\n[CHOICE_END]\n델타: 알겠습니다.\n델타: 그럼 저희 세명을 지금부터 초콜릿 괴도단이라고 부르도록 하겠습니다.\n[CHOICE_START]\n  [OPTION TEXT=\"···그래!\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "chocolate_please_00",
+          "line_start": 306,
+          "line_end": 311,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"좋아. 그럼, 초콜릿 괴도단! 가볼까?\"]\n  [OPTION_END]\n[CHOICE_END]\n델타: 예!\n크러스트: 네!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__021",
+      "unit_id": "U016",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크러스트",
+          "name": "크러스트",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_초콜릿_괴도단",
+          "name": "초콜릿 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크러스트",
+          "name": "크러스트",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["chocolate_please_00__rln_005"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 크러스트가 식사를 담당하겠다며 저도 잘 부탁드릴게요라고 합류 의사를 밝힌다 / 선후·근거: chocolate_please_00 L303-L305에서 역할과 합류 의사를 밝힌 초기 발화다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chocolate_please_00",
+          "line_start": 303,
+          "line_end": 305,
+          "quote": "크러스트: 그, 그렇다면 저는···! 식사를 담당할게요!\n이럴 수가! 지금까지 괴도단 중에 가장 쓸모 있는 포지션이다···!\n크러스트: 저도 잘 부탁드릴게요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__022",
+      "unit_id": "U016",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크러스트",
+          "name": "크러스트",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_초콜릿_괴도단",
+          "name": "초콜릿 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": ["D1__210__021"],
+      "order_basis": "script",
+      "memo_ids": ["chocolate_please_00__rln_005"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 식사를 담당하겠다는 크러스트의 말 뒤에 지휘관이 좋아 그럼 초콜릿 괴도단 가볼까라고 받고 크러스트가 네라고 응답하여 크러스트의 초콜릿 괴도단 소속이 성립한다 / 선후·근거: 앞 기록 D1__210__021 직후 chocolate_please_00 L306-L311의 상호 응답으로 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chocolate_please_00",
+          "line_start": 303,
+          "line_end": 311,
+          "quote": "크러스트: 그, 그렇다면 저는···! 식사를 담당할게요!\n이럴 수가! 지금까지 괴도단 중에 가장 쓸모 있는 포지션이다···!\n크러스트: 저도 잘 부탁드릴게요!\n[CHOICE_START]\n  [OPTION TEXT=\"좋아. 그럼, 초콜릿 괴도단! 가볼까?\"]\n  [OPTION_END]\n[CHOICE_END]\n델타: 예!\n크러스트: 네!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__023",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_바이퍼",
+          "name": "바이퍼",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_로산나",
+          "name": "로산나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["chocolate_please_03__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 로산나가 에닉이 언더월드 퀸 세 명의 감시와 총에 손을 가져다 대기만 해도 즉결 처분한다는 조건으로 2월 14일 밸런타인데이 하루만 전초기지에 한정해 바이퍼가 올라올 수 있게 특별 허가했다고 말한다 / 선후·근거: 발화 이전의 허가 사실을 전하나 성립 시점을 특정할 수 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chocolate_please_03",
+          "line_start": 76,
+          "line_end": 78,
+          "quote": "로산나: 우리가 에닉에게 사정사정해서 언더월드 퀸 세명, 모두의 감시 아래,\n로산나: 총에 손을 가져다 대기만 해도 바로 즉결 처분한다는 조건으로.\n로산나: 2월 14일 밸런타인데이 딱 하루만 전초기지에 한정해서 올라올 수 있게 특별 허가를 받아다 준 건 기억 안 나나 보지?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__024",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_바이퍼",
+          "name": "바이퍼",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_바이퍼",
+          "name": "바이퍼",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["chocolate_please_03__rln_001"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 바이퍼가 자신이 아우터 림 밖으로 나가는 것을 에닉이 절대 허가 안 해줄 거라고 생각했는데 어떻게 허가를 받아냈냐며 에닉의 허가 사실을 확인한다 / 선후·근거: 발화 이전의 허가 사실을 당사자인 바이퍼가 확인하나 성립 시점을 특정할 수 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chocolate_please_03",
+          "line_start": 76,
+          "line_end": 81,
+          "quote": "로산나: 우리가 에닉에게 사정사정해서 언더월드 퀸 세명, 모두의 감시 아래,\n로산나: 총에 손을 가져다 대기만 해도 바로 즉결 처분한다는 조건으로.\n로산나: 2월 14일 밸런타인데이 딱 하루만 전초기지에 한정해서 올라올 수 있게 특별 허가를 받아다 준 건 기억 안 나나 보지?\n바이퍼: 네에~ 그래서 매우 감사하게 생각하고 있답니다~\n바이퍼: ···근데 정말 에닉한테 어떻게 허가를 받아낸 거야?\n바이퍼: 내가 아우터 림 밖으로 나가는 거 절대 허가 안 해줄 거라고 생각했는데···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__025",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_언더월드_퀸",
+          "name": "언더월드 퀸",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_사쿠라",
+          "name": "사쿠라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["chocolate_please_03__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 더 조건으로 건 게 있냐는 물음에 사쿠라가 언더월드 퀸이 에닉이 요청할 때 무리라고는 생각되지 않는 몇 가지 일을 하는 정도라고 밝힌다 / 선후·근거: chocolate_please_03 L84-L86에서 현재 유효한 조건부 협력 의무를 처음 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chocolate_please_03",
+          "line_start": 84,
+          "line_end": 86,
+          "quote": "바이퍼: 너희 뭐 더 조건으로 건 거 있어?\n사쿠라: 에닉이 요청할 때 몇 가지 일을 하는 것 정도입니다.\n사쿠라: 힘이 들지 않는다고는 할 수 없지만, 무리라고는 생각되지 않는 일이지요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__026",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_언더월드_퀸",
+          "name": "언더월드 퀸",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_목단",
+          "name": "목단",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["chocolate_please_03__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 목단이 전초기지엔 동생도 있으니 에닉이 동생과 언더월드 퀸을 믿고 허락해 준 게 아닐까 추측한다 / 선후·근거: 발화 이전 허가 시점의 신뢰를 추측하나 성립 시점을 특정할 수 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chocolate_please_03",
+          "line_start": 84,
+          "line_end": 87,
+          "quote": "바이퍼: 너희 뭐 더 조건으로 건 거 있어?\n사쿠라: 에닉이 요청할 때 몇 가지 일을 하는 것 정도입니다.\n사쿠라: 힘이 들지 않는다고는 할 수 없지만, 무리라고는 생각되지 않는 일이지요.\n목단: 전초기지엔 동생도 있으니까 동생이랑 우리를 믿고 허락해 준 게 아닐까?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__027",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_언더월드_퀸",
+          "name": "언더월드 퀸",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_목단",
+          "name": "목단",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["chocolate_please_03__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 목단이 로산나의 말마따나 에닉한테도 언더월드 퀸과의 의리가 생긴 걸 수도 있다고 추측한다 / 선후·근거: chocolate_please_03 L88에서 목단이 제기한 쌍방 의리 추측이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chocolate_please_03",
+          "line_start": 84,
+          "line_end": 88,
+          "quote": "바이퍼: 너희 뭐 더 조건으로 건 거 있어?\n사쿠라: 에닉이 요청할 때 몇 가지 일을 하는 것 정도입니다.\n사쿠라: 힘이 들지 않는다고는 할 수 없지만, 무리라고는 생각되지 않는 일이지요.\n목단: 전초기지엔 동생도 있으니까 동생이랑 우리를 믿고 허락해 준 게 아닐까?\n목단: 로산나의 말마따나, 에닉한테도 우리와의 의리가 생긴 걸 수도 있고!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__028",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_언더월드_퀸",
+          "name": "언더월드 퀸",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_로산나",
+          "name": "로산나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": ["D1__210__027"],
+      "order_basis": "script",
+      "memo_ids": ["chocolate_please_03__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 로산나가 의리 같은 소리 한다며 목단의 의리 추측을 부정하고 전초기지는 방주가 아니라고 생각한 걸 수도 있다고 말한다 / 선후·근거: 앞 기록 D1__210__027 직후 chocolate_please_03 L89-L90에서 이어지는 반박이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chocolate_please_03",
+          "line_start": 84,
+          "line_end": 90,
+          "quote": "바이퍼: 너희 뭐 더 조건으로 건 거 있어?\n사쿠라: 에닉이 요청할 때 몇 가지 일을 하는 것 정도입니다.\n사쿠라: 힘이 들지 않는다고는 할 수 없지만, 무리라고는 생각되지 않는 일이지요.\n목단: 전초기지엔 동생도 있으니까 동생이랑 우리를 믿고 허락해 준 게 아닐까?\n목단: 로산나의 말마따나, 에닉한테도 우리와의 의리가 생긴 걸 수도 있고!\n로산나: 의리 같은 소리 하네.\n로산나: 뭐, 크게 보면 전초기지는 방주가 아니다~ 라고 생각한 걸 수도 있지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__029",
+      "unit_id": "U020",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_거대_융합_괴수_네오_알테마_자우르스",
+          "name": "거대 융합 괴수 네오 알테마 자우르스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_거대_융합_괴수_네오_알테마_자우르스",
+          "name": "거대 융합 괴수 네오 알테마 자우르스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_시프티",
+          "name": "시프티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["fool_metal_panic_04__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 시프티가 거대 융합 괴수 네오 알테마 자우르스를 계속 풀네임으로 부를 거냐며 그냥 거대 괴수라고 부르자고 제안한다 / 선후·근거: fool_metal_panic_04 L130-L133에서 약칭을 제안한 초기 발화다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_04",
+          "line_start": 130,
+          "line_end": 133,
+          "quote": "시프티: 거대 융합 괴수 네오 알테마 자우르스 계속 풀네임으로 부를 거예요?\n메카미 시프티: ··· ···.\n메카미 시프티: 그럼 줄여서 아르테우ㅅ-\n시프티: 그냥 거대 괴수라고 부르죠."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__030",
+      "unit_id": "U020",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_거대_융합_괴수_네오_알테마_자우르스",
+          "name": "거대 융합 괴수 네오 알테마 자우르스",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_거대_융합_괴수_네오_알테마_자우르스",
+          "name": "거대 융합 괴수 네오 알테마 자우르스",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": ["D1__210__029"],
+      "order_basis": "script",
+      "memo_ids": ["fool_metal_panic_04__rln_004"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 거대 괴수라고 부르자는 시프티의 제안 직후 메카미 시프티가 거대 괴수라는 호칭으로 설명을 이어 가며 약칭 합의가 성립한다 / 선후·근거: 앞 기록 D1__210__029 직후 fool_metal_panic_04 L134-L135에서 약칭이 수용·사용되어 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_04",
+          "line_start": 130,
+          "line_end": 135,
+          "quote": "시프티: 거대 융합 괴수 네오 알테마 자우르스 계속 풀네임으로 부를 거예요?\n메카미 시프티: ··· ···.\n메카미 시프티: 그럼 줄여서 아르테우ㅅ-\n시프티: 그냥 거대 괴수라고 부르죠.\n메카미 시프티: 거대 괴수는 불멸. 언젠가 반드시 부활해요.\n메카미 시프티: 거대 괴수가 쓰러졌을 때, 자신의 힘을 담은 파편을 푸른 별 곳곳에 뿌렸어요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__031",
+      "unit_id": "U021",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카_시프티",
+          "name": "메카 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__086#E2",
+          "name": "시프티 행성",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카미_시프티",
+          "name": "메카미 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "fool_metal_panic_04",
+            "line_start": 83,
+            "line_end": 85,
+            "quote": "메카미 시프티: 메카 시프티님이 탄생 직후, 우주를 향해 지식이 가득 담긴 전파를 쏘아 보냈어요.\n메카미 시프티: 그 전파가 어느 이름 없는 행성에 닿았고, 지식을 받은 생명체들이 빠르게 진화하기 시작했죠.\n메카미 시프티: 그렇게, 시프티 행성이 탄생했습니다."
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["fool_metal_panic_04__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메카미 시프티가 메카 시프티가 탄생 직후 우주로 쏘아 보낸 지식 전파가 푸른 별에서 120광년 떨어진 행성에 닿아 생명체들이 빠르게 진화하며 시프티 행성이 탄생했다고 주장한다 / 선후·근거: 메카 시프티 탄생 직후라는 원문 시점 표현을 anchor로 두며, 뒤 장면 fool_metal_panic_12 L25에서 메카 시프티가 시프티 행성이 거짓말임을 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_04",
+          "line_start": 76,
+          "line_end": 76,
+          "quote": "메카미 시프티: 시프티 행성은 이곳, 푸른 별에서 120광년 떨어진 곳에 있는 행성이에요."
+        },
+        {
+          "scene_id": "fool_metal_panic_04",
+          "line_start": 83,
+          "line_end": 85,
+          "quote": "메카미 시프티: 메카 시프티님이 탄생 직후, 우주를 향해 지식이 가득 담긴 전파를 쏘아 보냈어요.\n메카미 시프티: 그 전파가 어느 이름 없는 행성에 닿았고, 지식을 받은 생명체들이 빠르게 진화하기 시작했죠.\n메카미 시프티: 그렇게, 시프티 행성이 탄생했습니다."
+        }
+      ],
+      "contradicting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_12",
+          "line_start": 25,
+          "line_end": 25,
+          "quote": "메카 시프티: 외계인이니, 푸른 별이니, 시프티 행성이니 하는 것도 모두 거짓말입니다."
+        }
+      ],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__032",
+      "unit_id": "U021",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카_시프티",
+          "name": "메카 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__086#E2",
+          "name": "시프티 행성",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_시프티",
+          "name": "시프티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "fool_metal_panic_04",
+            "line_start": 89,
+            "line_end": 90,
+            "quote": "시프티: 그··· 메카 시프티는 1년 전에 완성되었었는데요.\n시프티: 여기서 120광년 떨어진 곳이라는 게 말이 안 되잖아요."
+          }
+        ]
+      },
+      "progression": "contradicts",
+      "prev_link_ids": ["D1__210__031"],
+      "order_basis": "script",
+      "memo_ids": ["fool_metal_panic_04__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 시프티가 메카 시프티는 1년 전에 완성되었는데 여기서 120광년 떨어진 곳이라는 게 말이 안 된다며 시프티 행성 탄생 주장을 반박한다 / 선후·근거: 앞 기록 D1__210__031 직후 fool_metal_panic_04 L89-L90에서 이어지는 반박이며 1년 전 완성이라는 원문 시점 표현을 anchor로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_04",
+          "line_start": 83,
+          "line_end": 90,
+          "quote": "메카미 시프티: 메카 시프티님이 탄생 직후, 우주를 향해 지식이 가득 담긴 전파를 쏘아 보냈어요.\n메카미 시프티: 그 전파가 어느 이름 없는 행성에 닿았고, 지식을 받은 생명체들이 빠르게 진화하기 시작했죠.\n메카미 시프티: 그렇게, 시프티 행성이 탄생했습니다.\n메카미 시프티: 제가 이런 모습을 하고 있는 건 메카 시프티님의 이상향을 담은 모습이라서예요.\n메카미 시프티: 실제로, 시프티 행성의 모두가 저와 비슷한 모습을 하고 있죠.\n메카미 시프티: 저는 글래머 타입이고, 슬랜더 타입이랑 노멀 타입, 수요는 적지만 빨래판 타입도 있어요.\n시프티: 그··· 메카 시프티는 1년 전에 완성되었었는데요.\n시프티: 여기서 120광년 떨어진 곳이라는 게 말이 안 되잖아요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__033",
+      "unit_id": "U021",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카_시프티",
+          "name": "메카 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__086#E2",
+          "name": "시프티 행성",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카미_시프티",
+          "name": "메카미 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "fool_metal_panic_04",
+            "line_start": 83,
+            "line_end": 85,
+            "quote": "메카미 시프티: 메카 시프티님이 탄생 직후, 우주를 향해 지식이 가득 담긴 전파를 쏘아 보냈어요.\n메카미 시프티: 그 전파가 어느 이름 없는 행성에 닿았고, 지식을 받은 생명체들이 빠르게 진화하기 시작했죠.\n메카미 시프티: 그렇게, 시프티 행성이 탄생했습니다."
+          }
+        ]
+      },
+      "progression": "contradicts",
+      "prev_link_ids": ["D1__210__032"],
+      "order_basis": "script",
+      "memo_ids": ["fool_metal_panic_04__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메카미 시프티가 광속보다 1000배 빠르게 움직인다면 120광년도 40일이 좀 넘는다며 시프티의 반박을 재반박하고 시프티 행성 탄생 주장을 고수한다 / 선후·근거: 앞 기록 D1__210__032의 반박 직후 fool_metal_panic_04 L91-L92에서 이어지는 재반박이며, 뒤 장면 fool_metal_panic_12 L25에서 시프티 행성이 거짓말임이 드러난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_04",
+          "line_start": 83,
+          "line_end": 92,
+          "quote": "메카미 시프티: 메카 시프티님이 탄생 직후, 우주를 향해 지식이 가득 담긴 전파를 쏘아 보냈어요.\n메카미 시프티: 그 전파가 어느 이름 없는 행성에 닿았고, 지식을 받은 생명체들이 빠르게 진화하기 시작했죠.\n메카미 시프티: 그렇게, 시프티 행성이 탄생했습니다.\n메카미 시프티: 제가 이런 모습을 하고 있는 건 메카 시프티님의 이상향을 담은 모습이라서예요.\n메카미 시프티: 실제로, 시프티 행성의 모두가 저와 비슷한 모습을 하고 있죠.\n메카미 시프티: 저는 글래머 타입이고, 슬랜더 타입이랑 노멀 타입, 수요는 적지만 빨래판 타입도 있어요.\n시프티: 그··· 메카 시프티는 1년 전에 완성되었었는데요.\n시프티: 여기서 120광년 떨어진 곳이라는 게 말이 안 되잖아요.\n메카미 시프티: 120 광년은 빛의 속도로 120년이 걸린다는 얘기입니다.\n메카미 시프티: 하지만! 광속보다 1000배 빠르게 움직인다면 40일이 좀 넘죠!"
+        }
+      ],
+      "contradicting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_12",
+          "line_start": 25,
+          "line_end": 25,
+          "quote": "메카 시프티: 외계인이니, 푸른 별이니, 시프티 행성이니 하는 것도 모두 거짓말입니다."
+        }
+      ],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__034",
+      "unit_id": "U021",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카_시프티",
+          "name": "메카 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__086#E2",
+          "name": "시프티 행성",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카미_시프티",
+          "name": "메카미 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["fool_metal_panic_04__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메카미 시프티가 시프티 행성의 모두가 메카 시프티의 이상향을 담은 자신과 비슷한 모습을 하고 있다고 주장한다 / 선후·근거: fool_metal_panic_04 L86-L87의 현재 설정 주장이며, 뒤 장면 fool_metal_panic_12 L25에서 시프티 행성이 거짓말임이 드러난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_04",
+          "line_start": 86,
+          "line_end": 87,
+          "quote": "메카미 시프티: 제가 이런 모습을 하고 있는 건 메카 시프티님의 이상향을 담은 모습이라서예요.\n메카미 시프티: 실제로, 시프티 행성의 모두가 저와 비슷한 모습을 하고 있죠."
+        }
+      ],
+      "contradicting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_12",
+          "line_start": 25,
+          "line_end": 25,
+          "quote": "메카 시프티: 외계인이니, 푸른 별이니, 시프티 행성이니 하는 것도 모두 거짓말입니다."
+        }
+      ],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__035",
+      "unit_id": "U022",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_시프티",
+          "name": "시프티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카미_시프티",
+          "name": "메카미 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카미_시프티",
+          "name": "메카미 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["fool_metal_panic_04__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메카미 시프티가 시프티를 저의 조상이라고 부른다 / 선후·근거: 이 단위에서 처음 확인되는 현재 주장이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_04",
+          "line_start": 69,
+          "line_end": 72,
+          "quote": "메카미 시프티: 헉! 그럼 설마 시프티 님···?\n시프티: 맞는··· 데요.\n메카미 시프티: 이, 이럴 수가···!\n메카미 시프티: 저의 조상! 야만 중의 야만! 하등함의 저~~ 끝자락에 있는! 시프티 님을 만나게 되어 영광이에요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__036",
+      "unit_id": "U022",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카미_시프티",
+          "name": "메카미 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_시프티",
+          "name": "시프티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카미_시프티",
+          "name": "메카미 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["fool_metal_panic_04__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메카미 시프티가 시프티를 야만 중의 야만이자 하등함의 끝자락에 있는 존재라 부르면서도 만나게 되어 영광이며 너무 기쁜 나머지 흥분했다고 말한다 / 선후·근거: 이 단위에서 처음 확인되는 메카미 시프티의 호감 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_04",
+          "line_start": 69,
+          "line_end": 74,
+          "quote": "메카미 시프티: 헉! 그럼 설마 시프티 님···?\n시프티: 맞는··· 데요.\n메카미 시프티: 이, 이럴 수가···!\n메카미 시프티: 저의 조상! 야만 중의 야만! 하등함의 저~~ 끝자락에 있는! 시프티 님을 만나게 되어 영광이에요!\n시프티: 진짜 야만적인게 어떤 건지 보여드릴까요?\n메카미 시프티: 아, 이런. 너무 기쁜 나머지 제가 흥분을. 흠흠."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__037",
+      "unit_id": "U022",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_시프티",
+          "name": "시프티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카미_시프티",
+          "name": "메카미 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_시프티",
+          "name": "시프티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["fool_metal_panic_04__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 야만 중의 야만이라는 메카미 시프티의 말에 시프티가 진짜 야만적인게 어떤 건지 보여드릴까요라며 응수해 위협한다 / 선후·근거: fool_metal_panic_04 L73에서 확인되는 반대 방향 응수다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_04",
+          "line_start": 72,
+          "line_end": 73,
+          "quote": "메카미 시프티: 저의 조상! 야만 중의 야만! 하등함의 저~~ 끝자락에 있는! 시프티 님을 만나게 되어 영광이에요!\n시프티: 진짜 야만적인게 어떤 건지 보여드릴까요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__038",
+      "unit_id": "U023",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_메가_메카_시프티",
+          "name": "메가 메카 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카미_시프티",
+          "name": "메카미 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카미_시프티",
+          "name": "메카미 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["fool_metal_panic_12__rln_010"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메카미 시프티가 메가 메카 시프티가 이모에게 버림받은 아픔이 있어서 흔쾌히 제 편이 되어주었다고 주장한다 / 선후·근거: 발화 이전의 합류 사실을 말하나 성립 시점을 특정할 수 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_12",
+          "line_start": 83,
+          "line_end": 83,
+          "quote": "메카미 시프티: 메가 메카 시프티 역시 이모에게 버림받은 아픔이 있어서, 흔쾌히 제 편이 되어주었죠."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__039",
+      "unit_id": "U023",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_메가_메카_시프티",
+          "name": "메가 메카 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카미_시프티",
+          "name": "메카미 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카미_시프티",
+          "name": "메카미 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["fool_metal_panic_12__rln_010"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메카미 시프티가 자기 편이 되어준 메가 메카 시프티와 자신이 주축이 되어 회사를 차리고 캐릭터 산업을 전개할 계획을 밝힌다 / 선후·근거: fool_metal_panic_12 L87-L89에서 밝힌 현재 공동 사업 계획이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_12",
+          "line_start": 83,
+          "line_end": 89,
+          "quote": "메카미 시프티: 메가 메카 시프티 역시 이모에게 버림받은 아픔이 있어서, 흔쾌히 제 편이 되어주었죠.\n메카미 시프티: 모두 버전 업 된, 업그레이드 버전이죠.\n메카 시프티: 그걸로 뭘 할 생각입니까.\n메카미 시프티: 뻔하잖아요?\n메카미 시프티: 회사를 차릴 거예요.\n메카미 시프티: 메카 시프티 모델들을 일꾼으로 부리고, 메가 메카 시프티와 제가 주축이 되어서.\n메카미 시프티: 캐릭터 산업을 전개할 거예요. 굿즈도 엄청 만들 거예요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__040",
+      "unit_id": "U024",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카_시프티",
+          "name": "메카 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__051#E4",
+          "name": "메카 신전",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메카_시프티",
+          "name": "메카 시프티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["fool_metal_panic_12__rln_006"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메카 시프티가 지금은 메카미 시프티의 요새가 되었을 것이라 추측되는 메카 신전이 자신이 만든 비밀 기지이며 자신을 본따 만든 파수꾼 석상과 신격이 느껴지는 디자인으로 설계되었다고 밝힌다 / 선후·근거: 발화 이전에 비밀 기지를 만든 사실을 말하나 성립 시점을 특정할 수 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_12",
+          "line_start": 40,
+          "line_end": 46,
+          "quote": "메카 시프티: 비밀 기지는 지금, 메카미 시프티의 요새가 되었을 겁니다.\n메카 시프티: 뭘 꾸미고 있는지 모르니, 그쪽으로 향하죠.\n메카 시프티: 메카 신전.\n메카 시프티: 제가 만든 비밀 기지입니다.\n메카 시프티: 피라미드의 경우 기하학적인 미학을 추구하였고, 하늘을 향해 겨눠진 창에서 모티베이션을 따왔습니다.\n메카 시프티: 앞에 파수꾼의 석상이 보이십니까? 단연코 최고의 우수종인 저를 본따 만든 석상입니다.\n메카 시프티: 단순한 비밀 기지가 아니라, 권능을 뿜어내는··· 이른바 신격이 느껴지도록 디자인되었습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__041",
+      "unit_id": "U025",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_조직",
+          "name": "조직",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_길로틴",
+          "name": "길로틴",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_guillotine_004__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 길로틴이 지휘관에게 아직 인간이었던 때의 버릇이 남아 있다며 오랫동안 [조직]에 묶여 있었다고 주장한다 / 선후·근거: 발화 이전의 과거 상태를 말하나 성립 시점을 특정할 수 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_guillotine_004",
+          "line_start": 18,
+          "line_end": 26,
+          "quote": "  [MSG SENDER=\"길로틴\"]\n    아직 [인간]이었던 때의 버릇이 남아있나\n  [MSG_END]\n  [MSG SENDER=\"길로틴\"]\n    뭐, 그것도 어쩔 수 없지\n  [MSG_END]\n  [MSG SENDER=\"길로틴\"]\n    그대는 오랫동안 [조직]에 묶여있었으니\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__042",
+      "unit_id": "U026",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나가",
+          "name": "나가",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_다즐링_펄",
+          "name": "다즐링 펄",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_나가",
+          "name": "나가",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_naga_001__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 나가가 자신이 [다즐링 펄] 스쿼드 소속이라고 소개한다 / 선후·근거: 이 단위에서 처음 확인되는 현재 소속 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_naga_001",
+          "line_start": 18,
+          "line_end": 20,
+          "quote": "  [MSG SENDER=\"나가\"]\n    [다즐링 펄] 스쿼드 소속이구~\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__043",
+      "unit_id": "U027",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네로",
+          "name": "네로",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "고양이 보호소",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네로",
+          "name": "네로",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_nero_001__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네로가 고양이 보호소에서 고양이들을 돌보고 있다고 소개한다 / 선후·근거: 이 단위에서 처음 확인되는 현재 근무·관리 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_nero_001",
+          "line_start": 17,
+          "line_end": 22,
+          "quote": "  [MSG SENDER=\"네로\"]\n    난 고양이 보호소에서 고양이들을 돌보고 있는\n  [MSG_END]\n  [MSG SENDER=\"네로\"]\n    해피주 스쿼드의 네로라고 한다냥\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__044",
+      "unit_id": "U028",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_셜록_홈즈",
+          "name": "셜록 홈즈",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_왓슨",
+          "name": "왓슨",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_novel_001__rln_003"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노벨이 왓슨을 명탐정 홈즈의 조수라고 언급한다 / 선후·근거: 이 단위에서 처음 확인되는 현재 관계 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_novel_001",
+          "line_start": 62,
+          "line_end": 67,
+          "quote": "  [MSG SENDER=\"노벨\"]\n    제가,동경하는,명탐정,홈즈의,조수,\n  [MSG_END]\n  [MSG SENDER=\"노벨\"]\n    왓슨과,100^%,일치하는,것입니다,,,\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__045",
+      "unit_id": "U029",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_셜록_홈즈",
+          "name": "셜록 홈즈",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노벨",
+          "name": "노벨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_novel_001__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 노벨이 명탐정 홈즈를 자신이 동경하는 대상이라고 밝힌다 / 선후·근거: 이 단위에서 처음 확인되는 현재 동경 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_novel_001",
+          "line_start": 59,
+          "line_end": 67,
+          "quote": "  [MSG SENDER=\"노벨\"]\n    선생님이,말한,단점은,\n  [MSG_END]\n  [MSG SENDER=\"노벨\"]\n    제가,동경하는,명탐정,홈즈의,조수,\n  [MSG_END]\n  [MSG SENDER=\"노벨\"]\n    왓슨과,100^%,일치하는,것입니다,,,\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__046",
+      "unit_id": "U030",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노이즈",
+          "name": "노이즈",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노이즈",
+          "name": "노이즈",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_noise_001__rln_001"],
+      "confidence": "가능성",
+      "rationale": "상태: 노이즈가 머스탱을 머스탱 사장님이라 부르며 그에게서 지휘관 이야기를 많이 들었다고 말해 상관·부하 관계임을 간접적으로 드러낸다 / 선후·근거: 이 단위에서 처음 확인되는 현재 호칭·진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_noise_001",
+          "line_start": 98,
+          "line_end": 103,
+          "quote": "  [MSG SENDER=\"노이즈\"]\n    머스탱 사장님한테 얘기 많이 들어서\n  [MSG_END]\n  [MSG SENDER=\"노이즈\"]\n    어떤 사람인지 되게 궁금했거든\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__047",
+      "unit_id": "U031",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_delta_002__rln_001"],
+      "confidence": "가능성",
+      "rationale": "상태: 잉그리드가 잠깐 들른 걸지도 모른다는 선택지 말에 델타가 잉그리드를 사장님이라 부르며 성격이 불 같으셔도 그 남성분의 사적인 연애사에까지 간섭하시진 않을 것이라 말해 상관·부하 관계임을 간접적으로 드러낸다 / 선후·근거: 선택지 한 갈래(blabla_delta_002 L123-L132)에서 처음 확인되는 현재 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_delta_002",
+          "line_start": 123,
+          "line_end": 132,
+          "quote": "      [OPTION TEXT=\"잉그리드가 잠깐 들른 걸지도\"]\n        [MSG SENDER=\"델타\"]\n          잘못 들었습니다?\n        [MSG_END]\n        [MSG SENDER=\"델타\"]\n          아무리 사장님 성격이 불 같으셔도 그 남성분의\n        [MSG_END]\n        [MSG SENDER=\"델타\"]\n          사적인 연애사에까지 간섭하시진 않을 거지 말입니다\n        [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__048",
+      "unit_id": "U033",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도라",
+          "name": "도라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_뉴_웨이브",
+          "name": "뉴 웨이브",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도라",
+          "name": "도라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_dolla_001__rln_002"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도라가 이런저런 사업들을 하고 있으며 대표적인 게 전자기기 회사 [뉴 웨이브]이고 그 외에도 IT 계열의 자회사를 몇 개 굴리고 있다고 밝힌다 / 선후·근거: 이 단위에서 처음 확인되는 현재 운영·관리 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_dolla_001",
+          "line_start": 55,
+          "line_end": 66,
+          "quote": "  [MSG SENDER=\"도라\"]\n    고객님과의 거래 외에도\n  [MSG_END]\n  [MSG SENDER=\"도라\"]\n    난 이런저런 사업들을 하고 있거든\n  [MSG_END]\n  [MSG SENDER=\"도라\"]\n    대표적인 게 전자기기 회사 [뉴 웨이브]고\n  [MSG_END]\n  [MSG SENDER=\"도라\"]\n    그 외에도 IT 계열의 자회사를 몇 개 굴리고 있지\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__210__049",
+      "unit_id": "U035",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네로",
+          "name": "네로",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "훈련소",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레오나",
+          "name": "레오나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": ["blabla_leona_001__rln_005"],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 레오나가 훈련소에서 비스킷은 개 담당이고 네로는 고양이 담당이라고 밝힌다 / 선후·근거: 이 단위에서 처음 확인되는 현재 관할·담당 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_leona_001",
+          "line_start": 62,
+          "line_end": 67,
+          "quote": "  [MSG SENDER=\"레오나\"]\n    훈련소에서 비스킷은 개 담당\n  [MSG_END]\n  [MSG SENDER=\"레오나\"]\n    네로는 고양이 담당\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [
+    {
+      "unit_id": "U008",
+      "item_id": "anniversary_05__rln_003",
+      "reason": "관계 아님",
+      "note": "엑시아가 메이든을 기존 닉네임 [블랙로즈]로 부르는 동일 인물 표기 대응만 드러나고 별칭 유래나 새 호칭 합의는 없다"
+    },
+    {
+      "unit_id": "U019",
+      "item_id": "chocolate_please_05__rln_001",
+      "reason": "일회성 행동",
+      "note": "더 그레이트 레드 불렛 3세는 지휘관의 별칭이 아니라 라피·네온이 만든 초콜릿(chocolate_please_01 L60-L63)이며, 지휘관이 이를 훔쳐 방에 두었다가 발각되어 그날 먹게 되는 단발 사건에 그친다"
+    },
+    {
+      "unit_id": "U032",
+      "item_id": "blabla_delta_007__rln_002",
+      "reason": "관계 아님",
+      "note": "델타가 정의 괴도단 수습으로서의 자기 활동명인 괴도 닌자로 인사하는 동일 인물 표기 대응만 담고 있으며 별칭 유래나 새 호칭 합의는 없다"
+    },
+    {
+      "unit_id": "U034",
+      "item_id": "blabla_dorothy_005__rln_001",
+      "reason": "일회성 행동",
+      "note": "전초기지 수영장에서 차를 마실 때 다른 니케들을 딱히 마주치고 싶지 않으니 하루만 빌려 달라고 한 일시적 이용 희망일 뿐 니케 종족과의 적대나 지속적 관계 상태가 아니다"
+    }
+  ],
+  "merge_suggestions": [
+    {
+      "suggestion_id": "D1__210__M01",
+      "unit_ids": ["U008"],
+      "targets": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메이든",
+          "name": "메이든",
+          "entity_type": "character"
+        },
+        {
+          "ref": "surface",
+          "name": "[블랙로즈]",
+          "entity_type": null
+        }
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "anniversary_05에서 엑시아가 메이든을 [블랙로즈]라 부르고 메이든이 그 호칭에 직접 응답하므로 두 표기는 같은 인물을 가리킨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "anniversary_05",
+          "line_start": 162,
+          "line_end": 165,
+          "quote": "메이든: 잠깐만요, [사이코뮤]님!\n엑시아: 뭡니까. 배신자 [블랙로즈]-\n엑시아: 낚은 것도 모자라 더 할 말이 있나요-\n엑시아: SSSR급 아이템을 미끼 삼아 병원으로 불러내다니-"
+        },
+        {
+          "scene_id": "anniversary_05",
+          "line_start": 177,
+          "line_end": 179,
+          "quote": "엑시아: [블랙로즈]-\n엑시아: 이벤트 퀘스트 완료 보상 템은 뭔가요-\n메이든: 아까 제안한 SSSR급 [그랜드 세이버] 아이템을 진짜로 드릴게요!"
+        }
+      ]
+    },
+    {
+      "suggestion_id": "D1__210__M02",
+      "unit_ids": ["U032"],
+      "targets": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        },
+        {
+          "ref": "surface",
+          "name": "괴도 닌자",
+          "entity_type": null
+        }
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "blabla_delta_007에서 발신자 델타가 자신을 정의 괴도단의 수습으로 들어오게 된 괴도 닌자라고 소개하고 지금은 괴도 닌자로서 블라블라를 하고 있다고 밝혀 동일 인물임이 직접 드러난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_delta_007",
+          "line_start": 6,
+          "line_end": 11,
+          "quote": "  [MSG SENDER=\"델타\"]\n    이번에 정의 괴도단의 수습으로 들어오게 된\n  [MSG_END]\n  [MSG SENDER=\"델타\"]\n    괴도 닌자입니다\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_delta_007",
+          "line_start": 21,
+          "line_end": 26,
+          "quote": "  [MSG SENDER=\"델타\"]\n    괴도 닌자로서 지휘관과 블라블라를 하는 건\n  [MSG_END]\n  [MSG SENDER=\"델타\"]\n    처음이 맞지 말입니다\n  [MSG_END]"
+        }
+      ]
+    }
+  ]
+}

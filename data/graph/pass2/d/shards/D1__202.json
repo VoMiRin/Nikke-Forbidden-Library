@@ -1,0 +1,3033 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "D1__202",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U011",
+      "memo_ids": [
+        "flower_park_00__rln_001"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "공원",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "term",
+        "term_key": "A2__075#E2",
+        "name": "생화 공원",
+        "entity_type": "location"
+      },
+      "confidence": "가능성",
+      "rationale": "flower_park_00에서 플로라와 트리나가 전초기지의 작은 쉼터가 될 공원을 본격적으로 관리·가꾸기 시작했다고 말하고, 같은 이야기의 flower_park_03과 flower_park_06에서 그곳을 전초기지의 생화 공원이라 부른다",
+      "supporting_evidence": [
+        {
+          "scene_id": "flower_park_00",
+          "line_start": 19,
+          "line_end": 20,
+          "quote": "플로라: 공원을 가꾸고 있었답니다.\n플로라: 이제부터 저희가 이곳을 본격적으로 관리하기로 했기 때문이죠."
+        },
+        {
+          "scene_id": "flower_park_03",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "아르카나에게 전초기지를 구경시켜 주다가 생화 공원에 들렀다."
+        },
+        {
+          "scene_id": "flower_park_06",
+          "line_start": 81,
+          "line_end": 81,
+          "quote": "트리나: 여기가 생화 공원에서 가장 편안한 휴식 공간이에요."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "D1__202__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_사쿠라",
+          "name": "사쿠라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "조직원들",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "wings_of_victory_04__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 사쿠라가 부하들인 조직원들을 불러 항쟁을 선포하고 사흘 안에 상대 조직의 우두머리와 간부들을 생포해 오라고 명령하자 조직원들이 사쿠라를 당주님이라 부르며 복종한다 / 선후·근거: wings_of_victory_04 L94-L99에서 사쿠라의 호출·명령과 조직원들의 응답이 직접 수행된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "wings_of_victory_04",
+          "line_start": 94,
+          "line_end": 99,
+          "quote": "사쿠라가 한 손을 들어 부하들을 불렀다.\n조직원들: 부르셨습니까, 당주님!\n사쿠라: ···지금부터 항쟁을 선포합니다.\n사쿠라: 상대 조직의 위치는 여기 있는 이 니케가 제공할 테니.\n사쿠라: 지금부터 사흘 안에 안에 그 우두머리와 간부들을 생포해 오세요.\n조직원들: 존명!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__002",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "강아지들",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_비스킷",
+          "name": "비스킷",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_목단",
+          "name": "목단",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "wings_of_victory_06__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 목단이 강아지들은 비스킷을 지켜야 하는 강아지들이라며 무슨 일이 있어도 의리가 흔들리면 안 된다고 말한다 / 선후·근거: wings_of_victory_06 L135-L138에서 목단이 강아지들에게 직접 당부한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "wings_of_victory_06",
+          "line_start": 135,
+          "line_end": 138,
+          "quote": "목단: 무슨 일이 있어도 의리는 흔들리면 안 되는 거야, 알겠어?\n목단: 너희는 비스킷을 지켜야 하는 강아지들이니까.\n맥스: 멍멍!\n강아지들: 왕왕!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__003",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_비스킷",
+          "name": "비스킷",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "강아지들",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_목단",
+          "name": "목단",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "wings_of_victory_06__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 목단이 비스킷은 강아지들을 지켜야 하는 주인이므로 마찬가지로 의리가 흔들리면 안 된다고 말한다 / 선후·근거: wings_of_victory_06 L135-L139에서 목단이 비스킷에게 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "wings_of_victory_06",
+          "line_start": 135,
+          "line_end": 139,
+          "quote": "목단: 무슨 일이 있어도 의리는 흔들리면 안 되는 거야, 알겠어?\n목단: 너희는 비스킷을 지켜야 하는 강아지들이니까.\n맥스: 멍멍!\n강아지들: 왕왕!\n목단: 비스킷도 마찬가지야! 넌 강아지들을 지켜야 하는 주인이니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__004",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_비스킷",
+          "name": "비스킷",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "강아지들",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_비스킷",
+          "name": "비스킷",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__202__003"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "wings_of_victory_06__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 강아지들을 지켜야 하는 주인이라는 목단의 말에 비스킷이 알겠다며 동의하고 다짐한다 / 선후·근거: 앞 기록 D1__202__003 직후 같은 장면 L140에서 비스킷이 직접 대답한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "wings_of_victory_06",
+          "line_start": 139,
+          "line_end": 140,
+          "quote": "목단: 비스킷도 마찬가지야! 넌 강아지들을 지켜야 하는 주인이니까.\n비스킷: 네! 알겠어요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__005",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레오나",
+          "name": "레오나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_앵커",
+          "name": "앵커",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레오나",
+          "name": "레오나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "wings_of_victory_08__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 레오나가 오늘 불가사리를 산책시키는 모습을 보고 먼저 말을 걸기 전까지 앵커와는 몇 번 이야기해 본 정도의 사이였다고 말한다 / 선후·근거: wings_of_victory_08 L56-L62에서 이전 친분을 회고하나 처음 이야기를 나눈 시점은 특정되지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "wings_of_victory_08",
+          "line_start": 34,
+          "line_end": 35,
+          "quote": "앵커는 불가사리에 묶인 목줄을 잡고 서 있다.\n앵커: 응. 불가사리 산책 시키고 있어."
+        },
+        {
+          "scene_id": "wings_of_victory_08",
+          "line_start": 56,
+          "line_end": 62,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"근데 둘이 원래 친했어?\"]\n  [OPTION_END]\n[CHOICE_END]\n레오나: 몇 번 이야기해 본 정도였는데.\n레오나: 오늘 날씨가 좋아서 산책하러 나왔다가 내가 말을 걸었어.\n레오나: 불가사리를 산책시키는 건 처음 봤거든."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__006",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "체육관",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "fitness_club_00__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 새로 개장한 체육관 홍보에 도움이 된다는 이야기로 방주 1위 퍼스널 트레이너인 루마니가 몸짱 만들기 프로젝트에 함께해 주기로 했다고 소개한다 / 선후·근거: fitness_club_00 L6-L8에서 루피가 직접 전한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fitness_club_00",
+          "line_start": 6,
+          "line_end": 8,
+          "quote": "루피: 특집! 테트라에서 가장 게으른 니케 몸짱 만들기 프로젝트~!☆\n루피: 이번 프로젝트에는 놀랍게도 방주의 1위 퍼스널 트레이너, 루마니가 함께 해주기로 했어.\n루피: 새로 개장한 체육관 홍보에 도움이 된다나 뭐라나?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__007",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__079#E2",
+          "name": "쇼퍼홀릭 채널",
+          "entity_type": "concept"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "fitness_club_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 쇼퍼홀릭 채널의 진행자로서 시청자인 루팡들에게 인사하고 오픈채팅방 투표를 열며 특별 컨텐츠 방송을 진행한다 / 선후·근거: fitness_club_00 L2-L4와 L14-L16에서 루피의 방송 진행과 쇼퍼홀릭 채널 오픈채팅방 운영이 직접 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fitness_club_00",
+          "line_start": 2,
+          "line_end": 4,
+          "quote": "루피: 안녕—! 사랑하는 나의 루팡들☆\n루피: 오늘도 루피의 흥청망청 [쇼퍼홀릭 채널]에 와줘서 고마워.\n루피: 혹시라도 쇼핑을 기대하고 온 루팡들이 있다면 미안하지만, 오늘은 예고한대로 아주아주 특별한 컨텐츠를 준비했어."
+        },
+        {
+          "scene_id": "fitness_club_00",
+          "line_start": 14,
+          "line_end": 16,
+          "quote": "루피: 루팡들☆ 한 명만 골라 주세요!\n루피: 테트라 라인에서 가장 게으른 니케는 누~구?\n[MESSENGER_START TITLE=\"쇼퍼홀릭 채널 오픈채팅방☆\" PARTICIPANTS=\"오예입니다,쿠아앙,루루피루루팡,wjd0684,뇌절금지,지휘관\"]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__008",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴크방",
+          "name": "폴크방",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_테트라_라인",
+          "name": "테트라 라인",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴크방",
+          "name": "폴크방",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "fitness_club_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 어느 회사의 니케냐는 에테르의 물음에 폴크방이 자신이 테트라 라인 니케라고 밝힌다 / 선후·근거: fitness_club_01 L30-L31에서 폴크방이 직접 답한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fitness_club_01",
+          "line_start": 30,
+          "line_end": 31,
+          "quote": "에테르: 너 어디 회사의 니케라고 했었지?\n폴크방: 테트라 라인··· 인데요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__009",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_라이프_토닉",
+          "name": "라이프 토닉",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "fitness_club_08__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 라이프 토닉 대원들을 소집하고 순서를 정해 회원님에게 운동의 매력을 알려주는 활동을 이끈다 / 선후·근거: fitness_club_08 L2-L6과 L23-L24에서 루마니의 소집·진행과 대원들의 호응이 직접 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fitness_club_08",
+          "line_start": 2,
+          "line_end": 6,
+          "quote": "루마니: 라이프 토닉, 다 모였지?\n에피넬: 응, 왔어.\n폴크방: 네, 그런 것 같아요··· 후우 더워라.\n루마니: 갑자기 모이라고 한 이유는 간단해.\n루마니: 회원님에게 우리들이 하는 운동에 대한 매력을 알려드리기 위해서야."
+        },
+        {
+          "scene_id": "fitness_club_08",
+          "line_start": 23,
+          "line_end": 24,
+          "quote": "루마니: 그럼, 에피넬부터 부탁할게.\n에피넬: 응."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__010",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_라이프_토닉",
+          "name": "라이프 토닉",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루마니",
+          "name": "루마니",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "fitness_club_08__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루마니가 라이프 토닉을 우리들·저희 라이프 토닉이라 부르며 자신이 라이프 토닉 소속임을 밝힌다 / 선후·근거: fitness_club_08 L2-L6과 L14-L15에서 루마니가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fitness_club_08",
+          "line_start": 2,
+          "line_end": 6,
+          "quote": "루마니: 라이프 토닉, 다 모였지?\n에피넬: 응, 왔어.\n폴크방: 네, 그런 것 같아요··· 후우 더워라.\n루마니: 갑자기 모이라고 한 이유는 간단해.\n루마니: 회원님에게 우리들이 하는 운동에 대한 매력을 알려드리기 위해서야."
+        },
+        {
+          "scene_id": "fitness_club_08",
+          "line_start": 14,
+          "line_end": 15,
+          "quote": "루마니: 아뇨, 회원님.\n루마니: 이런 상황을 위해 존재하는 것이 저희 라이프 토닉이니까요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__011",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_누아르",
+          "name": "누아르",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_벨벳",
+          "name": "벨벳",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_누아르",
+          "name": "누아르",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "fitness_club_11__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 스쿼트 자세의 문제점을 짚고 시범을 보여주겠다는 벨벳에게 누아르가 감사해한다 / 선후·근거: fitness_club_11 L180-L183에서 누아르가 직접 감사를 표한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fitness_club_11",
+          "line_start": 180,
+          "line_end": 183,
+          "quote": "누아르: 스, 스쿼트 자세요···!\n누아르: 이렇게 앉아 있으면 계속 뒤로 넘어가려 해서···.\n벨벳: 그야 무게중심이 뒤로 쏠려 있으니까. 내가 한 번 보여줄게.\n누아르: 예···! 가, 감사합니다···!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__012",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_벨벳",
+          "name": "벨벳",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_누아르",
+          "name": "누아르",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_누아르",
+          "name": "누아르",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "fitness_club_11__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 누아르가 할 때마다 휘청거린다며 벨벳에게 스쿼트 다음에 런지 자세도 알려줄 수 있는지 지도를 요청한다 / 선후·근거: fitness_club_11 L184-L186에서 누아르가 요청한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fitness_club_11",
+          "line_start": 184,
+          "line_end": 186,
+          "quote": "누아르: 베, 벨벳.\n누아르: 혹시 스쿼트 다음에 런지 자세도 알려주실 수 있을까요···?\n누아르: 할 때마다 휘청거려서···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__013",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_벨벳",
+          "name": "벨벳",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_누아르",
+          "name": "누아르",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__202__012"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "fitness_club_11__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 벨벳이 요청을 받아들여 발 끝을 정면으로 세우라며 누아르의 자세를 교정해 주고 누아르의 트레이너가 된다 / 선후·근거: 앞 기록 D1__202__012의 요청 직후 같은 장면 L187-L189에서 자세 지도와 트레이너 역할 성립이 지문으로 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fitness_club_11",
+          "line_start": 187,
+          "line_end": 189,
+          "quote": "벨벳: 그건 발 위치 때문일 수도 있어. 한 번 보여줘 봐.\n벨벳: 잠깐, 발 끝을 정면으로 세워야지.\n어느 순간 벨벳은 누아르의 트레이너가 되어있었고."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__014",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노이즈",
+          "name": "노이즈",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_페퍼",
+          "name": "페퍼",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노이즈",
+          "name": "노이즈",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "outdoor_swimming_pool_03__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 노이즈가 귀한 시간을 내줘서 고맙다고 감사를 표하고 페퍼가 이에 답한다 / 선후·근거: outdoor_swimming_pool_03 L2-L4에서 호명 없이 말하나 직후 페퍼가 대답해 대상임이 추론된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "outdoor_swimming_pool_03",
+          "line_start": 2,
+          "line_end": 4,
+          "quote": "노이즈: 음···.\n노이즈: 일단 귀한 시간 내줘서 고마워.\n페퍼: 아니에요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__015",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_페퍼",
+          "name": "페퍼",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_노이즈",
+          "name": "노이즈",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_페퍼",
+          "name": "페퍼",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "outdoor_swimming_pool_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 페퍼가 노이즈를 가까이서 볼 수 있어 오히려 영광이라며 호감을 드러낸다 / 선후·근거: outdoor_swimming_pool_03 L4-L6에서 페퍼가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "outdoor_swimming_pool_03",
+          "line_start": 4,
+          "line_end": 6,
+          "quote": "페퍼: 아니에요!\n페퍼: 노이즈를 이렇게 가까이서 볼 수 있다니···.\n페퍼: 오히려 영광인걸요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__016",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "term",
+          "term_key": "A2__119#E3",
+          "name": "잭 로우 어드마이어 이지스 마스트 호",
+          "entity_type": "item"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__048#E3",
+          "name": "마스트 호",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "outdoor_swimming_pool_05__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마스트가 자신의 종이배 이름인 잭 로우 어드마이어 이지스 마스트 호를 말하려다 모건이 길다며 자르라고 하자 마스트 호로 줄여 부른다 / 선후·근거: outdoor_swimming_pool_05 L10-L12에서 원래 긴 이름으로 부르다가 L61-L64에서 모건의 제지로 약칭으로 바꾸어 부른다",
+      "supporting_evidence": [
+        {
+          "scene_id": "outdoor_swimming_pool_05",
+          "line_start": 10,
+          "line_end": 12,
+          "quote": "마스트: 우리 잭 로우 어드마이어 이지스 마스트 호는!\n마스트: 이렇게 뒤처질 녀석이 아니요!!\n아니스: 아무리 생각해도 이름이 너무 길다니까."
+        },
+        {
+          "scene_id": "outdoor_swimming_pool_05",
+          "line_start": 61,
+          "line_end": 64,
+          "quote": "마스트: 크흠, 참고로 내 배의 이름은 잭 로우···.\n모건: 길어! 잘라!\n마스트: ··· ···.\n마스트: 마스트 호요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__017",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_플로라",
+          "name": "플로라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__075#E2",
+          "name": "생화 공원",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_플로라",
+          "name": "플로라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "flower_park_00__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 플로라가 이제부터 자신들이 이곳 공원을 본격적으로 관리하기로 하여 공원을 가꾸고 있었다고 밝힌다 / 선후·근거: flower_park_00 L19-L20에서 현재 관리를 맡아 가꾸는 상태를 직접 말하며, 공원의 정식 명칭은 같은 이야기 다른 장면과 결합해 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "flower_park_00",
+          "line_start": 19,
+          "line_end": 20,
+          "quote": "플로라: 공원을 가꾸고 있었답니다.\n플로라: 이제부터 저희가 이곳을 본격적으로 관리하기로 했기 때문이죠."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__018",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_플로라",
+          "name": "플로라",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__075#E2",
+          "name": "생화 공원",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__202__017"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "flower_park_00__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 플로라가 공원으로 옮겨 온 튤립의 토양 상태를 살피며 공원 가꾸기 작업을 실제로 수행해 공원이 이전보다 활기를 띤다 / 선후·근거: 앞 기록 D1__202__017에 이어 같은 장면 L53-L59와 L70에서 실제 관리 행위가 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "flower_park_00",
+          "line_start": 53,
+          "line_end": 59,
+          "quote": "플로라: 트리나, 이어서 마무리 짓도록 하지요.\n트리나: 네에 좋아요~\n플로라: 후후.\n플로라: 튤립, 새 보금자리로 이사한 기분이 어떠신가요?\n플로라: 음?\n플로라: 토양이 살짝 불편하시다고요?\n플로라: 흠, 알겠어요. 바로 도와드리도록 하죠."
+        },
+        {
+          "scene_id": "flower_park_00",
+          "line_start": 70,
+          "line_end": 70,
+          "quote": "공원은 이전보다 더 활기를 띠고 있다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__019",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아르카나",
+          "name": "아르카나",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "flower_park_03__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 아르카나를 좋은 모델이라 평하며 대표 권한으로 루셰 제품을 주겠다고 조건부로 제안한다 / 선후·근거: flower_park_03 L69-L73에서 루피가 직접 제안한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "flower_park_03",
+          "line_start": 69,
+          "line_end": 73,
+          "quote": "루피: 내가 대표 권한으루 줄게.\n루피: 세계 평화를 위해서라두, 이런 좋은 모델은 루셰를 입어줘야지!\n아르카나: 와아. 진짜요??\n루피: 당연히 진짜지☆\n루피: 그 대신에 말인데, 헤헷···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__020",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아르카나",
+          "name": "아르카나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아르카나",
+          "name": "아르카나",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "flower_park_03__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아르카나가 루피의 제안에 호응해 열심히 입고 다니며 사람들이 물어보면 루셰 제품이라고 말해 주겠다고 다짐한다 / 선후·근거: flower_park_03 L73-L74에서 아르카나가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "flower_park_03",
+          "line_start": 73,
+          "line_end": 74,
+          "quote": "루피: 그 대신에 말인데, 헤헷···.\n아르카나: 엄청 열심히 입고 다니구, 사람들이 물어보면 루셰 거라고 말해줄게요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__021",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아르카나",
+          "name": "아르카나",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__202__019",
+        "D1__202__020"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "flower_park_03__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아르카나가 입고 다니며 루셰 제품이라 알리겠다고 하자 루피가 고마워하며 신상 원피스 레브리 플로랄을 커스텀해서 주기로 해 상호 협찬·홍보 약속이 성립한다 / 선후·근거: 앞 기록 D1__202__019·D1__202__020에 이어 같은 장면 L74-L80에서 상호 수락으로 약속이 맺어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "flower_park_03",
+          "line_start": 74,
+          "line_end": 80,
+          "quote": "아르카나: 엄청 열심히 입고 다니구, 사람들이 물어보면 루셰 거라고 말해줄게요!\n루피: 진짜?? 고마워~!\n루피: 그러면 혹시, 막 제일 원하는 건 있어?\n아르카나: 저, 그그 요번 신상으로 나온 원피스요!\n루피: [레브리 플로랄] 말이지?\n루피: 안그래두 그거, 루피한테는 별루 안 어울려서 어떻게 브랜딩할까 고민중 이었는데 잘 됐다☆\n루피: 나온 거 말구 커스텀해서 줄게. 좀 이따 치수 재러 가자."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__022",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_헬름",
+          "name": "헬름",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "flower_park_03__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헬름이 루피와는 이제 꽤 친해졌고 의외로 이야기도 차분히 들어주는 편이라 루피 한 명은 괜찮다고 호의적으로 평한다 / 선후·근거: flower_park_03 L92-L93에서 헬름이 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "flower_park_03",
+          "line_start": 92,
+          "line_end": 93,
+          "quote": "헬름: ···루피 한 명은 괜찮아.\n헬름: 이제는 꽤 친해졌기도 하고, 의외로 이야기도 차분히 들어주는 편이니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__023",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엘리시온",
+          "name": "엘리시온",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_3대_회사",
+          "name": "3대 회사",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "anis_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아니스가 니케를 유일하게 생산할 수 있는 3대 회사 중 하나로 엘리시온을 꼽는다 / 선후·근거: anis_01 L110-L112에서 아니스가 직접 설명한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "anis_01",
+          "line_start": 110,
+          "line_end": 112,
+          "quote": "아니스: 그게 다 3대 회사가 있기에 가능한 일이야.\n아니스: 지휘관님도 알고 있지? 엘리시온, 미실리스 인더스트리, 테트라 라인.\n아니스: 니케를 유일하게 생산할 수 있는 회사들."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__024",
+      "unit_id": "U015",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_중앙_정부",
+          "name": "중앙 정부",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_3대_회사",
+          "name": "3대 회사",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "anis_01__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아니스가 대기업의 횡포가 있을 수도 있어 중앙 정부가 3대 회사를 밀착마크하며 감시하고 있다고 말한다 / 선후·근거: anis_01 L124-L125에서 아니스가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "anis_01",
+          "line_start": 124,
+          "line_end": 125,
+          "quote": "아니스: 물론 대기업의 횡포라는 게 있을 수도 있기에.\n아니스: 우리 위대하신 중앙 정부께서 3대 회사를 밀착마크하고 계시지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__025",
+      "unit_id": "U016",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_테트라_라인",
+          "name": "테트라 라인",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_3대_회사",
+          "name": "3대 회사",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아니스",
+          "name": "아니스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "anis_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아니스가 니케를 유일하게 생산할 수 있는 3대 회사 중 하나로 테트라 라인을 꼽는다 / 선후·근거: anis_01 L110-L112에서 아니스가 직접 설명한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "anis_01",
+          "line_start": 110,
+          "line_end": 112,
+          "quote": "아니스: 그게 다 3대 회사가 있기에 가능한 일이야.\n아니스: 지휘관님도 알고 있지? 엘리시온, 미실리스 인더스트리, 테트라 라인.\n아니스: 니케를 유일하게 생산할 수 있는 회사들."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__026",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_A.C.P.U.",
+          "name": "A.C.P.U.",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "delta_01",
+            "line_start": 104,
+            "line_end": 104,
+            "quote": "[뉴먼 거리 테러 사건 당시, A.C.P.U.에 협조하여 테러 사건의 범인을 추적, 소재지를 알아냄.]"
+          }
+        ]
+      },
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "delta_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 뉴먼 거리 테러 사건 당시 델타가 A.C.P.U.에 협조하여 테러 사건의 범인을 추적하고 소재지를 알아냈다 / 선후·근거: delta_01 L103-L104의 프로파일 내 별첨 기록에서 사건 당시의 수사 협조가 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "delta_01",
+          "line_start": 103,
+          "line_end": 104,
+          "quote": "여기에 관해서는 프로파일 내 별첨 기록에서 확인할 수 있었다.\n[뉴먼 거리 테러 사건 당시, A.C.P.U.에 협조하여 테러 사건의 범인을 추적, 소재지를 알아냄.]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__027",
+      "unit_id": "U017",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_A.C.P.U.",
+          "name": "A.C.P.U.",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "delta_01",
+            "line_start": 105,
+            "line_end": 106,
+            "quote": "[급습을 위해 잠복하던 중, 델타의 착장과 거동을 수상하게 여긴 범인이 뒷문을 통해 도주.]\n[이에 책임을 물어, 델타를 해당 사건의 지원 팀에서 영구제명함···.]"
+          }
+        ]
+      },
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__202__026"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "delta_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 급습을 위해 잠복하던 중 델타의 착장과 거동을 수상하게 여긴 범인이 뒷문을 통해 도주하자, 이에 책임을 물어 델타가 해당 사건의 지원 팀에서 영구제명되어 해당 사건에서의 협조가 끝난다 / 선후·근거: 앞 기록 D1__202__026의 범인 소재지 파악 뒤에 잠복·도주와 영구제명이 일어났음이 delta_01 L104-L106 기록에 순서대로 적혀 있다",
+      "supporting_evidence": [
+        {
+          "scene_id": "delta_01",
+          "line_start": 103,
+          "line_end": 106,
+          "quote": "여기에 관해서는 프로파일 내 별첨 기록에서 확인할 수 있었다.\n[뉴먼 거리 테러 사건 당시, A.C.P.U.에 협조하여 테러 사건의 범인을 추적, 소재지를 알아냄.]\n[급습을 위해 잠복하던 중, 델타의 착장과 거동을 수상하게 여긴 범인이 뒷문을 통해 도주.]\n[이에 책임을 물어, 델타를 해당 사건의 지원 팀에서 영구제명함···.]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__028",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_용의자",
+          "name": "용의자",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "delta_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 델타가 용의자와는 사적인 악연도 있고 캐내야 할 정보도 많아 다소 터프한 방식으로 취조를 해야 할 것 같다고 말한다 / 선후·근거: delta_02 L63-L64에서 델타가 현재의 악연과 취조 의사를 직접 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "delta_02",
+          "line_start": 63,
+          "line_end": 64,
+          "quote": "델타: ···이놈과는 사적인 악연도 있고. 캐내야 할 정보도 많아서.\n델타: 다소 터프한 방식으로 취조를 해야할 것 같지 말입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__029",
+      "unit_id": "U018",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_용의자",
+          "name": "용의자",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__202__028"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "delta_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 델타가 군용 나이프를 꺼내 3시간 동안 용의자를 취조해 당시 폭탄 테러 진술을 받아낸다 / 선후·근거: 앞 기록 D1__202__028에 이어 같은 장면 L78-L83에서 실제 취조 행위가 수행된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "delta_02",
+          "line_start": 78,
+          "line_end": 83,
+          "quote": "델타: 그럼···.\n델타는 깔끔한 동작으로 군용 나이프를 꺼냈다.\n용의자: ···읍읍! 읍읍읍!!\n델타: 신속 정확하게 처리하겠습니다.\n···3시간 후.\n델타: ···요컨대,  당시 폭탄 테러를 했던 건 네가 맞지만."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__030",
+      "unit_id": "U019",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "어린 아이",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "젊은 여자",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "delta_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 어린 아이가 젊은 여자를 엄마라고 부르며 질문하고 젊은 여자가 아이에게 설명해 주는 자녀와 어머니 관계다 / 선후·근거: delta_02 L17-L19 대화에서 가족 관계가 직접 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "delta_02",
+          "line_start": 17,
+          "line_end": 19,
+          "quote": "어린 아이: 엄마. 저 사람들 뭐해?\n젊은 여자: 음··· 저 언니 오빠들은 말이지.\n젊은 여자: 전쟁을 너~무너무 좋아해서, 하루종일 그런 사진만 찍고 다니는 거란다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__031",
+      "unit_id": "U020",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "거래소 주인",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "젊은 남자",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "delta_03__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 젊은 남자는 거래소 주인을 형님이라 높여 부르고 거래소 주인은 젊은 남자를 동생이라 부르며 함께 외부 손님을 경계하고 거래 수용을 상의해 결정한다 / 선후·근거: delta_03 L75-L78과 L105-L109에서 두 사람이 호흡을 맞춰 응대하는 모습이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "delta_03",
+          "line_start": 75,
+          "line_end": 78,
+          "quote": "젊은 남자: 잠깐만요, 형님. 저 군복, 설마···\n젊은 남자: 중앙 정부의 개 아닙니까?\n거래소 주인: 뭐? 그렇다고 하면 당장 잡아 족쳐야지.\n거래소 주인: 캭 퉤. 바깥 놈들이 여기가 어디라고 기어들어와선···."
+        },
+        {
+          "scene_id": "delta_03",
+          "line_start": 105,
+          "line_end": 109,
+          "quote": "거래소 주인: ···동생아. 아무래도 얘들 좀··· 정상이 아닌 것 같다.\n젊은 남자: ···제 생각도 같습니다. 예.\n젊은 남자: 그냥 거래 받아 줍시다, 형님. 똥이 더러워서 피하지, 무서워서 피하는 건 아니잖아요.\n거래소 주인: 그래, 그래···. 애초에 이 동네에 저런 정신 나간 놈들이 한둘도 아니고.\n거래소 주인: ···그래서. 거 원하는 정보가 뭐요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__032",
+      "unit_id": "U021",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_올란도",
+          "name": "올란도",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_실리아",
+          "name": "실리아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_올란도",
+          "name": "올란도",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "signal_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 시그널이 시청하는 드라마 속에서 올란도가 로잘린에게 자신이 좋아하는 사람은 실리아라고 밝힌다 / 선후·근거: signal_04 L18-L21과 L29에서 드라마 속 올란도의 고백 대사가 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "signal_04",
+          "line_start": 18,
+          "line_end": 21,
+          "quote": "올란도: [···미안. 나 사실 좋아하는 사람이 있어.]\n로잘린: [아··· 역시 그 니케를···!]\n올란도: [아니. 내가 좋아하는 건 실리아야.]\n로잘린: [시, 실리아? 제 친구 실리아요?]"
+        },
+        {
+          "scene_id": "signal_04",
+          "line_start": 29,
+          "line_end": 29,
+          "quote": "시그널: 흐에에··· 드라마 보면서 대리만족하려고 했는데. 전개가 망했어!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__033",
+      "unit_id": "U022",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엘리시온",
+          "name": "엘리시온",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "poli_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리가 자신이 잉그리드 사장이 만든 엘리시온 출신의 니케이며 단기간에 만들어졌다고 밝힌다 / 선후·근거: poli_02 L16-L18에서 현재 자신의 출신 소속을 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "poli_02",
+          "line_start": 16,
+          "line_end": 18,
+          "quote": "폴리: 그리고 공교롭게도 같은 이름을 가진 전.\n폴리: 잉그리드 사장님이 만든 엘리시온 출신의 니케져.\n폴리: 그것도 마치 준비되어 있던 것처럼 단 기간에 만들어진··· 니케."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__034",
+      "unit_id": "U023",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_Mr_0",
+          "name": "Mr. 0",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_중앙정부_감사부",
+          "name": "중앙정부 감사부",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_Mr_0",
+          "name": "Mr. 0",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "miranda_00__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 미란다가 회상한 며칠 전 메신저 대화에서 Mr. 0가 자신이 감사부 팀장이라고 밝힌다 / 선후·근거: miranda_00 L89-L90의 회상 구간 L153-L157과 L179-L184에서 Mr. 0가 직접 말하나 직책 성립 시점은 특정되지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miranda_00",
+          "line_start": 89,
+          "line_end": 90,
+          "quote": "미란다: 저 그게··· 며칠 전의 일입니다.\n며칠 전"
+        },
+        {
+          "scene_id": "miranda_00",
+          "line_start": 153,
+          "line_end": 157,
+          "quote": "  [MSG SENDER=\"Mr. 0\"]\n    감사부 팀장입니다\n  [MSG_END]\n  [MSG SENDER=\"Mr. 0\"]\n    이래도 모릅니까?"
+        },
+        {
+          "scene_id": "miranda_00",
+          "line_start": 179,
+          "line_end": 184,
+          "quote": "  [MSG SENDER=\"미란다\" IS_SENDER=\"true\"]\n    정말 팀장님입니까?\n  [MSG_END]\n  [MSG SENDER=\"Mr. 0\"]\n    그렇습니다\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__035",
+      "unit_id": "U024",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_Ms_0",
+          "name": "Ms. 0",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_TV_특종_비리를_밝혀라!",
+          "name": "TV 특종 비리를 밝혀라!",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_Ms_0",
+          "name": "Ms. 0",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "miranda_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: Ms. 0가 메신저에서 자신을 TV 특종 비리를 밝혀라!의 사회부 팀장이라고 소개한다 / 선후·근거: miranda_01 L161-L163에서 Ms. 0가 직접 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miranda_01",
+          "line_start": 161,
+          "line_end": 163,
+          "quote": "  [MSG SENDER=\"Ms. 0\"]\n    TV 특종 비리를 밝혀라!의 사회부 팀장 Ms. 0라고 합니다\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__036",
+      "unit_id": "U024",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_Ms_0",
+          "name": "Ms. 0",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_TV_특종_비리를_밝혀라!",
+          "name": "TV 특종 비리를 밝혀라!",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__202__035"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "miranda_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: Ms. 0가 미란다가 보낸 영상을 좋은 기삿거리로 접수하고 지금 TV를 틀어보라고 안내한 직후 실제로 TV 특종 비리를 밝혀라! 방송에 해당 영상 음성이 송출된다 / 선후·근거: 앞 기록 D1__202__035에 이어 같은 장면 L167-L178과 L181-L182, L190에서 해당 프로그램 소속 직무 실행이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miranda_01",
+          "line_start": 62,
+          "line_end": 62,
+          "quote": "미란다: 역시 폭탄이란 말입니까!"
+        },
+        {
+          "scene_id": "miranda_01",
+          "line_start": 167,
+          "line_end": 178,
+          "quote": "  [MSG SENDER=\"Ms. 0\"]\n    귀하의 좋은 제보 잘 받았습니다\n  [MSG_END]\n  [MSG SENDER=\"Ms. 0\"]\n    아주 좋은 기삿거리가 될 거 같습니다\n  [MSG_END]\n  [MSG SENDER=\"미란다\" IS_SENDER=\"true\"]\n    저 잘못 보냈는ㄷ\n  [MSG_END]\n  [MSG SENDER=\"Ms. 0\"]\n    미란다 씨 지금 TV를 틀어주시겠습니까?\n  [MSG_END]"
+        },
+        {
+          "scene_id": "miranda_01",
+          "line_start": 181,
+          "line_end": 182,
+          "quote": "미란다가 TV를 틀었다.\nTV 소리: 안녕하십니까. [TV 특종 비리를 밝혀라!]입니다. 오늘은···."
+        },
+        {
+          "scene_id": "miranda_01",
+          "line_start": 190,
+          "line_end": 190,
+          "quote": "TV 소리: [역시 폭탄이란 말입니까!]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__037",
+      "unit_id": "U025",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미란다",
+          "name": "미란다",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "공원",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "miranda_02__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리가 공원이 미란다의 임무지역이므로 공원에 숨겨진 폭탄을 찾을 수 있을 것이라 말한다 / 선후·근거: miranda_02 L64-L66에서 폴리가 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miranda_02",
+          "line_start": 64,
+          "line_end": 66,
+          "quote": "폴리: 폭탄을 부탁해여.\n폴리: 공원에 숨겨져 있다고 하니까 분명히 찾을 수 있을 거예여.\n폴리: 거긴 미란다의 임무지역이니까여!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__038",
+      "unit_id": "U025",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미란다",
+          "name": "미란다",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "공원",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미란다",
+          "name": "미란다",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__202__037"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "miranda_02__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 매일 공원을 순찰하며 미아를 찾았던 것 아니냐는 지휘관의 물음에 미란다가 그렇다고 인정한다 / 선후·근거: 앞 기록 D1__202__037 뒤에 이어지는 같은 장면 L98-L102에서 미란다 본인이 확인한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miranda_02",
+          "line_start": 98,
+          "line_end": 102,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"매일매일 공원을 순찰하며 미아를 찾았던 거 아니었어?\"]\n  [OPTION_END]\n[CHOICE_END]\n미란다: 그건··· 그렇지만···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__039",
+      "unit_id": "U026",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_중앙정부_감사부",
+          "name": "중앙정부 감사부",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_중앙_정부",
+          "name": "중앙 정부",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "miranda_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리가 중앙정부 감사부라는 명칭으로 감사부가 중앙 정부 소속 부서임을 말한다 / 선후·근거: miranda_04 L58-L60에서 폴리가 직접 언급한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "miranda_04",
+          "line_start": 58,
+          "line_end": 60,
+          "quote": "미란다: 전 사실 A.C.P.U. 소속의 경찰관이 아닙니다. 전···!\n폴리: 중앙정부 감사부 소속, 감찰관이라고여?\n미란다: 어, 어떻게 그걸···!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__040",
+      "unit_id": "U027",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미카",
+          "name": "미카",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "mica_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리가 고구마 맛 퍼펙트를 맛있게 먹는 사람은 모두 친구라며 미카와 자신이 이제 친구가 되었다고 선언한다 / 선후·근거: mica_02 L58-L59에서 폴리가 먼저 선언한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mica_02",
+          "line_start": 58,
+          "line_end": 59,
+          "quote": "폴리: 자고로 고구마 맛 퍼펙트를 맛있게 먹는 사람은 모두 친구라고 했어여.\n폴리: 그러니까 미카랑 저는 이제 친구고. 미카는 이제 친구 옆에 있게 된 거예영!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__041",
+      "unit_id": "U027",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미카",
+          "name": "미카",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__202__040"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "mica_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 싫으면 억지로 친구가 될 필요는 없다는 폴리의 말에 미카가 싫은 게 아니라 여태 친구가 벨로타밖에 없어서 신기한 것이라며 웃으며 받아들이고, 말만 걸었을 뿐인데 친구가 되었다고 확인해 두 사람이 친구가 된다 / 선후·근거: 앞 기록 D1__202__040 직후 같은 장면 L60-L64와 L80-L81에서 미카의 수용으로 친구 관계 성립이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "mica_02",
+          "line_start": 60,
+          "line_end": 64,
+          "quote": "미카: 친구···?\n폴리: 앗! 혹시 친구가 되기 싫은데 억지로 될 필요는 없어여!\n미카: 아뇨! 그런 건 아닌데··· 조금 신기해서···.\n미카: 전 여태까지 친구는 벨로타밖에 없어서···.\n미카: 조금 신기해서요. 헤헤."
+        },
+        {
+          "scene_id": "mica_02",
+          "line_start": 80,
+          "line_end": 81,
+          "quote": "미카: 여기는 말만 걸었을 뿐인데 친구가 돼서···.\n미카: 여기 사람들은 다 이렇게 빨리 친구가 되나요?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__042",
+      "unit_id": "U028",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엔터_헤븐",
+          "name": "엔터 헤븐",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_아크_익스프레스",
+          "name": "아크 익스프레스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "brid_02__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 과거 아크 익스프레스에 엔터 헤븐의 테러와 관련해 기록에 남을 만큼 큰 사고가 있었다고 말한다 / 선후·근거: brid_02 L205-L208에서 과거 사고를 언급하나 정확한 발생 시점은 특정되지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_02",
+          "line_start": 205,
+          "line_end": 208,
+          "quote": "브리드: 아크 익스프레스에서 모든 기관사는 열차를 운행하기 전, 컨디션 체크를 받아야 합니다.\n브리드: 저희는 워낙 엔터 헤븐의 테러 위협을 많이 받고.\n브리드: 기록에 남을 만큼 큰 사고도 있었던 지라.\n브리드: 기관사가 테러 상황에서 긴급 대처를 할 수 있는지 확인하는 절차라고 할 수 있습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__043",
+      "unit_id": "U028",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엔터_헤븐",
+          "name": "엔터 헤븐",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_아크_익스프레스",
+          "name": "아크 익스프레스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "brid_02__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 아크 익스프레스는 평소 엔터 헤븐의 테러 위협을 많이 받고 있어 모든 기관사가 열차 운행 전 테러 상황 긴급 대처 컨디션 체크를 받는다고 말한다 / 선후·근거: brid_02 L205-L208에서 현재 지속되는 테러 위협 상태를 직접 설명한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "brid_02",
+          "line_start": 205,
+          "line_end": 208,
+          "quote": "브리드: 아크 익스프레스에서 모든 기관사는 열차를 운행하기 전, 컨디션 체크를 받아야 합니다.\n브리드: 저희는 워낙 엔터 헤븐의 테러 위협을 많이 받고.\n브리드: 기록에 남을 만큼 큰 사고도 있었던 지라.\n브리드: 기관사가 테러 상황에서 긴급 대처를 할 수 있는지 확인하는 절차라고 할 수 있습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__044",
+      "unit_id": "U029",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "인사팀",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "soline_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 인사팀이 직위를 이용해 승객에게 수차례 혼란을 준 사유로 솔린에게 추후 통지 시까지 정직 및 근신을 명령한다 / 선후·근거: soline_00 L124-L129에서 인사팀의 징계 명령 메시지가 실제로 전달된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "soline_00",
+          "line_start": 124,
+          "line_end": 129,
+          "quote": "지잉-\n솔린: 인사팀한테 메시지?\n솔린: !!\n솔린: [직위를 이용해 승객에게 수차례 혼란을 준 점.]\n솔린: [위 사유로 인해···.]\n솔린: [상기인 솔린에 대하여 추후 통지 시까지 정직 및 근신을 명령합니다]?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__045",
+      "unit_id": "U030",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "term",
+          "term_key": "A2__029#E6",
+          "name": "까망이",
+          "entity_type": "item"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__162#E10",
+          "name": "흰둥이",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "soline_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 솔린이 검은색 곰인형 까망이가 자신이 가진 인형 흰둥이와 엄청 친하다고 말한다 / 선후·근거: soline_04 L34와 L46-L47에서 현재 친한 사이라고 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "soline_04",
+          "line_start": 34,
+          "line_end": 34,
+          "quote": "솔린이 검은색 곰인형을 내밀었다."
+        },
+        {
+          "scene_id": "soline_04",
+          "line_start": 46,
+          "line_end": 47,
+          "quote": "솔린: 얘, 얘 이름은··· 까망이야.\n솔린: 내가 가진 흰둥이랑 엄청 친해."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__046",
+      "unit_id": "U030",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "term",
+          "term_key": "A2__029#E6",
+          "name": "까망이",
+          "entity_type": "item"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__162#E10",
+          "name": "흰둥이",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "soline_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 방금 만나지 않았냐는 지휘관의 물음에 솔린이 까망이와 흰둥이는 알던 사이이며 예전에 가게에 있을 때 만났을 것이라고 아마도라는 추측을 덧붙여 말한다 / 선후·근거: soline_04 L48-L53에서 과거 안면을 주장하나 추측이라 성립 시점이 확정되지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "soline_04",
+          "line_start": 48,
+          "line_end": 53,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"방금 만나지 않았어?\"]\n  [OPTION_END]\n[CHOICE_END]\n솔린: 흰둥이랑은 알던 사이야!\n솔린: 예전에 가게 있을 때 만났을 거야··· 아마도."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__047",
+      "unit_id": "U030",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "term",
+          "term_key": "A2__162#E10",
+          "name": "흰둥이",
+          "entity_type": "item"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__029#E6",
+          "name": "까망이",
+          "entity_type": "item"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "soline_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 솔린이 흰둥이는 까망이가 없으면 안 된다고 말한다 / 선후·근거: soline_04 L54에서 솔린이 흰둥이가 까망이를 필요로 한다는 한 방향 진술을 덧붙인다",
+      "supporting_evidence": [
+        {
+          "scene_id": "soline_04",
+          "line_start": 54,
+          "line_end": 54,
+          "quote": "솔린: 으으···! 아무튼! 흰둥이는 까망이 없으면 안 되니까."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__048",
+      "unit_id": "U031",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_인피니티_레일_스쿼드",
+          "name": "인피니티 레일 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_아크_익스프레스",
+          "name": "아크 익스프레스",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "diesel_00__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라피가 AFX 열차 테러 이후 열차를 노리는 엔터 헤븐의 위험성이 높다고 증명되어 인피니티 레일 스쿼드가 생겨나고 아크 익스프레스에 니케들을 배치한 것으로 알고 있다고 말한다 / 선후·근거: diesel_00 L161-L169에서 과거 창설·배치 경위를 설명하나 연표상 시점은 특정되지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "diesel_00",
+          "line_start": 161,
+          "line_end": 169,
+          "quote": "네온: 인피니티 레일 니케들은 저 추모식에 필수 참가인 거죠?\n라피: 그럴 거야. 인피니티 레일 스쿼드가 저 사건으로 생겨났으니까.\n[CHOICE_START]\n  [OPTION TEXT=\"AFX 열차 테러 때문에?\"]\n  [OPTION_END]\n[CHOICE_END]\n라피: 네. 자세한 사정은 모르지만 저 사건 이후.\n라피: 열차를 노리는 엔터 헤븐의 위험성이 높다고 증명되어.\n라피: 아크 익스프레스에 니케들을 배치한 것으로 알고 있습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__049",
+      "unit_id": "U032",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엔터_헤븐",
+          "name": "엔터 헤븐",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__005#E11",
+          "name": "AFX 열차 테러 사건",
+          "entity_type": "event"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "TV 소리",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "diesel_00__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: TV 방송이 500명에 가까운 시민의 목숨을 앗아간 일반인 탑승 열차 폭탄 테러인 AFX 열차 테러가 엔터 헤븐의 위험성을 증명하는 계기가 되었다고 보도한다 / 선후·근거: diesel_00 L155-L158에서 과거 사건을 보도하나 발생 연도는 특정되지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "diesel_00",
+          "line_start": 155,
+          "line_end": 158,
+          "quote": "TV 소리: [···주기를 맞아, 올해에도 AFX 열차 테러의 희생자를 기리는 추모식이 있을 예정입니다.]\nTV 소리: [사건 당시, 500명에 가까운 시민들의 목숨을 앗아간 이 사건은.]\nTV 소리: [군사용 화물이 아닌 일반인이 탑승한 열차에 폭탄 테러를 했다는 점에서 더욱 악질적이라고 할 수 있으며.]\nTV 소리: [엔터 헤븐의 위험성을 증명하는 계기가 되었습니다.]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__050",
+      "unit_id": "U032",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "org_엔터_헤븐",
+          "name": "엔터 헤븐",
+          "entity_type": "organization"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__005#E11",
+          "name": "AFX 열차 테러 사건",
+          "entity_type": "event"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "diesel_00__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라피가 AFX 열차 테러 이후 열차를 노리는 엔터 헤븐의 위험성이 높다고 증명되었다고 말한다 / 선후·근거: diesel_00 L163-L168에서 과거 사건과 엔터 헤븐의 관련성을 설명하나 발생 시점은 특정되지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "diesel_00",
+          "line_start": 163,
+          "line_end": 168,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"AFX 열차 테러 때문에?\"]\n  [OPTION_END]\n[CHOICE_END]\n라피: 네. 자세한 사정은 모르지만 저 사건 이후.\n라피: 열차를 노리는 엔터 헤븐의 위험성이 높다고 증명되어."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__051",
+      "unit_id": "U033",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__005#E11",
+          "name": "AFX 열차 테러 사건",
+          "entity_type": "event"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "diesel_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 디젤은 AFX 테러의 피해자이므로 누구도 디젤에게 추모식 참석을 강요해서는 안 된다고 말한다 / 선후·근거: diesel_01 L70-L75에서 과거 테러 사건 피해 사실에 관해 브리드가 직접 말하나 사건 시점은 특정되지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "diesel_01",
+          "line_start": 70,
+          "line_end": 75,
+          "quote": "브리드: 디젤은 피해자예요.\n브리드: 그 누구도 디젤에게 추모식에 참석하라고 강요할 수 없고.\n브리드: 그래서는 안되는 겁니다!\n디젤: 다른 사람들은 모르잖아요. 제가 어떤 사정을 가졌는지.\n브리드: ··· ···.\n디젤: 제가 AFX 테러의 피해자인 거, 모르잖아요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__052",
+      "unit_id": "U033",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__005#E11",
+          "name": "AFX 열차 테러 사건",
+          "entity_type": "event"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "diesel_01__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 디젤이 자신이 AFX 테러의 피해자임을 다른 사람들은 모른다며 그 사건의 피해자임을 스스로 밝힌다 / 선후·근거: diesel_01 L75와 L88에서 과거 사건 피해 사실을 직접 말하나 발생 시점은 특정되지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "diesel_01",
+          "line_start": 75,
+          "line_end": 75,
+          "quote": "디젤: 제가 AFX 테러의 피해자인 거, 모르잖아요."
+        },
+        {
+          "scene_id": "diesel_01",
+          "line_start": 88,
+          "line_end": 88,
+          "quote": "디젤: 그리고 그 사건의 피해자가 저만 있는 건 아니잖아요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__053",
+      "unit_id": "U034",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__005#E11",
+          "name": "AFX 열차 테러 사건",
+          "entity_type": "event"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "diesel_01__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 디젤이 AFX 테러 사건의 피해자가 자신만 있는 게 아니라며 브리드도 피해자에 포함해 말한다 / 선후·근거: diesel_01 L75와 L88-L90에서 디젤이 지금 그렇게 규정한다. 과거인 것은 열차 운행 사건이고 피해자라는 평가는 장면 현재의 말이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "diesel_01",
+          "line_start": 75,
+          "line_end": 75,
+          "quote": "디젤: 제가 AFX 테러의 피해자인 거, 모르잖아요."
+        },
+        {
+          "scene_id": "diesel_01",
+          "line_start": 88,
+          "line_end": 90,
+          "quote": "디젤: 그리고 그 사건의 피해자가 저만 있는 건 아니잖아요.\n디젤: 브리드도 그렇고 솔린도 괜찮은데.\n디젤: 저만 이러는 건 이상한 거예요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__054",
+      "unit_id": "U034",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__005#E11",
+          "name": "AFX 열차 테러 사건",
+          "entity_type": "event"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "D1__202__053"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "diesel_01__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드가 그때 AFX를 운행한 것이 자신이라며 스스로는 피해자가 아니라 가해자에 가깝다고 반박한다 / 선후·근거: 앞 기록 D1__202__053의 피해자 규정(L88-L89) 바로 뒤 L91-L93에서 부정한다. 과거인 것은 AFX 운행이고 이 반박은 장면 현재의 말이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "diesel_01",
+          "line_start": 91,
+          "line_end": 93,
+          "quote": "브리드: 전 피해자 아닙니다. 가해자에 가깝죠.\n디젤: 브리드!\n브리드: 아시지 않습니까. 그때 AFX를 운행한 게 저라는 거."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "D1__202__055",
+      "unit_id": "U035",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_솔린",
+          "name": "솔린",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__005#E11",
+          "name": "AFX 열차 테러 사건",
+          "entity_type": "event"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "diesel_01__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 디젤이 AFX 테러 사건의 피해자가 자신만 있는 게 아니라며 브리드와 함께 솔린도 피해자로 언급한다 / 선후·근거: diesel_01 L75와 L88-L90에서 과거 사건 피해자로 솔린을 말하나 발생 시점은 특정되지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "diesel_01",
+          "line_start": 75,
+          "line_end": 75,
+          "quote": "디젤: 제가 AFX 테러의 피해자인 거, 모르잖아요."
+        },
+        {
+          "scene_id": "diesel_01",
+          "line_start": 88,
+          "line_end": 90,
+          "quote": "디젤: 그리고 그 사건의 피해자가 저만 있는 건 아니잖아요.\n디젤: 브리드도 그렇고 솔린도 괜찮은데.\n디젤: 저만 이러는 건 이상한 거예요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [],
+  "merge_suggestions": [
+    {
+      "suggestion_id": "D1__202__M01",
+      "unit_ids": [
+        "U010"
+      ],
+      "targets": [
+        {
+          "ref": "term",
+          "term_key": "A2__048#E3",
+          "name": "마스트 호",
+          "entity_type": "item"
+        },
+        {
+          "ref": "term",
+          "term_key": "A2__119#E3",
+          "name": "잭 로우 어드마이어 이지스 마스트 호",
+          "entity_type": "item"
+        }
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "마스트가 자신의 종이배를 원래 '잭 로우 어드마이어 이지스 마스트 호'라 부르다가 모건이 이름이 길다며 자르라고 하자 같은 종이배를 '마스트 호'로 줄여 부른다",
+      "supporting_evidence": [
+        {
+          "scene_id": "outdoor_swimming_pool_05",
+          "line_start": 10,
+          "line_end": 12,
+          "quote": "마스트: 우리 잭 로우 어드마이어 이지스 마스트 호는!\n마스트: 이렇게 뒤처질 녀석이 아니요!!\n아니스: 아무리 생각해도 이름이 너무 길다니까."
+        },
+        {
+          "scene_id": "outdoor_swimming_pool_05",
+          "line_start": 61,
+          "line_end": 64,
+          "quote": "마스트: 크흠, 참고로 내 배의 이름은 잭 로우···.\n모건: 길어! 잘라!\n마스트: ··· ···.\n마스트: 마스트 호요."
+        }
+      ]
+    }
+  ]
+}
