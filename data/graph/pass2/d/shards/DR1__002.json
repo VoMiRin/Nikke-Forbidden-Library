@@ -1,0 +1,2670 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "DR1__002",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U002",
+      "memo_ids": [
+        "main_16_02__rln_002"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "entity",
+        "entity_id": "squad_카운터스",
+        "name": "카운터스",
+        "entity_type": "squad"
+      },
+      "to": {
+        "ref": "term",
+        "term_key": "A2__011#E2",
+        "name": "니케",
+        "entity_type": "faction_or_species"
+      },
+      "confidence": "유력한 해석",
+      "rationale": "지휘관이 아니스에게 '적어도 너희가 인간다운 대우를 받도록 노력할 순 있겠지'라고 말하자, 아니스가 곧바로 '중앙 정부에서 [니케 인권 운동가]를 어떤 눈으로 보는진 알지?', '적어도 방주에선, 니케에게 인권이 있다고 생각하는 사고 방식 자체가 불법이야'라고 받아 '너희'가 카운터스 단독이 아니라 니케 전반을 가리킴이 드러난다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_16_02",
+          "line_start": 23,
+          "line_end": 31,
+          "quote": "아니스: 응? 무슨 소리야 그거···.\n아니스: 지휘관 님한테 시간을 되감을 능력이라도 있으면 몰라.\n[CHOICE_START]\n  [OPTION TEXT=\"그럴 능력은 없지만, 적어도 너희가 인간다운 대우를 받도록 노력할 순 있겠지.\"]\n  [OPTION_END]\n[CHOICE_END]\n아니스: ··· ···잠깐, 잠깐. 지휘관 님.\n아니스: 그 이상 엉뚱한 생각은 하지 말자.\n아니스: 중앙 정부에서 [니케 인권 운동가]를 어떤 눈으로 보는진 알지?"
+        },
+        {
+          "scene_id": "main_16_02",
+          "line_start": 38,
+          "line_end": 39,
+          "quote": "아니스: ···잘 알면서 왜 그래?\n아니스: 적어도 방주에선, 니케에게 인권이 있다고 생각하는 사고 방식 자체가 불법이야."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "DR1__002__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_실버건_스쿼드",
+          "name": "실버건 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "maria-n_26__rln_007",
+        "main_00_03__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 마리안이 라피에게 자신이 실버건 스쿼드 소속 기관총 사수라고 밝힌다 / 선후·근거: maria-n_26(연표 95)과 main_00_03(연표 110)의 합류 대화에서 같은 소속 진술이 확인되어 한 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "maria-n_26",
+          "line_start": 176,
+          "line_end": 177,
+          "quote": "라피: 마리안이라 했나? 소속과 병과는?\n마리안: 실버건 스쿼드 소속이에요. 병과는 기관총 사수입니다."
+        },
+        {
+          "scene_id": "main_00_03",
+          "line_start": 49,
+          "line_end": 50,
+          "quote": "라피: 마리안이라 했나? 소속과 병과는?\n마리안: 실버건 스쿼드 소속이에요. 병과는 기관총 사수입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__002",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_실버건_스쿼드",
+          "name": "실버건 스쿼드",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_마리안",
+          "name": "마리안",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_07_06__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 바이저가 갈라진 모더니아(???)가 자신을 퀸을 모시는 모더니아라고 밝힌 뒤 '마리안'이 익숙한 울림이라며 되뇌다 검은 에너지가 일렁이는 가운데 이전 신분인 실버건 스쿼드의 마리안이라고 소개한다 / 선후·근거: main_07_06 현재 시점에는 퀸을 모시는 모더니아 상태이나 장면 이전 마리안으로서의 실버건 스쿼드 소속 자기소개가 드러난 발화이며, 소속 성립 시점은 원문에 특정되지 않아 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_07_06",
+          "line_start": 8,
+          "line_end": 12,
+          "quote": "모더니아: 프로텍터가···.\n모더니아의 바이저가 갈라졌다.\n툭. 하고 떨어진 바이저 아래에 보인 얼굴은.\n묘하게도, 어디선가 본 것 같은 얼굴이었다.\n???: 이런··· 역시 니힐리스타도 함께 오는 편이 좋았을까요?"
+        },
+        {
+          "scene_id": "main_07_06",
+          "line_start": 32,
+          "line_end": 44,
+          "quote": "???: 저를 보고 하는 말씀이신가요?\n???: 죄송합니다만 착각하신 것 같네요. 저는 모더니아. 퀸을 모시는···.\n???: ··· ···.\n???: ···마리안?\n???: 마리안.\n???: 묘하네요. 어쩐지 굉장히 익숙한 울림이에요.\n???: 마리안. 마리안. 마리안.\n???: 마리안마리안마리안마리안마리안마리안.\n쿠구구구···.\n주위가 진동하기 시작했다.\n그와 동시에 모더니아의 몸에서 검은 에너지가 일렁거렸다.\n???: 실버건··· 스쿼드의···. 마리안이라고··· 합니다.\n???: 잘··· 부탁··· 드립니다···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__003",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "maria-n_26__rln_006",
+        "main_00_03__rln_001",
+        "main_17_14__rln_004",
+        "good_world_00__rln_001",
+        "anis_star_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라피가 지휘관 인식 코드에 액세스해 스쿼드 04-F(카운터스)의 지휘권을 지휘관에게 넘기고 대원들이 명령을 따름으로써 지휘관의 카운터스 지휘 관계가 성립·유지된다 / 선후·근거: maria-n_26(연표 95)과 main_00_03(연표 110)에서 지휘권 변경과 교전 명령 수행으로 성립하고, main_17_14(연표 400)에서 지휘권 변경 재현 및 귀환 명령 수행으로 재확인되며, good_world_00(연표 900) 지문에서도 카운터스 스쿼드와 그들의 지휘관으로 확인된다. anis_star_01은 막 카운터스의 지휘관이 됐을 때 아니스가 방주를 알려주며 둘이 돌아다녔던 일을 되짚는 회고 메모라 성립 기록에 함께 넣는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "maria-n_26",
+          "line_start": 162,
+          "line_end": 169,
+          "quote": "라피: 잠시만 실례하겠습니다.\n라피: 지휘관 인식 코드, 액세스.\n라피: ··· ···.\n라피: 스쿼드 04-F의 지휘권 변경 완료.\n아니스: 라피! 너 누군지도 모르는 인간한테 그렇게 함부로···!\n라피: 긴급사태야. 우리 앞엔 랩쳐가 있고.\n아니스: 그건··· 그렇지만···!\n라피: 현 시간부로 당신은 우리의 명령권자가 됩니다."
+        },
+        {
+          "scene_id": "maria-n_26",
+          "line_start": 184,
+          "line_end": 190,
+          "quote": "라피: 명령을 기다리고 있습니다.\n[CHOICE_START]\n  [OPTION TEXT=\"전방의 랩쳐와 교전, 섬멸하자.\"]\n  [OPTION_END]\n[CHOICE_END]\n라피: 라져.\n아니스: 좋아. 해보자고!"
+        },
+        {
+          "scene_id": "main_00_03",
+          "line_start": 36,
+          "line_end": 42,
+          "quote": "라피: 지휘관 인식 코드, 액세스.\n라피: ··· ···.\n라피: 스쿼드 04-F의 지휘권 변경 완료.\n아니스: 라피! 너 누군지도 모르는 인간한테 그렇게 함부로···!\n라피: 긴급사태야. 우리 앞엔 랩쳐가 있고.\n아니스: 그건··· 그렇지만···!\n라피: 현 시간부로 당신은 우리의 명령권자가 됩니다."
+        },
+        {
+          "scene_id": "main_00_03",
+          "line_start": 55,
+          "line_end": 61,
+          "quote": "라피: 명령을 기다리고 있습니다.\n[CHOICE_START]\n  [OPTION TEXT=\"전방의 랩쳐와 교전, 섬멸하자.\"]\n  [OPTION_END]\n[CHOICE_END]\n라피: 라져.\n아니스: 좋아. 해보자고!"
+        },
+        {
+          "scene_id": "main_17_14",
+          "line_start": 112,
+          "line_end": 115,
+          "quote": "라피: [지휘권]을 넘겨드린다고.\n라피: 그때부터 함께할 각오는 되어있었습니다.\n라피: 지휘관 인식 코드, 액세스.\n라피: 스쿼드 04-F의 지휘권 변경 완료."
+        },
+        {
+          "scene_id": "main_17_14",
+          "line_start": 124,
+          "line_end": 136,
+          "quote": "라피: 명령을 내려주십시오.\n라피: 어디든 함께하겠습니다.\n[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"방주로 돌아가자.\"]\n  [OPTION_END]\n[CHOICE_END]\n라피: 예.\n아니스: 오케이!\n네온: 네!"
+        },
+        {
+          "scene_id": "good_world_00",
+          "line_start": 12,
+          "line_end": 13,
+          "quote": "TV 화면에 [카운터스 스쿼드]와 그들의 지휘관,\n지휘관의 이름과 얼굴이 비쳤다."
+        },
+        {
+          "scene_id": "anis_star_01",
+          "line_start": 24,
+          "line_end": 31,
+          "quote": "아니스: ···지휘관님, 혹시 기억나?\n아니스: 예전에 내가 방주 소개해준다고 지휘관님 데리고 돌아다녔던 거.\n아니스: 저걸 보면서 나한테 방주에 비는 내리냐, 눈은 내리냐 엄청 물어봤었잖아.\n[CHOICE_START]\n  [OPTION TEXT=\"내가 막 카운터스의 지휘관이 됐을 때 말이지?\"]\n  [OPTION_END]\n[CHOICE_END]\n아니스: 응. 정확히는 내가 지휘관님한테 방주 알려준다고 둘이 돌아다녔을 때."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__004",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "maria-n_26__rln_013"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에닉이 7호(지휘관)의 행방을 정리하며 니케 마리아 타입 처분 후 스쿼드 04-F의 지휘관으로 임명되었음을 진술한다 / 선후·근거: maria-n_26 후반 에닉의 상황 정리 대사에서 처분 뒤 임명된 일을 전하나, 정식 임명이 이뤄진 별도 장면은 특정되지 않고 성립 기록 DR1__002__003의 연표 범위(95~900)와 겹쳐 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "maria-n_26",
+          "line_start": 476,
+          "line_end": 482,
+          "quote": "에닉: 니케 마리아 타입의 행방 확인 중.\n에닉: 침식 후 처분을 확인.\n에닉: 니케 마리아 타입의 NIMPH 데이터가 남아있지 않으므로 재생산 불가.\n에닉: 퀸 인자 발현은 확인되지 않음.\n에닉: 7호의 행방 확인 중.\n에닉: 니케 마리아 타입 처분 후 스쿼드 04-F의 지휘관으로 임명.\n에닉: 별도의 특이 사항은 관찰되지 않음."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__005",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_네온",
+          "name": "네온",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_41_12__rln_008"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 네온이 지엔에게 자신의 스승님(지휘관)을 특수별동대 지휘관이라고 지칭한다 / 선후·근거: main_41_12(연표 830)의 네온 발언이며, 성립 기록 DR1__002__003의 연표 범위(95~900) 안에 놓여 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_41_12",
+          "line_start": 100,
+          "line_end": 102,
+          "quote": "네온: 엔더슨 부사령관님도요? 잉그리드 사장님도요?\n네온: 특수별동대 지휘관인 스승님도요?\n네온: 찾을 것 같은데요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__006",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_46_15__rln_004",
+        "main_46_15__rln_005",
+        "b-side_idol_04__rln_001",
+        "blabla_arkrangerblack_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 스스로 카운터스·특수별동대의 지휘관임을 밝히거나 상대의 확인에 맞다고 인정한다 / 선후·근거: main_46_15(연표 920)에서 카운터스·특수별동대의 지휘관으로서 도로시의 신변을 보증하고, b-side_idol_04에서 점원이 특수별동대 지휘관이라 알아보자 맞다고 답하며, blabla_arkrangerblack_001에서 아크레인저 블랙의 카운터스 지휘관이냐는 물음에 맞아라고 답한다. 연표 없는 장면이 함께 묶여 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_46_15",
+          "line_start": 95,
+          "line_end": 98,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"카운터스, 특수별동대의 지휘관인 제가 보증합니다.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "b-side_idol_04",
+          "line_start": 21,
+          "line_end": 30,
+          "quote": "점원: 역시 맞군요!\n점원: 특수별동대 지휘관!\n[CHOICE_START]\n  [OPTION TEXT=\"에.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"아···! 네, 맞습니다.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "blabla_arkrangerblack_001",
+          "line_start": 3,
+          "line_end": 8,
+          "quote": "  [MSG SENDER=\"아크레인저 블랙\"]\n    카운터스 지휘관인가\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    맞아\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__007",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엔더슨",
+          "name": "엔더슨",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "DR1__002__003"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "main_46_18__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 엔더슨이 지휘관을 특수별동대의 지휘관이라고 부르며 의견을 묻는다 / 선후·근거: 공식 연표 920(main_46_18)으로 앞선 DR1__002__003(연표 95~900, 포함된 연표 없는 메모는 앞 성립의 회고뿐임) 이후에도 같은 지휘 관계가 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_46_18",
+          "line_start": 34,
+          "line_end": 36,
+          "quote": "버닝엄: 지휘관. 자, 자네 생각을 듣고 싶군.\n엔더슨: 음. 자네라면 뭔가 적절한 방법이 있을 거라 생각되네만.\n엔더슨: 뭐니 뭐니 해도 특수별동대의 지휘관 아닌가."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__008",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_버닝엄",
+          "name": "버닝엄",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "DR1__002__007"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "chapter_49_05__rln_009"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 버닝엄이 에닉에게 엔더슨과 카운터스의 지휘관을 믿는다고 말하며 지휘관을 카운터스의 지휘관으로 지칭한다 / 선후·근거: 공식 연표 960(chapter_49_05)으로 앞선 DR1__002__007(연표 920) 이후에도 같은 지휘 관계가 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "chapter_49_05",
+          "line_start": 158,
+          "line_end": 160,
+          "quote": "버닝엄: 엔드리스와 이터니티는 철거를 계속해줘.\n버닝엄: 엔더슨과 카운터스의 지휘관을 믿는다.\n에닉: 알겠습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__009",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "skyontherock_13__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 잉그리드가 비행 훈련에 카운터스의 지휘관이 함께했으니 문제가 없다며 지휘관을 카운터스의 지휘관이라고 부른다 / 선후·근거: 연표 번호가 없는 이벤트 장면(skyontherock_13)이라 다른 기록과 순서를 잇지 않고 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "skyontherock_13",
+          "line_start": 82,
+          "line_end": 85,
+          "quote": "잉그리드: 현재 일시적으로 방주에서의 비행 금지 명령이 내려져 있긴 하다만,\n잉그리드: 훈련과 정찰을 위한 비행은 예외지.\n스카이: !!\n잉그리드: 게다가 카운터스의 지휘관이 함께했으니, 훈련을 진행하는 데 전혀 문제가 없는 상태다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__010",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도라",
+          "name": "도라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "dolla_01__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도라가 지휘관이 지휘관직을 내려놓으면 카운터스 소속의 니케들에게 안타까운 일이라고 말하며 그가 카운터스의 지휘관직을 맡고 있음을 언급한다 / 선후·근거: 연표 번호가 없는 개인 에피소드(dolla_01)라 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "dolla_01",
+          "line_start": 142,
+          "line_end": 144,
+          "quote": "도라: 그래서, 이걸로 뭘 할 건데? 지휘관직을 내려놓고, 어디서 자유로운 삶이라도 시작해볼 셈?\n도라: ···뭐, 그런 것도 나쁘진 않겠지.\n도라: [카운터스] 소속의 니케들에겐 안타까운 일이지만."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__011",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "isabel_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 카운터스에 대한 공격을 멈추라고 한 이유를 묻는 이사벨에게 자신이 그들의 지휘관이라고 밝힌다 / 선후·근거: isabel_03 L106 선택지의 첫째 갈래에서만 나오는 대사라 branch·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "isabel_03",
+          "line_start": 99,
+          "line_end": 108,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"카운터스에 대한 공격을 멈춰.\"]\n  [OPTION_END]\n[CHOICE_END]\n이사벨: ···왜요?\n이사벨: 설마 당신을 제대로 지켜내지도 못한 저 니케들에게,\n이사벨: 특별한 감정이라도 품고 계셨던 건가요?\n[CHOICE_START]\n  [OPTION TEXT=\"나는 그들의 지휘관이야.\"]\n  [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__012",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_신",
+          "name": "신",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sin_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 신이 지휘관을 교관이라 부르며 교관네 스쿼드가 카운터스였는지 묻고 거기 니케들의 성격을 물으며 지휘관 휘하 스쿼드로 지목한다 / 선후·근거: 연표 번호가 없는 개인 에피소드(sin_04)이며 이어지는 장면에서 라피·아니스·네온과 지휘관의 기지로 이동하나 다른 기록과 순서를 정할 근거가 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sin_04",
+          "line_start": 150,
+          "line_end": 157,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"갱생이야, 무기한 독방이야?\"]\n  [OPTION_END]\n[CHOICE_END]\n신: ··· ···.\n신: 그※□□런데 교관네 스쿼※□드 있잖아~\n신: 카운▣□터▣스였나? □※※거기 니케들 어※때?\n신: □□성격이▣※라□던지 괜찮아?"
+        },
+        {
+          "scene_id": "sin_04",
+          "line_start": 159,
+          "line_end": 169,
+          "quote": "네온: ··· ···.\n라피: ··· ···.\n아니스: ··· ···.\n신: ··· ···.\n아니스: 지금 내가 잘못 보고 있는 거 아니지?\n아니스: 갱생관 3대 흉악범 중 한 명이 우리 기지에 와서.\n아니스: 같은 숙소에서 냉장고도 나눠 쓰고, 잠도 같이 잘 거라고?\n[CHOICE_START]\n  [OPTION TEXT=\"그래.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__013",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "phantom_00__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 지휘관이 카운터스 스쿼드를 지휘하는 존재라고 말한다 / 선후·근거: 연표 번호가 없는 개인 에피소드(phantom_00)라 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "phantom_00",
+          "line_start": 84,
+          "line_end": 90,
+          "quote": "팬텀: 그대가 말 한 라피라는 자는, 카운터 스쿼드 소속이오.\n팬텀: 그리고 그대가 바로, 그들을 지휘하는 존재로군.\n[CHOICE_START]\n  [OPTION TEXT=\"···카운터스.\"]\n  [OPTION_END]\n[CHOICE_END]\n팬텀: 카운터스! 스쿼드 소속이오."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__014",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "여자 기자",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "drake_greatvillain_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 여자 기자가 드레이크를 인터뷰하며 지휘관을 카운터스의 지휘관님이라고 부른다 / 선후·근거: 연표 번호가 없는 개인 에피소드(drake_greatvillain_03)라 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "drake_greatvillain_03",
+          "line_start": 104,
+          "line_end": 106,
+          "quote": "여자 기자: 그럼 카운터스의 지휘관님과 함께 행동하고 있으신 이유도 있을까요!\n드레이크: 아, 그건 같은 연합 동료라서···.\n여자 기자: 카운터스의 지휘관님까지 설득해서 모금에 동참하게 된 거군요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__015",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "남자 교수",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "drake_greatvillain_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: TV 뉴스 인터뷰에서 남자 교수가 지난 주말 자선 행사에 드레이크가 카운터스의 지휘관과 함께했던 점을 언급한다 / 선후·근거: drake_greatvillain_04에서 시청 중인 TV 방송 속 전문가 발언으로 녹화 시점이 원문에 특정되지 않아 past_before_scene·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "drake_greatvillain_04",
+          "line_start": 2,
+          "line_end": 3,
+          "quote": "아나운서: 다음은 지난 주말, 시민들을 웃음 짓게 했던 소식입니다.\n아나운서: 얼마 전, 메티스의 드레이크가 직접 자선 행사를 개최했다고 하는데요."
+        },
+        {
+          "scene_id": "drake_greatvillain_04",
+          "line_start": 16,
+          "line_end": 18,
+          "quote": "남자 기자: 이번 모금 행사는 좋은 의도와 별개로, 상당히 고도의 전략이 동반된 행사였다는 전문가 의견이 많습니다.\n남자 교수: 본인의 인지도를 활용한 것도 있지만, 카운터스의 지휘관과 함께 했다는 점도 꽤 크게 작용했다고 봅니다.\n남자 교수: 아무래도 큰 영향력을 지닌 인물 둘이 함께 한다고 했을 때의 주목도, 이걸 무시하긴 어려우니까요."
+        },
+        {
+          "scene_id": "drake_greatvillain_04",
+          "line_start": 30,
+          "line_end": 31,
+          "quote": "삐익-\nTV를 껐다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__016",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_세실",
+          "name": "세실",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "hongryeon_goddeath_00__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 세실이 방주와 교섭해 카운터스의 지휘관을 통해 니케 바디 제작 기술을 입수했다며 지휘관을 카운터스의 지휘관이라고 칭한다 / 선후·근거: 연표 번호가 없는 개인 에피소드(hongryeon_goddeath_00)라 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "hongryeon_goddeath_00",
+          "line_start": 47,
+          "line_end": 49,
+          "quote": "홍련: 에덴에 니케 바디를 제작할 수 있는 기술은 없던 걸로 기억하네만.\n세실: 네, 없었어요. 하지만 카운터스의 지휘관을 통해 입수했죠.\n세실: 방주와 교섭해서요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__017",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_counters_003__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라피가 지휘관에게 카운터스의 블라블라 채팅방을 안내하며 우선순위가 낮은 명령은 이곳을 통해 내려도 된다고 말한다 / 선후·근거: 연표 번호가 없는 메신저 대화(blabla_counters_003)라 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_counters_003",
+          "line_start": 24,
+          "line_end": 29,
+          "quote": "  [MSG SENDER=\"라피\"]\n    카운터스의 블라블라 채팅방입니다.\n  [MSG_END]\n  [MSG SENDER=\"라피\"]\n    우선순위가 낮은 명령은 이곳을 통해 해주셔도 됩니다.\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__018",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_01_09__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 잉그리드가 훈련에 앞서 스쿼드 명을 말하라고 요구하자 지휘관이 카운터스라고 명명하고 잉그리드가 이를 확인해 스쿼드 명이 정해진다 / 선후·근거: main_01_09(연표 120)에서 작명과 확인이 수행되어 처음 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_01_09",
+          "line_start": 22,
+          "line_end": 29,
+          "quote": "잉그리드: 훈련에 앞서, 제군들의 스쿼드 명을 받겠다.\n잉그리드: 지휘관, 스쿼드 명을 말해라.\n[CHOICE_START]\n  [OPTION TEXT=\"카운터스.\"]\n  [OPTION_END]\n[CHOICE_END]\n잉그리드: 확인했다.\n잉그리드: 그럼 카운터스 제군."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__019",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_07_09__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 엔더슨이 지휘관과 이미 그 휘하인 스쿼드(카운터스)를 함께 특수 별동대로 임명한다고 통보하고 지휘관이 받아들인다. 이 노드는 카운터스와 특수 별동대 표기를 합친 것이라, 이 기록은 지휘관이 처음 스쿼드에 들어간 일이 아니라 지휘관과 휘하 스쿼드가 한 특수 별동대로 지정되어 부사령관 아래로는 명령을 받지 않는 독립 행동권(L22-L25)을 얻은 편제 지위다 / 선후·근거: main_07_09(연표 230)에서 임명 통보와 수락이 이뤄져 특수 별동대로서의 소속이 처음 성립한다. 지휘관이 카운터스를 지휘하던 관계는 DR1__002__003에 따로 있다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_07_09",
+          "line_start": 15,
+          "line_end": 17,
+          "quote": "엔더슨: 해서, 나를 비롯한 중앙 정부 주요 인사들은 결정을 내렸네.\n엔더슨: 자네가 지상의 존재들과 접촉률이 비상하게 높은 것에 기인.\n엔더슨: 자네와 자네 휘하 스쿼드를 특수 별동대로 임명하기로."
+        },
+        {
+          "scene_id": "main_07_09",
+          "line_start": 22,
+          "line_end": 25,
+          "quote": "엔더슨: 간단하게 얘기하자면 스스로 판단하고 움직일 수 있게 되는 걸세.\n엔더슨: 부사령관 아래로는 자네에게 명령을 내릴 수 없지.\n엔더슨: 또한, 부사령관 이상이 명령을 내리더라도 거부할 수 있네. 타당한 이유만 있다면.\n엔더슨: 보고만 적절하게 해준다면 누구도 터치할 수 없는, 말 그대로 특수한 별동대일세."
+        },
+        {
+          "scene_id": "main_07_09",
+          "line_start": 28,
+          "line_end": 39,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"···감사합니다.\"]\n  [OPTION_END]\n[CHOICE_END]\n엔더슨: 대신 주둔지는 전초 기지로 유지되네.\n엔더슨: 발전도가 역대급이라 다른 적임자가 없더군.\n엔더슨: 앞으로 자네는 전초 기지에 머물면서 지상의 존재들에 대해 자유롭게 조사해 주면 되네.\n엔더슨: 방주로의 이동도 자유로워지니, 맘껏 움직여보게.\n[CHOICE_START]\n  [OPTION TEXT=\"예. 알겠습니다.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__020",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프리바티",
+          "name": "프리바티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "DR1__002__019"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "blabla_triangle_003__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 프리바티가 지휘관이 특수 별동대가 되었다고 언급하며 너무 맘대로 행동하지 말라고 경고한다 / 선후·근거: '특수 별동대가 되었다고 해서'라는 원문 표현이 DR1__002__019의 특수 별동대 임명 이후 시점임을 직접 가리킨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_triangle_003",
+          "line_start": 3,
+          "line_end": 14,
+          "quote": "  [MSG SENDER=\"프리바티\"]\n    지휘관\n  [MSG_END]\n  [MSG SENDER=\"프리바티\"]\n    특수 별동대가 되었다고 해서 너무 그렇게 맘대로 행동하면\n  [MSG_END]\n  [MSG SENDER=\"프리바티\"]\n    저희도 어쩔 수 없어진다는 점\n  [MSG_END]\n  [MSG SENDER=\"프리바티\"]\n    명심해 주세요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__021",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "택티컬티택_00__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 택티컬티택(잉그리드)이 방주가 외부로 병력을 뺄 수 없는 상황에서 특수별동대인 지휘관만 추적할 수 있다고 말한다 / 선후·근거: 연표 번호가 없는 서브 퀘스트(택티컬티택_00)라 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "택티컬티택_00",
+          "line_start": 104,
+          "line_end": 109,
+          "quote": "  [MSG SENDER=\"택티컬티택\"]\n    너도 알다시피 지금 방주는 외부로 병력을 뺄 수 없다\n  [MSG_END]\n  [MSG SENDER=\"택티컬티택\"]\n    특수별동대인 너만 추적할 수 있다\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__022",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_시프티",
+          "name": "시프티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "핸섬_커맨더_00__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 시프티가 지휘관을 포함한 특수별동대도 복귀 후 정밀 스캔을 받아야 한다며 지휘관이 특수별동대에 포함되어 있음을 말한다 / 선후·근거: 연표 번호가 없는 서브 퀘스트(핸섬_커맨더_00)라 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "핸섬_커맨더_00",
+          "line_start": 174,
+          "line_end": 176,
+          "quote": "시프티: 지상에서 원인불명으로 사망한 경우 현장 소각이 원칙입니다.\n시프티: 어떤 위험요소를 보유하고 있을지 몰라요.\n시프티: 지휘관을 포함한 특수별동대도 복귀 후 바로 정밀 스캔을 받아야 해요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__023",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_02_13__rln_006",
+        "main_11_04__rln_001",
+        "fool_metal_panic_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 카운터스를 자신의 동료이자 함께 사선을 넘나든 진정한 동료라고 부른다 / 선후·근거: main_02_13(연표 130, L103에서 슈엔이 스쿼드 명을 카운터스라 부름)에서 슈엔의 멱살을 잡고 '내 동료들'에게 사과하라고 요구하며, main_11_04(연표 280, L53에서 라플라스가 이들을 카운터스라 부름)에서도 '내 동료들'이라 지칭하고, fool_metal_panic_03 독백에서도 카운터스를 진정한 동료라 부르는 되풀이라 한 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_02_13",
+          "line_start": 102,
+          "line_end": 103,
+          "quote": "슈엔: 아, 워드리스는 여기 미하라와 유니를 말하는 거야.\n슈엔: 너희도 스쿼드 명은 있지? 그··· 카운터스? 아무튼 그거랑 같은 거야."
+        },
+        {
+          "scene_id": "main_02_13",
+          "line_start": 152,
+          "line_end": 165,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"슈엔의 멱살을 잡는다.\"]\n  [OPTION_END]\n[CHOICE_END]\n슈엔: 이, 이거 안 놔!?\n[CHOICE_START]\n  [OPTION TEXT=\"사과해라.\"]\n  [OPTION_END]\n[CHOICE_END]\n슈엔: 이 미친 자식이···! 내, 내가 누군지 알아!?\n[CHOICE_START]\n  [OPTION TEXT=\"내 동료들에게, 사과해라.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "main_11_04",
+          "line_start": 24,
+          "line_end": 28,
+          "quote": "맥스웰: 흐음···. 무슨 자신감이래?\n[CHOICE_START]\n  [OPTION TEXT=\"내 동료들이 지켜줄 테니까.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "main_11_04",
+          "line_start": 53,
+          "line_end": 53,
+          "quote": "라플라스: 카운터스. 너흰 지휘관의, 즉 인간의 도움을 받은 적이 수 번 있더군."
+        },
+        {
+          "scene_id": "fool_metal_panic_03",
+          "line_start": 65,
+          "line_end": 66,
+          "quote": "터무니 없는 얘기긴 하다.\n하지만 나와 함께 사선을 넘나든 진정한 동료, 카운터스라면 내 말을 믿어줄 것이 분명하다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__024",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "DR1__002__023"
+      ],
+      "order_basis": "unknown",
+      "memo_ids": [
+        "main_16_03__rln_003"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 크로우가 네온과 아니스에게 신입 지휘관이 조금 친절하게 대해줬다고 해서 동료라도 된 줄 아느냐며 지휘관과의 동료 관계를 부정한다 / 선후·근거: DR1__002__023의 동료 진술과 충돌하나 앞 기록에 연표 없는 fool_metal_panic_03가 함께 묶여 있어 unknown으로 잇고, 이 장면에는 '카운터스'라는 스쿼드 명이 직접 나오지 않아 확신도는 가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_16_03",
+          "line_start": 33,
+          "line_end": 38,
+          "quote": "네온: ···방주에서 뺨 맞고 지상에서 화풀이하기네요.\n아니스: 그러게.  잘 해줘도 불만. 못 해줘도 불만.\n아니스: 그럴 바엔 그냥 못 해주는 게 낫지 않아?\n아니스: 어차피 매사가 다 불만일 테니까.\n크로우: 너희야말로 매사에 다 안일해서 어떻게 살지?\n크로우: 저 신입 지휘관이 조금 친절하게 대해줬다고 해서, 동료라도 된 줄 아나 본데."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__025",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "DR1__002__024"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "main_16_03__rln_003"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 지휘관이 크로우의 비아냥에 맞서 자신들과 네온·아니스 일행은 동료라고 직접 반박한다 / 선후·근거: main_16_03 L38의 크로우 발언(DR1__002__024) 직후 L40에서 바로 반박하며, 스쿼드 명이 장면 안에 직접 나오지 않아 확신도는 가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_16_03",
+          "line_start": 38,
+          "line_end": 42,
+          "quote": "크로우: 저 신입 지휘관이 조금 친절하게 대해줬다고 해서, 동료라도 된 줄 아나 본데.\n[CHOICE_START]\n  [OPTION TEXT=\"우리는 동료야.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__026",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_크로우",
+          "name": "크로우",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "DR1__002__025"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "main_16_03__rln_003"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 크로우가 다 같이 개고생한다는 점에서만 동료일 뿐 방주에 내려가면 말하는 고철 덩어리와 공로로 떵떵거리는 영웅으로 갈린다며 진정한 동료 관계를 재차 부정한다 / 선후·근거: main_16_03 L40 지휘관의 반박(DR1__002__025) 직후 L43~L47에서 이어지는 재반박이며, 스쿼드 명이 직접 나오지 않아 확신도는 가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_16_03",
+          "line_start": 43,
+          "line_end": 47,
+          "quote": "크로우: 뭐, 다 같이 개고생 한다는 점에선 동료가 맞지.\n크로우: 하지만 방주에 내려가면 어떨까?\n크로우: 누군 말하는 고철 덩어리로 전락하고,\n크로우: 누구는 그 고철이 세운 공로로 떵떵거리는 영웅이 될 텐데.\n크로우: 그런 게 너희가 말하는 동료라면,  방주 총사령관과 나도 참 사이좋은 동료겠군."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__027",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "isabel_03__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 카운터스에 대한 공격을 멈추라고 한 이유를 묻는 이사벨에게 카운터스가 자신의 소중한 동료라고 밝힌다 / 선후·근거: isabel_03 L106 선택지의 둘째 갈래에서만 나오는 대사라 branch·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "isabel_03",
+          "line_start": 99,
+          "line_end": 105,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"카운터스에 대한 공격을 멈춰.\"]\n  [OPTION_END]\n[CHOICE_END]\n이사벨: ···왜요?\n이사벨: 설마 당신을 제대로 지켜내지도 못한 저 니케들에게,\n이사벨: 특별한 감정이라도 품고 계셨던 건가요?"
+        },
+        {
+          "scene_id": "isabel_03",
+          "line_start": 109,
+          "line_end": 110,
+          "quote": "  [OPTION TEXT=\"그들은 나의 소중한 동료야.\"]\n  [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__028",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_길로틴",
+          "name": "길로틴",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_external_003__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 길로틴이 지휘관(벗)이 의외의 모습을 보여준다며 지휘관과 카운터스의 상성이 좋은 것 같다고 평가한다 / 선후·근거: 연표 번호가 없는 메신저 대화(blabla_external_003)라 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_external_003",
+          "line_start": 9,
+          "line_end": 17,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    그게 뭐지?\n  [MSG_END]\n  [MSG SENDER=\"메이든\"]\n    아;;\n  [MSG_END]\n  [MSG SENDER=\"길로틴\"]\n    벗이여\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_external_003",
+          "line_start": 168,
+          "line_end": 176,
+          "quote": "  [MSG SENDER=\"길로틴\"]\n    병아리도 못 되는 계란이라고 생각했는데\n  [MSG_END]\n  [MSG SENDER=\"길로틴\"]\n    의외의 모습을 보여주고 있군\n  [MSG_END]\n  [MSG SENDER=\"길로틴\"]\n    벗과 카운터스는 상성이 좋은 것 같아\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__029",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "DR1__002__028"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "blabla_external_003__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 자신과 카운터스의 상성이 좋은 것 같다는 길로틴의 말에 완전 좋다고 긍정한 자기 진술을 한다 / 선후·근거: blabla_external_003 L175 길로틴의 평가(DR1__002__028) 바로 다음 줄(L178)에서 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_external_003",
+          "line_start": 174,
+          "line_end": 179,
+          "quote": "  [MSG SENDER=\"길로틴\"]\n    벗과 카운터스는 상성이 좋은 것 같아\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    완전 좋지\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__030",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_11_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 난전에서 지휘관 사망률이 가장 높다는 맥스웰의 말에 카운터스(내 동료들)가 자신을 지켜줄 것이라 장담한다 / 선후·근거: main_11_04(연표 280, L53에서 라플라스가 카운터스라 호명)에서 카운터스→지휘관 방향의 보호에 대한 지휘관의 진술이 처음 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_11_04",
+          "line_start": 19,
+          "line_end": 28,
+          "quote": "맥스웰: 그거 알아? 지휘관의 사망률이 가장 높을 때가 난전이야.\n[CHOICE_START]\n  [OPTION TEXT=\"난 죽지 않아.\"]\n  [OPTION_END]\n[CHOICE_END]\n맥스웰: 흐음···. 무슨 자신감이래?\n[CHOICE_START]\n  [OPTION TEXT=\"내 동료들이 지켜줄 테니까.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "main_11_04",
+          "line_start": 53,
+          "line_end": 53,
+          "quote": "라플라스: 카운터스. 너흰 지휘관의, 즉 인간의 도움을 받은 적이 수 번 있더군."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__031",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "fool_metal_panic_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 터무니없는 얘기라도 카운터스라면 자신의 말을 믿어줄 것이 분명하다고 확신한다 / 선후·근거: 연표 번호가 없는 특별 스토리(fool_metal_panic_03)의 현재 시점 독백이라 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "fool_metal_panic_03",
+          "line_start": 65,
+          "line_end": 66,
+          "quote": "터무니 없는 얘기긴 하다.\n하지만 나와 함께 사선을 넘나든 진정한 동료, 카운터스라면 내 말을 믿어줄 것이 분명하다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__032",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_17_14__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 수많은 사람들을 적으로 돌리게 될지 모른다는 지휘관의 물음에 라피가 스쿼드 04-F(저희)를 대표해 지휘권을 넘겼을 때부터 함께할 각오가 되어 있었다며 어디든 함께하겠다고 다짐한다 / 선후·근거: main_17_14(연표 400)에서 라피가 밝힌 스쿼드 차원의 동행·충성 다짐으로 다른 화자의 기록과 구별해 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_17_14",
+          "line_start": 93,
+          "line_end": 100,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"앞으로 수많은 사람들을 적으로 돌리게 될지도 몰라.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"그래도 괜찮아?\"]\n  [OPTION_END]\n[CHOICE_END]"
+        },
+        {
+          "scene_id": "main_17_14",
+          "line_start": 110,
+          "line_end": 115,
+          "quote": "라피: 지휘관, 저희는 걱정하지 마십시오.\n라피: 말씀드렸지 않습니까.\n라피: [지휘권]을 넘겨드린다고.\n라피: 그때부터 함께할 각오는 되어있었습니다.\n라피: 지휘관 인식 코드, 액세스.\n라피: 스쿼드 04-F의 지휘권 변경 완료."
+        },
+        {
+          "scene_id": "main_17_14",
+          "line_start": 123,
+          "line_end": 125,
+          "quote": "라피: 그러니 지휘관.\n라피: 명령을 내려주십시오.\n라피: 어디든 함께하겠습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__033",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_엠마",
+          "name": "엠마",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "emma_02__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 엠마가 이번 임무처럼 슈엔의 변덕에 휘둘리는 건 달갑지 않아도 사지를 넘어 지휘관이 다다르려는 이상향이 카운터스에게도 충분히 의미 있기 때문에 지휘관을 따른다고 평한다 / 선후·근거: 연표 번호가 없는 개인 에피소드(emma_02)라 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "emma_02",
+          "line_start": 96,
+          "line_end": 98,
+          "quote": "엠마: 물론 이번 임무에서처럼, 슈엔의 변덕에 휘둘리는 건 달갑지 않겠지만~\n엠마: 그럼에도 카운터스가 지휘관을 따르는 건.\n엠마: 그 사지를 넘어 지휘관이 다다르려는 이상향이, 그들에게도 충분히 의미 있기 때문이라고 생각해."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__034",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_15_13__rln_004"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 지휘관이 아니스·네온·라피에게 침식된 너희를 자신이 쏘는 악몽을 막을 수 있다면 뭐든 할 것이라는 보호 의지를 밝힌다 / 선후·근거: main_15_13(연표 330)에서 지휘관→카운터스 방향의 위하는 태도가 드러나며, 장면에 '카운터스' 명칭이 직접 나오지 않고 '너희'로만 지칭해 확신도는 가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_15_13",
+          "line_start": 23,
+          "line_end": 37,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"자주 꾸는 악몽이 있어.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"···침식된 너희를 내가 쏘는 꿈이야.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"그걸 막을 수 있다면 나는 뭐든 할 거야.\"]\n  [OPTION_END]\n[CHOICE_END]\n아니스: ··· ···.\n네온: ··· ···.\n라피: ··· ···."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__035",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "DR1__002__034"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "main_16_05__rln_003"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 크로우의 하극상에 반발하는 아니스를 지휘관이 진정시키며 어떤 식으로든 너희들에게 걸림돌이 되고 싶지 않다는 배려를 밝힌다 / 선후·근거: 공식 연표 380(main_16_05)으로 앞선 DR1__002__034(연표 330)에 이어 대원들을 위하는 태도가 계속되며, 장면에 '카운터스'가 직접 호명되지 않고 '너희들'로 지칭돼 확신도는 가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_16_05",
+          "line_start": 38,
+          "line_end": 48,
+          "quote": "라피: 아니스. 우리는 일단 숨어 있는 랩쳐를 처리한다.\n라피: 따지는 건 그 다음으로 미뤄도 늦지 않아.\n아니스: 하지만 저 자식 하극상이 도가 지나치잖아!\n[CHOICE_START]\n  [OPTION TEXT=\"아니스. 나는 괜찮아.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"어떤 식으로든 너희들에게 걸림돌이 되고 싶지는 않으니까.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__036",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "트레저_헌터_01__rln_002"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 지휘관이 트레저 헌터에게 함께 보물을 찾으러 움직이는 소속 니케들(이어진 장면의 라피·아니스·네온)을 믿는다고 답한다 / 선후·근거: 연표 번호가 없는 서브 퀘스트(트레저_헌터_01)라 standalone으로 두고, 장면에 '카운터스'라는 스쿼드 명은 직접 나오지 않아 확신도는 가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "트레저_헌터_01",
+          "line_start": 39,
+          "line_end": 44,
+          "quote": "  [MSG SENDER=\"트레저 헌터\"]\n    소속 니케들과 함께 움직인다고요?\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    그래\n  [MSG_END]"
+        },
+        {
+          "scene_id": "트레저_헌터_01",
+          "line_start": 51,
+          "line_end": 59,
+          "quote": "  [MSG SENDER=\"트레저 헌터\"]\n    그것들을 믿는 거예요?\n  [MSG_END]\n  [MSG SENDER=\"트레저 헌터\"]\n    진짜? 그걸 믿어?\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    믿어\n  [MSG_END]"
+        },
+        {
+          "scene_id": "트레저_헌터_01",
+          "line_start": 91,
+          "line_end": 95,
+          "quote": "라피: 이번엔 사막이로군요.\n아니스: 얼마나 좋은 걸 숨겨놨길래.\n아니스: 귀찮게 사막에 힌트를 숨겨놨대?\n네온: 우와~ 다들 이것 좀 봐요.\n네온: 선인장이에요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__037",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "dolla_01__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도라가 지휘관직을 내려놓으면 카운터스 소속 니케들에게 안타까운 일이라고 말하자 지휘관이 니케들을 배신할 생각은 없다고 답한다 / 선후·근거: dolla_01 L145 선택지의 한 갈래에서만 나오는 대사라 branch·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "dolla_01",
+          "line_start": 142,
+          "line_end": 144,
+          "quote": "도라: 그래서, 이걸로 뭘 할 건데? 지휘관직을 내려놓고, 어디서 자유로운 삶이라도 시작해볼 셈?\n도라: ···뭐, 그런 것도 나쁘진 않겠지.\n도라: [카운터스] 소속의 니케들에겐 안타까운 일이지만."
+        },
+        {
+          "scene_id": "dolla_01",
+          "line_start": 148,
+          "line_end": 149,
+          "quote": "  [OPTION TEXT=\"니케들을 배신할 생각은 없어.\"]\n  [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__038",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__011#E2",
+          "name": "니케",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_16_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 아니스에게 시간을 되감을 능력은 없어도 니케들(너희)이 인간다운 대우를 받도록 노력할 수는 있다고 말한다 / 선후·근거: main_16_02(연표 380)에서 끝점 보정 뒤 쌍(지휘관↔니케)에 대해 확인된 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_16_02",
+          "line_start": 23,
+          "line_end": 31,
+          "quote": "아니스: 응? 무슨 소리야 그거···.\n아니스: 지휘관 님한테 시간을 되감을 능력이라도 있으면 몰라.\n[CHOICE_START]\n  [OPTION TEXT=\"그럴 능력은 없지만, 적어도 너희가 인간다운 대우를 받도록 노력할 순 있겠지.\"]\n  [OPTION_END]\n[CHOICE_END]\n아니스: ··· ···잠깐, 잠깐. 지휘관 님.\n아니스: 그 이상 엉뚱한 생각은 하지 말자.\n아니스: 중앙 정부에서 [니케 인권 운동가]를 어떤 눈으로 보는진 알지?"
+        },
+        {
+          "scene_id": "main_16_02",
+          "line_start": 38,
+          "line_end": 39,
+          "quote": "아니스: ···잘 알면서 왜 그래?\n아니스: 적어도 방주에선, 니케에게 인권이 있다고 생각하는 사고 방식 자체가 불법이야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__039",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_01_09__rln_003",
+        "boom_the_ghost_11__rln_008"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지휘관이 스쿼드 명을 카운터스로 명명하고 잉그리드가 확인하여 라피가 속한 스쿼드가 카운터스로 결성된다 / 선후·근거: main_01_09(연표 120)에서 스쿼드 명 확인으로 소속이 처음 성립하며, boom_the_ghost_11(연표 690)은 앱솔루트 탈퇴 후 아니스와 만나 카운터스가 결성되고 난 이후의 이야기들을 도로시에게 들려주는 회고 메모라 성립 기록에 함께 넣는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_01_09",
+          "line_start": 19,
+          "line_end": 29,
+          "quote": "라피: 질문 있습니다.\n잉그리드: 질문은 받지 않는다.\n라피: ··· ···.\n잉그리드: 훈련에 앞서, 제군들의 스쿼드 명을 받겠다.\n잉그리드: 지휘관, 스쿼드 명을 말해라.\n[CHOICE_START]\n  [OPTION TEXT=\"카운터스.\"]\n  [OPTION_END]\n[CHOICE_END]\n잉그리드: 확인했다.\n잉그리드: 그럼 카운터스 제군."
+        },
+        {
+          "scene_id": "boom_the_ghost_11",
+          "line_start": 72,
+          "line_end": 79,
+          "quote": "라피는 이야기를 이어갔다.\n레드 후드가 되고 싶어 방황했던 일.\n자신의 이기심으로 동료들을 상처 줬다고 판단해 앱솔루트를 탈퇴하고\n용병처럼 떠돌다 아니스와 만난 일.\n카운터스가 결성되고 난 이후의 이야기들.\n그리고 강대한 적과 만나 위기의 순간을 겪었을 때, 계승이라는 것의 의미를 깨닫고.\n진정한 의미로 레드 후드를 계승하게 되었다는 이야기까지.\n라피는 덤덤하게 이야기했다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__040",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_미하라",
+          "name": "미하라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_12_10__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 미하라가 유니의 말을 듣고 카운터스의 아니스, 네온, 라피를 떠올리며 라피를 카운터스 소속으로 언급한다 / 선후·근거: main_12_10(연표 290)의 발언이며 성립 기록 DR1__002__039의 연표 범위(120~690) 안에 놓여 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_12_10",
+          "line_start": 18,
+          "line_end": 20,
+          "quote": "유니: 미하라. 유니가 얘들에 대해서 엄청 많이 얘기해줬잖아. 기억 안나?\n미하라: ···아. 카운터스.\n미하라: 아니스와 네온, 라피였지?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__041",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_27_04__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라피가 합류한 대원들에게 자신과 아니스, 네온을 카운터스 소속이라고 소개한다 / 선후·근거: main_27_04(연표 600)의 발언이며 성립 기록 DR1__002__039의 연표 범위(120~690) 안에 놓여 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_27_04",
+          "line_start": 25,
+          "line_end": 26,
+          "quote": "라피: 그래. 고마워.\n라피: 카운터스 소속의 라피, 아니스, 네온이야."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__042",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_도로시",
+          "name": "도로시",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "DR1__002__039"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "boom_the_ghost_27__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 도로시가 라피를 방주에서 촉망받는 특수별동대의 일원이라고 언급한다 / 선후·근거: 공식 연표 700(boom_the_ghost_27)으로 앞선 DR1__002__039(연표 120~690) 이후에도 소속이 유지된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "boom_the_ghost_27",
+          "line_start": 32,
+          "line_end": 39,
+          "quote": "도로시: 당신을 죽일뻔한 것이요.\n도로시: 그때 귀하가 나를 막지 않았다면 당신은 저한테 죽었어요\n라피: 헛소리야. 네가 죽었겠지.\n라피: 그래도 나와 싸우는 게 잘못된 선택이라는 것을 알았으면 됐\n도로시: 방주에서 촉망받는 특수별동대의 일원을 제가 죽인다면,\n도로시: 지금까지 쌓아놨던 것이 무너질 수도 있을 테니까요.\n라피: ··· ···.\n도로시: 그렇기 때문에, 잘못된 선택이 될 뻔했다는 의미에요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__043",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_잉그리드",
+          "name": "잉그리드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "continues",
+      "prev_link_ids": [
+        "DR1__002__042"
+      ],
+      "order_basis": "official_timeline",
+      "memo_ids": [
+        "main_35_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 잉그리드가 라피의 무장을 데이터베이스에 등록하지 않더라도 특수별동대인 이상 문제될 것 없다고 말하며 라피의 특수별동대 소속을 언급한다 / 선후·근거: 공식 연표 730(main_35_00)으로 앞선 DR1__002__042(연표 700) 이후에도 소속이 이어진다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_35_00",
+          "line_start": 78,
+          "line_end": 82,
+          "quote": "잉그리드: 그럼 됐다.\n잉그리드: 네 무장은 데이터베이스에 등록하지 않겠다.\n잉그리드: 비인가 병기를 사용하는 그림이 되겠지만, 특수별동대인 이상 문제될 건 없겠지.\n잉그리드: 그리고 누가 보고 흉내 낼까 봐 무섭군.\n라피: 감사합니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__044",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_팬텀",
+          "name": "팬텀",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "phantom_00__rln_005"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 팬텀이 라피가 카운터스 스쿼드 소속이라고 말한다 / 선후·근거: 연표 번호가 없는 개인 에피소드(phantom_00)라 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "phantom_00",
+          "line_start": 84,
+          "line_end": 90,
+          "quote": "팬텀: 그대가 말 한 라피라는 자는, 카운터 스쿼드 소속이오.\n팬텀: 그리고 그대가 바로, 그들을 지휘하는 존재로군.\n[CHOICE_START]\n  [OPTION TEXT=\"···카운터스.\"]\n  [OPTION_END]\n[CHOICE_END]\n팬텀: 카운터스! 스쿼드 소속이오."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__045",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_메이든",
+          "name": "메이든",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_external_003__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 메이든이 카운터스를 분석하며 항상 차분하게 주위를 살피는 라피가 있어 큰 문제 없이 임무를 완수하고 팀 내 균형이 잘 잡혀 있다고 말한다 / 선후·근거: 연표 번호가 없는 메신저 대화(blabla_external_003)라 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_external_003",
+          "line_start": 135,
+          "line_end": 137,
+          "quote": "  [MSG SENDER=\"메이든\"]\n    우선 카운터스\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_external_003",
+          "line_start": 153,
+          "line_end": 161,
+          "quote": "  [MSG SENDER=\"메이든\"]\n    항상 차분하게 주위를 살피는 라피가 있어\n  [MSG_END]\n  [MSG SENDER=\"메이든\"]\n    큰 문제없이 임무를 완수하죠\n  [MSG_END]\n  [MSG SENDER=\"메이든\"]\n    팀 내 균형이 잘 잡혀있다고 볼 수 있어요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DR1__002__046",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라피",
+          "name": "라피",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_카운터스",
+          "name": "카운터스",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에닉",
+          "name": "에닉",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "main_04_12__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에닉이 소동의 주역인 워드리스와 카운터스에 대한 판결에서 라피를 카운터스 스쿼드의 리더로 지목한다 / 선후·근거: main_04_12(연표 160)에서 라피의 스쿼드 리더 지위가 처음 언급된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "main_04_12",
+          "line_start": 16,
+          "line_end": 19,
+          "quote": "에닉: 추가로 유사한 케이스의 사건 재발을 방지하기 위해, 다음과 같이 판결합니다.\n에닉: 소동의 주역인 워드리스와 카운터스. 해당 스쿼드의 리더인 니케 라피와 미하라에게.\n에닉: 기억 소거를 실시.\n에닉: 이상입니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [],
+  "merge_suggestions": []
+}
