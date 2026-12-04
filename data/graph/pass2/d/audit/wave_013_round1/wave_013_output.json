@@ -1,0 +1,1249 @@
+{
+  "schema_version": "pass2-audit-0.1.0",
+  "input_sha256": "30f81da2ec3deb1675602a7889f5afaf0899a06c281f05ff0ce487908d8415d0",
+  "auditor_family": "gpt",
+  "auditor_model": "gpt-6.2-astra",
+  "auditor_session": "01a2416e-8eb7-7402-8bf2-2ec10eb388ae",
+  "reviews": [
+    {
+      "audit_id": "DR1__022:U006",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "project_matis_13에서 왜소한 소녀가 이름을 밝히고, 14에서는 면접실 앞 소녀를 지문이 라플라스라고 다시 부른다. 23에서는 라플라스가 어린 시절의 손과 현재 니케의 손을 견준다. 승인 별칭 및 두 subject의 예전 보정을 유지하고 자기 쌍 메모 세 건을 관계 아님으로 제외한 판단이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "project_matis_13",
+          "line": 55,
+          "quote": "라플라스: 나는 라플라스! 히어로가 되기 위해 온 사람이다."
+        },
+        {
+          "scene_id": "project_matis_14",
+          "line": 124,
+          "quote": "그리하여 마침내 소녀는,"
+        },
+        {
+          "scene_id": "project_matis_14",
+          "line": 125,
+          "quote": "라플라스는 히어로가 되기 위해 문 앞에 섰다."
+        },
+        {
+          "scene_id": "project_matis_23",
+          "line": 25,
+          "quote": "이제 더는 왜소한 소녀의 손이 아닌,"
+        },
+        {
+          "scene_id": "project_matis_23",
+          "line": 26,
+          "quote": "온갖 기술력을 동원하여 만들어낸 니케의 손이 보인다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__023:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "maria-n_09의 소녀는 병원에서 이름을 마리아라고 소개한다. maria-n_24의 자기소개와 maria-n_25에서 같은 행동 주체를 마리아 박사와 닥터 마리아로 번갈아 부르는 지문도 같은 개인을 가리킨다. 이름을 새로 짓는 사건은 없어 자기 쌍 세 메모의 제외 사유가 맞다.",
+      "evidence": [
+        {
+          "scene_id": "maria-n_09",
+          "line": 220,
+          "quote": "소녀: 마리아. 마리아야."
+        },
+        {
+          "scene_id": "maria-n_24",
+          "line": 45,
+          "quote": "닥터 마리아: 마리아야. 마리안을 만든 사람."
+        },
+        {
+          "scene_id": "maria-n_25",
+          "line": 84,
+          "quote": "수송기가 출발하는 것을 확인한 후, 마리아 박사가 키보드의 엔터키를 무심하게 누른다."
+        },
+        {
+          "scene_id": "maria-n_25",
+          "line": 86,
+          "quote": "닥터 마리아는 그제서야 책상 위에 올려진 술 한모금을 마신다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__023:U007",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "ludmilla_winterowner_04에서는 지문이 같은 사람을 루드밀라와 북부의 여왕으로 병기한다. alice_wonderlandbunny_00에서는 여왕님이라는 부름에 루드밀라가 대답한다. blabla_alice_002의 해당 선택지에서도 앨리스가 부른 여왕님을 지휘관이 루드밀라라고 되받는다. 모두 기존 호칭의 대응이므로 자기 쌍의 관계 아님 제외가 맞다.",
+      "evidence": [
+        {
+          "scene_id": "ludmilla_winterowner_04",
+          "line": 81,
+          "quote": "타들어 가는 편지를 바라보는 루드밀라는,"
+        },
+        {
+          "scene_id": "ludmilla_winterowner_04",
+          "line": 82,
+          "quote": "북부의 여왕은,"
+        },
+        {
+          "scene_id": "alice_wonderlandbunny_00",
+          "line": 56,
+          "quote": "앨리스: 그런데요, 여왕님."
+        },
+        {
+          "scene_id": "alice_wonderlandbunny_00",
+          "line": 58,
+          "quote": "루드밀라: 음?"
+        },
+        {
+          "scene_id": "blabla_alice_002",
+          "line": 61,
+          "quote": "          여왕님께 부탁해도 안될까요?"
+        },
+        {
+          "scene_id": "blabla_alice_002",
+          "line": 64,
+          "quote": "          루드밀라도 이건 못 할 거야"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__021:U001",
+      "judgment": "틀림",
+      "problems": [
+        "missed_change",
+        "evidence_not_support"
+      ],
+      "reason": "DR1__021__002는 blank_ticket_10__rln_001에서 아직 이유를 모른다는 솔린과 blank_ticket_10__rln_002에서 생각 끝에 슬픈 눈빛 때문이었음을 밝힌 솔린을 한 상태로 묶었다. 걱정은 이어지지만 왜 찾아갔는지에 대한 이해는 blank_ticket_10 L71에서 L90~95 사이에 바뀐다. DR1__021__005(blank_ticket_11__rln_003)에서 노라가 기억한 이름은 솔린의 이름이다. DR1__021__013(terminus_ticket_14__rln_003)은 뇌 이상을 계기로 적었으나 인용한 L73~77에는 죽지 않을 거라는 솔린의 말만 있고 뇌에 대한 설명은 L64에 있다. blank_ticket_07__rln_001의 할머니는 같은 장면에서 솔린이 노라라고 확인한다.",
+      "evidence": [
+        {
+          "scene_id": "blank_ticket_10",
+          "line": 71,
+          "quote": "솔린: ···나도 이유는 모르겠는데."
+        },
+        {
+          "scene_id": "blank_ticket_10",
+          "line": 95,
+          "quote": "솔린: 그래서 신경 쓰였어."
+        },
+        {
+          "scene_id": "blank_ticket_11",
+          "line": 95,
+          "quote": "솔린: 내 이름, 기억하고 있었구나."
+        },
+        {
+          "scene_id": "terminus_ticket_14",
+          "line": 64,
+          "quote": "메어리: 잘 아시겠지만, 뇌의 문제는 목숨에 치명적이니까요."
+        },
+        {
+          "scene_id": "blank_ticket_07",
+          "line": 82,
+          "quote": "  [OPTION TEXT=\"노라 할머니였지?\"]"
+        },
+        {
+          "scene_id": "blank_ticket_07",
+          "line": 85,
+          "quote": "솔린: 응, 맞아!"
+        }
+      ],
+      "minor_notes": [
+        "DR1__021__004 / blank_ticket_11__rln_003 blank_ticket_11 L78~81: 노라가 먼저 솔린을 친구로 부르고 솔린은 그럴 자격이 있는지 묻는 진술이 재회 약속과 별도로 남지 않았다.",
+        "[전환] DR1__021__003 / blank_ticket_11__rln_001 blank_ticket_11 L3~4: 소리만 지를 줄 아는 아이라고 여겼던 노라가 노련한 승무원으로 평가를 고친 앞뒤가 첫 호평 하나로만 남았다.",
+        "DR1__021__002 / blank_ticket_07__rln_001 blank_ticket_07 L37~46: 지휘관이 먼저 솔린의 걱정을 알아보고 묻는 평가가 솔린 본인의 답과 별도로 없다."
+      ]
+    },
+    {
+      "audit_id": "DR1__021:U002",
+      "judgment": "틀림",
+      "problems": [
+        "claim_as_established",
+        "wrong_claimant",
+        "other"
+      ],
+      "reason": "DR1__021__042의 pretty_star_11__rln_006는 포옹과 방문 약속의 상호 수락을 보여 준다. 그러나 pretty_star_12__rln_003에서 매일 귀가한다는 내용은 머스탱의 질문에 미세스 미스가 한 대답이다. 그 빈도까지 직접 확인된 실행으로 묶었다. 보호자 서명, 가족이 될 수 없다는 선 긋기, 딸이라는 호칭, 손을 쳐낸 뒤의 단절과 포옹은 각각 원문에서 확인된다. pretty_star_09__rln_002의 아저씨를 앞 장면과 결합해 오스왈드로 본 확신도 분리는 타당하다. DR1__021__035(pretty_star_08__rln_001)는 신뢰와 함께 독립 권유를 받아들이는 대답까지 claimed에 담아 그 결정은 성립인데 주장으로 낮춤. DR1__021__042에 섞인 매일의 방문 진술의 화자는 미세스 미스다.",
+      "evidence": [
+        {
+          "scene_id": "ark_guardian_06",
+          "line": 63,
+          "quote": "오스왈드는 프리시아의 서류를 받아 들고 사인한다."
+        },
+        {
+          "scene_id": "pretty_star_08",
+          "line": 111,
+          "quote": "프리시아가 그 손을 쳐낸다."
+        },
+        {
+          "scene_id": "pretty_star_11",
+          "line": 158,
+          "quote": "프리시아: ···응. 올게요."
+        },
+        {
+          "scene_id": "pretty_star_11",
+          "line": 161,
+          "quote": "오스왈드: ···그래. 기다리마."
+        },
+        {
+          "scene_id": "pretty_star_12",
+          "line": 25,
+          "quote": "미세스 미스: 그래. 하루도 빠짐없이 가고 있어."
+        },
+        {
+          "scene_id": "pretty_star_12",
+          "line": 29,
+          "quote": "미세스 미스: 천하의 머스탱도, 그 부녀 사이를 갈라놓을 순 없었나 보네."
+        },
+        {
+          "scene_id": "pretty_star_08",
+          "line": 18,
+          "quote": "오스왈드: 그러니 맘 놓고 독립해."
+        },
+        {
+          "scene_id": "pretty_star_08",
+          "line": 20,
+          "quote": "프리시아: 알겠어요. 그럼 나 아저씨만 믿고 독립할게요."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DR1__021__044 / pretty_star_12__rln_006 pretty_star_12 L146~152: 프리시아가 콘서트에 오지 말아 달라고 요청하고 오스왈드가 그러겠다고 수락한다."
+      ]
+    },
+    {
+      "audit_id": "DR1__021:U007",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "enter_heaven_10·11의 남성은 하퍼를 리더라고 부르며 두둔하고 살아야 한다고 말한다. 구출은 E.H.가 회고한다. enter_heaven_12 L180~183에서 같은 화자 표기가 멜런으로 바뀌며, 현재의 멜런은 과거 지휘를 직접 언급하면서 원망을 표한다. 두 subject 보정의 간접성, DR1__021__061과 DR1__021__064의 확신도 차이, DR1__021__062에서 DR1__021__065로의 적대 전환이 원문에 맞는다.",
+      "evidence": [
+        {
+          "scene_id": "enter_heaven_10",
+          "line": 45,
+          "quote": "엔터 헤븐 남성: 당신···!  리더를 방주 출신이라고 몰아가지 마시지 말임다!"
+        },
+        {
+          "scene_id": "enter_heaven_11",
+          "line": 53,
+          "quote": "엔터 헤븐 남성: 리더는 살아야 함다. 그래야··· 죽어간 동료들의 목숨에 의미가 생기는 검다!"
+        },
+        {
+          "scene_id": "enter_heaven_11",
+          "line": 54,
+          "quote": "E.H.: ···동료 한 명이 날 들쳐 업은 채 창밖으로 뛰어내린 덕분에 살아남았지."
+        },
+        {
+          "scene_id": "enter_heaven_12",
+          "line": 182,
+          "quote": "E.H.: ···멜런."
+        },
+        {
+          "scene_id": "enter_heaven_12",
+          "line": 189,
+          "quote": "멜런: 당신이 원망스러워서 그랬슴다."
+        },
+        {
+          "scene_id": "enter_heaven_12",
+          "line": 190,
+          "quote": "멜런: 우리를 이끌어줬던 당신이,  정부에 개가 되었다는 게 믿기지 않아서 말임다!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__022:U001",
+      "judgment": "틀림",
+      "problems": [
+        "should_exclude_memo"
+      ],
+      "reason": "DR1__022__015(arcana_fortunemate_03__rln_005)에서 아르카나는 어린이집에 교복을 입고 간 이유를 설명하며 그날 에이미를 만나 놀았다고 말한다. 이름은 같은 줄에 나오지만 그 한 번의 만남에서 두 사람의 지속적인 친분이나 관계 변화가 드러나지는 않는다. 일회성 행동으로 제외할 메모다. 반면 학원 이야기에서는 룸메이트·친구 지칭, 갈래 안 밸런스 게임의 요청과 협력, 2ch_43의 서로 다른 두 감사가 직접 확인된다.",
+      "evidence": [
+        {
+          "scene_id": "arcana_fortunemate_03",
+          "line": 214,
+          "quote": "아르카나: 네. 처음 간 날이 에이미 만나서 놀았던 날이라 교복 입고 있었거든요."
+        },
+        {
+          "scene_id": "2x2_love_1ch_09",
+          "line": 233,
+          "quote": "    에이미: 네. 인사하기도 했고, 기숙사 룸메이트여서요."
+        },
+        {
+          "scene_id": "2x2_love_1ch_33",
+          "line": 325,
+          "quote": "        에이미: 아··· 아, 알았어요."
+        },
+        {
+          "scene_id": "2x2_love_1ch_33",
+          "line": 328,
+          "quote": "        아르카나는 붙임성 좋게 다가가 에이미와 밸런스 게임을 시작했다."
+        },
+        {
+          "scene_id": "2x2_love_2ch_43",
+          "line": 109,
+          "quote": "아르카나: ···고마워요, 에이미."
+        },
+        {
+          "scene_id": "2x2_love_2ch_43",
+          "line": 110,
+          "quote": "에이미: 제가 더 고마워요."
+        }
+      ],
+      "minor_notes": [
+        "DR1__022__006 / 2x2_love_1ch_20__rln_004 2x2_love_1ch_20 L238~244: 지휘관이 두 사람이 단둘이 있으면 어색한 것 아니냐고 묻고 베프라는 답에도 의문을 표한다.",
+        "[전환] DR1__022__011 / 2x2_love_2ch_43__rln_001 2x2_love_2ch_43 L89~94: 교실에서 각자 맡은 부스 일을 실제로 하는 지문과 그 협동을 친구 관계로 해석하는 에이미의 발언 중 후자만 기록됐다."
+      ]
+    },
+    {
+      "audit_id": "DR1__022:U002",
+      "judgment": "틀림",
+      "problems": [
+        "wrong_relation_type",
+        "false_change",
+        "other",
+        "evidence_not_support"
+      ],
+      "reason": "DR1__022__016(star_anis_06__rln_002)의 문답은 요요가 아니스가 알던 반장이라는 신원 확인이다. 반장이라는 옛 직책만으로 요요가 아니스에게 지휘권을 행사했거나 아니스가 따랐다고 할 수 없다. DR1__022__018(star_anis_06__rln_003, star_anis_06__rln_004)의 changes_from은 실제 태도 변화로 보기 어렵다. 요요는 다음 장면에서 그 방문이 선전포고였고 아니스를 자극하려 했다고 밝힌다. 허리를 숙여 사과한 행위까지 claimed에 넣어 성립인데 주장으로 낮춤. 도움과 반성의 진정성은 별개의 주장이다. DR1__022__034(star_anis_22__rln_005)는 반장을 요요로 특정하는 데 썼다는 star_anis_06 L103~105를 근거에 인용하지 않았다. pretty_star_02의 anchor는 모욕이 일어난 장면 자체여서 타당하다.",
+      "evidence": [
+        {
+          "scene_id": "star_anis_06",
+          "line": 104,
+          "quote": "아니스: 반장이야?"
+        },
+        {
+          "scene_id": "star_anis_06",
+          "line": 105,
+          "quote": "요요: ···그래."
+        },
+        {
+          "scene_id": "star_anis_06",
+          "line": 120,
+          "quote": "요요가 허리를 깊게 숙이며 사과한다."
+        },
+        {
+          "scene_id": "star_anis_07",
+          "line": 28,
+          "quote": "요요: 예. 잘했어요."
+        },
+        {
+          "scene_id": "star_anis_07",
+          "line": 36,
+          "quote": "요요: ···예상대로, 조금 긁어주니 바로 반응하더라고요."
+        },
+        {
+          "scene_id": "star_anis_22",
+          "line": 125,
+          "quote": "반장: 대장은 나라고! 내가 반장이라고! 네가 아니라!"
+        },
+        {
+          "scene_id": "pretty_star_02",
+          "line": 50,
+          "quote": "반장: 대장은 나라고! 내가 반장이라고! 네가 아니라!"
+        }
+      ],
+      "minor_notes": [
+        "DR1__022__027 / star_anis_12__rln_004 star_anis_12 L72~78: 가해·피해 관계가 니케가 된 뒤에도 이어진다는 남자 아나운서의 말과 이에 동의하는 여자 아나운서의 현재 평가가 없다.",
+        "[전환] DR1__022__030 / star_anis_22__rln_002 star_anis_22 L77~81: 아니스의 반박에 요요가 서로 오해했다고 다시 주장하며 없던 일로 하자고 한다.",
+        "[전환] DR1__022__021 / star_anis_10__rln_001 star_anis_10 L21~27: 민트는 요요 개인의 복수심만으로 테트라가 손해를 감수하지 않을 것이라고 말하고 아니스가 반박한다. 민트의 동기 평가가 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DR1__022:U003",
+      "judgment": "틀림",
+      "problems": [
+        "wrong_claimant",
+        "other"
+      ],
+      "reason": "DR1__022__051(star_anis_09__rln_003, star_anis_10__rln_012, star_anis_22__rln_007)은 세 군데에서 근무한 경력이 있다는 한슨의 말을 리스 자신의 진술에 넣었다. 리스가 직접 말한 것은 아니스를 기다렸고 매니저로 취직해 일을 배웠다는 내용이다. DR1__022__037(pretty_star_05__rln_006, star_anis_22__rln_006)은 싫어하지 않는다는 진술과 실제 사과를 한 claimed로 적어 사과 행위는 성립인데 주장으로 낮춤. pretty_star_05·09·12의 여학생과 star_anis_22의 회상은 star_anis_08의 말과 매니저 약속으로 리스로 연결되므로 결합한 끝점을 가능성으로 둔 것은 맞다.",
+      "evidence": [
+        {
+          "scene_id": "star_anis_09",
+          "line": 9,
+          "quote": "한슨: 경력도 좋아. 세 군데 정도 다녀서 경험도 풍부해."
+        },
+        {
+          "scene_id": "star_anis_09",
+          "line": 11,
+          "quote": "리스: 이, 이날만 기다렸거든요."
+        },
+        {
+          "scene_id": "star_anis_10",
+          "line": 183,
+          "quote": "리스: 아니스가 날 찾아올 때를 대비해서, 매니저로 취직해서 일도 열심히 배웠어."
+        },
+        {
+          "scene_id": "pretty_star_05",
+          "line": 161,
+          "quote": "여학생: 계속··· 사과하고 싶었··· 거든."
+        },
+        {
+          "scene_id": "pretty_star_05",
+          "line": 171,
+          "quote": "아니스가 티켓을 받아 든다."
+        },
+        {
+          "scene_id": "star_anis_08",
+          "line": 141,
+          "quote": "리스: 야, 약속대로. 아니스 매니저 하러 왔어."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DR1__022__037 / pretty_star_05__rln_006 pretty_star_05 L167~172: 여학생이 함께 준비한 티켓을 내밀고 아니스가 받아 잘 보겠다고 하는 화답이 빠졌다.",
+        "[전환] DR1__022__043 / star_anis_10__rln_010 star_anis_10 L130~140: 약속을 잊었다는 아니스의 답을 리스가 거짓말이라고 반박한 뒤 아니스가 실망시키기 싫었다고 정정한다.",
+        "[전환] DR1__022__055 / star_anis_20__rln_001 star_anis_19 L29~32: 아니스가 리스의 머리채를 잡으려는 팬을 실제로 밀친 보호 행위는 anchor에만 있고 성립 기록이 없다.",
+        "DR1__022__045 / star_anis_09__rln_002 star_anis_09 L4~6: 리스가 맞다고 한 동창 관계를 한슨이 먼저 전달받은 내용으로 꺼내는 제3자 진술이 별도로 없다."
+      ]
+    },
+    {
+      "audit_id": "DR1__023:U002",
+      "judgment": "틀림",
+      "problems": [
+        "wrong_relation_type",
+        "wrong_claimant",
+        "evidence_not_support",
+        "direction_wrong",
+        "missed_change"
+      ],
+      "reason": "DR1__023__029(fading_affection_1137__rln_001)의 고쳐 달라고 할까 하는 생각은 마리안이 박사의 도움에 기대는 진술이다. 닥터 마리아→마리안의 지휘·감독 근거가 없다. DR1__023__025(marian_dialog_03__rln_001)는 박사의 공동 작전 지시와 마리아-n의 어리광이었다는 인정·사과를 박사 한 사람의 쌍방 주장으로 묶었다. DR1__023__009(marian_dialog_06__rln_002)는 남으라는 지시에 대한 수락까지 나오는데 실제로 연구실에 남았다고 썼다. DR1__023__033(fading_affection_1212__rln_002)은 명명 이유를 직접 묻고 답하는 회상을 제작 관계로만 분류했다. DR1__023__022(maria-n_25__rln_005)는 딸이라고 처음 밝힘→에닉의 부정→딸이라고 재확인의 문답에서 에닉의 반박 뒤 재확인을 initial로 놓았다. fading_affection_memory_1120__rln_001의 화자를 박사로 보는 것은 배신 고백과 기억 삭제 요청, 메모리 저장명이 서로 맞물려 가능하다. 이탈과 잔류의 두 결말은 별개다.",
+      "evidence": [
+        {
+          "scene_id": "fading_affection_1137",
+          "line": 12,
+          "quote": "\"죽어서 박사님께 고쳐달라고 하는 게 낫지 않을까?\""
+        },
+        {
+          "scene_id": "marian_dialog_03",
+          "line": 7,
+          "quote": "마리아 박사: 성과가 최우선이야. 이건 너랑 내가 하는 소꿉장난이 아니라고."
+        },
+        {
+          "scene_id": "marian_dialog_03",
+          "line": 9,
+          "quote": "마리아-n: 하하. 죄송해요. 박사님도 힘들 텐데, 어리광 피워서."
+        },
+        {
+          "scene_id": "marian_dialog_06",
+          "line": 20,
+          "quote": "닥터 마리아: 여기 있어. 오늘은 여기 있으라고."
+        },
+        {
+          "scene_id": "marian_dialog_06",
+          "line": 22,
+          "quote": "마리안: 예. 박사님."
+        },
+        {
+          "scene_id": "fading_affection_1212",
+          "line": 5,
+          "quote": "[···응? 네 이름?]"
+        },
+        {
+          "scene_id": "fading_affection_1212",
+          "line": 6,
+          "quote": "[어··· 나를 베이스로 만든 거니까 그렇게 지었지?]"
+        },
+        {
+          "scene_id": "maria-n_25",
+          "line": 104,
+          "quote": "닥터 마리아: 딸의 소원을 들어주려고."
+        },
+        {
+          "scene_id": "maria-n_25",
+          "line": 105,
+          "quote": "에닉: 당신에게는 딸이 없습니다."
+        },
+        {
+          "scene_id": "maria-n_25",
+          "line": 106,
+          "quote": "닥터 마리아: 있어. 마리안이라고, 훌륭한 딸이 있어."
+        },
+        {
+          "scene_id": "fading_affection_memory_1120",
+          "line": 10,
+          "quote": "그걸 알면서도 이 기억을 지우려는 나야말로··· 널 배신한거나 다름없는데."
+        },
+        {
+          "scene_id": "fading_affection_8101",
+          "line": 21,
+          "quote": "메모리 저장: 삭제된 메모리 : 배신"
+        }
+      ],
+      "minor_notes": [
+        "[전환] DR1__023__003 / maria-n_09__rln_005 maria-n_09 L199~205: 박사의 태도가 달라졌다는 평가와 별개로 따스함에 의지하던 마리안 자신도 이제 외롭다고 말한다.",
+        "[전환] DR1__023__014·DR1__023__026 / maria-n_23__rln_002·marian_dialog_04__rln_001 marian_dialog_04 L11~13, maria-n_23 L35~49: 더 큰 침식을 요청하려는 박사의 의도와 마리안이 실제 침식을 겪었다고 밝히는 후일 진술의 연결이 없다.",
+        "DR1__023__019 / maria-n_23__rln_010 maria-n_23 L182~183: 박사가 자기 의지를 마리안에게서 배웠다고 말한 마리안→박사 방향의 영향이 따로 기록되지 않았다.",
+        "[전환] DR1__023__022 / maria-n_25__rln_005 maria-n_25 L105: 딸이 없다는 에닉 자신의 제3자 반박 기록이 빠졌다.",
+        "[전환] DR1__023__040 / fading_affection_8101__rln_002 fading_affection_8101 L11~17: 박사의 긍정에 마리아가 다행이라며 웃어 두 사람이 운명공동체임을 재확인한다. 박사 단독 주장과 별도로 상호 확인 기록이 없다."
+      ]
+    },
+    {
+      "audit_id": "DR1__023:U005",
+      "judgment": "틀림",
+      "problems": [
+        "false_change",
+        "order_basis_wrong",
+        "wrong_relation_type"
+      ],
+      "reason": "DR1__023__054(crow_02__rln_005)가 DR1__023__053(crow_01__rln_004)을 contradicts로 이은 근거가 부족하다. 폴리는 접촉은 있었지만 대화 내용은 모르고 범행 유도를 배제할 수 없다고 한다. 크로우가 입양을 조언했다는 설명이나 잭이 앙심을 품었다는 말은 범행을 부추긴 적이 없다는 진술이 아니다. 두 anchor 역시 모두 약 1년 전부터의 접촉을 가리켜, 조언을 범행 유도 의혹의 사건보다 뒤에 놓는 근거가 되지 않는다. 아웃로를 잭으로 잇는 target은 crow_02 L51~58과 결합한 가능성이 맞다. DR1__023__053의 conflict_or_hostility도 인용 범위를 벗어난다. 폴리가 의심하는 것은 크로우가 잭에게 신문사를 공격하도록 부추겼을 가능성이고, 크로우가 잭에게 적대했다는 증언은 없다.",
+      "evidence": [
+        {
+          "scene_id": "crow_01",
+          "line": 208,
+          "quote": "    1년쯤 전부터 크로우랑 주기적으로 접촉해왔던 거 같거든용"
+        },
+        {
+          "scene_id": "crow_01",
+          "line": 211,
+          "quote": "    구체적으로 무슨 얘기가 오갔는진 본인도 입 다물고 있지만"
+        },
+        {
+          "scene_id": "crow_01",
+          "line": 217,
+          "quote": "    크로우가 이 사람을 충동질해서 범행을 유도했을 가능성이"
+        },
+        {
+          "scene_id": "crow_02",
+          "line": 58,
+          "quote": "크로우: 아무튼 잭이 처음 날 찾아온 건 1년 전쯤이었어."
+        },
+        {
+          "scene_id": "crow_02",
+          "line": 87,
+          "quote": "크로우: 적당한 시민권자한테 애를 입양시켜볼 순 있는 거 아니겠어?"
+        },
+        {
+          "scene_id": "crow_02",
+          "line": 122,
+          "quote": "크로우: 앙심을 품고 신문사를 습격한 아웃로 잭일까?"
+        },
+        {
+          "scene_id": "crow_01",
+          "line": 193,
+          "quote": "    [데일리 아크 신문사 테러 직찍 영상(충격 주의)]"
+        },
+        {
+          "scene_id": "crow_01",
+          "line": 220,
+          "quote": "    아주 없지는 않아서영"
+        }
+      ],
+      "minor_notes": [
+        "[전환] DR1__023__054 / crow_02__rln_005 crow_02 L64~70, L82~88: 크로우가 잭의 부탁을 먼저 거절하고 나중에 입양이라는 방법을 제시하는 태도 변화가 독립적으로 표현되지 않았다."
+      ]
+    },
+    {
+      "audit_id": "DR1__023:U009",
+      "judgment": "틀림",
+      "problems": [
+        "wrong_claimant",
+        "order_basis_wrong"
+      ],
+      "reason": "DR1__023__059의 반짝 토끼와 DR1__023__060의 초록 토끼는 alice_wonderlandbunny_02에서 차례로 확인된다. 그러나 DR1__023__061(alice_wonderlandbunny_04__rln_001)의 L6은 이미 반짝 토끼로 돌아온 뒤 우승했느냐는 네베의 질문이다. 앨리스의 L14~15는 그 뒤에 본 모습을 설명한다. 네베가 한 진술과 앨리스의 답을 앨리스 한 사람의 주장으로 묶었고, 두 사후 발언을 호칭이 돌아온 시점의 anchor로 썼다. 실제 복귀는 앞 장면 alice_wonderlandbunny_03 L230~237에서 바구니 게임 승리 직후 지문과 앨리스의 부름으로 확인된다. alice_wonderlandbunny_04__rln_001의 target은 네베가 소다라고 직접 지목한다.",
+      "evidence": [
+        {
+          "scene_id": "alice_wonderlandbunny_02",
+          "line": 38,
+          "quote": "앨리스 토끼가 본 반짝 토끼 씨는, 엄청 반짝반짝해서 살짝 눈이 부실 정도였습니다."
+        },
+        {
+          "scene_id": "alice_wonderlandbunny_02",
+          "line": 134,
+          "quote": "앨리스: ···초록 토끼 씨가 됐어요."
+        },
+        {
+          "scene_id": "alice_wonderlandbunny_03",
+          "line": 236,
+          "quote": "한껏 기뻐하는 반짝 토끼 씨만이 남아 있었으니까요."
+        },
+        {
+          "scene_id": "alice_wonderlandbunny_03",
+          "line": 237,
+          "quote": "앨리스: 헤헤, 반짝 토끼 씨. 돌아왔군요."
+        },
+        {
+          "scene_id": "alice_wonderlandbunny_04",
+          "line": 6,
+          "quote": "네베: 다시 반짝 토끼 씨가 된 소다랑 같이 우승한 건가요~?"
+        },
+        {
+          "scene_id": "alice_wonderlandbunny_04",
+          "line": 14,
+          "quote": "앨리스: 그 뒤에 제가 본 반짝 토끼 씨는 너무 반짝거려서,"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__021:U003",
+      "judgment": "틀림",
+      "problems": [
+        "order_basis_wrong",
+        "evidence_not_support"
+      ],
+      "reason": "DR1__021__047(phantom_00__rln_007, phantom_02__rln_001)의 script 선행 기록 DR1__021__046에는 별도 이야기의 persona_on_frontline_26__rln_002까지 들어 있다. phantom_00·02의 진행으로 persona_on_frontline_26의 발언이 현장 업무보다 앞섰다고 정할 수 없다. DR1__021__047이 신청지를 받았다는 근거로 인용한 phantom_00 L115~124는 팬텀이 신청 용지를 내주는 데까지다. 작성 후 건네는 장면은 L142~144다. 여섯 target의 도서관은 arcane_archive_02 L22~23의 사서 진술과 연결되며 persona_on_frontline_19__rln_001의 안내는 해당 선택 갈래 안에서 일어난다.",
+      "evidence": [
+        {
+          "scene_id": "persona_on_frontline_26",
+          "line": 203,
+          "quote": "팬텀: 그러고 보니 나도 도서관을 너무 오래 비워 두었소."
+        },
+        {
+          "scene_id": "phantom_00",
+          "line": 124,
+          "quote": "팬텀은 아주 예쁜 무늬를 가진 작은 종이를 꺼내 주었다."
+        },
+        {
+          "scene_id": "phantom_00",
+          "line": 144,
+          "quote": "  [OPTION TEXT=\"여기.\"]"
+        },
+        {
+          "scene_id": "phantom_02",
+          "line": 96,
+          "quote": "팬텀은, 낯익은 종이 한 장을 떨어트린 채 철문 안으로 들어갔다."
+        },
+        {
+          "scene_id": "arcane_archive_02",
+          "line": 23,
+          "quote": "팬텀: 방주 도서관의 사서이자, 지식을 수호하는 숭고한 사명을 지닌 자들이오."
+        }
+      ],
+      "minor_notes": [
+        "DR1__021__049 / persona_on_frontline_19__rln_001 persona_on_frontline_19 L55~58: 팬텀이 사서라는 유키코의 반응과 지휘관의 확인이 별도 화자 진술로 없다."
+      ]
+    },
+    {
+      "audit_id": "DR1__022:U007",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "두 메모의 target은 커피를 파는 장소다. 밀크가 우리 카페와 자판기 영업을 언급하고, cafe_03에서는 카페 스위티의 겨울 커피를 직접 내준다. 전초기지점의 상호와 자판기를 명시한 cafe_00과 결합해야 지점까지 특정할 수 있어 두 기록의 가능성이 타당하다. DR1__022__063의 운영 진술과 DR1__022__064의 실제 제공도 구분되어 있다.",
+      "evidence": [
+        {
+          "scene_id": "coin_rush_show_down_09",
+          "line": 50,
+          "quote": "밀크: 아, 말나온 김에 이거 한번 마셔볼래? 우리 카페에서 나온 신제품인데, 밀크 커피야."
+        },
+        {
+          "scene_id": "coin_rush_show_down_09",
+          "line": 56,
+          "quote": "밀크: ···장사는 자판기가 하니까, 응."
+        },
+        {
+          "scene_id": "cafe_03",
+          "line": 35,
+          "quote": "잠시 후, 밀크는 잔뜩 기대한 얼굴의 앤과 자칼의 앞에 커피잔을 내려놓았다."
+        },
+        {
+          "scene_id": "cafe_03",
+          "line": 36,
+          "quote": "밀크: 자. 카페 스위티의 겨울맞이 특제 커피를 맛보도록 해."
+        },
+        {
+          "scene_id": "cafe_00",
+          "line": 2,
+          "quote": "카페 스위티 전초기지점이 개장하여 찾아가 보았다."
+        },
+        {
+          "scene_id": "cafe_00",
+          "line": 3,
+          "quote": "가게 안엔 거대한 커피 자판기만 있다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__023:U012",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "편지와 홍보물에는 후속기·하얀 괴물이라는 표기만 있어 직접 이름을 말한 old_tales_09의 침식·아나키오르 진술과 함께 보아야 한다. old_tales_mini_memory_02__rln_001의 예전 subject 보정을 가능성으로 유지할 수 있다. 찢긴 첫 장은 신데렐라가 인류를 위협한다는 내용과 인류가 신데렐라를 죽이려 한다는 내용을 구별한다. 작성자는 두 번째 장의 수리 내역과 에이브의 대사로 추정할 수 있다. DR1__023__065~069의 화자·방향·확신도가 이에 맞는다.",
+      "evidence": [
+        {
+          "scene_id": "old_tales_mini_memory_02",
+          "line": 3,
+          "quote": "갓데스 후속기였던 니케가 인류를 배신했대"
+        },
+        {
+          "scene_id": "old_tales_mini_memory_08",
+          "line": 3,
+          "quote": "니케의 외형을 지닌 인류의 배신자가 나타났습니다."
+        },
+        {
+          "scene_id": "old_tales_mini_memory_08",
+          "line": 6,
+          "quote": "하얀 괴물은 갓데스 스쿼드 앞에 무릎 꿇을 것입니다."
+        },
+        {
+          "scene_id": "old_tales_mini_memory_15",
+          "line": 4,
+          "quote": "인류를 지키기 위해 만들어진 신데렐라가"
+        },
+        {
+          "scene_id": "old_tales_mini_memory_15",
+          "line": 7,
+          "quote": "인류가 신데렐라를 아나키오르라고 부르고 있다"
+        },
+        {
+          "scene_id": "old_tales_mini_memory_15",
+          "line": 9,
+          "quote": "죽이려 하고 있다"
+        },
+        {
+          "scene_id": "old_tales_09",
+          "line": 54,
+          "quote": "에이브: ···아나키오르라고 불리고 있다고 해."
+        },
+        {
+          "scene_id": "old_tales_mini_memory_16",
+          "line": 4,
+          "quote": "세이렌의 턱을 고치는 것에 너무 많은 시간을 쏟았다"
+        }
+      ],
+      "minor_notes": [
+        "[전환] DR1__023__067·DR1__023__068 / old_tales_mini_memory_15__rln_002 old_tales_mini_memory_15 L3~6: 제작 당시의 인류 보호 목적과 현재 인류를 위협한다는 평가를 작성자가 직접 대비한다. 두 기록 사이에서 이 뜻의 반전이 드러나지 않는다."
+      ]
+    },
+    {
+      "audit_id": "DR1__021:U004",
+      "judgment": "틀림",
+      "problems": [
+        "evidence_not_support",
+        "wrong_relation_type"
+      ],
+      "reason": "DR1__021__054(mast_romanticmaid_03__rln_003)의 마스트는 앵커가 가끔 카페에서 일한다는 전언을 한다. 지휘관은 요 며칠 못 갔다고 했고 며칠마다 꼬박꼬박 갔다는 말은 마스트의 질문이다. 지휘관이 며칠마다 다녔다는 전제를 본점 특정의 근거로 쓸 수 없다. fatal_maid_01__rln_001의 주방 담당 발언과 anchor_innocentmaid_00__rln_004의 프로 메이드 임명장 수여는 확인된다. DR1__021__052(anchor_innocentmaid_00__rln_004)에서 코코아가 수여한 것은 프로 메이드라는 자격이다. 카페에서 근무하는 상태와 구별되는 임명 자체의 직접적인 종류는 status_or_rank다.",
+      "evidence": [
+        {
+          "scene_id": "fatal_maid_01",
+          "line": 110,
+          "quote": "앵커: 나랑 트로니는 원래 주방 담당이라 괜찮은데."
+        },
+        {
+          "scene_id": "mast_romanticmaid_03",
+          "line": 108,
+          "quote": "마스트: 요새도 가끔씩 메이드 카페 가서 일한다는 모양인데, 못 봤수?"
+        },
+        {
+          "scene_id": "mast_romanticmaid_03",
+          "line": 110,
+          "quote": "  [OPTION TEXT=\"요 며칠 메이드 카페를 못 갔거든.\"]"
+        },
+        {
+          "scene_id": "mast_romanticmaid_03",
+          "line": 113,
+          "quote": "마스트: 그럼 그전에는 며칠마다 꼬박꼬박 갔다는 거요?"
+        },
+        {
+          "scene_id": "anchor_innocentmaid_00",
+          "line": 96,
+          "quote": "칭찬과 함께, 임명장을 수여한 코코아는 견습 메이드에 대해 설명해 주었다."
+        },
+        {
+          "scene_id": "anchor_innocentmaid_00",
+          "line": 94,
+          "quote": "코코아: 앵커를 프로 메이드로 임명하게써."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__021:U005",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "anniversary_06에서는 주방에서 모습을 내민 스쿼드에 에이드가 포함된다. 메신저 두 장면에서는 에이드 자신이 소속을 밝히고 특히 blabla_ade_006__rln_001의 메이드 포 유는 소속 스쿼드를 뜻한다. fatal_maid_09의 손님과 ade_agentbunny_04의 지휘관은 각자 다른 맥락에서 에이드를 그 스쿼드의 메이드로 지칭한다. DR1__021__055~058의 소속 방향과 화자 구분에 맞는다.",
+      "evidence": [
+        {
+          "scene_id": "anniversary_06",
+          "line": 52,
+          "quote": "주방에서 메이드 포유 스쿼드가 얼굴을 살짝 내밀었다."
+        },
+        {
+          "scene_id": "anniversary_06",
+          "line": 56,
+          "quote": "에이드: 거의 다 끝나가요."
+        },
+        {
+          "scene_id": "blabla_ade_001",
+          "line": 10,
+          "quote": "    메이드 포유 소속이며"
+        },
+        {
+          "scene_id": "blabla_ade_006",
+          "line": 112,
+          "quote": "    메이드 포 유 소속으로 코인 러시에서 일하는 건 조금 문제가 있을 소지가"
+        },
+        {
+          "scene_id": "fatal_maid_09",
+          "line": 10,
+          "quote": "인자해 보이는 남자: 설마 메이드 포 유 스쿼드 소속 메이드가,"
+        },
+        {
+          "scene_id": "ade_agentbunny_04",
+          "line": 155,
+          "quote": "에이드는 지금 메이드 포 유의 퍼펙트한 메이드가 아니라,"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__021:U006",
+      "judgment": "틀림",
+      "problems": [
+        "wrong_claimant",
+        "wrong_entity",
+        "context_scope_wrong",
+        "confidence_too_high"
+      ],
+      "reason": "DR1__021__059의 fatal_maid_11__rln_005(fatal_maid_11 L53~54)에서는 인자해 보이는 남자가 상대에게 브라이언을 통해 지원받느냐고 묻는다. persona_on_frontline_19__rln_002(persona_on_frontline_19 L71~72)에서는 같은 질문의 화자와 청자가 뒤바뀐다. 회사 단서로 인자해 보이는 남자를 앨든으로 좁힐 수 있지만 fatal_maid_11__rln_005에서 지원받는다고 지목된 사람까지 앨든으로 바뀌지는 않는다. 두 판본을 동일한 화자·대상의 재현으로 병합하고 선택 갈래 안의 회상을 canon 기록에 넣었다. 두 근거를 함께 유지하는 한 지원 진술의 귀속은 판단 보류다. persona_on_frontline_20__rln_003에서 아이기스가 전하는 브라이언의 조력은 별도로 성립하는 주장이다.",
+      "evidence": [
+        {
+          "scene_id": "fatal_maid_11",
+          "line": 53,
+          "quote": "인자해 보이는 남자: 당신. 브라이언을 통해서 지원받고 있군요?"
+        },
+        {
+          "scene_id": "fatal_maid_11",
+          "line": 54,
+          "quote": "깐깐해 보이는 남자 손님: !!!"
+        },
+        {
+          "scene_id": "persona_on_frontline_19",
+          "line": 71,
+          "quote": "    깐깐해 보이는 남자 손님: 당신. 브라이언을 통해서 지원받고 있군요?"
+        },
+        {
+          "scene_id": "persona_on_frontline_19",
+          "line": 72,
+          "quote": "    인자해 보이는 남자: !!!"
+        },
+        {
+          "scene_id": "persona_on_frontline_20",
+          "line": 11,
+          "quote": "퀸(마코토): 이름은 앨든."
+        },
+        {
+          "scene_id": "persona_on_frontline_20",
+          "line": 25,
+          "quote": "아이기스: 이 브라이언이라는 사람이 없었다면 불가능했을 겁니다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__022:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "star_anis_27은 공연 뒤 탈퇴한 아니스에게 배틀 아이돌이라는 별명이 붙은 경위를 지문으로 밝힌다. 트윙클_00에서는 지휘관이 정체를 맞히고 트윙클이 정답이라고 답한다. 두 끝이 모두 아니스인 이 단위에서 DR1__022__058만 작명 기록으로 남기고 트윙클_00__rln_001를 관계 아님으로 제외한 처리가 맞다.",
+      "evidence": [
+        {
+          "scene_id": "star_anis_27",
+          "line": 43,
+          "quote": "아니스는 조용히 T.T. STAR를 탈퇴했다."
+        },
+        {
+          "scene_id": "star_anis_27",
+          "line": 45,
+          "quote": "아니스에겐 배틀 아이돌이라는 별명이 붙었다."
+        },
+        {
+          "scene_id": "트윙클_00",
+          "line": 35,
+          "quote": "      [OPTION TEXT=\"혹시 아니스야?\"]"
+        },
+        {
+          "scene_id": "트윙클_00",
+          "line": 37,
+          "quote": "          정답~!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__022:U005",
+      "judgment": "틀림",
+      "problems": [
+        "evidence_not_support"
+      ],
+      "reason": "DR1__022__060(flower_park_00__rln_002)의 인용은 트리나가 병든 곳을 돌보고 공원이 전보다 활기를 띤다는 데까지다. 작업을 마쳤다는 별도의 확인은 flower_park_00 L113에 있어 완료까지 적은 근거에서 빠졌다. 같은 장면의 플로라 발언과 현장 작업을 분리한 점, flower_park_00__rln_002·flower_park_01__rln_001의 공원을 flower_park_04와 연결하고 b-side_idol_07__rln_003의 생화 공원은 직접 지칭으로 본 점은 타당하다.",
+      "evidence": [
+        {
+          "scene_id": "flower_park_00",
+          "line": 53,
+          "quote": "플로라: 트리나, 이어서 마무리 짓도록 하지요."
+        },
+        {
+          "scene_id": "flower_park_00",
+          "line": 61,
+          "quote": "트리나: 이쪽이 완전히 병들었구나."
+        },
+        {
+          "scene_id": "flower_park_00",
+          "line": 70,
+          "quote": "공원은 이전보다 더 활기를 띠고 있다."
+        },
+        {
+          "scene_id": "flower_park_00",
+          "line": 113,
+          "quote": "트리나: 그럼요~ 방금 마무리까지 모두 끝났답니다~"
+        },
+        {
+          "scene_id": "b-side_idol_07",
+          "line": 132,
+          "quote": "트리나: 저는 이 공원을 관리하는 트리나라고 해요~"
+        },
+        {
+          "scene_id": "flower_park_04",
+          "line": 2,
+          "quote": "생화 공원 근처를 지나던 어느 날."
+        }
+      ],
+      "minor_notes": [
+        "DR1__022__059 / flower_park_00__rln_002 flower_park_00 L29~31: 트리나 자신도 공원을 가꾸는 이유가 이곳의 생물과 손님이 편하게 지내길 바라서였다고 말한다."
+      ]
+    },
+    {
+      "audit_id": "DR1__022:U008",
+      "judgment": "틀림",
+      "problems": [
+        "missed_change"
+      ],
+      "reason": "DR1__022__067(maria-n_06__rln_003, maria-n_07__rln_005, maria-n_20__rln_005, maria-n_23__rln_004)은 오명을 지울 예정이라는 결의, 프로젝트가 실패해 오명이 절대 벗겨지지 않을 것이라는 단념, 다시 오명을 씻겠다는 주장을 하나의 현재 상태로 묶었다. 목표의 대상은 같아도 그 실현에 대한 확신이 무너졌다가 되살아난다. maria-n_10 L48~49에서도 포기가 확인된다. maria-n_09__rln_009의 소녀는 스스로 마리아라 소개하고 maria-n_20에서 기억의 주인이 밝혀지므로 예전 subject 보정을 유지한 근거는 있다.",
+      "evidence": [
+        {
+          "scene_id": "maria-n_06",
+          "line": 15,
+          "quote": "닥터 마리아: ···그래. 그럴 예정이야."
+        },
+        {
+          "scene_id": "maria-n_07",
+          "line": 160,
+          "quote": "어머니의 오명은 절대 벗겨지지 않게 될 것이다."
+        },
+        {
+          "scene_id": "maria-n_10",
+          "line": 49,
+          "quote": "닥터 마리아: 하하··· 오명을 벗긴다니 무슨. 내 주제에···."
+        },
+        {
+          "scene_id": "maria-n_23",
+          "line": 66,
+          "quote": "닥터 마리아: 나는 어머니의 오명을 씻어야 해."
+        },
+        {
+          "scene_id": "maria-n_09",
+          "line": 229,
+          "quote": "소녀: 엄마는··· 안본지 오래됐어."
+        },
+        {
+          "scene_id": "maria-n_20",
+          "line": 131,
+          "quote": "닥터 마리아: 그래서 당연히 어머니를 실제로 본 적은 없어. 내가 태어났을 땐 이미 어머니는 그렇게 된 상태였으니까."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DR1__022__066·DR1__022__069 / maria-n_09__rln_009·maria-n_20__rln_005 maria-n_09 L229, maria-n_20 L131: 엄마를 안 본 지 오래됐다는 아이의 말과 태어나서 실제로 본 적이 없다는 성인의 진술 사이의 상충이 기록되지 않았다."
+      ]
+    },
+    {
+      "audit_id": "DR1__023:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "library_03에서 아리아가 프리마돈나라고 소개한 뒤 같은 대화에서 공연장을 로열 로드의 오페라 하우스라고 특정한다. library_03__rln_001의 target은 한 장면에서 확인된다. aria_00에서는 직원의 지위 평가와 아리아가 제지를 풀어 손님을 들이는 행위가 구별되어 DR1__023__043~045의 화자·관계 종류·성립 판정이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "library_03",
+          "line": 67,
+          "quote": "아리아: 나는 오페라 하우스의 프리마돈나. 그리고 오페라는 구시대에서 전승된 것이지."
+        },
+        {
+          "scene_id": "library_03",
+          "line": 75,
+          "quote": "아리아: 로열 로드의 오페라 하우스에서,  성대한 연주회를 여는 거야."
+        },
+        {
+          "scene_id": "aria_00",
+          "line": 4,
+          "quote": "직원: 아리아 씨는 저희 극장의, 아니 방주 전체의 프리마돈나세요."
+        },
+        {
+          "scene_id": "aria_00",
+          "line": 21,
+          "quote": "???: 막을 필요 없어. 이 사람들은 내 손님이니까."
+        },
+        {
+          "scene_id": "aria_00",
+          "line": 23,
+          "quote": "아리아: 오페라 하우스에 온 걸 환영해, 세뇨르 지휘관."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__023:U004",
+      "judgment": "틀림",
+      "problems": [
+        "context_scope_wrong"
+      ],
+      "reason": "DR1__023__046이 diesel_00__rln_001을 diesel_02__rln_001·diesel_03__rln_001·diesel_wintersweets_04__rln_001의 현실 회고와 같은 canon 기록에 넣었다. diesel_00에서는 지휘관이 잠든 뒤 노래와 아이의 문답을 듣고 디젤의 말에 깨어난다. 이 수면 장면에서 들은 동생의 평가는 별도 맥락으로 두어야 한다. diesel_04의 어린 아이는 누나를 부르고, 위령비 앞의 디젤은 그날 약속한 물건을 놓으며 내 동생이라고 한다. diesel_04__rln_001의 subject 보정과 생전 사과·현재 추모의 구분은 타당하다.",
+      "evidence": [
+        {
+          "scene_id": "diesel_00",
+          "line": 47,
+          "quote": "잠이 들었다."
+        },
+        {
+          "scene_id": "diesel_00",
+          "line": 59,
+          "quote": "디젤: 어머, 제 동생도 그러던데. 제가 그 정도로 못 부르나요?"
+        },
+        {
+          "scene_id": "diesel_00",
+          "line": 81,
+          "quote": "디젤: 어머 일어나셨나요?"
+        },
+        {
+          "scene_id": "diesel_02",
+          "line": 77,
+          "quote": "디젤: 저랑 동생이랑 AFX 테러 때 열차에 타고 있었거든요."
+        },
+        {
+          "scene_id": "diesel_04",
+          "line": 3,
+          "quote": "어린 아이: 누나, 누나!"
+        },
+        {
+          "scene_id": "diesel_04",
+          "line": 40,
+          "quote": "디젤: 보고 싶다··· 내 동생."
+        },
+        {
+          "scene_id": "diesel_wintersweets_04",
+          "line": 10,
+          "quote": "디젤: 동생이 저랑 자는 걸 좋아했었어요."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__023:U006",
+      "judgment": "틀림",
+      "problems": [
+        "context_scope_wrong",
+        "evidence_not_support"
+      ],
+      "reason": "DR1__023__056(alice_03__rln_001)은 수술을 앞둔 소녀가 책을 보고 앨리스가 되고 싶다고 답한 것을 실제로 그 이름을 얻은 canon 사건으로 단정했다. 화자 표기는 앨리스로 바뀌어 소녀의 지칭은 뒷받침되지만, 깨어난 앨리스 자신이 꿈을 꾸었고 잘 기억하지 못한다고 한다. 그 장면에는 현실에서 누가 새 이름을 붙였는지, 이름이 그때 정해졌는지에 대한 확인이 없다. alice_wonderlandbunny_00__rln_004에서는 실제 옷을 입은 앨리스가 자신을 앨리스 토끼라고 소개한다.",
+      "evidence": [
+        {
+          "scene_id": "alice_03",
+          "line": 26,
+          "quote": "흰옷의 여성: 다시 태어나면 어떤 사람이 되고 싶나요?"
+        },
+        {
+          "scene_id": "alice_03",
+          "line": 29,
+          "quote": "환자복을 입은 소녀: 앨리스."
+        },
+        {
+          "scene_id": "alice_03",
+          "line": 30,
+          "quote": "앨리스: 앨리스가 되고 싶어요."
+        },
+        {
+          "scene_id": "alice_03",
+          "line": 84,
+          "quote": "앨리스: 꿈을 꾸긴 꿨던 것 같은데."
+        },
+        {
+          "scene_id": "alice_03",
+          "line": 86,
+          "quote": "앨리스: 잘 기억나지 않아요."
+        },
+        {
+          "scene_id": "alice_wonderlandbunny_00",
+          "line": 64,
+          "quote": "앨리스: 어때요? 앨리스 토끼예요!"
+        },
+        {
+          "scene_id": "alice_wonderlandbunny_00",
+          "line": 67,
+          "quote": "토브: 그 옷, 앨리스 씨랑 진짜 잘 어울리네요."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__023:U008",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "alice_wonderlandbunny_00·04에서 병아리 씨는 책을 읽고 질문하는 토브를 가리킨다. 두 메모에는 이 별명을 지은 경위가 없다. 반면 blabla_survivor_001__rln_001에서 토브는 자신이 생존 전문가인지 의문이 들고 원래 프로필로는 하기 어려운 이야기가 있어서 다른 이름으로 연락했다고 설명한다. DR1__023__058은 그 이름을 쓴 경위에 관한 본인 주장이다.",
+      "evidence": [
+        {
+          "scene_id": "alice_wonderlandbunny_00",
+          "line": 12,
+          "quote": "토브: 흠흠."
+        },
+        {
+          "scene_id": "alice_wonderlandbunny_04",
+          "line": 28,
+          "quote": "토브: 그건 무슨 의미였어요?"
+        },
+        {
+          "scene_id": "alice_wonderlandbunny_04",
+          "line": 30,
+          "quote": "병아리 씨의 물음에, 앨리스 토끼는 코인 러시에서의 마지막 기억을 떠올렸습니다."
+        },
+        {
+          "scene_id": "blabla_survivor_001",
+          "line": 13,
+          "quote": "    저 토브인데요 ㅎㅎㅎ;;"
+        },
+        {
+          "scene_id": "blabla_survivor_001",
+          "line": 34,
+          "quote": "    이번에는 제가 정말로 생존 전문가가 맞는지 의문이 들어서"
+        },
+        {
+          "scene_id": "blabla_survivor_001",
+          "line": 43,
+          "quote": "    이렇게 다른 이름으로 연락을 드렸어요"
+        }
+      ],
+      "minor_notes": [
+        "DR1__023__058 / blabla_survivor_001__rln_001 blabla_survivor_001 L12~20: 토브가 생존 전문가?라는 프로필로 실제 메시지를 보내고 본인임을 확인해 주는 사용 사실은 프로필 선택 이유를 설명한 주장과 별도로 기록되지 않았다."
+      ]
+    },
+    {
+      "audit_id": "DR1__023:U010",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "laplace_ultimatehero_02에서 라플라스가 세 후보를 차례로 가리킨 뒤 2호를 부르자 비스킷이 자기 차례임을 알아듣는다. laplace_ultimatehero_02__rln_002의 target 보정과 수업용 호칭 지정의 성립이 확인된다. 두 메신저에서 해바라기님은 열매를 먹는 비스킷, 인터뷰를 한 비스킷을 그대로 부르는 기존 호칭이므로 제외가 맞다.",
+      "evidence": [
+        {
+          "scene_id": "laplace_ultimatehero_02",
+          "line": 35,
+          "quote": "라플라스: 순서대로 후보 1호, 2호, 3호다!"
+        },
+        {
+          "scene_id": "laplace_ultimatehero_02",
+          "line": 36,
+          "quote": "라플라스가 코코아, 비스킷, 브루스를 차례로 가리켰다."
+        },
+        {
+          "scene_id": "laplace_ultimatehero_02",
+          "line": 110,
+          "quote": "라플라스: 2호! 수업을 준비해라!"
+        },
+        {
+          "scene_id": "laplace_ultimatehero_02",
+          "line": 111,
+          "quote": "비스킷: 이제 드디어 저도 참여할 수 있게 된 건가요? 헤헤."
+        },
+        {
+          "scene_id": "blabla_secretgarden_001",
+          "line": 124,
+          "quote": "    제가 지금 피치베리라는 열매를 먹고 있는데"
+        },
+        {
+          "scene_id": "blabla_secretgarden_001",
+          "line": 151,
+          "quote": "    해바라기님이 열매만 다 드시면"
+        },
+        {
+          "scene_id": "blabla_secretgarden_003",
+          "line": 76,
+          "quote": "    인터뷰 같은 건 처음이라 UㅠᴥㅠU"
+        },
+        {
+          "scene_id": "blabla_secretgarden_003",
+          "line": 100,
+          "quote": "    그럼 해바라기님 덕분에 위기를 모면한 거네요✿"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__023:U011",
+      "judgment": "틀림",
+      "problems": [
+        "context_scope_wrong"
+      ],
+      "reason": "DR1__023__063(laplace_ultimatehero_02__rln_001)은 라플라스가 실제 수업에서 코코아를 가리키며 후보 1호로 지정하고 코코아가 알아들었다고 답해 성립한다. DR1__023__064(blabla_cocoa_002__rln_001)의 아코코는 중앙 정부의 감시를 전제로 하는 암호놀이에서 쓰는 임시 암호명이다. 놀이를 하자고 합의한 것은 실제 대화지만 이 이름으로 행세하는 맥락은 roleplay_or_sim이다. 코코아는 시작을 선언한 뒤 놀이 안에서 아코코라고 자칭한다.",
+      "evidence": [
+        {
+          "scene_id": "laplace_ultimatehero_02",
+          "line": 32,
+          "quote": "라플라스가 코코아를 가리켰다."
+        },
+        {
+          "scene_id": "laplace_ultimatehero_02",
+          "line": 38,
+          "quote": "코코아: 알아써."
+        },
+        {
+          "scene_id": "blabla_cocoa_002",
+          "line": 19,
+          "quote": "    그럼 코코아랑 암호놀이 하자"
+        },
+        {
+          "scene_id": "blabla_cocoa_002",
+          "line": 43,
+          "quote": "    코코아=아코코"
+        },
+        {
+          "scene_id": "blabla_cocoa_002",
+          "line": 67,
+          "quote": "    암호놀이 시작"
+        },
+        {
+          "scene_id": "blabla_cocoa_002",
+          "line": 79,
+          "quote": "    아코코 변신로봇 잘 모름"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DR1__023:U013",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "개인 메시지 두 장면과 단체방 두 장면에서 케이는 발신자 K를 한글로 부른 표기다. 특히 blabla_lordforjustice_004__rln_001는 초대된 뒤 K가 답하고, blabla_siegeperilous_001__rln_003는 K의 휴대전화에 관한 대화가 이어져 두 target 보정이 확인된다. 로버트는 별도 계정을 이용해 리나를 조사할 때 쓴 이름이다. K가 과거 대화를 옮겨 설명하므로 DR1__023__070의 주장·과거 시점 판정과 나머지 네 건의 제외가 맞다.",
+      "evidence": [
+        {
+          "scene_id": "blabla_k_001",
+          "line": 16,
+          "quote": "    그럼 가짜 케이도 있냐?"
+        },
+        {
+          "scene_id": "blabla_k_002",
+          "line": 10,
+          "quote": "    케이님"
+        },
+        {
+          "scene_id": "blabla_k_003",
+          "line": 45,
+          "quote": "    그래서 친구 추가해서 캐보려고 했는데"
+        },
+        {
+          "scene_id": "blabla_k_003",
+          "line": 63,
+          "quote": "    잠깐만 다른 계정으로 해서"
+        },
+        {
+          "scene_id": "blabla_lordforjustice_004",
+          "line": 4,
+          "quote": "    아르카나님이 케이 님을 초대하였습니다."
+        },
+        {
+          "scene_id": "blabla_lordforjustice_004",
+          "line": 28,
+          "quote": "    왜 불가능해?"
+        },
+        {
+          "scene_id": "blabla_siegeperilous_001",
+          "line": 121,
+          "quote": "    ···K의 핸드폰은 10년 전에 출시된 모델이었다."
+        },
+        {
+          "scene_id": "blabla_siegeperilous_001",
+          "line": 124,
+          "quote": "    저기··· 케이"
+        }
+      ],
+      "minor_notes": []
+    }
+  ]
+}
