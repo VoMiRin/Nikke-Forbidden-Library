@@ -2,7 +2,7 @@
   "schema_version": "pass2-d-merged-0.1.0",
   "kind": "pair_status",
   "run": "main",
-  "generated_at": "2026-12-04T15:34:37.319Z",
+  "generated_at": "2026-12-05T14:04:10.456Z",
   "pairs": [
     {
       "pair_key": "entity:char_지휘관 || entity:org_중앙_정부_니케_관리부",
@@ -601,19 +601,6 @@
       "stratum": "multi_steady",
       "effective_pairs": [
         "entity:char_앨리스 || entity:squad_언리미티드"
-      ]
-    },
-    {
-      "pair_key": "entity:char_지휘관 || term:A2__011#E2",
-      "bundle_id": "D1__017",
-      "unit_id": "U004",
-      "wave": 1,
-      "memos": 4,
-      "links": 4,
-      "excluded": 0,
-      "stratum": "multi_steady",
-      "effective_pairs": [
-        "entity:char_지휘관 || term:A2__011#E2"
       ]
     },
     {
@@ -35978,13 +35965,12 @@
       "bundle_id": "DR1__002",
       "unit_id": "U002",
       "wave": 12,
-      "memos": 39,
-      "links": 36,
+      "memos": 38,
+      "links": 35,
       "excluded": 0,
       "stratum": "has_change",
       "effective_pairs": [
-        "entity:char_지휘관 || entity:squad_카운터스",
-        "entity:char_지휘관 || term:A2__011#E2"
+        "entity:char_지휘관 || entity:squad_카운터스"
       ]
     },
     {
@@ -37442,23 +37428,23 @@
       "effective_pairs": [
         "entity:char_K || entity:char_K"
       ]
+    },
+    {
+      "pair_key": "entity:char_지휘관 || term:A2__011#E2",
+      "bundle_id": "DR2__001",
+      "unit_id": "U001",
+      "wave": 14,
+      "memos": 5,
+      "links": 6,
+      "excluded": 0,
+      "stratum": "multi_steady",
+      "effective_pairs": [
+        "entity:char_라푼젤 || entity:char_지휘관",
+        "entity:char_지휘관 || term:A2__011#E2"
+      ]
     }
   ],
   "pair_merge_needed": [
-    {
-      "pair_key": "entity:char_지휘관 || term:A2__011#E2",
-      "owners": [
-        {
-          "bundle_id": "D1__017",
-          "unit_id": "U004"
-        },
-        {
-          "bundle_id": "DR1__002",
-          "unit_id": "U002"
-        }
-      ],
-      "kind": "cross_bundle"
-    },
     {
       "pair_key": "entity:char_마리안 || entity:squad_카운터스",
       "owners": [
@@ -37472,6 +37458,20 @@
         }
       ],
       "kind": "same_bundle"
+    },
+    {
+      "pair_key": "entity:char_라푼젤 || entity:char_지휘관",
+      "owners": [
+        {
+          "bundle_id": "D1__029",
+          "unit_id": "U007"
+        },
+        {
+          "bundle_id": "DR2__001",
+          "unit_id": "U001"
+        }
+      ],
+      "kind": "cross_bundle"
     },
     {
       "pair_key": "entity:char_랩칠리언 || term:A2__011#E19",
