@@ -1,10 +1,9 @@
 // 장면별 화자 색(data/speakerSceneColors.json)을 만든다. 계산 규칙은 speakerSceneColors.mjs에 있다.
-// 사용법: node scripts/buildSpeakerSceneColors.mjs <개인 프로젝트 폴더>
+// 사용법: node scripts/buildSpeakerSceneColors.mjs <정적 데이터 csv 폴더> <로케일 csv 폴더> <화자 색 통합목록.md>
 //
-// <개인 프로젝트 폴더> 아래에서 다음을 읽는다.
-// - 니케 static data/csv: 원본 대사 테이블(메인·서브퀘·돌발, 이벤트, 사이드, 인연)과 ScenarioCharacterSettingTable
-// - script_datamine/csv_output/Locale_*/Locale_*.csv: 대사·화자 이름 로케일(대본 변환기와 같은 파일)
-// - 분석용폴더/SpeakerColorAnalysis/모든_화자_색상_통합목록.md: 화자 ID별 인게임 색
+// - <정적 데이터 csv 폴더>: 원본 대사 테이블 폴더(ScenarioDialogTable 등)와 Data/ScenarioCharacterSettingTable.csv
+// - <로케일 csv 폴더>: Locale_*/Locale_*.csv 대사·화자 이름 로케일(대본 변환기와 같은 파일)
+// - <화자 색 통합목록.md>: 화자 ID별 인게임 색(buildSpeakerColors.mjs와 같은 입력)
 // 결과 파일은 커밋하고, buildSearchAssets.mjs가 script-manifest.json의 장면 항목에 붙인다.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -23,14 +22,11 @@ const DIALOG_TABLE_DIRS = [
   'AttractiveScenarioDialogTable',
 ];
 
-const projectRoot = process.argv[2];
-if (!projectRoot) {
-  console.error('사용법: node scripts/buildSpeakerSceneColors.mjs <개인 프로젝트 폴더>');
+const [tableRoot, localeRoot, colorListPath] = process.argv.slice(2);
+if (!tableRoot || !localeRoot || !colorListPath) {
+  console.error('사용법: node scripts/buildSpeakerSceneColors.mjs <정적 데이터 csv 폴더> <로케일 csv 폴더> <화자 색 통합목록.md>');
   process.exit(1);
 }
-const tableRoot = path.join(projectRoot, '니케 static data', 'csv');
-const localeRoot = path.join(projectRoot, 'script_datamine', 'csv_output');
-const colorListPath = path.join(projectRoot, '분석용폴더', 'SpeakerColorAnalysis', '모든_화자_색상_통합목록.md');
 
 /** RFC 4180 CSV(따옴표 안 쉼표·줄바꿈 포함)를 머리줄 기준 객체 목록으로 읽는다. */
 const readCsv = (filePath) => {
