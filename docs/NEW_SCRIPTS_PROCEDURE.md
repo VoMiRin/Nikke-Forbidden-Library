@@ -36,6 +36,14 @@ npm test                      # graph-foundation 2.4.1은 5단계 매니페스�
 
 커밋: 대본+등록부 하나, 화자 색 하나.
 
+## 4-1. 공개 시점 표·공식 연표
+
+C·D가 읽는다. 증분 C 회차 전에 맞춘다.
+
+- `data/graph/release_dates.csv`: 메인·이벤트·니케 에피소드·유실물·이벤트 유실물만 담는다(블라블라·전초기지·서브퀘스트는 넣지 않음). 새 타이틀을 분류 끝에 `order`를 이어 붙인다.
+  - 공개일은 정적 데이터 `EventManagerTable.csv`의 배너 리소스 이름 `event_YYMMDD`로 확인할 수 있다(이벤트는 `EVENT_BANNER_<이름>`, 니케·코스튬은 `GACHA_C<resource_id>`를 `CharacterTable`·`Locale_Character`로 이름에 맞춘다).
+- `data/graph/world_history_order.csv`: 정적 데이터의 `HistoryManagerTable` 등이 바뀌었으면 `node scripts/graph/build-world-history.mjs --source <정적 csv 폴더> --snapshot-date <추출일>`로 다시 만든다. 기존 행의 `history_order`가 바뀌지 않았는지 확인한다.
+
 ## 5. GraphRAG 증분 준비 (C·D 본 실행이 끝난 뒤)
 
 ```
