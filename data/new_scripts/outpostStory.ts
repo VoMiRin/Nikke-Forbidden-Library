@@ -203,6 +203,7 @@ export const outpostStoryScripts: ScriptData[] = [
     { id: 'cafe_10', categoryKey: 'outpost_stories', title: '카페', subTitle: '빠릿한 알바', mainChapterFile: '카페.txt' },
     { id: 'cafe_11', categoryKey: 'outpost_stories', title: '카페', subTitle: '어른의 커피', mainChapterFile: '카페.txt' },
     { id: 'cafe_12', categoryKey: 'outpost_stories', title: '카페', subTitle: '설탕 추가금', mainChapterFile: '카페.txt' },
+    { id: 'cafe_13', categoryKey: 'outpost_stories', title: '카페', subTitle: '산타 외 1명', mainChapterFile: '카페.txt' },
 
     // 극장
     { id: 'theater_00', categoryKey: 'outpost_stories', title: '극장', subTitle: '음주 가무', mainChapterFile: '극장.txt' },
@@ -267,6 +268,7 @@ export const outpostStoryScripts: ScriptData[] = [
     { id: 'clothing_store_10', categoryKey: 'outpost_stories', title: '의류 상점', subTitle: '파티의 준비', mainChapterFile: '의류_상점.txt' },
     { id: 'clothing_store_11', categoryKey: 'outpost_stories', title: '의류 상점', subTitle: '성숙한 모델', mainChapterFile: '의류_상점.txt' },
     { id: 'clothing_store_12', categoryKey: 'outpost_stories', title: '의류 상점', subTitle: '애정이 만든 오해', mainChapterFile: '의류_상점.txt' },
+    { id: 'clothing_store_13', categoryKey: 'outpost_stories', title: '의류 상점', subTitle: '뫼비우스의 끈', mainChapterFile: '의류_상점.txt' },
 
     // 쇼핑몰
     { id: 'shopping_mall_00', categoryKey: 'outpost_stories', title: '쇼핑몰', subTitle: '알뜰살뜰 쇼핑 체험', mainChapterFile: '쇼핑몰.txt' },

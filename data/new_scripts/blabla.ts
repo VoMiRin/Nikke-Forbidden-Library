@@ -351,6 +351,7 @@ export const blablaScripts: ScriptData[] = [
     { id: 'blabla_bready_001', categoryKey: 'blabla', section: '개인', title: '브래디', subTitle: '001', mainChapterFile: 'personal/bready.txt' },
     { id: 'blabla_bready_002', categoryKey: 'blabla', section: '개인', title: '브래디', subTitle: '002', mainChapterFile: 'personal/bready.txt' },
     { id: 'blabla_bready_003', categoryKey: 'blabla', section: '개인', title: '브래디', subTitle: '003', mainChapterFile: 'personal/bready.txt' },
+    { id: 'blabla_bready_004', categoryKey: 'blabla', section: '개인', title: '브래디', subTitle: '004', mainChapterFile: 'personal/bready.txt' },
 
     // 브리드
     { id: 'blabla_brid_001', categoryKey: 'blabla', section: '개인', title: '브리드', subTitle: '001', mainChapterFile: 'personal/brid.txt' },
@@ -650,6 +651,7 @@ export const blablaScripts: ScriptData[] = [
     { id: 'blabla_quiry_001', categoryKey: 'blabla', section: '개인', title: '키리', subTitle: '001', mainChapterFile: 'personal/quiry.txt' },
     { id: 'blabla_quiry_002', categoryKey: 'blabla', section: '개인', title: '키리', subTitle: '002', mainChapterFile: 'personal/quiry.txt' },
     { id: 'blabla_quiry_003', categoryKey: 'blabla', section: '개인', title: '키리', subTitle: '003', mainChapterFile: 'personal/quiry.txt' },
+    { id: 'blabla_quiry_004', categoryKey: 'blabla', section: '개인', title: '키리', subTitle: '004', mainChapterFile: 'personal/quiry.txt' },
 
     // 토브
     { id: 'blabla_tove_001', categoryKey: 'blabla', section: '개인', title: '토브', subTitle: '001', mainChapterFile: 'personal/tove.txt' },

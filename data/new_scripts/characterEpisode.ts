@@ -1191,4 +1191,18 @@ export const characterEpisodeScripts: ScriptData[] = [
     { id: 'sky_02', categoryKey: 'character_episodes', title: '스카이', subTitle: '어울리지 않는 호칭', mainChapterFile: '스카이.txt' },
     { id: 'sky_03', categoryKey: 'character_episodes', title: '스카이', subTitle: '마음의 이름', mainChapterFile: '스카이.txt' },
     { id: 'sky_04', categoryKey: 'character_episodes', title: '스카이', subTitle: '언젠가의 대답', mainChapterFile: '스카이.txt' },
+
+    // 브래디 : 산타 슈톨렌
+    { id: 'bready_santastollen_00', categoryKey: 'character_episodes', title: '브래디 : 산타 슈톨렌', subTitle: '산타는 선물을 주고 싶어', mainChapterFile: '브래디_산타_슈톨렌.txt' },
+    { id: 'bready_santastollen_01', categoryKey: 'character_episodes', title: '브래디 : 산타 슈톨렌', subTitle: '산타는 사랑을 알고 싶어', mainChapterFile: '브래디_산타_슈톨렌.txt' },
+    { id: 'bready_santastollen_02', categoryKey: 'character_episodes', title: '브래디 : 산타 슈톨렌', subTitle: '산타는 선물이 되고 싶어', mainChapterFile: '브래디_산타_슈톨렌.txt' },
+    { id: 'bready_santastollen_03', categoryKey: 'character_episodes', title: '브래디 : 산타 슈톨렌', subTitle: '산타는 데이트가 하고 싶어', mainChapterFile: '브래디_산타_슈톨렌.txt' },
+    { id: 'bready_santastollen_04', categoryKey: 'character_episodes', title: '브래디 : 산타 슈톨렌', subTitle: '산타는 사랑을 나누고 싶어', mainChapterFile: '브래디_산타_슈톨렌.txt' },
+
+    // 키리 : 블라인드 루돌프
+    { id: 'quiry_blindrudolph_00', categoryKey: 'character_episodes', title: '키리 : 블라인드 루돌프', subTitle: '쫓겨난 루돌프', mainChapterFile: '키리_블라인드_루돌프.txt' },
+    { id: 'quiry_blindrudolph_01', categoryKey: 'character_episodes', title: '키리 : 블라인드 루돌프', subTitle: '산타를 만난 루돌프', mainChapterFile: '키리_블라인드_루돌프.txt' },
+    { id: 'quiry_blindrudolph_02', categoryKey: 'character_episodes', title: '키리 : 블라인드 루돌프', subTitle: '양보하는 루돌프', mainChapterFile: '키리_블라인드_루돌프.txt' },
+    { id: 'quiry_blindrudolph_03', categoryKey: 'character_episodes', title: '키리 : 블라인드 루돌프', subTitle: '쉬지 못하는 루돌프', mainChapterFile: '키리_블라인드_루돌프.txt' },
+    { id: 'quiry_blindrudolph_04', categoryKey: 'character_episodes', title: '키리 : 블라인드 루돌프', subTitle: '루돌프에게 달콤한 휴식을', mainChapterFile: '키리_블라인드_루돌프.txt' },
 ];
