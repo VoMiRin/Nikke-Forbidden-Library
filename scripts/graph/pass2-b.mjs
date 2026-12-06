@@ -1174,8 +1174,10 @@ const citationProblem = (cite, store) => {
   return null;
 };
 
-export const checkReview = (input, out, { store, problems = REVIEW_PROBLEMS }) => {
+// skipScene: 감사 뒤 증분에서 바뀐 장면처럼 지금 원문과 대조할 수 없는 장면이면 true. 그 인용은 대조하지 않고 skipped로 센다
+export const checkReview = (input, out, { store, problems = REVIEW_PROBLEMS, skipScene = null }) => {
   const errors = [];
+  let skipped = 0;
   const ids = new Set(input.items.map((x) => x.link_id));
   const seen = new Set();
   const judgments = {};
@@ -1190,16 +1192,17 @@ export const checkReview = (input, out, { store, problems = REVIEW_PROBLEMS }) =
     if (!isNonEmptyString(r.reason)) errors.push(`reviews[${i}].reason이 비었다`);
     if (!Array.isArray(r.evidence) || r.evidence.length === 0) errors.push(`reviews[${i}].evidence에 원문 인용을 하나 이상 적는다`);
     else r.evidence.forEach((cite, j) => {
+      if (skipScene && cite && typeof cite === 'object' && skipScene(cite.scene_id)) return void skipped++;
       const problem = citationProblem(cite, store);
       if (problem) errors.push(`reviews[${i}].evidence[${j}] ${problem}`);
     });
   }
   for (const id of ids) if (!seen.has(id)) errors.push(`검토하지 않은 연결 ${id}`);
-  return { errors, reviewed: seen.size, judgments };
+  return { errors, reviewed: seen.size, judgments, skipped_citations: skipped };
 };
 
 /** 원문 인용 검사는 기계가, 의미 판단은 다른 모델이 한다. 표본 통과는 모집단 무오류의 증명이 아니다. */
-export const checkAudit = (input, out, { store, bundleStamps, problems = REVIEW_PROBLEMS }) => {
+export const checkAudit = (input, out, { store, bundleStamps, problems = REVIEW_PROBLEMS, skipScene = null }) => {
   const errors = [];
   const { source_sha256, ...source } = input;
   if (source_sha256 !== sha256(JSON.stringify(source))) errors.push('감사 입력의 해시가 맞지 않는다');
@@ -1212,7 +1215,7 @@ export const checkAudit = (input, out, { store, bundleStamps, problems = REVIEW_
   const reviewed = checkReview(
     { items: input.items.map((x) => ({ link_id: x.audit_id })) },
     { reviews: out.reviews.map((r) => ({ ...r, link_id: r?.audit_id })) },
-    { store, problems },
+    { store, problems, skipScene },
   );
   errors.push(...reviewed.errors);
   for (const r of out.reviews) {

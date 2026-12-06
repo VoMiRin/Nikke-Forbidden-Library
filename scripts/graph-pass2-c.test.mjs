@@ -629,3 +629,33 @@ test('carryOverAudit: 증분에서 철회·이관된 단위는 뒤 회차 PASS �
   assert.ok(!carryOverAudit({ ...base, later: [] }).ok);
   assert.ok(!carryOverAudit({ ...base, withdrawn: new Set(), later: later([{ audit_id: 'CI1__001:a__clh_001', kind: 'unit', item_id: 'a__clh_001' }]) }).ok);
 });
+
+test('validateCShard: 증분에서 바뀐 장면의 옛 판을 가리킨 참조·근거는 원문 대조 없이 철회로 기록한다(증분 2)', () => {
+  const s = goodShard();
+  // b2가 다시 추출되어 옛 줄 번호가 어긋난 상황: 인용이 지금 원문과 맞지 않는다
+  s.candidate_links[1].supporting_evidence[1] = ev('b2', 2, 2, '옛 판의 줄');
+  assert.ok(codes(validateCShard(s, bundle, ctx)).includes('QUOTE_LOCATION'));
+  const retraction = { isRetracted: (inc, sid) => !inc && sid === 'b2' };
+  const r = validateCShard(s, bundle, { ...ctx, retraction });
+  assert.deepEqual(r.errors, []);
+  assert.ok(r.retracted.some((x) => x.scene_id === 'b2' && x.path.includes('supporting_evidence')));
+  assert.ok(r.retracted.some((x) => x.scene_id === 'b2' && x.path.endsWith('target[0]')));
+  // 증분 묶음(뒤 판을 본 묶음)이면 철회하지 않는다
+  assert.ok(codes(validateCShard(s, { ...bundle, increment: 'inc_002' }, { ...ctx, retraction: { isRetracted: (inc, sid) => inc !== 'inc_002' && sid === 'b2' } })).includes('QUOTE_LOCATION'));
+});
+
+test('carryOverAudit: 같은 이야기 다른 단서(other_clue_probes) 중 감사 뒤 바뀐 장면의 것은 비교에서 뺀다(증분 2)', () => {
+  const stamp = { bundle_id: 'C1__001', rules_sha256: 'r', input_sha256: 'i', shard_sha256: 's' };
+  const item = (probeStart, keyword = 'k') => ({ audit_id: 'C1__001:a__clh_001', kind: 'unit', item_id: 'a__clh_001', unit: { item_id: 'a__clh_001', keyword }, other_clue_probes: [{ item_id: 'b__clh_001', scene_id: 'b', line_start: 9 }, { item_id: 'c__clh_001', scene_id: 'c', line_start: probeStart }], links: [] });
+  const base = { audited: { bundle_stamps: [stamp], items: [item(119)] }, current: [stamp], snapshots: new Map(), shardsNow: new Map(), later: [] };
+  const changedScene = (sid) => sid === 'c';
+  const ok = carryOverAudit({ ...base, regenerated: [item(114)], changedScene });
+  assert.ok(ok.ok, ok.errors.join('\n'));
+  // 바뀐 장면의 단서가 빠지고 다른 단서가 대신 들어와도(몇 개만 골라 보여 준다) 목록 전체를 뺀다
+  const swapped = { ...item(119), other_clue_probes: [{ item_id: 'b__clh_001', scene_id: 'b', line_start: 9 }, { item_id: 'd__clh_001', scene_id: 'd', line_start: 3 }] };
+  assert.ok(carryOverAudit({ ...base, regenerated: [swapped], changedScene }).ok);
+  // 바뀐 장면이 아니면 여전히 걸린다
+  assert.ok(carryOverAudit({ ...base, regenerated: [item(114)] }).errors.some((e) => e.includes('달라졌는데')));
+  // 단위 내용이 다르면 여전히 걸린다
+  assert.ok(carryOverAudit({ ...base, regenerated: [item(114, 'other')], changedScene }).errors.some((e) => e.includes('달라졌는데')));
+});

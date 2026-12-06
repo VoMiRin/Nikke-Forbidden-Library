@@ -712,15 +712,23 @@ export const validateCShard = (shard, bundle, ctx) => {
   const clueLinked = new Set(); // 단서 쪽으로 긍정 연결된 자기 단위
   const touched = new Set(); // 어떤 연결에든 나온 자기 단위
 
+  // 증분에서 바뀌거나 지운 장면의 옛 판을 가리킨 참조·근거는 철회 대상이다. 지금 원문과 대조하지 않고 기록만 한다(증분 설계 4.2).
+  // 병합(effectiveEntries)은 끝점이 그 장면인 연결을 뺀다
+  const retracted = [];
+  const isRetractedScene = (sid) => isNonEmptyString(sid) && Boolean(ctx.retraction?.isRetracted(bundle.increment, sid));
+  const refScene = (r) => (r?.ref === 'item' && isNonEmptyString(r.item_id) ? r.item_id.slice(0, r.item_id.lastIndexOf('__')) : r?.scene_id);
+
   const checkEvidence = (ev, p) => {
     if (!ev || typeof ev !== 'object') return err('SCHEMA', p, '근거는 객체여야 한다');
     for (const k of Object.keys(ev)) if (!['scene_id', 'line_start', 'line_end', 'quote'].includes(k)) err('SCHEMA', `${p}.${k}`, `알 수 없는 필드 ${k}`);
+    if (isRetractedScene(ev.scene_id)) return retracted.push({ path: p, scene_id: ev.scene_id });
     if (!isNonEmptyString(ev.scene_id) || !ctx.store.has(ev.scene_id)) return err('EVIDENCE_SCENE', `${p}.scene_id`, `등록 장면이 아니다: ${ev.scene_id}`);
     const why = checkQuote(ctx.store.lines(ev.scene_id), ev.line_start, ev.line_end, ev.quote);
     if (why) err('QUOTE_LOCATION', `${p}.quote`, `${ev.scene_id}: ${why}`);
   };
   const checkRef = (r, p) => {
     if (!r || typeof r !== 'object') return err('REFERENCE', p, '참조는 객체다');
+    if (isRetractedScene(refScene(r))) return retracted.push({ path: p, scene_id: refScene(r) });
     if (r.ref === 'item') {
       for (const k of Object.keys(r)) if (!['ref', 'item_id'].includes(k)) err('REFERENCE', `${p}.${k}`, `item 참조에는 ref·item_id만 적는다`);
       if (!isNonEmptyString(r.item_id) || !CLH_RE.test(r.item_id) || !ctx.clhById.has(r.item_id)) return err('REFERENCE', `${p}.item_id`, `by_title에 없는 단서 항목이다: ${r.item_id}. 단서(__clh_)가 아닌 줄은 ref: "lines"로 적는다`);
@@ -793,7 +801,7 @@ export const validateCShard = (shard, bundle, ctx) => {
       if (!roles || typeof roles !== 'object' || !((roles.clue === 'subject' && roles.reveal === 'target') || (roles.clue === 'target' && roles.reveal === 'subject')) || Object.keys(roles).length !== 2) err('ROLES', `${p}.roles`, '판단 보류의 roles는 방향을 알면 같은 대상과 같은 형식, 모르면 null이다');
     }
     // 다른 대상은 제시 쌍에만
-    if (link.verdict === '다른 대상' && ends.subject && ends.target) {
+    if (link.verdict === '다른 대상' && ends.subject && ends.target && !isRetractedScene(refScene(ends.subject)) && !isRetractedScene(refScene(ends.target))) {
       const ka = endKeys(ends.subject, ctx.clhByScene);
       const kb = endKeys(ends.target, ctx.clhByScene);
       if (!ka.some((a) => kb.some((b) => pairKeys.has([a, b].sort().join('|'))))) err('UNSOLICITED_REJECTION', p, '다른 대상은 묶음의 suggested_pairs를 기각할 때만 적는다');
@@ -872,7 +880,7 @@ export const validateCShard = (shard, bundle, ctx) => {
     const ids = (m.targets ?? []).map((t) => t?.id).filter(Boolean);
     if (ids.length >= 2 && new Set(ids).size === 1) warn('MERGE_SAME_ID', p, '이미 같은 ID인 대상을 올렸다');
   });
-  return { errors, warnings };
+  return { errors, warnings, retracted };
 };
 
 // ---------------------------------------------------------------------------
@@ -1185,7 +1193,7 @@ export const shardDriftUnits = (before, after) => {
 /** 앞 회차 표본 층 모집단 변화로 들어간 외부 변경 항목(단위 자체는 안 바뀜)의 cause 표지 */
 export const SAMPLE_DRIFT_CAUSE = '층 모집단 변화로';
 export const isSampleDriftItem = (x) => x?.kind === 'external_change' && typeof x.cause === 'string' && x.cause.includes(SAMPLE_DRIFT_CAUSE);
-export const carryOverAudit = ({ audited, current, snapshots, shardsNow, regenerated, later, withdrawn = new Set() }) => {
+export const carryOverAudit = ({ audited, current, snapshots, shardsNow, regenerated, later, withdrawn = new Set(), changedScene = () => false }) => {
   const errors = [];
   const before = audited.bundle_stamps;
   if (before.length !== current.length || before.some((s, i) => s.bundle_id !== current[i].bundle_id)) return { ok: false, errors: ['회차 구성이 바뀌었다'], changes: [] };
@@ -1221,9 +1229,18 @@ export const carryOverAudit = ({ audited, current, snapshots, shardsNow, regener
     if (gone.length) errors.push(`다시 만든 감사 항목에서 빠졌다: ${gone.join(', ')}`);
     // scene_order는 코퍼스 전체 장면 순번이라 대본이 추가되면 뒤 장면 값이 밀린다(증분 1: 새 이야기가 끼어 11회차 160항목).
     // 기존 장면끼리의 앞뒤는 그대로라 표본 선택은 같고, 판정 내용도 아니므로 비교에서 뺀다
-    const stable = (x) => JSON.stringify(x, (k, v) => (k === 'scene_order' ? undefined : v));
-    const was = new Map(audited.items.map((x) => [x.audit_id, stable(x)]));
-    const moved = regenerated.filter((x) => was.get(x.audit_id) !== stable(x));
+    // other_clue_probes(같은 이야기의 다른 단서, 감사자에게 보여 주는 맥락)는 감사 뒤 증분에서 바뀐 장면의 단서가 재추출로 줄 범위·ID가 달라지고,
+    // 몇 개만 골라 보여 주므로 그 단서가 빠지면 다른 단서가 대신 들어온다. 판정 내용이 아니고 바뀐 장면의 단서는 증분 회차가 새로 판정하므로,
+    // 옛 목록이나 새 목록이 바뀐 장면을 담으면 목록 전체를 비교에서 뺀다(증분 2: cafe_03 재추출로 cafe_00__clh_001, clothing_store_07로 C1__221)
+    const touchesChanged = (x) => (x?.other_clue_probes ?? []).some((p) => changedScene(p?.scene_id));
+    const stable = (x, dropProbes) => JSON.stringify(x, (k, v) => (k === 'scene_order' || (dropProbes && k === 'other_clue_probes') ? undefined : v));
+    const was = new Map(audited.items.map((x) => [x.audit_id, x]));
+    const moved = regenerated.filter((x) => {
+      const o = was.get(x.audit_id);
+      if (!o) return true;
+      const drop = touchesChanged(o) || touchesChanged(x);
+      return stable(o, drop) !== stable(x, drop);
+    });
     const uncovered = moved.filter((x) => !ids.has(x.item_id ?? x.audit_id)).map((x) => x.audit_id);
     if (uncovered.length) errors.push(`다시 만든 감사 항목이 달라졌는데 뒤 회차 PASS 감사가 덮지 않았다: ${uncovered.join(', ')}`);
   }
@@ -1600,12 +1617,32 @@ export const buildCIncrement = async ({ run, incId, maxUnits = MAX_UNITS, maxCha
   const fresh = all.units.filter((u) => sceneIds.has(u.scene_id));
   const freshKeys = new Set(fresh.map((u) => u.key).filter((k) => !k.startsWith('item:')));
   const hinted = new Set(all.hints.filter((h) => sceneIds.has(h.scene_id)).flatMap((h) => h.related_scene_ids));
+  // 옛 연결의 끝점이 이번 증분에서 바뀌거나 지운 장면이면 그 연결은 철회된다(effectiveEntries). 상대 끝의 단서는 상태와 관계없이 다시 본다
+  const changedIds = new Set([...scope.changed_scenes, ...(scope.deleted_scenes ?? [])].map((x) => x.scene_id));
+  const lostLinks = new Map(); // item_id → [link_id]
+  for (const b of plan.bundles) {
+    const shardPath = path.join(P.shards, `${b.bundle_id}.json`);
+    if (!fs.existsSync(shardPath)) continue;
+    const raw = JSON.parse(fs.readFileSync(shardPath, 'utf8'));
+    const shard = raw.shard ?? raw;
+    for (const l of shard.candidate_links ?? []) {
+      const ends = [l.subject?.[0], l.target?.[0]];
+      const sceneOf = (x) => (x?.ref === 'item' ? sceneOfItemId(x.item_id) : x?.scene_id);
+      if (!ends.some((x) => changedIds.has(sceneOf(x)))) continue;
+      for (const x of ends) {
+        if (x?.ref !== 'item' || changedIds.has(sceneOf(x))) continue;
+        lostLinks.set(x.item_id, [...(lostLinks.get(x.item_id) ?? []), l.link_id]);
+      }
+    }
+  }
   const revisit = [];
   for (const u of all.units) {
     if (sceneIds.has(u.scene_id)) continue;
     const st = status.statuses[u.item_id];
-    if (!st || !['짝 없음', '보류'].includes(st.status)) continue;
+    const lost = lostLinks.get(u.item_id);
+    if (!st || (!['짝 없음', '보류'].includes(st.status) && !lost)) continue;
     const reasons = [];
+    if (lost) reasons.push(`옛 연결의 상대 장면이 바뀌어 연결 철회(${lost.join(', ')})`);
     const hit = u.scan_hits.filter((h) => sceneIds.has(h.scene_id));
     if (hit.length) reasons.push(`C-0 검색어가 새 장면에 걸림(${[...new Set(hit.map((h) => h.scene_id))].join(', ')})`);
     if (hinted.has(u.scene_id)) reasons.push('새 장면의 장면 간 힌트가 이 장면을 가리킴');
@@ -1743,8 +1780,8 @@ const validateOne = (P, bundleId, ctx) => {
   const s = loadShard(P, bundleId);
   if (s.missing) return { bundle, status: 'missing', errors: [{ code: 'NO_OUTPUT', path: '$', message: '출력 파일이 없다' }], warnings: [] };
   if (s.parseError) return { bundle, status: 'fail', errors: [{ code: 'JSON_PARSE', path: '$', message: s.parseError }], warnings: [] };
-  const { errors, warnings } = validateCShard(s.shard, bundle, { ...ctx, scanById: new Map(cand.hits.map((h) => [h.scan_id, h])), unitTermCounts: unitTermCountsOf(P, bundleId) });
-  return { bundle, shard: s.shard, status: errors.length ? 'fail' : 'pass', errors, warnings };
+  const { errors, warnings, retracted } = validateCShard(s.shard, bundle, { ...ctx, scanById: new Map(cand.hits.map((h) => [h.scan_id, h])), unitTermCounts: unitTermCountsOf(P, bundleId) });
+  return { bundle, shard: s.shard, status: errors.length ? 'fail' : 'pass', errors, warnings, retracted };
 };
 const countBy = (list) => list.reduce((acc, x) => ((acc[x.code] = (acc[x.code] ?? 0) + 1), acc), {});
 const stampPath = (P, bundleId) => path.join(P.stamps, `${bundleId}.json`);
@@ -1761,6 +1798,7 @@ const printResult = (bundleId, r) => {
   console.log(`${tag} ${bundleId}: 오류 ${r.errors.length}건, 경고 ${r.warnings.length}건`);
   for (const e of r.errors) console.log(`  ERROR ${e.code} ${e.path}: ${e.message}`);
   for (const w of r.warnings) console.log(`  WARN  ${w.code} ${w.path}: ${w.message}`);
+  if (r.retracted?.length) console.log(`  철회 참조 ${r.retracted.length}건(증분에서 바뀐 장면의 옛 판, 원문 대조 안 함): ${[...new Set(r.retracted.map((x) => x.scene_id))].join(', ')}`);
 };
 const argValue = (args, name) => {
   const a = args.find((x) => x.startsWith(`--${name}=`));
@@ -2055,6 +2093,9 @@ const main = async () => {
       const current = stampsUpTo(w);
       let stamps = current;
       let carry = null;
+      const waveIncrement = plan.bundles.find((b) => b.wave === w)?.increment ?? null;
+      // 감사 뒤 증분에서 바뀐 장면: 그 장면을 가리킨 판정은 증분 회차가 다시 보므로, 옛 판을 인용한 감사 근거는 지금 원문과 대조하지 않는다
+      const changedScene = (sid) => Boolean(sid) && Boolean(ctx.retraction?.isRetracted(waveIncrement, sid));
       if (JSON.stringify(input.bundle_stamps) !== JSON.stringify(current)) {
         const snapshots = new Map(input.bundle_stamps.map((s) => {
           const f = path.join(shardStore, `${s.shard_sha256}.json`);
@@ -2071,10 +2112,10 @@ const main = async () => {
         } catch (e) {
           regenerated = { error: e.message };
         }
-        carry = carryOverAudit({ audited: input, current, snapshots, shardsNow: new Map(current.map((s) => [s.bundle_id, shardText(s.bundle_id)])), regenerated, later, withdrawn: withdrawnAll() });
+        carry = carryOverAudit({ audited: input, current, snapshots, shardsNow: new Map(current.map((s) => [s.bundle_id, shardText(s.bundle_id)])), regenerated, later, withdrawn: withdrawnAll(), changedScene });
         if (carry.ok) stamps = input.bundle_stamps;
       }
-      const r = checkAudit(input, out, { store: ctx.store, bundleStamps: stamps, problems: C_REVIEW_PROBLEMS });
+      const r = checkAudit(input, out, { store: ctx.store, bundleStamps: stamps, problems: C_REVIEW_PROBLEMS, skipScene: changedScene });
       if (carry && !carry.ok) r.errors.push(...carry.errors.map((e) => `이어 인정 불가: ${e}`));
       if (!r.errors.length && !carry) storeShards(current);
       return { ...r, input, out, carry };
@@ -2103,6 +2144,7 @@ const main = async () => {
         for (const c of r.carry.changes) console.log(`  [이어 인정] ${c.bundle_id}: 연결 ${c.links.join(',') || '-'} / 지운 연결 ${c.removed_links.join(',') || '-'} / 자기 상태 ${c.unlinked.join(',') || '-'} / 병합 제안 ${c.merge_suggestions.join(',') || '-'} → 회차 ${c.covered_by.join(',')} 감사가 덮음`);
       }
       console.log(`${r.errors.length ? '[FAIL]' : '[PASS]'} 감사 ${r.reviewed}/${input.items.length}항목, 판정 ${JSON.stringify(r.judgments)}${r.carry?.ok ? ' (shard 변경 이어 인정)' : ''}`);
+      if (r.skipped_citations) console.log(`  감사 근거 중 감사 뒤 증분에서 바뀐 장면 인용 ${r.skipped_citations}건은 원문 대조 안 함`);
       const reviews = Array.isArray(out.reviews) ? out.reviews : [];
       const problemCounts = reviews.flatMap((x) => x.problems ?? []).reduce((acc, c) => ((acc[c] = (acc[c] ?? 0) + 1), acc), {});
       console.log(`[audit-check] 감사자 ${out.auditor_family ?? '?'} / ${out.auditor_model ?? '?'} / 세션 ${out.auditor_session ?? '?'}, 문제 코드 ${JSON.stringify(problemCounts)}`);
