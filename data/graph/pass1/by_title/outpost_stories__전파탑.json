@@ -1,410 +1,12 @@
 {
   "schema_version": "1.3.0",
-  "generated_at": "2026-11-25T06:29:38.449Z",
+  "generated_at": "2026-12-06T03:23:37.795Z",
   "title_id": "outpost_stories__전파탑",
   "category": "outpost_stories",
   "title": "전파탑",
   "source_file": "public/scripts/outpost_stories/전파탑.txt",
   "scene_count": 10,
   "scenes": [
-    {
-      "scene_id": "radio_tower_00",
-      "title_id": "outpost_stories__전파탑",
-      "category": "outpost_stories",
-      "source_file": "public/scripts/outpost_stories/전파탑.txt",
-      "source_sha256": "e7926a079409a94d9a883bd21e4fa050da72e160252bc2d6e0515e85403242aa",
-      "route": {
-        "is_branch_point": false,
-        "next_routes": [],
-        "incoming_routes": [],
-        "parallel_scene_ids": []
-      },
-      "mechanical_validated": true,
-      "chronology_type": "present",
-      "chronology_segments": [],
-      "is_plot_critical": false,
-      "summary": "전초기지에서 가장 전파가 잘 터지는 전파탑에서 엑시아가 게임을 하려던 중, TV 전파가 잡히지 않는다며 시그널이 찾아온다. 시그널이 인기 드라마 '한겨울 밤의 꿈'을 보려 한다는 것을 간파한 엑시아는 전파탑 안에서 TV를 시청하도록 허락해 준다.",
-      "participants": {
-        "present_in_scene": [
-          {
-            "item_id": "radio_tower_00__pis_001",
-            "speaker_label": "엑시아",
-            "entity_id": "char_엑시아",
-            "is_generic_role": false
-          },
-          {
-            "item_id": "radio_tower_00__pis_002",
-            "speaker_label": "지휘관",
-            "entity_id": "char_지휘관",
-            "is_generic_role": false
-          },
-          {
-            "item_id": "radio_tower_00__pis_003",
-            "speaker_label": "시그널",
-            "entity_id": "char_시그널",
-            "is_generic_role": false
-          }
-        ],
-        "present_silent": [],
-        "remote_or_voice_only": [],
-        "mentioned_only": [
-          {
-            "item_id": "radio_tower_00__mnt_001",
-            "surface_text": "전초기지",
-            "entity_id": null,
-            "entity_type": "location",
-            "line_start": 3,
-            "line_end": 3,
-            "quote": "엑시아: 여기가- 전초기지 안에서-",
-            "chronology_type": "present",
-            "in_branch_option": null
-          },
-          {
-            "item_id": "radio_tower_00__mnt_002",
-            "surface_text": "노벨",
-            "entity_id": "char_노벨",
-            "entity_type": "character",
-            "line_start": 9,
-            "line_end": 9,
-            "quote": "엑시아: 노벨도 일이 있어서 오늘은 못 올라온다고 했으니-",
-            "chronology_type": "present",
-            "in_branch_option": null
-          },
-          {
-            "item_id": "radio_tower_00__mnt_003",
-            "surface_text": "파이널- 퀘스트",
-            "entity_id": null,
-            "entity_type": "item",
-            "line_start": 10,
-            "line_end": 10,
-            "quote": "엑시아: 어서 파이널- 퀘스트를 깔아봐야겠군요-",
-            "chronology_type": "present",
-            "in_branch_option": null
-          },
-          {
-            "item_id": "radio_tower_00__mnt_004",
-            "surface_text": "전파탑",
-            "entity_id": null,
-            "entity_type": "location",
-            "line_start": 62,
-            "line_end": 62,
-            "quote": "시그널: 그, 그래서··· 여긴 전파탑이니까 혹시나 잡아주실 수 있을까 해서요···.",
-            "chronology_type": "present",
-            "in_branch_option": null
-          },
-          {
-            "item_id": "radio_tower_00__mnt_005",
-            "surface_text": "한겨울 밤의 꿈",
-            "entity_id": null,
-            "entity_type": "item",
-            "line_start": 63,
-            "line_end": 63,
-            "quote": "엑시아: 혹시 [한겨울 밤의 꿈] 때문에 그러는 겁니까?",
-            "chronology_type": "present",
-            "in_branch_option": null
-          }
-        ],
-        "document_author": null
-      },
-      "forms_of_address": [
-        {
-          "item_id": "radio_tower_00__foa_001",
-          "from_speaker": "엑시아",
-          "to_target": "지휘관",
-          "address_term": "뉴- 비",
-          "line_start": 109,
-          "line_end": 109,
-          "quote": "엑시아: 뉴- 비-",
-          "chronology_type": "present",
-          "in_branch_option": null
-        }
-      ],
-      "unknown_speakers": [],
-      "descriptor_speakers": [],
-      "same_scene_speaker_groups": [],
-      "cross_scene_hints": [],
-      "choice_branches": [],
-      "events_and_claims": [
-        {
-          "item_id": "radio_tower_00__eac_001",
-          "epistemic_type": "character_claim",
-          "confidence": null,
-          "actor_or_speaker": "지휘관",
-          "summary": "엑시아가 이곳이 전초기지 안에서 가장 전파가 잘 터지는 곳이냐고 묻자 지휘관이 맞다고 확인해 준다.",
-          "line_start": 2,
-          "line_end": 8,
-          "claim_line": 6,
-          "quote": "엑시아: 흐-음-\n엑시아: 여기가- 전초기지 안에서-\n엑시아: 가- 장- 전파가 잘 터지는 곳입니까?\n[CHOICE_START]\n  [OPTION TEXT=\"맞아.\"]\n  [OPTION_END]\n[CHOICE_END]",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_002",
-          "epistemic_type": "character_claim",
-          "confidence": null,
-          "actor_or_speaker": "엑시아",
-          "summary": "엑시아는 노벨이 일이 있어 오늘 못 올라온다고 했다며, 일일 퀘스트 마감이 얼마 남지 않았으니 어서 파이널 퀘스트를 설치해야겠다고 말한다.",
-          "line_start": 9,
-          "line_end": 11,
-          "claim_line": 9,
-          "quote": "엑시아: 노벨도 일이 있어서 오늘은 못 올라온다고 했으니-\n엑시아: 어서 파이널- 퀘스트를 깔아봐야겠군요-\n엑시아: 일퀘 마감이 얼마 남지 않았어요-",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_003",
-          "epistemic_type": "established_event",
-          "confidence": null,
-          "actor_or_speaker": "시그널, 지휘관, 엑시아",
-          "summary": "문밖에서 노크 소리와 함께 시그널의 목소리가 들리고, 시그널이 지휘관도 있었냐며 반가워하자 엑시아가 지휘관의 등 뒤로 숨는다.",
-          "line_start": 12,
-          "line_end": 26,
-          "claim_line": null,
-          "quote": "똑똑-\n엑시아: ??\n[CHOICE_START]\n  [OPTION TEXT=\"누구지?\"]\n  [OPTION_END]\n[CHOICE_END]\n문밖에서 작은 목소리가 들려왔다.\n시그널: 저··· 저어··· 계, 계신가요...?\n[CHOICE_START]\n  [OPTION TEXT=\"시그널?\"]\n  [OPTION_END]\n[CHOICE_END]\n엑시아: !!\n시그널: 지, 지휘관도 계셨군요!\n엑시아가 냉큼 등 뒤로 숨는 것이 느껴졌다.",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_004",
-          "epistemic_type": "established_event",
-          "confidence": null,
-          "actor_or_speaker": "시그널, 엑시아, 지휘관",
-          "summary": "시그널이 부탁할 것이 있다며 들어가도 되는지 묻자 엑시아가 강하게 고개를 젓고, 지휘관이 안 된다고 전해준다.",
-          "line_start": 27,
-          "line_end": 33,
-          "claim_line": null,
-          "quote": "시그널: 저어··· 부, 부탁드리고 싶은 게 있어서 그런데···.\n시그널: 드, 들어가도 될까요?\n엑시아가 강하게 고개를 저었다.\n[CHOICE_START]\n  [OPTION TEXT=\"안 된다고 하는데.\"]\n  [OPTION_END]\n[CHOICE_END]",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_005",
-          "epistemic_type": "established_event",
-          "confidence": null,
-          "actor_or_speaker": "시그널, 엑시아, 지휘관",
-          "summary": "시그널이 문밖에서 이야기하는 것은 괜찮은지 묻자 엑시아가 고개를 끄덕이고, 지휘관이 괜찮다고 전하자 시그널이 안도한다.",
-          "line_start": 34,
-          "line_end": 43,
-          "claim_line": null,
-          "quote": "시그널: !!!\n시그널: 어··· 그, 그러시군요···!\n시그널: 그, 그럴 수 있죠! 들어가는 게 싫으실 수 있죠···.\n시그널: 그, 그럼 이렇게 문밖에서 이야기하는 건 괘, 괜찮으실까요···?\n엑시아가 고개를 끄덕였다.\n[CHOICE_START]\n  [OPTION TEXT=\"문밖은 괜찮대.\"]\n  [OPTION_END]\n[CHOICE_END]\n시그널: 아, 다, 다행이다···.",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_006",
-          "epistemic_type": "character_claim",
-          "confidence": null,
-          "actor_or_speaker": "시그널",
-          "summary": "지휘관이 무슨 일인지 묻자 시그널은 TV가 안 나온다며 나오게 하는 방법을 아는지 묻는다.",
-          "line_start": 44,
-          "line_end": 55,
-          "claim_line": 54,
-          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"무슨 일이길래 그래?\"]\n  [OPTION_END]\n[CHOICE_END]\n시그널: 저··· 그, 그게···.\n시그널: T, TV가··· 안··· 와서···.\n[CHOICE_START]\n  [OPTION TEXT=\"잘 안 들려.\"]\n  [OPTION_END]\n[CHOICE_END]\n시그널: T, TV가 안 나와서요!\n시그널: 혹시 나오게 하는 방법을 알고 계시나요!!",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_007",
-          "epistemic_type": "character_claim",
-          "confidence": null,
-          "actor_or_speaker": "시그널",
-          "summary": "지휘관이 TV가 켜지지 않는 것이냐고 묻자, 시그널은 켜지지만 전파가 안 잡힌다고 떠서 전파탑에서 전파를 잡아줄 수 있을까 해 찾아왔다고 설명한다.",
-          "line_start": 56,
-          "line_end": 62,
-          "claim_line": 61,
-          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"켜지지 않는다는 거야?\"]\n  [OPTION_END]\n[CHOICE_END]\n시그널: 아, 아뇨! 켜지긴 켜지는데···.\n시그널: 전파가 안 잡힌다고 떠서···.\n시그널: 그, 그래서··· 여긴 전파탑이니까 혹시나 잡아주실 수 있을까 해서요···.",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_008",
-          "epistemic_type": "character_claim",
-          "confidence": null,
-          "actor_or_speaker": "엑시아",
-          "summary": "엑시아는 이 시간에 TV 전파가 잡히지 않아 안절부절못하는 것으로 보아, 강한 중독성을 지닌 요즘 가장 인기 있는 드라마 '한겨울 밤의 꿈'을 시청하려는 것이라고 추리한다.",
-          "line_start": 63,
-          "line_end": 70,
-          "claim_line": 70,
-          "quote": "엑시아: 혹시 [한겨울 밤의 꿈] 때문에 그러는 겁니까?\n시그널: 그, 그걸 어떻게···!\n엑시아: 지금 이 시간에 TV 전파가 잡히지 않아 안절부절못하는 모습은-\n엑시아: 약 한- 두 시간 이내에 목표로 하는 무언가를 시청해야 하는 것이-겠죠-\n엑시아: 이 시-간에 방송하는 것- 중.\n엑시아: 이런 증세를 일으킬 만큼 강한 중독성을 지닌 TV 프로그램은-\n엑시아: 요즘 가장 핫-한 바로 그 드라마-\n엑시아: 한겨울 밤의 꿈뿐이겠죠-",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_009",
-          "epistemic_type": "character_claim",
-          "confidence": null,
-          "actor_or_speaker": "시그널",
-          "summary": "시그널은 엑시아의 추리가 정확하다며 감탄한다.",
-          "line_start": 71,
-          "line_end": 71,
-          "claim_line": 71,
-          "quote": "시그널: 우··· 우와···! 정확해요!",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_010",
-          "epistemic_type": "established_event",
-          "confidence": null,
-          "actor_or_speaker": "엑시아",
-          "summary": "엑시아는 시그널에게 프로그램을 시청할 때 얌전히 보는 편인지 화려한 리액션을 하는 편인지 묻는다.",
-          "line_start": 72,
-          "line_end": 76,
-          "claim_line": null,
-          "quote": "엑시아: 이 정도는 아무것도 아닙니다-\n엑시아: ··· ···.\n엑시아: 혹시- 덕질할 때 얌전히 시청하는 타입입니까-?\n시그널: 네···?\n엑시아: 아니면 화-려한 리액션을 해야만 재-미를 느끼는 타입입니까-?",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_011",
-          "epistemic_type": "character_claim",
-          "confidence": null,
-          "actor_or_speaker": "시그널",
-          "summary": "시그널은 시청할 때 리액션 같은 것은 하지 않는다고 답한다.",
-          "line_start": 77,
-          "line_end": 77,
-          "claim_line": 77,
-          "quote": "시그널: 리, 리액션 같은 거··· 안 하는데··· 요···.",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_012",
-          "epistemic_type": "established_event",
-          "confidence": null,
-          "actor_or_speaker": "엑시아, 지휘관, 시그널",
-          "summary": "엑시아가 전파탑에 TV를 가져와서 봐도 상관없다고 허락하자, 시그널이 감사해하며 TV를 가져오러 뛰어간다.",
-          "line_start": 78,
-          "line_end": 87,
-          "claim_line": null,
-          "quote": "엑시아: 아니라면- 여기에 TV를 가져와서 봐도 상관없습니다-\n시그널: !!\n시그널: 저, 정말인가요···?\n엑시아가 고개를 끄덕였다.\n[CHOICE_START]\n  [OPTION TEXT=\"그렇다고 하네.\"]\n  [OPTION_END]\n[CHOICE_END]\n시그널: 가, 감사합니다! 어, 얼른 가져올게요!\n시그널이 우다다다- 뛰어가는 소리가 들렸다.",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_013",
-          "epistemic_type": "character_claim",
-          "confidence": null,
-          "actor_or_speaker": "엑시아",
-          "summary": "지휘관이 정말 괜찮겠냐고 묻자 엑시아는 덕질의 위기에 빠진 덕후가 있다면 도와야 하는 법이라며 괜찮다고 답한다.",
-          "line_start": 88,
-          "line_end": 94,
-          "claim_line": 94,
-          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"정말 괜찮겠어?\"]\n  [OPTION_END]\n[CHOICE_END]\n엑시아: 괜-찮습니다-\n엑시아: 덕질-의 위기에 빠진 덕후가 있다면-\n엑시아: 도와야- 하는 법이니까요.",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_014",
-          "epistemic_type": "character_claim",
-          "confidence": null,
-          "actor_or_speaker": "지휘관",
-          "summary": "지휘관은 시그널을 도와주는 엑시아에게 착하다고 칭찬한다.",
-          "line_start": 95,
-          "line_end": 98,
-          "claim_line": 96,
-          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"착하네.\"]\n  [OPTION_END]\n[CHOICE_END]",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_015",
-          "epistemic_type": "established_event",
-          "confidence": null,
-          "actor_or_speaker": "시그널, 엑시아, 지휘관",
-          "summary": "시그널이 작은 TV를 들고 돌아와 구석에 쭈그려 앉아 숨을 참아가며 드라마 '한겨울 밤의 꿈'을 보기 시작한다.",
-          "line_start": 99,
-          "line_end": 108,
-          "claim_line": null,
-          "quote": "잠시 후 시그널이 조그마한 TV를 들고 돌아왔다.\n시그널은 연신 감사하다며 인사를 한 후 구석에 쭈그려 앉아.\n인기 드라마, 한겨울 밤의 꿈을 보기 시작했다.\n시그널: 흐··· 흐으읍··· 흐으읍···.\n숨을 참아가며.\n엑시아: ··· ···.\n[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__eac_016",
-          "epistemic_type": "established_event",
-          "confidence": null,
-          "actor_or_speaker": "엑시아, 시그널",
-          "summary": "엑시아가 시그널에게 숨 정도는 쉬어도 된다고 전해달라고 하자 시그널이 정말 숨은 쉬어도 되는 거냐며 안도하고 감사해한다.",
-          "line_start": 109,
-          "line_end": 115,
-          "claim_line": null,
-          "quote": "엑시아: 뉴- 비-\n엑시아: 저- 분에게 숨 정도는 쉬어도 된다고 전해주세요-\n시그널: !!\n시그널: 흐에에···?! 저, 정말요? 숨은 쉬어도 되는 거군요!\n엑시아: 그렇-습니다-\n시그널: 후, 후에에··· 가, 감사합니다···.\n즐거운 오후였다.",
-          "refers_to_past": false,
-          "chronology_type": "present",
-          "in_branch_option": null
-        }
-      ],
-      "clues_and_hooks": [
-        {
-          "item_id": "radio_tower_00__clh_001",
-          "keyword": "전파탑",
-          "category": "location",
-          "subject": null,
-          "detail": "전초기지 안에서 가장 전파가 잘 터지는 곳.",
-          "line_start": 3,
-          "line_end": 8,
-          "quote": "엑시아: 여기가- 전초기지 안에서-\n엑시아: 가- 장- 전파가 잘 터지는 곳입니까?\n[CHOICE_START]\n  [OPTION TEXT=\"맞아.\"]\n  [OPTION_END]\n[CHOICE_END]",
-          "chronology_type": "present",
-          "in_branch_option": null
-        },
-        {
-          "item_id": "radio_tower_00__clh_002",
-          "keyword": "한겨울 밤의 꿈",
-          "category": "item",
-          "subject": null,
-          "detail": "요즘 가장 인기 있고 강한 중독성을 지닌 TV 드라마로, 시그널이 전파탑까지 TV를 들고 와서 시청한다.",
-          "line_start": 63,
-          "line_end": 70,
-          "quote": "엑시아: 혹시 [한겨울 밤의 꿈] 때문에 그러는 겁니까?\n시그널: 그, 그걸 어떻게···!\n엑시아: 지금 이 시간에 TV 전파가 잡히지 않아 안절부절못하는 모습은-\n엑시아: 약 한- 두 시간 이내에 목표로 하는 무언가를 시청해야 하는 것이-겠죠-\n엑시아: 이 시-간에 방송하는 것- 중.\n엑시아: 이런 증세를 일으킬 만큼 강한 중독성을 지닌 TV 프로그램은-\n엑시아: 요즘 가장 핫-한 바로 그 드라마-\n엑시아: 한겨울 밤의 꿈뿐이겠죠-",
-          "chronology_type": "present",
-          "in_branch_option": null
-        }
-      ],
-      "relationship_and_lore_notes": [],
-      "reviewed_gaps": [],
-      "unregistered_entity_candidates": [
-        {
-          "item_id": "radio_tower_00__uec_001",
-          "surface_text": "전초기지",
-          "suggested_type": "location",
-          "line_start": 3
-        },
-        {
-          "item_id": "radio_tower_00__uec_002",
-          "surface_text": "파이널- 퀘스트",
-          "suggested_type": "item",
-          "line_start": 10
-        },
-        {
-          "item_id": "radio_tower_00__uec_003",
-          "surface_text": "전파탑",
-          "suggested_type": "location",
-          "line_start": 62
-        },
-        {
-          "item_id": "radio_tower_00__uec_004",
-          "surface_text": "한겨울 밤의 꿈",
-          "suggested_type": "item",
-          "line_start": 63
-        }
-      ]
-    },
     {
       "scene_id": "radio_tower_01",
       "title_id": "outpost_stories__전파탑",
@@ -6896,6 +6498,481 @@
           "surface_text": "전파탑",
           "suggested_type": "location",
           "line_start": 132
+        }
+      ]
+    },
+    {
+      "scene_id": "radio_tower_00",
+      "title_id": "outpost_stories__전파탑",
+      "category": "outpost_stories",
+      "source_file": "public/scripts/outpost_stories/전파탑.txt",
+      "source_sha256": "acb13db9afa79e6a2db68d1d5a1a01f0683a32f22a5334b70546bc54e239c00a",
+      "route": {
+        "is_branch_point": false,
+        "next_routes": [],
+        "incoming_routes": [],
+        "parallel_scene_ids": []
+      },
+      "mechanical_validated": true,
+      "chronology_type": "present",
+      "chronology_segments": [],
+      "is_plot_critical": false,
+      "summary": "전초기지 안에서 전파가 가장 잘 터지는 전파탑에서 엑시아와 지휘관이 있을 때, TV 전파가 잡히지 않는다며 시그널이 찾아온다. 엑시아는 시그널이 인기 드라마 한겨울 밤의 꿈을 보려는 것을 알아맞히고 리액션 없이 얌전히 본다는 것을 확인한 뒤 전파탑에서 TV를 시청하도록 허락한다.",
+      "participants": {
+        "present_in_scene": [
+          {
+            "item_id": "radio_tower_00__pis_001",
+            "speaker_label": "엑시아",
+            "entity_id": "char_엑시아",
+            "is_generic_role": false
+          },
+          {
+            "item_id": "radio_tower_00__pis_002",
+            "speaker_label": "지휘관",
+            "entity_id": "char_지휘관",
+            "is_generic_role": false
+          },
+          {
+            "item_id": "radio_tower_00__pis_003",
+            "speaker_label": "시그널",
+            "entity_id": "char_시그널",
+            "is_generic_role": false
+          }
+        ],
+        "present_silent": [],
+        "remote_or_voice_only": [],
+        "mentioned_only": [
+          {
+            "item_id": "radio_tower_00__mnt_001",
+            "surface_text": "전초기지",
+            "entity_id": null,
+            "entity_type": "location",
+            "line_start": 3,
+            "line_end": 3,
+            "quote": "엑시아: 여기가- 전초기지 안에서-",
+            "chronology_type": "present",
+            "in_branch_option": null
+          },
+          {
+            "item_id": "radio_tower_00__mnt_002",
+            "surface_text": "노벨",
+            "entity_id": "char_노벨",
+            "entity_type": "character",
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "엑시아: 노벨도 일이 있어서 오늘은 못 올라온다고 했으니-",
+            "chronology_type": "present",
+            "in_branch_option": null
+          },
+          {
+            "item_id": "radio_tower_00__mnt_003",
+            "surface_text": "파이널- 퀘스트",
+            "entity_id": null,
+            "entity_type": "item",
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "엑시아: 어서 파이널- 퀘스트를 깔아봐야겠군요-",
+            "chronology_type": "present",
+            "in_branch_option": null
+          },
+          {
+            "item_id": "radio_tower_00__mnt_004",
+            "surface_text": "전파탑",
+            "entity_id": null,
+            "entity_type": "location",
+            "line_start": 62,
+            "line_end": 62,
+            "quote": "시그널: 그, 그래서··· 여긴 전파탑이니까 혹시나 잡아주실 수 있을까 해서요···.",
+            "chronology_type": "present",
+            "in_branch_option": null
+          },
+          {
+            "item_id": "radio_tower_00__mnt_005",
+            "surface_text": "한겨울 밤의 꿈",
+            "entity_id": null,
+            "entity_type": "item",
+            "line_start": 70,
+            "line_end": 70,
+            "quote": "엑시아: 한겨울 밤의 꿈뿐이겠죠-",
+            "chronology_type": "present",
+            "in_branch_option": null
+          }
+        ],
+        "document_author": null
+      },
+      "forms_of_address": [
+        {
+          "item_id": "radio_tower_00__foa_001",
+          "from_speaker": "시그널",
+          "to_target": "지휘관",
+          "address_term": "지휘관",
+          "line_start": 25,
+          "line_end": 25,
+          "quote": "시그널: 지, 지휘관도 계셨군요!",
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__foa_002",
+          "from_speaker": "엑시아",
+          "to_target": "지휘관",
+          "address_term": "뉴- 비-",
+          "line_start": 109,
+          "line_end": 109,
+          "quote": "엑시아: 뉴- 비-",
+          "chronology_type": "present",
+          "in_branch_option": null
+        }
+      ],
+      "unknown_speakers": [],
+      "descriptor_speakers": [],
+      "same_scene_speaker_groups": [],
+      "cross_scene_hints": [],
+      "choice_branches": [],
+      "events_and_claims": [
+        {
+          "item_id": "radio_tower_00__eac_001",
+          "epistemic_type": "character_claim",
+          "confidence": null,
+          "actor_or_speaker": "지휘관",
+          "summary": "이곳이 전초기지 안에서 가장 전파가 잘 터지는 곳이냐는 엑시아의 물음에 지휘관이 맞다고 확인해 준다.",
+          "line_start": 2,
+          "line_end": 8,
+          "claim_line": 6,
+          "quote": "엑시아: 흐-음-\n엑시아: 여기가- 전초기지 안에서-\n엑시아: 가- 장- 전파가 잘 터지는 곳입니까?\n[CHOICE_START]\n  [OPTION TEXT=\"맞아.\"]\n  [OPTION_END]\n[CHOICE_END]",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_002",
+          "epistemic_type": "character_claim",
+          "confidence": null,
+          "actor_or_speaker": "엑시아",
+          "summary": "엑시아가 노벨은 일이 있어 오늘 올라오지 못한다고 했다고 전한다.",
+          "line_start": 9,
+          "line_end": 9,
+          "claim_line": 9,
+          "quote": "엑시아: 노벨도 일이 있어서 오늘은 못 올라온다고 했으니-",
+          "refers_to_past": true,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_003",
+          "epistemic_type": "character_claim",
+          "confidence": null,
+          "actor_or_speaker": "엑시아",
+          "summary": "엑시아가 일일 퀘스트 마감이 얼마 남지 않았다며 어서 파이널- 퀘스트를 설치해 봐야겠다고 말한다.",
+          "line_start": 10,
+          "line_end": 11,
+          "claim_line": 10,
+          "quote": "엑시아: 어서 파이널- 퀘스트를 깔아봐야겠군요-\n엑시아: 일퀘 마감이 얼마 남지 않았어요-",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_004",
+          "epistemic_type": "established_event",
+          "confidence": null,
+          "actor_or_speaker": "시그널, 지휘관, 엑시아",
+          "summary": "문밖에서 노크 소리와 함께 시그널이 찾아와 지휘관이 함께 있는 것을 알고 반가워하자, 놀란 엑시아가 지휘관의 등 뒤로 숨는다.",
+          "line_start": 12,
+          "line_end": 26,
+          "claim_line": null,
+          "quote": "똑똑-\n엑시아: ??\n[CHOICE_START]\n  [OPTION TEXT=\"누구지?\"]\n  [OPTION_END]\n[CHOICE_END]\n문밖에서 작은 목소리가 들려왔다.\n시그널: 저··· 저어··· 계, 계신가요···?\n[CHOICE_START]\n  [OPTION TEXT=\"시그널?\"]\n  [OPTION_END]\n[CHOICE_END]\n엑시아: !!\n시그널: 지, 지휘관도 계셨군요!\n엑시아가 냉큼 등 뒤로 숨는 것이 느껴졌다.",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_005",
+          "epistemic_type": "established_event",
+          "confidence": null,
+          "actor_or_speaker": "시그널, 엑시아, 지휘관",
+          "summary": "시그널이 부탁할 일이 있다며 안으로 들어가도 되는지 묻자 엑시아가 강하게 고개를 젓고, 지휘관이 안 된다는 뜻을 대신 전한다.",
+          "line_start": 27,
+          "line_end": 33,
+          "claim_line": null,
+          "quote": "시그널: 저어··· 부, 부탁드리고 싶은 게 있어서 그런데···.\n시그널: 드, 들어가도 될까요?\n엑시아가 강하게 고개를 저었다.\n[CHOICE_START]\n  [OPTION TEXT=\"안 된다고 하는데.\"]\n  [OPTION_END]\n[CHOICE_END]",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_006",
+          "epistemic_type": "established_event",
+          "confidence": null,
+          "actor_or_speaker": "시그널, 엑시아, 지휘관",
+          "summary": "시그널이 납득하며 문밖에서 이야기하는 것은 괜찮은지 묻자 엑시아가 고개를 끄덕이고, 지휘관이 이를 전하자 시그널이 안도한다.",
+          "line_start": 34,
+          "line_end": 43,
+          "claim_line": null,
+          "quote": "시그널: !!!\n시그널: 어··· 그, 그러시군요···!\n시그널: 그, 그럴 수 있죠! 들어가는 게 싫으실 수 있죠···.\n시그널: 그, 그럼 이렇게 문밖에서 이야기하는 건 괘, 괜찮으실까요···?\n엑시아가 고개를 끄덕였다.\n[CHOICE_START]\n  [OPTION TEXT=\"문밖은 괜찮대.\"]\n  [OPTION_END]\n[CHOICE_END]\n시그널: 아, 다, 다행이다···.",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_007",
+          "epistemic_type": "established_event",
+          "confidence": null,
+          "actor_or_speaker": "지휘관, 시그널",
+          "summary": "지휘관이 무슨 일인지 묻고 작은 목소리가 잘 들리지 않는다고 하자, 시그널이 큰 소리로 TV가 나오지 않는다며 나오게 하는 방법을 아는지 묻는다.",
+          "line_start": 44,
+          "line_end": 55,
+          "claim_line": null,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"무슨 일이길래 그래?\"]\n  [OPTION_END]\n[CHOICE_END]\n시그널: 저··· 그, 그게···.\n시그널: T, TV가··· 안··· 와서···.\n[CHOICE_START]\n  [OPTION TEXT=\"잘 안 들려.\"]\n  [OPTION_END]\n[CHOICE_END]\n시그널: T, TV가 안 나와서요!\n시그널: 혹시 나오게 하는 방법을 알고 계시나요!!",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_008",
+          "epistemic_type": "character_claim",
+          "confidence": null,
+          "actor_or_speaker": "시그널",
+          "summary": "TV가 켜지지 않는 것이냐는 지휘관의 물음에 시그널이 켜지기는 하지만 전파가 잡히지 않는다며, 전파탑인 이곳에서 전파를 잡아줄 수 있을까 해 찾아왔다고 설명한다.",
+          "line_start": 56,
+          "line_end": 62,
+          "claim_line": 61,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"켜지지 않는다는 거야?\"]\n  [OPTION_END]\n[CHOICE_END]\n시그널: 아, 아뇨! 켜지긴 켜지는데···.\n시그널: 전파가 안 잡힌다고 떠서···.\n시그널: 그, 그래서··· 여긴 전파탑이니까 혹시나 잡아주실 수 있을까 해서요···.",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_009",
+          "epistemic_type": "character_claim",
+          "confidence": null,
+          "actor_or_speaker": "엑시아",
+          "summary": "엑시아가 지금 시간에 TV 전파 문제로 안절부절못하는 시그널을 보고, 한두 시간 내 방영하는 프로그램 중 강한 중독성을 지닌 인기 드라마 한겨울 밤의 꿈 때문일 것이라고 추리한다.",
+          "line_start": 63,
+          "line_end": 70,
+          "claim_line": 70,
+          "quote": "엑시아: 혹시 [한겨울 밤의 꿈] 때문에 그러는 겁니까?\n시그널: 그, 그걸 어떻게···!\n엑시아: 지금 이 시간에 TV 전파가 잡히지 않아 안절부절못하는 모습은-\n엑시아: 약 한- 두 시간 이내에 목표로 하는 무언가를 시청해야 하는 것이-겠죠-\n엑시아: 이 시-간에 방송하는 것- 중.\n엑시아: 이런 증세를 일으킬 만큼 강한 중독성을 지닌 TV 프로그램은-\n엑시아: 요즘 가장 핫-한 바로 그 드라마-\n엑시아: 한겨울 밤의 꿈뿐이겠죠-",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_010",
+          "epistemic_type": "character_claim",
+          "confidence": null,
+          "actor_or_speaker": "시그널",
+          "summary": "시그널이 엑시아의 추리가 정확하다며 감탄한다.",
+          "line_start": 71,
+          "line_end": 71,
+          "claim_line": 71,
+          "quote": "시그널: 우··· 우와···! 정확해요!",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_011",
+          "epistemic_type": "character_claim",
+          "confidence": null,
+          "actor_or_speaker": "엑시아",
+          "summary": "엑시아가 이 정도 추리는 아무것도 아니라고 답한다.",
+          "line_start": 72,
+          "line_end": 72,
+          "claim_line": 72,
+          "quote": "엑시아: 이 정도는 아무것도 아닙니다-",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_012",
+          "epistemic_type": "character_claim",
+          "confidence": null,
+          "actor_or_speaker": "시그널",
+          "summary": "덕질할 때 얌전히 시청하는 편인지 화려한 리액션을 하는 편인지 묻는 엑시아에게 시그널이 리액션 같은 것은 하지 않는다고 답한다.",
+          "line_start": 73,
+          "line_end": 77,
+          "claim_line": 77,
+          "quote": "엑시아: ··· ···.\n엑시아: 혹시- 덕질할 때 얌전히 시청하는 타입입니까-?\n시그널: 네···?\n엑시아: 아니면 화-려한 리액션을 해야만 재-미를 느끼는 타입입니까-?\n시그널: 리, 리액션 같은 거··· 안 하는데··· 요···.",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_013",
+          "epistemic_type": "established_event",
+          "confidence": null,
+          "actor_or_speaker": "엑시아, 시그널, 지휘관",
+          "summary": "엑시아가 그렇다면 이곳에 TV를 가져와서 봐도 상관없다고 허락하고 지휘관이 이를 확인해 주자, 시그널이 감사 인사 후 TV를 가지러 달려간다.",
+          "line_start": 78,
+          "line_end": 87,
+          "claim_line": null,
+          "quote": "엑시아: 아니라면- 여기에 TV를 가져와서 봐도 상관없습니다-\n시그널: !!\n시그널: 저, 정말인가요···?\n엑시아가 고개를 끄덕였다.\n[CHOICE_START]\n  [OPTION TEXT=\"그렇다고 하네.\"]\n  [OPTION_END]\n[CHOICE_END]\n시그널: 가, 감사합니다! 어, 얼른 가져올게요!\n시그널이 우다다다- 뛰어가는 소리가 들렸다.",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_014",
+          "epistemic_type": "character_claim",
+          "confidence": null,
+          "actor_or_speaker": "엑시아",
+          "summary": "정말 괜찮겠느냐는 지휘관의 물음에 엑시아가 덕질의 위기에 빠진 덕후가 있다면 도와야 하는 법이라며 괜찮다고 답한다.",
+          "line_start": 88,
+          "line_end": 94,
+          "claim_line": 94,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"정말 괜찮겠어?\"]\n  [OPTION_END]\n[CHOICE_END]\n엑시아: 괜-찮습니다-\n엑시아: 덕질-의 위기에 빠진 덕후가 있다면-\n엑시아: 도와야- 하는 법이니까요.",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_015",
+          "epistemic_type": "character_claim",
+          "confidence": null,
+          "actor_or_speaker": "지휘관",
+          "summary": "지휘관이 엑시아의 말을 듣고 착하다고 칭찬한다.",
+          "line_start": 95,
+          "line_end": 98,
+          "claim_line": 96,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"착하네.\"]\n  [OPTION_END]\n[CHOICE_END]",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_016",
+          "epistemic_type": "established_event",
+          "confidence": null,
+          "actor_or_speaker": "시그널",
+          "summary": "잠시 후 작은 TV를 들고 돌아온 시그널이 감사 인사를 한 뒤 구석에 쭈그려 앉아 숨을 참아가며 인기 드라마 한겨울 밤의 꿈을 보기 시작한다.",
+          "line_start": 99,
+          "line_end": 103,
+          "claim_line": null,
+          "quote": "잠시 후 시그널이 조그마한 TV를 들고 돌아왔다.\n시그널은 연신 감사하다며 인사를 한 후 구석에 쭈그려 앉아.\n인기 드라마, 한겨울 밤의 꿈을 보기 시작했다.\n시그널: 흐··· 흐으읍··· 흐으읍···.\n숨을 참아가며.",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_017",
+          "epistemic_type": "established_event",
+          "confidence": null,
+          "actor_or_speaker": "엑시아, 지휘관",
+          "summary": "이를 지켜보던 엑시아가 지휘관에게 시그널에게 숨 정도는 쉬어도 된다고 전해 달라고 요청한다.",
+          "line_start": 104,
+          "line_end": 110,
+          "claim_line": null,
+          "quote": "엑시아: ··· ···.\n[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]\n엑시아: 뉴- 비-\n엑시아: 저- 분에게 숨 정도는 쉬어도 된다고 전해주세요-",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_018",
+          "epistemic_type": "established_event",
+          "confidence": null,
+          "actor_or_speaker": "시그널, 엑시아",
+          "summary": "옆에서 들은 시그널이 정말 숨은 쉬어도 되는 것이냐며 놀라 묻고, 엑시아가 그렇다고 답하자 시그널이 안도하며 감사 인사를 한다.",
+          "line_start": 111,
+          "line_end": 114,
+          "claim_line": null,
+          "quote": "시그널: !!\n시그널: 흐에에···?! 저, 정말요? 숨은 쉬어도 되는 거군요!\n엑시아: 그렇-습니다-\n시그널: 후, 후에에··· 가, 감사합니다···.",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__eac_019",
+          "epistemic_type": "character_claim",
+          "confidence": null,
+          "actor_or_speaker": "지문",
+          "summary": "지휘관은 즐거운 오후였다고 소감을 남긴다.",
+          "line_start": 115,
+          "line_end": 115,
+          "claim_line": 115,
+          "quote": "즐거운 오후였다.",
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null
+        }
+      ],
+      "clues_and_hooks": [
+        {
+          "item_id": "radio_tower_00__clh_001",
+          "keyword": "등 뒤로 숨어 대리 전달",
+          "category": "trait",
+          "subject": "엑시아",
+          "detail": "엑시아는 시그널이 찾아오자 지휘관의 등 뒤로 숨고 고갯짓으로 의사를 표시해 지휘관이 대신 말을 전하게 한다.",
+          "line_start": 26,
+          "line_end": 33,
+          "quote": "엑시아가 냉큼 등 뒤로 숨는 것이 느껴졌다.\n시그널: 저어··· 부, 부탁드리고 싶은 게 있어서 그런데···.\n시그널: 드, 들어가도 될까요?\n엑시아가 강하게 고개를 저었다.\n[CHOICE_START]\n  [OPTION TEXT=\"안 된다고 하는데.\"]\n  [OPTION_END]\n[CHOICE_END]",
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__clh_002",
+          "keyword": "전파탑",
+          "category": "location",
+          "subject": null,
+          "detail": "TV 전파가 잡히지 않자 시그널이 전파를 잡을 수 있을까 하여 찾아온 장소.",
+          "line_start": 61,
+          "line_end": 62,
+          "quote": "시그널: 전파가 안 잡힌다고 떠서···.\n시그널: 그, 그래서··· 여긴 전파탑이니까 혹시나 잡아주실 수 있을까 해서요···.",
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__clh_003",
+          "keyword": "한겨울 밤의 꿈",
+          "category": "item",
+          "subject": null,
+          "detail": "엑시아가 강한 중독성을 지닌 요즘 가장 인기 있는 드라마라고 설명한 TV 프로그램.",
+          "line_start": 68,
+          "line_end": 70,
+          "quote": "엑시아: 이런 증세를 일으킬 만큼 강한 중독성을 지닌 TV 프로그램은-\n엑시아: 요즘 가장 핫-한 바로 그 드라마-\n엑시아: 한겨울 밤의 꿈뿐이겠죠-",
+          "chronology_type": "present",
+          "in_branch_option": null
+        },
+        {
+          "item_id": "radio_tower_00__clh_004",
+          "keyword": "숨을 참으며 드라마 시청",
+          "category": "trait",
+          "subject": "시그널",
+          "detail": "시그널은 구석에 쭈그려 앉아 숨을 참아가며 드라마 한겨울 밤의 꿈을 시청한다.",
+          "line_start": 100,
+          "line_end": 103,
+          "quote": "시그널은 연신 감사하다며 인사를 한 후 구석에 쭈그려 앉아.\n인기 드라마, 한겨울 밤의 꿈을 보기 시작했다.\n시그널: 흐··· 흐으읍··· 흐으읍···.\n숨을 참아가며.",
+          "chronology_type": "present",
+          "in_branch_option": null
+        }
+      ],
+      "relationship_and_lore_notes": [],
+      "reviewed_gaps": [],
+      "unregistered_entity_candidates": [
+        {
+          "item_id": "radio_tower_00__uec_001",
+          "surface_text": "전초기지",
+          "suggested_type": "location",
+          "line_start": 3
+        },
+        {
+          "item_id": "radio_tower_00__uec_002",
+          "surface_text": "파이널- 퀘스트",
+          "suggested_type": "item",
+          "line_start": 10
+        },
+        {
+          "item_id": "radio_tower_00__uec_003",
+          "surface_text": "전파탑",
+          "suggested_type": "location",
+          "line_start": 62
+        },
+        {
+          "item_id": "radio_tower_00__uec_004",
+          "surface_text": "한겨울 밤의 꿈",
+          "suggested_type": "item",
+          "line_start": 70
         }
       ]
     }
