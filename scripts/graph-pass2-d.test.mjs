@@ -19,6 +19,8 @@ import {
   effectiveMemoPairs,
   canonStoredKey,
   planCleanup,
+  planIncrement,
+  incNoOf,
   scopedAliasesOf,
   evidenceScenesOf,
   makeCanon,
@@ -439,3 +441,71 @@ test('pair-diff: 정리 회차 전후 다른 묶음 겹침의 해소·새로·�
   assert.deepEqual(d.owner_changed.map((x) => x.pair_key), ['c || d']);
   assert.deepEqual(d.merges_by_source, { '본 실행': 1, DR1: 2 });
 });
+
+// ── 증분 회차(DI<k>__, 설계 2.11) ──
+test('검증기(증분): 묶음 base_increment보다 뒤 증분이 바꾼 장면의 옛 인용은 원문 대조 없이 철회로 기록한다', () => {
+  const stale = { scene_id: 'main_14_17', line_start: 32, line_end: 32, quote: '옛 판에만 있던 줄' };
+  const shard = shardWith([
+    link(1, ['main_14_14__rln_005'], [ev('main_14_14', 69, 72)]),
+    link(2, ['main_14_17__rln_003'], [stale], { temporal_anchor: 'past_before_scene', anchor: { kind: 'timeline', scene_id: 'main_14_14', evidence: [ev('main_14_14', 69, 72)] }, progression: 'continues', prev_link_ids: ['D1__900__001'], order_basis: 'script' }),
+    link(3, ['main_14_17__rln_004'], [ev('main_14_17', 34)], { progression: 'continues', prev_link_ids: ['D1__900__001'], order_basis: 'script' }),
+  ]);
+  assert.ok(codes(validateDShard(shard, bundle, ctx)).includes('QUOTE_LOCATION'));
+  const retraction = makeRetraction([{ increment_id: 'inc_002', changed_scenes: [{ scene_id: 'main_14_17' }], deleted_scenes: [] }]);
+  const r = validateDShard(shard, { ...bundle, base_increment: 'inc_001' }, { ...ctx, retraction });
+  assert.deepEqual(codes(r), []);
+  assert.deepEqual(r.retracted.map((x) => x.scene_id), ['main_14_17', 'main_14_17']);
+  // 그 증분 뒤에 만든 묶음(증분 회차)은 지금 원문과 대조한다
+  assert.ok(codes(validateDShard(shard, { ...bundle, base_increment: 'inc_002' }, { ...ctx, retraction })).includes('QUOTE_LOCATION'));
+});
+
+test('철회(증분): 바뀐 장면 메모와 같은 item_id를 증분 묶음이 다시 가져도 옛 메모는 이관이 아니라 철회다(toy_shop_04)', () => {
+  const retraction = makeRetraction([{ increment_id: 'inc_002', changed_scenes: [{ scene_id: 'toy_shop_04' }], deleted_scenes: [] }]);
+  const old = { wave: 1, bundle: { bundle_id: 'D1__001', base_increment: 'inc_001', units: [{ unit_id: 'U001', pair_key: 'a || b', memo_ids: ['toy_shop_04__rln_001'] }], memos: [{ item_id: 'toy_shop_04__rln_001', unit_id: 'U001', scene_id: 'toy_shop_04' }] }, shard: { candidate_links: [{ link_id: 'D1__001__001', unit_id: 'U001', memo_ids: ['toy_shop_04__rln_001'] }], excluded_memos: [], endpoint_overrides: [] } };
+  // 새 판에서는 같은 ID가 다른 쌍(c || d)을 가리킨다
+  const di = { wave: 16, bundle: { bundle_id: 'DI2__001', base_increment: 'inc_002', units: [{ unit_id: 'U001', pair_key: 'c || d', memo_ids: ['toy_shop_04__rln_001'] }], memos: [{ item_id: 'toy_shop_04__rln_001', unit_id: 'U001', scene_id: 'toy_shop_04' }] }, shard: { candidate_links: [{ link_id: 'DI2__001__001', unit_id: 'U001', memo_ids: ['toy_shop_04__rln_001'] }], excluded_memos: [], endpoint_overrides: [] } };
+  const r = effectiveDEntries([old, di], retraction);
+  assert.deepEqual(r.entries.find((x) => x.bundle.bundle_id === 'D1__001').removed, [{ unit_id: 'U001', reason: 'withdrawn_pair' }]);
+  assert.deepEqual([...r.withdrawnPairs], ['a || b']);
+  assert.equal(r.entries.find((x) => x.bundle.bundle_id === 'DI2__001').shard.candidate_links.length, 1);
+  // 같은 쌍을 증분 묶음이 새 메모로 다시 가지면 철회된 쌍으로 적지 않는다
+  di.bundle.units[0].pair_key = 'a || b';
+  assert.deepEqual([...effectiveDEntries([old, di], retraction).withdrawnPairs], []);
+});
+
+test('증분 대상 쌍: 옛 판(바뀐 장면 메모·근거) ∪ 새 판, 남은 메모 0건 옛 쌍은 맡지 않는다(2.11)', () => {
+  const scope = { increment_id: 'inc_002', added_scenes: [{ scene_id: 'new_00' }], changed_scenes: [{ scene_id: 'toy_shop_04' }], deleted_scenes: [] };
+  const retraction = makeRetraction([scope]);
+  const memo = (item_id, unit_id, scene_id, s, t) => ({ item_id, unit_id, scene_id, subject_node: s, target_node: t, line_start: 1, line_end: 1 });
+  const mk = (id, wave, units, memos, links = []) => ({ wave, bundle: { bundle_id: id, base_increment: 'inc_001', units, memos }, shard: { candidate_links: links, excluded_memos: [], endpoint_overrides: [] } });
+  const e1 = mk('D1__001', 1, [{ unit_id: 'U001', pair_key: 'a || b' }, { unit_id: 'U002', pair_key: 'c || d' }], [
+    memo('toy_shop_04__rln_001', 'U001', 'toy_shop_04', 'a', 'b'),
+    memo('x_00__rln_001', 'U001', 'x_00', 'a', 'b'),
+    memo('toy_shop_04__rln_002', 'U002', 'toy_shop_04', 'c', 'd'),
+  ]);
+  // 바뀐 장면을 근거로만 인용한 옛 쌍도 다시 본다
+  const e2 = mk('D1__002', 2, [{ unit_id: 'U001', pair_key: 'e || f' }, { unit_id: 'U002', pair_key: 'g || h' }], [
+    memo('y_00__rln_001', 'U001', 'y_00', 'e', 'f'),
+    memo('z_00__rln_001', 'U002', 'z_00', 'g', 'h'),
+  ], [
+    { link_id: 'D1__002__001', unit_id: 'U001', memo_ids: ['y_00__rln_001'], supporting_evidence: [{ scene_id: 'y_00' }, { scene_id: 'toy_shop_04' }] },
+    { link_id: 'D1__002__002', unit_id: 'U002', memo_ids: ['z_00__rln_001'], supporting_evidence: [{ scene_id: 'z_00' }] },
+  ]);
+  const eff = effectiveDEntries([e1, e2], retraction);
+  const effPairs = effectiveMemoPairs(eff.entries, { canon, scoped: null, titleOf: () => null });
+  const newMemos = [
+    { item_id: 'toy_shop_04__rln_001', scene_id: 'toy_shop_04', pair_key: 'a || b' },
+    { item_id: 'new_00__rln_001', scene_id: 'new_00', pair_key: 'n || x' },
+  ];
+  const { targets, withdrawn } = planIncrement({ entries: eff.entries, effPairs, scope, newMemos });
+  assert.deepEqual(targets.map((t) => [t.pair_key, t.kind, t.old.map((x) => x.memo.item_id), t.fresh.map((m) => m.item_id)]), [
+    ['a || b', 'revisit_pair', ['x_00__rln_001'], ['toy_shop_04__rln_001']],
+    ['e || f', 'revisit_pair', ['y_00__rln_001'], []],
+    ['n || x', 'new_pair', [], ['new_00__rln_001']],
+  ]);
+  assert.deepEqual(targets[0].owners, [{ bundle_id: 'D1__001', unit_id: 'U001' }]);
+  assert.deepEqual(withdrawn, [{ bundle_id: 'D1__001', unit_id: 'U002', pair_key: 'c || d' }]);
+  assert.equal(incNoOf('inc_002'), 2);
+  assert.equal(incNoOf(null), 0);
+});
+

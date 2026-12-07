@@ -554,9 +554,14 @@ export const validateDShard = (shard, bundle, ctx) => {
   const units = new Map(bundle.units.map((u) => [u.unit_id, u]));
   const memoById = new Map(bundle.memos.map((m) => [m.item_id, m]));
   const { store, canon } = ctx;
+  // 증분에서 바뀌거나 지운 장면(묶음 base_increment보다 뒤 증분)의 옛 판을 인용한 근거는 철회 대상이다. 지금 원문과 대조하지 않고 기록만 한다.
+  // 병합(effectiveDEntries)은 그 장면 메모를 빼고, 남은 메모가 있는 쌍은 증분 회차(DI<k>__)가 새 주인이 되어 다시 판정한다(설계 2.11)
+  const retracted = [];
+  const isRetractedScene = (sid) => isNonEmptyString(sid) && Boolean(ctx.retraction?.isRetracted(bundle.base_increment ?? null, sid));
 
   const checkEvidence = (ev, p) => {
     if (!ev || typeof ev !== 'object') return err('SCHEMA', p, '근거는 객체다');
+    if (isRetractedScene(ev.scene_id)) return void retracted.push({ path: p, scene_id: ev.scene_id });
     if (!store.has(ev.scene_id)) return err('QUOTE_LOCATION', p, `등록 장면이 아니다: ${ev.scene_id}`);
     if (!isPositiveInt(ev.line_start) || !isPositiveInt(ev.line_end) || ev.line_end < ev.line_start) return err('QUOTE_LOCATION', p, '줄 범위가 잘못됐다');
     if (ev.line_end - ev.line_start + 1 > MAX_EVIDENCE_LINES) err('EVIDENCE_TOO_WIDE', p, `인용 하나는 ${MAX_EVIDENCE_LINES}줄까지다`);
@@ -846,7 +851,7 @@ export const validateDShard = (shard, bundle, ctx) => {
     for (const l of links.filter((x) => x?.unit_id === uid && x.confidence === '판단 보류')) if (!String(l.rationale ?? '').includes(SEARCH_BUDGET_TAG)) warn('BUDGET_TAG_MISSING', l.link_id, `쌍 고유 검색어 ${n}개를 다 썼다. 예산 때문에 판단 보류했으면 rationale에 ${SEARCH_BUDGET_TAG}를 적는다`);
   }
   if (total > BUNDLE_TERM_BUDGET) warn('BUDGET_EXCEEDED', bundle.bundle_id, `묶음 고유 검색어가 ${total}개다(한도 ${BUNDLE_TERM_BUDGET})`);
-  return { errors, warnings };
+  return { errors, warnings, retracted };
 };
 
 // ---------------------------------------------------------------------------
@@ -871,11 +876,13 @@ export const effectiveDEntries = (entries, retraction = null) => {
     const mine = (m) => memoOwner.get(m.item_id) === e.bundle.bundle_id;
     for (const u of e.bundle.units) {
       const unitMemos = e.bundle.memos.filter((m) => m.unit_id === u.unit_id);
-      const own = unitMemos.filter(mine);
-      if (unitMemos.length && !own.length) { removed.push({ unit_id: u.unit_id, reason: 'new_owner' }); continue; }
-      const live = own.filter((m) => !retracted(e, m));
-      if (!live.length) { withdrawnPairs.add(u.pair_key); removed.push({ unit_id: u.unit_id, reason: 'withdrawn_pair' }); continue; }
-      if (own.length < unitMemos.length) moved.push({ unit_id: u.unit_id, memo_ids: unitMemos.filter((m) => !mine(m)).map((m) => m.item_id) });
+      // 철회를 먼저 본다: 바뀐 장면을 다시 추출해 같은 item_id가 증분 묶음에 들어가도(다른 쌍일 수 있다, 설계 2.11 toy_shop_04) 옛 메모는 철회일 뿐 이관이 아니다
+      const unretracted = unitMemos.filter((m) => !retracted(e, m));
+      if (unitMemos.length && !unretracted.length) { withdrawnPairs.add(u.pair_key); removed.push({ unit_id: u.unit_id, reason: 'withdrawn_pair' }); continue; }
+      const live = unretracted.filter(mine);
+      if (!live.length) { removed.push({ unit_id: u.unit_id, reason: 'new_owner' }); continue; }
+      const movedIds = unretracted.filter((m) => !mine(m)).map((m) => m.item_id);
+      if (movedIds.length) moved.push({ unit_id: u.unit_id, memo_ids: movedIds });
       keepUnits.add(u.unit_id);
     }
     const liveMemo = new Set(e.bundle.memos.filter((m) => keepUnits.has(m.unit_id) && mine(m) && !retracted(e, m)).map((m) => m.item_id));
@@ -887,6 +894,8 @@ export const effectiveDEntries = (entries, retraction = null) => {
     };
     return { ...e, shard, removed, moved, liveMemo };
   });
+  // 옛 쌍이 철회됐어도 같은 쌍을 뒤 묶음(증분 회차)이 새 메모로 다시 가지면 철회된 쌍이 아니다
+  for (const e of out) for (const u of e.bundle.units) if (!e.removed.some((r) => r.unit_id === u.unit_id)) withdrawnPairs.delete(u.pair_key);
   return { entries: out, withdrawnPairs };
 };
 
@@ -1032,6 +1041,19 @@ export const planCleanup = (entries, effPairs) => {
   return out;
 };
 
+/** 옛 묶음의 살아 있는 메모를 새 주인 묶음(정리·증분 회차)에 넣을 모양으로: 끝은 보정·정규화 뒤 노드, 옛 판정 위치·옛 보정을 붙인다 */
+const priorOwnedMemo = (memo, eff) => {
+  const m = { ...memo, subject_node: eff.subject, target_node: eff.target, prior_owner: { bundle_id: eff.bundle_id, unit_id: eff.unit_id } };
+  for (const side of ['subject', 'target']) {
+    // 옛 보정으로 옮겨 온 끝은 다시 확인할 끝(prior_override). 별칭으로 풀린 표기는 D-0과 같이 scoped_alias, ID 병합은 원래 해소 그대로
+    if (eff.overridden[side]) m[`${side}_resolved_by`] = 'prior_override';
+    else if (memo[`${side}_node`] !== eff[side] && /^(unres|gen):/.test(memo[`${side}_node`])) m[`${side}_resolved_by`] = 'scoped_alias';
+  }
+  const po = Object.entries(eff.overridden).map(([side, o]) => ({ side, from: o.from, bundle_id: eff.bundle_id, confidence: o.confidence, rationale: o.rationale }));
+  if (po.length) m.prior_override = po;
+  return m;
+};
+
 /**
  * 정리 회차 묶음을 만든다. 메모의 끝은 보정·정규화 뒤 노드로 적고, 옛 판정 위치(prior_owner)와 옛 끝점 보정(prior_override)을 붙인다.
  * 옛 묶음·샤드·도장·감사 파일은 고치지 않는다. finish가 메모 단위 새 주인으로 옛 판정을 뺀다
@@ -1048,17 +1070,7 @@ export const buildCleanup = ({ run, plan, targets, canon, inputs, round, limits 
   const byPair = new Map();
   const unitsRaw = targets.map((t) => {
     const [a, b] = t.pair_key.split(' || ');
-    const ms = t.memos.map(({ memo, eff }) => {
-      const m = { ...memo, subject_node: eff.subject, target_node: eff.target, prior_owner: { bundle_id: eff.bundle_id, unit_id: eff.unit_id } };
-      for (const side of ['subject', 'target']) {
-        // 옛 보정으로 옮겨 온 끝은 다시 확인할 끝(prior_override). 별칭으로 풀린 표기는 D-0과 같이 scoped_alias, ID 병합은 원래 해소 그대로
-        if (eff.overridden[side]) m[`${side}_resolved_by`] = 'prior_override';
-        else if (memo[`${side}_node`] !== eff[side] && /^(unres|gen):/.test(memo[`${side}_node`])) m[`${side}_resolved_by`] = 'scoped_alias';
-      }
-      const po = Object.entries(eff.overridden).map(([side, o]) => ({ side, from: o.from, bundle_id: eff.bundle_id, confidence: o.confidence, rationale: o.rationale }));
-      if (po.length) m.prior_override = po;
-      return m;
-    });
+    const ms = t.memos.map(({ memo, eff }) => priorOwnedMemo(memo, eff));
     ms.sort((x, y) => store.sceneOrder.get(x.scene_id) - store.sceneOrder.get(y.scene_id) || x.line_start - y.line_start || cmpStr(x.item_id, y.item_id));
     byPair.set(t.pair_key, ms);
     const u = { pair_key: t.pair_key, node_a: { key: a, ref: refOfKey(a, canon, known) }, node_b: { key: b, ref: refOfKey(b, canon, known) }, memo_count: ms.length, order: store.sceneOrder.get(ms[0].scene_id), prior_owners: t.owners };
@@ -1094,6 +1106,155 @@ export const buildCleanup = ({ run, plan, targets, canon, inputs, round, limits 
     }
     bundles.push(bundle);
     planBundles.push({ bundle_id: bundleId, wave, units: units.length, memos: bundleMemos.length, solo: pb.solo, cleanup_round: round, excerpt_chars: scriptText.length, bundle_json_chars: bundleText.length, total_input_chars: scriptText.length + bundleText.length, input: relPath(path.join(P.bundles, `${bundleId}.json`)), script: relPath(scriptFile), output: relPath(path.join(P.shards, `${bundleId}.json`)), validate: `node scripts/graph/pass2-d.mjs validate ${bundleId} --run=${run}` });
+  });
+  return { bundles, planBundles, firstWave };
+};
+
+// ---------------------------------------------------------------------------
+// 증분 회차(DI<k>__, 설계 2.11): 증분에서 바뀐·지운·새 장면이 걸린 쌍 전체(남은 옛 메모 + 새 메모)를 새 주인 묶음이 다시 판정한다
+
+export const incNoOf = (id) => {
+  const m = /^inc_(\d{3})$/.exec(id ?? '');
+  return m ? Number(m[1]) : 0;
+};
+
+/**
+ * 증분 대상 쌍 = 옛 판 ∪ 새 판(설계 2.11-1).
+ * entries: effectiveDEntries 결과(이 증분의 철회 반영), effPairs: effectiveMemoPairs 결과,
+ * scope: inc_NNN.json, newMemos: 새 판 D-0 메모 중 새·바뀐 장면 것(pair_key는 정규화 뒤 쌍)
+ * - 옛 판: 바뀐·지운 장면의 메모를 (지금 주인으로서) 가졌거나 그 장면을 근거·anchor로 인용한 옛 단위 → 그 단위 살아 있는 메모의 (보정·정규화 뒤) 쌍
+ * - 새 판: 새 메모의 쌍
+ * 철회 뒤 살아 있는 메모가 0건인 옛 단위(withdrawn_pair)는 맡지 않는다. effectiveDEntries가 옛 판정을 뺀다(2.11-3)
+ * 반환: { targets: [{ pair_key, kind: 'new_pair' | 'revisit_pair', owners, old: [{ entry, memo, eff }], fresh: [memo] }], withdrawn: [{ bundle_id, unit_id, pair_key }] }
+ */
+export const planIncrement = ({ entries, effPairs, scope, newMemos }) => {
+  const changed = new Set([...(scope.changed_scenes ?? []), ...(scope.deleted_scenes ?? [])].map((x) => x.scene_id));
+  // 메모의 지금 주인(뒤 회차 묶음). 철회된 메모도 마지막으로 담은 묶음을 주인으로 본다(그 묶음 단위가 옛 판정을 가졌다)
+  const owner = new Map();
+  for (const e of entries) for (const m of e.bundle.memos) owner.set(m.item_id, e.bundle.bundle_id);
+  const affected = new Set();
+  const withdrawn = [];
+  for (const e of entries) {
+    for (const u of e.bundle.units) {
+      const r = e.removed.find((x) => x.unit_id === u.unit_id);
+      if (r?.reason === 'new_owner') continue;
+      const mine = e.bundle.memos.filter((m) => m.unit_id === u.unit_id && owner.get(m.item_id) === e.bundle.bundle_id);
+      const hit = mine.some((m) => changed.has(m.scene_id)) || (e.shard.candidate_links ?? []).some((l) => l.unit_id === u.unit_id && evidenceScenesOf(l).some((sid) => changed.has(sid)));
+      if (!hit) continue;
+      if (r?.reason === 'withdrawn_pair') { withdrawn.push({ bundle_id: e.bundle.bundle_id, unit_id: u.unit_id, pair_key: u.pair_key }); continue; }
+      for (const m of mine) if (e.liveMemo.has(m.item_id) && effPairs.has(m.item_id)) affected.add(effPairs.get(m.item_id).pair);
+    }
+  }
+  const fresh = new Map();
+  for (const m of newMemos) {
+    if (!fresh.has(m.pair_key)) fresh.set(m.pair_key, []);
+    fresh.get(m.pair_key).push(m);
+    affected.add(m.pair_key);
+  }
+  const entryOf = new Map(entries.map((e) => [e.bundle.bundle_id, e]));
+  const old = new Map();
+  for (const [id, eff] of effPairs) {
+    if (!affected.has(eff.pair)) continue;
+    const entry = entryOf.get(eff.bundle_id);
+    if (!old.has(eff.pair)) old.set(eff.pair, []);
+    old.get(eff.pair).push({ entry, memo: entry.bundle.memos.find((m) => m.item_id === id), eff });
+  }
+  const targets = [...affected].sort(cmpStr).map((pk) => {
+    const xs = old.get(pk) ?? [];
+    const owners = [...new Map(xs.map((x) => [`${x.eff.bundle_id}|${x.eff.unit_id}`, { bundle_id: x.eff.bundle_id, unit_id: x.eff.unit_id }])).values()].sort((a, b) => cmpStr(`${a.bundle_id}|${a.unit_id}`, `${b.bundle_id}|${b.unit_id}`));
+    return { pair_key: pk, kind: xs.length ? 'revisit_pair' : 'new_pair', owners, old: xs, fresh: fresh.get(pk) ?? [] };
+  });
+  return { targets, withdrawn: withdrawn.sort((a, b) => cmpStr(`${a.bundle_id}|${a.unit_id}`, `${b.bundle_id}|${b.unit_id}`)) };
+};
+
+/** 옛 주인 단위들의 지난 판정(참고, 근거 아님): 이 쌍의 옛 메모를 담은 기록과 제외 */
+const priorJudgmentsOf = (target) => {
+  const ids = new Set(target.old.map((x) => x.memo.item_id));
+  const links = [];
+  const excluded = [];
+  const seen = new Set();
+  for (const x of target.old) {
+    const e = x.entry;
+    if (seen.has(`${e.bundle.bundle_id}|${x.eff.unit_id}`)) continue;
+    seen.add(`${e.bundle.bundle_id}|${x.eff.unit_id}`);
+    for (const l of e.shard.candidate_links ?? []) {
+      if (l.unit_id !== x.eff.unit_id) continue;
+      const memoIds = l.memo_ids.filter((id) => ids.has(id));
+      if (!memoIds.length) continue;
+      links.push({ link_id: l.link_id, subject: l.subject?.[0]?.name ?? null, target: l.target?.[0]?.name ?? null, bidirectional: l.bidirectional, relation_type: l.relation_type, epistemic_status: l.epistemic_status, context_scope: l.context_scope, temporal_anchor: l.temporal_anchor, progression: l.progression, prev_link_ids: l.prev_link_ids, order_basis: l.order_basis, confidence: l.confidence, memo_ids: memoIds, rationale: l.rationale });
+    }
+    for (const ex of e.shard.excluded_memos ?? []) if (ex.unit_id === x.eff.unit_id && ids.has(ex.item_id)) excluded.push({ bundle_id: e.bundle.bundle_id, item_id: ex.item_id, reason: ex.reason, note: ex.note });
+  }
+  return { prior_links: links, prior_excluded: excluded };
+};
+
+/**
+ * 증분 회차 묶음을 만든다. 옛 메모는 정리 회차와 같이 보정·정규화 뒤 끝과 옛 판정 위치를, 새 메모는 새 판 D-0 해소 그대로 적는다.
+ * 묶음 base_increment = 이 증분(이 증분에서 바뀐 장면의 새 판은 철회되지 않는다). 옛 묶음·샤드·도장·감사 파일은 고치지 않는다
+ */
+export const buildIncrementBundles = ({ run, plan, incId, targets, canon, inputs, limits = {}, waveSize = WAVE_SIZE, write = true }) => {
+  const P = pathsOf(run);
+  const { store } = inputs;
+  const known = new Map();
+  const remember = (k, ref) => { if (k && ref && !known.has(k)) known.set(k, ref); };
+  for (const t of targets) {
+    for (const m of t.fresh) { remember(m.subject_node, m.subject_ref); remember(m.target_node, m.target_ref); }
+    for (const o of t.owners) {
+      const u = t.old.find((x) => x.eff.bundle_id === o.bundle_id && x.eff.unit_id === o.unit_id)?.entry.bundle.units.find((y) => y.unit_id === o.unit_id);
+      for (const n of [u?.node_a, u?.node_b]) remember(n?.key, n?.ref);
+    }
+    for (const x of t.old) for (const o of Object.values(x.eff.overridden)) remember(canon.keyOfRef(o.to), o.to);
+  }
+  const hist = (sid) => inputs.timeline.get(sid)?.history_order ?? null;
+  const byPair = new Map();
+  const ambiguousOf = new Map();
+  const unitsRaw = targets.map((t) => {
+    const [a, b] = t.pair_key.split(' || ');
+    const ms = [
+      ...t.old.map(({ memo, eff }) => ({ ...priorOwnedMemo(memo, eff), history_order: hist(memo.scene_id) })),
+      ...t.fresh.map(({ ambiguous_candidates: amb, subject_ref: _s, target_ref: _t, pair_key: _p, ...m }) => {
+        ambiguousOf.set(m.item_id, amb);
+        return { ...m, history_order: hist(m.scene_id) };
+      }),
+    ];
+    ms.sort((x, y) => store.sceneOrder.get(x.scene_id) - store.sceneOrder.get(y.scene_id) || x.line_start - y.line_start || cmpStr(x.item_id, y.item_id));
+    byPair.set(t.pair_key, ms);
+    const u = { pair_key: t.pair_key, node_a: { key: a, ref: refOfKey(a, canon, known) }, node_b: { key: b, ref: refOfKey(b, canon, known) }, memo_count: ms.length, order: store.sceneOrder.get(ms[0].scene_id), kind: t.kind, prior_owners: t.owners, ...priorJudgmentsOf(t) };
+    if (!u.node_a.ref || !u.node_b.ref) throw new Error(`증분 회차: 노드 참조를 찾지 못했다 ${t.pair_key}`);
+    u.excerpt = excerptOfUnit({ ...u, unit_id: 'U000' }, ms, store);
+    u.chars = u.excerpt.length;
+    return u;
+  });
+  const packed = packUnits(unitsRaw, limits);
+  const firstWave = Math.max(0, ...plan.bundles.map((b) => b.wave)) + 1;
+  const prefix = `DI${incNoOf(incId)}`;
+  const bundles = [];
+  const planBundles = [];
+  packed.forEach((pb, bi) => {
+    const bundleId = `${prefix}__${pad(bi + 1)}`;
+    const wave = firstWave + Math.floor(bi / waveSize);
+    const units = pb.units.map((u, ui) => ({ unit_id: `U${pad(ui + 1)}`, pair_key: u.pair_key, node_a: u.node_a, node_b: u.node_b, memo_ids: byPair.get(u.pair_key).map((m) => m.item_id), increment_kind: u.kind, prior_owners: u.prior_owners, prior_links: u.prior_links, prior_excluded: u.prior_excluded }));
+    const bundleMemos = units.flatMap((u) => byPair.get(u.pair_key).map((m) => ({ ...m, unit_id: u.unit_id })));
+    for (const u of units) {
+      const ms = bundleMemos.filter((m) => m.unit_id === u.unit_id);
+      u.address_summary = addressSummary(u, ms, inputs);
+      u.prior_pass2_context = priorContext(u, ms, inputs);
+      u.ambiguous_endpoints = ms.filter((m) => {
+        const amb = ambiguousOf.get(m.item_id);
+        return amb?.subject?.length || amb?.target?.length || !SURE_RESOLVERS.has(m.subject_resolved_by ?? 'participants') || !SURE_RESOLVERS.has(m.target_resolved_by ?? 'participants');
+      }).map((m) => ({ item_id: m.item_id, subject: { surface: m.subject, resolved_by: m.subject_resolved_by ?? 'participants', candidates: ambiguousOf.get(m.item_id)?.subject ?? [] }, target: { surface: m.target, resolved_by: m.target_resolved_by ?? 'participants', candidates: ambiguousOf.get(m.item_id)?.target ?? [] } }));
+    }
+    const scriptText = units.map((u) => excerptOfUnit(u, bundleMemos.filter((m) => m.unit_id === u.unit_id), store)).join('\n\n');
+    const scriptFile = path.join(P.bundles, `${bundleId}.excerpts.txt`);
+    const bundle = { schema_version: PASS2_BUNDLE_SCHEMA_VERSION, kind: 'D', bundle_id: bundleId, run, wave, base_increment: incId, increment: incId, solo: pb.solo, script_file: relPath(scriptFile), units, memos: bundleMemos };
+    const bundleText = stringifyBundle(bundle);
+    if (write) {
+      fs.mkdirSync(P.bundles, { recursive: true });
+      fs.writeFileSync(scriptFile, `${scriptText}\n`);
+      fs.writeFileSync(path.join(P.bundles, `${bundleId}.json`), bundleText);
+    }
+    bundles.push(bundle);
+    planBundles.push({ bundle_id: bundleId, wave, units: units.length, memos: bundleMemos.length, solo: pb.solo, increment: incId, prior_json_chars: units.reduce((n, u) => n + JSON.stringify(u.prior_links).length + JSON.stringify(u.prior_excluded).length, 0), excerpt_chars: scriptText.length, bundle_json_chars: bundleText.length, total_input_chars: scriptText.length + bundleText.length, input: relPath(path.join(P.bundles, `${bundleId}.json`)), script: relPath(scriptFile), output: relPath(path.join(P.shards, `${bundleId}.json`)), validate: `node scripts/graph/pass2-d.mjs validate ${bundleId} --run=${run}` });
   });
   return { bundles, planBundles, firstWave };
 };
@@ -1407,7 +1568,7 @@ const makeCtx = () => {
   // 흡수된 지난 공식 ID도 조회(loadPass2Entities가 id_map을 함께 싣는다)
   for (const [id, e] of loadPass2Entities()) if (!registry.has(id) && !official.entities?.some((x) => x.entity_id === id)) registry.set(id, e);
   const canon = makeCanon({ registry, official, terms, userMerges: readJsonIfExists(USER_MERGES_PATH) ?? {} });
-  ctxCache = { store, canon, scoped: scopedAliasesOf(readJsonIfExists(USER_MERGES_PATH) ?? {}, canon), titleOf: (sid) => store.meta(sid)?.title_id ?? null, timeline: timelineOfScenes(parseCsv(fs.readFileSync(WORLD_HISTORY_PATH, 'utf8')), store), routes: routeGraphOf(store), releaseDates: loadReleaseDates() };
+  ctxCache = { store, canon, scoped: scopedAliasesOf(readJsonIfExists(USER_MERGES_PATH) ?? {}, canon), titleOf: (sid) => store.meta(sid)?.title_id ?? null, timeline: timelineOfScenes(parseCsv(fs.readFileSync(WORLD_HISTORY_PATH, 'utf8')), store), routes: routeGraphOf(store), releaseDates: loadReleaseDates(), retraction: makeRetraction(loadScopes()) };
   return ctxCache;
 };
 const validateOne = (P, id, ctx) => {
@@ -1423,6 +1584,7 @@ const printResult = (id, r) => {
   console.log(`${tag} ${id}: 오류 ${r.errors.length}건, 경고 ${r.warnings.length}건`);
   for (const e of r.errors) console.log(`  ERROR ${e.code} ${e.path}: ${e.message}`);
   for (const w of r.warnings) console.log(`  WARN  ${w.code} ${w.path}: ${w.message}`);
+  if (r.retracted?.length) console.log(`  철회 근거 ${r.retracted.length}건(증분에서 바뀐 장면의 옛 판, 원문 대조 안 함): ${[...new Set(r.retracted.map((x) => x.scene_id))].join(', ')}`);
 };
 const doneEntries = (P, plan, ctx, maxWave = Infinity) => plan.bundles.filter((b) => b.wave <= maxWave).flatMap((b) => {
   const r = validateOne(P, b.bundle_id, ctx);
@@ -1508,6 +1670,60 @@ const main = async () => {
     return;
   }
 
+  if (cmd === 'build' && argValue(args, 'increment')) {
+    // 증분 회차(2.11절): 증분에서 바뀐·지운·새 장면이 걸린 쌍 전체 → 새 주인 묶음 DI<k>__NNN. --dry면 세기만 한다
+    if (run !== 'main') throw new Error('증분 회차는 --run=main에서만 만든다');
+    const incId = argValue(args, 'increment');
+    const dry = args.includes('--dry');
+    const plan = JSON.parse(fs.readFileSync(P.plan, 'utf8'));
+    const scopes = loadScopes();
+    const scope = scopes.find((x) => x.increment_id === incId);
+    if (!scope) throw new Error(`증분 범위 파일이 없다: ${incId}`);
+    if (!scope.pass1?.merged) throw new Error(`${incId}: Pass 1 병합 전이다(increment-scope refresh)`);
+    if ((plan.increments ?? []).some((x) => x.increment_id === incId) || plan.bundles.some((b) => b.increment === incId)) throw new Error(`${incId} 묶음이 이미 계획에 있다`);
+    if (incNoOf(incId) <= incNoOf(plan.base_increment)) throw new Error(`${incId}는 계획 기준 ${plan.base_increment}보다 뒤 증분이어야 한다(본 실행이 이미 반영)`);
+    const later = scopes.filter((x) => incNoOf(x.increment_id) > incNoOf(incId)).map((x) => x.increment_id);
+    if (later.length) throw new Error(`${incId}보다 뒤 증분(${later.join(', ')})이 이미 있다. 증분은 번호 순서대로 만든다`);
+    const ctx = makeCtx();
+    const all = doneEntries(P, plan, ctx);
+    const missing = plan.bundles.filter((b) => !all.some((e) => e.bundle.bundle_id === b.bundle_id)).map((b) => b.bundle_id);
+    if (missing.length) throw new Error(`판정·검증이 끝나지 않은 묶음이 있다(${missing.length}개: ${missing.slice(0, 10).join(', ')}). 앞 회차를 끝내고 증분 회차를 만든다`);
+    const eff = effectiveDEntries(all, ctx.retraction);
+    const effPairs = effectiveMemoPairs(eff.entries, ctx);
+    const inputs = loadDInputs();
+    inputs.sceneById = new Map([...inputs.scenesByTitle.values()].flat().map((s) => [s.scene_id, s]));
+    inputs.cLinks = (readJsonIfExists(C_CANDIDATES_PATH)?.links ?? []);
+    const touched = new Set([...(scope.added_scenes ?? []), ...(scope.changed_scenes ?? [])].map((x) => x.scene_id));
+    const newMemos = resolveMemos(inputs).filter((m) => touched.has(m.scene_id)).map((m) => {
+      const t = ctx.titleOf(m.scene_id);
+      const subject_node = canonStoredKey(m.subject_node, t, ctx);
+      const target_node = canonStoredKey(m.target_node, t, ctx);
+      return { ...m, subject_node, target_node, pair_key: pairKeyOf(subject_node, target_node) };
+    });
+    const { targets, withdrawn } = planIncrement({ entries: eff.entries, effPairs, scope, newMemos });
+    const count = (k) => targets.filter((t) => t.kind === k).length;
+    const oldMemos = targets.reduce((n, t) => n + t.old.length, 0);
+    const freshMemos = targets.reduce((n, t) => n + t.fresh.length, 0);
+    const oldRln = [...(scope.changed_scenes ?? []), ...(scope.deleted_scenes ?? [])].flatMap((x) => x.old_item_ids ?? []).filter((id) => id.includes('__rln_')).length;
+    console.log(`[build] 증분 ${incId}: 새·바뀐 장면 새 판 관계 메모 ${newMemos.length}(바뀐·지운 장면 옛 판 ${oldRln}건 철회)`);
+    console.log(`[build] 대상 쌍 ${targets.length}개(새 쌍 ${count('new_pair')}, 다시 보는 옛 쌍 ${count('revisit_pair')}), 메모 ${oldMemos + freshMemos}(남은 옛 메모 ${oldMemos} + 새 메모 ${freshMemos}), 옛 단위 ${new Set(targets.flatMap((t) => t.owners.map((o) => `${o.bundle_id}|${o.unit_id}`))).size}, 유효 메모 0건이 되어 철회되는 옛 쌍 ${withdrawn.length}`);
+    for (const w of withdrawn) console.log(`  철회 ${w.bundle_id}:${w.unit_id} ${w.pair_key}`);
+    if (dry) for (const t of targets) console.log(`  ${t.kind === 'new_pair' ? '새' : '옛'} ${t.pair_key} (옛 ${t.old.length} + 새 ${t.fresh.length})${t.owners.length ? ` ← ${t.owners.map((o) => `${o.bundle_id}:${o.unit_id}`).join(', ')}` : ''}`);
+    if (!targets.length) { console.log('[build] 다시 판정할 쌍이 없다'); return; }
+    const r = buildIncrementBundles({ run, plan, incId, targets, canon: ctx.canon, inputs, write: !dry });
+    const tot = r.planBundles.reduce((n, b) => n + b.total_input_chars, 0);
+    console.log(`[build] → 묶음 ${r.planBundles.length}개(${r.planBundles.map((b) => b.bundle_id).join(', ')}), 회차 ${r.firstWave}~${Math.max(...r.planBundles.map((b) => b.wave))}, 입력 합계 ${tot.toLocaleString()}자, 묶음 최대 ${Math.max(...r.planBundles.map((b) => b.total_input_chars)).toLocaleString()}자`);
+    for (const b of r.planBundles) console.log(`  ${b.bundle_id} 회차 ${b.wave}: 단위 ${b.units}, 메모 ${b.memos}${b.solo ? ', 단독' : ''}, 발췌 ${b.excerpt_chars.toLocaleString()}자 + 묶음 JSON ${b.bundle_json_chars.toLocaleString()}자(그중 지난 판정 ${b.prior_json_chars.toLocaleString()}자)`);
+    if (dry) { console.log('[build] --dry: 파일을 쓰지 않았다'); return; }
+    plan.bundles.push(...r.planBundles);
+    plan.increments = [...(plan.increments ?? []), { increment_id: incId, previous_base_increment: plan.base_increment ?? null, generated_at: new Date().toISOString(), pairs: targets.length, new_pairs: count('new_pair'), revisit_pairs: count('revisit_pair'), withdrawn_units: withdrawn, memos_old: oldMemos, memos_new: freshMemos, retracted_old_rln: oldRln, bundles: r.planBundles.map((b) => b.bundle_id), waves: [...new Set(r.planBundles.map((b) => b.wave))], user_entity_merges_sha256: sha256(fs.readFileSync(USER_MERGES_PATH, 'utf8')), official_entities_sha256: sha256(fs.readFileSync(OFFICIAL_ENTITIES_PATH, 'utf8')), official_terms_sha256: sha256(fs.readFileSync(OFFICIAL_TERMS_PATH, 'utf8')) }];
+    // 이후 정리 회차 묶음은 지금 장면(이 증분 반영) 기준으로 만든다
+    plan.base_increment = incId;
+    writeJsonAtomic(P.plan, plan);
+    console.log(`[build] → ${relPath(P.plan)} (증분 ${incId} 추가, base_increment ${incId})`);
+    return;
+  }
+
   if (cmd === 'build' && argValue(args, 'select')) {
     if (run === 'main') throw new Error('--select는 파일럿·재시험 실행에 쓴다');
     const main = JSON.parse(fs.readFileSync(pathsOf('main').plan, 'utf8'));
@@ -1586,6 +1802,9 @@ const main = async () => {
       for (const m of b.memos.filter((x) => x.unit_id === u.unit_id)) console.log(`  ${m.item_id} ${m.scene_id} L${m.line_start}-L${m.line_end} | ${m.subject}→${m.target} | ${m.epistemic_type}${m.claimant ? `(${m.claimant})` : ''} | ${m.chronology_type}${m.refers_to_past ? '·회고' : ''}${m.in_branch_option ? ` | 선택 L${m.in_branch_option.choice_line} "${m.in_branch_option.option_text}"` : ''}${m.history_order != null ? ` | 연표 ${m.history_order}` : ''} | ${m.relation_or_change}`);
       if (u.address_summary?.length) console.log(`  호칭(근거 아님): ${u.address_summary.map((a) => `${a.direction} ${a.address_term}×${a.count}`).join(', ')}`);
       for (const c of u.prior_pass2_context ?? []) console.log(`  앞 단계(근거 아님): ${c.kind} ${c.link_id} ${c.target ?? c.rationale ?? ''} (${c.confidence})`);
+      if (u.increment_kind) console.log(`  증분: ${u.increment_kind === 'new_pair' ? '새 쌍' : '다시 보는 옛 쌍'}${u.prior_owners?.length ? `, 옛 주인 ${u.prior_owners.map((o) => `${o.bundle_id}:${o.unit_id}`).join(', ')}` : ''}`);
+      for (const l of u.prior_links ?? []) console.log(`  지난 판정(참고, 근거 아님): ${l.link_id} ${l.subject}→${l.target} ${l.relation_type}/${l.epistemic_status}/${l.context_scope}/${l.progression}${l.prev_link_ids?.length ? `←${l.prev_link_ids.join(',')}` : ''} (${l.confidence}) 메모 ${l.memo_ids.join(', ')}`);
+      for (const x of u.prior_excluded ?? []) console.log(`  지난 제외(참고): ${x.item_id} ${x.reason} — ${x.note}`);
       for (const a of u.ambiguous_endpoints ?? []) console.log(`  끝점 확인: ${a.item_id} subject "${a.subject.surface}" ${a.subject.resolved_by}${a.subject.candidates.length ? ` 후보 ${a.subject.candidates.join(', ')}` : ''} / target "${a.target.surface}" ${a.target.resolved_by}${a.target.candidates.length ? ` 후보 ${a.target.candidates.join(', ')}` : ''}`);
     }
     return;
@@ -1774,14 +1993,36 @@ const main = async () => {
     const wave = Number(argValue(args, 'wave'));
     const plan = JSON.parse(fs.readFileSync(P.plan, 'utf8'));
     const ctx = makeCtx();
-    const input = readJsonIfExists(path.join(P.audit, `wave_${pad(wave)}_input.json`));
-    const out = readJsonIfExists(path.join(P.audit, `wave_${pad(wave)}_output.json`));
-    if (!input || !out) throw new Error('감사 입력 또는 출력이 없다');
-    const stamps = selectWave(plan, wave).map((b) => ({ bundle_id: b.bundle_id, ...currentStamp(P, b.bundle_id, loadBundle(P, b.bundle_id)) }));
-    // D는 회차 간 전파가 없어 이어 인정을 두지 않는다. 회차 shard를 고치면 그 회차를 다시 감사한다(2.10절)
-    const r = checkAudit(input, out, { store: ctx.store, bundleStamps: stamps, problems: D_REVIEW_PROBLEMS });
+    if (!readJsonIfExists(path.join(P.audit, `wave_${pad(wave)}_input.json`)) || !readJsonIfExists(path.join(P.audit, `wave_${pad(wave)}_output.json`))) throw new Error('감사 입력 또는 출력이 없다');
+    // D는 회차 간 전파가 없어 이어 인정을 두지 않는다. 회차 shard를 고치면 그 회차를 다시 감사한다(2.10절).
+    // 단, 감사 뒤 증분에서 바뀐 장면을 인용한 감사 근거는 지금 원문과 대조하지 않고, 그 장면 쌍을 다시 판정한 증분 회차 감사가 PASS일 때만 인정한다(2.11-3)
+    const cache = new Map();
+    const checkWaveD = (w) => {
+      if (cache.has(w)) return cache.get(w);
+      cache.set(w, { errors: [`회차 ${w} 검사 순환`], reviewed: 0, judgments: {} });
+      const input = readJsonIfExists(path.join(P.audit, `wave_${pad(w)}_input.json`));
+      const out = readJsonIfExists(path.join(P.audit, `wave_${pad(w)}_output.json`));
+      if (!input || !out) { const r = { errors: [`회차 ${w} 감사 입력 또는 출력이 없다`], reviewed: 0, judgments: {} }; cache.set(w, r); return r; }
+      const bundles = selectWave(plan, w).map((b) => loadBundle(P, b.bundle_id));
+      const stamps = bundles.map((b) => ({ bundle_id: b.bundle_id, ...currentStamp(P, b.bundle_id, b) }));
+      const base = bundles.map((b) => b.base_increment ?? null).sort((a, b) => incNoOf(a) - incNoOf(b))[0] ?? null;
+      const skipScene = (sid) => isNonEmptyString(sid) && Boolean(ctx.retraction?.isRetracted(base, sid));
+      const r = checkAudit(input, out, { store: ctx.store, bundleStamps: stamps, problems: D_REVIEW_PROBLEMS, skipScene });
+      if (r.skipped_citations) {
+        const incWaves = [...new Set(plan.bundles.filter((b) => b.increment && incNoOf(b.increment) > incNoOf(base)).map((b) => b.wave))].sort((a, b) => a - b);
+        if (!incWaves.length) r.errors.push(`감사 근거 중 증분에서 바뀐 장면 인용 ${r.skipped_citations}건: 그 장면을 다시 판정할 증분 회차가 아직 없다(build --increment)`);
+        for (const iw of incWaves) if (checkWaveD(iw).errors.length) r.errors.push(`감사 근거 중 증분에서 바뀐 장면 인용 ${r.skipped_citations}건: 증분 회차 ${iw} 감사 PASS 전까지 대기`);
+        r.covered_by = incWaves;
+      }
+      const res = { ...r, input, out };
+      cache.set(w, res);
+      return res;
+    };
+    const r = checkWaveD(wave);
+    const { input, out } = r;
     for (const e of r.errors) console.log(`  ERROR ${e}`);
     console.log(`${r.errors.length ? '[FAIL]' : '[PASS]'} 감사 ${r.reviewed}/${input.items.length}항목, 판정 ${JSON.stringify(r.judgments)}`);
+    if (r.skipped_citations) console.log(`  감사 근거 중 감사 뒤 증분에서 바뀐 장면 인용 ${r.skipped_citations}건은 원문 대조 안 함(${r.covered_by.length ? `증분 회차 ${r.covered_by.join(', ')} 감사가 덮음` : '덮을 증분 회차 없음'})`);
     const reviews = Array.isArray(out.reviews) ? out.reviews : [];
     // 비차단 메모(D_AUDIT, 11-27 사용자 결정): FAIL 사유가 아니고 정리 회차(DR)·Pass 3용으로 모아 둔다
     const minor = collectMinorNotes(reviews);
@@ -1802,7 +2043,7 @@ const main = async () => {
     return;
   }
 
-  console.log('사용법: build --all --run=main | build --select="D1__001,…;D1__010,…" --run=pilot | status [--wave=N] | validate <bundle_id> | append-shard <bundle_id> --from=<part.json> | cand <bundle_id> [<unit_id>] | show <scene_id> [시작 끝] | grep <낱말> --bundle= --unit= [--title=a,b] | entity <이름> | finish | check-diff [--wave=N] | audit-input --wave=N [--rate=0.1, 정리·증분 회차는 1 고정] | audit-check --wave=N | pair-diff [--base=HEAD]  [--run=pilot|retest|main]');
+  console.log('사용법: build --all --run=main | build --cleanup [--dry] --run=main | build --increment=inc_NNN [--dry] --run=main | build --select="D1__001,…;D1__010,…" --run=pilot | status [--wave=N] | validate <bundle_id> | append-shard <bundle_id> --from=<part.json> | cand <bundle_id> [<unit_id>] | show <scene_id> [시작 끝] | grep <낱말> --bundle= --unit= [--title=a,b] | entity <이름> | finish | check-diff [--wave=N] | audit-input --wave=N [--rate=0.1, 정리·증분 회차는 1 고정] | audit-check --wave=N | pair-diff [--base=HEAD]  [--run=pilot|retest|main]');
   process.exitCode = 1;
 };
 
