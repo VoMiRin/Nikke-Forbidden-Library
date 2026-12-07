@@ -1,0 +1,954 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "DI2__010",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U013",
+      "memo_ids": [
+        "cafe_13__rln_002"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "카페 스위티",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "term",
+        "term_key": "A2__134#E3",
+        "name": "카페 스위티 전초기지점",
+        "entity_type": "location"
+      },
+      "confidence": "가능성",
+      "rationale": "밀크가 크리스마스 시즌 동안 카페에서 홍보를 맡기로 했다며 '카페 스위티의 깜짝 크리스마스 이벤트'라고 말하고, 같은 이야기 첫 장면인 cafe_00에서 개장한 이 카페가 카페 스위티 전초기지점이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "cafe_13",
+          "line_start": 46,
+          "line_end": 48,
+          "quote": "밀크: 전에 보니까 산타복을 입은 브래디가 너무 괜찮아서,\n밀크: 크리스마스 시즌 동안 카페에서 홍보를 맡기로 했어.\n밀크: 어때, 카페 스위티의 깜짝 크리스마스 이벤트!"
+        },
+        {
+          "scene_id": "cafe_00",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "카페 스위티 전초기지점이 개장하여 찾아가 보았다."
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "DI2__010__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레이블",
+          "name": "레이블",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__001#E1",
+          "name": "방주",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레이블",
+          "name": "레이블",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "sin_editor_12__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 레이블이 지상을 탈환하는 날이 오기 전까지 방주에 있는 사람들이 희망을 잃지 않도록 방주에 갇혀 있다는 어두운 진실을 덮어 두기로 했으며, 자신 하나만 나쁘면 모두가 행복해지니 충분하다고 말한다 / 선후·근거: sin_editor_12에서 레이블이 직접 밝힌 현재의 보호 의지이므로 초기 상태로 기록한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "sin_editor_12",
+          "line_start": 74,
+          "line_end": 75,
+          "quote": "레이블: 우리는 방주에 갇혀 있다는 어두운 진실.\n레이블: 그 진실을 마주하기엔 우린 아직 나약하니까···."
+        },
+        {
+          "scene_id": "sin_editor_12",
+          "line_start": 80,
+          "line_end": 89,
+          "quote": "레이블: 오늘 먹을 식량이 있는지.\n레이블: 내일 전기가 들어오는지.\n레이블: 방주에는 미래를 생각할 여유조차 없는 사람들도 많아요.\n레이블: ···그래서 덮어두기로 했어요.\n레이블: 지상을 탈환하는 그날이 오기 전까지.\n레이블: 그분들이 희망을 잃지 않도록···.\n레이블: 가끔은 이게 맞나 싶기도 하지만···.\n레이블: 저, 저 하나만 나쁘면 모두가 행복해 지는 거니까.\n레이블: 누군가는 해야 하는 일이니까.\n레이블: 그거면··· 충분해요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI2__010__002",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__134#E3",
+          "name": "카페 스위티 전초기지점",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "coin_rush_show_down_09__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 밀크가 카페 스위티를 우리 카페라 부르며 그곳에서 신제품 밀크 커피가 나왔다고 말하고, 플로라가 갈 때마다 없었다고 하자 장사는 자판기가 한다고 설명한다 / 선후·근거: coin_rush_show_down_09에서 밀크가 밝힌 현재의 카페 운영 진술이며, 거대한 커피 자판기만 두고 개장한 곳이 카페 스위티 전초기지점이라는 cafe_00 지문과 결합해 대상을 특정하므로 가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "coin_rush_show_down_09",
+          "line_start": 50,
+          "line_end": 56,
+          "quote": "밀크: 아, 말나온 김에 이거 한번 마셔볼래? 우리 카페에서 나온 신제품인데, 밀크 커피야.\n플로라: 신제품이라면 밀크 커피 13인가요? 이전의 밀크 커피 12와는 어떤 점이 다르죠?\n밀크: 그야 당연히 커피와 우유의 비율이···. 응? 어떻게 알아?\n플로라: 카페 스위티의 커피는 매우 자극적이어서 한번씩 이용해요.\n밀크: 뭐어? 그랬어? 에이, 말을 하지 그럼. 서비스 잔뜩 해줬을텐데.\n플로라: 갈때마다 안 계시던데요.\n밀크: ···장사는 자판기가 하니까, 응."
+        },
+        {
+          "scene_id": "cafe_00",
+          "line_start": 2,
+          "line_end": 3,
+          "quote": "카페 스위티 전초기지점이 개장하여 찾아가 보았다.\n가게 안엔 거대한 커피 자판기만 있다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI2__010__003",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_정의_괴도단",
+          "name": "정의 괴도단",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "acpuhohoholdit_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리가 처음 에닉에게 연락을 받았을 때 지휘관 확보 등을 위해 정의 괴도단과 함께 동행하라는 에닉의 추천에 인원이 많이 부족하기도 해 어쩔 수 없이 알겠다고 했다고 회고한다 / 선후·근거: acpuhohoholdit_02 이전 에닉의 첫 연락 시점에 동행을 수락한 과거 경위를 폴리가 전하지만 실제 성립 장면이 원문에 따로 없어 성립 시점 특정 없이 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "acpuhohoholdit_02",
+          "line_start": 3,
+          "line_end": 3,
+          "quote": "폴리: 일단 처음 에닉에게 연락을 받았을 때인데영."
+        },
+        {
+          "scene_id": "acpuhohoholdit_02",
+          "line_start": 36,
+          "line_end": 41,
+          "quote": "에닉: 그렇다면 정의 괴도단과 함께 동행하는 것을 추천합니다.\n미란다: ···!!\n에닉: 현재로서 할 수 있는 가장 빠르고 안전한 방안이며.\n에닉: 지휘관 확보 이후에도 일이 생긴다면 여러모로 활용할 수 있을 것입니다.\n폴리: 에흉··· 그래서, 어쩔 수 없이 알겠다고 했졍.\n폴리: 솔직히, 인원이 많이 부족하기도 하구영."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI2__010__004",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브래디",
+          "name": "브래디",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브래디",
+          "name": "브래디",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "acpuhohoholdit_03__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브래디가 폴리의 손을 핥아 맛을 본 뒤 폴리를 멋진 경찰이라고 평가한다 / 선후·근거: acpuhohoholdit_03에서 브래디가 폴리에 대한 호의적 평가를 처음 밝힌 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line_start": 154,
+          "line_end": 164,
+          "quote": "브래디: 폴리, 잠시 손 좀 핥아봐도 될까?\n폴리: 손이영?\n폴리: 핥는다고영??\n폴리: 음··· 조, 좋아영.\n핥짝-\n폴리: 으으으~ 느낌이 이상해영.\n브래디: 음.\n브래디: 개···?\n폴리: 개···?!\n브래디: ···아무것도 아냐.\n브래디: 폴리는 멋진 경찰이네."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI2__010__005",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브래디",
+          "name": "브래디",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "acpuhohoholdit_03__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리가 방주에 내려가 직접 선물을 전달할 산타 중 한 명으로 브래디를 정하자 브래디가 좋은 맛을 느끼게 해 줬으니 열심히 해보겠다고 수락하고 폴리가 협조해 줘서 다행이라고 답해 산타 역할 협조가 성립한다 / 선후·근거: acpuhohoholdit_03에서 폴리의 선정에 브래디의 수락과 폴리의 확인이 이어져 현장에서 협력이 성립한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line_start": 89,
+          "line_end": 94,
+          "quote": "폴리: 그래서, 방주에 내려가서 직접 선물을 전달할 산타들이 필요해영.\n미란다: 와아, 재미있을 것 같습니다!\n미란다: 제가 가도 됩니까?\n폴리: 아뇽, 갈 사람은 이미 내정되어 있어영.\n폴리: 브래디, 키리, 델타, 그리고 지휘관.\n폴리: 이렇게 네 분이에영."
+        },
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line_start": 165,
+          "line_end": 167,
+          "quote": "브래디: 좋은 맛을 느끼게 해줬으니, 열심히 해볼게.\n폴리: ···??\n폴리: 뭥, 협조해주신다니 다행이에영."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI2__010__006",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_로산나",
+          "name": "로산나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "roleplay_or_sim",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "acpuhohoholdit_16__rln_008"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 모란회 위장 연기에서 로산나가 비밀 간부 로사 역을 맡고 폴리가 그 부하 폴 역을 맡아 진 앞에서 상하 관계를 연기한다 / 선후·근거: acpuhohoholdit_16에서 로산나의 배역 지정에 폴리가 수락한 뒤 진 앞에서 실제로 부하 역을 수행하며, 위장 배역 안의 임시 위계이므로 roleplay_or_sim 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line_start": 61,
+          "line_end": 66,
+          "quote": "로산나: 자, 나는 모란회의 비밀 간부.\n로산나: 하얀 강아지는 그런 나의 부하인 거야, 알겠지?\n폴리: 그런데 왜 제가 부하인 건가영?\n로산나: 그걸 꼭 말로 해야 알겠어?\n로산나: 슬슬 애들 올 때 됐으니까, 준비나 하고 있어.\n폴리: 흐음··· 알겠어영."
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line_start": 86,
+          "line_end": 92,
+          "quote": "로산나: 그래, 내가 바로 모란회의 비밀 간부 [로사]야.\n로산나: 잘 부탁해~? 응?\n진: 아이고 예에··· 이해했습니다.\n진: 옆에는···.\n폴리: ··· ···.\n폴리: 로산나 언니의 부하, [폴]이당.\n폴리: 잘 부탁한당."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI2__010__007",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "identity_or_naming",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "roleplay_or_sim",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "acpuhohoholdit_16__rln_007"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 폴리가 진 앞에서 모란회의 비밀 간부 로사로 나선 로산나의 부하 행세를 하며 자신을 폴이라는 가명으로 소개한다 / 선후·근거: acpuhohoholdit_16의 모란회 위장 연기 속에서 배역 가명 폴을 즉석에서 사용해 성립한 호칭이므로 roleplay_or_sim 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line_start": 86,
+          "line_end": 92,
+          "quote": "로산나: 그래, 내가 바로 모란회의 비밀 간부 [로사]야.\n로산나: 잘 부탁해~? 응?\n진: 아이고 예에··· 이해했습니다.\n진: 옆에는···.\n폴리: ··· ···.\n폴리: 로산나 언니의 부하, [폴]이당.\n폴리: 잘 부탁한당."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI2__010__008",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_로산나",
+          "name": "로산나",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "헤도니아 조직원",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "surface",
+          "name": "헤도니아 조직원",
+          "entity_type": null
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "acpuhohoholdit_26__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 헤도니아 조직원이 로산나를 보스라 부르며 어디 있느냐고 찾아온다 / 선후·근거: acpuhohoholdit_26에서 헤도니아 조직원이 로산나를 상급자인 보스로 부른 진술이므로 초기 상태로 기록한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line_start": 80,
+          "line_end": 83,
+          "quote": "목단: 도, 동새앵···! 로산나···!!\n진: 모, 목단 누니이임-!!!\n헤도니아 조직원: 보스! 어디 계십니까!\n로산나: 음, 마침 제설 작업에 딱 좋은 일손들이 오고 있네."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI2__010__009",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_10__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 브리드와 율하가 마나와 함께 바에 모여 술을 마시며 저번 주와 저저번 주에도 모이는 등 셋이 자주 모이는 사이임을 서로 확인한다 / 선후·근거: trendy_bar_10에서 두 사람이 함께 술자리를 갖고 자주 모인다는 사실을 쌍방이 직접 확인하므로 성립 상태로 기록한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 22,
+          "line_end": 22,
+          "quote": "바에 도착하니, 술에 진탕 취한 율하와 브리드. 그리고 마나가 있었다."
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 133,
+          "line_end": 139,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"셋이서 자주 모이는 것 같네.\"]\n  [OPTION_END]\n[CHOICE_END]\n율하: 아아··· 자주 모이지이.\n브리드: 자주우 모입니다.\n브리드: 저번 주에도 모였고오··· 저저번 주에도 모였습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI2__010__010",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브리드",
+          "name": "브리드",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "trendy_bar_10__rln_004"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 율하가 술만 마시는 것이 아니라 직장에서 있었던 슬픔과 기쁨, 직장인의 애환을 공유하려고 모이는 것이라고 말한다 / 선후·근거: trendy_bar_10에서 모임의 취지를 율하가 설명한 진술이므로 율하의 주장으로 따로 기록한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "trendy_bar_10",
+          "line_start": 140,
+          "line_end": 146,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"···술 먹으려고?\"]\n  [OPTION_END]\n[CHOICE_END]\n율하: 술만 먹는 게 아니야아.\n율하: 직장에서 있었던 슬픔과 기쁨을 공유하려고 모이는거지이.\n율하: 직장인의 애환!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI2__010__011",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "cafe_10__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 카페에서 일할 사람을 구하던 밀크가 델타에게 합격을 선언하고 내일부터 출근하라고 지시하자 델타가 수락해 카페 종업원으로 일한다 / 선후·근거: cafe_10에서 밀크의 합격 판정·출근 지시와 델타의 수락, 이후 종업원으로 일했다는 서술로 성립이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "cafe_10",
+          "line_start": 41,
+          "line_end": 41,
+          "quote": "밀크: 지금 카페에서 일할 사람이 필요하거든."
+        },
+        {
+          "scene_id": "cafe_10",
+          "line_start": 109,
+          "line_end": 118,
+          "quote": "델타: 그래서 임무 결과는 어떻게 된 겁니까?\n델타: 마음에 드십니까?\n프림: 합격.\n밀크: 으, 나도 인정하긴 싫지만···.\n밀크: 합격이야.\n델타: 감사합니다!\n밀크: 좋아.\n밀크: 그럼 델타는 내일부터 출근하면 돼.\n밀크: 마침 내일 의뢰도 들어왔으니까.\n델타: 맡겨주시지 말입니다."
+        },
+        {
+          "scene_id": "cafe_10",
+          "line_start": 130,
+          "line_end": 131,
+          "quote": "우리의 예상과는 다르게 카페의 닌자 종업원은 큰 인기를 끌었고,\n델타가 일하는 동안 많은 수익을 올릴 수 있었다고 한다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI2__010__012",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_델타",
+          "name": "델타",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "cafe_10__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 5인분 하는 알바생이 필요하다고 한 프림이 델타에게 합격을 선언하고 델타가 감사를 표한 뒤 카페 종업원으로 일한다 / 선후·근거: cafe_10에서 프림의 합격 판정과 델타의 응답, 이후 종업원으로 일했다는 서술로 성립이 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "cafe_10",
+          "line_start": 11,
+          "line_end": 18,
+          "quote": "프림: 5인분 하는 1인.\n프림: 필요.\n[CHOICE_START]\n  [OPTION TEXT=\"그런데 여기 알바생이 필요하긴 해?\"]\n  [OPTION_END]\n[CHOICE_END]\n밀크: 다, 당연하지!\n밀크: 여기가 피크 타임 때 얼마나 바쁜지 알아?"
+        },
+        {
+          "scene_id": "cafe_10",
+          "line_start": 109,
+          "line_end": 114,
+          "quote": "델타: 그래서 임무 결과는 어떻게 된 겁니까?\n델타: 마음에 드십니까?\n프림: 합격.\n밀크: 으, 나도 인정하긴 싫지만···.\n밀크: 합격이야.\n델타: 감사합니다!"
+        },
+        {
+          "scene_id": "cafe_10",
+          "line_start": 130,
+          "line_end": 131,
+          "quote": "우리의 예상과는 다르게 카페의 닌자 종업원은 큰 인기를 끌었고,\n델타가 일하는 동안 많은 수익을 올릴 수 있었다고 한다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI2__010__013",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브래디",
+          "name": "브래디",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__134#E3",
+          "name": "카페 스위티 전초기지점",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "cafe_13__rln_002"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 밀크가 전에 본 산타복 차림의 브래디가 괜찮아서 크리스마스 시즌 동안 카페 스위티에서 깜짝 크리스마스 이벤트 홍보를 맡기로 했다고 말한다 / 선후·근거: cafe_13에서 밀크가 설명한 홍보 역할 진술이며, 같은 이야기의 cafe_00에서 개장한 카페가 카페 스위티 전초기지점이므로 결합해 가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "cafe_13",
+          "line_start": 46,
+          "line_end": 48,
+          "quote": "밀크: 전에 보니까 산타복을 입은 브래디가 너무 괜찮아서,\n밀크: 크리스마스 시즌 동안 카페에서 홍보를 맡기로 했어.\n밀크: 어때, 카페 스위티의 깜짝 크리스마스 이벤트!"
+        },
+        {
+          "scene_id": "cafe_00",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "카페 스위티 전초기지점이 개장하여 찾아가 보았다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI2__010__014",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_브래디",
+          "name": "브래디",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__134#E3",
+          "name": "카페 스위티 전초기지점",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "cafe_13__rln_002"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 브래디가 카페 스위티 전초기지점에서 산타 복장을 하고 서서 크리스마스 쿠키를 건네며 커피와 먹으면 더 맛있다고 손님에게 홍보한다 / 선후·근거: cafe_13에서 브래디가 실제로 카페 안에서 쿠키를 건네고 커피를 권하며 홍보를 수행하고, 같은 이야기의 cafe_00에서 개장한 카페가 카페 스위티 전초기지점이므로 결합해 가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "cafe_13",
+          "line_start": 3,
+          "line_end": 3,
+          "quote": "카페 문을 열자, 산타 복장을 한 브래디가 가만히 서 있다."
+        },
+        {
+          "scene_id": "cafe_13",
+          "line_start": 35,
+          "line_end": 48,
+          "quote": "브래디: 자, 여기 착한 아이에게만 주는 특별 선물이야.\n브래디가 건넨 건 귀엽게 생긴 크리스마스 쿠키였다.\n[CHOICE_START]\n  [OPTION TEXT=\"으응··· 고마워. 근데 이걸 왜 하고 있는거야?\"]\n  [OPTION_END]\n[CHOICE_END]\n브래디: 밀크가 이러고만 있으라고 하던데.\n[CHOICE_START]\n  [OPTION TEXT=\"밀크가?\"]\n  [OPTION_END]\n[CHOICE_END]\n밀크: 전에 보니까 산타복을 입은 브래디가 너무 괜찮아서,\n밀크: 크리스마스 시즌 동안 카페에서 홍보를 맡기로 했어.\n밀크: 어때, 카페 스위티의 깜짝 크리스마스 이벤트!"
+        },
+        {
+          "scene_id": "cafe_13",
+          "line_start": 146,
+          "line_end": 148,
+          "quote": "브래디: ··· ···.\n브래디: 방금 준 쿠키, 커피랑 먹으면 더 맛있어.\n슈가: 그래? 먹어봐야겠네. 고마워."
+        },
+        {
+          "scene_id": "cafe_00",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "카페 스위티 전초기지점이 개장하여 찾아가 보았다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI2__010__015",
+      "unit_id": "U014",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_키리",
+          "name": "키리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "경찰서",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "quiry_blindrudolph_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 키리가 출근해 근무 실적을 쌓는 근무지인 경찰서에서 포상 휴가증을 받고, 오늘 하루는 폴리와 미란다가 업무를 처리한다며 경찰서 밖으로 밀려나 휴가를 나간다 / 선후·근거: quiry_blindrudolph_00의 대사와 지문으로 키리가 경찰서에 출근해 근무하는 관계가 확인된다",
+      "supporting_evidence": [
+        {
+          "scene_id": "quiry_blindrudolph_00",
+          "line_start": 12,
+          "line_end": 16,
+          "quote": "키리: 벌써 출근 시간이 됐네.\n키리: ···빨리 옷만 갈아입고 나가야겠다.\n폴리가 태블릿으로 근무 평가서를 바라보았다.\n폴리: 음···.\n폴리: 확실히 요즘 키리의 근무 실적이 좋네영."
+        },
+        {
+          "scene_id": "quiry_blindrudolph_00",
+          "line_start": 33,
+          "line_end": 35,
+          "quote": "폴리: 포상 휴가증이에영.\n폴리: 최근에 좀 무리하는 게 아닌가 싶을 정도로 열심히 하셨는데, 잘 됐네영.\n폴리: 오늘은 푹 쉬다가 오세영."
+        },
+        {
+          "scene_id": "quiry_blindrudolph_00",
+          "line_start": 60,
+          "line_end": 67,
+          "quote": "폴리: 그래영.\n폴리: 오늘 하루는 저랑 미란다가 업무를 처리할 테니,\n폴리: 키리는 휴가를 즐기고 오세영.\n폴리: 고민은 나가서 해도 늦지 않아영.\n폴리와 미란다가 웃으며 키리를 경찰서 밖으로 밀어냈고,\n키리: 자, 자, 잠깐만요!\n키리: 알았으니까 밀지 말아주세요!\n결국 키리는 경찰서에서 쫓겨나 거리로 향했다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [
+    {
+      "unit_id": "U005",
+      "item_id": "acpuhohoholdit_14__rln_002",
+      "reason": "관계 아님",
+      "note": "지휘관이 이름을 묻자 낡은 옷을 입은 소녀가 핀치라고 자기소개하며 화자 표기가 핀치로 바뀌는 장면으로, 별칭 유래나 개명이 아니라 동일 인물의 두 표기 대응만 보여 주므로 제외하고 병합 제안으로 올린다"
+    },
+    {
+      "unit_id": "U008",
+      "item_id": "acpuhohoholdit_18__rln_001",
+      "reason": "관계 아님",
+      "note": "브래디가 지휘관을 기존 별칭인 '미미'로 부르며 같은 산타라고 말하는 장면으로, 별칭의 유래나 새 호칭 합의 없이 동일 인물의 두 표기 대응만 드러나므로 제외하고 병합 제안으로 올린다"
+    }
+  ],
+  "merge_suggestions": [
+    {
+      "suggestion_id": "DI2__010__M01",
+      "unit_ids": [
+        "U005"
+      ],
+      "targets": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_핀치",
+          "name": "핀치",
+          "entity_type": "character"
+        },
+        {
+          "ref": "surface",
+          "name": "낡은 옷을 입은 소녀",
+          "entity_type": null
+        }
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "지휘관이 이름을 묻자 '낡은 옷을 입은 소녀'가 침묵 뒤 '핀치라고 해요.'라고 자기소개하며 같은 장면에서 화자 표기가 바로 '핀치'로 바뀌고 지휘관도 '그래, 핀치.'라고 부른다",
+      "supporting_evidence": [
+        {
+          "scene_id": "acpuhohoholdit_14",
+          "line_start": 106,
+          "line_end": 115,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"혹시 이름이 뭐야?\"]\n  [OPTION_END]\n[CHOICE_END]\n낡은 옷을 입은 소녀: ··· ···.\n핀치: 핀치라고 해요.\n[CHOICE_START]\n  [OPTION TEXT=\"그래, 핀치.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ]
+    },
+    {
+      "suggestion_id": "DI2__010__M02",
+      "unit_ids": [
+        "U008"
+      ],
+      "targets": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        },
+        {
+          "ref": "surface",
+          "name": "미미",
+          "entity_type": null
+        }
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "키리가 지휘관의 손을 잡고 '지휘관은 이쪽이에요.'라고 해 지휘관이 '어? 나도?'라고 묻자 브래디가 '미미도 우리랑 같은 산타니까.'라고 받아 지휘관이 '아.'라고 답하며, 이어 키리가 '지휘관의 맛은 특별한가요?'라고 묻자 브래디가 '맞아'라며 '미미는 그런 거 없이 온전한 맛이 나거든.'이라고 답해 미미가 지휘관임을 직접 확인한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "acpuhohoholdit_18",
+          "line_start": 47,
+          "line_end": 59,
+          "quote": "키리가 내 손을 잡았다.\n키리: 지휘관은 이쪽이에요.\n[CHOICE_START]\n  [OPTION TEXT=\"어? 나도?\"]\n  [OPTION_END]\n[CHOICE_END]\n키리: 네!\n브래디: 미미도 우리랑 같은 산타니까.\n[CHOICE_START]\n  [OPTION TEXT=\"아.\"]\n  [OPTION_END]\n[CHOICE_END]\n맞다, 나도 산타 복장을 하고 있었지."
+        },
+        {
+          "scene_id": "acpuhohoholdit_18",
+          "line_start": 78,
+          "line_end": 80,
+          "quote": "키리: 지휘관의 맛은 특별한가요?\n브래디: 맞아, 나는 무조건 맛에 대한 정보를 얻기 마련인데.\n브래디: 미미는 그런 거 없이 온전한 맛이 나거든."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2471 @@
+{
+  "schema_version": "pass2-audit-0.1.0",
+  "input_sha256": "8aa99c1afd368faade6fe5db6f868a305f71ebe6e4d2557d6496c9f731c9c95f",
+  "auditor_family": "gpt",
+  "auditor_model": "gpt-6.2-astra",
+  "auditor_session": "01a24ea4-3c67-7952-8a2d-5481eab5913b",
+  "reviews": [
+    {
+      "audit_id": "DI2__010:U005",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "acpuhohoholdit_14에서 이름을 묻자 소녀가 핀치라고 답한다. 새 이름을 정한 일이 없어 acpuhohoholdit_14__rln_002의 관계 아님 제외와 동일 인물 병합 제안이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_14",
+          "line": 107,
+          "quote": "  [OPTION TEXT=\"혹시 이름이 뭐야?\"]"
+        },
+        {
+          "scene_id": "acpuhohoholdit_14",
+          "line": 110,
+          "quote": "낡은 옷을 입은 소녀: ··· ···."
+        },
+        {
+          "scene_id": "acpuhohoholdit_14",
+          "line": 111,
+          "quote": "핀치: 핀치라고 해요."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__010:U008",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "acpuhohoholdit_18에서 키리가 부른 지휘관을 브래디가 미미라고 부른다. acpuhohoholdit_18__rln_001에는 호칭을 새로 정하는 대화가 없어 표기 대응으로 제외한 판단이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_18",
+          "line": 48,
+          "quote": "키리: 지휘관은 이쪽이에요."
+        },
+        {
+          "scene_id": "acpuhohoholdit_18",
+          "line": 54,
+          "quote": "브래디: 미미도 우리랑 같은 산타니까."
+        },
+        {
+          "scene_id": "acpuhohoholdit_18",
+          "line": 78,
+          "quote": "키리: 지휘관의 맛은 특별한가요?"
+        },
+        {
+          "scene_id": "acpuhohoholdit_18",
+          "line": 80,
+          "quote": "브래디: 미미는 그런 거 없이 온전한 맛이 나거든."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__001:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__001__003에서 에닉은 작전명을 정하고 지휘관을 지목한다. 지휘관의 “대충 이해했어”는 이벤트라는 설명에 대한 답이고, 마지막 부탁 다음 줄에는 통신 종료음이 난다. 수정한 기록은 에닉이 작전을 맡긴 데까지만 성립으로 잡아 1차의 수락 과장이 해소됐다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_01",
+          "line": 19,
+          "quote": "에닉: 작전명을 [퍼스트 크리스마스]로 명명."
+        },
+        {
+          "scene_id": "acpuhohoholdit_01",
+          "line": 21,
+          "quote": "에닉: 당신입니다."
+        },
+        {
+          "scene_id": "acpuhohoholdit_01",
+          "line": 36,
+          "quote": "  [OPTION TEXT=\"대충 이해했어.\"]"
+        },
+        {
+          "scene_id": "acpuhohoholdit_01",
+          "line": 60,
+          "quote": "에닉: 그럼, 지상에서의 첫 크리스마스를 잘 부탁드립니다."
+        },
+        {
+          "scene_id": "acpuhohoholdit_01",
+          "line": 61,
+          "quote": "삑."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__001:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "miranda_00의 감찰관 자기소개와 잔류 의사는 진술이다. miranda_04에서는 영상을 보낸 뒤 A.C.P.U.에 남았다는 결과가 확인된다. 시뮬레이션 안의 경찰 배역도 따로 두었다.",
+      "evidence": [
+        {
+          "scene_id": "miranda_00",
+          "line": 66,
+          "quote": "미란다: 저··· 지휘관. 사실은···. 전 A.C.P.U. 소속 경찰관이 아닙니다."
+        },
+        {
+          "scene_id": "miranda_00",
+          "line": 269,
+          "quote": "미란다: 그냥 그만두고 싶지 않습니다. 꼭 이유가 필요한 겁니까?"
+        },
+        {
+          "scene_id": "miranda_04",
+          "line": 172,
+          "quote": "무사히 A.C.P.U.에 남았다는 소식이 들려왔다."
+        },
+        {
+          "scene_id": "acpuhohoholdit_05",
+          "line": 164,
+          "quote": "미란다: 에··· A.C.P.U. 입니다! 신고를 받고 왔습니다!"
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__001__027 / persona_on_frontline_01__rln_002 persona_on_frontline_01 L93~95에서 미란다가 실제 배지를 꺼내 체포권을 행사하는 부분이 성립 기록에 빠졌다.",
+        "[전환] DI2__001__027 / acpuhohoholdit_05__rln_001 acpuhohoholdit_05 L162~165에서 미란다가 신고를 받고 현장에 출동해 체포를 고지한다. 소속 자기소개 외에 대원으로 활동하는 성립 근거가 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DI2__002:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__002__028에서 로산나는 목단에게 진 빚을 언급한 뒤 조직원들에게 풀장을 깔라고 시킬 생각을 밝히고 지휘관에게 목단의 기분을 풀어 달라고 부탁한다. 수정한 설명은 메신저에서 밝힌 계획과 부탁에 맞는다.",
+      "evidence": [
+        {
+          "scene_id": "blabla_underworldqueen_006",
+          "line": 180,
+          "quote": "    그럼 나도 이걸로 빚은 없는 거네^^"
+        },
+        {
+          "scene_id": "blabla_underworldqueen_006",
+          "line": 183,
+          "quote": "    가서 애들한테 풀장이나 깔아주라고 시켜야겠군"
+        },
+        {
+          "scene_id": "blabla_underworldqueen_006",
+          "line": 189,
+          "quote": "    부탁 좀 할게?"
+        },
+        {
+          "scene_id": "blabla_underworldqueen_006",
+          "line": 192,
+          "quote": "    가서 저 멍청이 기분 좀 풀어주라고~"
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__002__032 / acpuhohoholdit_15__rln_006 acpuhohoholdit_15 L103~105에서 목단은 결국 부하들에게 연락하겠다고 로산나와의 협력에 동의한다."
+      ]
+    },
+    {
+      "audit_id": "DI2__003:U005",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__003__028의 “하향 조정합니다”는 에닉이 지금 위험 등급을 바꾸는 결정이다. 바로 이어지는 “철수할 것이며”는 앞으로의 조치를 예고한다. 같은 메모에서 현재의 결정과 미래의 조치를 028과 050으로 나누고, 후자를 에닉의 발언으로 이은 수정이 원문의 순서와 시제에 맞는다.",
+      "evidence": [
+        {
+          "scene_id": "main_45_09",
+          "line": 14,
+          "quote": "에닉: [식스오 전에서 아우터 림의 협조가 없었다면 더욱 큰 사태로 번질 수도 있었다.]"
+        },
+        {
+          "scene_id": "main_45_09",
+          "line": 15,
+          "quote": "에닉: [현재의 아우터 림은 방주에 위해를 끼칠 의도가 없다.]"
+        },
+        {
+          "scene_id": "main_45_09",
+          "line": 16,
+          "quote": "에닉: 이에 따라, 아우터 림의 위험도를 하향 조정합니다."
+        },
+        {
+          "scene_id": "main_45_09",
+          "line": 18,
+          "quote": "에닉: 엔드리스와 이터니티는 아우터 림에서 철수할 것이며."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__003:U006",
+      "judgment": "틀림",
+      "problems": [
+        "evidence_not_support"
+      ],
+      "reason": "DI2__003__045를 044의 호감에 이어지는 고백으로 고친 것은 타당하다. 다만 수정한 설명의 “회피는 처음부터 이어져 온 것”은 근거보다 넓다. helm_aquamarine_04__rln_002의 “처음 봤을 때부터”는 빠른 맥박과 미열의 시점을 말한다. helm_aquamarine_03__rln_004·helm_aquamarine_04__rln_003은 그동안 밖에 나와 있었고 눈을 돌려 왔다고만 한다. 회피를 시작한 날까지 첫 만남으로 확정할 수 없다. 046의 입맞춤과 수락은 이 고백 뒤에 나온다.",
+      "evidence": [
+        {
+          "scene_id": "helm_aquamarine_03",
+          "line": 211,
+          "quote": "헬름: 그동안 밖에 나와 있던 게 다 무용지물이 돼 버렸잖아···."
+        },
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line": 186,
+          "quote": "  [OPTION TEXT=\"···심장이 지나치게 빠르게 뛰는데?\"]"
+        },
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line": 191,
+          "quote": "  [OPTION TEXT=\"그리고 체온이 조금 높아. 미열이 있는 정도?\"]"
+        },
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line": 197,
+          "quote": "헬름: 이틀 전부터··· 아니, 그때는 그냥 정도가 심해졌을 뿐이고."
+        },
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line": 198,
+          "quote": "헬름: 실은 귀관을 처음 봤을 때부터 계속 이랬어."
+        },
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line": 210,
+          "quote": "헬름: 그래서 최대한 눈 돌리고, 피해 왔는데··· 그런데···!"
+        },
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line": 261,
+          "quote": "헬름에게 다시 입 맞추자,"
+        },
+        {
+          "scene_id": "helm_aquamarine_04",
+          "line": 273,
+          "quote": "헬름: 뭐든 귀관이 하라는대로 할게."
+        }
+      ],
+      "minor_notes": [
+        "DI2__003__044 / helm_aquamarine_02__rln_003 helm_aquamarine_02 L113~117에서 지휘관이 자신을 위로하고 있는 그대로 받아들인다는 헬름의 역방향 진술이 빠졌다.",
+        "[전환] DI2__003__045 / helm_aquamarine_04__rln_003 helm_aquamarine_04 L69~73·L208~210에서 헬름은 처음에는 지휘관을 피한 적이 없다고 답했다가 뒤에 피해 왔다고 시인한다. 앞선 부정과 뒤 고백의 상충이 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DI2__004:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__004__008에서 로산나는 지휘관에게 목을 맡긴다. 009의 배신하면 용서하지 않겠다는 경고는 그 신뢰를 거두는 말이 아니다. 010에서 지휘관이 애초에 따라온 이유를 답하자 011에서 로산나는 그가 신뢰를 보이는 사람임을 인정한다. 경고를 독립시키고 신뢰의 앞 기록을 008로 고친 것이 맞다. 이후의 감사와 애정도 그 신뢰에 이어진다.",
+      "evidence": [
+        {
+          "scene_id": "queen's_order_07",
+          "line": 94,
+          "quote": "로산나: 두 번째가 바로 미스터라고."
+        },
+        {
+          "scene_id": "queen's_order_07",
+          "line": 109,
+          "quote": "로산나: 배신하지 마."
+        },
+        {
+          "scene_id": "queen's_order_07",
+          "line": 110,
+          "quote": "로산나: 절대 용서하지 않을 거니까."
+        },
+        {
+          "scene_id": "queen's_order_07",
+          "line": 112,
+          "quote": "  [OPTION TEXT=\"···그럴 거였으면 애초에 따라오지도 않았을 거야.\"]"
+        },
+        {
+          "scene_id": "queen's_order_07",
+          "line": 117,
+          "quote": "로산나: 미스터는 그런 인간이었지."
+        },
+        {
+          "scene_id": "queen's_order_07",
+          "line": 119,
+          "quote": "로산나: 신뢰를 보여주는 인간."
+        },
+        {
+          "scene_id": "queen's_order_11",
+          "line": 80,
+          "quote": "로산나: 함께해서 고마웠어."
+        },
+        {
+          "scene_id": "queen's_order_13",
+          "line": 158,
+          "quote": "로산나: 미스터가 무사해서 다행이야."
+        }
+      ],
+      "minor_notes": [
+        "DI2__004__011 / queen's_order_07__rln_007 queen's_order_07 L117~119에는 지휘관이 양지와 음지에 있는 상대에게 신뢰를 보인다는 로산나의 역방향 평가도 있다.",
+        "DI2__004__025 / rosanna_03__rln_004 rosanna_03 L150~151에는 지휘관이 자신을 걱정해 주었다는 로산나의 역방향 진술이 있다."
+      ]
+    },
+    {
+      "audit_id": "DI2__005:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "a.c.p.u._freeze_05에서 키리가 한 팀이라고 밝히고 지휘관이 인사를 받아 순찰을 함께한다. quiry_blindrudolph_04의 방문 의사와 언제든지 오라는 허락도 화자와 방향이 구별된다.",
+      "evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_05",
+          "line": 27,
+          "quote": "키리: 일단 저와 지휘관이 한 팀이에요."
+        },
+        {
+          "scene_id": "a.c.p.u._freeze_05",
+          "line": 31,
+          "quote": "  [OPTION TEXT=\"잘 부탁해.\"]"
+        },
+        {
+          "scene_id": "a.c.p.u._freeze_11",
+          "line": 120,
+          "quote": "키리: ···빨리 가요···!"
+        },
+        {
+          "scene_id": "quiry_blindrudolph_04",
+          "line": 141,
+          "quote": "키리: 앞으로 자주 와서 쉬어야겠네요."
+        },
+        {
+          "scene_id": "quiry_blindrudolph_04",
+          "line": 143,
+          "quote": "  [OPTION TEXT=\"언제든지 와. 지휘관실은 항상 열려 있어.\"]"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__005:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "dirty_backyard_07에서 슈가는 지휘관과 목단이 찾아온 뒤 받은 의뢰의 동기를 회고한다. 실제 수락 장면인 02를 anchor로 삼은 것이 맞다. sugar_04에서는 한 선택지의 상대 평가와 합류 뒤의 키스 제안·수락을 분리했다.",
+      "evidence": [
+        {
+          "scene_id": "dirty_backyard_02",
+          "line": 108,
+          "quote": "슈가: 좋아, 의뢰를 받아들일게."
+        },
+        {
+          "scene_id": "dirty_backyard_07",
+          "line": 123,
+          "quote": "슈가: 그 이후에 파트너와 목단이 날 찾아온 거고."
+        },
+        {
+          "scene_id": "dirty_backyard_07",
+          "line": 124,
+          "quote": "슈가: 난 진실을 확인하기 위해, 그리고 파트너를 지키기 위해."
+        },
+        {
+          "scene_id": "sugar_04",
+          "line": 111,
+          "quote": "    슈가: 그 점이 멋있다고 생각해."
+        },
+        {
+          "scene_id": "sugar_04",
+          "line": 226,
+          "quote": "슈가: 좋아."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__005__020 / dirty_backyard_04__rln_002 dirty_backyard_04 L8~16에서 슈가가 지휘관을 자기 쪽으로 끌어 보호하는 실행이 빠졌다.",
+        "[전환] DI2__005__029·DI2__005__030 / sugar_04__rln_001·sugar_04__rln_002 sugar_04 L115~119에서 두 선택지가 합류한 뒤 슈가가 키스를 제안하고 지휘관이 한 차례 더 거절한다."
+      ]
+    },
+    {
+      "audit_id": "DI2__005:U006",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "로산나는 진이 오기 전 자신에게 비밀 간부 역을, 폴리에게 부하 역을 정한다. DI2__005__057에서 로사로 자신을 소개하고 058에서 진이 이해했다고 답한 뒤 실제로 로사 누님이라고 부른다. 수정한 두 기록은 같은 상황극 안에서 자칭과 호칭 사용의 성립을 구별한다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 61,
+          "quote": "로산나: 자, 나는 모란회의 비밀 간부."
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 62,
+          "quote": "로산나: 하얀 강아지는 그런 나의 부하인 거야, 알겠지?"
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 86,
+          "quote": "로산나: 그래, 내가 바로 모란회의 비밀 간부 [로사]야."
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 88,
+          "quote": "진: 아이고 예에··· 이해했습니다."
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 118,
+          "quote": "진: 특히 여기 로사··· 누님 말입니다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__006:U005",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "acpuhohoholdit_03__rln_002와 acpuhohoholdit_03__rln_004는 L116~117의 지휘 요청을 공유하고, 후자의 범위는 팬텀의 수락까지 이어진다. DI2__006__030·031에 두 메모가 모두 귀속됐다. 030은 폴리의 요청, 031은 팬텀의 수락과 다음 장면에서 퀀시를 통해 통로를 확인하는 실행을 담아 구별된다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line": 116,
+          "quote": "폴리: 그러니 여기서 퀀시랑 델타를 지휘해 주세영."
+        },
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line": 117,
+          "quote": "폴리: 팬텀의 말을 가장 잘 들을 테니까영."
+        },
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line": 118,
+          "quote": "팬텀: 아, 그런 중요한 역할이 있었군."
+        },
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line": 119,
+          "quote": "팬텀: 이의를 철회하겠소."
+        },
+        {
+          "scene_id": "acpuhohoholdit_04",
+          "line": 41,
+          "quote": "팬텀: 이걸 그대로 퀀시에게 보내서 확인하면···."
+        },
+        {
+          "scene_id": "acpuhohoholdit_04",
+          "line": 42,
+          "quote": "팬텀: 오호, 건물 옥상에서 이어진 통로가 있다고 하오."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__006:U006",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "phantom_thief_vs_detective_02에서 미란다가 임시 가입을 수락하고 13에서는 네 사람이 이름을 밝힌다. go_ninja_thief_08에서는 경찰로 참여하겠다고 한 뒤 일행과 함께 예고장을 던진다. 작전 중 역할과 소속을 구별했다.",
+      "evidence": [
+        {
+          "scene_id": "phantom_thief_vs_detective_02",
+          "line": 64,
+          "quote": "미란다: 당분간 잘 부탁드립니다!"
+        },
+        {
+          "scene_id": "phantom_thief_vs_detective_13",
+          "line": 146,
+          "quote": "정의 괴도단: 이렇게 넷이 합쳐, 방주의 정의를 지키는 우리가 바로!"
+        },
+        {
+          "scene_id": "go_ninja_thief_08",
+          "line": 85,
+          "quote": "미란다: 경찰 미란다로 참여하겠습니다!!"
+        },
+        {
+          "scene_id": "go_ninja_thief_08",
+          "line": 92,
+          "quote": "우리는 팬텀의 신호에 따라, 예고장으로 비행기를 접어 창문 틈으로 던지기 시작했다."
+        },
+        {
+          "scene_id": "acpuhohoholdit_11",
+          "line": 41,
+          "quote": "팬텀: 좋소! 함께 가는 거요!"
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__006__041·DI2__006__042 / acpuhohoholdit_11__rln_003 acpuhohoholdit_11 L38~41에서 미란다의 동행 제안에 팬텀이 함께 가자고 수락한다. 밖에 나가려다 날씨를 보고 그만둔다."
+      ]
+    },
+    {
+      "audit_id": "DI2__006:U007",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__006__055에서 폴리는 지금 이 괴도단의 리더인지 묻고 팬텀은 창시자 정도라고 답한다. 창단 장면을 회고하는 문답으로 보았던 기록을 현재의 자기소개로 고친 것이 맞다. 앞 장면에서 에닉이 정의 괴도단을 지목하므로, 그 장면과 결합한 대상 해석의 가능성 판정도 맞는다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_02",
+          "line": 36,
+          "quote": "에닉: 그렇다면 정의 괴도단과 함께 동행하는 것을 추천합니다."
+        },
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line": 111,
+          "quote": "폴리: 팬텀은 이 괴도단의 리더졍?"
+        },
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line": 114,
+          "quote": "팬텀: 리더라고 하기엔 그렇고, 이 괴도단의 창시자 정도요."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__006__048 / acpuhohoholdit_11__rln_001 acpuhohoholdit_11 L36~41에서 델타와 미란다가 함께 가겠다고 나서자 팬텀이 받아들인다. 실제 출동 완료와 구별되는 합의가 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DI2__007:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__007__001은 지휘관을 포함한 네 사람의 공동 선언과 반지 반환까지를 담는다. 그 뒤 팬텀이 해산을 선언하고 다른 이들에게도 집합 예고장을 보냈다고 밝힌다. go_ninja_thief_00에서 다시 모인 네 사람이 신입을 맞고 다섯으로 활동을 시작하므로, 이 재개를 077에 분리해 001 뒤의 전환으로 둔 근거가 있다.",
+      "evidence": [
+        {
+          "scene_id": "phantom_thief_vs_detective_13",
+          "line": 146,
+          "quote": "정의 괴도단: 이렇게 넷이 합쳐, 방주의 정의를 지키는 우리가 바로!"
+        },
+        {
+          "scene_id": "phantom_thief_vs_detective_13",
+          "line": 198,
+          "quote": "그렇게 우리는 반지를 무사히 주인에게 돌려주었고."
+        },
+        {
+          "scene_id": "phantom_thief_vs_detective_13",
+          "line": 225,
+          "quote": "팬텀: 정의 괴도단은 여기서 해산이오."
+        },
+        {
+          "scene_id": "phantom_thief_vs_detective_14",
+          "line": 78,
+          "quote": "[정의 괴도단, 집합이오.]"
+        },
+        {
+          "scene_id": "phantom_thief_vs_detective_14",
+          "line": 89,
+          "quote": "팬텀: 예고장은 다른 이들에게도 모두 전했소."
+        },
+        {
+          "scene_id": "go_ninja_thief_00",
+          "line": 41,
+          "quote": "팬텀: 정의 괴도단, 넷이 다 모였군."
+        },
+        {
+          "scene_id": "go_ninja_thief_00",
+          "line": 58,
+          "quote": "팬텀: 그럼, 다섯이 된 정의 괴도단."
+        },
+        {
+          "scene_id": "go_ninja_thief_00",
+          "line": 60,
+          "quote": "팬텀: 완전체로 다시 활동을 시작하도록 하겠소!"
+        }
+      ],
+      "minor_notes": [
+        "DI2__007__002 / acpuhohoholdit_00__rln_001 acpuhohoholdit_00 L113~114에서 지휘관은 기지를 제공하면서도 괴도단 소식을 몰랐다며 서운함을 표한다."
+      ]
+    },
+    {
+      "audit_id": "DI2__007:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "ice_dragon_saga_01의 체포 지휘는 시뮬레이션 안에서 성립한다. reborn_evil_07은 동료를 찾겠다는 키리의 말이고 24의 구조 평가는 클레어의 회고다. fitness_club_05에서는 운동 계획과 실제 운동을 나누었다.",
+      "evidence": [
+        {
+          "scene_id": "ice_dragon_saga_01",
+          "line": 100,
+          "quote": "폴리: 미란다, 키리. 체포하졍."
+        },
+        {
+          "scene_id": "ice_dragon_saga_01",
+          "line": 102,
+          "quote": "키리: 다들 얌전히 이쪽으로 오세요."
+        },
+        {
+          "scene_id": "reborn_evil_07",
+          "line": 44,
+          "quote": "키리: 동료를 찾아야죠."
+        },
+        {
+          "scene_id": "reborn_evil_24",
+          "line": 69,
+          "quote": "클레어: 결국 멋지게 폴리를 구해냈잖아요."
+        },
+        {
+          "scene_id": "fitness_club_05",
+          "line": 13,
+          "quote": "폴리: 키리도 새로 왔으니 팀워크를 맞추기 위해 함께 운동하기로 했어영."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__007:U003",
+      "judgment": "틀림",
+      "problems": [
+        "order_basis_wrong"
+      ],
+      "reason": "DI2__007__027에서 아직 맛을 궁금해하던 브래디가 new_flavor_13에서 허락을 받고 맛본 뒤 미미라는 호칭을 정한다. 030을 이미 아는 맛에 대한 애착으로 바꾼 전환은 맞다. 남은 오류는 DI2__007__045 / bready_santastollen_00__rln_001의 앞 기록이다. L110이 되짚는 사건은 첫 시식이다. 030에 묶인 bready_04__rln_001의 작별 인사나 blabla_bready_001__rln_003의 손맛 걱정 뒤에 선물 이야기가 나왔음을 보여 주는 대사는 없다. 양쪽이 첫 시식 이후라는 사실로 030 전체와 045 사이의 순서를 script로 확정할 수 없다.",
+      "evidence": [
+        {
+          "scene_id": "new_flavor_13",
+          "line": 226,
+          "quote": "브래디: 지휘관은 어떤 맛이 날지."
+        },
+        {
+          "scene_id": "new_flavor_13",
+          "line": 236,
+          "quote": "  [OPTION TEXT=\"당연하지.\"]"
+        },
+        {
+          "scene_id": "new_flavor_13",
+          "line": 251,
+          "quote": "브래디: 할짝···."
+        },
+        {
+          "scene_id": "new_flavor_13",
+          "line": 284,
+          "quote": "브래디: 그렇다면 난··· 오늘부터 지휘관을 미미라고 부르겠어."
+        },
+        {
+          "scene_id": "new_flavor_14",
+          "line": 86,
+          "quote": "브래디: 앞으로도 맛있게 잘 먹을게."
+        },
+        {
+          "scene_id": "bready_04",
+          "line": 118,
+          "quote": "브래디: 내일 봐, 내 최고의 코스 요리."
+        },
+        {
+          "scene_id": "blabla_bready_001",
+          "line": 115,
+          "quote": "    갑자기 맛이 변하면 어쩌지"
+        },
+        {
+          "scene_id": "bready_santastollen_00",
+          "line": 108,
+          "quote": "브래디: 나도 미미를 기쁘게 해주고 싶은데···."
+        },
+        {
+          "scene_id": "bready_santastollen_00",
+          "line": 110,
+          "quote": "브래디: 내가 처음 미미를 맛봤던 그때처럼."
+        },
+        {
+          "scene_id": "bready_santastollen_00",
+          "line": 111,
+          "quote": "브래디: 깜짝 놀라서 행복해하는 표정을 지어줬으면 좋겠어."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__007__021 / new_flavor_07__rln_002 new_flavor_07 L180~186, L209~211에서 지휘관이 부담스럽지 않다고 하자 브래디도 함께 가 달라며 동행을 받아들인다.",
+        "[전환] DI2__007__043·DI2__007__044 / acpuhohoholdit_21__rln_001 acpuhohoholdit_21 L20~30에서 브래디의 답은 방금 내민 팔을 사양하는 말이다. 제안과 거절 사이의 연결이 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DI2__007:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "go_ninja_thief_01에서 델타가 합류를 수락한 뒤 수습 조건을 듣는다. 13에서 정식 입단을 바라던 델타가 수습 잔류를 청하고 단원들이 동의한다. delta_ninjathief_04의 재임명 제안·사양도 수습 유지와 구별된다.",
+      "evidence": [
+        {
+          "scene_id": "go_ninja_thief_01",
+          "line": 138,
+          "quote": "델타: 함께 하겠습니다."
+        },
+        {
+          "scene_id": "go_ninja_thief_13",
+          "line": 35,
+          "quote": "델타: 그래서, 당당하게 정의 괴도단에 정식으로 들어가고 싶습니다!"
+        },
+        {
+          "scene_id": "go_ninja_thief_13",
+          "line": 192,
+          "quote": "팬텀: 정의 괴도단의 정식 수습 괴도 닌자, 델타!"
+        },
+        {
+          "scene_id": "delta_ninjathief_04",
+          "line": 115,
+          "quote": "델타: 마음은 감사합니다만··· 저는 아직 자격이 없습니다."
+        },
+        {
+          "scene_id": "delta_ninjathief_04",
+          "line": 137,
+          "quote": "팬텀: 좋소, 내 허락하도록 하지."
+        },
+        {
+          "scene_id": "acpuhohoholdit_11",
+          "line": 41,
+          "quote": "팬텀: 좋소! 함께 가는 거요!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_11",
+          "line": 38,
+          "quote": "델타: 그렇다면, 저도 함께하겠습니다! 닌닌!"
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__007__066 / acpuhohoholdit_11__rln_002 acpuhohoholdit_11 L38~41에서 델타의 자원에 팬텀이 함께 가자고 응한다."
+      ]
+    },
+    {
+      "audit_id": "DI2__007:U005",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "go_ninja_thief_08에서 델타가 단독 활동을 청하고 팬텀이 위임한다. acpuhohoholdit_03의 지휘 요청과 수락도 주체와 방향이 맞다. seedy_club_08에서는 거절에도 델타의 특훈이 실제 시작된다.",
+      "evidence": [
+        {
+          "scene_id": "go_ninja_thief_08",
+          "line": 50,
+          "quote": "델타: 믿고 맡겨주시지 말입니다."
+        },
+        {
+          "scene_id": "go_ninja_thief_08",
+          "line": 59,
+          "quote": "팬텀: 이번 괴도 활동은, 델타에게 맡기겠소."
+        },
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line": 119,
+          "quote": "팬텀: 이의를 철회하겠소."
+        },
+        {
+          "scene_id": "seedy_club_08",
+          "line": 168,
+          "quote": "팬텀: 다가오지 말라니까!"
+        },
+        {
+          "scene_id": "seedy_club_08",
+          "line": 170,
+          "quote": "이후 지하실에서는 팬텀을 위한 특별훈련이 시작되었고"
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__007__067 / seedy_club_08__rln_002 seedy_club_08 L124~127에서 팬텀이 델타의 특훈을 합격으로 판정하는 실제 감독권 행사가 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DI2__008:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__008__004에서 폴리는 집주인을 먼저 잡겠다며 팬텀에게 잠시 휴전을 선언한다. 005에서 팬텀은 폴리를 적으로 보지 않아 휴전이라는 말부터 성립하지 않는다고 답한다. 004의 체포 유보를 폴리 한쪽의 태도 변화로 고친 것이 문답에 맞는다.",
+      "evidence": [
+        {
+          "scene_id": "go_ninja_thief_12",
+          "line": 47,
+          "quote": "폴리: 저는 팬텀을 체포해야 하공, 이 분과도 할 얘기가 있거든영."
+        },
+        {
+          "scene_id": "go_ninja_thief_12",
+          "line": 71,
+          "quote": "폴리: 일단 잡아영!"
+        },
+        {
+          "scene_id": "go_ninja_thief_12",
+          "line": 73,
+          "quote": "폴리: 잠시 휴전이에영, 팬텀."
+        },
+        {
+          "scene_id": "go_ninja_thief_12",
+          "line": 74,
+          "quote": "팬텀: 내 적은 당신이 아니기 때문에, 애초에 휴전이라고 할 수도 없소."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__008:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__008__010에서는 진정하라는 지휘관의 말에 레이블이 숨을 고르며 명령을 받아들인다. 뒤의 064에서는 버림받지 않으려고 시키는 일은 뭐든 하겠다고 말한다. 현장 수락과 훗날 레이블이 밝힌 복종 의사를 구별해 1차 지적이 해소됐다. 012는 같은 말에 드러난 버림받을 불안을 담는다.",
+      "evidence": [
+        {
+          "scene_id": "sin_editor_04",
+          "line": 150,
+          "quote": "  [OPTION TEXT=\"이, 일단··· 진정부터 해보자.\"]"
+        },
+        {
+          "scene_id": "sin_editor_04",
+          "line": 153,
+          "quote": "레이블: 후우··· 네에···."
+        },
+        {
+          "scene_id": "sin_editor_04",
+          "line": 154,
+          "quote": "레이블: 그것이 당신의 명령이라면···."
+        },
+        {
+          "scene_id": "sin_editor_09",
+          "line": 45,
+          "quote": "레이블: 시키시는 건 뭐든 할게요."
+        },
+        {
+          "scene_id": "sin_editor_09",
+          "line": 49,
+          "quote": "레이블: 버리지만 말아주세요···."
+        }
+      ],
+      "minor_notes": [
+        "DI2__008__009 / sin_editor_06__rln_001 sin_editor_06 L20~21에서 지휘관도 행복할 것이라는 레이블의 역방향 추측이 빠졌다.",
+        "[전환] DI2__008__030 / label_04__rln_001 label_04 L127~138에서 지휘관은 그 자리에서 일단 키스하자고 한다. 다음번 재시도 약속 전의 이 수락이 별도로 빠졌다.",
+        "[전환] DI2__008__035 / blabla_label_003__rln_002 blabla_label_003 L108~117에서 다음 날 데이트 제안에 지휘관이 실제로 하자는 뜻은 아니었다고 정정한다."
+      ]
+    },
+    {
+      "audit_id": "DI2__008:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "sin_editor_07의 비난은 환영 속 말이다. 10의 기억에서 아르카나는 다시 다가와 달라고 말하고, 13에서는 실제로 손을 내밀어 레이블이 잡는다. clothing_store_12의 카페 약속과 실행도 확인된다.",
+      "evidence": [
+        {
+          "scene_id": "sin_editor_07",
+          "line": 68,
+          "quote": "아르카나: 전부 당신 때문이니까."
+        },
+        {
+          "scene_id": "sin_editor_10",
+          "line": 123,
+          "quote": "아르카나: 레이블이 다시 다가와 주면 되잖아요?"
+        },
+        {
+          "scene_id": "sin_editor_13",
+          "line": 63,
+          "quote": "다시 한번 내밀어 준 손."
+        },
+        {
+          "scene_id": "sin_editor_13",
+          "line": 65,
+          "quote": "덥썩-"
+        },
+        {
+          "scene_id": "clothing_store_12",
+          "line": 124,
+          "quote": "며칠 뒤, 각자 다른 이유로 부끄러워하는 둘과 함께 카페에 갔다."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__008__038 / sin_editor_08__rln_004 sin_editor_08 L138~145에서 팬텀이 의아해한 회피의 이유는 sin_editor_12 L114~122에서 레이블의 죄책감으로 풀린다. 두 기록의 재해석 연결이 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DI2__008:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "sin_editor_07의 환영과 10의 실제 기억에서 팬텀이 한 말은 맥락이 다르다. 12의 죄책감·복귀 의사와 13의 실제 손잡기·환영도 구분했다.",
+      "evidence": [
+        {
+          "scene_id": "sin_editor_07",
+          "line": 70,
+          "quote": "팬텀: 우리는 진정으로 그대를 믿었거늘."
+        },
+        {
+          "scene_id": "sin_editor_10",
+          "line": 115,
+          "quote": "팬텀: 죄책감 같은 건 가질 필요 없소."
+        },
+        {
+          "scene_id": "sin_editor_12",
+          "line": 120,
+          "quote": "레이블: 레이블은 두 분을 뵐 자격이 없어요."
+        },
+        {
+          "scene_id": "sin_editor_12",
+          "line": 166,
+          "quote": "레이블: 네··· 맞아요."
+        },
+        {
+          "scene_id": "sin_editor_13",
+          "line": 68,
+          "quote": "팬텀: 어서오시오. 레이블."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__008__053 / sin_editor_08__rln_003 sin_editor_08 L138~140의 회피가 sin_editor_12 L114~122에서 기억 소거에 대한 죄책감 때문이었음이 밝혀진다. 재해석 연결이 빠졌다.",
+        "DI2__008__051 / sin_editor_07__rln_002 sin_editor_07 L69~70에는 환영 속 실망과 별개로 과거에는 레이블을 진정으로 믿었다는 진술도 있다."
+      ]
+    },
+    {
+      "audit_id": "DI2__009:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "acpuhohoholdit_08·12에서 키리는 브래디를 멋있고 다정하다고 평한다. 18에서 키리가 도와주겠다고 하고 브래디가 수락한다. 27에서 브래디는 키리의 맛을 아껴두겠다는 자기 마음을 밝힌다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_08",
+          "line": 41,
+          "quote": "키리: 브래디에 대해 잘 몰랐는데, 알면 알수록 진짜 산타 같아요! 멋있어요!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_12",
+          "line": 54,
+          "quote": "키리: 브래디는 허락 없이 남을 핥지 않는, 다정한 분이시니까요."
+        },
+        {
+          "scene_id": "acpuhohoholdit_18",
+          "line": 85,
+          "quote": "브래디: 응, 알았어."
+        },
+        {
+          "scene_id": "acpuhohoholdit_27",
+          "line": 62,
+          "quote": "브래디: 그래서 아껴둘 거야."
+        }
+      ],
+      "minor_notes": [
+        "DI2__009__009 / acpuhohoholdit_12__rln_002 acpuhohoholdit_12 L55~58에서 브래디가 핥아도 되는지 묻고 키리가 아직 준비되지 않았다고 답한다.",
+        "[전환] DI2__009__012 / acpuhohoholdit_12__rln_001 acpuhohoholdit_12 L29~33에서 브래디는 키리라면 괜찮다고 말한 뒤 자신의 능력을 실제로 알려 준다. 신뢰를 행동으로 보인 기록이 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DI2__009:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__009__016의 비밀 간부 소속은 로산나가 미리 정하고 진 앞에서 연기한 로사의 설정이다. 014·015에서는 실제로 목단에게 연락을 청하고 수락을 받은 뒤 진과 합류한다. 016의 맥락을 roleplay_or_sim으로 고치고 실제 협력과 따로 둔 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_15",
+          "line": 82,
+          "quote": "로산나: 괜찮겠어? 미스터의 작전대로라면 모란회인 척 함께 해야 한다는 건데."
+        },
+        {
+          "scene_id": "acpuhohoholdit_15",
+          "line": 92,
+          "quote": "로산나: 모란회의 비밀 간부랑 그 부하가 찾아간다고."
+        },
+        {
+          "scene_id": "acpuhohoholdit_15",
+          "line": 104,
+          "quote": "목단: 애들한테 연락 넣어둘게."
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 61,
+          "quote": "로산나: 자, 나는 모란회의 비밀 간부."
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 74,
+          "quote": "진: 안녕하십니까! 그쪽이 저희 목단 누님이 말한 분들 맞습니까?"
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 75,
+          "quote": "로산나: 그래, 맞아."
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 86,
+          "quote": "로산나: 그래, 내가 바로 모란회의 비밀 간부 [로사]야."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__009:U008",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "밀크는 여러 장면에서 프림을 리더로 부른다. blabla_cafesweety_001에서 먼저 교체에 반대한 뒤 프림이 바꿔 달라고 하자 소파값 조건을 내건다. 프림의 자기 지칭과 에이드의 애정 평가는 화자가 다르다.",
+      "evidence": [
+        {
+          "scene_id": "generator_02",
+          "line": 86,
+          "quote": "밀크: ···프림, 짜샤. 너도 리더면 뭐라고 말 좀 해 봐."
+        },
+        {
+          "scene_id": "clay_01",
+          "line": 61,
+          "quote": "프림: 괜찮. 나. 리더."
+        },
+        {
+          "scene_id": "milk_bloomingbunny_02",
+          "line": 83,
+          "quote": "에이드: 밀크 아가씨를 소중하게 생각하고 계셨군요."
+        },
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line": 67,
+          "quote": "    바꿔줘"
+        },
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line": 73,
+          "quote": "    그만두고 싶으면 그 소파 산 돈 다시 복구해 놓던가"
+        }
+      ],
+      "minor_notes": [
+        "DI2__009__029 / cafe_03__rln_001 cafe_03 L15에서 밀크가 프림을 쓸모없는 리더라고 평하는 태도가 별도로 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DI2__009:U012",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "cafe_03에서 밀크가 메뉴를 설명하고 시음회를 진행한다. cafe_13의 홍보 운영도 같은 영업점의 일이다. 점명을 밝혀 주는 cafe_00을 함께 써 두 메모의 target을 보정하고 진술과 운영을 나누었다.",
+      "evidence": [
+        {
+          "scene_id": "cafe_03",
+          "line": 90,
+          "quote": "밀크: 프림 커피 못지않은 우리 카페 최악의 메뉴야."
+        },
+        {
+          "scene_id": "cafe_13",
+          "line": 47,
+          "quote": "밀크: 크리스마스 시즌 동안 카페에서 홍보를 맡기로 했어."
+        },
+        {
+          "scene_id": "cafe_00",
+          "line": 2,
+          "quote": "카페 스위티 전초기지점이 개장하여 찾아가 보았다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__009:U014",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "bready_santastollen_01에서 레이블이 이 도서관의 사서라고 소개한다. 02에서 브래디가 정보 제공자를 과거에 만난 사서라고 전한다. 방주 도서관이라는 정식 끝은 다른 장면을 결합해 확인한다.",
+      "evidence": [
+        {
+          "scene_id": "bready_santastollen_01",
+          "line": 52,
+          "quote": "레이블: 레이블은 이 도서관의 사서일 뿐이니까요··· 크흐흐."
+        },
+        {
+          "scene_id": "bready_santastollen_02",
+          "line": 123,
+          "quote": "브래디: 도서관에서 만난 사서에게 정보를 얻었거든."
+        },
+        {
+          "scene_id": "bready_santastollen_02",
+          "line": 128,
+          "quote": "브래디: 이름이 레이블이라고 했어."
+        },
+        {
+          "scene_id": "arcane_archive_02",
+          "line": 23,
+          "quote": "팬텀: 방주 도서관의 사서이자, 지식을 수호하는 숭고한 사명을 지닌 자들이오."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__001:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "main_15_08에서 루피가 도라를 구성원으로 지목하고 shopping_mall_00에서는 도라가 직접 소속을 밝힌다. dolla_01에서 시프티가 과거 임무 경험을 바탕으로 도라를 평한 말은 해당 선택지에 한정했다. courthouse_03의 진술자는 헬름이다.",
+      "evidence": [
+        {
+          "scene_id": "main_15_08",
+          "line": 15,
+          "quote": "루피: 우선 나, 도라, 얀을 포함한 달란트."
+        },
+        {
+          "scene_id": "shopping_mall_00",
+          "line": 11,
+          "quote": "도라: 일단은 나도 [달란트] 스쿼드의 일원으로서 이 쇼핑몰의 지배인 역할을 맡고 있거든."
+        },
+        {
+          "scene_id": "dolla_01",
+          "line": 32,
+          "quote": "    시프티: 달란트 스쿼드의 니케들과 자주 임무를 수행하진 않았습니다만, 도라는···."
+        },
+        {
+          "scene_id": "dolla_01",
+          "line": 33,
+          "quote": "    시프티: 야망을 위해서라면 뭐든 할 것 같은 니케였죠."
+        },
+        {
+          "scene_id": "courthouse_03",
+          "line": 69,
+          "quote": "헬름: 사실 처음엔 달란트 스쿼드의 얀과 도라에게 부탁하려고 했어."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__001:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "main_15_08에서 루피가 얀을 달란트 일원으로 지목한다. golden_coin_rush_07은 팀으로 나선 행동이고, bluewater_wisland_02의 우리 달란트 발언과 blabla_2023_summer_005 선택지 응답은 맥락이 다르다.",
+      "evidence": [
+        {
+          "scene_id": "main_15_08",
+          "line": 15,
+          "quote": "루피: 우선 나, 도라, 얀을 포함한 달란트."
+        },
+        {
+          "scene_id": "bluewater_wisland_02",
+          "line": 74,
+          "quote": "얀: 그냥 이번 자원 유통권을 우리 달란트에 주라고 로비해주는 거로 퉁치려고."
+        },
+        {
+          "scene_id": "golden_coin_rush_07",
+          "line": 117,
+          "quote": "남은 시간 동안 스트레칭을 하던 우리에게 달란트 스쿼드가 다가왔다."
+        },
+        {
+          "scene_id": "blabla_2023_summer_005",
+          "line": 179,
+          "quote": "          우리 달란트에서 칼 갈고 제작한 긴데 ㅋㅋ"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__001:U005",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "main_22_05에서 블랑이 조건을 묻자 로산나는 헤도니아 조직원이 코인 러시에 상주하고 문제가 생기면 개입하는 방식을 설명한다. DI2__001__033은 그 대화를 로산나가 보스로서 제시한 조건으로 고쳐, 이 장면에서 확인할 수 있는 범위에 맞췄다.",
+      "evidence": [
+        {
+          "scene_id": "main_22_05",
+          "line": 29,
+          "quote": "블랑: 조건을 들어보고 싶어요."
+        },
+        {
+          "scene_id": "main_22_05",
+          "line": 31,
+          "quote": "로산나: 우리 헤도니아의 엄선된 조직원들이 일반인 코스프레로 이곳. 코인 러시에 상시 주둔해."
+        },
+        {
+          "scene_id": "main_22_05",
+          "line": 33,
+          "quote": "로산나: 그러다가 문제가 생기면, 우리만의 방식으로 처리해 준다. 끝."
+        }
+      ],
+      "minor_notes": [
+        "DI2__001__033 / acpuhohoholdit_16__rln_001 acpuhohoholdit_16 L32~33에서 브래디도 로산나를 헤도니아 보스로 지목한다. 로산나의 응답과 별개인 제3자의 진술이다."
+      ]
+    },
+    {
+      "audit_id": "DI2__002:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__002__047·048·049의 자기소개, 전통복 설명, 사쿠라의 보스 소개는 각각 dirty_backyard_11 L46, lord_for_justice_04 L21, cherry_blossom_07 L41 선택지 안에 있다. 수정 뒤 세 메모는 각 갈래에 독립해 있고 002·003·008에는 공통 발언만 남았다. 012에서 진은 목단이 없으면 조직이 더 만만하게 보인다고 한다. 목단의 소속을 이 말에서 추론해 가능성으로 낮춘 것도 맞다.",
+      "evidence": [
+        {
+          "scene_id": "dirty_backyard_11",
+          "line": 46,
+          "quote": "  [OPTION TEXT=\"목단이 옳다고 생각한다.\"]"
+        },
+        {
+          "scene_id": "dirty_backyard_11",
+          "line": 112,
+          "quote": "    목단: 난 언더월드 퀸 스쿼드 멤버이자, 모란회의 보스잖아."
+        },
+        {
+          "scene_id": "lord_for_justice_04",
+          "line": 21,
+          "quote": "  [OPTION TEXT=\"···그 옷은 뭐야?\"]"
+        },
+        {
+          "scene_id": "lord_for_justice_04",
+          "line": 29,
+          "quote": "    목단: 아아. 원래 입고 다녔던 건 우리 모란회 전통복이고, 이건 그냥 입는 옷이지."
+        },
+        {
+          "scene_id": "cherry_blossom_07",
+          "line": 41,
+          "quote": "  [OPTION TEXT=\"아니, 잘 모르는 거 같아. 자세히 듣고 싶어.\"]"
+        },
+        {
+          "scene_id": "cherry_blossom_07",
+          "line": 51,
+          "quote": "    사쿠라: 협객이라 불리며, 소수이지만 그 일원이 모두 정예라고 불리는 모란회의 보스, 목단."
+        },
+        {
+          "scene_id": "acpuhohoholdit_17",
+          "line": 115,
+          "quote": "진: 뭐, 아무래도 만만하게 보는 사람들도 많죠."
+        },
+        {
+          "scene_id": "acpuhohoholdit_17",
+          "line": 116,
+          "quote": "진: 목단 누님도 없고, 소규모라면 더더욱요."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__002:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "main_22_09와 queen's_order_11에서 로산나가 보호·관할을 설명하고 acpuhohoholdit_26에서 원래 자기들 구역이라고 재확인한다. 15의 지리 지식 평가는 지휘관의 독백으로 분리된다.",
+      "evidence": [
+        {
+          "scene_id": "main_22_09",
+          "line": 66,
+          "quote": "로산나: 아우터 림과 뒷세계를 보호하는 우리가."
+        },
+        {
+          "scene_id": "queen's_order_11",
+          "line": 22,
+          "quote": "로산나: 방주의 뒷세계와 아우터 림을 관리하며"
+        },
+        {
+          "scene_id": "acpuhohoholdit_15",
+          "line": 19,
+          "quote": "아우터 림의 지리를 다 꿰고 있고, 당장 우리를 도와줄 수 있는 스쿼드."
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 91,
+          "quote": "로산나: 응, 원래 여기는 우리 구역이기도 하고."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__002__013 / acpuhohoholdit_26__rln_005 acpuhohoholdit_26 L85~94에서 로산나가 현지 일을 맡겠다고 하자 지휘관이 감사를 표한다. 작업을 분담하기로 한 결정이 별도로 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DI2__002:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__002__015에는 진이 위치를 문자로 보내겠다거나 뒤에서 지원하겠다고 말한 두 장면이 남았다. 050에서는 목단의 연락 뒤 진이 조직원들을 데려와 목단이 말한 일행을 확인하고 로산나가 답한다. 보좌 의사와 현장 합류를 나눠 1차 지적이 해소됐다. main_22_11의 대화는 사건 두 시간 전이고, dirty_backyard_06의 현재 보좌 진술(연표 550)도 합류(990)에 앞선다.",
+      "evidence": [
+        {
+          "scene_id": "main_22_11",
+          "line": 2,
+          "quote": "사건 발생 2시간 전. 방주 뒷골목."
+        },
+        {
+          "scene_id": "main_22_11",
+          "line": 36,
+          "quote": "진: 문자로 보내놓을게요. 누님 길 잘 못 찾으니까."
+        },
+        {
+          "scene_id": "dirty_backyard_06",
+          "line": 95,
+          "quote": "진: 저는 그런 누님을 뒤에서 서포트해야 되는 중요한 역할이지 않습니까."
+        },
+        {
+          "scene_id": "acpuhohoholdit_15",
+          "line": 104,
+          "quote": "목단: 애들한테 연락 넣어둘게."
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 70,
+          "quote": "진: 얘들아, 가자!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 74,
+          "quote": "진: 안녕하십니까! 그쪽이 저희 목단 누님이 말한 분들 맞습니까?"
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 75,
+          "quote": "로산나: 그래, 맞아."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__002__015 / dirty_backyard_06__rln_005 dirty_backyard_06 L90~91·L95~98에서 목단이 함께 가자고 하자 진은 후방 지원을 이유로 빠지겠다고 답하고 자리를 뜬다. 보좌 의사와 별도로 현장 동행 지시를 거절한 문답이 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DI2__002:U005",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "wisdom_spring_07과 blabla_mana_001에서 마나가 연구소 연구원과 스쿼드 소속을 구별한다. fitness_club_09의 기존 target 보정도 확인했다. 이 장면은 운동을 피할 구실로 연구소를 언급한 것이어서 실제 복귀나 탈퇴를 기록할 근거가 없다.",
+      "evidence": [
+        {
+          "scene_id": "wisdom_spring_07",
+          "line": 58,
+          "quote": "마나: M.M.R. 소속 연구원이자,  M.M.R. 스쿼드 소속의 니케죠."
+        },
+        {
+          "scene_id": "blabla_mana_001",
+          "line": 43,
+          "quote": "    그전에 M.M.R. 연구소 소속 연구원이기도 합니다"
+        },
+        {
+          "scene_id": "fitness_club_09",
+          "line": 235,
+          "quote": "마나: 도망가시죠."
+        },
+        {
+          "scene_id": "fitness_club_09",
+          "line": 236,
+          "quote": "마나: 루마니에겐 급한 일이 있어 연구소로 돌아가야 한다고 메시지 보내놓겠습니다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__002:U006",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "sea_you_again_14에서 앤더슨이 리더를 지목하고 helm_00에서 헬름이 대원들에게 리더 권한을 행사한다. sea_you_again_24의 목소리는 이름이 없어 뒤의 함선 등장과 연결한 가능성이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "sea_you_again_14",
+          "line": 25,
+          "quote": "엔더슨: 이지스 스쿼드의 리더인 헬름이 부재중이므로 너희 둘에게 이 임무를 전적으로 맡기도록 하지."
+        },
+        {
+          "scene_id": "helm_00",
+          "line": 127,
+          "quote": "헬름: 그 이지스 스쿼드의 리더로서 말할게. 지금 당장 음식을 버려."
+        },
+        {
+          "scene_id": "sea_you_again_24",
+          "line": 87,
+          "quote": "[너는 바다 위에 군림해야 하는 이지스 스쿼드의 리더다.]"
+        },
+        {
+          "scene_id": "sea_you_again_24",
+          "line": 96,
+          "quote": "어드마이어 호가 있었다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__003:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "12월 7일 사용자 결정으로 방주의 정치 집단과 주민도 같은 방주 노드에 대응한다. 끝점을 나누라고 한 1차 판단을 이 기준 변경에 따라 뒤집는다. DI2__003__001~003에서 라피·세실·에닉은 각각 카운터스의 소속이나 방주 전력으로서의 지위를 말한다. 004에서 라피는 방주와 지상에 모두 영향력이 있어 분류가 애매하다고 말하고, 앞선 잉그리드의 통화가 일행을 특정한다. 소속 이탈로 읽을 근거는 없다.",
+      "evidence": [
+        {
+          "scene_id": "memories_teller_05",
+          "line": 90,
+          "quote": "라피: ···그래. 우리는 방주 소속의 카운터스 스쿼드야."
+        },
+        {
+          "scene_id": "main_44_04",
+          "line": 53,
+          "quote": "세실: 방주의 최중요 전력 특수별동대라면, 방법이 없을 것 같진 않거든요."
+        },
+        {
+          "scene_id": "acpuhohoholdit_01",
+          "line": 48,
+          "quote": "  [OPTION TEXT=\"카운터스도?\"]"
+        },
+        {
+          "scene_id": "acpuhohoholdit_01",
+          "line": 51,
+          "quote": "에닉: 예, 방주의 가장 큰 전력으로서 혹시 모를 사태에 대비하여 대기 중입니다."
+        },
+        {
+          "scene_id": "ark_ranger_13",
+          "line": 163,
+          "quote": "잉그리드: ···좋다. 협력에 감사한다. 카운터스."
+        },
+        {
+          "scene_id": "ark_ranger_15",
+          "line": 69,
+          "quote": "라피: 솔직히 애매합니다."
+        },
+        {
+          "scene_id": "ark_ranger_15",
+          "line": 70,
+          "quote": "라피: 제 입으로 말씀드리긴 그렇지만··· 저희는 방주 세력, 지상 세력 양 측에서 막대한 영향력을 가지고 있으니까요."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__003:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "kill_the_lord_04의 D와 main_44_12의 바이퍼가 로산나의 소속을 지목하고, acpuhohoholdit_15에서는 스쿼드로 건 통신을 로산나가 받는다. rosanna_03의 선택지 속 자기소개도 공통 진술과 분리했다.",
+      "evidence": [
+        {
+          "scene_id": "kill_the_lord_04",
+          "line": 181,
+          "quote": "D: 언더월드 퀸 스쿼드의 로산나."
+        },
+        {
+          "scene_id": "main_44_12",
+          "line": 28,
+          "quote": "바이퍼: 어머. 언더월드 퀸의 로산나 님이 질문했는데 무시하는 거야?"
+        },
+        {
+          "scene_id": "acpuhohoholdit_15",
+          "line": 28,
+          "quote": "로산나: 미스터, 잘 들려."
+        },
+        {
+          "scene_id": "rosanna_03",
+          "line": 9,
+          "quote": "    로산나: 맹약을 나눈 언더월드 퀸의 일원이기도 하고."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__003:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "dirty_backyard_11의 선택지 안 자기소개와 blabla_moran_001의 공통 소개를 구별했다. acpuhohoholdit_15에서는 목단도 통신에 응답한다. main_44_13의 누명 당시 신뢰는 목단의 회고로 확인된다.",
+      "evidence": [
+        {
+          "scene_id": "dirty_backyard_11",
+          "line": 112,
+          "quote": "    목단: 난 언더월드 퀸 스쿼드 멤버이자, 모란회의 보스잖아."
+        },
+        {
+          "scene_id": "blabla_moran_001",
+          "line": 78,
+          "quote": "    셋이 합쳐서 언더월드 퀸 스쿼드야!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_15",
+          "line": 29,
+          "quote": "목단: 동생···! 좀 끊기긴 하는데 들려···!"
+        },
+        {
+          "scene_id": "main_44_13",
+          "line": 86,
+          "quote": "목단: 그리고 너희가 나 믿어주고, 동생도, 언더월드 퀸도 그렇고. 나 다 믿어줬으니까."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__003:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__003__026의 통화에서 지휘관은 언더월드 퀸을 찾고, 로산나와 목단의 대답을 들은 뒤 사쿠라에게는 연락이 닿지 않는지 묻는다. 사쿠라의 소속은 질문에 깔린 전제다. 지휘관의 진술로 두고 확신도를 가능성으로 낮춰 1차 지적을 해소했다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_15",
+          "line": 20,
+          "quote": "언더월드 퀸에 연락을 시도해보자."
+        },
+        {
+          "scene_id": "acpuhohoholdit_15",
+          "line": 28,
+          "quote": "로산나: 미스터, 잘 들려."
+        },
+        {
+          "scene_id": "acpuhohoholdit_15",
+          "line": 29,
+          "quote": "목단: 동생···! 좀 끊기긴 하는데 들려···!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_15",
+          "line": 31,
+          "quote": "  [OPTION TEXT=\"사쿠라는 연락이 안 되는 거야?\"]"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__005:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "a.c.p.u._freeze_03과 reborn_evil_06의 직접 자기소개, quiry_00의 폴리 소개, one_more_time_05에서 실제 A.C.P.U. 일행으로 응대한 행동을 구별했다. 복장만 보고 깜짝 이벤트를 물은 장면의 간접성도 반영했다.",
+      "evidence": [
+        {
+          "scene_id": "a.c.p.u._freeze_03",
+          "line": 92,
+          "quote": "키리: 저는 A.C.P.U.의 키리라고 합니다."
+        },
+        {
+          "scene_id": "quiry_00",
+          "line": 90,
+          "quote": "폴리: 저희 A.C.P.U.에는 저랑 미란다, 그리고 키리라는 니케가 있어영."
+        },
+        {
+          "scene_id": "one_more_time_05",
+          "line": 22,
+          "quote": "베이와 클레이는 A.C.P.U. 앞에서 폼폼을 흔들며 짧은 치어리딩을 선보였다."
+        },
+        {
+          "scene_id": "quiry_blindrudolph_01",
+          "line": 26,
+          "quote": "  [OPTION TEXT=\"혹시 A.C.P.U.에서 깜짝 이벤트라도 하는 거야?\"]"
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__005__002 / acpuhohoholdit_02__rln_003 acpuhohoholdit_02 L105~108, L129~140에서 키리가 폴리의 구조 지시를 받아 사다리로 내려가 손을 내민다. 대원의 실제 출동 근거가 성립 기록에 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DI2__005:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "toy_shop_04에서 코코아가 메이드장이라고 소개하고 ade_00에서는 손님을 맞아 카페 업무를 수행한다. golden_coin_rush_36의 행사 당시 근무에 관한 말은 소다의 추측으로 남겼다.",
+      "evidence": [
+        {
+          "scene_id": "toy_shop_04",
+          "line": 20,
+          "quote": "코코아: 코코아, 요 근처 메이드 카페에서 메이드장 하고 이써."
+        },
+        {
+          "scene_id": "ade_00",
+          "line": 18,
+          "quote": "코코아: 코코아는 메이드장이니까 메이드 카페를 지켜."
+        },
+        {
+          "scene_id": "golden_coin_rush_36",
+          "line": 165,
+          "quote": "소다: 다들 카페에서 일하시느라 이벤트 보러 올 틈도 없었을 거예요."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__005:U005",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__005__044에서 라피는 율하가 맡긴 전언을 지금 프리바티에게 전달하고, 프리바티도 돌아가면 근신이라는 처분을 듣고 반응한다. 율하가 말을 맡긴 때와 통보를 받는 때가 구별되므로 통보의 시점을 scene_present로 고친 것이 맞다. 045의 격려는 같은 전언의 다른 내용이다.",
+      "evidence": [
+        {
+          "scene_id": "colorless_13",
+          "line": 87,
+          "quote": "라피: 율하가 자기한테 보고도 안 하고 지상으로 올라간 것 때문에 귀찮아졌다고."
+        },
+        {
+          "scene_id": "colorless_13",
+          "line": 88,
+          "quote": "라피: 돌아가면 근신 처리니까 알아두래."
+        },
+        {
+          "scene_id": "colorless_13",
+          "line": 89,
+          "quote": "프리바티: 으으··· 으으으··· 근신이요···."
+        },
+        {
+          "scene_id": "colorless_13",
+          "line": 90,
+          "quote": "라피: 그리고 학생들을 위해 고생했다고 전해달래."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__006:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "golden_coin_rush_01의 소다는 카페를 지키겠다는 자기 의지를 말하고 26에서는 근무자를 자처한다. seedy_club_05의 의뢰 경위와 anchor_innocentmaid_00에서 코코아가 설명한 교육 자격은 별도 진술이다.",
+      "evidence": [
+        {
+          "scene_id": "golden_coin_rush_01",
+          "line": 142,
+          "quote": "소다: 저도···! 이 메이드 카페를 지키고 싶어요!"
+        },
+        {
+          "scene_id": "golden_coin_rush_26",
+          "line": 33,
+          "quote": "소다: 안녕하세요오···! 메이드 카페에서 일하고 있는 소다입니다아!"
+        },
+        {
+          "scene_id": "seedy_club_05",
+          "line": 63,
+          "quote": "소다: 메이드 카페에 익명으로 온 요청이라 그건 잘 모르겠어요오···."
+        },
+        {
+          "scene_id": "anchor_innocentmaid_00",
+          "line": 37,
+          "quote": "코코아: 그래도 소다는 견습 메이드 못 가르쳐."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__006:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "golden_coin_rush_05는 프림이 스쿼드 리더이고 밀크가 이벤트 팀장이라고 같은 자리에서 구별한다. cafe_00의 기존 보정 target은 수익을 나누는 동료들의 스쿼드로 읽되 다른 장면과 결합해야 확정된다. 두 자기 진술은 확신도가 달라 나눈 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "golden_coin_rush_05",
+          "line": 352,
+          "quote": "프림: 나. 리더."
+        },
+        {
+          "scene_id": "golden_coin_rush_05",
+          "line": 353,
+          "quote": "밀크: 스쿼드 리더는 너겠지만, 이번 이벤트 팀장은 나야 짜샤!"
+        },
+        {
+          "scene_id": "cafe_00",
+          "line": 55,
+          "quote": "프림: 나. 리더."
+        },
+        {
+          "scene_id": "frima_00",
+          "line": 4,
+          "quote": "바로 그 카페 스위티 스쿼드의 리더는 프림이다."
+        },
+        {
+          "scene_id": "cafe_01",
+          "line": 3,
+          "quote": "가게 안에선 카페 스위티 스쿼드가 머리를 싸매고 있다."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__006__007 / cafe_00__rln_001 cafe_00 L55~60에서 프림이 리더임을 내세우자 밀크는 아무것도 하지 않았다며 그 자격을 반박한다."
+      ]
+    },
+    {
+      "audit_id": "DI2__006:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "true_flavor_08의 근무 자기소개와 ade_agentbunny_00의 실제 주문 접수가 구별된다. toy_shop_04의 우리 카페 발언은 코코아가 상상한 장면에 한정했다.",
+      "evidence": [
+        {
+          "scene_id": "true_flavor_08",
+          "line": 143,
+          "quote": "에이드: 메이드 카페에서 일하고 있는, 에이드랍니다."
+        },
+        {
+          "scene_id": "ade_agentbunny_00",
+          "line": 39,
+          "quote": "에이드는 주문을 받고, 주방으로 들어갔다."
+        },
+        {
+          "scene_id": "toy_shop_04",
+          "line": 86,
+          "quote": "에이드: 그런 걸 이렇게 세련되게 소화해내다니, 역시 우리 카페의 메이드장다워."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__006:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__006__018에서 루셰를 루피네 회사라고 특정한 말은 지휘관의 선택지다. 아인의 응답은 지휘관이 루셰를 알고 있다는 데 대한 반응이다. 수정한 기록은 회사와 루피의 관계를 말한 화자를 지휘관 한 명으로 바로잡았다.",
+      "evidence": [
+        {
+          "scene_id": "juvenile_days_03",
+          "line": 43,
+          "quote": "아인: 쌤, 루셰라고 알아요?"
+        },
+        {
+          "scene_id": "juvenile_days_03",
+          "line": 45,
+          "quote": "  [OPTION TEXT=\"루피네 회사 말하는 거 맞지?\"]"
+        },
+        {
+          "scene_id": "juvenile_days_03",
+          "line": 48,
+          "quote": "아인: 오~ 쌤 아시네요~?"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__006:U008",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "미란다와 키리는 각각 상대를 경찰 동료라고 부른다. reborn_evil_11의 신뢰 평가는 키리의 말이고 fitness_club_05에서는 폴리의 계획 뒤 두 사람이 운동을 시작한다. 동료 진술의 화자와 운동의 성립을 구분한 기록이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "phantom_thief_vs_detective_08",
+          "line": 68,
+          "quote": "팬텀: 경찰 동료에게 연락을 한 것이오···?"
+        },
+        {
+          "scene_id": "reborn_evil_11",
+          "line": 35,
+          "quote": "키리: 저, 저래 보여도 믿음직한 분이니까요···."
+        },
+        {
+          "scene_id": "acpuhohoholdit_20",
+          "line": 38,
+          "quote": "키리: 미란다라는 동료가 있는데, 그 분은 언제나 이렇게 저희를 반갑게 안아주거든요."
+        },
+        {
+          "scene_id": "fitness_club_05",
+          "line": 47,
+          "quote": "우리는 나란히 각자의 러닝머신 위에 올라갔다."
+        },
+        {
+          "scene_id": "phantom_thief_vs_detective_05",
+          "line": 70,
+          "quote": "퀀시: 네 경찰 친구들이 너를 [배신자]로 생각할 것 아냐!"
+        },
+        {
+          "scene_id": "phantom_thief_vs_detective_05",
+          "line": 74,
+          "quote": "미란다: 폴리와 키리는 절대 그렇게 생각하지 않을 겁니다!"
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__006__056 / phantom_thief_vs_detective_05__rln_002 phantom_thief_vs_detective_05 L70~74에서 퀀시는 경찰 동료들이 미란다를 배신자로 여길 수 있다고 하고 미란다가 이를 반박한다. 퀀시의 추측이 별도 기록에 없다."
+      ]
+    },
+    {
+      "audit_id": "DI2__009:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__009__007에서 아니스는 다음 영상에 프리카만 나오는지 묻고, 지휘관은 라피·네온과 멤버 한 명씩을 맡기로 했던 일을 회고한다. 지휘관이 프리카를 대원이라고 직접 소개하지는 않는다. 영상 속 인물과 촬영 분담을 대응시킨 소속 해석을 가능성으로 고친 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "blabla_anis_012",
+          "line": 90,
+          "quote": "    그리고ㅋㅋㅋ 계속 민트만 엄청 확대해서 보ㄴ"
+        },
+        {
+          "scene_id": "blabla_anis_012",
+          "line": 144,
+          "quote": "    이번엔 또 프리카만 나온다던가"
+        },
+        {
+          "scene_id": "blabla_anis_012",
+          "line": 180,
+          "quote": "    중간부터 나만 어어ㅓ엄청 줌해서 찍었잖아"
+        },
+        {
+          "scene_id": "blabla_anis_012",
+          "line": 204,
+          "quote": "    라피, 네온과 각자 T.T. STAR 멤버 한 명씩 맡아 찍어주기로 했던 건 비밀로 하자··· ···."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__009:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "acpuhohoholdit_20에서 핀치는 그동안 받은 보살핌과 지금의 감사를 말한다. 여자는 핀치를 마주 안은 뒤 딸을 떠올린 이유를 직접 말한다. 포옹의 성립과 두 사람의 진술이 구별된다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_20",
+          "line": 59,
+          "quote": "핀치: 계속 저를 챙겨주고 있었다는 것 알아요."
+        },
+        {
+          "scene_id": "acpuhohoholdit_20",
+          "line": 61,
+          "quote": "핀치: ···감사해요, 아줌마."
+        },
+        {
+          "scene_id": "acpuhohoholdit_20",
+          "line": 64,
+          "quote": "그리고 이내, 핀치를 마주 안는다."
+        },
+        {
+          "scene_id": "acpuhohoholdit_20",
+          "line": 67,
+          "quote": "초췌한 여자: 그 때 살아있었으면, 딱 너만한 나이였을 거야."
+        },
+        {
+          "scene_id": "acpuhohoholdit_20",
+          "line": 63,
+          "quote": "복잡하던 여자의 표정이 점점 풀어진다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__009:U005",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__009__021에서 폴리는 모란회 조직원들과 나타나 “우리 모란회”라고 말한다. 모란회인 척하기로 한 작전 중의 발언이다. 022에서는 작별하며 원래 모습으로 돌아가겠다고 말하고 모란회의 폴이라는 신분을 부인한다. 두 기록의 맥락을 나누고 배역과 실제 소속 부인을 독립시킨 수정이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_15",
+          "line": 82,
+          "quote": "로산나: 괜찮겠어? 미스터의 작전대로라면 모란회인 척 함께 해야 한다는 건데."
+        },
+        {
+          "scene_id": "acpuhohoholdit_15",
+          "line": 84,
+          "quote": "폴리: 제가 이래 봬도 연기는 꽤 잘 하거든영!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_22",
+          "line": 134,
+          "quote": "폴리: 저 자식은 우리 모란회가 따로 처리하겠당!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_22",
+          "line": 137,
+          "quote": "로산나와 폴리, 그리고 모란회 조직원들이 보인다."
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 66,
+          "quote": "폴리: 어쩔 수 없이 저의 원래 모습으로 돌아가야겠군영."
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 67,
+          "quote": "폴리: 모두 전혀 예상하지 못하셨겠지만, 저는 모란회의 폴이 아니랍니당."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__009:U006",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__009__023에서 키리가 평소와 다른 말투를 지적하자 폴리는 폴이라는 배역 이름을 고집한다. 024에서는 작별하며 원래 모습으로 돌아가겠다고 직접 밝힌다. 수정 뒤 배역의 자칭과 위장을 끝내는 본인의 발언이 각 맥락에 따로 놓였다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_23",
+          "line": 96,
+          "quote": "키리: 새삼 반말을 하는 폴리가 좀 어색해서요."
+        },
+        {
+          "scene_id": "acpuhohoholdit_23",
+          "line": 97,
+          "quote": "폴리: 폴리가 아니라 폴이당!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_23",
+          "line": 98,
+          "quote": "폴리: 폴은 원래 이런 말투니까 적응해랑!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 66,
+          "quote": "폴리: 어쩔 수 없이 저의 원래 모습으로 돌아가야겠군영."
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 67,
+          "quote": "폴리: 모두 전혀 예상하지 못하셨겠지만, 저는 모란회의 폴이 아니랍니당."
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 68,
+          "quote": "진: 예, 폴리 누님~"
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 73,
+          "quote": "진: 진짜 모를거라 생각하신 겁니까···."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__009__024 / acpuhohoholdit_26__rln_001 acpuhohoholdit_26 L67~73에서 진은 공개 직후 실제 호칭인 “폴리 누님”을 쓰고 이미 알고 있었다고 답한다. 폴리의 자기 진술 뒤 현장에서 본명 호칭으로 돌아간 일은 별도로 기록되지 않았다."
+      ]
+    },
+    {
+      "audit_id": "DI2__009:U007",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "acpuhohoholdit_24에서 핀치가 엄마를 소개하고 약을 드리려는 마음을 말한다. 어머니의 양육과 현재의 행복을 전하는 화자는 브래디다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_24",
+          "line": 13,
+          "quote": "핀치: 아, 저희 엄마예요."
+        },
+        {
+          "scene_id": "acpuhohoholdit_24",
+          "line": 14,
+          "quote": "핀치: 솔직히 말씀드리자면··· 빨리 약을 드리고 싶기도 했거든요."
+        },
+        {
+          "scene_id": "acpuhohoholdit_24",
+          "line": 91,
+          "quote": "브래디: 거칠고 험한 사람들 사이에서, 예의 바르게 꼬박꼬박 존댓말을 쓰도록 가르쳤고."
+        },
+        {
+          "scene_id": "acpuhohoholdit_24",
+          "line": 94,
+          "quote": "브래디: 너의 어머니는, 너라는 선물을 받음으로써 이미 모든 행복을 다 가진 사람이야."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__009:U009",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "mana_01·02의 마나는 브리드와 정기적으로 만나 술을 마신다고 말한다. trendy_bar_10에서 브리드가 같은 모임에 관해 한 말은 화자를 분리해 기록했다.",
+      "evidence": [
+        {
+          "scene_id": "mana_01",
+          "line": 138,
+          "quote": "마나: 율하, 브리드랑은 이렇게 마시는 게 보통이라,"
+        },
+        {
+          "scene_id": "mana_02",
+          "line": 123,
+          "quote": "마나: 율하, 브리드랑은 일주일에 한 번씩 정기적으로 만나고 있으니까요."
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line": 138,
+          "quote": "브리드: 자주우 모입니다."
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line": 22,
+          "quote": "바에 도착하니, 술에 진탕 취한 율하와 브리드. 그리고 마나가 있었다."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__009__036 / trendy_bar_10__rln_003 trendy_bar_10 L22, L133~139에서 셋이 실제로 함께 마시고 정기 모임을 확인하는 현재의 친목은 성립 기록으로도 남길 수 있다."
+      ]
+    },
+    {
+      "audit_id": "DI2__009:U010",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "mana_01·02의 마나는 율하와 정기적으로 만나 술을 마신다고 말한다. trendy_bar_10에서 율하가 같은 모임에 관해 한 말은 화자를 분리해 기록했다.",
+      "evidence": [
+        {
+          "scene_id": "mana_01",
+          "line": 138,
+          "quote": "마나: 율하, 브리드랑은 이렇게 마시는 게 보통이라,"
+        },
+        {
+          "scene_id": "mana_02",
+          "line": 123,
+          "quote": "마나: 율하, 브리드랑은 일주일에 한 번씩 정기적으로 만나고 있으니까요."
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line": 145,
+          "quote": "율하: 직장에서 있었던 슬픔과 기쁨을 공유하려고 모이는거지이."
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line": 22,
+          "quote": "바에 도착하니, 술에 진탕 취한 율하와 브리드. 그리고 마나가 있었다."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI2__009__038 / trendy_bar_10__rln_005 trendy_bar_10 L22, L133~139에서 셋이 실제로 함께 마시고 정기 모임을 확인하는 현재의 친목은 성립 기록으로도 남길 수 있다."
+      ]
+    },
+    {
+      "audit_id": "DI2__009:U011",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__009__044에서 애드미는 사람이 많아도 율하와 지휘관이 같이 가므로 가겠다고 말한다. 율하 개인에 대한 호감은 그 이유에서 추론한 것이어서 가능성으로 낮춘 게 맞다. 045의 동행 합의는 같이 가자는 애드미의 말과 율하의 수락으로 직접 확인된다.",
+      "evidence": [
+        {
+          "scene_id": "blabla_triangle_002",
+          "line": 112,
+          "quote": "    같이 가요"
+        },
+        {
+          "scene_id": "blabla_triangle_002",
+          "line": 115,
+          "quote": "    사람 많은 건 싫지만"
+        },
+        {
+          "scene_id": "blabla_triangle_002",
+          "line": 118,
+          "quote": "    그래도 율하랑 지휘관도 같이 가는 거니까"
+        },
+        {
+          "scene_id": "blabla_triangle_002",
+          "line": 121,
+          "quote": "    그래 가자 가"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__009:U013",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI2__009__050에서 헬름은 이지스 스쿼드의 재무제표를 내놓고 바이퍼는 중앙 정부 자금과 관계된 일이라고 말한다. 자금의 용도나 감독 권한까지는 말하지 않는다. 바이퍼의 자금 관련 진술을 lore_or_management·가능성으로 고친 것이 맞다. 049의 helm_01에서는 헬름이 과거의 지원금 삭감을 직접 언급한다. 두 발언의 선후를 전제할 필요가 없다.",
+      "evidence": [
+        {
+          "scene_id": "courthouse_03",
+          "line": 75,
+          "quote": "헬름: 알았어. 이건 우리 이지스 스쿼드의 정식 의뢰니까."
+        },
+        {
+          "scene_id": "courthouse_03",
+          "line": 84,
+          "quote": "헬름: 그래도 우리 자금 상황은 조금 고려해줘."
+        },
+        {
+          "scene_id": "courthouse_03",
+          "line": 86,
+          "quote": "헬름: 자, 여기. 재무제표야. 어떻게 하면 이 상황을 타개할 수 있을지 듣고 싶어."
+        },
+        {
+          "scene_id": "courthouse_03",
+          "line": 114,
+          "quote": "바이퍼: 응. 이거, 중앙 정부 자금과 관계된 일이잖아?"
+        },
+        {
+          "scene_id": "helm_01",
+          "line": 76,
+          "quote": "헬름: 결국 중앙 정부는 지원금을 대폭 삭감했고, 자금이 나올 구멍이 없던 우리는."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__010:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "coin_rush_show_down_09에서 우리 카페의 신제품을 소개한 밀크가 자판기 영업을 설명한다. cafe_00에 전초기지점 이름과 자판기가 함께 나와 coin_rush_show_down_09__rln_001의 기존 target 보정을 유지하고 결합 근거의 확신도를 가능성으로 둔 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "coin_rush_show_down_09",
+          "line": 50,
+          "quote": "밀크: 아, 말나온 김에 이거 한번 마셔볼래? 우리 카페에서 나온 신제품인데, 밀크 커피야."
+        },
+        {
+          "scene_id": "coin_rush_show_down_09",
+          "line": 53,
+          "quote": "플로라: 카페 스위티의 커피는 매우 자극적이어서 한번씩 이용해요."
+        },
+        {
+          "scene_id": "cafe_00",
+          "line": 2,
+          "quote": "카페 스위티 전초기지점이 개장하여 찾아가 보았다."
+        },
+        {
+          "scene_id": "cafe_00",
+          "line": 3,
+          "quote": "가게 안엔 거대한 커피 자판기만 있다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__010:U013",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "cafe_13에서 밀크가 시즌 홍보 역할을 설명하고 브래디가 산타 복장으로 손님에게 커피를 권한다. 두 기록 모두 cafe_00과 대조해 영업점을 특정한 수준으로 확신도를 제한했다.",
+      "evidence": [
+        {
+          "scene_id": "cafe_13",
+          "line": 3,
+          "quote": "카페 문을 열자, 산타 복장을 한 브래디가 가만히 서 있다."
+        },
+        {
+          "scene_id": "cafe_13",
+          "line": 47,
+          "quote": "밀크: 크리스마스 시즌 동안 카페에서 홍보를 맡기로 했어."
+        },
+        {
+          "scene_id": "cafe_13",
+          "line": 147,
+          "quote": "브래디: 방금 준 쿠키, 커피랑 먹으면 더 맛있어."
+        },
+        {
+          "scene_id": "cafe_00",
+          "line": 2,
+          "quote": "카페 스위티 전초기지점이 개장하여 찾아가 보았다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__010:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "sin_editor_12에서 레이블이 보호하려는 대상은 먹을 것과 전기를 걱정하는 방주 주민이다. 12월 7일 사용자 결정은 주민도 방주의 단일 노드로 나타내도록 한다. 이 기준 변경에 따라 주민 노드를 따로 요구한 1차 끝점 지적을 철회한다. DI2__010__001의 방향과 레이블이 현재 밝힌 보호 의지는 원문에 맞는다.",
+      "evidence": [
+        {
+          "scene_id": "sin_editor_12",
+          "line": 80,
+          "quote": "레이블: 오늘 먹을 식량이 있는지."
+        },
+        {
+          "scene_id": "sin_editor_12",
+          "line": 81,
+          "quote": "레이블: 내일 전기가 들어오는지."
+        },
+        {
+          "scene_id": "sin_editor_12",
+          "line": 82,
+          "quote": "레이블: 방주에는 미래를 생각할 여유조차 없는 사람들도 많아요."
+        },
+        {
+          "scene_id": "sin_editor_12",
+          "line": 83,
+          "quote": "레이블: ···그래서 덮어두기로 했어요."
+        },
+        {
+          "scene_id": "sin_editor_12",
+          "line": 85,
+          "quote": "레이블: 그분들이 희망을 잃지 않도록···."
+        },
+        {
+          "scene_id": "sin_editor_12",
+          "line": 87,
+          "quote": "레이블: 저, 저 하나만 나쁘면 모두가 행복해 지는 거니까."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__010:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "acpuhohoholdit_02에서 폴리는 에닉의 괴도단 동행 추천에 자신이 알겠다고 했던 경위를 전한다. 과거 수락에 대한 폴리의 진술로 귀속한 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_02",
+          "line": 36,
+          "quote": "에닉: 그렇다면 정의 괴도단과 함께 동행하는 것을 추천합니다."
+        },
+        {
+          "scene_id": "acpuhohoholdit_02",
+          "line": 40,
+          "quote": "폴리: 에흉··· 그래서, 어쩔 수 없이 알겠다고 했졍."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__010:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "acpuhohoholdit_03에서 브래디의 경찰 평가는 일방 진술이고, 산타 역할에 협조하겠다는 답에는 폴리의 확인이 뒤따른다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line": 164,
+          "quote": "브래디: 폴리는 멋진 경찰이네."
+        },
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line": 165,
+          "quote": "브래디: 좋은 맛을 느끼게 해줬으니, 열심히 해볼게."
+        },
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line": 167,
+          "quote": "폴리: 뭥, 협조해주신다니 다행이에영."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__010:U006",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "acpuhohoholdit_16에서 배역을 정한 뒤 폴리가 로산나의 부하 폴로 자신을 소개한다. 위장 중 지휘하는 쪽을 로산나로 둔 임시 위계가 맞다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 62,
+          "quote": "로산나: 하얀 강아지는 그런 나의 부하인 거야, 알겠지?"
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 66,
+          "quote": "폴리: 흐음··· 알겠어영."
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 91,
+          "quote": "폴리: 로산나 언니의 부하, [폴]이당."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__010:U007",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "acpuhohoholdit_16에서 폴리가 로산나의 부하 행세를 하려고 폴이라는 가명을 사용한다. 같은 사람 안에서 배역 이름을 쓰게 된 경위가 보인다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 87,
+          "quote": "로산나: 잘 부탁해~? 응?"
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 91,
+          "quote": "폴리: 로산나 언니의 부하, [폴]이당."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__010:U009",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "acpuhohoholdit_26에서 헤도니아 조직원이 로산나를 보스로 부른다. 말한 쪽은 조직원이고 상급자는 로산나다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 82,
+          "quote": "헤도니아 조직원: 보스! 어디 계십니까!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 83,
+          "quote": "로산나: 음, 마침 제설 작업에 딱 좋은 일손들이 오고 있네."
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 80,
+          "quote": "목단: 도, 동새앵···! 로산나···!!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__010:U010",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "trendy_bar_10에서 함께 술을 마시는 율하와 브리드가 자주 모인다고 서로 확인한다. 직장 생활의 기쁨과 슬픔을 나누는 것이 목적이라는 설명은 율하의 말이다.",
+      "evidence": [
+        {
+          "scene_id": "trendy_bar_10",
+          "line": 137,
+          "quote": "율하: 아아··· 자주 모이지이."
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line": 138,
+          "quote": "브리드: 자주우 모입니다."
+        },
+        {
+          "scene_id": "trendy_bar_10",
+          "line": 145,
+          "quote": "율하: 직장에서 있었던 슬픔과 기쁨을 공유하려고 모이는거지이."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__010:U011",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "cafe_10에서 밀크가 델타의 채용을 결정한다. 델타가 응답하고 뒤의 지문이 실제 근무까지 확인하므로 고용하는 쪽에서 델타로 향하는 성립 기록이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "cafe_10",
+          "line": 116,
+          "quote": "밀크: 그럼 델타는 내일부터 출근하면 돼."
+        },
+        {
+          "scene_id": "cafe_10",
+          "line": 114,
+          "quote": "델타: 감사합니다!"
+        },
+        {
+          "scene_id": "cafe_10",
+          "line": 131,
+          "quote": "델타가 일하는 동안 많은 수익을 올릴 수 있었다고 한다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__010:U012",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "cafe_10에서 프림가 델타의 채용을 결정한다. 델타가 응답하고 뒤의 지문이 실제 근무까지 확인하므로 고용하는 쪽에서 델타로 향하는 성립 기록이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "cafe_10",
+          "line": 111,
+          "quote": "프림: 합격."
+        },
+        {
+          "scene_id": "cafe_10",
+          "line": 114,
+          "quote": "델타: 감사합니다!"
+        },
+        {
+          "scene_id": "cafe_10",
+          "line": 131,
+          "quote": "델타가 일하는 동안 많은 수익을 올릴 수 있었다고 한다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI2__010:U014",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "quiry_blindrudolph_00에서 포상 휴가를 받은 키리의 일을 폴리와 미란다가 대신하고 두 사람이 키리를 경찰서 밖으로 보낸다. 키리의 근무 장소가 확인된다.",
+      "evidence": [
+        {
+          "scene_id": "quiry_blindrudolph_00",
+          "line": 61,
+          "quote": "폴리: 오늘 하루는 저랑 미란다가 업무를 처리할 테니,"
+        },
+        {
+          "scene_id": "quiry_blindrudolph_00",
+          "line": 62,
+          "quote": "폴리: 키리는 휴가를 즐기고 오세영."
+        },
+        {
+          "scene_id": "quiry_blindrudolph_00",
+          "line": 64,
+          "quote": "폴리와 미란다가 웃으며 키리를 경찰서 밖으로 밀어냈고,"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "override:DI2__009:U006:acpuhohoholdit_23__rln_001,acpuhohoholdit_26__rln_001:target",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "두 메모의 target에 붙은 표기 폴을 대조했다. 폴리는 키리에게 자신을 폴로 부르라고 한 뒤, 원래 모습으로 돌아간다고 직접 밝힌다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_23",
+          "line": 97,
+          "quote": "폴리: 폴리가 아니라 폴이당!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 66,
+          "quote": "폴리: 어쩔 수 없이 저의 원래 모습으로 돌아가야겠군영."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "override:DI2__009:U012:cafe_03__rln_002,cafe_13__rln_001:target",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "밀크의 두 메모에서 target 카페 스위티는 메뉴와 크리스마스 홍보 행사를 운영하는 가게다. 같은 이야기 cafe_00의 개장 지문으로 전초기지점을 특정한다.",
+      "evidence": [
+        {
+          "scene_id": "cafe_03",
+          "line": 90,
+          "quote": "밀크: 프림 커피 못지않은 우리 카페 최악의 메뉴야."
+        },
+        {
+          "scene_id": "cafe_13",
+          "line": 48,
+          "quote": "밀크: 어때, 카페 스위티의 깜짝 크리스마스 이벤트!"
+        },
+        {
+          "scene_id": "cafe_00",
+          "line": 2,
+          "quote": "카페 스위티 전초기지점이 개장하여 찾아가 보았다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "override:DI2__009:U014:bready_santastollen_01__rln_002,bready_santastollen_02__rln_001:target",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "두 메모의 target 도서관에서 레이블이 사서로 소개된다. 브래디가 방주에서 찾은 도서관과 베스트셀러의 근무지·구성원을 대조하면 방주 도서관으로 보정할 근거가 있다.",
+      "evidence": [
+        {
+          "scene_id": "bready_santastollen_01",
+          "line": 52,
+          "quote": "레이블: 레이블은 이 도서관의 사서일 뿐이니까요··· 크흐흐."
+        },
+        {
+          "scene_id": "bready_santastollen_02",
+          "line": 128,
+          "quote": "브래디: 이름이 레이블이라고 했어."
+        },
+        {
+          "scene_id": "arcane_archive_02",
+          "line": 23,
+          "quote": "팬텀: 방주 도서관의 사서이자, 지식을 수호하는 숭고한 사명을 지닌 자들이오."
+        },
+        {
+          "scene_id": "sin_editor_02",
+          "line": 126,
+          "quote": "    레이블"
+        },
+        {
+          "scene_id": "sin_editor_02",
+          "line": 123,
+          "quote": "    배스트샐러의 새번재 맴버"
+        },
+        {
+          "scene_id": "bready_santastollen_01",
+          "line": 25,
+          "quote": "브래디: 그러고 보니, 방주에 그런 곳이 하나 있었지."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "override:DI2__010:U013:cafe_13__rln_002:target",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "브래디 메모의 target 카페 스위티는 크리스마스 홍보를 맡은 가게다. cafe_00에서 이 가게의 지점명이 확인된다.",
+      "evidence": [
+        {
+          "scene_id": "cafe_13",
+          "line": 47,
+          "quote": "밀크: 크리스마스 시즌 동안 카페에서 홍보를 맡기로 했어."
+        },
+        {
+          "scene_id": "cafe_13",
+          "line": 48,
+          "quote": "밀크: 어때, 카페 스위티의 깜짝 크리스마스 이벤트!"
+        },
+        {
+          "scene_id": "cafe_00",
+          "line": 2,
+          "quote": "카페 스위티 전초기지점이 개장하여 찾아가 보았다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "merge:DI2__009__M01",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "acpuhohoholdit_16·23에서 폴리 자신이 폴이라고 소개하고 26에서 위장을 끝낸다. 이 이야기의 가명과 본인은 같은 사람이다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 91,
+          "quote": "폴리: 로산나 언니의 부하, [폴]이당."
+        },
+        {
+          "scene_id": "acpuhohoholdit_23",
+          "line": 97,
+          "quote": "폴리: 폴리가 아니라 폴이당!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 68,
+          "quote": "진: 예, 폴리 누님~"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "merge:DI2__010__M01",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "acpuhohoholdit_14에서 이름을 묻는 질문을 들은 소녀가 핀치라고 대답하면서 화자명도 바뀐다. 두 표기가 한 사람을 가리킨다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_14",
+          "line": 107,
+          "quote": "  [OPTION TEXT=\"혹시 이름이 뭐야?\"]"
+        },
+        {
+          "scene_id": "acpuhohoholdit_14",
+          "line": 110,
+          "quote": "낡은 옷을 입은 소녀: ··· ···."
+        },
+        {
+          "scene_id": "acpuhohoholdit_14",
+          "line": 111,
+          "quote": "핀치: 핀치라고 해요."
+        },
+        {
+          "scene_id": "acpuhohoholdit_14",
+          "line": 113,
+          "quote": "  [OPTION TEXT=\"그래, 핀치.\"]"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "merge:DI2__010__M02",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "acpuhohoholdit_18에서 키리가 지휘관의 맛에 대해 묻자 브래디가 미미의 맛으로 답한다. 산타 일행을 나눌 때도 두 호칭이 같은 사람을 가리킨다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_18",
+          "line": 48,
+          "quote": "키리: 지휘관은 이쪽이에요."
+        },
+        {
+          "scene_id": "acpuhohoholdit_18",
+          "line": 54,
+          "quote": "브래디: 미미도 우리랑 같은 산타니까."
+        },
+        {
+          "scene_id": "acpuhohoholdit_18",
+          "line": 78,
+          "quote": "키리: 지휘관의 맛은 특별한가요?"
+        },
+        {
+          "scene_id": "acpuhohoholdit_18",
+          "line": 80,
+          "quote": "브래디: 미미는 그런 거 없이 온전한 맛이 나거든."
+        }
+      ],
+      "minor_notes": []
+    }
+  ]
+}
