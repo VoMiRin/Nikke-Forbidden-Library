@@ -1,0 +1,682 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "bundle_id",
+  "kind",
+  "verdicts"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "enum": [
+    "pass3-shard-0.3.0"
+   ]
+  },
+  "bundle_id": {
+   "type": "string"
+  },
+  "kind": {
+   "type": "string",
+   "enum": [
+    "D",
+    "C",
+    "B"
+   ]
+  },
+  "verdicts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "link_id",
+     "verdict",
+     "evidence_tier",
+     "issues",
+     "proposed",
+     "evidence_additions",
+     "added_contradicting_evidence",
+     "alternative_candidates",
+     "upgrade_flags"
+    ],
+    "properties": {
+     "link_id": {
+      "type": "string"
+     },
+     "verdict": {
+      "type": "string",
+      "enum": [
+       "CONFIRMED",
+       "NEEDS_FIX",
+       "RETRACT",
+       "UNDECIDED"
+      ]
+     },
+     "evidence_tier": {
+      "type": "string",
+      "enum": [
+       "EXTRACTED",
+       "INFERRED",
+       "AMBIGUOUS"
+      ]
+     },
+     "issues": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "field",
+        "code",
+        "rationale_action",
+        "rationale_quote",
+        "line_refs"
+       ],
+       "properties": {
+        "field": {
+         "type": "string",
+         "enum": [
+          "supporting_evidence",
+          "rationale",
+          "subject",
+          "target",
+          "bidirectional",
+          "roles",
+          "relation_type",
+          "epistemic_status",
+          "claimants",
+          "context_scope",
+          "temporal_anchor",
+          "anchor",
+          "progression",
+          "prev_link_ids",
+          "order_basis",
+          "confidence",
+          "reveals_identity",
+          "link_verdict",
+          "record_whole"
+         ]
+        },
+        "code": {
+         "type": "string",
+         "enum": [
+          "EVIDENCE_NOT_SUPPORT",
+          "RATIONALE_OVERREACH",
+          "QUOTE_CONTEXT_DISTORTED",
+          "PRIOR_KNOWLEDGE_AS_EVIDENCE",
+          "WRONG_SUBJECT",
+          "WRONG_TARGET",
+          "DIRECTION_REVERSED",
+          "BIDIRECTIONAL_WRONG",
+          "ROLES_REVERSED",
+          "WRONG_RELATION_TYPE",
+          "NOT_A_REVEAL",
+          "CLUE_TO_CLUE_ONLY",
+          "FALSE_IDENTITY_REVEAL",
+          "NON_RELATION_ONE_OFF_EVENT",
+          "CLAIM_AS_ESTABLISHED",
+          "DECLARATION_AS_ESTABLISHED",
+          "WRONG_CLAIMANT",
+          "WRONG_CONTEXT_SCOPE",
+          "EXCLUSIVE_BRANCH_MIXED",
+          "ROLEPLAY_LINKED_TO_CANON",
+          "PAST_AS_PRESENT",
+          "ANCHOR_INVALID",
+          "FALSE_CHANGE",
+          "SAME_STATE_SPLIT",
+          "ORDER_BASIS_UNSUPPORTED",
+          "RELEASE_DATE_USED_AS_ORDER",
+          "TIMELINE_CONFLICT_UNRECORDED",
+          "PREV_LINK_RETRACTED",
+          "CONFIDENCE_TOO_HIGH"
+         ]
+        },
+        "rationale_action": {
+         "type": "string",
+         "enum": [
+          "NONE",
+          "KEEP",
+          "REWRITE_REQUIRED"
+         ]
+        },
+        "rationale_quote": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "line_refs": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "scene_id",
+           "line_start",
+           "line_end",
+           "quote"
+          ],
+          "properties": {
+           "scene_id": {
+            "type": "string"
+           },
+           "line_start": {
+            "type": "integer"
+           },
+           "line_end": {
+            "type": "integer"
+           },
+           "quote": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "proposed": {
+      "anyOf": [
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "subject_ref",
+         "target_ref",
+         "bidirectional",
+         "roles",
+         "relation_type",
+         "epistemic_status",
+         "claimants_refs",
+         "context_scope",
+         "temporal_anchor",
+         "clear_anchor",
+         "anchor",
+         "progression",
+         "prev_link_ids",
+         "order_basis",
+         "confidence",
+         "link_verdict",
+         "drop_supporting_indices",
+         "add_supporting_evidence",
+         "drop_reveal_indices"
+        ],
+        "properties": {
+         "subject_ref": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "target_ref": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "bidirectional": {
+          "anyOf": [
+           {
+            "type": "boolean"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "roles": {
+          "anyOf": [
+           {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "clue",
+             "reveal"
+            ],
+            "properties": {
+             "clue": {
+              "type": "string",
+              "enum": [
+               "subject",
+               "target"
+              ]
+             },
+             "reveal": {
+              "type": "string",
+              "enum": [
+               "subject",
+               "target"
+              ]
+             }
+            }
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "relation_type": {
+          "anyOf": [
+           {
+            "type": "string",
+            "enum": [
+             "affiliation",
+             "command_or_hierarchy",
+             "status_or_rank",
+             "kinship_or_creation",
+             "origin_or_transformation",
+             "identity_or_naming",
+             "affinity_or_trust",
+             "conflict_or_hostility",
+             "lore_or_management"
+            ]
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "epistemic_status": {
+          "anyOf": [
+           {
+            "type": "string",
+            "enum": [
+             "claimed"
+            ]
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "claimants_refs": {
+          "anyOf": [
+           {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "context_scope": {
+          "anyOf": [
+           {
+            "type": "string",
+            "enum": [
+             "canon",
+             "branch",
+             "roleplay_or_sim",
+             "dream_or_hypothetical"
+            ]
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "temporal_anchor": {
+          "anyOf": [
+           {
+            "type": "string",
+            "enum": [
+             "scene_present",
+             "past_before_scene"
+            ]
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "clear_anchor": {
+          "type": "boolean"
+         },
+         "anchor": {
+          "anyOf": [
+           {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "kind",
+             "scene_id",
+             "evidence"
+            ],
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "timeline",
+               "script"
+              ]
+             },
+             "scene_id": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "evidence": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": false,
+               "required": [
+                "scene_id",
+                "line_start",
+                "line_end",
+                "quote"
+               ],
+               "properties": {
+                "scene_id": {
+                 "type": "string"
+                },
+                "line_start": {
+                 "type": "integer"
+                },
+                "line_end": {
+                 "type": "integer"
+                },
+                "quote": {
+                 "type": "string"
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "progression": {
+          "anyOf": [
+           {
+            "type": "string",
+            "enum": [
+             "initial",
+             "continues",
+             "changes_from",
+             "contradicts",
+             "reinterprets",
+             "standalone"
+            ]
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "prev_link_ids": {
+          "anyOf": [
+           {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "order_basis": {
+          "anyOf": [
+           {
+            "type": "string",
+            "enum": [
+             "script",
+             "official_timeline",
+             "unknown",
+             "not_applicable"
+            ]
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "confidence": {
+          "anyOf": [
+           {
+            "type": "string",
+            "enum": [
+             "가능성",
+             "판단 보류"
+            ]
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "link_verdict": {
+          "anyOf": [
+           {
+            "type": "string",
+            "enum": [
+             "판단 보류"
+            ]
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "drop_supporting_indices": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         },
+         "add_supporting_evidence": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "scene_id",
+            "line_start",
+            "line_end",
+            "quote"
+           ],
+           "properties": {
+            "scene_id": {
+             "type": "string"
+            },
+            "line_start": {
+             "type": "integer"
+            },
+            "line_end": {
+             "type": "integer"
+            },
+            "quote": {
+             "type": "string"
+            }
+           }
+          }
+         },
+         "drop_reveal_indices": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         }
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "evidence_additions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "scene_id",
+        "line_start",
+        "line_end",
+        "quote"
+       ],
+       "properties": {
+        "scene_id": {
+         "type": "string"
+        },
+        "line_start": {
+         "type": "integer"
+        },
+        "line_end": {
+         "type": "integer"
+        },
+        "quote": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "added_contradicting_evidence": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "scene_id",
+        "line_start",
+        "line_end",
+        "quote"
+       ],
+       "properties": {
+        "scene_id": {
+         "type": "string"
+        },
+        "line_start": {
+         "type": "integer"
+        },
+        "line_end": {
+         "type": "integer"
+        },
+        "quote": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "alternative_candidates": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "candidate_ref",
+        "line_refs"
+       ],
+       "properties": {
+        "candidate_ref": {
+         "type": "string"
+        },
+        "line_refs": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "scene_id",
+           "line_start",
+           "line_end",
+           "quote"
+          ],
+          "properties": {
+           "scene_id": {
+            "type": "string"
+           },
+           "line_start": {
+            "type": "integer"
+           },
+           "line_end": {
+            "type": "integer"
+           },
+           "quote": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "upgrade_flags": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "code",
+        "line_refs"
+       ],
+       "properties": {
+        "code": {
+         "type": "string",
+         "enum": [
+          "ESTABLISHED_DOWNGRADED",
+          "CONFIDENCE_TOO_LOW"
+         ]
+        },
+        "line_refs": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "scene_id",
+           "line_start",
+           "line_end",
+           "quote"
+          ],
+          "properties": {
+           "scene_id": {
+            "type": "string"
+           },
+           "line_start": {
+            "type": "integer"
+           },
+           "line_end": {
+            "type": "integer"
+           },
+           "quote": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
