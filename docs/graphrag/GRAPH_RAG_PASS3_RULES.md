@@ -64,6 +64,7 @@
 ### 3.4 D 관계 기록의 칸
 
 - **방향·끝점**: 기록은 `subject`가 `target`에 대해 갖는 관계다. 두 사람이 서로 같은 관계를 확인했으면 `bidirectional: true`, 한쪽만의 감정·평가·선언이면 `false`다.
+  - 한쪽 진술에 상대가 "나도"처럼 같은 관계를 확인한 문답은 쌍방 기록 하나로 적어도, 방향마다 `false` 기록 둘로 적어도 맞다. 둘 중 하나를 다른 모양으로 바꾸자고 지적하지 않는다. 같은 상태가 쌍방 기록과 방향 기록에 겹쳐 있을 때만 `SAME_STATE_SPLIT`이다.
   - `command_or_hierarchy`는 늘 지휘·관리하는 쪽 → 받는 쪽이다.
   - `affiliation`은 구성원 → 집단(스쿼드·조직·세력·종족)이다. 두 개인 사이에 쓰지 않는다.
 - **`relation_type`**: `affiliation`(소속·가입·탈퇴) / `command_or_hierarchy`(지휘·상관·관리) / `status_or_rank`(칭호·등급·직위) / `kinship_or_creation`(혈연·제작자·스승) / `origin_or_transformation`(융합·흡수·계승·변이 전후의 서로 다른 두 개체) / `identity_or_naming`(이름 지어 주기·개명·특별 호칭 합의) / `affinity_or_trust`(우호·신뢰·보호·협력) / `conflict_or_hostility`(적대·교전·불신·배신·처벌) / `lore_or_management`(장소·시설·아이템의 관할·소유·운용)
@@ -72,13 +73,14 @@
   - `established`: 지문·연출·절차·상호 수락·그 자리에서 수행된 용서·허락·일방 결별 행위로 성립이 확인됐다. `claimants`는 빈다. 짧은 수락("그래", "좋아요", 선택지 한 줄)도 수락이다.
   - `claimed`: 대사로 말한 관계(진술·회고·소문·제3자 평가·상대가 받았는지 모르는 일방 선언·다짐)다. 말한 화자를 `claimants`에 적는다.
   - 제3자의 말은 그 제3자의 주장이다.
-- **`context_scope`**: `canon`(정사) / `branch`(선택지 한 갈래·병렬 루트 한쪽에서만 성립) / `roleplay_or_sim`(상황극·연극·시뮬레이션 배역) / `dream_or_hypothetical`(꿈·환상·가정). 겹치면 배역·꿈이 갈래보다 앞선다. 인물이 연극이라고 의식하지 않는 외전 평행 설정(학원물 등)은 배역이 아니다.
+- **`context_scope`**: `canon`(정사) / `branch`(선택지 한 갈래·병렬 루트 한쪽에서만 성립) / `roleplay_or_sim`(상황극·연극·시뮬레이션 배역) / `dream_or_hypothetical`(꿈·환상·가정). 겹치면 배역·꿈이 갈래보다 앞선다. 선택지의 모든 갈래가 같은 내용을 말하면 어느 쪽을 골라도 성립하므로 `canon`이다. 인물이 연극이라고 의식하지 않는 외전 평행 설정(학원물 등)은 배역이 아니다.
 - **`temporal_anchor`·`anchor`**: `scene_present`(근거 장면 시점의 상태) / `past_before_scene`(그보다 앞선 과거를 말함). `anchor`는 과거 관계가 실제로 성립한 시점이다. `{kind: "timeline", scene_id}`는 그 일이 원문 장면으로 나올 때, `{kind: "script"}`는 원문이 상대적 시점("처음 부대에 왔을 때")을 직접 말할 때다. 말한 장면이나 통보 장면을 성립 시점으로 쓰지 않는다.
 - **`progression`·`prev_link_ids`·`order_basis`**
   - `initial`(처음 확인, 앞 기록 없음) / `continues`(같은 상태 유지·심화) / `changes_from`(다른 상태로 실제로 바뀜) / `contradicts`(앞 주장·상태와 부딪힘) / `reinterprets`(정체·진상이 드러나 앞 관계가 다시 읽힘) / `standalone`(앞뒤 근거가 없거나 배타 갈래처럼 이어 갈 사슬이 없어 사슬 밖)
   - `order_basis`: `script`(원문 시간 표현, 선형으로 이어지는 같은 이야기 안 장면 진행) / `official_timeline`(연표 번호가 다르고 앞 기록이 앞) / `unknown` / `not_applicable`(앞 기록 없음). `changes_from`은 `script`·`official_timeline`만이다.
+  - 같은 장면 안에서 말로 주장 → 부정 → 재반박이 오가면, 다투는 내용이 과거 일이라도 부딪히는 것은 그 장면의 말이므로 `contradicts` 사슬은 줄 순서를 근거로 `script`다. 성립 시점(`anchor`)이 없는 과거 상태끼리 `continues`로 이으면 `unknown`이다.
   - 같은 상태의 되풀이를 사슬로 쪼개지 않는다. 사이에 변화가 끼면 한 기록에 묶지 않는다. 배타 갈래끼리, 배역 안과 정사를 잇지 않는다.
-  - `continues`는 같은 상태가 더 깊어질 때(대가가 커지거나 범위가 넓어짐)만 따로 기록이다. 같은 말·행동을 다른 장면에서 되풀이하기만 했으면 `SAME_STATE_SPLIT`이다.
+  - `continues`는 같은 상태가 더 깊어질 때(대가가 커지거나 범위가 넓어짐)만 따로 기록이다. 같은 말·행동을 다른 장면에서 되풀이하기만 했으면 `SAME_STATE_SPLIT`이다. `claimed` 기록은 말한 사람이 같을 때만 되풀이다. 다른 사람이 같은 관계를 말했으면(제3자의 말은 그 제3자의 주장) 따로 둔 것이 맞다.
   - `initial`과 `standalone`은 둘 다 앞 기록이 없다. 뒤 기록이 이 기록을 `prev_link_ids`로 가리키는데 `standalone`이면 틀렸다. 가리키는 뒤 기록이 없는 `initial`은 아직 뒤가 없는 사슬의 시작이라 틀리지 않았다. 그 밖에는 둘을 서로 바꾸자고 지적하지 않는다.
 - **확신도**: `유력한 해석`(원문이 직접 말하거나 보여 줌) / `가능성`(여러 장면 결합, 정체 후보 경유, 말투·행동 추론) / `판단 보류`(상충·근거 부족).
 
