@@ -1,0 +1,611 @@
+{
+  "schema_version": "pass3-review-shard-0.1.0",
+  "bundle_id": "P3J1__002",
+  "items": [
+    {
+      "link_id": "D1__003__008",
+      "task": "adjudicate",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__003__014",
+      "task": "adjudicate",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "bidirectional",
+          "code": "BIDIRECTIONAL_WRONG",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_11_04",
+              "line_start": 42,
+              "line_end": 44,
+              "quote": "라플라스: 내가 느낀 바가 맞나?\n[CHOICE_START]\n  [OPTION TEXT=\"맞아.\"]"
+            },
+            {
+              "scene_id": "main_11_04",
+              "line_start": 67,
+              "line_end": 67,
+              "quote": "라피: 동료니, 전우니 하는 것은 애초에 성립이 안 될지도 모르죠."
+            }
+          ]
+        },
+        {
+          "field": "subject",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_11_04",
+              "line_start": 41,
+              "line_end": 44,
+              "quote": "라플라스: 나의 감상으로는···. 전우에 가까운 느낌이었다.\n라플라스: 내가 느낀 바가 맞나?\n[CHOICE_START]\n  [OPTION TEXT=\"맞아.\"]"
+            }
+          ]
+        },
+        {
+          "field": "target",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_11_04",
+              "line_start": 35,
+              "line_end": 36,
+              "quote": "라플라스: ···라피. 넌 지휘관과 무슨 관계지?\n라피: ?? 니케와 지휘관의 관계야."
+            },
+            {
+              "scene_id": "main_11_04",
+              "line_start": 44,
+              "line_end": 44,
+              "quote": "[OPTION TEXT=\"맞아.\"]"
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": "entity:char_지휘관",
+        "target_ref": "entity:char_라피",
+        "bidirectional": false,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "main_11_04",
+          "line_start": 35,
+          "line_end": 39,
+          "quote": "라플라스: ···라피. 넌 지휘관과 무슨 관계지?\n라피: ?? 니케와 지휘관의 관계야.\n라플라스: 아냐. 그런 걸 물어본 게 아니다.\n라플라스: 실례되는 행동이지만, 둘의 작전 수행 내역을 살펴봤다.\n라플라스: 그 결과. 단순한 지휘관과 니케의 관계라고는 생각되지 않아."
+        }
+      ],
+      "added_contradicting_evidence": [
+        {
+          "scene_id": "main_11_04",
+          "line_start": 67,
+          "line_end": 67,
+          "quote": "라피: 동료니, 전우니 하는 것은 애초에 성립이 안 될지도 모르죠."
+        }
+      ],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 라피와 지휘관이 단순한 지휘관과 니케의 관계가 아니라 전우에 가까운 느낌이라는 라플라스의 말에 지휘관이 \"맞아.\"라고 동의한다. 라피는 그 자리에서 동의하지 않았으므로 지휘관→라피 방향의 지휘관 진술이다 / 선후·근거: 같은 main_11_04 장면 안에서 라플라스의 평가와 질문(L35-L39, L41-L42, D1__003__013) 직후 지휘관이 답하는(L43-L46) 줄 순서 진행이다"
+    },
+    {
+      "link_id": "D1__003__021",
+      "task": "adjudicate",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [
+        {
+          "scene_id": "main_34_02",
+          "line_start": 46,
+          "line_end": 47,
+          "quote": "아니스: 우리를 동료로 생각하고 있긴 해?\n라피: 물론이야."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__003__026",
+      "task": "adjudicate",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "order_basis",
+          "code": "ORDER_BASIS_UNSUPPORTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "footstep_walk_run_26",
+              "line_start": 67,
+              "line_end": 67,
+              "quote": "현재. 지휘관실."
+            },
+            {
+              "scene_id": "footstep_walk_run_26",
+              "line_start": 72,
+              "line_end": 73,
+              "quote": "라피: 지휘관을 만나고, 네온과 만났어.\n라피: 그리고 여기까지 온 거야."
+            },
+            {
+              "scene_id": "main_34_03",
+              "line_start": 36,
+              "line_end": 36,
+              "quote": "라피: 유일하게 남은, 레드 후드에게 이어받은 힘으로 지휘관을 지켜야 했습니다."
+            }
+          ]
+        },
+        {
+          "field": "supporting_evidence",
+          "code": "EVIDENCE_NOT_SUPPORT",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "footstep_walk_run_26",
+              "line_start": 106,
+              "line_end": 106,
+              "quote": "[OPTION TEXT=\"그때, 레드 후드한테 받았던 선물이야.\"]"
+            }
+          ]
+        },
+        {
+          "field": "rationale",
+          "code": "RATIONALE_OVERREACH",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "원문 사건 순서상 앞 기록 뒤다",
+          "line_refs": [
+            {
+              "scene_id": "footstep_walk_run_26",
+              "line_start": 92,
+              "line_end": 94,
+              "quote": "라피: 저에게는 레드 후드에게 이어받은 힘과 사명\n라피: 죽거나 망가지는 것이 상상되지 않는 동료들과\n라피: 나를 이끌어줄 지휘관이 있으니까요."
+            },
+            {
+              "scene_id": "main_34_03",
+              "line_start": 36,
+              "line_end": 36,
+              "quote": "라피: 유일하게 남은, 레드 후드에게 이어받은 힘으로 지휘관을 지켜야 했습니다."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": "unknown",
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [
+          1
+        ],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 라피가 레드 후드가 되는 것이 아닌 레드 후드처럼 되고 싶다며, 레드 후드에게 이어받은 힘과 사명, 동료들, 자신을 이끌어 줄 지휘관이 있으니 실패할 이유가 없다고 지휘관에 대한 신뢰를 밝힌다(footstep_walk_run_26 L89-L95) / 선후·근거: 장면의 공식 연표 번호는 80이나 이 발언은 '현재. 지휘관실.'(L67) 뒤 지휘관·네온과 만나 여기까지 왔다는 말(L72-L73)에 이어 나온다. 원문 시간 표현만으로는 앞 기록(D1__003__025, 연표 670) 뒤라고 정할 수 없어 unknown으로 잇는다"
+    },
+    {
+      "link_id": "D1__003__059",
+      "task": "adjudicate",
+      "verdict": "RETRACT",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "EVIDENCE_NOT_SUPPORT",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_42_15",
+              "line_start": 178,
+              "line_end": 178,
+              "quote": "[OPTION TEXT=\"아니··· 야.\"]"
+            },
+            {
+              "scene_id": "main_42_15",
+              "line_start": 186,
+              "line_end": 188,
+              "quote": "라피: 여보. 우리 아이 좀 봐요. 너무 예쁘지 않나요?\n[CHOICE_START]\n  [OPTION TEXT=\"···이상한 상황극은 그만둬.\"]"
+            }
+          ]
+        },
+        {
+          "field": "prev_link_ids",
+          "code": "ROLEPLAY_LINKED_TO_CANON",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_42_15",
+              "line_start": 175,
+              "line_end": 176,
+              "quote": "라피: 그래. 엄마야.\n라피: 아빠의 부인인 엄마야."
+            },
+            {
+              "scene_id": "main_42_15",
+              "line_start": 188,
+              "line_end": 188,
+              "quote": "[OPTION TEXT=\"···이상한 상황극은 그만둬.\"]"
+            }
+          ]
+        }
+      ],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__003__045",
+      "task": "adjudicate",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "order_basis",
+          "code": "ORDER_BASIS_UNSUPPORTED",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "데이파라_00",
+              "line_start": 130,
+              "line_end": 131,
+              "quote": "네온: 그렇지 않아요. 그때 라피는 분명히 울고 있었어요.\n네온: 스승님을 걱정하는 마음에, 가슴으로 울고 있었다구요!"
+            },
+            {
+              "scene_id": "데이파라_00",
+              "line_start": 136,
+              "line_end": 136,
+              "quote": "라피: ···걱정은 했습니다."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": "script",
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "데이파라_00",
+          "line_start": 130,
+          "line_end": 131,
+          "quote": "네온: 그렇지 않아요. 그때 라피는 분명히 울고 있었어요.\n네온: 스승님을 걱정하는 마음에, 가슴으로 울고 있었다구요!"
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__003__065",
+      "task": "adjudicate",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "order_basis",
+          "code": "ORDER_BASIS_UNSUPPORTED",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "데이파라_00",
+              "line_start": 128,
+              "line_end": 129,
+              "quote": "아니스: 울먹이면서 설득하진 않는 걸 보니 그런 것 같고.\n라피: ···울먹인 적은 없어."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": "script",
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "데이파라_00",
+          "line_start": 127,
+          "line_end": 128,
+          "quote": "아니스: 라피도 예전처럼 [지휘관, 다시 생각해보시는 게 좋을 것 같습니다.] 하고,\n아니스: 울먹이면서 설득하진 않는 걸 보니 그런 것 같고."
+        }
+      ],
+      "added_contradicting_evidence": [
+        {
+          "scene_id": "데이파라_00",
+          "line_start": 130,
+          "line_end": 131,
+          "quote": "네온: 그렇지 않아요. 그때 라피는 분명히 울고 있었어요.\n네온: 스승님을 걱정하는 마음에, 가슴으로 울고 있었다구요!"
+        }
+      ],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__003__048",
+      "task": "adjudicate",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [
+        {
+          "scene_id": "main_01_10",
+          "line_start": 66,
+          "line_end": 66,
+          "quote": "라피: 괜찮으시겠습니까? 지휘관."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__003__049",
+      "task": "adjudicate",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [
+        {
+          "scene_id": "main_01_10",
+          "line_start": 67,
+          "line_end": 67,
+          "quote": "[CHOICE_START]"
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__003__057",
+      "task": "adjudicate",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "bidirectional",
+          "code": "BIDIRECTIONAL_WRONG",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_36_00",
+              "line_start": 145,
+              "line_end": 145,
+              "quote": "라피: 동료가 아니야. 연인이다."
+            },
+            {
+              "scene_id": "main_36_00",
+              "line_start": 149,
+              "line_end": 149,
+              "quote": "라피: 농담이야."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": false,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "main_36_00",
+          "line_start": 144,
+          "line_end": 144,
+          "quote": "레비아탄: 하, 하하! 거봐! 의심받잖아 너! 동료한테도!"
+        }
+      ],
+      "added_contradicting_evidence": [
+        {
+          "scene_id": "main_36_00",
+          "line_start": 149,
+          "line_end": 149,
+          "quote": "라피: 농담이야."
+        }
+      ],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__003__058",
+      "task": "adjudicate",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "bidirectional",
+          "code": "BIDIRECTIONAL_WRONG",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_36_00",
+              "line_start": 145,
+              "line_end": 145,
+              "quote": "라피: 동료가 아니야. 연인이다."
+            },
+            {
+              "scene_id": "main_36_00",
+              "line_start": 149,
+              "line_end": 149,
+              "quote": "라피: 농담이야."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": false,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "main_36_00",
+          "line_start": 145,
+          "line_end": 145,
+          "quote": "라피: 동료가 아니야. 연인이다."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__003__061",
+      "task": "adjudicate",
+      "verdict": "RETRACT",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "EVIDENCE_NOT_SUPPORT",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_02_12",
+              "line_start": 67,
+              "line_end": 69,
+              "quote": "라피: 지휘관에겐 우리가 무엇으로 보이십니까?\n[CHOICE_START]\n  [OPTION TEXT=\"괴물로 보여.\"]"
+            }
+          ]
+        }
+      ],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    }
+  ]
+}

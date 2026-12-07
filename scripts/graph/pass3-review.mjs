@@ -311,7 +311,20 @@ const nearContext = ({ sb, unit, inItems, ctx, kind }) => {
     }
   }
   const itemScenes = new Set(unit.records.flatMap((r) => rangesOfView(viewOf(r.link_id)).map(([sid]) => sid)));
-  return samePair.filter((x) => near.has(x.link_id) || rangesOfView(x).some(([sid]) => itemScenes.has(sid)));
+  const picked = new Set(samePair.filter((x) => near.has(x.link_id) || rangesOfView(x).some(([sid]) => itemScenes.has(sid))).map((x) => x.link_id));
+  // 같은 상태 되풀이 판단용: 맡은 기록마다 관계 종류·맥락이 같은 같은 쌍 기록을 연표로 가까운 순 최대 AUDIT_MAX_SIBLINGS
+  const when = (x) => Math.min(...(x.supporting_evidence ?? []).map((e) => sb.timeline?.[e.scene_id] ?? Infinity), Infinity);
+  for (const r of unit.records) {
+    const v = viewOf(r.link_id);
+    const t = when(v);
+    const dist = (x) => { const w = when(x); return Number.isFinite(w) && Number.isFinite(t) ? Math.abs(w - t) : Infinity; };
+    samePair
+      .filter((x) => x.relation_type === v.relation_type && x.context_scope === v.context_scope)
+      .sort((x, y) => dist(x) - dist(y) || cmpStr(x.link_id, y.link_id))
+      .slice(0, AUDIT_MAX_SIBLINGS)
+      .forEach((x) => picked.add(x.link_id));
+  }
+  return samePair.filter((x) => picked.has(x.link_id));
 };
 
 const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT } = {}) => {
@@ -1026,9 +1039,18 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS } = {}) => {
 
   fs.mkdirSync(G.adjBundles, { recursive: true });
   const planBundles = [];
+  // 이미 출력이 있는 묶음은 입력을 다시 쓰지 않는다(묶음 나누기는 갈린 기록만으로 정해져 ID가 그대로다)
+  const oldPlan = new Map((readJsonIfExists(G.adjPlan(g))?.bundles ?? []).map((b) => [b.bundle_id, b]));
   packs.forEach((pk, i) => {
     const bundleId = `P3J${g}__${pad(i + 1)}`;
     const kind = pk.kind;
+    const ids = pk.units.flatMap((u) => u.records.map((r) => r.link_id));
+    const old = oldPlan.get(bundleId);
+    if (old && fs.existsSync(path.join(G.adjShards, `${bundleId}.json`))) {
+      if (JSON.stringify(old.link_ids) !== JSON.stringify(ids)) throw new Error(`${bundleId}: 출력이 있는데 맡은 기록이 바뀌었다`);
+      planBundles.push(old);
+      return;
+    }
     const items = [];
     const context = [];
     const ranges = [];

@@ -28,7 +28,7 @@ Pass 3에서는 GPT가 같은 기록을 서로 모르게 두 번 판정했다. �
   - 공통: `link_id`, `task`, `record`(Pass 2 원 기록. 규칙 2.1절과 같은 모양)
   - `rejudge`: `judgments`(두 GPT 판정, 순서는 의미 없음). 칸은 규칙 4.1절과 같다
   - `rewrite`: `judgment`(두 판정이 같이 낸 수정), `applied`(그 수정과 원문 인용이 확인된 근거 보강을 반영한 기록. rationale은 빠져 있다)
-- `context_records[]`: 같은 쌍의 다른 기록 중 사슬로 가깝거나 근거 장면이 겹치는 기록. `pass3`는 두 GPT 판정이 정한 처리다.
+- `context_records[]`: 같은 쌍의 다른 기록 중 사슬로 가깝거나 근거 장면이 겹치는 기록, 그리고 맡은 기록마다 관계 종류·맥락이 같은 기록(연표로 가까운 순 최대 8개). `pass3`는 두 GPT 판정이 정한 처리다.
   - `CONFIRMED`(그대로 둠) · `NEEDS_FIX`(낮추는 수정을 기계로 반영함) · `RETRACT`(철회됨) · `REJUDGE`(다른 재판정 대상)
   - 이 기록들은 판정하지 않는다. 사슬·같은 상태 분할을 판단할 때만 본다.
 - `retracted_outside`: 철회가 정해진 같은 쌍 기록. 재판정 기록의 `prev_link_ids`가 이 기록을 가리키면 규칙 4.2절 사슬 정리(`PREV_LINK_RETRACTED`)를 한다.

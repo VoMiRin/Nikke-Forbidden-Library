@@ -40,7 +40,7 @@ Pass 3에서 기록 하나는 이렇게 판정됐다.
   - `record`: Pass 2 원 기록(규칙 2.1절과 같은 모양)
   - `current`: `verdict`, `decided_by`, `record`(지금 판정을 반영한 기록. rationale은 빠져 있다)
   - `opinions[]`: `by`가 `GPT 1`·`GPT 2`·`Carbon`·`Neon`인 의견. GPT·Carbon 판정 칸은 규칙 4.1절과 같다. Carbon이 rationale만 다시 쓴 기록은 `rationale_new`·`fix_doubtful`만 있다.
-- `context_records[]`: 같은 쌍의 다른 기록 중 사슬로 가깝거나 근거 장면이 겹치는 기록. `pass3`는 지금 정해진 처리(`CONFIRMED`·`NEEDS_FIX`·`RETRACT`·`UNDECIDED`)다. 판정하지 않는다. 사슬·같은 상태 분할을 판단할 때만 본다.
+- `context_records[]`: 같은 쌍의 다른 기록 중 사슬로 가깝거나 근거 장면이 겹치는 기록, 그리고 맡은 기록마다 관계 종류·맥락이 같은 기록(연표로 가까운 순 최대 8개). `pass3`는 지금 정해진 처리(`CONFIRMED`·`NEEDS_FIX`·`RETRACT`·`UNDECIDED`)다. 판정하지 않는다. 사슬·같은 상태 분할을 판단할 때만 본다.
 - `retracted_outside`: 철회가 정해진 같은 쌍 기록. 맡은 기록의 `prev_link_ids`가 이 기록을 가리키면 규칙 4.2절 사슬 정리(`PREV_LINK_RETRACTED`)를 한다.
 - `allowed_refs`, `timeline`: 규칙 2.1절과 같다.
 - 원문은 `node scripts/graph/pass3.mjs show <scene_id> [시작 끝]`, 공식 ID는 `node scripts/graph/pass3.mjs entity <이름>`으로 본다. 발췌에 없는 앞뒤 문맥은 꼭 `show`로 읽는다.
