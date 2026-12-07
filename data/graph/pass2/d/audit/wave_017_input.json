@@ -1,0 +1,912 @@
+{
+  "schema_version": "pass2-audit-input-0.1.0",
+  "kind": "D",
+  "run": "main",
+  "wave": 17,
+  "judge_family": "gemini",
+  "bundle_stamps": [
+    {
+      "bundle_id": "DR4__001",
+      "rules_sha256": "1c5e5065fb1f7f25acf4bab6c773425bf8de14da3f9343c12e89bfed204c9d48",
+      "input_sha256": "6246ba1acb203a9e411a991b5e90ea69617e119ed8543c696455e7a2bcb5063f",
+      "shard_sha256": "192edcc132132abc8a0662849f182aa7b21fdbe0b86be7ea29196f5d2127798b"
+    }
+  ],
+  "population_units": 3,
+  "sampled_units": 3,
+  "rate": 1,
+  "seed": "D/main/17",
+  "strata": [
+    {
+      "stratum": "multi_steady/가능성",
+      "population": 2,
+      "sampled": 2,
+      "rate": 1,
+      "large_units": 0
+    },
+    {
+      "stratum": "multi_steady/유력한 해석",
+      "population": 1,
+      "sampled": 1,
+      "rate": 1,
+      "large_units": 0
+    }
+  ],
+  "items": [
+    {
+      "audit_id": "DR4__001:U001",
+      "kind": "unit",
+      "bundle_id": "DR4__001",
+      "unit_id": "U001",
+      "stratum": "multi_steady",
+      "nodes": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        },
+        {
+          "ref": "term",
+          "term_key": "A2__134#E3",
+          "name": "카페 스위티 전초기지점",
+          "entity_type": "location"
+        }
+      ],
+      "memos": [
+        {
+          "refers_to_past": true,
+          "chronology_type": "present",
+          "in_branch_option": null,
+          "claimant": "플로라",
+          "claim_line": 53,
+          "history_order": 921,
+          "subject_resolved_by": "participants",
+          "target_resolved_by": "prior_override",
+          "item_id": "coin_rush_show_down_09__rln_001",
+          "scene_id": "coin_rush_show_down_09",
+          "subject": "밀크",
+          "target": "카페 스위티",
+          "subject_node": "entity:char_밀크",
+          "target_node": "term:A2__134#E3",
+          "relation_or_change": "밀크가 우리 카페에서 나온 신제품 밀크 커피를 권하자 플로라가 카페 스위티의 커피를 한 번씩 이용한다고 답한다.",
+          "epistemic_type": "character_claim",
+          "line_start": 50,
+          "line_end": 53,
+          "unit_id": "U001",
+          "prior_owner": {
+            "bundle_id": "DI2__010",
+            "unit_id": "U002"
+          },
+          "prior_override": [
+            {
+              "side": "target",
+              "from": {
+                "ref": "surface",
+                "name": "카페 스위티",
+                "entity_type": null
+              },
+              "bundle_id": "D1__194",
+              "confidence": "가능성",
+              "rationale": "밀크가 '우리 카페'라 부르고 플로라가 '카페 스위티'라 지칭한 곳은 장사를 자판기가 한다는 설명으로 보아 거대한 커피 자판기만 두고 운영하는 카페 스위티 전초기지점을 가리킨다"
+            }
+          ]
+        },
+        {
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null,
+          "claimant": "밀크",
+          "claim_line": 90,
+          "history_order": null,
+          "subject_resolved_by": "participants",
+          "target_resolved_by": "prior_override",
+          "item_id": "cafe_03__rln_002",
+          "scene_id": "cafe_03",
+          "subject": "밀크",
+          "target": "카페 스위티",
+          "subject_node": "entity:char_밀크",
+          "target_node": "term:A2__134#E3",
+          "relation_or_change": "밀크가 카페 스위티를 우리 카페라고 부르며 소속을 드러냄",
+          "epistemic_type": "character_claim",
+          "line_start": 89,
+          "line_end": 90,
+          "unit_id": "U001",
+          "prior_owner": {
+            "bundle_id": "DI2__009",
+            "unit_id": "U012"
+          },
+          "prior_override": [
+            {
+              "side": "target",
+              "from": {
+                "ref": "surface",
+                "name": "카페 스위티",
+                "entity_type": null
+              },
+              "bundle_id": "DI2__009",
+              "confidence": "가능성",
+              "rationale": "cafe_03에서 밀크가 메뉴를 소개하며 카페 스위티를 우리 카페라 부르고 cafe_13에서도 카페에서 홍보를 맡기며 카페 스위티의 깜짝 크리스마스 이벤트라 하는데, 같은 이야기 첫 장면 cafe_00에서 이곳이 개장한 카페 스위티 전초기지점임이 드러난다"
+            }
+          ]
+        },
+        {
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null,
+          "claimant": "밀크",
+          "claim_line": 48,
+          "history_order": null,
+          "subject_resolved_by": "participants",
+          "target_resolved_by": "prior_override",
+          "item_id": "cafe_13__rln_001",
+          "scene_id": "cafe_13",
+          "subject": "밀크",
+          "target": "카페 스위티",
+          "subject_node": "entity:char_밀크",
+          "target_node": "term:A2__134#E3",
+          "relation_or_change": "카페 스위티의 깜짝 크리스마스 이벤트를 기획하고 홍보를 맡김",
+          "epistemic_type": "character_claim",
+          "line_start": 46,
+          "line_end": 48,
+          "unit_id": "U001",
+          "prior_owner": {
+            "bundle_id": "DI2__009",
+            "unit_id": "U012"
+          },
+          "prior_override": [
+            {
+              "side": "target",
+              "from": {
+                "ref": "surface",
+                "name": "카페 스위티",
+                "entity_type": null
+              },
+              "bundle_id": "DI2__009",
+              "confidence": "가능성",
+              "rationale": "cafe_03에서 밀크가 메뉴를 소개하며 카페 스위티를 우리 카페라 부르고 cafe_13에서도 카페에서 홍보를 맡기며 카페 스위티의 깜짝 크리스마스 이벤트라 하는데, 같은 이야기 첫 장면 cafe_00에서 이곳이 개장한 카페 스위티 전초기지점임이 드러난다"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "link_id": "DR4__001__001",
+          "unit_id": "U001",
+          "link_type": "relation",
+          "subject": [
+            {
+              "ref": "entity",
+              "entity_id": "char_밀크",
+              "name": "밀크",
+              "entity_type": "character"
+            }
+          ],
+          "target": [
+            {
+              "ref": "term",
+              "term_key": "A2__134#E3",
+              "name": "카페 스위티 전초기지점",
+              "entity_type": "location"
+            }
+          ],
+          "bidirectional": false,
+          "relation_type": "lore_or_management",
+          "epistemic_status": "established",
+          "claimants": [],
+          "context_scope": "canon",
+          "temporal_anchor": "scene_present",
+          "anchor": null,
+          "progression": "initial",
+          "prev_link_ids": [],
+          "order_basis": "not_applicable",
+          "memo_ids": [
+            "cafe_03__rln_002",
+            "cafe_13__rln_001"
+          ],
+          "confidence": "가능성",
+          "rationale": "상태: 밀크가 카페 스위티 전초기지점에서 겨울맞이 특제 커피 시음회를 열어 앤과 자칼에게 커피를 뽑아 내어주고, 크리스마스에는 산타 복장을 한 브래디의 퀴즈 컨셉을 지시하고 특제 마시멜로우 밀크 커피 신제품을 내어주며 브래디와 지휘관에게 손님 홍보를 맡겨 카페를 운영한다 / 선후·근거: 같은 이야기의 cafe_00에서 개장한 카페 스위티 전초기지점임이 드러나는 카페에서 cafe_03과 cafe_13에 걸쳐 행사 진행과 메뉴 제공·홍보 지시가 직접 이뤄진다",
+          "supporting_evidence": [
+            {
+              "scene_id": "cafe_00",
+              "line_start": 2,
+              "line_end": 3,
+              "quote": "카페 스위티 전초기지점이 개장하여 찾아가 보았다.\n가게 안엔 거대한 커피 자판기만 있다."
+            },
+            {
+              "scene_id": "cafe_03",
+              "line_start": 2,
+              "line_end": 2,
+              "quote": "카페에서는 겨울맞이 특제 커피 시음회가 개최되고 있다."
+            },
+            {
+              "scene_id": "cafe_03",
+              "line_start": 33,
+              "line_end": 37,
+              "quote": "밀크: 형씨를 봐서 이번만 특별히 뽑아줄게.\n밀크: 잠깐 기다리고 있어.\n잠시 후, 밀크는 잔뜩 기대한 얼굴의 앤과 자칼의 앞에 커피잔을 내려놓았다.\n밀크: 자. 카페 스위티의 겨울맞이 특제 커피를 맛보도록 해.\n커피가 담긴 종이컵에는 평소와 달리 겨울 분위기가 풍기는 무늬가 프린팅되어 있다."
+            },
+            {
+              "scene_id": "cafe_03",
+              "line_start": 89,
+              "line_end": 89,
+              "quote": "밀크: 여기, 마지막으로 슈가 커피다."
+            },
+            {
+              "scene_id": "cafe_03",
+              "line_start": 96,
+              "line_end": 98,
+              "quote": "앤: 슈가 커피는, 음···.\n자칼: 벌컥벌컥!\n앤: 달콤해···! 정말 맛있어요!"
+            },
+            {
+              "scene_id": "cafe_13",
+              "line_start": 3,
+              "line_end": 3,
+              "quote": "카페 문을 열자, 산타 복장을 한 브래디가 가만히 서 있다."
+            },
+            {
+              "scene_id": "cafe_13",
+              "line_start": 17,
+              "line_end": 21,
+              "quote": "밀크: 그게 아니지! 퀴즈를 내라니까!\n브래디: 하지만 미미는 원래 착한걸.\n밀크: 컨셉이 그렇다고, 컨셉이!\n브래디: 어쩔 수 없지.\n브래디: 착한 아이인지 알 수 있는 퀴즈를 낼게."
+            },
+            {
+              "scene_id": "cafe_13",
+              "line_start": 63,
+              "line_end": 72,
+              "quote": "밀크: 이름하여 [특제 마시멜로우 밀크 커피]!\n[CHOICE_START]\n  [OPTION TEXT=\"이, 이게 뭐야?\"]\n  [OPTION_END]\n[CHOICE_END]\n밀크: 뭐긴 뭐야.\n밀크: 이번 크리스마스를 맞이해서 내가 특별히 만든 신제품이지.\n밀크: 얼른 마셔봐.\n너무 달 거 같은데···.\n꿀꺽-"
+            },
+            {
+              "scene_id": "cafe_13",
+              "line_start": 87,
+              "line_end": 94,
+              "quote": "밀크: 그래? 그럼 세트로 팔아야겠다.\n밀크: 메뉴는 정했으니까, 홍보는 두 사람에게 맡길게.\n[CHOICE_START]\n  [OPTION TEXT=\"···설마 나도?\"]\n  [OPTION_END]\n[CHOICE_END]\n밀크: 당연히 형씨도 도와야지.\n밀크: 아까 브래디 하는 거 봤지? 그렇게만 하면 돼."
+            },
+            {
+              "scene_id": "cafe_13",
+              "line_start": 163,
+              "line_end": 164,
+              "quote": "이후로 온 손님들에게 여러 방식으로 말을 걸어봤지만, 아무도 내게 다가오지 않았고,\n결국 다음 날부터는 밀크가 날 부르지 않았다."
+            }
+          ],
+          "contradicting_evidence": [],
+          "search_hints": []
+        },
+        {
+          "link_id": "DR4__001__002",
+          "unit_id": "U001",
+          "link_type": "relation",
+          "subject": [
+            {
+              "ref": "entity",
+              "entity_id": "char_밀크",
+              "name": "밀크",
+              "entity_type": "character"
+            }
+          ],
+          "target": [
+            {
+              "ref": "term",
+              "term_key": "A2__134#E3",
+              "name": "카페 스위티 전초기지점",
+              "entity_type": "location"
+            }
+          ],
+          "bidirectional": false,
+          "relation_type": "lore_or_management",
+          "epistemic_status": "claimed",
+          "claimants": [
+            {
+              "ref": "entity",
+              "entity_id": "char_밀크",
+              "name": "밀크",
+              "entity_type": "character"
+            }
+          ],
+          "context_scope": "canon",
+          "temporal_anchor": "scene_present",
+          "anchor": null,
+          "progression": "standalone",
+          "prev_link_ids": [],
+          "order_basis": "not_applicable",
+          "memo_ids": [
+            "coin_rush_show_down_09__rln_001",
+            "cafe_03__rln_002",
+            "cafe_13__rln_001"
+          ],
+          "confidence": "가능성",
+          "rationale": "상태: 밀크가 카페 스위티 전초기지점을 우리 카페이자 카페 스위티라 부르며 장사는 자판기가 한다고 설명하고, 신제품 밀크 커피와 카페 메뉴 및 깜짝 크리스마스 이벤트 홍보 기획을 말한다 / 선후·근거: 거대한 커피 자판기만 있는 카페 스위티 전초기지점(cafe_00)과 결합해 대상이 정해지며, 다른 이야기인 coin_rush_show_down_09와 연표 번호가 없는 cafe_03·cafe_13에 같은 운영 주장이 되풀이되나 DR4__001__001과 전체 선후를 정할 수 없어 standalone으로 둔다",
+          "supporting_evidence": [
+            {
+              "scene_id": "cafe_00",
+              "line_start": 2,
+              "line_end": 3,
+              "quote": "카페 스위티 전초기지점이 개장하여 찾아가 보았다.\n가게 안엔 거대한 커피 자판기만 있다."
+            },
+            {
+              "scene_id": "coin_rush_show_down_09",
+              "line_start": 50,
+              "line_end": 56,
+              "quote": "밀크: 아, 말나온 김에 이거 한번 마셔볼래? 우리 카페에서 나온 신제품인데, 밀크 커피야.\n플로라: 신제품이라면 밀크 커피 13인가요? 이전의 밀크 커피 12와는 어떤 점이 다르죠?\n밀크: 그야 당연히 커피와 우유의 비율이···. 응? 어떻게 알아?\n플로라: 카페 스위티의 커피는 매우 자극적이어서 한번씩 이용해요.\n밀크: 뭐어? 그랬어? 에이, 말을 하지 그럼. 서비스 잔뜩 해줬을텐데.\n플로라: 갈때마다 안 계시던데요.\n밀크: ···장사는 자판기가 하니까, 응."
+            },
+            {
+              "scene_id": "cafe_03",
+              "line_start": 52,
+              "line_end": 54,
+              "quote": "밀크: 카페 스위티의 커피는 그 자체로 완벽해.\n밀크: 더 이상 손대면 밸런스가 그대로 무너져버릴 정도로.\n밀크: 아, 물론 그중에서도 밀크 커피가 가장 완벽하지만."
+            },
+            {
+              "scene_id": "cafe_03",
+              "line_start": 89,
+              "line_end": 90,
+              "quote": "밀크: 여기, 마지막으로 슈가 커피다.\n밀크: 프림 커피 못지않은 우리 카페 최악의 메뉴야."
+            },
+            {
+              "scene_id": "cafe_13",
+              "line_start": 46,
+              "line_end": 48,
+              "quote": "밀크: 전에 보니까 산타복을 입은 브래디가 너무 괜찮아서,\n밀크: 크리스마스 시즌 동안 카페에서 홍보를 맡기로 했어.\n밀크: 어때, 카페 스위티의 깜짝 크리스마스 이벤트!"
+            }
+          ],
+          "contradicting_evidence": [],
+          "search_hints": []
+        }
+      ],
+      "excluded": [],
+      "files": {
+        "input_file": "data/graph/pass2/d/bundles/DR4__001.json",
+        "script_file": "data/graph/pass2/d/bundles/DR4__001.excerpts.txt",
+        "output_file": "data/graph/pass2/d/shards/DR4__001.json"
+      }
+    },
+    {
+      "audit_id": "DR4__001:U003",
+      "kind": "unit",
+      "bundle_id": "DR4__001",
+      "unit_id": "U003",
+      "stratum": "multi_steady",
+      "nodes": [
+        {
+          "ref": "entity",
+          "entity_id": "char_레이블",
+          "name": "레이블",
+          "entity_type": "character"
+        },
+        {
+          "ref": "term",
+          "term_key": "A2__060#E5",
+          "name": "방주 도서관",
+          "entity_type": "location"
+        }
+      ],
+      "memos": [
+        {
+          "refers_to_past": false,
+          "chronology_type": "flashback",
+          "in_branch_option": null,
+          "claimant": "레이블",
+          "claim_line": 23,
+          "history_order": null,
+          "subject_resolved_by": "participants",
+          "target_resolved_by": "prior_override",
+          "item_id": "label_01__rln_001",
+          "scene_id": "label_01",
+          "subject": "레이블",
+          "target": "도서관",
+          "subject_node": "entity:char_레이블",
+          "target_node": "term:A2__060#E5",
+          "relation_or_change": "도서관에서 일하려면 방주 생활 실태 조사 같은 것도 해야 하냐는 지휘관의 말에 레이블이 아마도 그렇다고 답함",
+          "epistemic_type": "character_claim",
+          "line_start": 19,
+          "line_end": 24,
+          "unit_id": "U003",
+          "prior_owner": {
+            "bundle_id": "D1__208",
+            "unit_id": "U024"
+          },
+          "prior_override": [
+            {
+              "side": "target",
+              "from": {
+                "ref": "surface",
+                "name": "도서관",
+                "entity_type": null
+              },
+              "bundle_id": "D1__208",
+              "confidence": "가능성",
+              "rationale": "label_01에서 레이블이 일하는 도서관은 sin_editor_02와 arcane_archive_02를 결합하면 베스트셀러 스쿼드의 세 번째 멤버 레이블이 근무하는 방주 도서관이다"
+            }
+          ]
+        },
+        {
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null,
+          "claimant": "레이블",
+          "claim_line": 52,
+          "history_order": null,
+          "subject_resolved_by": "participants",
+          "target_resolved_by": "prior_override",
+          "item_id": "bready_santastollen_01__rln_002",
+          "scene_id": "bready_santastollen_01",
+          "subject": "레이블",
+          "target": "도서관",
+          "subject_node": "entity:char_레이블",
+          "target_node": "term:A2__060#E5",
+          "relation_or_change": "레이블이 자신을 이 도서관의 사서라고 소개한다.",
+          "epistemic_type": "character_claim",
+          "line_start": 52,
+          "line_end": 52,
+          "unit_id": "U003",
+          "prior_owner": {
+            "bundle_id": "DI2__009",
+            "unit_id": "U014"
+          },
+          "prior_override": [
+            {
+              "side": "target",
+              "from": {
+                "ref": "surface",
+                "name": "도서관",
+                "entity_type": null
+              },
+              "bundle_id": "DI2__009",
+              "confidence": "가능성",
+              "rationale": "bready_santastollen_01에서 브래디가 방주에 온갖 이야기가 다 모여 있는 곳이 하나 있었다며 찾아간 도서관에서 레이블이 이 도서관의 사서라고 소개하고 bready_santastollen_02에서 그 사서를 다시 언급하는데, arcane_archive_02와 sin_editor_02를 결합하면 베스트셀러 스쿼드 멤버인 레이블이 사서로 근무하는 도서관은 방주 도서관이다"
+            }
+          ]
+        },
+        {
+          "refers_to_past": true,
+          "chronology_type": "present",
+          "in_branch_option": null,
+          "claimant": "브래디",
+          "claim_line": 128,
+          "history_order": null,
+          "subject_resolved_by": "participants",
+          "target_resolved_by": "prior_override",
+          "item_id": "bready_santastollen_02__rln_001",
+          "scene_id": "bready_santastollen_02",
+          "subject": "레이블",
+          "target": "도서관",
+          "subject_node": "entity:char_레이블",
+          "target_node": "term:A2__060#E5",
+          "relation_or_change": "브래디가 도서관에서 만난 사서의 이름이 레이블이라고 말한다.",
+          "epistemic_type": "character_claim",
+          "line_start": 123,
+          "line_end": 128,
+          "unit_id": "U003",
+          "prior_owner": {
+            "bundle_id": "DI2__009",
+            "unit_id": "U014"
+          },
+          "prior_override": [
+            {
+              "side": "target",
+              "from": {
+                "ref": "surface",
+                "name": "도서관",
+                "entity_type": null
+              },
+              "bundle_id": "DI2__009",
+              "confidence": "가능성",
+              "rationale": "bready_santastollen_01에서 브래디가 방주에 온갖 이야기가 다 모여 있는 곳이 하나 있었다며 찾아간 도서관에서 레이블이 이 도서관의 사서라고 소개하고 bready_santastollen_02에서 그 사서를 다시 언급하는데, arcane_archive_02와 sin_editor_02를 결합하면 베스트셀러 스쿼드 멤버인 레이블이 사서로 근무하는 도서관은 방주 도서관이다"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "link_id": "DR4__001__005",
+          "unit_id": "U003",
+          "link_type": "relation",
+          "subject": [
+            {
+              "ref": "entity",
+              "entity_id": "char_레이블",
+              "name": "레이블",
+              "entity_type": "character"
+            }
+          ],
+          "target": [
+            {
+              "ref": "term",
+              "term_key": "A2__060#E5",
+              "name": "방주 도서관",
+              "entity_type": "location"
+            }
+          ],
+          "bidirectional": false,
+          "relation_type": "lore_or_management",
+          "epistemic_status": "claimed",
+          "claimants": [
+            {
+              "ref": "entity",
+              "entity_id": "char_레이블",
+              "name": "레이블",
+              "entity_type": "character"
+            }
+          ],
+          "context_scope": "canon",
+          "temporal_anchor": "scene_present",
+          "anchor": null,
+          "progression": "initial",
+          "prev_link_ids": [],
+          "order_basis": "not_applicable",
+          "memo_ids": [
+            "label_01__rln_001",
+            "bready_santastollen_01__rln_002"
+          ],
+          "confidence": "가능성",
+          "rationale": "상태: 레이블이 방주 생활 실태 조사와 관련해 도서관에서 일하려면 그런 것도 해야 하는 거였구나라는 지휘관의 말에 아마도 그렇다고 답하고, 방주의 도서관을 찾은 브래디에게 자신을 이 도서관의 사서라고 소개한다 / 선후·근거: 베스트셀러 스쿼드가 방주 도서관의 사서라는 설명(arcane_archive_02)과 도서관 깊은 곳에 근무하는 베스트셀러 세 번째 멤버가 레이블이라는 설명(sin_editor_02)을 결합해 대상이 방주 도서관으로 정해지며, label_01과 bready_santastollen_01에서 레이블의 같은 사서·근무 진술이 되풀이되어 한 기록으로 묶는다",
+          "supporting_evidence": [
+            {
+              "scene_id": "arcane_archive_02",
+              "line_start": 22,
+              "line_end": 23,
+              "quote": "팬텀: 우리는 베스트셀러 스쿼드.\n팬텀: 방주 도서관의 사서이자, 지식을 수호하는 숭고한 사명을 지닌 자들이오."
+            },
+            {
+              "scene_id": "sin_editor_02",
+              "line_start": 53,
+              "line_end": 54,
+              "quote": "나는 이 위화감을 해소하기 위해,\n방주의 모든 정보가 모이는 곳, 도서관의 사서에게 메시지를 보냈다."
+            },
+            {
+              "scene_id": "sin_editor_02",
+              "line_start": 113,
+              "line_end": 127,
+              "quote": "  [MSG SENDER=\"팬텀\"]\n    도서간 깁숙한 곳\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    그고세 군무하는 자는 하나가 아니오\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    그 사람이 누군데?\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    배스트샐러의 새번재 맴버\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    레이블\n  [MSG_END]"
+            },
+            {
+              "scene_id": "label_01",
+              "line_start": 3,
+              "line_end": 10,
+              "quote": "[CHOICE_START]\n  [OPTION TEXT=\"방주 생활 실태 조사를 도와달라고?\"]\n  [OPTION_END]\n[CHOICE_END]\n레이블: 네에···.\n레이블: 자, 자료에만 적혀 있는 게 아니라···.\n레이블: 그··· 바, 방주 시민의 시, 실제 생활이 궁금하달까···.\n레이블: 자료의 검증이··· 필요하다고 해야 할까요···."
+            },
+            {
+              "scene_id": "label_01",
+              "line_start": 19,
+              "line_end": 24,
+              "quote": "[CHOICE_START]\n  [OPTION TEXT=\"도서관에서 일하려면 그런 것도 해야 하는 거였구나.\"]\n  [OPTION_END]\n[CHOICE_END]\n레이블: 네에··· 뭐, 그렇죠···.\n레이블: ···아마도."
+            },
+            {
+              "scene_id": "bready_santastollen_01",
+              "line_start": 25,
+              "line_end": 26,
+              "quote": "브래디: 그러고 보니, 방주에 그런 곳이 하나 있었지.\n브래디: 온갖 이야기가 다 모여 있는 곳."
+            },
+            {
+              "scene_id": "bready_santastollen_01",
+              "line_start": 51,
+              "line_end": 54,
+              "quote": "레이블: 아아··· 그, 그렇게 놀라실 필요 없어요.\n레이블: 레이블은 이 도서관의 사서일 뿐이니까요··· 크흐흐.\n브래디: 사서구나.\n레이블: 네에··· 그렇답니다."
+            }
+          ],
+          "contradicting_evidence": [],
+          "search_hints": []
+        },
+        {
+          "link_id": "DR4__001__006",
+          "unit_id": "U003",
+          "link_type": "relation",
+          "subject": [
+            {
+              "ref": "entity",
+              "entity_id": "char_레이블",
+              "name": "레이블",
+              "entity_type": "character"
+            }
+          ],
+          "target": [
+            {
+              "ref": "term",
+              "term_key": "A2__060#E5",
+              "name": "방주 도서관",
+              "entity_type": "location"
+            }
+          ],
+          "bidirectional": false,
+          "relation_type": "lore_or_management",
+          "epistemic_status": "claimed",
+          "claimants": [
+            {
+              "ref": "entity",
+              "entity_id": "char_브래디",
+              "name": "브래디",
+              "entity_type": "character"
+            }
+          ],
+          "context_scope": "canon",
+          "temporal_anchor": "past_before_scene",
+          "anchor": null,
+          "progression": "standalone",
+          "prev_link_ids": [],
+          "order_basis": "not_applicable",
+          "memo_ids": [
+            "bready_santastollen_02__rln_001"
+          ],
+          "confidence": "가능성",
+          "rationale": "상태: 브래디가 도서관에서 만난 사서에게 정보를 얻었으며 그 사서의 이름이 레이블이라고 했다고 전한다 / 선후·근거: arcane_archive_02와 sin_editor_02를 결합해 해당 도서관이 방주 도서관으로 정해지며, 레이블이 언제부터 방주 도서관 사서가 되었는지 원문으로 특정할 수 없고 제3자 브래디의 과거 만남 진술이므로 anchor 없이 standalone으로 둔다",
+          "supporting_evidence": [
+            {
+              "scene_id": "arcane_archive_02",
+              "line_start": 22,
+              "line_end": 23,
+              "quote": "팬텀: 우리는 베스트셀러 스쿼드.\n팬텀: 방주 도서관의 사서이자, 지식을 수호하는 숭고한 사명을 지닌 자들이오."
+            },
+            {
+              "scene_id": "sin_editor_02",
+              "line_start": 53,
+              "line_end": 54,
+              "quote": "나는 이 위화감을 해소하기 위해,\n방주의 모든 정보가 모이는 곳, 도서관의 사서에게 메시지를 보냈다."
+            },
+            {
+              "scene_id": "sin_editor_02",
+              "line_start": 113,
+              "line_end": 127,
+              "quote": "  [MSG SENDER=\"팬텀\"]\n    도서간 깁숙한 곳\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    그고세 군무하는 자는 하나가 아니오\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    그 사람이 누군데?\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    배스트샐러의 새번재 맴버\n  [MSG_END]\n  [MSG SENDER=\"팬텀\"]\n    레이블\n  [MSG_END]"
+            },
+            {
+              "scene_id": "bready_santastollen_02",
+              "line_start": 122,
+              "line_end": 128,
+              "quote": "브래디: 응, 맞아.\n브래디: 도서관에서 만난 사서에게 정보를 얻었거든.\n[CHOICE_START]\n  [OPTION TEXT=\"사서라면··· 누구?\"]\n  [OPTION_END]\n[CHOICE_END]\n브래디: 이름이 레이블이라고 했어."
+            }
+          ],
+          "contradicting_evidence": [],
+          "search_hints": []
+        }
+      ],
+      "excluded": [],
+      "files": {
+        "input_file": "data/graph/pass2/d/bundles/DR4__001.json",
+        "script_file": "data/graph/pass2/d/bundles/DR4__001.excerpts.txt",
+        "output_file": "data/graph/pass2/d/shards/DR4__001.json"
+      }
+    },
+    {
+      "audit_id": "DR4__001:U002",
+      "kind": "unit",
+      "bundle_id": "DR4__001",
+      "unit_id": "U002",
+      "stratum": "multi_steady",
+      "nodes": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        },
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "memos": [
+        {
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null,
+          "claimant": null,
+          "claim_line": null,
+          "history_order": 990,
+          "subject_resolved_by": "participants",
+          "target_resolved_by": "participants",
+          "item_id": "acpuhohoholdit_16__rln_007",
+          "scene_id": "acpuhohoholdit_16",
+          "subject": "폴리",
+          "target": "폴",
+          "subject_node": "entity:char_폴리",
+          "target_node": "entity:char_폴리",
+          "relation_or_change": "모란회 위장 중 로산나의 부하 행세를 하며 폴이라는 가명을 씀",
+          "epistemic_type": "established_event",
+          "line_start": 91,
+          "line_end": 91,
+          "unit_id": "U002",
+          "prior_owner": {
+            "bundle_id": "DI2__010",
+            "unit_id": "U007"
+          }
+        },
+        {
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null,
+          "claimant": "폴리",
+          "claim_line": 97,
+          "history_order": 990,
+          "subject_resolved_by": "participants",
+          "target_resolved_by": "prior_override",
+          "item_id": "acpuhohoholdit_23__rln_001",
+          "scene_id": "acpuhohoholdit_23",
+          "subject": "폴리",
+          "target": "폴",
+          "subject_node": "entity:char_폴리",
+          "target_node": "entity:char_폴리",
+          "relation_or_change": "반말이 어색하다는 키리에게 자신은 폴리가 아니라 폴이며 원래 이런 말투라고 가명을 내세움",
+          "epistemic_type": "character_claim",
+          "line_start": 96,
+          "line_end": 98,
+          "unit_id": "U002",
+          "prior_owner": {
+            "bundle_id": "DI2__009",
+            "unit_id": "U006"
+          },
+          "prior_override": [
+            {
+              "side": "target",
+              "from": {
+                "ref": "surface",
+                "name": "폴",
+                "entity_type": null
+              },
+              "bundle_id": "DI2__009",
+              "confidence": "유력한 해석",
+              "rationale": "acpuhohoholdit_16에서 폴리가 로산나 언니의 부하 [폴]이라고 위장 자기소개를 하고 acpuhohoholdit_23에서 반말이 어색하다는 키리에게 폴리가 아니라 폴이라고 내세웠다가 acpuhohoholdit_26에서 원래 모습으로 돌아간다며 자신이 모란회의 폴이 아니라고 밝혀 폴이 폴리 자신을 가리키는 가명임이 직접 확인된다"
+            }
+          ]
+        },
+        {
+          "refers_to_past": false,
+          "chronology_type": "present",
+          "in_branch_option": null,
+          "claimant": "폴리",
+          "claim_line": 67,
+          "history_order": 990,
+          "subject_resolved_by": "participants",
+          "target_resolved_by": "prior_override",
+          "item_id": "acpuhohoholdit_26__rln_001",
+          "scene_id": "acpuhohoholdit_26",
+          "subject": "폴리",
+          "target": "폴",
+          "subject_node": "entity:char_폴리",
+          "target_node": "entity:char_폴리",
+          "relation_or_change": "원래 모습으로 돌아간다며 자신이 사실 모란회의 폴이 아니었음을 밝힘",
+          "epistemic_type": "character_claim",
+          "line_start": 66,
+          "line_end": 67,
+          "unit_id": "U002",
+          "prior_owner": {
+            "bundle_id": "DI2__009",
+            "unit_id": "U006"
+          },
+          "prior_override": [
+            {
+              "side": "target",
+              "from": {
+                "ref": "surface",
+                "name": "폴",
+                "entity_type": null
+              },
+              "bundle_id": "DI2__009",
+              "confidence": "유력한 해석",
+              "rationale": "acpuhohoholdit_16에서 폴리가 로산나 언니의 부하 [폴]이라고 위장 자기소개를 하고 acpuhohoholdit_23에서 반말이 어색하다는 키리에게 폴리가 아니라 폴이라고 내세웠다가 acpuhohoholdit_26에서 원래 모습으로 돌아간다며 자신이 모란회의 폴이 아니라고 밝혀 폴이 폴리 자신을 가리키는 가명임이 직접 확인된다"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "link_id": "DR4__001__003",
+          "unit_id": "U002",
+          "link_type": "relation",
+          "subject": [
+            {
+              "ref": "entity",
+              "entity_id": "char_폴리",
+              "name": "폴리",
+              "entity_type": "character"
+            }
+          ],
+          "target": [
+            {
+              "ref": "entity",
+              "entity_id": "char_폴리",
+              "name": "폴리",
+              "entity_type": "character"
+            }
+          ],
+          "bidirectional": false,
+          "relation_type": "identity_or_naming",
+          "epistemic_status": "established",
+          "claimants": [],
+          "context_scope": "roleplay_or_sim",
+          "temporal_anchor": "scene_present",
+          "anchor": null,
+          "progression": "initial",
+          "prev_link_ids": [],
+          "order_basis": "not_applicable",
+          "memo_ids": [
+            "acpuhohoholdit_16__rln_007",
+            "acpuhohoholdit_23__rln_001"
+          ],
+          "confidence": "유력한 해석",
+          "rationale": "상태: 폴리가 모란회의 비밀 간부로 나선 로산나의 부하 역할을 맡아 진 앞에서 [폴]이라는 가명으로 자기소개하고, 반말이 어색하다는 키리에게도 폴리가 아니라 폴이라며 말투에 적응하라고 해 가명 폴을 사용한다 / 선후·근거: acpuhohoholdit_16 L61~62에서 진이 오기 전 로산나가 자신은 모란회 비밀 간부, 폴리는 그 부하라고 배역을 정했고, 가명 폴은 그 배역 안에서 진 앞에 쓰고(L89~93) acpuhohoholdit_23에서도 이어 쓴 배역 이름이라 roleplay_or_sim으로 둔다",
+          "supporting_evidence": [
+            {
+              "scene_id": "acpuhohoholdit_16",
+              "line_start": 61,
+              "line_end": 66,
+              "quote": "로산나: 자, 나는 모란회의 비밀 간부.\n로산나: 하얀 강아지는 그런 나의 부하인 거야, 알겠지?\n폴리: 그런데 왜 제가 부하인 건가영?\n로산나: 그걸 꼭 말로 해야 알겠어?\n로산나: 슬슬 애들 올 때 됐으니까, 준비나 하고 있어.\n폴리: 흐음··· 알겠어영."
+            },
+            {
+              "scene_id": "acpuhohoholdit_16",
+              "line_start": 89,
+              "line_end": 93,
+              "quote": "진: 옆에는···.\n폴리: ··· ···.\n폴리: 로산나 언니의 부하, [폴]이당.\n폴리: 잘 부탁한당.\n진: 아하··· 예에···."
+            },
+            {
+              "scene_id": "acpuhohoholdit_23",
+              "line_start": 96,
+              "line_end": 99,
+              "quote": "키리: 새삼 반말을 하는 폴리가 좀 어색해서요.\n폴리: 폴리가 아니라 폴이당!\n폴리: 폴은 원래 이런 말투니까 적응해랑!\n키리: 네, 알겠어요!"
+            }
+          ],
+          "contradicting_evidence": [],
+          "search_hints": []
+        },
+        {
+          "link_id": "DR4__001__004",
+          "unit_id": "U002",
+          "link_type": "relation",
+          "subject": [
+            {
+              "ref": "entity",
+              "entity_id": "char_폴리",
+              "name": "폴리",
+              "entity_type": "character"
+            }
+          ],
+          "target": [
+            {
+              "ref": "entity",
+              "entity_id": "char_폴리",
+              "name": "폴리",
+              "entity_type": "character"
+            }
+          ],
+          "bidirectional": false,
+          "relation_type": "identity_or_naming",
+          "epistemic_status": "established",
+          "claimants": [],
+          "context_scope": "canon",
+          "temporal_anchor": "scene_present",
+          "anchor": null,
+          "progression": "standalone",
+          "prev_link_ids": [],
+          "order_basis": "not_applicable",
+          "memo_ids": [
+            "acpuhohoholdit_26__rln_001"
+          ],
+          "confidence": "유력한 해석",
+          "rationale": "상태: 폴리가 작별 시점에 원래 모습과 말투로 돌아간다며 자신이 모란회의 폴이 아니라고 밝히고, 진도 폴 누님 대신 폴리 누님으로 부르며 가명 폴 사용을 끝낸다 / 선후·근거: acpuhohoholdit_26에서 원래 모습으로 돌아가겠다며 실제로 위장을 푸는 정사 발언이라, 배역 안 기록 DR4__001__003과 잇지 않고 독립 기록으로 둔다",
+          "supporting_evidence": [
+            {
+              "scene_id": "acpuhohoholdit_26",
+              "line_start": 7,
+              "line_end": 9,
+              "quote": "폴리: 아무리 집이 좁았어도, 그냥 푹 쉬었다 하는 거당!\n진: 아니, 폴 누님~! 저는 이 정도 불평도 못하는 겁니까?\n폴리: 못 한당!"
+            },
+            {
+              "scene_id": "acpuhohoholdit_26",
+              "line_start": 64,
+              "line_end": 68,
+              "quote": "로산나: 여기서 작별인가?\n폴리: 그런가 보네영.\n폴리: 어쩔 수 없이 저의 원래 모습으로 돌아가야겠군영.\n폴리: 모두 전혀 예상하지 못하셨겠지만, 저는 모란회의 폴이 아니랍니당.\n진: 예, 폴리 누님~"
+            }
+          ],
+          "contradicting_evidence": [],
+          "search_hints": []
+        }
+      ],
+      "excluded": [],
+      "files": {
+        "input_file": "data/graph/pass2/d/bundles/DR4__001.json",
+        "script_file": "data/graph/pass2/d/bundles/DR4__001.excerpts.txt",
+        "output_file": "data/graph/pass2/d/shards/DR4__001.json"
+      }
+    }
+  ],
+  "source_sha256": "305d43684dc0bfc1b0b9bfb5b2b373cffdd266ef7ed8e29d902dfc4ece1289cb"
+}

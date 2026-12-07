@@ -1,0 +1,248 @@
+{
+  "schema_version": "pass2-audit-0.1.0",
+  "input_sha256": "305d43684dc0bfc1b0b9bfb5b2b373cffdd266ef7ed8e29d902dfc4ece1289cb",
+  "auditor_family": "gpt",
+  "auditor_model": "gpt-6.2-astra",
+  "auditor_session": "01a24eff-dda1-71a1-a123-a67ebc455391",
+  "reviews": [
+    {
+      "audit_id": "DR4__001:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "세 메모의 기존 보정 칸 target ‘카페 스위티’는 커피를 파는 점포를 가리킨다. coin_rush_show_down_09__rln_001에서는 밀크의 ‘우리 카페’를 플로라가 카페 스위티라고 부르고 밀크가 자판기 영업을 설명한다. cafe_03__rln_002와 cafe_13__rln_001에서는 밀크가 각각 시음회에서 직접 커피를 내주고 크리스마스 홍보를 지시한다. 지점명과 자판기가 함께 나오는 cafe_00 L2–3을 대조해야 전초기지점까지 좁힐 수 있어 세 메모 모두 가능성이 적절하다. DR4__001__001은 두 카페 장면의 운영 행위를, DR4__001__002는 밀크가 자기 가게의 메뉴와 홍보를 설명한 발언을 담는다. 성립과 주장을 구분했고 코인 러시와 카페 행사 사이에 선후를 붙이지 않은 것도 맞다.",
+      "evidence": [
+        {
+          "scene_id": "coin_rush_show_down_09",
+          "line": 50,
+          "quote": "밀크: 아, 말나온 김에 이거 한번 마셔볼래? 우리 카페에서 나온 신제품인데, 밀크 커피야."
+        },
+        {
+          "scene_id": "coin_rush_show_down_09",
+          "line": 53,
+          "quote": "플로라: 카페 스위티의 커피는 매우 자극적이어서 한번씩 이용해요."
+        },
+        {
+          "scene_id": "coin_rush_show_down_09",
+          "line": 55,
+          "quote": "플로라: 갈때마다 안 계시던데요."
+        },
+        {
+          "scene_id": "coin_rush_show_down_09",
+          "line": 56,
+          "quote": "밀크: ···장사는 자판기가 하니까, 응."
+        },
+        {
+          "scene_id": "cafe_00",
+          "line": 2,
+          "quote": "카페 스위티 전초기지점이 개장하여 찾아가 보았다."
+        },
+        {
+          "scene_id": "cafe_00",
+          "line": 3,
+          "quote": "가게 안엔 거대한 커피 자판기만 있다."
+        },
+        {
+          "scene_id": "cafe_03",
+          "line": 35,
+          "quote": "잠시 후, 밀크는 잔뜩 기대한 얼굴의 앤과 자칼의 앞에 커피잔을 내려놓았다."
+        },
+        {
+          "scene_id": "cafe_03",
+          "line": 36,
+          "quote": "밀크: 자. 카페 스위티의 겨울맞이 특제 커피를 맛보도록 해."
+        },
+        {
+          "scene_id": "cafe_03",
+          "line": 90,
+          "quote": "밀크: 프림 커피 못지않은 우리 카페 최악의 메뉴야."
+        },
+        {
+          "scene_id": "cafe_13",
+          "line": 17,
+          "quote": "밀크: 그게 아니지! 퀴즈를 내라니까!"
+        },
+        {
+          "scene_id": "cafe_13",
+          "line": 47,
+          "quote": "밀크: 크리스마스 시즌 동안 카페에서 홍보를 맡기로 했어."
+        },
+        {
+          "scene_id": "cafe_13",
+          "line": 48,
+          "quote": "밀크: 어때, 카페 스위티의 깜짝 크리스마스 이벤트!"
+        },
+        {
+          "scene_id": "cafe_13",
+          "line": 88,
+          "quote": "밀크: 메뉴는 정했으니까, 홍보는 두 사람에게 맡길게."
+        }
+      ],
+      "minor_notes": [
+        "DR4__001__002 / coin_rush_show_down_09__rln_001 coin_rush_show_down_09 L54–56. 플로라는 자신이 가게를 찾을 때마다 밀크가 자리에 없었다고 말한다. 밀크의 자판기 영업 설명과 구별되는 플로라의 관찰이 별도 기록에 없다."
+      ]
+    },
+    {
+      "audit_id": "DR4__001:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "label_01__rln_001의 회상에서 레이블은 도서관 업무에 관한 지휘관의 말에 유보적으로 동의하고, bready_santastollen_01__rln_002에서는 자신을 ‘이 도서관의 사서’라고 직접 소개한다. bready_santastollen_02__rln_001에서는 브래디가 앞서 도서관에서 만난 사서의 이름을 레이블이라고 전한다. 세 메모의 기존 보정 칸 target ‘도서관’은 arcane_archive_02 L22–23의 방주 도서관과 sin_editor_02 L113–126의 근무자·이름을 결합하면 방주 도서관으로 읽히므로 가능성이 맞다. DR4__001__005는 각 발화 당시의 근무에 대한 레이블의 주장만 묶었다. DR4__001__006은 화자가 다른 브래디의 과거 만남 진술이다. 그 만남은 앞 장면에 나오지만 사서로 근무를 시작한 시점은 두 장면에서 확인되지 않는다. 이를 선후 비교에 쓰지 않은 독립 과거 기록으로 둔 판정이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "label_01",
+          "line": 2,
+          "quote": "며칠 전."
+        },
+        {
+          "scene_id": "label_01",
+          "line": 20,
+          "quote": "  [OPTION TEXT=\"도서관에서 일하려면 그런 것도 해야 하는 거였구나.\"]"
+        },
+        {
+          "scene_id": "label_01",
+          "line": 23,
+          "quote": "레이블: 네에··· 뭐, 그렇죠···."
+        },
+        {
+          "scene_id": "label_01",
+          "line": 24,
+          "quote": "레이블: ···아마도."
+        },
+        {
+          "scene_id": "bready_santastollen_01",
+          "line": 25,
+          "quote": "브래디: 그러고 보니, 방주에 그런 곳이 하나 있었지."
+        },
+        {
+          "scene_id": "bready_santastollen_01",
+          "line": 52,
+          "quote": "레이블: 레이블은 이 도서관의 사서일 뿐이니까요··· 크흐흐."
+        },
+        {
+          "scene_id": "bready_santastollen_01",
+          "line": 53,
+          "quote": "브래디: 사서구나."
+        },
+        {
+          "scene_id": "bready_santastollen_02",
+          "line": 123,
+          "quote": "브래디: 도서관에서 만난 사서에게 정보를 얻었거든."
+        },
+        {
+          "scene_id": "bready_santastollen_02",
+          "line": 128,
+          "quote": "브래디: 이름이 레이블이라고 했어."
+        },
+        {
+          "scene_id": "arcane_archive_02",
+          "line": 22,
+          "quote": "팬텀: 우리는 베스트셀러 스쿼드."
+        },
+        {
+          "scene_id": "arcane_archive_02",
+          "line": 23,
+          "quote": "팬텀: 방주 도서관의 사서이자, 지식을 수호하는 숭고한 사명을 지닌 자들이오."
+        },
+        {
+          "scene_id": "sin_editor_02",
+          "line": 114,
+          "quote": "    도서간 깁숙한 곳"
+        },
+        {
+          "scene_id": "sin_editor_02",
+          "line": 117,
+          "quote": "    그고세 군무하는 자는 하나가 아니오"
+        },
+        {
+          "scene_id": "sin_editor_02",
+          "line": 123,
+          "quote": "    배스트샐러의 새번재 맴버"
+        },
+        {
+          "scene_id": "sin_editor_02",
+          "line": 126,
+          "quote": "    레이블"
+        }
+      ],
+      "minor_notes": [
+        "DR4__001__005 / label_01__rln_001 label_01 L20–24. 지휘관은 레이블이 도서관에서 일한다는 전제로 생활 실태 조사도 업무로 이해한다. 레이블의 유보적 답변과 별개인 지휘관의 해석이 따로 기록되지 않았다.",
+        "DR4__001__005 / bready_santastollen_01__rln_002 bready_santastollen_01 L52–54. 브래디가 현장에서 ‘사서구나’라고 레이블의 직무를 확인한 발언이 따로 기록되지 않았다. DR4__001__006은 다음 장면의 회고를 담고 있다."
+      ]
+    },
+    {
+      "audit_id": "DR4__001:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DR4__001__003의 설명에서 2차 지적 대상이었던 로산나의 가명 ‘로사’와의 비교 문구가 삭제됐다. acpuhohoholdit_16__rln_007의 근거에서 로산나가 부하 배역을 정하고 폴리가 받아들인 뒤(L61–66), 폴리는 진 앞에서 ‘폴’이라고 자신을 소개한다(L89–93). acpuhohoholdit_23__rln_001에서는 키리가 본명을 부르자 폴리가 배역 이름과 말투를 다시 내세우고 키리가 받아들인다(L96–99). 세 인용 구간이 수정된 설명과 roleplay_or_sim 판정을 뒷받침한다. 위장을 푸는 DR4__001__004는 2차에서 확인한 대로 canon의 standalone이다. 같은 규칙 3.2절을 적용했으며, 설명이 수정되어 2차의 evidence_not_support가 해소됐다.",
+      "evidence": [
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 61,
+          "quote": "로산나: 자, 나는 모란회의 비밀 간부."
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 62,
+          "quote": "로산나: 하얀 강아지는 그런 나의 부하인 거야, 알겠지?"
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 66,
+          "quote": "폴리: 흐음··· 알겠어영."
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 89,
+          "quote": "진: 옆에는···."
+        },
+        {
+          "scene_id": "acpuhohoholdit_16",
+          "line": 91,
+          "quote": "폴리: 로산나 언니의 부하, [폴]이당."
+        },
+        {
+          "scene_id": "acpuhohoholdit_23",
+          "line": 96,
+          "quote": "키리: 새삼 반말을 하는 폴리가 좀 어색해서요."
+        },
+        {
+          "scene_id": "acpuhohoholdit_23",
+          "line": 97,
+          "quote": "폴리: 폴리가 아니라 폴이당!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_23",
+          "line": 98,
+          "quote": "폴리: 폴은 원래 이런 말투니까 적응해랑!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_23",
+          "line": 99,
+          "quote": "키리: 네, 알겠어요!"
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 66,
+          "quote": "폴리: 어쩔 수 없이 저의 원래 모습으로 돌아가야겠군영."
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 67,
+          "quote": "폴리: 모두 전혀 예상하지 못하셨겠지만, 저는 모란회의 폴이 아니랍니당."
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 68,
+          "quote": "진: 예, 폴리 누님~"
+        },
+        {
+          "scene_id": "acpuhohoholdit_26",
+          "line": 73,
+          "quote": "진: 진짜 모를거라 생각하신 겁니까···."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DR4__001__004 / acpuhohoholdit_26__rln_001 acpuhohoholdit_26 L67–73. 모두가 몰랐을 거라는 폴리의 예상에 진은 가명인 줄 이미 알고 있었다고 반박한다. 가명 사용 종료는 기록됐고, 진의 반박은 따로 기록되지 않았다."
+      ]
+    }
+  ]
+}
