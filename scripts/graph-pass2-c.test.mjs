@@ -630,6 +630,33 @@ test('carryOverAudit: 증분에서 철회·이관된 단위는 뒤 회차 PASS �
   assert.ok(!carryOverAudit({ ...base, withdrawn: new Set(), later: later([{ audit_id: 'CI1__001:a__clh_001', kind: 'unit', item_id: 'a__clh_001' }]) }).ok);
 });
 
+test('carryOverAudit: 철회 단위를 덮은 뒤 회차 감사는 이 회차의 다른 shard 변경을 못 봤어도 인정한다(증분 2, 11회차)', async () => {
+  const { createHash } = await import('node:crypto');
+  const sha256 = (t) => createHash('sha256').update(t).digest('hex');
+  const stamp = (b, s) => ({ bundle_id: b, rules_sha256: 'r', input_sha256: 'i', shard_sha256: s });
+  const shard = (unlinked) => JSON.stringify({ candidate_links: [], unlinked, merge_suggestions: [] });
+  const oldB = shard([]);
+  const newB = shard([{ item_id: 'b__clh_001', reason: '단서 아님' }]);
+  const unit = { audit_id: 'C1__001:a__clh_001', kind: 'unit', item_id: 'a__clh_001', links: [] };
+  const base = {
+    audited: { bundle_stamps: [stamp('C1__001', 's1'), stamp('C1__002', sha256(oldB))], items: [unit] },
+    current: [stamp('C1__001', 's1'), stamp('C1__002', sha256(newB))],
+    snapshots: new Map([['C1__002', oldB]]),
+    shardsNow: new Map([['C1__002', newB]]),
+    regenerated: [],
+    withdrawn: new Set(['a__clh_001']),
+  };
+  // 16회차: 철회 단위를 새 주인 묶음으로 감사했지만 C1__002는 옛 판을 봄. 17회차: C1__002 새 판을 보고 그 변경을 덮음
+  const w16 = { wave: 16, input: { bundle_stamps: [stamp('C1__002', sha256(oldB))], items: [{ audit_id: 'CI1__001:a__clh_001', kind: 'unit', item_id: 'a__clh_001' }] } };
+  const w17 = { wave: 17, input: { bundle_stamps: [stamp('C1__002', sha256(newB))], items: [{ audit_id: 'C1__002:b__clh_001', kind: 'unit', item_id: 'b__clh_001' }] } };
+  const r = carryOverAudit({ ...base, later: [w16, w17] });
+  assert.ok(r.ok, r.errors.join('; '));
+  // 철회 단위를 아무 뒤 회차도 덮지 않으면 여전히 걸린다
+  assert.ok(carryOverAudit({ ...base, later: [w17] }).errors.some((e) => e.includes('빠졌다: C1__001:a__clh_001')));
+  // C1__002 변경을 덮는 감사가 없으면 여전히 걸린다
+  assert.ok(carryOverAudit({ ...base, later: [w16] }).errors.some((e) => e.includes('덮지 않은 변경')));
+});
+
 test('validateCShard: 증분에서 바뀐 장면의 옛 판을 가리킨 참조·근거는 원문 대조 없이 철회로 기록한다(증분 2)', () => {
   const s = goodShard();
   // b2가 다시 추출되어 옛 줄 번호가 어긋난 상황: 인용이 지금 원문과 맞지 않는다

@@ -1219,12 +1219,16 @@ export const carryOverAudit = ({ audited, current, snapshots, shardsNow, regener
     const seenAll = later.filter((w) => changes.every((c) => w.input.bundle_stamps.some((s) => s.bundle_id === c.bundle_id && s.shard_sha256 === c.stamp.shard_sha256)));
     const laterItems = seenAll.flatMap((w) => w.input.items);
     const ids = new Set([...laterItems.map((x) => x.item_id).filter(Boolean), ...laterItems.map((x) => x.audit_id)]);
+    // 철회·이관된 단위는 이 회차 shard 변경과 상관없이 새 주인 묶음 쪽에서 판정된다. 그 단위를 가진 뒤 회차 감사가 PASS면
+    // (그 감사 뒤 바뀐 것은 그 회차의 이어 인정이 따로 따짐) 덮인 것이다. 이 회차의 변경을 모두 봤는지는 따지지 않는다
+    // (증분 2: 17회차 수정이 C1__024·076을 바꿔 16회차 감사가 seenAll에서 빠지자 11회차 C1__217:toy_shop_11__clh_001이 걸림)
+    const withdrawnIds = new Set(later.flatMap((w) => w.input.items).map((x) => x.item_id).filter(Boolean));
     // 앞 회차 표본 층 변화로 덤으로 들어갔던 외부 변경 항목은 그 층이 되돌아가면 빠질 수 있다(덮어야 할 변경이 아니다).
     // 외부 변경을 만든 연결을 뒤에 지워 변경 자체가 없어진 경우도, 그 단위의 지금 상태를 지금 shard를 본 뒤 회차 PASS 감사가
     // 항목으로 가졌으면 빠져도 된다(14회차: C1__043__013 삭제로 5회차의 ext:chapter_50_03__clh_010이 사라짐)
     const gone = audited.items
       // 증분에서 철회되거나 증분 묶음이 새 주인이 된 단위는, 그 단위를 지금 shard를 본 뒤 회차 PASS 감사가 가졌으면 빠져도 된다
-      .filter((x) => !now.has(x.audit_id) && !isSampleDriftItem(x) && !(x.kind === 'external_change' && ids.has(x.item_id)) && !(withdrawn.has(x.item_id) && ids.has(x.item_id)))
+      .filter((x) => !now.has(x.audit_id) && !isSampleDriftItem(x) && !(x.kind === 'external_change' && ids.has(x.item_id)) && !(withdrawn.has(x.item_id) && withdrawnIds.has(x.item_id)))
       .map((x) => x.audit_id);
     if (gone.length) errors.push(`다시 만든 감사 항목에서 빠졌다: ${gone.join(', ')}`);
     // scene_order는 코퍼스 전체 장면 순번이라 대본이 추가되면 뒤 장면 값이 밀린다(증분 1: 새 이야기가 끼어 11회차 160항목).
