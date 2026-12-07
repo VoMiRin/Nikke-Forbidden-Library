@@ -1,0 +1,1045 @@
+// Pass 3 두 판정을 합친 뒤의 단계(2026-12-07 사용자 승인: 합치는 규칙·근거 보강 반영 방식)
+// - 회차군(group): 두 GPT 판정이 모두 통과한 묶음 몇십 개를 한 단위로 묶고, 그때의 비교 결과를 고정한다
+// - 재판정(review, Gemini Carbon): 판정이 갈린 기록과 같은 구조 수정(B)은 기록 전체를 다시 판정하고,
+//   같은 기계 수정(A) 중 rationale을 다시 써야 하는 기록은 rationale 한 칸만 새로 쓴다
+// - 감사(audit, Gemini Neon): GPT·Carbon 판정과 Pass 2 rationale·확신도를 가린 블라인드 카드로 원문만 보고 판정한다
+//   재판정 기록은 전수, 같은 수정(A)·같은 철회는 25%, 확정은 위험 가중 5%(설계 2.4절)
+// - audit-check: 최종 판정과 Neon 판정을 비교해 갈린 기록을 사용자 결정 표로 모은다
+// 근거 보강은 rationale이 장면·줄 번호로 직접 인용한 줄만 기계로 반영하고 나머지는 후보로 둔다
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { normalizeWhitespaceOnly, writeJsonAtomic } from './lib.mjs';
+import { checkQuote, isNonEmptyString, loadByTitle, readJsonIfExists, relPath } from './pass2-lib.mjs';
+import {
+  EVIDENCE_TIERS,
+  ISSUE_CODES,
+  ISSUE_FIELDS,
+  PASS3_SHARD_SCHEMA_VERSION,
+  RUN_RE,
+  VERDICTS,
+  compareRuns,
+  excerptText,
+  itemIndexOf,
+  makeCtx,
+  pathsOf,
+  refKey,
+  validateShard,
+  viewRecord,
+} from './pass3.mjs';
+
+const __filename = fileURLToPath(import.meta.url);
+const sha256 = (text) => createHash('sha256').update(text).digest('hex');
+const pad = (n, w = 3) => String(n).padStart(w, '0');
+const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const appendJsonl = (p, obj) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.appendFileSync(p, `${JSON.stringify(obj)}\n`); };
+const cmpStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+export const GROUP_SCHEMA_VERSION = 'pass3-group-0.1.0';
+export const REVIEW_BUNDLE_SCHEMA_VERSION = 'pass3-review-bundle-0.1.0';
+export const REVIEW_SHARD_SCHEMA_VERSION = 'pass3-review-shard-0.1.0';
+export const AUDIT_BUNDLE_SCHEMA_VERSION = 'pass3-audit-bundle-0.1.0';
+export const AUDIT_SHARD_SCHEMA_VERSION = 'pass3-audit-shard-0.1.0';
+export const REVIEW_MAX_WEIGHT = 16; // 재판정 1, rationale 재작성 0.5
+export const AUDIT_MAX_CARDS = 20;
+export const AUDIT_RADIUS = 6;
+export const REVIEW_RADIUS = 5;
+// 표본 비율(설계 2.4절). 확정은 전환 3종·비정사·established·가능성이면 8%, 나머지 3%
+export const AUDIT_RATES = { rejudge: 1, doubtful: 1, fix_A: 0.25, retract: 0.25, confirmed_high: 0.08, confirmed_low: 0.03 };
+export const EXPAND_THRESHOLD = 0.2;
+const CONF_RANK = { '유력한 해석': 0, '가능성': 1, '판단 보류': 2 };
+const CONFIDENCES = Object.keys(CONF_RANK);
+const CHANGE_PROGRESSIONS = new Set(['changes_from', 'contradicts', 'reinterprets']);
+
+export const gpaths = (run) => {
+  const root = pathsOf(run).root;
+  const g2 = (g) => pad(g, 2);
+  return {
+    root,
+    groupFile: (g) => path.join(root, 'groups', `group_${g2(g)}.json`),
+    groupsDir: path.join(root, 'groups'),
+    reviewPlan: (g) => path.join(root, 'review', `plan_g${g2(g)}.json`),
+    reviewBundles: path.join(root, 'review', 'bundles'),
+    reviewShards: path.join(root, 'review', 'shards'),
+    reviewStamps: path.join(root, 'review', 'stamps'),
+    reviewLog: path.join(root, 'review', 'validation_log.jsonl'),
+    auditKey: (g) => path.join(root, 'audit', `key_g${g2(g)}.json`),
+    auditBundles: path.join(root, 'audit', 'bundles'),
+    auditShards: path.join(root, 'audit', 'shards'),
+    auditStamps: path.join(root, 'audit', 'stamps'),
+    auditLog: path.join(root, 'audit', 'validation_log.jsonl'),
+    adjudication: (g) => path.join(root, 'adjudication', `group_${g2(g)}`),
+  };
+};
+
+// ---------------------------------------------------------------------------
+// 공용: 근거 보강·수정 반영
+
+// rationale의 줄 인용: "main_34_03 L28-L36"처럼 장면과 함께, 또는 "L67-L73"처럼 줄만
+const SCENE_CITE_RE = /(?<![A-Za-z0-9_.-])([A-Za-z][A-Za-z0-9.-]*(?:_[A-Za-z0-9.-]+)+)\s*L(\d+)(?:\s*[-~–]\s*L?(\d+))?/g;
+const BARE_CITE_RE = /(?<![A-Za-z0-9_.-])L(\d+)(?:\s*[-~–]\s*L?(\d+))?/g;
+export const citesOf = (text, defaultScene = null) => {
+  const t = String(text ?? '');
+  const out = [];
+  const used = [];
+  for (const m of t.matchAll(SCENE_CITE_RE)) {
+    out.push([m[1], Number(m[2]), Number(m[3] ?? m[2])]);
+    used.push([m.index, m.index + m[0].length]);
+  }
+  // 장면 없이 줄만 적은 인용은 근거 장면이 하나뿐인 기록에서만 그 장면으로 본다
+  if (defaultScene) for (const m of t.matchAll(BARE_CITE_RE)) {
+    if (used.some(([a, b]) => m.index >= a && m.index < b)) continue;
+    out.push([defaultScene, Number(m[1]), Number(m[2] ?? m[1])]);
+  }
+  return out;
+};
+
+/** rationale이 장면·줄 번호로 직접 인용한 줄과 겹치는 보강만 */
+export const citedAdditions = (rationale, adds, defaultScene = null) => {
+  const cites = citesOf(rationale, defaultScene);
+  return (adds ?? []).filter((e) => cites.some(([s, a, b]) => s === e.scene_id && a <= e.line_end && b >= e.line_start));
+};
+const soleScene = (orig) => {
+  const s = new Set([...(orig.evidence_scenes ?? []), ...(orig.supporting_evidence ?? []).map((e) => e.scene_id)]);
+  return s.size === 1 ? [...s][0] : null;
+};
+
+export const refOfKey = (key, names) => {
+  const i = key.indexOf(':');
+  const t = key.slice(0, i);
+  const v = key.slice(i + 1);
+  const name = names?.get(key) ?? null;
+  if (t === 'entity') return { ref: 'entity', entity_id: v, name: name ?? v };
+  if (t === 'term') return { ref: 'term', term_key: v, name: name ?? v };
+  if (t === 'surface') return { ref: 'surface', name: v };
+  if (t === 'item') return { ref: 'item', item_id: v };
+  if (t === 'lines') {
+    const m = v.match(/^(.*):(\d+)-(\d+)$/);
+    if (m) return { ref: 'lines', scene_id: m[1], line_start: Number(m[2]), line_end: Number(m[3]) };
+  }
+  throw new Error(`참조 키를 읽을 수 없다: ${key}`);
+};
+
+const lineQuote = (store, sid, a, b) => store.lines(sid).slice(a, b + 1).join('\n');
+
+/** 제안값(proposed)과 근거 보강을 Pass 2 기록 모양에 입힌 사본. 인용은 원문 줄에서 다시 만든다 */
+export const applyFix = (kind, orig, prop, { store, names, additions = [] } = {}) => {
+  const r = structuredClone(orig);
+  const known = new Map([...(orig.subject ?? []), ...(orig.target ?? []), ...(orig.claimants ?? [])].map((x) => [refKey(x), x]));
+  const toRef = (k) => structuredClone(known.get(k) ?? refOfKey(k, names));
+  const ev = (e) => ({ scene_id: e.scene_id, line_start: e.line_start, line_end: e.line_end, quote: lineQuote(store, e.scene_id, e.line_start, e.line_end) });
+  r.supporting_evidence = [...(orig.supporting_evidence ?? [])];
+  if (prop) {
+    if (prop.subject_ref) r.subject = [toRef(prop.subject_ref)];
+    if (prop.target_ref) r.target = [toRef(prop.target_ref)];
+    if (kind === 'D') {
+      for (const k of ['bidirectional', 'relation_type', 'epistemic_status', 'context_scope', 'temporal_anchor', 'progression', 'order_basis']) if (prop[k] !== null && prop[k] !== undefined) r[k] = prop[k];
+      if (prop.claimants_refs) r.claimants = prop.claimants_refs.map(toRef);
+      if (prop.prev_link_ids) r.prev_link_ids = [...prop.prev_link_ids];
+      if (prop.clear_anchor) r.anchor = null;
+      if (prop.anchor) r.anchor = { kind: prop.anchor.kind, ...(prop.anchor.kind === 'timeline' ? { scene_id: prop.anchor.scene_id } : {}), evidence: prop.anchor.evidence.map(ev) };
+    }
+    if (prop.roles) r.roles = { ...prop.roles };
+    if (prop.link_verdict) r.verdict = prop.link_verdict;
+    if (prop.confidence) r.confidence = prop.confidence;
+    const drop = new Set(prop.drop_supporting_indices ?? []);
+    const dropReveal = new Set(prop.drop_reveal_indices ?? []);
+    r.supporting_evidence = (orig.supporting_evidence ?? []).map((e, i) => (dropReveal.has(i) ? { ...e, reveals_identity: false } : e)).filter((_, i) => !drop.has(i));
+    for (const e of prop.add_supporting_evidence ?? []) r.supporting_evidence.push(ev(e));
+  }
+  for (const e of additions) r.supporting_evidence.push(ev(e));
+  return r;
+};
+
+// C·B 기록 보기에는 참조 항목 색인이 필요하다(D만 있으면 읽지 않는다)
+let itemsCache = null;
+const viewInputs = (kind) => {
+  if (kind === 'D') return {};
+  itemsCache ??= itemIndexOf(loadByTitle());
+  return { items: itemsCache };
+};
+
+const stripVerdict = (v) => ({
+  verdict: v.verdict,
+  evidence_tier: v.evidence_tier,
+  issues: v.issues,
+  proposed: v.proposed,
+  evidence_additions: v.evidence_additions ?? [],
+  added_contradicting_evidence: v.added_contradicting_evidence ?? [],
+  alternative_candidates: v.alternative_candidates ?? [],
+  upgrade_flags: v.upgrade_flags ?? [],
+});
+
+const rangesOfView = (v) => {
+  const out = [];
+  const ev = (e) => { if (e?.scene_id && Number.isInteger(e.line_start)) out.push([e.scene_id, e.line_start, e.line_end ?? e.line_start]); };
+  (v.supporting_evidence ?? []).forEach(ev);
+  (v.contradicting_evidence ?? []).forEach(ev);
+  (v.anchor?.evidence ?? []).forEach(ev);
+  for (const s of [...(Array.isArray(v.subject) ? v.subject : []), ...(Array.isArray(v.target) ? v.target : [])]) if (s?.scene_id && Number.isInteger(s.line_start)) out.push([s.scene_id, s.line_start, s.line_end ?? s.line_start]);
+  return out;
+};
+const rangesOfVerdict = (v) => {
+  const out = [];
+  const ev = (e) => { if (e?.scene_id && Number.isInteger(e.line_start)) out.push([e.scene_id, e.line_start, e.line_end ?? e.line_start]); };
+  for (const is of v.issues ?? []) (is.line_refs ?? []).forEach(ev);
+  (v.proposed?.add_supporting_evidence ?? []).forEach(ev);
+  (v.proposed?.anchor?.evidence ?? []).forEach(ev);
+  (v.evidence_additions ?? []).forEach(ev);
+  (v.added_contradicting_evidence ?? []).forEach(ev);
+  for (const a of v.alternative_candidates ?? []) (a.line_refs ?? []).forEach(ev);
+  for (const f of v.upgrade_flags ?? []) (f.line_refs ?? []).forEach(ev);
+  return out;
+};
+const byScene = (ranges, store) => {
+  const m = new Map();
+  for (const [sid, a, b] of ranges) {
+    if (!store.has(sid)) continue;
+    if (!m.has(sid)) m.set(sid, []);
+    m.get(sid).push([a, b]);
+  }
+  return m;
+};
+const timelineMap = (obj) => new Map(Object.entries(obj ?? {}).map(([sid, n]) => [sid, { history_order: n }]));
+
+// ---------------------------------------------------------------------------
+// 회차군
+
+export const listGroups = (G) => (fs.existsSync(G.groupsDir) ? fs.readdirSync(G.groupsDir).filter((f) => /^group_\d+\.json$/.test(f)).map((f) => readJson(path.join(G.groupsDir, f))) : []);
+
+/** 비교 기록 하나의 처리(합치는 규칙) */
+export const taskOf = (r) => {
+  if (r.outcome === 'confirmed') return { final_verdict: 'CONFIRMED', task: null };
+  if (r.outcome === 'agreed' && r.final_verdict === 'RETRACT') return { final_verdict: 'RETRACT', task: null };
+  if (r.outcome === 'agreed' && r.route === 'A') return { final_verdict: 'NEEDS_FIX', task: r.rationale_rewrite ? 'rewrite' : null };
+  return { final_verdict: null, task: 'rejudge' };
+};
+
+const makeGroup = async (run, { limit, tiers, bundles: only }) => {
+  const G = gpaths(run);
+  const P1 = pathsOf(run, 1);
+  const P2 = pathsOf(run, 2);
+  const plan = readJson(P1.plan);
+  const groups = listGroups(G);
+  const taken = new Set(groups.flatMap((g) => g.bundles));
+  const chosen = [];
+  for (const b of plan.bundles) {
+    if (taken.has(b.bundle_id)) continue;
+    if (only && !only.has(b.bundle_id)) continue;
+    if (tiers && !tiers.has(b.tier)) continue;
+    if (!fs.existsSync(path.join(P1.stamps, `${b.bundle_id}.json`)) || !fs.existsSync(path.join(P2.stamps, `${b.bundle_id}.json`))) continue;
+    chosen.push(b);
+    if (chosen.length >= limit) break;
+  }
+  if (!chosen.length) throw new Error('두 판정이 모두 끝났고 아직 회차군에 들지 않은 묶음이 없다');
+  const ctx = makeCtx();
+  const res = compareRuns({ plan: { ...plan, bundles: chosen }, P1, P2, ctx });
+  if (res.summary.bundles !== chosen.length) throw new Error(`두 판정 중 검증을 통과하지 못한 묶음이 있다: ${chosen.length - res.summary.bundles}개`);
+  const g = groups.length ? Math.max(...groups.map((x) => x.group)) + 1 : 1;
+  const shards = {};
+  for (const b of chosen) shards[b.bundle_id] = [1, 2].map((p) => sha256(fs.readFileSync(path.join(pathsOf(run, p).shards, `${b.bundle_id}.json`), 'utf8')));
+  const records = res.records.map((r) => {
+    const orig = ctx.origByKind[r.kind].get(r.link_id);
+    const t = taskOf(r);
+    const holds = t.final_verdict === 'CONFIRMED' || t.final_verdict === 'NEEDS_FIX';
+    const cited = holds ? citedAdditions(orig.rationale, r.evidence_additions, soleScene(orig)) : [];
+    const citedKeys = new Set(cited.map((e) => `${e.scene_id}:${e.line_start}-${e.line_end}`));
+    return {
+      ...r,
+      pair_key: orig.pair_key ?? null,
+      ...t,
+      additions_applied: cited.map(({ scene_id, line_start, line_end }) => ({ scene_id, line_start, line_end })),
+      additions_candidate: r.evidence_additions.filter((e) => !citedKeys.has(`${e.scene_id}:${e.line_start}-${e.line_end}`)).map(({ scene_id, line_start, line_end }) => ({ scene_id, line_start, line_end })),
+    };
+  });
+  const count = (f) => records.filter(f).length;
+  const doc = {
+    schema_version: GROUP_SCHEMA_VERSION,
+    run,
+    group: g,
+    created_at: new Date().toISOString(),
+    bundles: chosen.map((b) => b.bundle_id),
+    shards_sha256: shards,
+    summary: {
+      ...res.summary,
+      tasks: { rejudge: count((r) => r.task === 'rejudge'), rewrite: count((r) => r.task === 'rewrite') },
+      additions: { applied: records.reduce((n, r) => n + r.additions_applied.length, 0), candidate: records.reduce((n, r) => n + r.additions_candidate.length, 0) },
+    },
+    records,
+  };
+  await writeJsonAtomic(G.groupFile(g), doc);
+  return doc;
+};
+
+const loadGroup = (run, g) => {
+  const G = gpaths(run);
+  const p = G.groupFile(g);
+  if (!fs.existsSync(p)) throw new Error(`회차군 ${g}이 없다(group --make)`);
+  const doc = readJson(p);
+  for (const [bid, [s1, s2]] of Object.entries(doc.shards_sha256)) {
+    for (const [pass, s] of [[1, s1], [2, s2]]) {
+      const now = sha256(fs.readFileSync(path.join(pathsOf(run, pass).shards, `${bid}.json`), 'utf8'));
+      if (now !== s) throw new Error(`${bid} ${pass}회차 판정이 회차군을 만든 뒤 바뀌었다`);
+    }
+  }
+  return doc;
+};
+
+const shardVerdicts = (run, pass, bid) => new Map(readJson(path.join(pathsOf(run, pass).shards, `${bid}.json`)).verdicts.map((v) => [v.link_id, v]));
+const sourceBundle = (run, bid) => readJson(path.join(pathsOf(run).bundles, `${bid}.json`));
+
+// ---------------------------------------------------------------------------
+// 재판정 입력(Carbon)
+
+const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT } = {}) => {
+  const G = gpaths(run);
+  const grp = loadGroup(run, g);
+  const ctx = makeCtx();
+  const src = new Map(grp.bundles.map((bid) => [bid, sourceBundle(run, bid)]));
+  const p1 = new Map(grp.bundles.map((bid) => [bid, shardVerdicts(run, 1, bid)]));
+  const p2 = new Map(grp.bundles.map((bid) => [bid, shardVerdicts(run, 2, bid)]));
+  const recById = new Map(grp.records.map((r) => [r.link_id, r]));
+  const viewOf = (bid, id) => src.get(bid).records.find((x) => x.link_id === id);
+
+  // 단위 = (원 묶음, 쌍). 같은 쌍의 사슬이 한 재판정 묶음에 들어가게 한다
+  const units = [];
+  for (const bid of grp.bundles) {
+    const byPair = new Map();
+    for (const r of grp.records.filter((x) => x.bundle_id === bid && x.task)) {
+      const k = r.pair_key ?? r.link_id;
+      if (!byPair.has(k)) byPair.set(k, []);
+      byPair.get(k).push(r);
+    }
+    for (const [pk, rs] of byPair) units.push({ bid, pk, kind: rs[0].kind, records: rs, weight: rs.reduce((n, r) => n + (r.task === 'rejudge' ? 1 : 0.5), 0) });
+  }
+  const packs = [];
+  let cur = null;
+  for (const u of units) {
+    if (!cur || cur.kind !== u.kind || (cur.weight + u.weight > maxWeight && cur.units.length)) { cur = { kind: u.kind, units: [], weight: 0 }; packs.push(cur); }
+    cur.units.push(u);
+    cur.weight += u.weight;
+  }
+
+  fs.mkdirSync(G.reviewBundles, { recursive: true });
+  const planBundles = [];
+  packs.forEach((pk, i) => {
+    const bundleId = `P3R${g}__${pad(i + 1)}`;
+    const kind = pk.kind;
+    const items = [];
+    const context = [];
+    const ranges = [];
+    const allowed = new Map();
+    const timeline = {};
+    const retractedOutside = new Set();
+    for (const u of pk.units) {
+      const sb = src.get(u.bid);
+      for (const a of sb.allowed_refs) if (!allowed.has(a.key)) allowed.set(a.key, a.name);
+      Object.assign(timeline, sb.timeline);
+      const inItems = new Set(u.records.map((r) => r.link_id));
+      for (const r of u.records) {
+        const view = viewOf(u.bid, r.link_id);
+        ranges.push(...rangesOfView(view));
+        const a = p1.get(u.bid).get(r.link_id);
+        const b = p2.get(u.bid).get(r.link_id);
+        if (r.task === 'rejudge') {
+          items.push({ link_id: r.link_id, task: 'rejudge', record: view, judgments: [stripVerdict(a), stripVerdict(b)] });
+          ranges.push(...rangesOfVerdict(a), ...rangesOfVerdict(b));
+        } else {
+          const orig = ctx.origByKind[kind].get(r.link_id);
+          const names = new Map(sb.allowed_refs.map((x) => [x.key, x.name]));
+          const applied = applyFix(kind, orig, a.proposed, { store: ctx.store, names, additions: r.additions_applied });
+          const { rationale, ...appliedView } = viewRecord(kind, applied, viewInputs(kind));
+          items.push({ link_id: r.link_id, task: 'rewrite', record: view, judgment: stripVerdict(a), applied: appliedView });
+          ranges.push(...rangesOfVerdict(a), ...rangesOfView(appliedView));
+        }
+      }
+      // 같은 쌍의 다른 기록 중 사슬로 두 걸음 안이거나 근거 장면이 겹치는 것. 두 GPT 판정이 정한 처리만 붙인다
+      const samePair = sb.records.filter((x) => !inItems.has(x.link_id) && (ctx.origByKind[kind].get(x.link_id).pair_key ?? x.link_id) === u.pk);
+      const near = new Set(inItems);
+      for (let step = 0; step < 2; step++) {
+        for (const x of [...samePair, ...u.records.map((r) => viewOf(u.bid, r.link_id))]) {
+          const prev = x.prev_link_ids ?? [];
+          if (near.has(x.link_id)) prev.forEach((p) => near.add(p));
+          if (prev.some((p) => near.has(p))) near.add(x.link_id);
+        }
+      }
+      const itemScenes = new Set(u.records.flatMap((r) => rangesOfView(viewOf(u.bid, r.link_id)).map(([sid]) => sid)));
+      for (const x of samePair) {
+        if (!near.has(x.link_id) && !rangesOfView(x).some(([sid]) => itemScenes.has(sid))) continue;
+        const gr = recById.get(x.link_id);
+        const pass3 = gr.task === 'rejudge' ? 'REJUDGE' : gr.final_verdict;
+        if (gr.final_verdict === 'RETRACT') retractedOutside.add(x.link_id);
+        context.push({ ...x, pass3 });
+        ranges.push(...rangesOfView(x));
+      }
+    }
+    const bundle = {
+      schema_version: REVIEW_BUNDLE_SCHEMA_VERSION,
+      bundle_id: bundleId,
+      run,
+      group: g,
+      kind,
+      items,
+      context_records: context,
+      retracted_outside: [...retractedOutside].sort(),
+      allowed_refs: [...allowed].map(([key, name]) => ({ key, name })).sort((x, y) => cmpStr(x.key, y.key)),
+      timeline,
+    };
+    const excerpt = excerptText(ctx.store, timelineMap(timeline), byScene(ranges, ctx.store), REVIEW_RADIUS, 0);
+    const jsonPath = path.join(G.reviewBundles, `${bundleId}.json`);
+    const txtPath = path.join(G.reviewBundles, `${bundleId}.excerpts.txt`);
+    fs.writeFileSync(jsonPath, stringifyReviewBundle(bundle));
+    fs.writeFileSync(txtPath, excerpt);
+    planBundles.push({
+      bundle_id: bundleId,
+      kind,
+      link_ids: items.map((x) => x.link_id),
+      rejudge: items.filter((x) => x.task === 'rejudge').length,
+      rewrite: items.filter((x) => x.task === 'rewrite').length,
+      context: context.length,
+      input: relPath(jsonPath),
+      excerpts: relPath(txtPath),
+      output: relPath(path.join(G.reviewShards, `${bundleId}.json`)),
+      input_chars: fs.statSync(jsonPath).size,
+      excerpt_chars: excerpt.length,
+    });
+  });
+  const plan = { schema_version: 'pass3-review-plan-0.1.0', run, group: g, generated_at: new Date().toISOString(), bundles: planBundles };
+  await writeJsonAtomic(G.reviewPlan(g), plan);
+  return plan;
+};
+
+const stringifyReviewBundle = (b) => {
+  const lines = ['{'];
+  const entries = Object.entries(b);
+  entries.forEach(([k, v], i) => {
+    const comma = i < entries.length - 1 ? ',' : '';
+    if (Array.isArray(v) && ['items', 'context_records', 'allowed_refs'].includes(k)) {
+      lines.push(`"${k}": [`);
+      v.forEach((x, j) => lines.push(`${JSON.stringify(x)}${j < v.length - 1 ? ',' : ''}`));
+      lines.push(`]${comma}`);
+    } else lines.push(`"${k}": ${JSON.stringify(v)}${comma}`);
+  });
+  lines.push('}');
+  return `${lines.join('\n')}\n`;
+};
+
+// ---------------------------------------------------------------------------
+// 재판정 출력 검증
+
+const RATIONALE_MIN = 20;
+const RATIONALE_MAX = 700;
+const STRUCTURAL_FIELDS = new Set(['subject', 'target', 'relation_type', 'roles']);
+
+/** 새 rationale 기계 검사: D 형식, 인용한 장면·줄이 있는지, 언급한 기록 ID가 있는지 */
+export const checkRationale = (text, { kind, store, origById, evidenceRanges = [] }) => {
+  const errors = [];
+  const warnings = [];
+  if (!isNonEmptyString(text)) return { errors: ['비어 있다'], warnings };
+  const t = normalizeWhitespaceOnly(text);
+  if (t.length < RATIONALE_MIN || t.length > RATIONALE_MAX) errors.push(`길이가 ${RATIONALE_MIN}~${RATIONALE_MAX}자 밖이다(${t.length}자)`);
+  if (kind === 'D' && !/^상태: .+ \/ 선후·근거: .+/.test(t)) errors.push('D rationale은 "상태: … / 선후·근거: …" 형식이다');
+  for (const [sid, a, b] of citesOf(t)) {
+    if (!store.has(sid)) { errors.push(`등록 장면이 아니다: ${sid}`); continue; }
+    const total = store.lines(sid).length - 1;
+    if (a < 1 || b > total || a > b) errors.push(`${sid} L${a}~L${b}가 장면(${total}줄) 밖이다`);
+    else if (!evidenceRanges.some(([s, x, y]) => s === sid && x <= b && y >= a)) warnings.push(`${sid} L${a}~L${b}는 이 기록의 근거 줄 범위 밖이다`);
+  }
+  for (const m of t.matchAll(/\b[A-Z][A-Z0-9]*__\d{3}__\d{3}\b/g)) if (!origById.has(m[0])) errors.push(`없는 기록 ID ${m[0]}`);
+  return { errors, warnings };
+};
+
+const evidenceRangesOf = (rec) => [...(rec.supporting_evidence ?? []), ...(rec.anchor?.evidence ?? [])].map((e) => [e.scene_id, e.line_start, e.line_end]);
+
+export const validateReviewShard = ({ bundle, shard, ctx }) => {
+  const errors = [];
+  const warnings = [];
+  const err = (code, where, msg) => errors.push({ code, where, msg });
+  const warn = (code, where, msg) => warnings.push({ code, where, msg });
+  if (!shard || typeof shard !== 'object') { err('SCHEMA', '$', 'JSON 객체가 아니다'); return { errors, warnings }; }
+  if (shard.schema_version !== REVIEW_SHARD_SCHEMA_VERSION) err('SCHEMA', 'schema_version', `${REVIEW_SHARD_SCHEMA_VERSION}이어야 한다`);
+  if (shard.bundle_id !== bundle.bundle_id) err('SCHEMA', 'bundle_id', `${bundle.bundle_id}이어야 한다`);
+  const kind = bundle.kind;
+  const origById = ctx.origByKind[kind];
+  const want = new Map(bundle.items.map((x) => [x.link_id, x]));
+  const items = Array.isArray(shard.items) ? shard.items : [];
+  if (!Array.isArray(shard.items)) err('SCHEMA', 'items', '배열이어야 한다');
+  const seen = new Map();
+  items.forEach((it, i) => {
+    if (!want.has(it?.link_id)) err('EXTRA_RECORD', `items[${i}].link_id`, `묶음에 없는 기록 ${it?.link_id}`);
+    else if (seen.has(it.link_id)) err('EXTRA_RECORD', `items[${i}].link_id`, `${it.link_id}가 두 번 나온다`);
+    else seen.set(it.link_id, it);
+  });
+  for (const id of want.keys()) if (!seen.has(id)) err('RECORD_MISSING', id, '출력이 없다');
+  const quoteOk = (ref, where) => {
+    const lines = ctx.store.lines(ref?.scene_id);
+    if (!lines) return err('QUOTE_LOCATION', where, `등록 장면이 아니다: ${ref?.scene_id}`);
+    const bad = checkQuote(lines, ref.line_start, ref.line_end, ref.quote);
+    if (bad) err('QUOTE_LOCATION', where, bad);
+  };
+
+  // 재판정: GPT 판정과 같은 형식·검사(validateShard)를 쓰고 rationale_new만 더 본다
+  const rejudge = [...seen.values()].filter((it) => want.get(it.link_id).task === 'rejudge');
+  const VERDICT_KEYS = ['link_id', 'verdict', 'evidence_tier', 'issues', 'proposed', 'evidence_additions', 'added_contradicting_evidence', 'alternative_candidates', 'upgrade_flags'];
+  for (const it of seen.values()) {
+    const task = want.get(it.link_id).task;
+    if (it.task !== task) err('SCHEMA', `${it.link_id}.task`, `${task}이어야 한다`);
+    const keys = task === 'rejudge' ? [...VERDICT_KEYS, 'task', 'rationale_new'] : ['link_id', 'task', 'rationale_new', 'fix_doubtful', 'doubt_line_refs'];
+    for (const k of Object.keys(it)) if (!keys.includes(k)) err('SCHEMA', `${it.link_id}.${k}`, '정해진 칸이 아니다');
+    for (const k of keys) if (!(k in it)) err('SCHEMA', `${it.link_id}.${k}`, '칸이 없다');
+  }
+  if (rejudge.length) {
+    const pseudoBundle = { bundle_id: bundle.bundle_id, kind, allowed_refs: bundle.allowed_refs, records: bundle.items.filter((x) => x.task === 'rejudge').map((x) => ({ link_id: x.link_id })) };
+    const pseudoShard = { schema_version: PASS3_SHARD_SCHEMA_VERSION, bundle_id: bundle.bundle_id, kind, verdicts: rejudge.map((it) => Object.fromEntries(VERDICT_KEYS.map((k) => [k, it[k]]))) };
+    const r = validateShard({ bundle: pseudoBundle, shard: pseudoShard, origById, store: ctx.store, retractedOutside: new Set(bundle.retracted_outside ?? []) });
+    errors.push(...r.errors.filter((e) => e.code !== 'RECORD_MISSING'));
+    warnings.push(...r.warnings.filter((w) => w.code !== 'RATIONALE_REWRITE_NEEDED'));
+  }
+  for (const it of rejudge) {
+    const w = it.link_id;
+    const issues = Array.isArray(it.issues) ? it.issues : [];
+    const rewrite = it.verdict === 'NEEDS_FIX' && issues.some((is) => is.rationale_action === 'REWRITE_REQUIRED');
+    if (it.verdict === 'NEEDS_FIX' && issues.some((is) => STRUCTURAL_FIELDS.has(is.field)) && !rewrite) err('RATIONALE_REWRITE_REQUIRED', w, '끝점·관계 종류·roles를 고치면 rationale_action REWRITE_REQUIRED와 rationale_new를 적는다');
+    if (rewrite) {
+      const orig = origById.get(w);
+      const applied = applyFix(kind, orig, it.proposed, { store: ctx.store, names: new Map(bundle.allowed_refs.map((x) => [x.key, x.name])), additions: (it.evidence_additions ?? []).filter((e) => e?.scene_id && ctx.store.has(e.scene_id)) });
+      const c = checkRationale(it.rationale_new, { kind, store: ctx.store, origById, evidenceRanges: evidenceRangesOf(applied) });
+      for (const m of c.errors) err('RATIONALE_NEW', `${w}.rationale_new`, m);
+      for (const m of c.warnings) warn('RATIONALE_NEW', `${w}.rationale_new`, m);
+    } else if (it.rationale_new !== null) err('RATIONALE_NEW', `${w}.rationale_new`, 'NEEDS_FIX이고 REWRITE_REQUIRED 지적이 있을 때만 쓴다. 아니면 null');
+  }
+  // rationale 재작성: 기계 수정이 반영된 기록(applied)에 맞춰 한 칸만 새로 쓴다
+  for (const it of seen.values()) {
+    if (want.get(it.link_id).task !== 'rewrite') continue;
+    const w = it.link_id;
+    const src = want.get(w);
+    const c = checkRationale(it.rationale_new, { kind, store: ctx.store, origById, evidenceRanges: evidenceRangesOf(src.applied) });
+    for (const m of c.errors) err('RATIONALE_NEW', `${w}.rationale_new`, m);
+    for (const m of c.warnings) warn('RATIONALE_NEW', `${w}.rationale_new`, m);
+    if (typeof it.fix_doubtful !== 'boolean') err('SCHEMA', `${w}.fix_doubtful`, 'true | false');
+    if (!Array.isArray(it.doubt_line_refs)) err('SCHEMA', `${w}.doubt_line_refs`, '배열이어야 한다');
+    else {
+      if (it.fix_doubtful === true && !it.doubt_line_refs.length) err('QUOTE_LOCATION', `${w}.doubt_line_refs`, 'fix_doubtful이면 근거 줄을 하나 이상 적는다');
+      if (it.fix_doubtful === false && it.doubt_line_refs.length) err('SCHEMA', `${w}.doubt_line_refs`, 'fix_doubtful이 false면 비운다');
+      it.doubt_line_refs.forEach((r, k) => quoteOk(r, `${w}.doubt_line_refs[${k}]`));
+    }
+  }
+  return { errors, warnings, counts: countReview(seen, want) };
+};
+
+const countReview = (seen, want) => {
+  const c = { rejudge: Object.fromEntries(VERDICTS.map((v) => [v, 0])), rewrite: 0, fix_doubtful: 0 };
+  for (const it of seen.values()) {
+    if (want.get(it.link_id)?.task === 'rejudge') { if (c.rejudge[it.verdict] !== undefined) c.rejudge[it.verdict] += 1; }
+    else { c.rewrite += 1; if (it.fix_doubtful === true) c.fix_doubtful += 1; }
+  }
+  return c;
+};
+
+const runValidateReview = (run, id, ctx, { write = true } = {}) => {
+  const G = gpaths(run);
+  const bp = path.join(G.reviewBundles, `${id}.json`);
+  if (!fs.existsSync(bp)) throw new Error(`재판정 묶음이 없다: ${id}`);
+  const bundle = readJson(bp);
+  const sp = path.join(G.reviewShards, `${id}.json`);
+  if (!fs.existsSync(sp)) return { status: 'missing' };
+  const text = fs.readFileSync(sp, 'utf8');
+  let shard;
+  let r;
+  try { shard = JSON.parse(text); r = validateReviewShard({ bundle, shard, ctx }); } catch (e) { r = { errors: [{ code: 'SCHEMA', where: '$', msg: `JSON이 아니다: ${e.message}` }], warnings: [] }; }
+  const status = r.errors.length ? 'fail' : 'pass';
+  if (write) {
+    appendJsonl(G.reviewLog, { at: new Date().toISOString(), bundle_id: id, status, errors: r.errors.length, warnings: r.warnings.length, codes: [...new Set(r.errors.map((e) => e.code))] });
+    const stp = path.join(G.reviewStamps, `${id}.json`);
+    if (status === 'pass') { fs.mkdirSync(G.reviewStamps, { recursive: true }); fs.writeFileSync(stp, `${JSON.stringify({ bundle_id: id, validated_at: new Date().toISOString(), shard_sha256: sha256(text), bundle_sha256: sha256(fs.readFileSync(bp, 'utf8')), counts: r.counts, warnings: r.warnings.length }, null, 1)}\n`); }
+    else if (fs.existsSync(stp)) fs.rmSync(stp);
+  }
+  return { status, shard, text, ...r };
+};
+
+const stampValid = (stampDir, bundleDir, shardDir, id) => {
+  const st = readJsonIfExists(path.join(stampDir, `${id}.json`));
+  if (!st) return false;
+  const sp = path.join(shardDir, `${id}.json`);
+  if (!fs.existsSync(sp)) return false;
+  return st.shard_sha256 === sha256(fs.readFileSync(sp, 'utf8')) && st.bundle_sha256 === sha256(fs.readFileSync(path.join(bundleDir, `${id}.json`), 'utf8'));
+};
+
+/** 재판정 결과(도장이 맞는 묶음만): link_id → 출력 항목 */
+const reviewResults = (run, g) => {
+  const G = gpaths(run);
+  const out = new Map();
+  if (!fs.existsSync(G.reviewPlan(g))) return out;
+  for (const b of readJson(G.reviewPlan(g)).bundles) {
+    if (!stampValid(G.reviewStamps, G.reviewBundles, G.reviewShards, b.bundle_id)) continue;
+    for (const it of readJson(path.join(G.reviewShards, `${b.bundle_id}.json`)).items) out.set(it.link_id, { ...it, review_bundle: b.bundle_id });
+  }
+  return out;
+};
+
+// ---------------------------------------------------------------------------
+// 감사 입력(Neon 블라인드 카드)
+
+const hashUnit = (s) => parseInt(sha256(s).slice(0, 8), 16) / 0x100000000;
+
+/** 기록 하나의 최종 상태: 판정·확신도·카드에 보일 기록(철회·판단 불가면 원 기록) */
+export const finalStateOf = ({ r, orig, p1v, review, store, names }) => {
+  if (r.task === 'rewrite' && !review) return null; // Carbon이 기계 수정을 의심(fix_doubtful)하면 전수 감사로 가므로 재작성 결과를 기다린다
+  if (r.task === 'rejudge') {
+    if (!review) return null;
+    const v = review.verdict;
+    const rec = v === 'NEEDS_FIX' || v === 'CONFIRMED' ? applyFix(r.kind, orig, v === 'NEEDS_FIX' ? review.proposed : null, { store, names, additions: review.evidence_additions ?? [] }) : orig;
+    return { verdict: v, evidence_tier: review.evidence_tier, record: rec, by: 'carbon' };
+  }
+  if (r.final_verdict === 'RETRACT') return { verdict: 'RETRACT', evidence_tier: p1v.evidence_tier, record: orig, by: 'gpt' };
+  const rec = applyFix(r.kind, orig, r.final_verdict === 'NEEDS_FIX' ? p1v.proposed : null, { store, names, additions: r.additions_applied });
+  return { verdict: r.final_verdict, evidence_tier: p1v.evidence_tier, record: rec, by: 'gpt' };
+};
+
+const stratumOf = (r, st, review) => {
+  if (r.task === 'rejudge') return 'rejudge';
+  if (r.task === 'rewrite' && review?.fix_doubtful === true) return 'doubtful';
+  if (r.final_verdict === 'RETRACT') return 'retract';
+  if (r.final_verdict === 'NEEDS_FIX') return 'fix_A';
+  const x = st.record;
+  const high = r.kind === 'D'
+    ? CHANGE_PROGRESSIONS.has(x.progression) || x.context_scope !== 'canon' || x.epistemic_status === 'established' || x.confidence === '가능성'
+    : x.confidence === '가능성';
+  return high ? 'confirmed_high' : 'confirmed_low';
+};
+
+const rangeOf = (e) => ({ scene_id: e.scene_id, line_start: e.line_start, line_end: e.line_end });
+const refView = (x) => ({ key: refKey(x), name: x.name ?? x.item_id ?? null });
+
+/** 블라인드 카드의 주장 명제. rationale·확신도·기록 ID·묶음 번호는 넣지 않는다 */
+export const claimOf = (kind, rec, prevRecs = []) => {
+  if (kind === 'D') {
+    return {
+      subject: refView(rec.subject[0]),
+      target: refView(rec.target[0]),
+      bidirectional: rec.bidirectional,
+      relation_type: rec.relation_type,
+      epistemic_status: rec.epistemic_status,
+      claimants: (rec.claimants ?? []).map(refKey),
+      context_scope: rec.context_scope,
+      temporal_anchor: rec.temporal_anchor,
+      anchor: rec.anchor ? { kind: rec.anchor.kind, scene_id: rec.anchor.scene_id ?? null, evidence: (rec.anchor.evidence ?? []).map(rangeOf) } : null,
+      progression: rec.progression,
+      order_basis: rec.order_basis,
+      previous_states: prevRecs.map((p) => ({
+        subject: refView(p.subject[0]),
+        target: refView(p.target[0]),
+        relation_type: p.relation_type,
+        epistemic_status: p.epistemic_status,
+        context_scope: p.context_scope,
+        temporal_anchor: p.temporal_anchor,
+        cited: (p.supporting_evidence ?? []).map(rangeOf),
+      })),
+      cited: (rec.supporting_evidence ?? []).map(rangeOf),
+      contradicting: (rec.contradicting_evidence ?? []).map(rangeOf),
+    };
+  }
+  const v = viewRecord(kind, rec, viewInputs(kind));
+  const { link_id, rationale, confidence, supporting_evidence, contradicting_evidence, alternatives, ...rest } = v;
+  return { ...rest, cited: (rec.supporting_evidence ?? []).map((e) => ({ ...rangeOf(e), ...(typeof e.reveals_identity === 'boolean' ? { reveals_identity: e.reveals_identity } : {}) })), contradicting: (rec.contradicting_evidence ?? []).map(rangeOf) };
+};
+
+const buildAudit = async (run, g, { expandFixes = false, rates = AUDIT_RATES } = {}) => {
+  const G = gpaths(run);
+  const grp = loadGroup(run, g);
+  const ctx = makeCtx();
+  const reviews = reviewResults(run, g);
+  const key = readJsonIfExists(G.auditKey(g)) ?? { schema_version: 'pass3-audit-key-0.1.0', run, group: g, entries: [], batches: [] };
+  const done = new Set(key.entries.map((e) => e.link_id));
+  const p1 = new Map(grp.bundles.map((bid) => [bid, shardVerdicts(run, 1, bid)]));
+  const names = new Map();
+  for (const bid of grp.bundles) for (const a of sourceBundle(run, bid).allowed_refs) if (!names.has(a.key)) names.set(a.key, a.name);
+  const recById = new Map(grp.records.map((r) => [r.link_id, r]));
+
+  const states = new Map();
+  const pending = [];
+  for (const r of grp.records) {
+    const orig = ctx.origByKind[r.kind].get(r.link_id);
+    const st = finalStateOf({ r, orig, p1v: p1.get(r.bundle_id).get(r.link_id), review: reviews.get(r.link_id), store: ctx.store, names });
+    if (!st) { pending.push(r.link_id); continue; }
+    states.set(r.link_id, { ...st, stratum: stratumOf(r, st, reviews.get(r.link_id)) });
+  }
+  // 층별 표본: 고정 해시. 층마다 최소 1개. 확대면 같은 수정(A)·같은 철회 중 아직 안 본 것 전부
+  const byStratum = new Map();
+  for (const [id, st] of states) { if (!byStratum.has(st.stratum)) byStratum.set(st.stratum, []); byStratum.get(st.stratum).push(id); }
+  const chosen = [];
+  for (const [s, ids] of byStratum) {
+    const rate = rates[s] ?? 0;
+    const sorted = [...ids].sort((a, b) => hashUnit(`pass3-audit|${a}`) - hashUnit(`pass3-audit|${b}`));
+    let pick = expandFixes ? ((s === 'fix_A' || s === 'retract') ? sorted : []) : sorted.filter((id) => hashUnit(`pass3-audit|${id}`) < rate);
+    if (!expandFixes && !pick.length && sorted.length && rate > 0) pick = [sorted[0]];
+    for (const id of pick) if (!done.has(id)) chosen.push(id);
+  }
+  // 카드 순서는 층이 드러나지 않게 해시로 섞는다
+  chosen.sort((a, b) => hashUnit(`pass3-card|${a}`) - hashUnit(`pass3-card|${b}`));
+  if (!chosen.length) return { key, added: [], pending };
+
+  const prevOf = (rec) => (rec.prev_link_ids ?? []).map((pid) => {
+    const s = states.get(pid);
+    if (s) return s.record;
+    const rr = recById.get(pid);
+    return ctx.origByKind[rr?.kind ?? 'D'].get(pid);
+  }).filter(Boolean);
+  const startN = key.entries.length;
+  const startB = new Set(key.entries.map((e) => e.audit_bundle)).size;
+  const cards = chosen.map((id, i) => {
+    const st = states.get(id);
+    const r = recById.get(id);
+    return { audit_id: `A${g}_${pad(startN + i + 1, 4)}`, link_id: id, kind: r.kind, st, card: { audit_id: `A${g}_${pad(startN + i + 1, 4)}`, kind: r.kind, claim: claimOf(r.kind, st.record, r.kind === 'D' ? prevOf(st.record) : []) } };
+  });
+  fs.mkdirSync(G.auditBundles, { recursive: true });
+  const newBundles = [];
+  for (let i = 0; i < cards.length; i += AUDIT_MAX_CARDS) {
+    const part = cards.slice(i, i + AUDIT_MAX_CARDS);
+    const bundleId = `P3A${g}__${pad(startB + newBundles.length + 1)}`;
+    const ranges = [];
+    const allowed = new Map();
+    const timeline = {};
+    for (const c of part) {
+      const cl = c.card.claim;
+      for (const e of [...(cl.cited ?? []), ...(cl.contradicting ?? []), ...(cl.anchor?.evidence ?? []), ...(cl.previous_states ?? []).flatMap((p) => p.cited)]) ranges.push([e.scene_id, e.line_start, e.line_end]);
+      const r = recById.get(c.link_id);
+      const sb = sourceBundle(run, r.bundle_id);
+      for (const a of sb.allowed_refs) if (!allowed.has(a.key)) allowed.set(a.key, a.name);
+      Object.assign(timeline, sb.timeline);
+    }
+    const bundle = {
+      schema_version: AUDIT_BUNDLE_SCHEMA_VERSION,
+      bundle_id: bundleId,
+      run,
+      group: g,
+      cards: part.map((c) => c.card),
+      allowed_refs: [...allowed].map(([k, name]) => ({ key: k, name })).sort((x, y) => cmpStr(x.key, y.key)),
+      timeline,
+    };
+    const excerpt = excerptText(ctx.store, timelineMap(timeline), byScene(ranges, ctx.store), AUDIT_RADIUS, 0);
+    const jsonPath = path.join(G.auditBundles, `${bundleId}.json`);
+    const txtPath = path.join(G.auditBundles, `${bundleId}.excerpts.txt`);
+    fs.writeFileSync(jsonPath, stringifyAuditBundle(bundle));
+    fs.writeFileSync(txtPath, excerpt);
+    newBundles.push({ bundle_id: bundleId, cards: part.length, input: relPath(jsonPath), excerpts: relPath(txtPath), output: relPath(path.join(G.auditShards, `${bundleId}.json`)), input_chars: fs.statSync(jsonPath).size, excerpt_chars: excerpt.length });
+    for (const c of part) {
+      key.entries.push({
+        audit_id: c.audit_id,
+        link_id: c.link_id,
+        kind: c.kind,
+        audit_bundle: bundleId,
+        stratum: c.st.stratum,
+        expected: { verdict: c.st.verdict, evidence_tier: c.st.evidence_tier, confidence: c.st.record.confidence ?? null, by: c.st.by },
+      });
+    }
+  }
+  key.batches.push({ at: new Date().toISOString(), expand_fixes: expandFixes, rates, bundles: newBundles, pending_rejudge: pending.length });
+  await writeJsonAtomic(G.auditKey(g), key);
+  return { key, added: newBundles, pending, population: Object.fromEntries([...byStratum].map(([s, ids]) => [s, ids.length])) };
+};
+
+const stringifyAuditBundle = (b) => {
+  const lines = ['{'];
+  const entries = Object.entries(b);
+  entries.forEach(([k, v], i) => {
+    const comma = i < entries.length - 1 ? ',' : '';
+    if (Array.isArray(v) && ['cards', 'allowed_refs'].includes(k)) {
+      lines.push(`"${k}": [`);
+      v.forEach((x, j) => lines.push(`${JSON.stringify(x)}${j < v.length - 1 ? ',' : ''}`));
+      lines.push(`]${comma}`);
+    } else lines.push(`"${k}": ${JSON.stringify(v)}${comma}`);
+  });
+  lines.push('}');
+  return `${lines.join('\n')}\n`;
+};
+
+// ---------------------------------------------------------------------------
+// 감사 출력 검증
+
+// 카드에 있는 칸만 지적할 수 있다. rationale·확신도는 카드에 없다(확신도는 independent_confidence로 따로 매긴다)
+export const AUDIT_FIELDS = {
+  D: new Set(['supporting_evidence', 'subject', 'target', 'bidirectional', 'relation_type', 'epistemic_status', 'claimants', 'context_scope', 'temporal_anchor', 'anchor', 'progression', 'prev_link_ids', 'order_basis', 'record_whole']),
+  C: new Set(['supporting_evidence', 'subject', 'target', 'roles', 'link_verdict', 'record_whole']),
+  B: new Set(['supporting_evidence', 'subject', 'target', 'link_verdict', 'reveals_identity', 'record_whole']),
+};
+const AUDIT_FORBIDDEN_CODES = new Set(['RATIONALE_OVERREACH', 'PRIOR_KNOWLEDGE_AS_EVIDENCE', 'CONFIDENCE_TOO_HIGH']);
+
+export const validateAuditShard = ({ bundle, shard, store }) => {
+  const errors = [];
+  const err = (code, where, msg) => errors.push({ code, where, msg });
+  if (!shard || typeof shard !== 'object') { err('SCHEMA', '$', 'JSON 객체가 아니다'); return { errors, warnings: [] }; }
+  if (shard.schema_version !== AUDIT_SHARD_SCHEMA_VERSION) err('SCHEMA', 'schema_version', `${AUDIT_SHARD_SCHEMA_VERSION}이어야 한다`);
+  if (shard.bundle_id !== bundle.bundle_id) err('SCHEMA', 'bundle_id', `${bundle.bundle_id}이어야 한다`);
+  if (!isNonEmptyString(shard.auditor_model)) err('SCHEMA', 'auditor_model', '감사자 실제 모델명을 적는다');
+  for (const k of Object.keys(shard)) if (!['schema_version', 'bundle_id', 'auditor_model', 'items'].includes(k)) err('SCHEMA', k, '정해진 칸이 아니다');
+  const want = new Map(bundle.cards.map((c) => [c.audit_id, c]));
+  const items = Array.isArray(shard.items) ? shard.items : [];
+  if (!Array.isArray(shard.items)) err('SCHEMA', 'items', '배열이어야 한다');
+  const seen = new Set();
+  items.forEach((it, i) => {
+    const w = it?.audit_id ?? `items[${i}]`;
+    if (!want.has(it?.audit_id)) return err('EXTRA_RECORD', `items[${i}].audit_id`, `묶음에 없는 카드 ${it?.audit_id}`);
+    if (seen.has(it.audit_id)) return err('EXTRA_RECORD', `items[${i}].audit_id`, `${it.audit_id}가 두 번 나온다`);
+    seen.add(it.audit_id);
+    const kind = want.get(it.audit_id).kind;
+    for (const k of Object.keys(it)) if (!['audit_id', 'verdict', 'evidence_tier', 'independent_confidence', 'issues'].includes(k)) err('SCHEMA', `${w}.${k}`, '정해진 칸이 아니다');
+    if (!VERDICTS.includes(it.verdict)) err('PROSE_FORBIDDEN', `${w}.verdict`, `열거형 밖 값 ${JSON.stringify(it.verdict)}`);
+    if (!EVIDENCE_TIERS.includes(it.evidence_tier)) err('PROSE_FORBIDDEN', `${w}.evidence_tier`, `열거형 밖 값 ${JSON.stringify(it.evidence_tier)}`);
+    const holds = it.verdict === 'CONFIRMED' || it.verdict === 'NEEDS_FIX';
+    if (holds && !CONFIDENCES.includes(it.independent_confidence)) err('SCHEMA', `${w}.independent_confidence`, `성립 판정이면 ${CONFIDENCES.join(' | ')} 중 하나다`);
+    if (!holds && it.independent_confidence !== null) err('SCHEMA', `${w}.independent_confidence`, 'RETRACT·UNDECIDED면 null이다');
+    if (it.evidence_tier === 'AMBIGUOUS' && it.independent_confidence === '유력한 해석') err('TIER_CONFIDENCE_CONFLICT', w, 'AMBIGUOUS인데 유력한 해석이다');
+    const issues = Array.isArray(it.issues) ? it.issues : [];
+    if (!Array.isArray(it.issues)) err('SCHEMA', `${w}.issues`, '배열이어야 한다');
+    if (it.verdict === 'CONFIRMED' && issues.length) err('VERDICT_ISSUE_MISMATCH', w, 'CONFIRMED는 issues가 빈다');
+    if (it.verdict !== 'CONFIRMED' && !issues.length) err('VERDICT_ISSUE_MISMATCH', w, `${it.verdict}는 issues를 하나 이상 적는다`);
+    issues.forEach((is, j) => {
+      const iw = `${w}.issues[${j}]`;
+      for (const k of Object.keys(is ?? {})) if (!['field', 'code', 'line_refs'].includes(k)) err('SCHEMA', `${iw}.${k}`, '정해진 칸이 아니다');
+      if (!ISSUE_FIELDS.includes(is?.field) || !AUDIT_FIELDS[kind].has(is.field)) err('SCHEMA', `${iw}.field`, `${kind} 카드에서 지적할 수 있는 칸이 아니다: ${is?.field}`);
+      if (!ISSUE_CODES.includes(is?.code) || AUDIT_FORBIDDEN_CODES.has(is.code)) err('SCHEMA', `${iw}.code`, `감사에서 쓸 수 있는 코드가 아니다: ${is?.code}`);
+      if (!Array.isArray(is?.line_refs) || !is.line_refs.length) err('QUOTE_LOCATION', `${iw}.line_refs`, '근거 줄을 하나 이상 적는다');
+      (is?.line_refs ?? []).forEach((ref, k) => {
+        const lines = store.lines(ref?.scene_id);
+        if (!lines) return err('QUOTE_LOCATION', `${iw}.line_refs[${k}]`, `등록 장면이 아니다: ${ref?.scene_id}`);
+        const bad = checkQuote(lines, ref.line_start, ref.line_end, ref.quote);
+        if (bad) err('QUOTE_LOCATION', `${iw}.line_refs[${k}]`, bad);
+      });
+    });
+  });
+  for (const id of want.keys()) if (!seen.has(id)) err('RECORD_MISSING', id, '감사 출력이 없다');
+  const counts = Object.fromEntries(VERDICTS.map((v) => [v, items.filter((x) => x?.verdict === v).length]));
+  return { errors, warnings: [], counts };
+};
+
+const runValidateAudit = (run, id, ctx, { write = true } = {}) => {
+  const G = gpaths(run);
+  const bp = path.join(G.auditBundles, `${id}.json`);
+  if (!fs.existsSync(bp)) throw new Error(`감사 묶음이 없다: ${id}`);
+  const bundle = readJson(bp);
+  const sp = path.join(G.auditShards, `${id}.json`);
+  if (!fs.existsSync(sp)) return { status: 'missing' };
+  const text = fs.readFileSync(sp, 'utf8');
+  let r;
+  try { r = validateAuditShard({ bundle, shard: JSON.parse(text), store: ctx.store }); } catch (e) { r = { errors: [{ code: 'SCHEMA', where: '$', msg: `JSON이 아니다: ${e.message}` }], warnings: [] }; }
+  const status = r.errors.length ? 'fail' : 'pass';
+  if (write) {
+    appendJsonl(G.auditLog, { at: new Date().toISOString(), bundle_id: id, status, errors: r.errors.length, codes: [...new Set(r.errors.map((e) => e.code))] });
+    const stp = path.join(G.auditStamps, `${id}.json`);
+    if (status === 'pass') { fs.mkdirSync(G.auditStamps, { recursive: true }); fs.writeFileSync(stp, `${JSON.stringify({ bundle_id: id, validated_at: new Date().toISOString(), shard_sha256: sha256(text), bundle_sha256: sha256(fs.readFileSync(bp, 'utf8')), counts: r.counts }, null, 1)}\n`); }
+    else if (fs.existsSync(stp)) fs.rmSync(stp);
+  }
+  return { status, text, ...r };
+};
+
+// ---------------------------------------------------------------------------
+// 감사 비교(최종 판정 ↔ Neon)
+
+export const compareAudit = (expected, neon) => {
+  const exp = expected.verdict === 'CONFIRMED' || expected.verdict === 'NEEDS_FIX' ? 'holds' : expected.verdict === 'RETRACT' ? 'retract' : 'undecided';
+  const got = neon.verdict === 'CONFIRMED' ? 'holds' : neon.verdict === 'NEEDS_FIX' ? 'holds_fix' : neon.verdict === 'RETRACT' ? 'retract' : 'undecided';
+  let kind = null;
+  if (exp === 'holds' && got !== 'holds') kind = got === 'holds_fix' ? 'neon_fix' : got === 'retract' ? 'neon_retract' : 'neon_undecided';
+  if (exp === 'retract' && got !== 'retract') kind = got === 'undecided' ? 'neon_undecided' : 'neon_holds';
+  if (exp === 'undecided' && got !== 'undecided') kind = got === 'retract' ? 'neon_retract' : 'neon_holds';
+  let confGap = null;
+  if (exp === 'holds' && (got === 'holds' || got === 'holds_fix') && expected.confidence in CONF_RANK && neon.independent_confidence in CONF_RANK) confGap = CONF_RANK[neon.independent_confidence] - CONF_RANK[expected.confidence];
+  if (!kind && confGap !== null && Math.abs(confGap) >= 2) kind = 'confidence_gap';
+  return { disagree: kind, conf_gap: confGap, tier_differs: expected.evidence_tier !== neon.evidence_tier };
+};
+
+const auditCheck = async (run, g) => {
+  const G = gpaths(run);
+  const grp = loadGroup(run, g);
+  const key = readJsonIfExists(G.auditKey(g));
+  if (!key) throw new Error(`회차군 ${g}의 감사 입력이 없다(audit-input)`);
+  const bundles = [...new Set(key.entries.map((e) => e.audit_bundle))];
+  const notDone = bundles.filter((b) => !stampValid(G.auditStamps, G.auditBundles, G.auditShards, b));
+  if (notDone.length) return { status: 'incomplete', notDone };
+  const neon = new Map();
+  for (const b of bundles) for (const it of readJson(path.join(G.auditShards, `${b}.json`)).items) neon.set(it.audit_id, it);
+  const recById = new Map(grp.records.map((r) => [r.link_id, r]));
+  const reviews = reviewResults(run, g);
+  const p1 = new Map(grp.bundles.map((bid) => [bid, shardVerdicts(run, 1, bid)]));
+  const p2 = new Map(grp.bundles.map((bid) => [bid, shardVerdicts(run, 2, bid)]));
+  const strata = {};
+  const rows = [];
+  const confStats = { same: 0, one: 0, two: 0 };
+  let tierDiff = 0;
+  for (const e of key.entries) {
+    const n = neon.get(e.audit_id);
+    const c = compareAudit(e.expected, n);
+    const s = (strata[e.stratum] ??= { audited: 0, disagree: 0 });
+    s.audited += 1;
+    if (c.disagree) s.disagree += 1;
+    if (c.conf_gap !== null) confStats[Math.abs(c.conf_gap) === 0 ? 'same' : Math.abs(c.conf_gap) === 1 ? 'one' : 'two'] += 1;
+    if (c.tier_differs) tierDiff += 1;
+    if (!c.disagree) continue;
+    const r = recById.get(e.link_id);
+    const brief = (v) => v && ({ verdict: v.verdict, evidence_tier: v.evidence_tier, issues: (v.issues ?? []).map((is) => `${is.field}:${is.code}`) });
+    rows.push({
+      audit_id: e.audit_id,
+      link_id: e.link_id,
+      kind: e.kind,
+      bundle_id: r.bundle_id,
+      stratum: e.stratum,
+      disagreement: c.disagree,
+      expected: e.expected,
+      neon: { verdict: n.verdict, evidence_tier: n.evidence_tier, independent_confidence: n.independent_confidence, issues: n.issues },
+      gpt: [brief(p1.get(r.bundle_id).get(e.link_id)), brief(p2.get(r.bundle_id).get(e.link_id))],
+      carbon: brief(reviews.get(e.link_id)) ?? null,
+    });
+  }
+  const fixAudited = (strata.fix_A?.audited ?? 0) + (strata.retract?.audited ?? 0);
+  const fixDisagree = (strata.fix_A?.disagree ?? 0) + (strata.retract?.disagree ?? 0);
+  const expanded = key.batches.some((b) => b.expand_fixes);
+  const expand = !expanded && (fixAudited < 5 ? fixDisagree >= 2 : fixDisagree / fixAudited > EXPAND_THRESHOLD);
+  const res = {
+    schema_version: 'pass3-adjudication-0.1.0',
+    run,
+    group: g,
+    generated_at: new Date().toISOString(),
+    audited: key.entries.length,
+    strata,
+    fix_sample: { audited: fixAudited, disagree: fixDisagree, rate: fixAudited ? fixDisagree / fixAudited : 0, threshold: EXPAND_THRESHOLD, expanded, expand_needed: expand },
+    confidence: confStats,
+    evidence_tier_differs: tierDiff,
+    disagreements: rows,
+  };
+  const out = G.adjudication(g);
+  await writeJsonAtomic(`${out}_disagreements.json`, res);
+  fs.writeFileSync(`${out}_review.md`, reviewMarkdown(res, grp, makeCtx()));
+  return { status: 'done', res, out };
+};
+
+const reviewMarkdown = (res, grp, ctx) => {
+  const lines = [`# Pass 3 회차군 ${res.group} 감사 비교 (${res.generated_at.slice(0, 10)})`, ''];
+  lines.push(`- 감사 카드 ${res.audited}장, 갈림 ${res.disagreements.length}건`);
+  for (const [s, v] of Object.entries(res.strata)) lines.push(`- ${s}: ${v.audited}장 중 갈림 ${v.disagree}`);
+  lines.push(`- 같은 수정(A)·같은 철회 표본 불일치율 ${(100 * res.fix_sample.rate).toFixed(1)}% (문턱 ${100 * res.fix_sample.threshold}%)${res.fix_sample.expand_needed ? ' → **나머지 전부 감사로 확대**(audit-input --expand-fixes)' : ''}`);
+  lines.push(`- 확신도: 같음 ${res.confidence.same}, 한 단계 차이 ${res.confidence.one}(최종 값 유지), 두 단계 ${res.confidence.two} | evidence_tier 다름 ${res.evidence_tier_differs}`, '');
+  lines.push('| 카드 | 기록 | 층 | 갈림 | 최종 | Neon | GPT 1 / 2 | Carbon |', '|---|---|---|---|---|---|---|---|');
+  const fmt = (v) => (v ? `${v.verdict}${v.issues?.length ? ` ${v.issues.join(' ')}` : ''}` : '-');
+  for (const r of res.disagreements) {
+    const n = r.neon;
+    const neonTxt = `${n.verdict}${n.independent_confidence ? `(${n.independent_confidence})` : ''}${n.issues.length ? ` ${n.issues.map((is) => `${is.field}:${is.code}`).join(' ')}` : ''}`;
+    lines.push(`| ${r.audit_id} | ${r.link_id} | ${r.stratum} | ${r.disagreement} | ${r.expected.verdict}(${r.expected.confidence ?? '-'}, ${r.expected.by}) | ${neonTxt} | ${fmt(r.gpt[0])} / ${fmt(r.gpt[1])} | ${fmt(r.carbon)} |`);
+  }
+  lines.push('', '## 갈린 기록의 원문 근거', '');
+  for (const r of res.disagreements) {
+    const orig = ctx.origByKind[r.kind].get(r.link_id);
+    lines.push(`### ${r.link_id} (${r.audit_id})`, '', `- 원 rationale: ${orig.rationale}`);
+    for (const is of r.neon.issues) for (const ref of is.line_refs) lines.push(`- Neon ${is.field}:${is.code} — ${ref.scene_id} L${ref.line_start}~${ref.line_end}: ${ref.quote.replace(/\n/g, ' / ')}`);
+    lines.push('');
+  }
+  return `${lines.join('\n')}\n`;
+};
+
+// ---------------------------------------------------------------------------
+
+const argValue = (args, name) => {
+  const a = args.find((x) => x.startsWith(`--${name}=`));
+  return a ? a.slice(name.length + 3) : null;
+};
+
+const statusOf = (run, g, which) => {
+  const G = gpaths(run);
+  const list = which === 'review' ? (readJsonIfExists(G.reviewPlan(g))?.bundles ?? []) : [...new Set((readJsonIfExists(G.auditKey(g))?.entries ?? []).map((e) => e.audit_bundle))].map((bundle_id) => ({ bundle_id }));
+  const dirs = which === 'review' ? [G.reviewStamps, G.reviewBundles, G.reviewShards] : [G.auditStamps, G.auditBundles, G.auditShards];
+  return list.map((b) => {
+    const has = fs.existsSync(path.join(dirs[2], `${b.bundle_id}.json`));
+    return { ...b, tag: stampValid(...dirs, b.bundle_id) ? 'done' : has ? 'fail' : 'new' };
+  });
+};
+
+const main = async () => {
+  const [cmd, ...args] = process.argv.slice(2);
+  const run = argValue(args, 'run') ?? 'main';
+  if (!RUN_RE.test(run)) throw new Error('--run은 소문자·숫자·하이픈이다');
+  const g = argValue(args, 'group') ? Number(argValue(args, 'group')) : null;
+  const needGroup = () => { if (!Number.isInteger(g) || g < 1) throw new Error('--group=N이 필요하다'); return g; };
+
+  if (cmd === 'group') {
+    if (args.includes('--make')) {
+      const limit = Number(argValue(args, 'limit') ?? 40);
+      const tiers = argValue(args, 'tier') ? new Set(argValue(args, 'tier').split(',').map(Number)) : null;
+      const only = argValue(args, 'bundles') ? new Set(argValue(args, 'bundles').split(',')) : null;
+      const doc = await makeGroup(run, { limit, tiers, bundles: only });
+      const o = doc.summary.outcomes;
+      console.log(`[group] ${run} 회차군 ${doc.group}: 묶음 ${doc.bundles.length}개(${doc.bundles[0]} ~ ${doc.bundles.at(-1)}), 기록 ${doc.records.length}`);
+      console.log(`[group] 확정 ${o.confirmed} | 같은 수정 A ${o.agreed_fix_A}·B ${o.agreed_fix_B} | 같은 철회 ${o.agreed_retract} | 갈림 ${o.disputed}`);
+      console.log(`[group] Carbon 재판정 ${doc.summary.tasks.rejudge}, rationale 재작성 ${doc.summary.tasks.rewrite} | 근거 보강 반영 ${doc.summary.additions.applied}, 후보 ${doc.summary.additions.candidate}`);
+      console.log(`[group] → ${relPath(gpaths(run).groupFile(doc.group))}`);
+      return;
+    }
+    for (const doc of listGroups(gpaths(run))) console.log(`[group] ${doc.group}: 묶음 ${doc.bundles.length}(${doc.bundles[0]} ~ ${doc.bundles.at(-1)}), 기록 ${doc.records.length}, 재판정 ${doc.summary.tasks.rejudge}, 재작성 ${doc.summary.tasks.rewrite}`);
+    return;
+  }
+
+  if (cmd === 'review-input') {
+    const plan = await buildReview(run, needGroup());
+    for (const b of plan.bundles) console.log(`[review-input] ${b.bundle_id}: 재판정 ${b.rejudge}, 재작성 ${b.rewrite}, 같은 쌍 다른 기록 ${b.context} | 입력 ${b.input_chars.toLocaleString()}자, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
+    console.log(`[review-input] 회차군 ${plan.group}: ${plan.bundles.length}묶음, 재판정 ${plan.bundles.reduce((n, b) => n + b.rejudge, 0)}, 재작성 ${plan.bundles.reduce((n, b) => n + b.rewrite, 0)} → ${relPath(gpaths(run).reviewPlan(plan.group))}`);
+    return;
+  }
+
+  if (cmd === 'review-validate' || cmd === 'audit-validate') {
+    const ids = args.filter((a) => !a.startsWith('--'));
+    if (!ids.length) throw new Error(`${cmd} <bundle_id>… --run=<run>`);
+    const ctx = makeCtx();
+    let failed = 0;
+    for (const id of ids) {
+      const r = cmd === 'review-validate' ? runValidateReview(run, id, ctx) : runValidateAudit(run, id, ctx);
+      if (r.status === 'missing') { console.log(`[new] ${id}: 출력 없음`); failed += 1; continue; }
+      console.log(`[${r.status}] ${id}: 오류 ${r.errors.length}, 경고 ${r.warnings.length}${r.counts ? ` | ${JSON.stringify(r.counts)}` : ''}`);
+      for (const e of r.errors.slice(0, 60)) console.log(`  ERROR ${e.code} ${e.where}: ${e.msg}`);
+      if (r.errors.length > 60) console.log(`  … 오류 ${r.errors.length - 60}개 더`);
+      for (const w of r.warnings.slice(0, 20)) console.log(`  WARN ${w.code} ${w.where}: ${w.msg}`);
+      if (r.status !== 'pass') failed += 1;
+    }
+    if (failed) process.exitCode = 1;
+    return;
+  }
+
+  if (cmd === 'review-status' || cmd === 'audit-status') {
+    const rows = statusOf(run, needGroup(), cmd === 'review-status' ? 'review' : 'audit');
+    for (const b of rows) console.log(`[${b.tag}] ${b.bundle_id}`);
+    const n = (t) => rows.filter((b) => b.tag === t).length;
+    console.log(`[${cmd}] 회차군 ${g}: done ${n('done')}, fail ${n('fail')}, new ${n('new')}`);
+    return;
+  }
+
+  if (cmd === 'audit-input') {
+    const r = await buildAudit(run, needGroup(), { expandFixes: args.includes('--expand-fixes') });
+    if (r.population) console.log(`[audit-input] 층별 모집단 ${Object.entries(r.population).map(([s, n]) => `${s} ${n}`).join(', ')}`);
+    for (const b of r.added) console.log(`[audit-input] ${b.bundle_id}: 카드 ${b.cards} | 입력 ${b.input_chars.toLocaleString()}자, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
+    const by = {};
+    for (const e of r.key.entries) by[e.stratum] = (by[e.stratum] ?? 0) + 1;
+    console.log(`[audit-input] 회차군 ${g}: 이번에 ${r.added.reduce((n, b) => n + b.cards, 0)}장 추가, 누계 ${r.key.entries.length}장(${Object.entries(by).map(([s, n]) => `${s} ${n}`).join(', ')})`);
+    if (r.pending.length) console.log(`[audit-input] 재판정이 아직 안 끝난 기록 ${r.pending.length}건은 빠졌다(재판정 뒤 audit-input을 다시 하면 더해진다)`);
+    return;
+  }
+
+  if (cmd === 'audit-check') {
+    const r = await auditCheck(run, needGroup());
+    if (r.status === 'incomplete') { console.log(`[audit-check] 회차군 ${g}: 감사가 끝나지 않은 묶음 ${r.notDone.join(', ')}`); process.exitCode = 1; return; }
+    const s = r.res;
+    console.log(`[audit-check] 회차군 ${g}: 카드 ${s.audited}장, 갈림 ${s.disagreements.length}건`);
+    for (const [k, v] of Object.entries(s.strata)) console.log(`[audit-check]   ${k}: ${v.audited}장 중 갈림 ${v.disagree}`);
+    console.log(`[audit-check] 같은 수정(A)·같은 철회 표본 불일치 ${s.fix_sample.disagree}/${s.fix_sample.audited}(${(100 * s.fix_sample.rate).toFixed(1)}%)${s.fix_sample.expand_needed ? ' → 문턱 초과: audit-input --expand-fixes로 나머지 전부 감사' : ''}`);
+    console.log(`[audit-check] 확신도 같음 ${s.confidence.same}·한 단계 ${s.confidence.one}·두 단계 ${s.confidence.two} | evidence_tier 다름 ${s.evidence_tier_differs}`);
+    console.log(`[audit-check] → ${relPath(r.out)}_disagreements.json, ${relPath(r.out)}_review.md`);
+    return;
+  }
+
+  throw new Error('명령: group [--make --limit=40 --tier=1 --bundles=a,b] | review-input --group=N | review-validate <id>… | review-status --group=N | audit-input --group=N [--expand-fixes] | audit-validate <id>… | audit-status --group=N | audit-check --group=N (모두 --run=main 기본)');
+};
+
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main().catch((e) => {
+    console.error(`[pass3-review] ${e.message}`);
+    process.exitCode = 1;
+  });
+}

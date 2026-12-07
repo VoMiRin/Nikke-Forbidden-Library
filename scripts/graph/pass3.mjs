@@ -603,7 +603,8 @@ const applyD = (orig, prop) => {
   return r;
 };
 
-export const validateShard = ({ bundle, shard, origById, store }) => {
+// retractedOutside: 이 묶음 밖에서 철회가 정해진 기록(재판정 때 두 GPT 판정이 함께 철회한 앞 기록 등). 사슬 정리 검사에 함께 쓴다
+export const validateShard = ({ bundle, shard, origById, store, retractedOutside = new Set() }) => {
   const errors = [];
   const warnings = [];
   const err = (code, where, msg) => errors.push({ code, where, msg });
@@ -637,7 +638,7 @@ export const validateShard = ({ bundle, shard, origById, store }) => {
   const isEnum = (val, list, where) => { if (!list.includes(val)) err('PROSE_FORBIDDEN', where, `열거형 밖 값 ${JSON.stringify(val)}`); };
 
   const routes = {};
-  const retracted = new Set([...seen.values()].filter((v) => v.verdict === 'RETRACT').map((v) => v.link_id));
+  const retracted = new Set([...[...seen.values()].filter((v) => v.verdict === 'RETRACT').map((v) => v.link_id), ...retractedOutside]);
 
   for (const [id, v] of seen) {
     const p = id;
@@ -816,6 +817,20 @@ export const runValidate = (P, id, ctx, { write = true } = {}) => {
 
 // 두 독립 판정 비교: 둘 다 CONFIRMED이고 지적이 없을 때만 확정, 나머지는 다시 볼 기록(지적은 합쳐 넘김)
 const issueKey = (is) => `${is.field}:${is.code}`;
+// 제안값 비교용 정규화: 빈 칸은 빼고, 줄 참조는 장면·줄 범위만, 배열은 정렬해 본다(인용 글자 차이는 무시)
+const normProposed = (p) => {
+  if (!p) return '';
+  const o = [];
+  for (const [k, x] of Object.entries(p).sort(([a], [b]) => (a < b ? -1 : 1))) {
+    if (x === null || x === false || (Array.isArray(x) && !x.length)) continue;
+    let val;
+    if (k === 'add_supporting_evidence') val = x.map((e) => `${e.scene_id}:${e.line_start}-${e.line_end}`).sort();
+    else if (k === 'anchor') val = { kind: x.kind, scene_id: x.scene_id };
+    else val = Array.isArray(x) ? [...x].sort() : x;
+    o.push([k, val]);
+  }
+  return JSON.stringify(o);
+};
 // 같은 장면에서 겹치거나 맞닿은 줄 참조는 하나로 합친다(인용은 앞 참조 것을 쓰고 범위가 넓어지면 인용을 버리고 범위만 둔다)
 const mergeRefs = (refs) => {
   const out = [];
@@ -845,6 +860,12 @@ export const compareRuns = ({ plan, P1, P2, ctx }) => {
       const clean = (v) => v.verdict === 'CONFIRMED' && !v.issues.length;
       const k1 = new Set(a.issues.map(issueKey));
       const k2 = new Set(c.issues.map(issueKey));
+      // 합치기: 둘 다 문제없음 → confirmed / 같은 판정·같은 제안값 → agreed / 그 밖 → disputed(재판정)
+      let outcome = 'disputed';
+      if (clean(a) && clean(c)) outcome = 'confirmed';
+      else if (a.verdict === c.verdict && a.verdict === 'RETRACT') outcome = 'agreed';
+      else if (a.verdict === c.verdict && a.verdict === 'NEEDS_FIX' && normProposed(a.proposed) === normProposed(c.proposed)) outcome = 'agreed';
+      const route = outcome === 'agreed' && a.verdict === 'NEEDS_FIX' ? (r1.routes?.[a.link_id] === r2.routes?.[a.link_id] ? r1.routes?.[a.link_id] : 'B') : null;
       records.push({
         link_id: a.link_id,
         kind: b.kind,
@@ -853,6 +874,10 @@ export const compareRuns = ({ plan, P1, P2, ctx }) => {
         verdicts: [a.verdict, c.verdict],
         evidence_tiers: [a.evidence_tier, c.evidence_tier],
         status: clean(a) && clean(c) ? 'confirmed' : 'review',
+        outcome,
+        final_verdict: outcome === 'disputed' ? null : a.verdict,
+        route,
+        rationale_rewrite: [...a.issues, ...c.issues].some((is) => is.rationale_action === 'REWRITE_REQUIRED'),
         issues_both: [...k1].filter((k) => k2.has(k)),
         issues_p1_only: [...k1].filter((k) => !k2.has(k)),
         issues_p2_only: [...k2].filter((k) => !k1.has(k)),
@@ -883,6 +908,14 @@ export const compareRuns = ({ plan, P1, P2, ctx }) => {
       one_side_only: review.filter(oneSide).length,
       verdict_differs: review.filter((r) => r.verdicts[0] !== r.verdicts[1] && !oneSide(r)).length,
       both_flagged_same: review.filter((r) => r.verdicts[0] === r.verdicts[1]).length,
+      outcomes: {
+        confirmed: records.filter((r) => r.outcome === 'confirmed').length,
+        agreed_fix_A: records.filter((r) => r.outcome === 'agreed' && r.route === 'A').length,
+        agreed_fix_B: records.filter((r) => r.outcome === 'agreed' && r.route === 'B').length,
+        agreed_retract: records.filter((r) => r.outcome === 'agreed' && r.final_verdict === 'RETRACT').length,
+        disputed: records.filter((r) => r.outcome === 'disputed').length,
+        rationale_rewrite: records.filter((r) => r.outcome === 'agreed' && r.rationale_rewrite).length,
+      },
       with_evidence_additions: records.filter((r) => r.evidence_additions.length).length,
       evidence_additions_both: records.filter((r) => r.evidence_additions_by.every(Boolean)).length,
       by_kind,
@@ -1012,6 +1045,8 @@ const main = async () => {
     console.log(`[compare] 판정 같음 ${s.same_verdict}(${(100 * s.same_verdict / Math.max(1, s.records)).toFixed(0)}%) | 둘 다 CONFIRMED·지적 없음 ${s.both_clean} → 확정 | 다시 볼 기록 ${s.review}`);
     for (const k of ['D', 'C', 'B']) if (s.by_kind[k]) console.log(`[compare]   ${k}: 기록 ${s.by_kind[k].records}, 같음 ${s.by_kind[k].same_verdict}, 확정 ${s.by_kind[k].both_clean}, 다시 볼 기록 ${s.by_kind[k].review}`);
     console.log(`[compare]   다시 볼 기록 중 한쪽만 지적 ${s.one_side_only}, 판정 종류가 다름 ${s.verdict_differs}, 둘 다 지적·판정 같음 ${s.both_flagged_same}`);
+    const o = s.outcomes;
+    console.log(`[compare] 합치기: 확정 ${o.confirmed} | 같은 수정 A(기계) ${o.agreed_fix_A}·B(Carbon) ${o.agreed_fix_B} | 같은 철회 ${o.agreed_retract} | 갈림 → Carbon 재판정 ${o.disputed} | rationale 재작성 ${o.rationale_rewrite}`);
     console.log(`[compare]   근거 보강이 있는 기록 ${s.with_evidence_additions}(두 판정 모두 보강 ${s.evidence_additions_both})`);
     if (s.missing.length) console.log(`[compare] 한쪽 판정이 없는 묶음: ${s.missing.join(', ')}`);
     console.log(`[compare] → ${relPath(P.compare)}`);
