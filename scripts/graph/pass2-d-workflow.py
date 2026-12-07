@@ -12,6 +12,7 @@
 #   validate는 스크립트가 돌리지 않는다(검증 기록이 늘어 파일럿과 검증 횟수를 비교할 수 없게 된다)
 # - 묶음 하나가 예외로 끝나도 나머지는 계속한다(parallel은 예외 하나에 전부 취소하므로 묶음마다 잡는다)
 # - 2026-12-02: 정리 회차 묶음(plan의 cleanup_round)이면 지시 1번에 DR 보충 규칙 두 줄을 더한다
+# - 2026-12-07: 증분 회차 묶음(plan의 increment)이면 DR·DI 보충 규칙을 함께 읽게 한다
 # - 판정자 보고·턴 수·시간은 <run root>/workflow/<bundle_id>.json에 쓰고, 감독관에게는 요약만 출력한다
 
 import json
@@ -64,6 +65,20 @@ DR_LINE = """
    이 묶음은 정리 회차 묶음이다. docs/graphrag/GRAPH_RAG_PASS2_D_DR_RULES.md도 읽고 그대로 따르라.
    예전 판정 묶음(prior_owner·prior_owners)의 출력·도장·감사 파일은 찾아 읽지 마라."""
 
+# 증분 회차(DI<k>__) 묶음은 정리 회차 보충 규칙과 증분 보충 규칙을 함께 읽는다(2026-12-07). 지난 판정 요약은 묶음 안에 있다
+DI_LINE = """
+   이 묶음은 증분 회차 묶음이다. docs/graphrag/GRAPH_RAG_PASS2_D_DR_RULES.md와 docs/graphrag/GRAPH_RAG_PASS2_D_DI_RULES.md도 읽고 그대로 따르라.
+   지난 판정은 묶음의 prior_links·prior_excluded에만 있다. 예전 판정 묶음(prior_owner·prior_owners)의 출력·도장·감사 파일은 찾아 읽지 마라."""
+
+
+def extra_line(b):
+    if b.get("increment"):
+        return DI_LINE
+    if b.get("cleanup_round") is not None:
+        return DR_LINE
+    return ""
+
+
 REPORT = {"type": "string"}
 
 
@@ -81,7 +96,7 @@ def status_line(bundle_id):
 async def judge(b):
     bid = b["bundle_id"]
     rec = {"bundle_id": bid, "started_at": time.time(), "turns": [], "error": None}
-    prompt = JUDGE.format(run=RUN, dr=DR_LINE if b.get("cleanup_round") is not None else "", **b)
+    prompt = JUDGE.format(run=RUN, dr=extra_line(b), **b)
     judge_agent = agent(prompt, schema=REPORT, role=f"D 판정자 {bid}", model="inherit")
     try:
         report = await judge_agent("지시대로 이 묶음을 판정하라.")
