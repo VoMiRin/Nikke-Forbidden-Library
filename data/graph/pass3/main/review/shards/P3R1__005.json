@@ -1,0 +1,714 @@
+{
+  "schema_version": "pass3-review-shard-0.1.0",
+  "bundle_id": "P3R1__005",
+  "items": [
+    {
+      "link_id": "D1__011__007",
+      "task": "rewrite",
+      "rationale_new": "상태: 자신의 팔에 총을 쏘고 언체인드임을 느낀 유니가 뭐든 할 수 있을 것 같다며 슈엔뿐 아니라 지휘관도 죽일 수 있을 것 같다고 말한다 / 선후·근거: 같은 장면 앞부분의 불신(D1__011__006, main_24_05 L55-L63) 직후인 main_24_05 L69-L77에서 지휘관까지 죽일 수 있다고 말하며 적대성이 심화된다",
+      "fix_doubtful": false,
+      "doubt_line_refs": []
+    },
+    {
+      "link_id": "D1__012__008",
+      "task": "rewrite",
+      "rationale_new": "상태: 라피가 레드 후드에게 안 하면 밀어붙이지 않느냐며 자신의 취향을 강요하지 말아 달라고 선을 긋는다 / 선후·근거: footstep_walk_run_17 L36-L40에서 레드 후드의 권유에 거부감을 드러내는 처음 발언이다",
+      "fix_doubtful": true,
+      "doubt_line_refs": [
+        {
+          "scene_id": "footstep_walk_run_17",
+          "line_start": 38,
+          "line_end": 44,
+          "quote": "라피: 네 취향을 나에게 강요하지 말아 줬으면 좋겠어.\n레드 후드: 강요라니 인마. 제안 제안.\n라피: ···안 하면 밀어붙이잖아.\n레드 후드: 적극적 제안, 적극적 제안.\n라피: 괜찮아. 필요 없어.\n레드 후드: 흐음··· 흥미가 아예 없어? 세상만사에?\n라피: 응."
+        }
+      ]
+    },
+    {
+      "link_id": "D1__012__009",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "prev_link_ids",
+          "code": "PREV_LINK_RETRACTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "footstep_walk_run_17",
+              "line_start": 38,
+              "line_end": 38,
+              "quote": "라피: 네 취향을 나에게 강요하지 말아 줬으면 좋겠어."
+            },
+            {
+              "scene_id": "footstep_walk_run_19",
+              "line_start": 70,
+              "line_end": 70,
+              "quote": "라피: 난 네가 되고 싶어."
+            }
+          ]
+        },
+        {
+          "field": "supporting_evidence",
+          "code": "SAME_STATE_SPLIT",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "footstep_walk_run_21",
+              "line_start": 16,
+              "line_end": 18,
+              "quote": "12시간 전.\n레드 후드: 그래.\n레드 후드: 내가 되는 게 소원이라고?"
+            },
+            {
+              "scene_id": "footstep_walk_run_21",
+              "line_start": 55,
+              "line_end": 57,
+              "quote": "라피: 너는 어릴 적 내가 그렸던.\n라피: 승리의 여신이야.\n라피: 죽거나 망가지지 않을 것만 같은, 아름다운 존재."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": [
+          "D1__012__008"
+        ],
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [
+          {
+            "scene_id": "footstep_walk_run_21",
+            "line_start": 54,
+            "line_end": 60,
+            "quote": "라피: 그런데 너는 달라.\n라피: 너는 어릴 적 내가 그렸던.\n라피: 승리의 여신이야.\n라피: 죽거나 망가지지 않을 것만 같은, 아름다운 존재.\n라피: 그게 너야.\n레드 후드: ···내가 그렇게 대단한 사람이라고는 생각 안 하는데.\n라피: 나는 그렇게 생각해."
+          }
+        ],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "footstep_walk_run_19",
+          "line_start": 44,
+          "line_end": 46,
+          "quote": "라피: ···도망가.\n라피: 날 버리고 가.\n라피: 나한테 희망을 주지 마."
+        },
+        {
+          "scene_id": "footstep_walk_run_19",
+          "line_start": 57,
+          "line_end": 60,
+          "quote": "라피는 고개를 들어 바라보았다.\n갈라진 틈 안으로 들어오는 빛을 받고 있는 레드 후드의 모습을.\n라피: ··· ···.\n레드 후드: 후우, 후우, 살아있냐?"
+        },
+        {
+          "scene_id": "footstep_walk_run_21",
+          "line_start": 16,
+          "line_end": 18,
+          "quote": "12시간 전.\n레드 후드: 그래.\n레드 후드: 내가 되는 게 소원이라고?"
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 자신을 찾아 내려온 레드 후드를 보며 죽거나 망가질 것이라는 생각이 들지 않는다고 느끼고, 어릴 적 그렸던 승리의 여신 같은 레드 후드가 되고 싶다며 방법을 알려 달라고 소원을 밝힌다 / 선후·근거: 앞선 거리 두기(D1__012__008)와 희망을 주지 말라며 밀어내던 태도(footstep_walk_run_19 L44-L46)가 footstep_walk_run_19 L57-L60, L65-L73 및 직후 대화를 회상한 footstep_walk_run_21 L16-L18, L54-L60에서 동경과 신뢰로 전환된다"
+    },
+    {
+      "link_id": "D1__012__011",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "prev_link_ids",
+          "code": "PREV_LINK_RETRACTED",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "footstep_walk_run_19",
+              "line_start": 70,
+              "line_end": 70,
+              "quote": "라피: 난 네가 되고 싶어."
+            },
+            {
+              "scene_id": "footstep_walk_run_23",
+              "line_start": 30,
+              "line_end": 32,
+              "quote": "라피: 이 시간은··· 나를 위한 것이 아니었는데···!\n라피: 너한테 주어진··· 기적과도 같은 시간이었는데···!\n라피: 나는··· 나만···!"
+            },
+            {
+              "scene_id": "footstep_walk_run_24",
+              "line_start": 39,
+              "line_end": 42,
+              "quote": "라피: 대단한 사람인지 아닌지는 중요하지 않아.\n라피: 너는 좋은 사람이야.\n라피: 응. 너는 정말 좋은 사람이야.\n라피: 그래서 그렇게 되고 싶어."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": [
+          "D1__012__009"
+        ],
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__012__012",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "prev_link_ids",
+          "code": "PREV_LINK_RETRACTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "footstep_walk_run_19",
+              "line_start": 34,
+              "line_end": 35,
+              "quote": "[아마 내 손으로 방아쇠를 당기게 되겠지.]\n그러고 싶지 않았다."
+            },
+            {
+              "scene_id": "footstep_walk_run_19",
+              "line_start": 70,
+              "line_end": 70,
+              "quote": "라피: 난 네가 되고 싶어."
+            }
+          ]
+        },
+        {
+          "field": "progression",
+          "code": "PREV_LINK_RETRACTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "footstep_walk_run_19",
+              "line_start": 72,
+              "line_end": 73,
+              "quote": "라피: 알려줘.\n라피: 어떻게 하면 네가 될 수 있는지."
+            },
+            {
+              "scene_id": "footstep_walk_run_24",
+              "line_start": 31,
+              "line_end": 34,
+              "quote": "라피: 내가 쏠게.\n라피: 살게.\n레드 후드: ··· ···.\n레드 후드: 그래. 그래라 그럼."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": "continues",
+        "prev_link_ids": [
+          "D1__012__009"
+        ],
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "footstep_walk_run_19",
+          "line_start": 34,
+          "line_end": 36,
+          "quote": "[아마 내 손으로 방아쇠를 당기게 되겠지.]\n그러고 싶지 않았다.\n라피는 레드 후드가 도망가주기를 바라며, 어둠 속에서 몸을 웅크렸다."
+        },
+        {
+          "scene_id": "footstep_walk_run_24",
+          "line_start": 21,
+          "line_end": 25,
+          "quote": "라피: 안 가.\n레드 후드: 침식은 동료를 다치게 해. 알잖아.\n레드 후드: 그건 좀 많이 추하지.\n라피: 추하지 않아.\n레드 후드: 너 나 못 쏘잖아 인마."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 최후를 맞은 레드 후드 곁에 남으려는 라피가 침식된 레드 후드를 직접 쏘고 살아남겠다고 약속하며, 레드 후드가 이를 받아들여 끝까지 곁을 지키고 떠나보낸다 / 선후·근거: 레드 후드가 되고 싶다며 따르던 신뢰(D1__012__009)에서 더 나아가, 앞서 직접 방아쇠를 당기게 될까 두려워했던(footstep_walk_run_19 L34-L36) 라피가 footstep_walk_run_24 L21-L25, L31-L36에서 최후의 책임을 감수하는 상호 약속으로 나아가며, boom_the_ghost_11 L59-L61은 그때 소원을 배우고 떠나보낸 일을 다시 전한다"
+    },
+    {
+      "link_id": "D1__012__014",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [
+        {
+          "scene_id": "blabla_counters_018",
+          "line_start": 37,
+          "line_end": 37,
+          "quote": "그 레드 후드가 줬다는 카세트 플레이어"
+        },
+        {
+          "scene_id": "blabla_counters_018",
+          "line_start": 54,
+          "line_end": 62,
+          "quote": "  [MSG SENDER=\"라피\"]\n    내 취향과는 좀 많이 다르긴 해.\n  [MSG_END]\n  [MSG SENDER=\"라피\"]\n    워낙 옛날 기기라 동력 확보도 어렵고.\n  [MSG_END]\n  [MSG SENDER=\"라피\"]\n    그래도 익숙해지려 노력 중이야.\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_counters_018",
+          "line_start": 76,
+          "line_end": 76,
+          "quote": "일단 컨트리 풍이 안 맞는 건 확실한 거네"
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__012__021",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [
+        {
+          "scene_id": "footstep_walk_run_24",
+          "line_start": 59,
+          "line_end": 60,
+          "quote": "레드 후드의 눈이 감겼다.\n그리고 다시는 눈뜨지 않았다."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__012__025",
+      "task": "rewrite",
+      "rationale_new": "상태: 주먹을 내민 레드 후드에게 라피가 진짜 이별임을 알며 머뭇거리다 손을 내밀고, 레드 후드에게서 계승받은 것과 함께 가득 채워져 완성될 것이라 말하며 진정한 의미로 레드 후드를 계승한다 / 선후·근거: 공식 연표 490의 레드 후드 변이 상태(D1__012__024)로부터 공식 연표 670인 main_34_12 L228-L234에서 진짜 이별과 진정한 계승으로 바뀌며, boom_the_ghost_11 L77-L79와 main_44_06 L123-L124는 이때 성립한 계승을 다시 전한다",
+      "fix_doubtful": false,
+      "doubt_line_refs": []
+    },
+    {
+      "link_id": "D1__012__028",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "supporting_evidence",
+          "code": "EVIDENCE_NOT_SUPPORT",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "피라_00",
+              "line_start": 140,
+              "line_end": 142,
+              "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    다시 돌아와서 너무 기뻐\n  [MSG_END]"
+            }
+          ]
+        },
+        {
+          "field": "rationale",
+          "code": "RATIONALE_OVERREACH",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "레드 후드의 마지막 불꽃이자 함께 있을 때 새겨진 흔적만 남아 있다고 밝힌다",
+          "line_refs": [
+            {
+              "scene_id": "blabla_counters_020",
+              "line_start": 91,
+              "line_end": 91,
+              "quote": "레드 후드의 마지막 불꽃같은 걸 테니까."
+            },
+            {
+              "scene_id": "blabla_counters_020",
+              "line_start": 94,
+              "line_end": 94,
+              "quote": "내 미련일지도 모르고."
+            },
+            {
+              "scene_id": "피라_00",
+              "line_start": 92,
+              "line_end": 92,
+              "quote": "라피: 아마 제가 레드 후드와 함께 있을 때 새겨진 무의식중의 무엇이겠죠."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [
+          3
+        ],
+        "add_supporting_evidence": [
+          {
+            "scene_id": "blabla_counters_020",
+            "line_start": 78,
+            "line_end": 80,
+            "quote": "  [MSG SENDER=\"아니스\"]\n    코어에 알 수 없는 뭔가가 남았다며\n  [MSG_END]"
+          }
+        ],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "피라_00",
+          "line_start": 86,
+          "line_end": 89,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"···레드 후드가 아직 너한테 개입하는 거야?\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 라피가 레드 후드와 헤어진 뒤 레드 후드는 완전히 떠나 더 이상 자신에게 개입하지 않는다고 말하며, 코어에 남은 알 수 없는 무언가는 레드 후드의 마지막 불꽃이나 자신의 미련일지 모르고 함께 있을 때 새겨진 무의식중의 무언가가 있는 것 같다고 추측한다 / 선후·근거: 라피의 몸이 레드 후드로 변했던 상태(D1__012__024) 이후, blabla_counters_020 L57-L59, L78-L80, L87-L95의 헤어졌다는 언급과 피라_00 L86-L92의 완전히 떠났다는 대사로 작별 뒤의 상태임이 확인된다"
+    },
+    {
+      "link_id": "D1__012__029",
+      "task": "rewrite",
+      "rationale_new": "상태: 라피가 자신에게 있던 조금의 인연에 미련이 남아 레드 후드를 떠나보냈고, 유일하게 남은 레드 후드에게 이어받은 힘으로 지휘관을 지켜야 했다고 회고한다 / 선후·근거: 공식 연표 490의 레드 후드 발현(D1__012__024) 뒤 공식 연표 520인 main_26_11 L118-L126, L135-L136에서 레드 후드를 떠나보낸 일을 공식 연표 670인 main_34_03 L36-L39에서 돌아본다",
+      "fix_doubtful": false,
+      "doubt_line_refs": []
+    },
+    {
+      "link_id": "D1__012__033",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "anchor",
+          "code": "ANCHOR_INVALID",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_33_00",
+              "line_start": 129,
+              "line_end": 130,
+              "quote": "그레이브: 세븐스 드워프.\n그레이브: 이거, 네가 보관했으면 한다."
+            },
+            {
+              "scene_id": "main_33_00",
+              "line_start": 144,
+              "line_end": 144,
+              "quote": "그레이브: 너 레드 후드 이어받았다."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": true,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "main_33_00",
+          "line_start": 126,
+          "line_end": 127,
+          "quote": "네온: 그런데 라피. 정말 그거 들고 갈 건가요?\n아니스: 그레이브가 들고 다니던 상자 말이지. 안에 들어있는 건 총 같은데."
+        },
+        {
+          "scene_id": "main_33_00",
+          "line_start": 129,
+          "line_end": 130,
+          "quote": "그레이브: 세븐스 드워프.\n그레이브: 이거, 네가 보관했으면 한다."
+        },
+        {
+          "scene_id": "main_33_00",
+          "line_start": 134,
+          "line_end": 135,
+          "quote": "그레이브: 신데렐라 깨어났다.\n그레이브: 우린 할 일 있다."
+        }
+      ],
+      "added_contradicting_evidence": [
+        {
+          "scene_id": "main_33_00",
+          "line_start": 145,
+          "line_end": 145,
+          "quote": "라피: 아니··· 야···."
+        }
+      ],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__012__034",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "anchor",
+          "code": "ANCHOR_INVALID",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_33_00",
+              "line_start": 130,
+              "line_end": 130,
+              "quote": "그레이브: 이거, 네가 보관했으면 한다."
+            },
+            {
+              "scene_id": "main_33_00",
+              "line_start": 144,
+              "line_end": 145,
+              "quote": "그레이브: 너 레드 후드 이어받았다.\n라피: 아니··· 야···."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": true,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "main_33_00",
+          "line_start": 144,
+          "line_end": 144,
+          "quote": "그레이브: 너 레드 후드 이어받았다."
+        }
+      ],
+      "added_contradicting_evidence": [
+        {
+          "scene_id": "main_33_00",
+          "line_start": 144,
+          "line_end": 144,
+          "quote": "그레이브: 너 레드 후드 이어받았다."
+        }
+      ],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__012__044",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [
+        {
+          "scene_id": "main_06_07",
+          "line_start": 87,
+          "line_end": 93,
+          "quote": "그리고 의문의 니케가 내 앞을 막아섰다.\n???: 무사한가?\n[CHOICE_START]\n  [OPTION TEXT=\"스노우 화이트···?\"]\n  [OPTION_END]\n[CHOICE_END]\n???: ··· ···."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__013__009",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [
+        {
+          "code": "ESTABLISHED_DOWNGRADED",
+          "line_refs": [
+            {
+              "scene_id": "mihara_04",
+              "line_start": 80,
+              "line_end": 81,
+              "quote": "미하라가 다가와 목에 키스했다.\n미하라: 나하고 어울려준 보답이야."
+            },
+            {
+              "scene_id": "mihara_04",
+              "line_start": 95,
+              "line_end": 97,
+              "quote": "미하라: ···진짜 은근히 과감하네. 갑자기 그런 곳에···.\n미하라: 밀어낸 건 미안해. 조금··· 놀랐어.\n미하라: 생각해보니··· 나 키스를 받는 건 처음이라서."
+            }
+          ]
+        }
+      ],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__013__012",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "INFERRED",
+      "issues": [
+        {
+          "field": "confidence",
+          "code": "CONFIDENCE_TOO_HIGH",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_04_14",
+              "line_start": 51,
+              "line_end": 51,
+              "quote": "미하라: 후후. 정말 재밌는 사람이네. 지휘관은."
+            },
+            {
+              "scene_id": "mihara_bondingchain_03",
+              "line_start": 67,
+              "line_end": 68,
+              "quote": "???: [정말 미안.]\n미하라: 후후. 정말 재밌는 사람이네. ■■■은."
+            },
+            {
+              "scene_id": "mihara_bondingchain_04",
+              "line_start": 36,
+              "line_end": 38,
+              "quote": "미하라가 [누군가]의 얼굴에 손을 뻗었다.\n미하라: 언젠가··· 당신의 이름도 기억할 수 있다면 좋겠네.\n미하라: ···보고 싶다."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": "가능성",
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "main_04_14",
+          "line_start": 51,
+          "line_end": 51,
+          "quote": "미하라: 후후. 정말 재밌는 사람이네. 지휘관은."
+        },
+        {
+          "scene_id": "mihara_bondingchain_03",
+          "line_start": 67,
+          "line_end": 68,
+          "quote": "???: [정말 미안.]\n미하라: 후후. 정말 재밌는 사람이네. ■■■은."
+        },
+        {
+          "scene_id": "mihara_bondingchain_04",
+          "line_start": 30,
+          "line_end": 31,
+          "quote": "리틀 머메이드가 눈을 감고 물거품에 손을 가져다 대자,\n[누군가]의 얼굴이 만들어졌다."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    }
+  ]
+}

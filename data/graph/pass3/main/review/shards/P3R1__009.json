@@ -1,0 +1,746 @@
+{
+  "schema_version": "pass3-review-shard-0.1.0",
+  "bundle_id": "P3R1__009",
+  "items": [
+    {
+      "link_id": "D1__020__016",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "INFERRED",
+      "issues": [
+        {
+          "field": "anchor",
+          "code": "ANCHOR_INVALID",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "택티컬티택_01",
+              "line_start": 64,
+              "line_end": 71,
+              "quote": "탈주 니케: 헬레틱과의 총력전은 기억하겠지.\n아니스: ···모더니아와 싸웠던 그때 말이야?\n탈주 니케: 맞아.\n탈주 니케: 우리는 그 전투에 투입됐다.\n탈주 니케: 모더니아 인근에서 너희가 올 때까지 시간을 벌고 있었지.\n탈주 니케: 작전은 대성공으로 끝났고.\n탈주 니케: 우리 역시 공적을 세워 기쁜 마음으로 파티를 열기로 했다.\n탈주 니케: 그랬는데, 둘이 기억 소거를 받았다."
+            }
+          ]
+        },
+        {
+          "field": "rationale",
+          "code": "RATIONALE_OVERREACH",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "택티컬티택_01의 회고도 시점을 밝히지 않으므로, anchor 없이 발화 장면 이전까지만 두고",
+          "line_refs": [
+            {
+              "scene_id": "택티컬티택_01",
+              "line_start": 69,
+              "line_end": 72,
+              "quote": "탈주 니케: 작전은 대성공으로 끝났고.\n탈주 니케: 우리 역시 공적을 세워 기쁜 마음으로 파티를 열기로 했다.\n탈주 니케: 그랬는데, 둘이 기억 소거를 받았다.\n라피: ···! 그때의 양산형 둘이···."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": {
+          "kind": "script",
+          "scene_id": null,
+          "evidence": [
+            {
+              "scene_id": "택티컬티택_01",
+              "line_start": 64,
+              "line_end": 71,
+              "quote": "탈주 니케: 헬레틱과의 총력전은 기억하겠지.\n아니스: ···모더니아와 싸웠던 그때 말이야?\n탈주 니케: 맞아.\n탈주 니케: 우리는 그 전투에 투입됐다.\n탈주 니케: 모더니아 인근에서 너희가 올 때까지 시간을 벌고 있었지.\n탈주 니케: 작전은 대성공으로 끝났고.\n탈주 니케: 우리 역시 공적을 세워 기쁜 마음으로 파티를 열기로 했다.\n탈주 니케: 그랬는데, 둘이 기억 소거를 받았다."
+            }
+          ]
+        },
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "main_13_17",
+          "line_start": 11,
+          "line_end": 13,
+          "quote": "잉그리드: 아니. 인근에서 교전 중이던 양산형 니케 둘이다.\n라피: ···어떻게 됐습니까. 그 둘은.\n잉그리드: 기억 소거."
+        },
+        {
+          "scene_id": "택티컬티택_00",
+          "line_start": 248,
+          "line_end": 252,
+          "quote": "  [MSG SENDER=\"택티컬티택\"]\n    하지만 나를\n  [MSG_END]\n  [MSG SENDER=\"택티컬티택\"]\n    아니 엘리시온의 대표를 믿지 않는다고 했나"
+        },
+        {
+          "scene_id": "택티컬티택_01",
+          "line_start": 71,
+          "line_end": 74,
+          "quote": "탈주 니케: 그랬는데, 둘이 기억 소거를 받았다.\n라피: ···! 그때의 양산형 둘이···.\n탈주 니케: 이 사태를 이해할 수 없어서 잉그리드에게 물었다.\n탈주 니케: 그랬더니 기밀 사항이라고 알려주지 않았다."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 택티컬티택(잉그리드로 추정)은 레드 후드의 존재를 숨기고 라피를 위해 자신을 믿어줬던 둘의 기억을 소거한 선택이 옳았는지 회고한다 / 선후·근거: 택티컬티택_01 L113-L124의 회고와 택티컬티택_00 L248-L252, 택티컬티택_01 L71-L74, main_13_17 L11-L13을 결합해 화자를 잉그리드로 추론할 수 있고, main_13_17 L11-L13은 기억 소거 통보 장면이나 택티컬티택_01 L64-L71에서 모더니아와의 총력전 작전 성공 직후 기억 소거를 받았다는 상대 시점이 직접 제시되므로 script anchor로 둔다"
+    },
+    {
+      "link_id": "D1__020__021",
+      "task": "rejudge",
+      "verdict": "RETRACT",
+      "evidence_tier": "INFERRED",
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "EVIDENCE_NOT_SUPPORT",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_13_16",
+              "line_start": 2,
+              "line_end": 3,
+              "quote": "잉그리드: 금일부로 니케 마리안은 카운터스 소속이 된다.\n잉그리드: 질문 있나?"
+            },
+            {
+              "scene_id": "main_13_16",
+              "line_start": 5,
+              "line_end": 5,
+              "quote": "[OPTION TEXT=\"없어. 그리고 준비도 돼있어.\"]"
+            },
+            {
+              "scene_id": "main_14_11",
+              "line_start": 40,
+              "line_end": 40,
+              "quote": "잉그리드: 마리안을 너에게 넘긴 내가 할 말은 아니라 생각한다만."
+            },
+            {
+              "scene_id": "main_13_14",
+              "line_start": 40,
+              "line_end": 41,
+              "quote": "아니스: 뇌세척 후 우리 스쿼드에 배속된대.\n아니스: ···그리고, 그 결정은 지휘관님이 내렸다고 해."
+            }
+          ]
+        }
+      ],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "DR1__005__012",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "INFERRED",
+      "issues": [
+        {
+          "field": "confidence",
+          "code": "CONFIDENCE_TOO_HIGH",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_34_01",
+              "line_start": 94,
+              "line_end": 95,
+              "quote": "네온: 우, 우리도 잘 싸우는데요?\n은화: 그랬었지."
+            },
+            {
+              "scene_id": "main_34_01",
+              "line_start": 107,
+              "line_end": 107,
+              "quote": "은화: 입만 산 녀석과 화력 멍청이의 부족한 움직임을 라피가 보완해 줬기에 카운터스는 강했지만."
+            }
+          ]
+        },
+        {
+          "field": "progression",
+          "code": "EVIDENCE_NOT_SUPPORT",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_34_01",
+              "line_start": 106,
+              "line_end": 108,
+              "quote": "은화: 구심점을 잃은 카운터스는 전력 외다.\n은화: 입만 산 녀석과 화력 멍청이의 부족한 움직임을 라피가 보완해 줬기에 카운터스는 강했지만.\n은화: 지금은 보완은커녕 상황을 망치고만 있군."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": "initial",
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": "가능성",
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "DR1__005__013",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__020__034",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "anchor",
+          "code": "ANCHOR_INVALID",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "absolute_04",
+              "line_start": 46,
+              "line_end": 47,
+              "quote": "베스티: 나, 이, 이제 정말 강해졌는데··· 태, 택티컬 업 플랜도 끝냈고.\n베스티: 우, 우리 이제 베히모스에게 복수도 잘하고 끝났는···."
+            },
+            {
+              "scene_id": "absolute_04",
+              "line_start": 68,
+              "line_end": 68,
+              "quote": "베스티: 그때 이기지 못해서··· 이젠 날 믿을 수 없어진 거야?"
+            }
+          ]
+        },
+        {
+          "field": "order_basis",
+          "code": "ORDER_BASIS_UNSUPPORTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_32_04",
+              "line_start": 80,
+              "line_end": 81,
+              "quote": "베스티: 은화는 나한테 심하게 대하고 화도 많이 내지만···.\n베스티: ···친구니까."
+            },
+            {
+              "scene_id": "absolute_04",
+              "line_start": 65,
+              "line_end": 66,
+              "quote": "베스티: 베히모스랑 싸우라고 남았을 때···.\n베스티: 내, 내가 져서 그래?"
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": true,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": "official_timeline",
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "absolute_04",
+          "line_start": 46,
+          "line_end": 47,
+          "quote": "베스티: 나, 이, 이제 정말 강해졌는데··· 태, 택티컬 업 플랜도 끝냈고.\n베스티: 우, 우리 이제 베히모스에게 복수도 잘하고 끝났는···."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [
+        {
+          "code": "ESTABLISHED_DOWNGRADED",
+          "line_refs": [
+            {
+              "scene_id": "absolute_04",
+              "line_start": 68,
+              "line_end": 70,
+              "quote": "베스티: 그때 이기지 못해서··· 이젠 날 믿을 수 없어진 거야?\n은화: ···시끄러워.\n은화: 이상한 생각에 빠져서 어리광 부리지 마."
+            }
+          ]
+        }
+      ],
+      "rationale_new": "상태: 베스티는 임무에서 자꾸 뒤에만 있으라고 하는 은화에게 베히모스와의 싸움에서 이기지 못한 일 때문에 이제 자신을 믿을 수 없어진 것이냐고 따지며 갈등을 드러낸다 / 선후·근거: 은화를 친구로 여긴다고 말했던 앞 기록(D1__020__033, 연표 650) 뒤인 연표 710의 absolute_04 L46-L47, L62-L68에서 택티컬 업 플랜과 베히모스전 이후 불신 의구심을 터뜨리는 상태로 전환되었으므로 공식 연표로 잇고, 같은 대화를 회상하는 absolute_14 L110-L116을 함께 묶는다"
+    },
+    {
+      "link_id": "D1__021__001",
+      "task": "rewrite",
+      "rationale_new": "상태: 과거 앱솔루트가 만들어지고 얼마 지나지 않아 라피가 인사를 나누며 합류했고, 베스티도 만난 뒤 앱솔루트가 완성되어 가면서 빠르게 적응해 앱솔루트가 엘리시온 최강의 스쿼드로 맹활약했다 / 선후·근거: absolute_14 L50-L57 회상에서 라피와 베스티를 차례로 만나 앱솔루트가 완성되어 가는 모습이 직접 그려지고 main_31_07 L50-L52에서 엠마가 앱솔루트 결성 직후 라피의 합류와 활약을 회고하므로, 과거 소속 성립의 시작 기록으로 묶는다",
+      "fix_doubtful": false,
+      "doubt_line_refs": []
+    },
+    {
+      "link_id": "D1__021__002",
+      "task": "rewrite",
+      "rationale_new": "상태: 라피는 자신이 무엇인지 알 수 없고 레드 후드가 되겠다는 생각에 동료들을 이용하고 상처 줬다고 판단해, 동료들에게 아무 말 없이 본인의 요청으로 앱솔루트에서 탈퇴했고 동료들은 그 사실을 서면으로도 알게 됐다 / 선후·근거: absolute_07 L76-L77, L85-L89 회상에서 잉그리드가 본인 요청에 따른 앱솔루트 제외를 통보하고, main_31_07 L56-L57 및 footstep_walk_run_26 L69-L72가 앱솔루트 합류 뒤 지내다가 아니스·지휘관을 만나기 전에 탈퇴했음을 직접 밝히므로 D1__021__001 뒤의 탈퇴 전환으로 잇고 absolute_14 L79, main_10_06 L44-L51, boom_the_ghost_11 L72-L75 회고를 함께 묶는다",
+      "fix_doubtful": false,
+      "doubt_line_refs": []
+    },
+    {
+      "link_id": "D1__021__005",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "bidirectional",
+          "code": "BIDIRECTIONAL_WRONG",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_10_06",
+              "line_start": 54,
+              "line_end": 55,
+              "quote": "은화: 대답해봐. 너한테 우린 뭐였지?\n라피: 소중한··· 동료."
+            }
+          ]
+        },
+        {
+          "field": "rationale",
+          "code": "RATIONALE_OVERREACH",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "한 사람의 진술이지만 동료 지목이므로 쌍방",
+          "line_refs": [
+            {
+              "scene_id": "main_10_06",
+              "line_start": 55,
+              "line_end": 57,
+              "quote": "라피: 소중한··· 동료.\n은화: 개소리 집어치워!!\n은화: 그 누구도! 소중한 동료를 그렇게 다루지 않아!"
+            }
+          ]
+        },
+        {
+          "field": "progression",
+          "code": "EVIDENCE_NOT_SUPPORT",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_10_06",
+              "line_start": 55,
+              "line_end": 57,
+              "quote": "라피: 소중한··· 동료.\n은화: 개소리 집어치워!!\n은화: 그 누구도! 소중한 동료를 그렇게 다루지 않아!"
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": false,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": "initial",
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [
+        {
+          "scene_id": "main_10_06",
+          "line_start": 56,
+          "line_end": 57,
+          "quote": "은화: 개소리 집어치워!!\n은화: 그 누구도! 소중한 동료를 그렇게 다루지 않아!"
+        }
+      ],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 은화가 과거 자신들이 라피에게 무엇이었는지 묻자 라피가 앱솔루트를 소중한 동료였다고 답한다 / 선후·근거: main_10_06 L53-L55에서 과거 함께 지내던 시절에 대한 라피의 일방 진술로 성립 시점은 특정되지 않으나, 직후 은화의 반박(D1__021__047)이 이어지는 사슬의 시작 기록으로 둔다"
+    },
+    {
+      "link_id": "D1__021__047",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "order_basis",
+          "code": "ORDER_BASIS_UNSUPPORTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_10_06",
+              "line_start": 55,
+              "line_end": 57,
+              "quote": "라피: 소중한··· 동료.\n은화: 개소리 집어치워!!\n은화: 그 누구도! 소중한 동료를 그렇게 다루지 않아!"
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": "script",
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 은화는 라피가 자신들의 기분은 생각도 하지 않고 말 한마디 없이 나가 서류 쪼가리로 그 사실을 접하게 했다며, 그 누구도 소중한 동료를 그렇게 다루지 않는다고 라피의 말을 일축한다 / 선후·근거: main_10_06 L55에서 앱솔루트가 소중한 동료였다는 라피의 대답(D1__021__005) 직후인 L56-L57에서 은화가 이를 정면으로 부정하므로 대사 진행 순서에 따라 script의 contradicts로 잇는다"
+    },
+    {
+      "link_id": "D1__021__018",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "bidirectional",
+          "code": "BIDIRECTIONAL_WRONG",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "project_matis_11",
+              "line_start": 121,
+              "line_end": 123,
+              "quote": "지엔: 그렇다기엔··· 관계가 옛날만 하진 않은 거 같던데?\n맥스웰: ··· ···.\n맥스웰: 원래~ 크면 클 수록 관계도 멀어지는 거지. 슈엔도 이제 다 큰 어른이니까."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": false,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [
+        {
+          "scene_id": "project_matis_19",
+          "line_start": 59,
+          "line_end": 60,
+          "quote": "맥스웰: 그대로구나···.\n맥스웰: 조금도··· 자라지 않았어."
+        }
+      ],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__021__020",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [
+        {
+          "scene_id": "project_matis_19",
+          "line_start": 58,
+          "line_end": 60,
+          "quote": "오래 전, 엔메에게 설계도를 시험받았던 어린아이가 그 자리에 똑같이 서 있었다.\n맥스웰: 그대로구나···.\n맥스웰: 조금도··· 자라지 않았어."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__021__027",
+      "task": "rewrite",
+      "rationale_new": "상태: 슈엔은 맥스웰이 어떻게 자신에게 괴물이라고 할 수 있느냐며 원망하고, 전부 너희를 위해서, 다시는 맥스웰이 다치는 것을 보기 싫어서 그랬던 것이라고 반박한다 / 선후·근거: project_matis_25 L115-L118의 괴물 비판(D1__021__026) 직후인 L119-L125에서 슈엔이 동기를 달리 말하며 맞서므로 줄 순서대로 script의 contradicts로 잇는다",
+      "fix_doubtful": false,
+      "doubt_line_refs": []
+    },
+    {
+      "link_id": "D1__021__040",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "progression",
+          "code": "FALSE_CHANGE",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_35_14",
+              "line_start": 98,
+              "line_end": 100,
+              "quote": "맥스웰: 언제나 내가 하던 대로, 열심히. 최선을 다해서 해야지.\n맥스웰: 그렇게 해서 슈엔을 도와줘야지.\n맥스웰: 에휴. 그게 부하된 도리 아니겠어?"
+            },
+            {
+              "scene_id": "main_35_14",
+              "line_start": 102,
+              "line_end": 102,
+              "quote": "[OPTION TEXT=\"···슈엔이 무슨 짓을 하든 돕겠다는 뜻은 아니지?\"]"
+            },
+            {
+              "scene_id": "main_35_14",
+              "line_start": 106,
+              "line_end": 107,
+              "quote": "맥스웰: 솔직히 그걸 모르겠어.\n맥스웰: 어떻게 해야 할지 모르겠다."
+            }
+          ]
+        },
+        {
+          "field": "rationale",
+          "code": "RATIONALE_OVERREACH",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "무조건 도울 수 있을지 흔들리는 상태로 바뀌므로",
+          "line_refs": [
+            {
+              "scene_id": "main_35_14",
+              "line_start": 78,
+              "line_end": 80,
+              "quote": "맥스웰: 근데 나는 좀 골치 아파.\n맥스웰: 저 둘은 특별하고, 난 흔하디 흔한 평범한 니케니까. 이리저리 휘둘리는.\n맥스웰: 그래서 생각이 많네."
+            },
+            {
+              "scene_id": "main_35_14",
+              "line_start": 106,
+              "line_end": 107,
+              "quote": "맥스웰: 솔직히 그걸 모르겠어.\n맥스웰: 어떻게 해야 할지 모르겠다."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": "reinterprets",
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "main_35_14",
+          "line_start": 78,
+          "line_end": 80,
+          "quote": "맥스웰: 근데 나는 좀 골치 아파.\n맥스웰: 저 둘은 특별하고, 난 흔하디 흔한 평범한 니케니까. 이리저리 휘둘리는.\n맥스웰: 그래서 생각이 많네."
+        },
+        {
+          "scene_id": "main_35_14",
+          "line_start": 95,
+          "line_end": 100,
+          "quote": "맥스웰: 나는 미실리스 인더스트리의 니케야.\n맥스웰: 슈엔의 총애를 받는 메티스의 니케고.\n맥스웰: 밉든 싫든, 오너의 뜻에 따라야 하지 않겠어?\n맥스웰: 언제나 내가 하던 대로, 열심히. 최선을 다해서 해야지.\n맥스웰: 그렇게 해서 슈엔을 도와줘야지.\n맥스웰: 에휴. 그게 부하된 도리 아니겠어?"
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 슈엔이 무슨 짓을 하든 돕겠다는 뜻은 아니지 않느냐는 지휘관의 물음에 맥스웰은 솔직히 그것을 모르겠고 어떻게 해야 할지 모르겠다고 속내를 털어놓는다 / 선후·근거: main_35_14 L78-L80에서 이미 생각이 많다고 밝힌 맥스웰이 L95-L100에서 부하의 도리로 최선을 다해 슈엔을 돕겠다고 말한 직후(D1__021__039), L101-L107에서 실제로는 어떻게 해야 할지 갈피를 못 잡고 있음이 드러나 앞 진술이 다시 읽히므로 script의 reinterprets로 잇는다"
+    },
+    {
+      "link_id": "D1__021__034",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [
+        {
+          "scene_id": "project_matis_08",
+          "line_start": 164,
+          "line_end": 165,
+          "quote": "엔메: 작은 것이라고 다를 것 같아?\n맥스웰: 슈엔은 달라. 그 앤 정말로···!"
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "DR1__006__046",
+      "task": "rewrite",
+      "rationale_new": "상태: 잉그리드가 콜링 시그널을 사용해 랩쳐를 끌어들인 슈엔에게 이 일이 얼마나 심각한 일인지 모르느냐며 진지하게 대답하라고 강하게 질책한다 / 선후·근거: 연표 420의 main_18_14 L10-L15에서 슈엔의 콜링 시그널 사용을 두고 잉그리드가 슈엔을 추궁하는 사슬의 시작 기록이다",
+      "fix_doubtful": false,
+      "doubt_line_refs": []
+    },
+    {
+      "link_id": "D1__022__038",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__022__039",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "DR1__005__026",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "INFERRED",
+      "issues": [
+        {
+          "field": "subject",
+          "code": "WRONG_SUBJECT",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_12_11",
+              "line_start": 7,
+              "line_end": 7,
+              "quote": "마나: 헬레틱의 파편은 이하 마테리얼 H로 칭하겠습니다."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": "entity:char_마나",
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "main_24_16",
+          "line_start": 66,
+          "line_end": 67,
+          "quote": "에닉: 그리고 M.M.R.의 아틀라스 케이지에 보관되어 있던 마테리얼 H는.\n에닉: 헬레틱 인디빌리아의 파편입니다."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 마나가 아틀라스 케이스에 보관된 헬레틱의 파편을 이하 마테리얼 H로 칭하겠다고 명명하고 잉그리드도 그 호칭을 받아 쓴다 / 선후·근거: main_12_11 L5-L9, L17-L18의 명명 대상인 마테리얼 H는 main_24_16 L66-L67, L70에서 에닉이 인디빌리아의 파편이자 부활 대상이라 밝히고 main_24_18 L57-L59에서 인디빌리아가 등장하므로, 여러 장면을 결합해 마나가 인디빌리아의 파편에 호칭을 붙인 기록으로 둔다"
+    }
+  ]
+}
