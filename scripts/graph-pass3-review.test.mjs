@@ -60,9 +60,11 @@ test('새 rationale 기계 검사: 형식·장면·줄 범위·기록 ID', () =>
 });
 
 test('블라인드 카드에는 rationale·확신도·기록 ID가 없다', () => {
-  const c = claimOf('D', orig(), []);
+  const c = claimOf('D', orig(), [orig()], [orig()]);
   const text = JSON.stringify(c);
   assert.ok(!text.includes('rationale') && !text.includes('유력한 해석') && !text.includes('D1__001__001'));
+  assert.equal(c.same_pair_states.length, 1);
+  assert.deepEqual(c.same_pair_states[0].cited, [{ scene_id: 'main_01_02', line_start: 1, line_end: 1 }]);
   assert.deepEqual(c.cited, [{ scene_id: 'main_01_02', line_start: 1, line_end: 1 }]);
 });
 

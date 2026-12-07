@@ -39,11 +39,12 @@ const cmpStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 export const GROUP_SCHEMA_VERSION = 'pass3-group-0.1.0';
 export const REVIEW_BUNDLE_SCHEMA_VERSION = 'pass3-review-bundle-0.1.0';
 export const REVIEW_SHARD_SCHEMA_VERSION = 'pass3-review-shard-0.1.0';
-export const AUDIT_BUNDLE_SCHEMA_VERSION = 'pass3-audit-bundle-0.1.0';
+export const AUDIT_BUNDLE_SCHEMA_VERSION = 'pass3-audit-bundle-0.2.0';
 export const AUDIT_SHARD_SCHEMA_VERSION = 'pass3-audit-shard-0.1.0';
 export const REVIEW_MAX_WEIGHT = 16; // 재판정 1, rationale 재작성 0.5
 export const AUDIT_MAX_CARDS = 20;
 export const AUDIT_RADIUS = 6;
+export const AUDIT_MAX_SIBLINGS = 8;
 export const REVIEW_RADIUS = 5;
 // 표본 비율(설계 2.4절). 확정은 전환 3종·비정사·established·가능성이면 8%, 나머지 3%
 export const AUDIT_RATES = { rejudge: 1, doubtful: 1, fix_A: 0.25, retract: 0.25, confirmed_high: 0.08, confirmed_low: 0.03 };
@@ -631,7 +632,19 @@ const rangeOf = (e) => ({ scene_id: e.scene_id, line_start: e.line_start, line_e
 const refView = (x) => ({ key: refKey(x), name: x.name ?? x.item_id ?? null });
 
 /** 블라인드 카드의 주장 명제. rationale·확신도·기록 ID·묶음 번호는 넣지 않는다 */
-export const claimOf = (kind, rec, prevRecs = []) => {
+const stateView = (p) => ({
+  subject: refView(p.subject[0]),
+  target: refView(p.target[0]),
+  relation_type: p.relation_type,
+  epistemic_status: p.epistemic_status,
+  context_scope: p.context_scope,
+  temporal_anchor: p.temporal_anchor,
+  cited: (p.supporting_evidence ?? []).map(rangeOf),
+});
+
+/** 블라인드 카드의 주장 명제. rationale·확신도·기록 ID·묶음 번호는 넣지 않는다.
+ *  D의 same_pair_states: 같은 쌍의 다른 기록 중 관계 종류·맥락이 같고 철회되지 않은 것(같은 상태 되풀이 판단용) */
+export const claimOf = (kind, rec, prevRecs = [], siblingRecs = []) => {
   if (kind === 'D') {
     return {
       subject: refView(rec.subject[0]),
@@ -645,15 +658,8 @@ export const claimOf = (kind, rec, prevRecs = []) => {
       anchor: rec.anchor ? { kind: rec.anchor.kind, scene_id: rec.anchor.scene_id ?? null, evidence: (rec.anchor.evidence ?? []).map(rangeOf) } : null,
       progression: rec.progression,
       order_basis: rec.order_basis,
-      previous_states: prevRecs.map((p) => ({
-        subject: refView(p.subject[0]),
-        target: refView(p.target[0]),
-        relation_type: p.relation_type,
-        epistemic_status: p.epistemic_status,
-        context_scope: p.context_scope,
-        temporal_anchor: p.temporal_anchor,
-        cited: (p.supporting_evidence ?? []).map(rangeOf),
-      })),
+      previous_states: prevRecs.map(stateView),
+      same_pair_states: siblingRecs.map((p) => ({ ...stateView(p), bidirectional: p.bidirectional, progression: p.progression })),
       cited: (rec.supporting_evidence ?? []).map(rangeOf),
       contradicting: (rec.contradicting_evidence ?? []).map(rangeOf),
     };
@@ -704,12 +710,30 @@ const buildAudit = async (run, g, { expandFixes = false, rates = AUDIT_RATES } =
     const rr = recById.get(pid);
     return ctx.origByKind[rr?.kind ?? 'D'].get(pid);
   }).filter(Boolean);
+  // 같은 쌍의 다른 기록(최종 상태): 관계 종류·맥락이 같고 철회되지 않았으며 앞 상태가 아닌 것, 연표로 가까운 순 최대 AUDIT_MAX_SIBLINGS
+  const tl = new Map();
+  for (const bid of grp.bundles) for (const [sid, n] of Object.entries(sourceBundle(run, bid).timeline ?? {})) tl.set(sid, n);
+  const whenOf = (rec) => Math.min(...(rec.supporting_evidence ?? []).map((e) => tl.get(e.scene_id) ?? Infinity), Infinity);
+  const siblingsOf = (id, rec) => {
+    const pk = recById.get(id).pair_key;
+    const prev = new Set(rec.prev_link_ids ?? []);
+    const t = whenOf(rec);
+    const dist = (x) => { const w = whenOf(x); return Number.isFinite(w) && Number.isFinite(t) ? Math.abs(w - t) : Infinity; };
+    return grp.records
+      .filter((x) => x.link_id !== id && !prev.has(x.link_id) && x.pair_key === pk && states.has(x.link_id) && states.get(x.link_id).verdict !== 'RETRACT')
+      .map((x) => ({ id: x.link_id, rec: states.get(x.link_id).record }))
+      .filter((x) => x.rec.relation_type === rec.relation_type && x.rec.context_scope === rec.context_scope)
+      .sort((x, y) => dist(x.rec) - dist(y.rec) || cmpStr(x.id, y.id))
+      .slice(0, AUDIT_MAX_SIBLINGS)
+      .sort((x, y) => whenOf(x.rec) - whenOf(y.rec) || cmpStr(x.id, y.id))
+      .map((x) => x.rec);
+  };
   const startN = key.entries.length;
   const startB = new Set(key.entries.map((e) => e.audit_bundle)).size;
   const cards = chosen.map((id, i) => {
     const st = states.get(id);
     const r = recById.get(id);
-    return { audit_id: `A${g}_${pad(startN + i + 1, 4)}`, link_id: id, kind: r.kind, st, card: { audit_id: `A${g}_${pad(startN + i + 1, 4)}`, kind: r.kind, claim: claimOf(r.kind, st.record, r.kind === 'D' ? prevOf(st.record) : []) } };
+    return { audit_id: `A${g}_${pad(startN + i + 1, 4)}`, link_id: id, kind: r.kind, st, card: { audit_id: `A${g}_${pad(startN + i + 1, 4)}`, kind: r.kind, claim: claimOf(r.kind, st.record, r.kind === 'D' ? prevOf(st.record) : [], r.kind === 'D' ? siblingsOf(id, st.record) : []) } };
   });
   fs.mkdirSync(G.auditBundles, { recursive: true });
   const newBundles = [];
@@ -721,7 +745,7 @@ const buildAudit = async (run, g, { expandFixes = false, rates = AUDIT_RATES } =
     const timeline = {};
     for (const c of part) {
       const cl = c.card.claim;
-      for (const e of [...(cl.cited ?? []), ...(cl.contradicting ?? []), ...(cl.anchor?.evidence ?? []), ...(cl.previous_states ?? []).flatMap((p) => p.cited)]) ranges.push([e.scene_id, e.line_start, e.line_end]);
+      for (const e of [...(cl.cited ?? []), ...(cl.contradicting ?? []), ...(cl.anchor?.evidence ?? []), ...(cl.previous_states ?? []).flatMap((p) => p.cited), ...(cl.same_pair_states ?? []).flatMap((p) => p.cited)]) ranges.push([e.scene_id, e.line_start, e.line_end]);
       const r = recById.get(c.link_id);
       const sb = sourceBundle(run, r.bundle_id);
       for (const a of sb.allowed_refs) if (!allowed.has(a.key)) allowed.set(a.key, a.name);
