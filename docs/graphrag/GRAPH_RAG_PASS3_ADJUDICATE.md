@@ -7,7 +7,7 @@
 Pass 3에서 기록 하나는 이렇게 판정됐다.
 
 1. GPT가 서로 모르게 두 번 판정했다(GPT 1·GPT 2).
-2. 두 판정이 갈렸거나 같은 구조 수정을 냈으면 재판정자가 다시 판정했다(회차군 1·2는 Gemini Carbon, 회차군 3부터 Opus. 입력 `opinions[].by`와 `current.decided_by`에 이름이 있다). 두 판정이 같은 낮추는 수정을 냈으면 그 수정을 기계로 반영했다.
+2. 두 판정이 갈렸거나 같은 구조 수정을 냈으면 재판정자가 다시 판정했다(회차군 1·2는 입력 `opinions[].by`와 `current.decided_by`에 모델 이름 `Carbon`이 있다. 회차군 3부터는 모델 이름을 적지 않고 `재판정자`로만 적는다). 두 판정이 같은 낮추는 수정을 냈으면 그 수정을 기계로 반영했다.
 3. Gemini Neon이 블라인드로 감사했다. Neon은 기록의 칸 값과 원문만 보고 스스로 판정했다.
 
 이 묶음에는 3의 감사 결과가 지금 상태와 갈린 기록만 들어 있다. 기록마다 원문으로 **최종 판정**을 내린다. 이 판정이 마지막이다. 뒤에 다른 감사가 없다.
@@ -25,8 +25,8 @@ Pass 3에서 기록 하나는 이렇게 판정됐다.
 ## 3. 의견을 읽을 때 알아 둘 것
 
 - **GPT 1·2**는 같은 모델이다. 둘이 같은 판정을 냈어도 독립된 두 사람의 합의만큼 무겁지 않다. 같은 쪽으로 같이 틀릴 수 있다.
-- **재판정자**(Carbon 또는 Opus)는 두 GPT 판정을 보고 다시 판정했다. GPT 둘이 같이 낸 지적을 재판정자가 버린 기록은 특히 원문으로 확인한다.
-- 재판정자가 `Opus`면 너와 같은 모델의 다른 세션이다. 같은 모델이라고 그 판정에 더 무게를 두지 않는다. Neon이 반대한 까닭을 원문에서 먼저 확인한다.
+- **재판정자**는 두 GPT 판정을 보고 다시 판정했다. GPT 둘이 같이 낸 지적을 재판정자가 버린 기록은 특히 원문으로 확인한다.
+- 재판정자가 어떤 모델인지는 따지지 않는다. 재판정자의 판정에 더 무게를 두지 않는다. Neon이 반대한 까닭을 원문에서 먼저 확인한다.
 - **Neon**은 블라인드로 판정했다.
   - Neon이 본 것은 `saw`(rationale·확신도·기록 ID를 뺀 칸 값), 앞 기록들의 상태, 근거 줄 주변 원문뿐이다. 같은 쌍의 다른 기록(`context_records`)은 보지 못했다. 그래서 같은 상태 되풀이(`SAME_STATE_SPLIT`)나 사슬 판단은 놓칠 수 있다.
   - Neon의 `independent_confidence`는 Neon이 스스로 본 확신도다. 기록의 확신도와 한 단계 차이는 문제가 아니다.
@@ -40,7 +40,7 @@ Pass 3에서 기록 하나는 이렇게 판정됐다.
   - `link_id`, `task`(늘 `adjudicate`), `disagreement`(갈린 모양. `neon_fix`·`neon_retract`·`neon_holds`·`neon_undecided`·`confidence_gap`)
   - `record`: Pass 2 원 기록(규칙 2.1절과 같은 모양)
   - `current`: `verdict`, `decided_by`, `record`(지금 판정을 반영한 기록. rationale은 빠져 있다)
-  - `opinions[]`: `by`가 `GPT 1`·`GPT 2`·재판정자(`Carbon` 또는 `Opus`)·`Neon`인 의견. GPT·재판정자 판정 칸은 규칙 4.1절과 같다. 재판정자가 rationale만 다시 쓴 기록은 `rationale_new`·`fix_doubtful`만 있다.
+  - `opinions[]`: `by`가 `GPT 1`·`GPT 2`·재판정자(회차군 1·2는 `Carbon`, 3부터 `재판정자`)·`Neon`인 의견. GPT·재판정자 판정 칸은 규칙 4.1절과 같다. 재판정자가 rationale만 다시 쓴 기록은 `rationale_new`·`fix_doubtful`만 있다.
 - `context_records[]`: 같은 쌍의 다른 기록 중 사슬로 가깝거나 근거 장면이 겹치는 기록, 그리고 맡은 기록마다 관계 종류·맥락이 같은 기록(연표로 가까운 순 최대 8개). `pass3`는 지금 정해진 처리(`CONFIRMED`·`NEEDS_FIX`·`RETRACT`·`UNDECIDED`)다. 판정하지 않는다. 사슬·같은 상태 분할을 판단할 때만 본다.
 - `retracted_outside`: 철회가 정해진 같은 쌍 기록. 맡은 기록의 `prev_link_ids`가 이 기록을 가리키면 규칙 4.2절 사슬 정리(`PREV_LINK_RETRACTED`)를 한다.
 - `allowed_refs`, `timeline`: 규칙 2.1절과 같다.

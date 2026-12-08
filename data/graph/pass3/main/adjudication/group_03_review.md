@@ -1,12 +1,12 @@
 # Pass 3 회차군 3 감사 비교 (2026-12-08)
 
-- 감사 카드 478장, 갈림 97건
+- 감사 카드 1152장, 갈림 261건
 - confirmed_low: 65장 중 갈림 8
 - confirmed_high: 168장 중 갈림 23
-- fix_A: 196장 중 갈림 46
-- retract: 49장 중 갈림 20
-- 같은 수정(A)·같은 철회 표본 불일치율 26.9% (층마다 문턱 20%) → **fix_A·retract 나머지 전부 감사로 확대**(audit-input --expand-fixes=fix_A,retract)
-- 확신도: 같음 300, 한 단계 차이 82(최종 값 유지), 두 단계 1 | evidence_tier 다름 97
+- fix_A: 721장 중 갈림 156
+- retract: 198장 중 갈림 74
+- 같은 수정(A)·같은 철회 표본 불일치율 25.0% (층마다 문턱 20%)
+- 확신도: 같음 655, 한 단계 차이 195(최종 값 유지), 두 단계 1 | evidence_tier 다름 262
 
 | 카드 | 기록 | 층 | 갈림 | 최종 | Neon | GPT 1 / 2 | 재판정 |
 |---|---|---|---|---|---|---|---|
@@ -107,6 +107,170 @@
 | A3_0465 | D1__154__071 | confirmed_high | neon_fix | CONFIRMED(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) progression:FALSE_CHANGE | CONFIRMED / CONFIRMED | - |
 | A3_0469 | C1__194__007 | confirmed_high | neon_fix | CONFIRMED(가능성, gpt) | NEEDS_FIX(유력한 해석) supporting_evidence:EVIDENCE_NOT_SUPPORT | CONFIRMED / CONFIRMED | - |
 | A3_0478 | D1__090__003 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT rationale:QUOTE_CONTEXT_DISTORTED / RETRACT record_whole:EVIDENCE_NOT_SUPPORT rationale:QUOTE_CONTEXT_DISTORTED | - |
+| A3_0486 | C1__026__014 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_0488 | D1__082__042 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT bidirectional:BIDIRECTIONAL_WRONG | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0494 | D1__181__023 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:WRONG_RELATION_TYPE / RETRACT record_whole:WRONG_RELATION_TYPE | - |
+| A3_0496 | DR1__011__037 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(가능성) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:EVIDENCE_NOT_SUPPORT | - |
+| A3_0497 | DR1__021__038 | fix_A | neon_fix | NEEDS_FIX(가능성, gpt) | NEEDS_FIX(유력한 해석) supporting_evidence:EVIDENCE_NOT_SUPPORT | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_0498 | D1__188__023 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:EVIDENCE_NOT_SUPPORT | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0502 | B1__event_stories__persona_on_frontline__003 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) subject:WRONG_SUBJECT | NEEDS_FIX reveals_identity:FALSE_IDENTITY_REVEAL / NEEDS_FIX reveals_identity:FALSE_IDENTITY_REVEAL | - |
+| A3_0505 | D1__083__017 | fix_A | neon_fix | NEEDS_FIX(가능성, gpt) | NEEDS_FIX(가능성) supporting_evidence:EVIDENCE_NOT_SUPPORT | NEEDS_FIX rationale:RATIONALE_OVERREACH confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX rationale:RATIONALE_OVERREACH confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_0507 | D1__205__035 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG / NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG | - |
+| A3_0508 | D1__150__013 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:QUOTE_CONTEXT_DISTORTED | NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG / NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG | - |
+| A3_0511 | DR1__011__018 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0513 | D1__007__019 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) relation_type:WRONG_RELATION_TYPE | RETRACT record_whole:WRONG_RELATION_TYPE / RETRACT record_whole:WRONG_RELATION_TYPE | - |
+| A3_0517 | DR1__023__074 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) bidirectional:BIDIRECTIONAL_WRONG | NEEDS_FIX context_scope:WRONG_CONTEXT_SCOPE rationale:RATIONALE_OVERREACH / NEEDS_FIX context_scope:WRONG_CONTEXT_SCOPE rationale:RATIONALE_OVERREACH | - |
+| A3_0518 | C1__271__038 | retract | neon_holds | RETRACT(가능성, gpt) | CONFIRMED(가능성) | RETRACT record_whole:NOT_A_REVEAL rationale:QUOTE_CONTEXT_DISTORTED / RETRACT record_whole:NOT_A_REVEAL | - |
+| A3_0527 | C1__239__008 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_0528 | D1__068__035 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:EVIDENCE_NOT_SUPPORT | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0532 | DR1__008__047 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:SAME_STATE_SPLIT / RETRACT record_whole:SAME_STATE_SPLIT | - |
+| A3_0534 | C1__254__007 | retract | neon_holds | RETRACT(가능성, gpt) | CONFIRMED(가능성) | RETRACT record_whole:NOT_A_REVEAL rationale:RATIONALE_OVERREACH / RETRACT record_whole:NOT_A_REVEAL rationale:RATIONALE_OVERREACH | - |
+| A3_0539 | D1__076__014 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT | NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_0541 | C1__138__026 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX rationale:QUOTE_CONTEXT_DISTORTED rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_0543 | DR1__023__011 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) relation_type:WRONG_RELATION_TYPE | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:EVIDENCE_NOT_SUPPORT | - |
+| A3_0546 | D1__080__022 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:SAME_STATE_SPLIT / RETRACT record_whole:SAME_STATE_SPLIT | - |
+| A3_0547 | D1__192__001 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(가능성) | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT / RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT | - |
+| A3_0549 | C1__265__030 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:CLUE_TO_CLUE_ONLY | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH rationale:RATIONALE_OVERREACH | - |
+| A3_0551 | D1__040__081 | fix_A | neon_fix | NEEDS_FIX(가능성, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:EVIDENCE_NOT_SUPPORT | NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH rationale:RATIONALE_OVERREACH | - |
+| A3_0553 | D1__100__016 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX supporting_evidence:SAME_STATE_SPLIT / NEEDS_FIX supporting_evidence:SAME_STATE_SPLIT | - |
+| A3_0555 | D1__152__035 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX supporting_evidence:SAME_STATE_SPLIT / NEEDS_FIX supporting_evidence:SAME_STATE_SPLIT | - |
+| A3_0557 | D1__063__023 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) anchor:ANCHOR_INVALID | NEEDS_FIX anchor:ANCHOR_INVALID rationale:RATIONALE_OVERREACH / NEEDS_FIX anchor:ANCHOR_INVALID rationale:RATIONALE_OVERREACH | - |
+| A3_0559 | D1__094__021 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(가능성) supporting_evidence:EVIDENCE_NOT_SUPPORT bidirectional:BIDIRECTIONAL_WRONG subject:DIRECTION_REVERSED order_basis:ORDER_BASIS_UNSUPPORTED | NEEDS_FIX context_scope:WRONG_CONTEXT_SCOPE / NEEDS_FIX context_scope:WRONG_CONTEXT_SCOPE | - |
+| A3_0565 | D1__162__060 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) bidirectional:BIDIRECTIONAL_WRONG | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT / RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT progression:FALSE_CHANGE | - |
+| A3_0569 | D1__069__056 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:ANCHOR_INVALID | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT anchor:ANCHOR_INVALID / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT anchor:ANCHOR_INVALID | - |
+| A3_0577 | DR1__011__026 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:ANCHOR_INVALID anchor:ANCHOR_INVALID | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0579 | DR1__021__016 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:EVIDENCE_NOT_SUPPORT | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0583 | DR1__012__042 | fix_A | neon_fix | NEEDS_FIX(가능성, gpt) | NEEDS_FIX(유력한 해석) subject:WRONG_SUBJECT claimants:WRONG_CLAIMANT | NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_0586 | DR1__001__072 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) relation_type:WRONG_RELATION_TYPE | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:EVIDENCE_NOT_SUPPORT | - |
+| A3_0587 | C1__263__012 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_0598 | D1__030__046 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) order_basis:ORDER_BASIS_UNSUPPORTED | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_0605 | D1__169__027 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(가능성) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:EVIDENCE_NOT_SUPPORT | - |
+| A3_0608 | D1__154__064 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) progression:FALSE_CHANGE prev_link_ids:FALSE_CHANGE order_basis:ORDER_BASIS_UNSUPPORTED anchor:ANCHOR_INVALID | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT progression:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT | - |
+| A3_0610 | DR1__005__009 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:WRONG_RELATION_TYPE | - |
+| A3_0612 | B1__event_lost_relics__white_memory__part_002__015 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:FALSE_IDENTITY_REVEAL | NEEDS_FIX rationale:QUOTE_CONTEXT_DISTORTED / NEEDS_FIX rationale:QUOTE_CONTEXT_DISTORTED | - |
+| A3_0615 | D1__054__050 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0618 | D1__020__001 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(가능성) relation_type:WRONG_RELATION_TYPE | RETRACT record_whole:WRONG_RELATION_TYPE / RETRACT record_whole:WRONG_RELATION_TYPE | - |
+| A3_0620 | C1__093__012 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_0631 | D1__159__056 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) progression:FALSE_CHANGE | NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG / NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG | - |
+| A3_0636 | D1__100__017 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX supporting_evidence:SAME_STATE_SPLIT / NEEDS_FIX supporting_evidence:SAME_STATE_SPLIT | - |
+| A3_0639 | DR1__020__021 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:EVIDENCE_NOT_SUPPORT | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0646 | D1__148__073 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:EVIDENCE_NOT_SUPPORT anchor:ANCHOR_INVALID | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0648 | D1__158__049 | fix_A | neon_fix | NEEDS_FIX(가능성, gpt) | NEEDS_FIX(가능성) bidirectional:BIDIRECTIONAL_WRONG | NEEDS_FIX rationale:RATIONALE_OVERREACH confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX rationale:RATIONALE_OVERREACH confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_0649 | D1__145__069 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:EVIDENCE_NOT_SUPPORT anchor:ANCHOR_INVALID | NEEDS_FIX anchor:ANCHOR_INVALID / NEEDS_FIX anchor:ANCHOR_INVALID | - |
+| A3_0651 | DR1__020__041 | retract | neon_holds | RETRACT(가능성, gpt) | CONFIRMED(가능성) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:EVIDENCE_NOT_SUPPORT | - |
+| A3_0656 | D1__074__032 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT target:WRONG_TARGET / RETRACT record_whole:WRONG_TARGET | - |
+| A3_0658 | D1__079__018 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(가능성) | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT / RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT | - |
+| A3_0660 | D1__154__041 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:QUOTE_CONTEXT_DISTORTED | NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG / NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG | - |
+| A3_0664 | DR1__012__039 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT | NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_0675 | C1__243__012 | retract | neon_holds | RETRACT(가능성, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:NOT_A_REVEAL / RETRACT record_whole:NOT_A_REVEAL | - |
+| A3_0678 | D1__083__015 | fix_A | neon_fix | NEEDS_FIX(가능성, gpt) | NEEDS_FIX(가능성) bidirectional:BIDIRECTIONAL_WRONG | NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_0679 | D1__095__063 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) subject:DIRECTION_REVERSED target:DIRECTION_REVERSED claimants:WRONG_CLAIMANT | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT / RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT | - |
+| A3_0681 | D1__198__007 | retract | neon_holds | RETRACT(가능성, gpt) | CONFIRMED(가능성) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:EVIDENCE_NOT_SUPPORT | - |
+| A3_0692 | D1__074__005 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:SAME_STATE_SPLIT / RETRACT record_whole:SAME_STATE_SPLIT | - |
+| A3_0695 | D1__074__039 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) relation_type:WRONG_RELATION_TYPE | RETRACT record_whole:WRONG_RELATION_TYPE / RETRACT record_whole:WRONG_RELATION_TYPE | - |
+| A3_0697 | D1__050__029 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) bidirectional:BIDIRECTIONAL_WRONG | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:EVIDENCE_NOT_SUPPORT | - |
+| A3_0699 | D1__081__006 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:ANCHOR_INVALID | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT anchor:ANCHOR_INVALID / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT anchor:ANCHOR_INVALID | - |
+| A3_0704 | D1__119__031 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:SAME_STATE_SPLIT / RETRACT record_whole:SAME_STATE_SPLIT | - |
+| A3_0709 | D1__073__043 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) relation_type:WRONG_RELATION_TYPE | NEEDS_FIX anchor:ANCHOR_INVALID / NEEDS_FIX anchor:ANCHOR_INVALID | - |
+| A3_0710 | DR1__020__026 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:QUOTE_CONTEXT_DISTORTED | NEEDS_FIX rationale:QUOTE_CONTEXT_DISTORTED / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_0711 | D1__085__004 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT | NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG rationale:RATIONALE_OVERREACH / NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG rationale:RATIONALE_OVERREACH | - |
+| A3_0713 | D1__036__007 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:EVIDENCE_NOT_SUPPORT | - |
+| A3_0717 | DI2__008__056 | fix_A | neon_fix | NEEDS_FIX(가능성, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:ANCHOR_INVALID | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_0719 | D1__094__037 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) supporting_evidence:EVIDENCE_NOT_SUPPORT order_basis:ORDER_BASIS_UNSUPPORTED | NEEDS_FIX context_scope:WRONG_CONTEXT_SCOPE / NEEDS_FIX context_scope:WRONG_CONTEXT_SCOPE | - |
+| A3_0722 | DR1__022__005 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:SAME_STATE_SPLIT rationale:RATIONALE_OVERREACH / RETRACT record_whole:SAME_STATE_SPLIT rationale:RATIONALE_OVERREACH | - |
+| A3_0723 | D1__178__026 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT | NEEDS_FIX temporal_anchor:EVIDENCE_NOT_SUPPORT / NEEDS_FIX temporal_anchor:EVIDENCE_NOT_SUPPORT | - |
+| A3_0728 | D1__063__038 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) bidirectional:BIDIRECTIONAL_WRONG | NEEDS_FIX anchor:ANCHOR_INVALID / NEEDS_FIX anchor:ANCHOR_INVALID | - |
+| A3_0737 | D1__048__039 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:EVIDENCE_NOT_SUPPORT | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0743 | D1__034__018 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) subject:WRONG_SUBJECT | RETRACT record_whole:WRONG_SUBJECT / RETRACT record_whole:WRONG_SUBJECT | - |
+| A3_0750 | C1__220__002 | retract | neon_holds | RETRACT(가능성, gpt) | CONFIRMED(가능성) | RETRACT record_whole:NOT_A_REVEAL / RETRACT record_whole:NOT_A_REVEAL rationale:RATIONALE_OVERREACH | - |
+| A3_0752 | DR1__013__032 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX context_scope:WRONG_CONTEXT_SCOPE / NEEDS_FIX context_scope:WRONG_CONTEXT_SCOPE bidirectional:BIDIRECTIONAL_WRONG | - |
+| A3_0753 | D1__163__025 | fix_A | neon_undecided | NEEDS_FIX(가능성, gpt) | UNDECIDED subject:EVIDENCE_NOT_SUPPORT | NEEDS_FIX anchor:ANCHOR_INVALID / NEEDS_FIX anchor:ANCHOR_INVALID | - |
+| A3_0754 | D1__094__064 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX context_scope:WRONG_CONTEXT_SCOPE / NEEDS_FIX context_scope:WRONG_CONTEXT_SCOPE | - |
+| A3_0763 | D1__141__047 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:EVIDENCE_NOT_SUPPORT | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0769 | D1__008__058 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:SAME_STATE_SPLIT epistemic_status:CLAIM_AS_ESTABLISHED | NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_0770 | D1__201__067 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) prev_link_ids:ROLEPLAY_LINKED_TO_CANON | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT / RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT progression:FALSE_CHANGE | - |
+| A3_0772 | D1__176__015 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:EVIDENCE_NOT_SUPPORT | - |
+| A3_0774 | D1__157__008 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:EVIDENCE_NOT_SUPPORT | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0779 | D1__071__010 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG / NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG | - |
+| A3_0781 | D1__205__016 | fix_A | neon_fix | NEEDS_FIX(가능성, gpt) | NEEDS_FIX(유력한 해석) claimants:WRONG_CLAIMANT | NEEDS_FIX claimants:WRONG_CLAIMANT / NEEDS_FIX claimants:WRONG_CLAIMANT | - |
+| A3_0790 | D1__015__032 | fix_A | neon_fix | NEEDS_FIX(가능성, gpt) | NEEDS_FIX(유력한 해석) relation_type:WRONG_RELATION_TYPE | NEEDS_FIX rationale:RATIONALE_OVERREACH confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX rationale:RATIONALE_OVERREACH confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_0792 | D1__118__055 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) supporting_evidence:QUOTE_CONTEXT_DISTORTED anchor:ANCHOR_INVALID | NEEDS_FIX anchor:ANCHOR_INVALID / NEEDS_FIX anchor:ANCHOR_INVALID | - |
+| A3_0803 | C1__050__028 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_0804 | C1__150__009 | retract | neon_holds | RETRACT(가능성, gpt) | CONFIRMED(가능성) | RETRACT record_whole:CLUE_TO_CLUE_ONLY / RETRACT record_whole:NOT_A_REVEAL rationale:RATIONALE_OVERREACH | - |
+| A3_0805 | DI2__008__024 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:ANCHOR_INVALID | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0809 | D1__054__043 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) prev_link_ids:ROLEPLAY_LINKED_TO_CANON progression:ROLEPLAY_LINKED_TO_CANON | NEEDS_FIX context_scope:WRONG_CONTEXT_SCOPE rationale:QUOTE_CONTEXT_DISTORTED / NEEDS_FIX context_scope:WRONG_CONTEXT_SCOPE rationale:QUOTE_CONTEXT_DISTORTED | - |
+| A3_0810 | D1__147__047 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) bidirectional:BIDIRECTIONAL_WRONG | NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG / NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG | - |
+| A3_0814 | D1__163__069 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) context_scope:WRONG_CONTEXT_SCOPE | RETRACT record_whole:SAME_STATE_SPLIT / RETRACT record_whole:SAME_STATE_SPLIT | - |
+| A3_0826 | C1__033__014 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_0827 | DR1__021__015 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:EVIDENCE_NOT_SUPPORT | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0831 | D1__080__006 | fix_A | neon_retract | NEEDS_FIX(판단 보류, gpt) | RETRACT record_whole:QUOTE_CONTEXT_DISTORTED | NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_0834 | D1__082__035 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT bidirectional:BIDIRECTIONAL_WRONG | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0835 | D1__040__003 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) bidirectional:BIDIRECTIONAL_WRONG | NEEDS_FIX anchor:ANCHOR_INVALID rationale:RATIONALE_OVERREACH / NEEDS_FIX anchor:ANCHOR_INVALID rationale:RATIONALE_OVERREACH | - |
+| A3_0837 | D1__171__046 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT rationale:RATIONALE_OVERREACH / RETRACT record_whole:EVIDENCE_NOT_SUPPORT rationale:RATIONALE_OVERREACH | - |
+| A3_0838 | D1__022__018 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:QUOTE_CONTEXT_DISTORTED | NEEDS_FIX anchor:ANCHOR_INVALID / NEEDS_FIX anchor:ANCHOR_INVALID | - |
+| A3_0840 | C1__234__009 | retract | neon_holds | RETRACT(가능성, gpt) | CONFIRMED(가능성) | RETRACT record_whole:NOT_A_REVEAL rationale:QUOTE_CONTEXT_DISTORTED / RETRACT record_whole:NOT_A_REVEAL rationale:QUOTE_CONTEXT_DISTORTED | - |
+| A3_0847 | D1__157__010 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:ANCHOR_INVALID | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0850 | D1__148__072 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:ANCHOR_INVALID | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0861 | DI2__009__043 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT | NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_0864 | D1__040__039 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:EVIDENCE_NOT_SUPPORT | - |
+| A3_0868 | D1__169__016 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) target:WRONG_TARGET | RETRACT record_whole:WRONG_TARGET / RETRACT target:WRONG_TARGET | - |
+| A3_0878 | D1__053__005 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT | NEEDS_FIX rationale:RATIONALE_OVERREACH confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH rationale:RATIONALE_OVERREACH | - |
+| A3_0888 | D1__201__037 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(가능성) bidirectional:BIDIRECTIONAL_WRONG | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:EVIDENCE_NOT_SUPPORT | - |
+| A3_0889 | D1__112__022 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG / NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG | - |
+| A3_0890 | C1__066__037 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_0891 | D1__080__050 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT | NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_0895 | D1__076__023 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) relation_type:WRONG_RELATION_TYPE | NEEDS_FIX supporting_evidence:SAME_STATE_SPLIT / NEEDS_FIX supporting_evidence:SAME_STATE_SPLIT | - |
+| A3_0900 | D1__178__016 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) target:WRONG_TARGET | RETRACT record_whole:WRONG_TARGET epistemic_status:CLAIM_AS_ESTABLISHED / RETRACT record_whole:WRONG_TARGET | - |
+| A3_0902 | D1__156__034 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) progression:FALSE_CHANGE | NEEDS_FIX supporting_evidence:EVIDENCE_NOT_SUPPORT supporting_evidence:SAME_STATE_SPLIT / NEEDS_FIX supporting_evidence:EVIDENCE_NOT_SUPPORT supporting_evidence:SAME_STATE_SPLIT | - |
+| A3_0904 | D1__157__009 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(가능성) temporal_anchor:EVIDENCE_NOT_SUPPORT | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0914 | C1__047__029 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:CLUE_TO_CLUE_ONLY | NEEDS_FIX rationale:PRIOR_KNOWLEDGE_AS_EVIDENCE / NEEDS_FIX rationale:PRIOR_KNOWLEDGE_AS_EVIDENCE | - |
+| A3_0922 | DR1__015__007 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) prev_link_ids:ROLEPLAY_LINKED_TO_CANON progression:ROLEPLAY_LINKED_TO_CANON order_basis:ORDER_BASIS_UNSUPPORTED | NEEDS_FIX context_scope:WRONG_CONTEXT_SCOPE / NEEDS_FIX context_scope:WRONG_CONTEXT_SCOPE | - |
+| A3_0929 | DR1__008__006 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG supporting_evidence:EVIDENCE_NOT_SUPPORT rationale:QUOTE_CONTEXT_DISTORTED / NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG supporting_evidence:WRONG_CONTEXT_SCOPE | - |
+| A3_0933 | D1__148__009 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(가능성) | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT progression:FALSE_CHANGE / RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT progression:FALSE_CHANGE | - |
+| A3_0936 | C1__135__003 | retract | neon_holds | RETRACT(가능성, gpt) | CONFIRMED(가능성) | RETRACT record_whole:NOT_A_REVEAL rationale:RATIONALE_OVERREACH / RETRACT record_whole:NOT_A_REVEAL rationale:RATIONALE_OVERREACH | - |
+| A3_0939 | D1__015__038 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_0943 | DR1__020__022 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:ANCHOR_INVALID | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT rationale:RATIONALE_OVERREACH / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0947 | DR1__003__055 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG / NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG | - |
+| A3_0952 | D1__034__021 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) target:WRONG_TARGET relation_type:WRONG_RELATION_TYPE | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_0968 | DR1__001__057 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_0969 | D1__016__029 | fix_A | neon_fix | NEEDS_FIX(가능성, gpt) | NEEDS_FIX(가능성) target:WRONG_TARGET | NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_0974 | DR1__021__012 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:ANCHOR_INVALID anchor:ANCHOR_INVALID | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_0985 | D1__118__013 | retract | neon_holds | RETRACT(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) relation_type:WRONG_RELATION_TYPE | RETRACT record_whole:EVIDENCE_NOT_SUPPORT rationale:RATIONALE_OVERREACH / RETRACT record_whole:WRONG_RELATION_TYPE rationale:RATIONALE_OVERREACH | - |
+| A3_0986 | D1__171__036 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:EVIDENCE_NOT_SUPPORT | - |
+| A3_0990 | D1__174__024 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:ANCHOR_INVALID | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT anchor:ANCHOR_INVALID / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT anchor:ANCHOR_INVALID | - |
+| A3_0992 | D1__158__057 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT | NEEDS_FIX prev_link_ids:PREV_LINK_RETRACTED progression:PREV_LINK_RETRACTED order_basis:PREV_LINK_RETRACTED / NEEDS_FIX prev_link_ids:PREV_LINK_RETRACTED progression:PREV_LINK_RETRACTED order_basis:PREV_LINK_RETRACTED | - |
+| A3_0996 | D1__013__051 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT / RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT | - |
+| A3_1001 | B1__event_lost_relics__fading_affection__part_003__007 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_1008 | DR1__001__095 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:EVIDENCE_NOT_SUPPORT | - |
+| A3_1015 | D1__158__062 | fix_A | neon_undecided | NEEDS_FIX(가능성, gpt) | UNDECIDED target:EVIDENCE_NOT_SUPPORT | NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG rationale:RATIONALE_OVERREACH / NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG rationale:RATIONALE_OVERREACH | - |
+| A3_1016 | C1__039__021 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX rationale:QUOTE_CONTEXT_DISTORTED / NEEDS_FIX rationale:QUOTE_CONTEXT_DISTORTED | - |
+| A3_1017 | D1__152__026 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT / RETRACT record_whole:SAME_STATE_SPLIT | - |
+| A3_1022 | D1__082__056 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT anchor:ANCHOR_INVALID / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT anchor:ANCHOR_INVALID | - |
+| A3_1026 | C1__045__005 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX rationale:QUOTE_CONTEXT_DISTORTED / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_1030 | D1__003__068 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG rationale:RATIONALE_OVERREACH / NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG rationale:RATIONALE_OVERREACH | - |
+| A3_1039 | D1__057__002 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(가능성) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT rationale:RATIONALE_OVERREACH / RETRACT record_whole:EVIDENCE_NOT_SUPPORT rationale:RATIONALE_OVERREACH | - |
+| A3_1041 | DR1__001__055 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(가능성) | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT / RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT | - |
+| A3_1042 | B1__event_lost_relics__fading_affection__part_002__003 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT | NEEDS_FIX reveals_identity:FALSE_IDENTITY_REVEAL confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX reveals_identity:FALSE_IDENTITY_REVEAL confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_1047 | D1__197__019 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT progression:FALSE_CHANGE / RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT progression:FALSE_CHANGE | - |
+| A3_1049 | B1__event_lost_relics__fading_affection__part_004__020 | fix_A | neon_retract | NEEDS_FIX(유력한 해석, gpt) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT reveals_identity:FALSE_IDENTITY_REVEAL | NEEDS_FIX reveals_identity:FALSE_IDENTITY_REVEAL / NEEDS_FIX reveals_identity:FALSE_IDENTITY_REVEAL | - |
+| A3_1056 | D1__013__048 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(가능성) | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT / RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT | - |
+| A3_1057 | C1__180__012 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_1063 | D1__077__032 | fix_A | neon_fix | NEEDS_FIX(가능성, gpt) | NEEDS_FIX(가능성) bidirectional:BIDIRECTIONAL_WRONG subject:DIRECTION_REVERSED target:DIRECTION_REVERSED | NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_1068 | C1__052__004 | retract | neon_holds | RETRACT(가능성, gpt) | CONFIRMED(가능성) | RETRACT record_whole:NOT_A_REVEAL / RETRACT record_whole:NOT_A_REVEAL | - |
+| A3_1077 | D1__171__005 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_1083 | B1__event_lost_relics__fading_affection__part_002__017 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT | NEEDS_FIX reveals_identity:FALSE_IDENTITY_REVEAL confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX reveals_identity:FALSE_IDENTITY_REVEAL confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_1086 | C1__214__012 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_1099 | D1__059__004 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) bidirectional:BIDIRECTIONAL_WRONG | NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG / NEEDS_FIX bidirectional:BIDIRECTIONAL_WRONG | - |
+| A3_1110 | D1__030__023 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT | NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH | - |
+| A3_1115 | C1__078__055 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_1119 | C1__208__003 | fix_A | neon_retract | NEEDS_FIX(가능성, gpt) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX rationale:RATIONALE_OVERREACH / NEEDS_FIX rationale:RATIONALE_OVERREACH | - |
+| A3_1124 | D1__188__022 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:EVIDENCE_NOT_SUPPORT | NEEDS_FIX temporal_anchor:PAST_AS_PRESENT / NEEDS_FIX temporal_anchor:PAST_AS_PRESENT | - |
+| A3_1125 | D1__074__004 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) claimants:WRONG_CLAIMANT | NEEDS_FIX supporting_evidence:SAME_STATE_SPLIT / NEEDS_FIX supporting_evidence:SAME_STATE_SPLIT | - |
+| A3_1128 | D1__020__029 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) temporal_anchor:EVIDENCE_NOT_SUPPORT | NEEDS_FIX anchor:ANCHOR_INVALID / NEEDS_FIX anchor:ANCHOR_INVALID | - |
+| A3_1132 | C1__257__003 | retract | neon_holds | RETRACT(가능성, gpt) | CONFIRMED(가능성) | RETRACT record_whole:NOT_A_REVEAL rationale:RATIONALE_OVERREACH / RETRACT record_whole:NOT_A_REVEAL rationale:RATIONALE_OVERREACH | - |
+| A3_1136 | D1__051__055 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT / RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT | - |
+| A3_1148 | DR1__023__006 | fix_A | neon_fix | NEEDS_FIX(유력한 해석, gpt) | NEEDS_FIX(유력한 해석) progression:FALSE_CHANGE prev_link_ids:FALSE_CHANGE | NEEDS_FIX supporting_evidence:SAME_STATE_SPLIT / NEEDS_FIX supporting_evidence:SAME_STATE_SPLIT | - |
+| A3_1151 | D1__030__012 | retract | neon_holds | RETRACT(유력한 해석, gpt) | CONFIRMED(유력한 해석) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT / RETRACT record_whole:NON_RELATION_ONE_OFF_EVENT | - |
 
 ## 갈린 기록의 원문 근거
 
@@ -709,4 +873,969 @@
 ### D1__090__003 (A3_0478)
 
 - 원 rationale: 상태: 열차 임무에 함께 가는 지휘관이 열차 정차 시 주변 정찰 및 경계를 맡은 시그널의 역할을 짚어 지휘하고 시그널이 열심히 하겠다고 응답한다 / 선후·근거: terminus_ticket_01에서 임무 역할 확인과 응답으로 지휘 관계가 확인되며 다른 기록과의 작중 선후 근거가 없어 독립 기록으로 둔다
+
+### C1__026__014 (A3_0486)
+
+- 원 rationale: 질문: 여사제가 성하의 열쇠인 줄 알고 빼앗았다가 폭사한 목걸이가 진짜 열쇠가 아니었다면 V.T.C. 수장이 지녔던 진짜 열쇠는 무엇이었는가 / 답: 프린세스가 스톨 3세(네온)에게 물려준 안경이 V.T.C. 수장이 가지고 있던 진짜 열쇠였다(main_43_14 L89, L93) / 근거: 지엔이 네온이 가진 안경이 곧 V.T.C. 수장이 가지고 있던 열쇠임을 직접 밝힌다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — main_43_12 L28~28: 여사제는 잡아 뜯듯, 목걸이를 프린세스의 몸에서 떼어낸다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — main_43_12 L46~46: 황금빛이 터져 나옴과 동시에, 여사제가 사라진다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — main_43_12 L92~93: 안경을 벗는다. / 스톨 3세의 얼굴에 씌워준다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — main_43_14 L89~89: 지엔: 음. 맞아요. 네온이 가진 안경. 열쇠.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — main_43_14 L93~93: 지엔: 지금 네온이 가진 열쇠는 V.T.C.의 수장이 가지고 있던 열쇠였던 것 같고.
+
+### D1__082__042 (A3_0488)
+
+- 원 rationale: 상태: 지문이 헨젤을 리틀 머메이드의 잃어버린 동료로 지목한다 / 선후·근거: mudfish_00 L28-L36의 회상 장면(flashback)으로 성립 시점을 특정하지 않아 독립 기록으로 둔다
+- Neon record_whole:SAME_STATE_SPLIT — mudfish_00 L28~29: 우주에서 떨어져, / 필사적으로 지상에 올라 동료들을 찾아다닌지 수년.
+- Neon record_whole:SAME_STATE_SPLIT — mudfish_00 L33~33: 리틀 머메이드: [헨젤···.]
+- Neon record_whole:SAME_STATE_SPLIT — mudfish_00 L36~37: 그녀는 아직 잃어버린 동료들을 전부 찾아내지 못했다. / 그러니 그리운 그들을 찾기 위해, 다시 물 위로 올라가야 했다.
+- Neon bidirectional:BIDIRECTIONAL_WRONG — mudfish_00 L33~33: 리틀 머메이드: [헨젤···.]
+- Neon bidirectional:BIDIRECTIONAL_WRONG — mudfish_00 L35~36: 지상을 돌아다닌 지 수년, / 그녀는 아직 잃어버린 동료들을 전부 찾아내지 못했다.
+
+### D1__181__023 (A3_0494)
+
+- 원 rationale: 상태: 크라운이 트롬베를 부르자 달려온 강철의 말을 보고 킬로가 아직 남아 있는 T.A.V:A.라고 지목한다 / 선후·근거: last_kingdom_17에서 킬로가 트롬베를 T.A.V:A. 기종으로 부른다
+
+### DR1__011__037 (A3_0496)
+
+- 원 rationale: 상태: 나유타가 백거경(웨일리)에 타고 있는 화합공(랩칠리언)이 기술의 영역을 뛰어넘은 힘으로 백거경의 근원 자체를 바꾸었다고 말한다 / 선후·근거: 과거에 이루어진 근원 변화를 말한 제3자 진술로 성립 시점을 특정할 수 없어 독립 기록으로 둔다
+
+### DR1__021__038 (A3_0497)
+
+- 원 rationale: 상태: 프리시아가 과거에는 아저씨(오스왈드)가 자신의 안식처이자 우상이어서 그 사람을 위해 계속 힘낼 수 있었다고 회고한다 / 선후·근거: pretty_star_09에서는 아저씨·그 사람으로만 지칭해 앞 장면들(07·08)과 결합해 오스왈드로 특정하므로 가능성으로 두고 standalone으로 처리한다
+- Neon supporting_evidence:EVIDENCE_NOT_SUPPORT — pretty_star_07 L222~226: 머스탱: 무슨 일이 있어도 스케쥴 이후에는 집으로 돌아간다. / 머스탱: 그래. 다 넘어온 것 같은데, 집에 갔다 오면 멀쩡해졌어. 한두 번이 아니야. / 머스탱: 거기서 근원이 다져지는 거로군. / 머스탱: ··· ···. / 머스탱: 아저씨. 오스왈드.
+- Neon supporting_evidence:EVIDENCE_NOT_SUPPORT — pretty_star_08 L79~80: 머스탱: 그래서, 어떤 기분이었냐고. / 머스탱: 자기 우상을 지상에 버렸을 때의 기분이.
+
+### D1__188__023 (A3_0498)
+
+- 원 rationale: 상태: 크라운이 함께 가자고 동행을 수락하고 T.A.L.O.S.도 출발 대비로 하이퍼 푸드 창고의 물리적 보안을 강화해 놓겠다며 동행이 성립한다 / 선후·근거: 며칠 전 크라운 왕국 회상 장면에서 앞 기록 D1__188__022 직후 크라운의 수락으로 전환된다
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — goddess_fall_05 L2~2: 며칠 전, 크라운 왕국.
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — goddess_fall_05 L64~65: 크라운: ···저는 좋은 신하들을 뒀군요. 새삼 느낍니다. / 크라운: 함께 가죠.
+
+### B1__event_stories__persona_on_frontline__003 (A3_0502)
+
+- 원 rationale: 옥상에서 고양이 같은 괴도를 '모나'라 부르며 지휘관 일행과의 대화를 제안하고 신세 지는 카페로 안내하려던 철가면 마스크의 괴도로, 직후 이어지는 카페 장면(09)에서 에이드에게 '퀸 아가씨'로 불린 뒤 스스로 '퀸'(퀸(마코토))이라 통성명한다.
+- Neon subject:WRONG_SUBJECT — persona_on_frontline_08 L51~53: 철가면 같은 마스크를 쓴 괴도가, 고양이 같은 괴도를 바라본다. / ???: ···이번에는 능력 안 썼는데. / ???: ···모나. 잠깐 이야기해봐도 괜찮지 않을까? 아무래도 적처럼 보이지는 않아.
+- Neon subject:WRONG_SUBJECT — persona_on_frontline_01 L128~131: ???: 그렇네··· 이런 식으로 사용하는 건 이몸도 바라지 않았지만···! / ???: 다치게 하지는 마. / ???: 알고 있어. / ???: ···페르소나!
+
+### D1__083__017 (A3_0505)
+
+- 원 rationale: 상태: 꽃밭을 태우자는 엔더슨(지휘관)에게 릴리바이스가 태우지 말라고 하며 다시는 오지 않겠다고 약속한다 / 선후·근거: 연표 없는 유실물 기록 red_ash_lost_16(L60-L65)에서 꽃밭 보존과 재방문 금지의 약속이 성립하나 다른 장면과 선후 근거가 없어 독립으로 둔다
+- Neon supporting_evidence:EVIDENCE_NOT_SUPPORT — red_ash_lost_16 L60~65: 지휘관: 좋아. 그럼 태우자. / 릴리바이스: 아니. 태우지 마요. / 지휘관: 왜. 또 올려고? / 릴리바이스: 진짜 안 와요. / 지휘관: 약속할 수 있어? / 릴리바이스: 예. 약속할게요.
+- Neon supporting_evidence:EVIDENCE_NOT_SUPPORT — red_ash_lost_16 L76~79: 지휘관: 그게 싫으면 죽지 마. / 지휘관: 나도 안 죽을 테니까. / 릴리바이스: 그래요. / 릴리바이스: 약속해요. 우리.
+
+### D1__205__035 (A3_0507)
+
+- 원 rationale: 상태: 퀀시가 갱생관에서 협력자를 도와주다가 서로 친해져 이야기를 나누는 사이가 되었다고 말한다 / 선후·근거: quency_01에서 며칠 동안 도와준 뒤 친해졌다고 시점을 직접 밝힌다
+- Neon record_whole:SAME_STATE_SPLIT — quency_01 L119~119: 퀀시: 에이~ 내가 뭐 한 게 있다고··· 적응 잘하게 도와준 것뿐인걸.
+- Neon record_whole:SAME_STATE_SPLIT — quency_01 L138~138: 퀀시: 나한테 신세 진 사람?
+- Neon record_whole:SAME_STATE_SPLIT — quency_01 L143~145: 퀀시: 응~ 갱생관에 새로 들어온 신입이었는데. 이곳에 적응을 못하는 거야. / 퀀시: 그래서 내가 며칠동안 도와줬거든. 먹을 것도 좀 주고~ 병뚜껑도 빌려주고~ / 퀀시: 그러다가 친해져서 이런저런 이야기 하는데. 알고 보니 방주 내에서 꽤 큰 기업을 운영하고 있더라고!
+
+### D1__150__013 (A3_0508)
+
+- 원 rationale: 상태: 민트가 사장님 앞에서 들켜버렸으니 어쩔 수 없다며 자신과 지휘관의 예쁜 사랑을 지켜봐 달라고 말한다 / 선후·근거: 같은 장면을 미리 보여준 b-side_idol_00과 본 장면 b-side_idol_12 초반에서 민트가 한 연인 관계 주장이다
+- Neon record_whole:QUOTE_CONTEXT_DISTORTED — b-side_idol_12 L14~15: 민트의 말이 더 큰 불씨가 돼서. / 민트: 우리의 예쁜 사랑, 지켜봐주세요 사장님~
+- Neon record_whole:QUOTE_CONTEXT_DISTORTED — b-side_idol_12 L26~30: 민트: 아, 이것 참~ 농담도 못 하겠네요. / 민트: 됐어요, 됐어. 그만 허둥대요, 아기 고양이 씨. / 민트: 사장님도 그만하시고요. / 머스탱: Mint···? 갑자기 그게 무슨 말입니Gga? / 민트: 금단의 사랑이라니, 그럴리가 없잖아요.
+
+### DR1__011__018 (A3_0511)
+
+- 원 rationale: 상태: 우주에서 떨어진 뒤의 회상 지문에서 에이브(그레이브)가 리틀 머메이드의 잃어버린 동료로 서술된다 / 선후·근거: 회상 장면 지문으로 확인되는 동료 관계이나 성립 시점을 특정할 수 없어 독립 기록으로 둔다
+- Neon record_whole:SAME_STATE_SPLIT — mudfish_00 L28~29: 우주에서 떨어져, / 필사적으로 지상에 올라 동료들을 찾아다닌지 수년.
+- Neon record_whole:SAME_STATE_SPLIT — mudfish_00 L32~32: 리틀 머메이드: [···신데렐라··· 에이브···.]
+- Neon record_whole:SAME_STATE_SPLIT — mudfish_00 L35~36: 지상을 돌아다닌 지 수년, / 그녀는 아직 잃어버린 동료들을 전부 찾아내지 못했다.
+
+### D1__007__019 (A3_0513)
+
+- 원 rationale: 상태: 토커티브가 출신이 어디냐고 묻자 지휘관이 자신의 출신지를 방주라고 답한다 / 선후·근거: main_06_06(연표 210)에서 출신지에 대한 지휘관의 단독 진술이라 독립 기록으로 둔다
+- Neon relation_type:WRONG_RELATION_TYPE — main_06_06 L46~46: 토커티브: [네놈의 출신은 어디냐.]
+- Neon relation_type:WRONG_RELATION_TYPE — main_06_06 L48~48:   [OPTION TEXT="방주."]
+
+### DR1__023__074 (A3_0517)
+
+- 원 rationale: 상태: 지휘관이 잠든 뒤 들려온 노래와 어린 아이의 문답 속에서, 노래가 최악이라는 아이의 말에 디젤이 자기 동생도 그러더라고 말한다 / 선후·근거: diesel_00 L47에서 지휘관이 잠들고 L81에서 디젤의 말에 깨어나므로, 그 사이에 들은 대화는 수면 중 장면이라 dream_or_hypothetical로 두고 현실 회고 기록(DR1__023__046)과 합치지 않고 standalone으로 둔다
+- Neon bidirectional:BIDIRECTIONAL_WRONG — diesel_00 L59~59: 디젤: 어머, 제 동생도 그러던데. 제가 그 정도로 못 부르나요?
+
+### C1__271__038 (A3_0518)
+
+- 원 rationale: 질문: 침식된 마리안은 왜 가야 한다고 반복해 더듬으며 스스로 블랙스미스의 촉수를 향해 손을 뻗어 끌려가는가 / 답: 미러가 토커티브를 통해 블랙스미스를 동원해 마리아 모델에게 침식을 걸고 침식이 작용되면 자신들에게 데려오도록 설정했기 때문이다(maria-n_09 L16-L18) / 근거: 7202에서 블랙스미스가 마리안을 포획하려 촉수를 뻗고 침식된 마리안이 가야 한다며 촉수에 손을 뻗어 끌려가는 현상이 maria-n_09의 블랙스미스 포획·이송용 침식 설정과 대응한다.
+
+### C1__239__008 (A3_0527)
+
+- 원 rationale: 질문: 왜 에덴의 니케들은 방주의 니케들과 달리 언제든 인간을 죽일 수 있는가 / 답: 인간을 해치지 못하게 제어하는 NIMPH가 없기 때문이며, 인간은 NIMPH가 없으면 니케에게 죽을 수 있다(dorothy_03 L198-L200) / 근거: 도로시가 에덴의 니케들에게 NIMPH가 없다는 설정(main_20_10 L31)과 맞물려 NIMPH가 없으면 니케에게 죽을까 봐 떠는 인간의 처지를 직접 말한다.
+- Neon record_whole:NOT_A_REVEAL — dorothy_02 L214~215: 도로시: 제가 지상에서 그 긴 시간을 살아남으면서 / 도로시: 랩쳐만 죽여봤을 거라고 생각해요?
+- Neon record_whole:NOT_A_REVEAL — dorothy_02 L221~222: 도로시: 방주의 니케들과 다르게, / 도로시: 에덴의 니케들은 언제든 인간을 죽일 수 있으니까.
+- Neon record_whole:NOT_A_REVEAL — dorothy_03 L198~200: 도로시: 니케가 없으면 랩쳐에게 죽을까 봐, / 도로시: NIMPH가 없으면 니케에게 죽을까 봐, / 도로시: 벌벌 떠는 한심한 존재들인 주제에?
+
+### D1__068__035 (A3_0528)
+
+- 원 rationale: 상태: 머스탱의 요청을 미세스 미스가 수락해 전권을 잡고 테트라 라인의 부정적인 것들을 모두 정리한 뒤 다시 회사를 나가기로 상호 합의한다 / 선후·근거: star_anis_24 앞부분 회상에서 두 사람의 한시적 협력과 작업 종료 후 퇴사 조건 합의가 성립하나 회상의 시점을 직접 적시하는 문구가 없으므로 독립 기록으로 둔다
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — star_anis_24 L20~20: 머스탱: You가 전권을 잡아, 모든 Negative를 Delete 해 주세Yo.
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — star_anis_24 L25~26: 미세스 미스: 좋아. 할게. / 미세스 미스: 얼마나 갈진 모르겠지만, 네 이상에 힘을 보탤게.
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — star_anis_24 L34~36: 미세스 미스: 팀을 꾸려줘. / 미세스 미스: 싹 다 쓸어버릴 테니. / 머스탱: Thank You!
+
+### DR1__008__047 (A3_0532)
+
+- 원 rationale: 상태: 랩칠리언이 지휘관 일행을 가장 소중한 친구라 소개하고, 언제부터 알았느냐는 레비아탄의 물음에 정확한 기억은 나지 않지만 오래되었다고 답한다 / 선후·근거: main_40_04(연표 810)에서 방금 서로 친구로 인사한 사이가 지금도 서로 아는 친구임을 말하는 것이라 scene_present다. 처음 만난 시점은 특정하지 않아 standalone으로 둔다
+
+### C1__254__007 (A3_0534)
+
+- 원 rationale: 질문: 세상이 걸린 목표를 이루기 위해 올바른 방법만 쓸 수 없다며 지휘관과 다르다고 한 나유타의 '방식'은 무엇인가 / 답: 퀸의 자동 요격 무장을 무력화하기 위해 각자의 삶을 살아온 자신의 분신들을 일제히 돌격시켜 육벽이자 희생양으로 삼는 전술이다(goddess_fall_17 L42-L52) / 근거: 올바른 방법만 쓸 수 없다던 나유타가 동료들이 미친 짓이라 만류함에도 분신들을 육벽으로 소모해 퀸 타격의 틈을 만든다.
+
+### D1__076__014 (A3_0539)
+
+- 원 rationale: 상태: 기업간 비교를 말하며 잉그리드가 미실리스를 미사일스라 부르고 엘리시온 발끝에도 못 따라가며 3대 회사 중 제일 구린 최하위라고 깎아내린다 / 선후·근거: coin_rush_show_down_00에서 드러난 기업 간 견제 발언으로 앞선 현재 기록이 없어 initial로 둔다
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — coin_rush_show_down_00 L27~32: 잉그리드: 3대 회사의 최신 기술과 비전이 한 장소에 나열되면 자연스럽게 기업간의 비교가 되겠지. / 잉그리드: 음? 미사일스는 테트라보다 못하네? 뭐야, 미사일스는 엘리시온 발끝에도 못 따라가네? / 잉그리드: 3대 회사에서 미사일스가 제일 구리잖아. / 잉그리드: 같은 상황이 벌어진다는 거다. / 슈엔: 너··· 자연스럽게 미실리스를 최하위로 두네. / 잉그리드: ?? 아닌가?
+
+### C1__138__026 (A3_0541)
+
+- 원 rationale: 질문: 메이든([블랙로즈])이 솔로 플레이로 클리어하지 않은 단 하나의 보스 레이드는 무엇인가 / 답: 과거 엑시아 및 다른 파티원들과 함께 도전했다가 아직 마지막 페이즈를 보지 못하고 남겨 둔 보스 레이드(ice_dragon_saga_27 L88-L99) / 근거: 앞 장면의 미클리어 보스 레이드 1건 언급과 뒤 장면에서 엑시아가 메이든에게 '아직 우리 앞엔 클리어해야 할 레이드가 남아 있다고' 외쳤던 일을 상기시키며 이번엔 다 같이 마지막 페이즈를 보자고 하는 대사가 맞물린다.
+- Neon record_whole:NOT_A_REVEAL — ice_dragon_saga_04 L54~55: 길로틴: 단 하나의 보스 레이드를 제외한 모든 보스 레이드를, / 길로틴: 솔로 플레이로 클리어했단 걸 말이다.
+- Neon record_whole:NOT_A_REVEAL — ice_dragon_saga_27 L93~93: 엑시아: 아직 우리 앞엔- 클리어해야 할 레이드가 남아 있다고-
+- Neon record_whole:NOT_A_REVEAL — ice_dragon_saga_27 L97~99: 엑시아: 이번엔- 레이드 마지막 페이즈- / 엑시아: 꼭 보는 거예요- / 엑시아: 다 같이- 말이죠-
+
+### DR1__023__011 (A3_0543)
+
+- 원 rationale: 상태: 참담한 심정으로 내려온 마리안이 닥터 마리아에게 기분을 털어놓고 싶었으나 물체를 바라보는 눈빛에 말과 감정을 삼킨다 / 선후·근거: 앞 기록 DR1__023__007 뒤 이어지는 maria-n_13에서 소통을 단념하고 감정을 삼키는 단절이 나타난다
+- Neon relation_type:WRONG_RELATION_TYPE — maria-n_13 L398~399: 마리안은 닥터 마리아에게 이 기분을 털어놓고 싶었지만 / 언제나와 다름없는 물체를 바라보는 그 눈빛에 말과 감정을 삼킨다.
+
+### D1__080__022 (A3_0546)
+
+- 원 rationale: 상태: 홍련이 엔더슨과 자신들의 관계를 받아들이며 모처럼이니 잘 부탁한다고 청한다 / 선후·근거: 공식 연표 960인 chapter_49_09에서 홍련이 먼저 건넨 협력 청유다
+
+### D1__192__001 (A3_0547)
+
+- 원 rationale: 상태: 에닉의 허가 없이 아크 머신을 몰래 만들었다는 머스탱에게 트로니가 자신이 정비에 참여했다는 건 비밀로 해 달라고 요청한다 / 선후·근거: ark_ranger_23 L43-L51에서 트로니가 직접 비밀 유지를 요청한다
+
+### C1__265__030 (A3_0549)
+
+- 원 rationale: 질문: 오스왈드가 계속 지켜보게 한 구 V.T.C.의 연구실에는 무엇이 있으며 그가 의심한 인류의 배신자는 누구인가 / 답: V.T.C. 침식 연구 관련 보고서가 있었으며 담당자가 '레드 ㅅ'으로 기록되어 있었다(old_tales_mini_memory_29 L2-L4) / 근거: 오스왈드의 구 V.T.C. 연구실 감시 지시가 To. O(오스왈드 수신) 보고 연작(old_tales_mini_memory_25~29)으로 이어진다.
+- Neon record_whole:CLUE_TO_CLUE_ONLY — ark_guardian_19 L89~91: 오스왈드: 구 V.T.C.의 연구실 쪽은 어떻게 되었습니까. / 오스왈드: ···알겠습니다. 계속 지켜봐 주십시오. / 오스왈드: 최악의 경우, 인류의 배신자가 있을지도 모르겠군요.
+- Neon record_whole:CLUE_TO_CLUE_ONLY — old_tales_mini_memory_29 L2~5: 이곳의 주인의 단서로 보이는 무언가를 찾았습니다. / V.T.C. 침식 연구 관련 보고서인데 / 담당자가 레드 ㅅ / (임시 저장된 메시지입니다.)
+
+### D1__040__081 (A3_0551)
+
+- 원 rationale: 상태: 사쿠라가 도반 부사령관이 양산형 니케로 구성된 선발대를 아우터 림에 보냈다고 전한다 / 선후·근거: main_23_12(연표 480) 직전의 선발대 파견을 전언으로 말하며 파견 시점이 특정되지 않으므로 standalone으로 둔다
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — main_23_12 L9~11: 아우터 림 주민: 도반 그게 우릴 가만히 놔두겠습니까? / 아우터 림 주민: 아우터 림을 쓸어버리는 게 삶의 목적인 놈인데! / 사쿠라: 도반 부사령관이 아우터 림에 선발대를 보냈다고 하더군요. 양산형 니케로 구성된.
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — main_23_12 L57~57: 콘실리에리: 50기 정도 더 준비 중이라고 들었습니다. 20기는 지금 도반이 직접 이끌고 아우터 림으로 향했다고 합니다.
+
+### D1__100__016 (A3_0553)
+
+- 원 rationale: 상태: 마스트가 프림을 동료라 부르며 다음 동료를 찾아가자고 청하고 프림이 호응해 둘이 어깨동무를 하며 함께 모험에 나선다 / 선후·근거: golden_ship_03에서 상호 수락과 동행 지문으로 동료 관계가 성립한다
+- Neon record_whole:SAME_STATE_SPLIT — golden_ship_03 L67~74: 프림: ···나눠 가지면. 더. 좋음. / 프림: 안 됨? / 마스트: 그럼. 당연히 나눠 가져야지! / 마스트: 선장 양반에게 주기로 한 걸 제외하고, / 마스트: 내 몫에서 반을 떼어 주겠수다! / 프림: !! / 프림: 그렇게나. 많이? / 마스트: 당연한 거 아니요! 보물이 있다면 당연히 정당하게 나눠야 하지 않겠수!
+- Neon record_whole:SAME_STATE_SPLIT — golden_ship_03 L74~75: 마스트: 당연한 거 아니요! 보물이 있다면 당연히 정당하게 나눠야 하지 않겠수! / 마스트: 우린 동료니까!
+- Neon record_whole:SAME_STATE_SPLIT — golden_ship_03 L84~84: 프림과 마스트는 어느새 어깨동무를 하며 앞으로 나아갔다.
+
+### D1__152__035 (A3_0555)
+
+- 원 rationale: 상태: 티아가 마르차나가 졸업 여행을 함께해 준 덕분에 도마뱀도 직접 보고 좋은 친구들과 소중한 추억을 쌓을 수 있었다며 감사를 전한다 / 선후·근거: 같은 장면 앞 기록 D1__152__033에 이어 마르차나의 졸업 축하 말을 들은 뒤 감사를 고백한다
+- Neon record_whole:SAME_STATE_SPLIT — wave_to_you_26 L103~105: 티아: 선생님이랑 저희도 꽤 오래 같이 지냈잖아요~? / 티아: 그래서 드리고 싶었어요. / 티아: 저희 마음이에요~!
+- Neon record_whole:SAME_STATE_SPLIT — wave_to_you_26 L149~150: 티아: 다 선생님 덕분이에요. / 티아: 감사해요, 선생님.
+- Neon record_whole:SAME_STATE_SPLIT — wave_to_you_27 L56~56: 티아: 선생님, 그동안 감사했습니다~!
+
+### D1__063__023 (A3_0557)
+
+- 원 rationale: 상태: 그레텔이 과거 원래 말하는 것을 좋아하지 않는 자신을 위해 늘 헨젤이 생각을 대신 얘기해 주었고, 헨젤이 포기하지 않은 덕분에 자신이 살아날 수 있었다고 말한다 / 선후·근거: gingerbreadhouse_09와 gingerbreadhouse_13에서 그레텔이 회고한 과거 헨젤→그레텔 방향의 배려·구원이며 성립 장면이 특정되지 않아 standalone으로 둔다
+- Neon anchor:ANCHOR_INVALID — gingerbreadhouse_09 L54~55: 그레텔은 긴 이야기를 시작했다. / 오래전. 궤도 엘리베이터.
+
+### D1__094__021 (A3_0559)
+
+- 원 rationale: 상태: 지휘관이 내일 D와 만나 연습하기로 했다고 말한다 / 선후·근거: 앞 기록 D1__094__019(연표 590 직후) 이후 K가 프리랜서가 된 lord_for_justice_14(연표 681) 뒤의 k_01·02 시점에 두 사람의 연습 약속이 이어진다
+- Neon supporting_evidence:EVIDENCE_NOT_SUPPORT — k_01 L141~141: 별 건 없고··· 아. D랑 만나서 연습 하기로 했다.
+- Neon supporting_evidence:EVIDENCE_NOT_SUPPORT — k_01 L144~145: K: 연습? / K: 아아, 그 부부 설정 말이지?
+- Neon bidirectional:BIDIRECTIONAL_WRONG — k_01 L139~139: K: ···지휘관. 내일 뭐 하냐?
+- Neon bidirectional:BIDIRECTIONAL_WRONG — k_01 L141~141: 별 건 없고··· 아. D랑 만나서 연습 하기로 했다.
+- Neon subject:DIRECTION_REVERSED — k_01 L141~141: 별 건 없고··· 아. D랑 만나서 연습 하기로 했다.
+- Neon order_basis:ORDER_BASIS_UNSUPPORTED — lord_for_justice_14 L22~23: K: 나 이제 어··· 프리랜서라고 해야되나? / K: 뭐 그런 게 돼서, 너 좀 도와줄까 하는데.
+- Neon order_basis:ORDER_BASIS_UNSUPPORTED — k_02 L65~67: D: ···너는? / K: 나는 그거잖냐, 프리랜서. / K: 맨날 일이 있는 게 아니라서 지금은 쉬는 중.
+- Neon order_basis:ORDER_BASIS_UNSUPPORTED — kill_the_lord_05 L96~96: 로산나: 그래도 부부 위장은 좀 열받는데?
+
+### D1__162__060 (A3_0565)
+
+- 원 rationale: 상태: 네온이 더는 못 견디겠다며 여기까지라고 선언해 두 사람의 질의응답이 중단된다 / 선후·근거: 같은 장면에서 수락으로 시작된 문답이 네온의 중단 선언으로 끝난다
+- Neon bidirectional:BIDIRECTIONAL_WRONG — vesti_01 L133~138: 네온: ··· ···스승님. 아무래도 전 여기까지인가 봐요. / 네온: 갑자기 무념무상의 경지가···. / 네온: 아니, 회의감이···. 아니, 상대적 박탈감이···. / 네온: 죄송합니다. 아무튼 더는 못 견디겠어요! / 베스티: 지, 지휘관님···. / 베스티: 혹시 나 또 뭔가 잘못했어?
+
+### D1__069__056 (A3_0569)
+
+- 원 rationale: 상태: 다음 주 촬영 일정만 지키는 조건으로 일주일간 연습실을 비우고 연기력을 키워 오겠다는 민트의 요청을 프리카가 받아들여 일주일 안에 납득할 만한 연기를 보여주면 반대하지 않기로 합의하고 민트가 준비하러 나선다 / 선후·근거: 연표 번호가 없는 개인 에피소드 mint_00 회상 장면에서 요청·수락과 출발로 조건부 협력이 성립한다
+- Neon temporal_anchor:ANCHOR_INVALID — mint_00 L54~54: 이틀 전.
+- Neon temporal_anchor:ANCHOR_INVALID — mint_00 L113~114: 프리카: 알았어. / 프리카: 일주일 만에 우리가 납득할 만한 연기를 보여주면 반대하지 않을게.
+
+### DR1__011__026 (A3_0577)
+
+- 원 rationale: 상태: 리틀 머메이드가 에이브(그레이브)는 틀리지 않는다며 에이브의 말을 믿는다 / 선후·근거: 회상 구간의 발화로 성립 시점을 특정할 수 없어 독립 기록으로 둔다
+- Neon temporal_anchor:ANCHOR_INVALID — mudfish_13 L9~9: 한 시간 전.
+- Neon temporal_anchor:ANCHOR_INVALID — mudfish_13 L31~32: 리틀 머메이드: [있을 거야.] / 리틀 머메이드: [에이브는 틀리지 않으니까.]
+- Neon temporal_anchor:ANCHOR_INVALID — mudfish_13 L35~35: 현재.
+- Neon anchor:ANCHOR_INVALID — mudfish_13 L9~9: 한 시간 전.
+
+### DR1__021__016 (A3_0579)
+
+- 원 rationale: 상태: 노라의 과거 주소 좌표로 다음 역을 바꾸자는 디젤의 제안에 솔린이 찬성하여 브리드·지휘관 등 일행과 함께 노라의 집으로 향하기로 행선지를 정한다 / 선후·근거: 아까 객실에서 나눈 대화 회상 안에서 앞 기록 DR1__021__015의 바람에 이어 찬성을 표하고 일행 전원이 동의해 행선지 변경이 결정된다
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — terminus_ticket_21 L51~51: 디젤: 다음 역으로 가요.
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — terminus_ticket_21 L65~67: 솔린: 그게, 할매를 조금이라도 더 오래 살게 할 방법인 거지? / 솔린: ···할매의 진짜 꿈을 이뤄줄 수 있다면. / 솔린: 난 찬성이야.
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — terminus_ticket_21 L89~89: 디젤: ···네!
+
+### DR1__012__042 (A3_0583)
+
+- 원 rationale: 상태: 엔더슨이 갓데스 스쿼드 대원들은 자신과 릴리바이스가 키운 녀석들이라며 다른 생각을 할 리 없다고 신뢰를 드러낸다 / 선후·근거: ark_guardian_18에서 밀봉 3차 종료에 관한 대원들의 뜻을 두고 현재의 신뢰를 말한다
+- Neon subject:WRONG_SUBJECT — ark_guardian_18 L3~3: 갓데스 스쿼드, 지휘관의 방.
+- Neon subject:WRONG_SUBJECT — ark_guardian_18 L17~17: 릴리바이스: 갓데스 스쿼드의 지휘관을 치료 명목으로 데려가서 실험체로 쓰려고 했던 것들이에요.
+- Neon subject:WRONG_SUBJECT — ark_guardian_18 L40~42: 지휘관: 무슨 소리야. / 지휘관: 나랑 네가 키운 녀석들이야. / 지휘관: 다른 생각을 할 리가 없지.
+- Neon claimants:WRONG_CLAIMANT — ark_guardian_18 L17~17: 릴리바이스: 갓데스 스쿼드의 지휘관을 치료 명목으로 데려가서 실험체로 쓰려고 했던 것들이에요.
+- Neon claimants:WRONG_CLAIMANT — ark_guardian_18 L40~42: 지휘관: 무슨 소리야. / 지휘관: 나랑 네가 키운 녀석들이야. / 지휘관: 다른 생각을 할 리가 없지.
+
+### DR1__001__072 (A3_0586)
+
+- 원 rationale: 상태: 마리안이 아무 도움도 안 되고 곤란하게만 만드는 자신을 지휘관도 귀찮아했다고 여긴다 / 선후·근거: second_affection_11에서 지휘관의 과거 태도를 마리안이 추측해 말하나 성립 시점 근거 없이 독립으로 둔다
+- Neon relation_type:WRONG_RELATION_TYPE — second_affection_11 L75~77: 마리안: 귀찮은 거 맞잖아요. / 마리안: 지휘관이나, 그 하얀 사람들처럼 제가 귀찮잖아요. / 마리안: 아무 도움도 안 되면서, 곤란하게만 만드니까.
+
+### C1__263__012 (A3_0587)
+
+- 원 rationale: 질문: 함께 눈물 날 정도로 웃었던 동료들인데 왜 에이브는 그들을 기억하지 못하고 '모르는 얼굴'이라 부르는가 / 답: 인간들이 머리를 열어 헤집는 바람에 물리적으로 뇌가 망가져 과거의 기억이 많이 날아갔기 때문이다(grave_01 L69-L75, L88) / 근거: 에이브(그레이브)가 과거 동료들을 기억하지 못하고 '모르는 얼굴'이라 부르며, grave_01에서 그레이브가 인간들에게 뇌를 헤집혀 물리적으로 뇌가 망가졌을 때 신데렐라를 구해야 한다는 기억 외의 옛날 기억이 많이 날아갔다고 밝힌다.
+- Neon record_whole:NOT_A_REVEAL — old_tales_dialog_17 L3~6: 에이브: 내용, 잘 기억나지, 않지만. / 에이브: 나, 신데렐라, 있었다. / 에이브: 그리고 모르는 얼굴, 셋, 있었다. / 에이브: 그 중에, 둘은, 똑같이, 생겼다.
+- Neon record_whole:NOT_A_REVEAL — grave_01 L69~69: 그레이브: 물리적으로 뇌가 망가진 거다.
+- Neon record_whole:NOT_A_REVEAL — grave_01 L88~89: 그레이브: 하지만 그때 옛날 기억 많이 날아갔다. / 그레이브: 그때 갖고 있었던 지식도 많이 잃어버렸다.
+
+### D1__030__046 (A3_0598)
+
+- 원 rationale: 상태: 라플라스가 히어로 복귀와 회복이 버드 보이(지휘관)의 도움 덕분이라며 거듭 감사하고 은혜를 잊지 않고 갚겠다며 큰일이 있으면 언제든 자신을 부르라고 다짐함 / 선후·근거: 지금부터 함께 행동하기로 한 첫 만남(D1__030__040) 이후 함께 작전·회복을 거치며 버드 보이라 부르고 감사를 표함
+- Neon order_basis:ORDER_BASIS_UNSUPPORTED — blabla_laplace_001 L16~16: 지금부터 너와 함께 행동하기로 했다!
+- Neon order_basis:ORDER_BASIS_UNSUPPORTED — main_17_18 L142~143: 라플라스: 역시 그랬군!  고맙다. 버드 보이. / 라플라스: 우리가 히어로로서 부활할 수 있도록 도와주다니. 언젠가 이 은혜는 꼭 갚겠다!
+- Neon order_basis:ORDER_BASIS_UNSUPPORTED — laplace_03 L17~17: 라플라스: 하하하! 이게 다 버드 보이 네 덕분이다.
+
+### D1__169__027 (A3_0605)
+
+- 원 rationale: 상태: 폴리가 방주 내 어두운 세력들을 통솔하는 언더월드 퀸이 교묘하게 법망을 피해 거친 일들을 하고 있어 A.C.P.U.에서도 눈여겨보고 있다고 밝힌다 / 선후·근거: main_22_07 L8-L11에서 현재 A.C.P.U.의 주시 상태를 말한다
+
+### D1__154__064 (A3_0608)
+
+- 원 rationale: 상태: 슈엔이 자신의 직접적인 계약 제안 뒤에 경비 팀장이 연락도 받지 않고 잠적하여 계약을 거절했다고 주장한다 / 선후·근거: 앞선 계약 제안 주장 직후 경비 팀장이 연락을 끊고 잠적해 거절한 경위를 함께 밝힌다
+- Neon progression:FALSE_CHANGE — coin_rush_show_down_25 L152~157: 슈엔: 야. 너 내가 그렇게 칭찬해줬는데 은혜를 이딴식으로 갚아? / 경비 팀장: ···뭐라고? / 슈엔: [미실리스의 발톱 때 수준의 기술]이라는 말이 얼마나 극찬인 줄 모르지? / 슈엔: [돈 좀 쥐여주고 보내]라는 말은 계약하자는 얘기라고. / 슈엔: 이 내가 직접 계약을 제안했는데, 거절한 건 너잖아. / 슈엔: 연락도 안 받고 잠적해버렸으면서 무슨···.
+- Neon prev_link_ids:FALSE_CHANGE — coin_rush_show_down_25 L152~157: 슈엔: 야. 너 내가 그렇게 칭찬해줬는데 은혜를 이딴식으로 갚아? / 경비 팀장: ···뭐라고? / 슈엔: [미실리스의 발톱 때 수준의 기술]이라는 말이 얼마나 극찬인 줄 모르지? / 슈엔: [돈 좀 쥐여주고 보내]라는 말은 계약하자는 얘기라고. / 슈엔: 이 내가 직접 계약을 제안했는데, 거절한 건 너잖아. / 슈엔: 연락도 안 받고 잠적해버렸으면서 무슨···.
+- Neon order_basis:ORDER_BASIS_UNSUPPORTED — coin_rush_show_down_25 L152~157: 슈엔: 야. 너 내가 그렇게 칭찬해줬는데 은혜를 이딴식으로 갚아? / 경비 팀장: ···뭐라고? / 슈엔: [미실리스의 발톱 때 수준의 기술]이라는 말이 얼마나 극찬인 줄 모르지? / 슈엔: [돈 좀 쥐여주고 보내]라는 말은 계약하자는 얘기라고. / 슈엔: 이 내가 직접 계약을 제안했는데, 거절한 건 너잖아. / 슈엔: 연락도 안 받고 잠적해버렸으면서 무슨···.
+- Neon anchor:ANCHOR_INVALID — coin_rush_show_down_25 L155~157: 슈엔: [돈 좀 쥐여주고 보내]라는 말은 계약하자는 얘기라고. / 슈엔: 이 내가 직접 계약을 제안했는데, 거절한 건 너잖아. / 슈엔: 연락도 안 받고 잠적해버렸으면서 무슨···.
+
+### DR1__005__009 (A3_0610)
+
+- 원 rationale: 상태: 퀸과 마리안이 이미 각자 별도의 진화 방법을 택해 현재 더는 동일한 존재가 아니다 / 선후·근거: chapter_50_00 지문에서 두 개체의 분화된 현재 상태가 직접 확인된다
+
+### B1__event_lost_relics__white_memory__part_002__015 (A3_0612)
+
+- 원 rationale: 스노우 화이트가 '언니'라 부르며 꽃에서 이름이 유래했다고 말한 회상 속 대화 상대로, 같은 장면 끝에서 그 꽃과 같은 이름을 지닌 그녀가 [릴리바이스]임이 직접 밝혀진다.
+- Neon record_whole:FALSE_IDENTITY_REVEAL — white_memory_page_1001318 L2~4: 스노우 화이트는 [그녀]가 좋았다. / 그녀와 함께하는 모든 시간을 좋아했다. / 그중 가장 좋아했던 건, 그녀를 닮은 꽃이 가득한 들판 위에서 그녀와 이야기를 할 때였다.
+- Neon record_whole:FALSE_IDENTITY_REVEAL — white_memory_page_1001318 L17~18: 아니다. / 그 꽃은 그녀의 이름대로 그녀를 가장 닮았다.
+- Neon record_whole:FALSE_IDENTITY_REVEAL — white_memory_page_1001318 L34~34: [릴리바이스].
+
+### D1__054__050 (A3_0615)
+
+- 원 rationale: 상태: 그레이브가 갓데스와 너무 만나고 싶지만 신데렐라가 깨어나 할 일이 우선이라며 망가지지 않게 조심해 빌려 쓴 세븐스 드워프를 스노우 화이트에게 전해 달라고 라피에게 맡긴다 / 선후·근거: main_33_00 안의 회상 장면으로 실제 전달 대화 시점의 별도 anchor 장면이 없고 관짝이_02와의 연표 순서도 특정되지 않아 독립 기록으로 둔다
+- Neon record_whole:SAME_STATE_SPLIT — main_32_05 L16~16: 그레이브: 맡아두고 있는 것뿐.
+- Neon record_whole:SAME_STATE_SPLIT — main_32_05 L20~22: 그레이브: 만나서 돌려줘야 한다. / 그레이브: 그런데 만나지 못했다. / 그레이브: 만나고 싶다. 만나게 해 다오.
+- Neon record_whole:SAME_STATE_SPLIT — 관짝이_02 L61~61:     지금은 어쩔 수 없이 빌려 쓰고 있는 것이지만
+- Neon record_whole:SAME_STATE_SPLIT — 관짝이_02 L70~70:     최대한 아무런 흠집 없이 돌려주고 싶어서였다
+- Neon record_whole:SAME_STATE_SPLIT — main_33_00 L133~141: 라피: 스노우 화이트에게 돌려줘야 한다며. / 그레이브: 신데렐라 깨어났다. / 그레이브: 우린 할 일 있다. / 그레이브: 갓데스와 너무 만나고 싶지만, 할 일이 우선순위 더 높다. / 그레이브: 너희, 갓데스와 계속 닿아있다. / 그레이브: 전해줘라. / 라피: 네가 사용하는 무기 아니었어? / 그레이브: 빌려 쓴 것. / 그레이브: 망가지지 않게 조심했다.
+
+### D1__020__001 (A3_0618)
+
+- 원 rationale: 상태: 노벨에 따르면 아우터 림은 이그조틱 스쿼드를 제외하고는 니케에게 큰 반발심을 가지고 있는 장소다 / 선후·근거: main_09_13(연표 260)에서 노벨이 아우터 림의 성향을 설명한다
+- Neon relation_type:WRONG_RELATION_TYPE — main_09_13 L439~439: 노벨: 특히 아우터 림은 이그조틱 스쿼드를 제외하고는 니케에게 큰 반발심을 가지고 있는 장소인 것입니다.
+
+### C1__093__012 (A3_0620)
+
+- 원 rationale: 질문: 랩쳐도 니케도 인간도 아닌 피노키오는 자신이 무엇인지 고민한 끝에 어떤 답을 얻는가 / 답: 외형 같은 건 아무 상관없고 중요한 건 마음이라는 답을 스스로 얻는다(chapter_50_12 L125-L129). 피노키오가 실제로 무엇인지(정체)는 밝혀지지 않는다 / 근거: 같은 인물이 슈트가 벗겨진 아저씨(랩칠리언)를 랩쳐들이 공격하지 않고 돌보는 것을 본 뒤 "이제 확실히 알았단다"라며 고민의 답을 말한다. 정체가 아니라 스스로 정한 답이라 간접 연결이다.
+- Neon record_whole:NOT_A_REVEAL — chapter_50_11 L31~33: 랩칠리언: 피노키오야. 아직 고민하고 있니? / 피노키오: 응. 나는 아직 고민하고 있단다. / 피노키오: 나는 대체 뭔지 계속 고민된단다.
+- Neon record_whole:NOT_A_REVEAL — chapter_50_12 L125~129: 피노키오: ···알았단다. / 피노키오: 이제 확실히 알았단다. / 피노키오: 외형 같은 건 아무 상관없단다! / 피노키오: 중요한 건! / 피노키오: 마음이란다!
+
+### D1__159__056 (A3_0631)
+
+- 원 rationale: 상태: 미카가 한 번은 더 와주겠다고 하고 떠난 솔린을 두고 새 친구가 생겼다며 기뻐하고 뒤에도 솔린과 친구 사이이며 손님 없는 거 아니냐며 한 번씩 놀러 온다고 소개한다 / 선후·근거: 앞 기록 D1__159__055의 첫 반가움에서 같은 장면 후반에 친구 인식으로 바뀌고 뒤 장면인 toy_shop_11에서도 같은 친구 상태가 이어진다
+- Neon progression:FALSE_CHANGE — toy_shop_00 L12~12: 미카: 헤헤. 우리 같이 어린 니케가 또 왔네요. 기뻐요!
+- Neon progression:FALSE_CHANGE — toy_shop_00 L91~91: 미카: 우와아! 친구! 새 친구가 생겼어요!
+- Neon progression:FALSE_CHANGE — toy_shop_11 L24~24: 미카: 네, 친구예요.
+
+### D1__100__017 (A3_0636)
+
+- 원 rationale: 상태: 마스트가 프림 등 일행을 위해서라도 반드시 자기 손으로 보물을 찾아내겠다고 다짐하며 함께 믿어 달라고 청한다 / 선후·근거: 같은 이야기의 선형 진행에서 03장면(D1__100__069)의 보물 배분 약속 뒤 12장면에서 보물 탐색 다짐이 이어진다
+- Neon record_whole:SAME_STATE_SPLIT — golden_ship_03 L74~75: 마스트: 당연한 거 아니요! 보물이 있다면 당연히 정당하게 나눠야 하지 않겠수! / 마스트: 우린 동료니까!
+- Neon record_whole:SAME_STATE_SPLIT — golden_ship_12 L34~37: 마스트: 나를 믿고 지상을 모험해 준 내 동료들을 위해서라도. / 마스트: 반드시 내 손으로 보물을 찾아내고 말 거요. / 마스트: 그러니 같이 믿어주쇼. / 마스트: 이 망루 위에 반드시 보물이 있을 거라고.
+- Neon record_whole:SAME_STATE_SPLIT — golden_ship_12 L49~51: 프림: 보물. 있음. / 프림: 반드시. 있음. / 마스트: 프림 양반···.
+
+### DR1__020__021 (A3_0639)
+
+- 원 rationale: 상태: 벨벳이 시험 전에 연습도 해볼 겸 오늘부터 주인님인 지휘관의 전속 메이드를 체험해 보겠다고 제안한다 / 선후·근거: 개인 에피소드 속 어제 있었던 일의 회상 장면에서 전속 메이드 체험을 처음 제안한다
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — velvet_01 L9~10: 순간 다시 머리가 아파오며, 뒤죽박죽이던 기억이··· 조금씩 맞춰지기 시작했다. / 그래, 그건 어제 있었던 일이다.
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — velvet_01 L37~38: 벨벳: 그래서 오늘부터 주인님 전속 메이드 체험해 보려고. / 벨벳: 시험 전에 연습도 해볼 겸♥
+
+### D1__148__073 (A3_0646)
+
+- 원 rationale: 상태: 아들이 평생 아버지를 흉내 내며 회사를 이어받는 것이 죽을 만큼 재밌지 않냐는 한슨의 말에 머스탱이 기계 장치를 낚아채 벽에 던져 부수고 어디 한번 해보라며 신분 승계에 동의한다 / 선후·근거: 같은 회상 장면 앞 기록 D1__148__071·D1__148__072 뒤에 머스탱이 장치를 부수고 승낙해 합의가 이루어진다
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — star_anis_22 L29~30: 현재. T.T. STAR 공연까지 2시간 전. / 테트라 라인 임원진용 병원.
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — star_anis_23 L110~116: 머스탱이 한슨의 손에 들린 기계 장치를 빠르게 낚아챈다. / 벽을 향해 집어 던진다. 부서지며 내부의 액체가 흩날린다. / 머스탱: 엔터테인먼트!! / 머스탱: 재밌다! 재밌어! / 머스탱: 죽여주게 재밌군! / 머스탱: 그래! 어디 한번 해봐라! / 머스탱: 네가 말한, 모두에게 즐거움만 주는 엔터테인먼트라는 거! 해봐라!
+- Neon anchor:ANCHOR_INVALID — star_anis_23 L159~160: 머스탱: World를 떠난 한슨에게 두 분에 대한 Story는 모두 전해 들었습니Da. / 머스탱: 그리고, 그 Deal 내용도 말이Jyo.
+
+### D1__158__049 (A3_0648)
+
+- 원 rationale: 상태: 김 간호사가 며칠 동안 보이지 않아 의사는 예상했던 일이라며 아마 방주로 갔을 것이라 짐작하고 홀로 병원을 지키기로 하여 두 사람의 병원 동반 협력이 끝난다 / 선후·근거: 예상했던 일이라며 방주행을 짐작하는 문구로 앞 기록 D1__158__047의 동반 치료 이후 협력 종료임이 확인된다
+- Neon bidirectional:BIDIRECTIONAL_WRONG — 어느의사의수기_02 L2~6: 김 간호사가 며칠 동안 보이지 않는다.  / 예상했던 일이라 그런지 그렇게 놀랍지는 않다. / 아마 방주로 간 거겠지. / 오늘도 환자들은 지상 어딘가에 숨어있다가 우리 병원을 찾는다. / 환자가 오지 않는 그날까지 난 이 자리를 지킬 거다.
+
+### D1__145__069 (A3_0649)
+
+- 원 rationale: 상태: 엘리시온 하퍼가 앞으로 후계자 시험에 함께하지 못하게 됐다며 실제로 후계자 자리를 포기하고 엘리시온을 떠난다 / 선후·근거: 앞 기록 D1__145__068에서 자리를 버리겠다고 결론 내린 뒤 실제로 시험을 포기하고 나가는 회상 장면이 이어진다
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — enter_heaven_07 L50~54: 잉그리드: 하퍼!! / 엘리시온 하퍼: ···잉그리드. 왔구나. / 잉그리드: 정말 이렇게 나가는 건가? / 엘리시온 하퍼: 그렇게 됐어. 미안. / 엘리시온 하퍼: 앞으로 시험에 함께하지 못하게 됐네.
+- Neon anchor:ANCHOR_INVALID — enter_heaven_07 L47~49: E.H.: 그리고··· 결론을 내렸어. / E.H.: 엘리시온의 후계자가 그래서는 안되는 거라면. / E.H.: 이 자리를 버리겠다고.
+- Neon anchor:ANCHOR_INVALID — enter_heaven_07 L50~54: 잉그리드: 하퍼!! / 엘리시온 하퍼: ···잉그리드. 왔구나. / 잉그리드: 정말 이렇게 나가는 건가? / 엘리시온 하퍼: 그렇게 됐어. 미안. / 엘리시온 하퍼: 앞으로 시험에 함께하지 못하게 됐네.
+
+### DR1__020__041 (A3_0651)
+
+- 원 rationale: 상태: 구원의 성화를 만든 교주가 자신의 엄마였고 바이러스로 방주를 정화할 것이라는 말을 들은 데이파라가 엄마가 저지른 죄를 자신이 어떻게든 하겠다고 다짐한다 / 선후·근거: 수기 회상 장면(reborn_evil_15)의 다짐이나 정확한 시점 문구가 없어 독립 기록으로 두며, 같은 가족 일상을 공유하는 기록(reborn_evil_14, reborn_evil_17)과 결합해 엄마가 엘세리아 나인임이 이어진다
+
+### D1__074__032 (A3_0656)
+
+- 원 rationale: 상태: 엔더슨이 방주의 핵심 기술에 대한 권한을 자신이 아니라 버닝엄이 가지고 있다고 밝힌다 / 선후·근거: 연표 870인 main_44_09 L78-L79에서 제3자인 엔더슨이 버닝엄의 방주 핵심 기술 관할 권한을 진술해 독립(standalone)으로 둔다
+
+### D1__079__018 (A3_0658)
+
+- 원 rationale: 상태: 선대 머스탱은 죽은 프리티의 몸을 중앙 정부가 필요하다고 해서 넘겨주었다고 말한다 / 선후·근거: star_anis_05 이전 과거에 바디를 넘겨준 시점을 특정할 수 없으므로 독립 기록으로 둔다
+
+### D1__154__041 (A3_0660)
+
+- 원 rationale: 상태: 길티가 이미 독방의 문이 열렸고 갱생 판결도 나서 이제 지휘관과 쭉 같이 있어야 한다고 말한다 / 선후·근거: 같은 이야기 앞 기록 D1__154__039의 갱생 후 약속에 이어지는 guilty_04에서 앞으로 함께 지내게 된 상태를 말한다
+- Neon record_whole:QUOTE_CONTEXT_DISTORTED — guilty_04 L205~210: 길티: 이런 걸 다 물어보고··· 벌써 믿음이 흔들린 거야···? / 길티: 그러지 마아···. / 길티가 엄지손가락으로 내 손 등을 살살 문질렀다. / 길티: 이미 독방의 문은 열렸고··· 갱생 판결도 나서··· 나 이제 교관이랑 쭉···. / 길티: 같이 있어야 하는데···. / 길티: 그래도··· 내 대답이 듣고 싶어?
+
+### DR1__012__039 (A3_0664)
+
+- 원 rationale: 상태: 연락이 두절된 지휘관(엔더슨)과 릴리스를 두고 홍련이 두 사람을 스쿼드의 '수뇌부'라 지칭하며 당했을 가능성을 말한다 / 선후·근거: red_ash_23에서 홍련이 지휘관을 스쿼드 수뇌부로 부른다
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — red_ash_23 L18~21: 라푼젤: 지휘관과 릴리스는 언제 합류 가능하죠? / 도로시: ···현재 연락이 두절된 상태에요. / 도로시: 긴급 연락을 계속 넣고 있는데, 반응이 없어요. / 홍련: 최악의 경우, 수뇌부가 당했을 가능성도 있겠군.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — red_ash_21 L2~5: 도로시: 상부에서 긴급 호출이요? / 지휘관: 그래. / 도로시: 릴리스와 지휘관만? / 릴리바이스: 응. 지휘권자만 불렀어.
+
+### C1__243__012 (A3_0675)
+
+- 원 rationale: 질문: 레드 후드가 방주를 지키는 작전의 극초반밖에 겪지 못하게 만든 '개인 사정'은 무엇인가 / 답: 심각한 침식으로 방아쇠를 당기려 하면 침식이 악화되어 갓데스 스쿼드로 돌아가지 못했다(red_ash_17 L49-L63) / 근거: red_ash_17의 질의응답은 방주 수호 작전 참전 이전 두 달 동안 복귀하지 않은 이유를 다룬다. 병세는 같지만 그 불참 경위를 작전 초반 뒤의 이탈에 적용하는 것이라 가능성이다(직접 근거는 C1__243__013).
+
+### D1__083__015 (A3_0678)
+
+- 원 rationale: 상태: 릴리바이스가 유언 영상에서 지휘관(엔더슨)을 만나 함께 인류를 위해 싸웠다고 회고한다 / 선후·근거: 유언 녹음 장면(red_ash_lost_20 L13)과 사후 재생 장면(over_zone_00 L11)에 동일한 회고가 나오며 성립 시점을 특정하지 않아 독립으로 둔다
+- Neon bidirectional:BIDIRECTIONAL_WRONG — over_zone_00 L11~11: 릴리바이스: 지휘관을 만나 인류를 위해 싸웠고, 많은 이들의 희망이 되었지.
+- Neon bidirectional:BIDIRECTIONAL_WRONG — red_ash_lost_20 L13~13: 릴리바이스: 지휘관을 만나 인류를 위해 싸웠고, 많은 이들의 희망이 되었지.
+
+### D1__095__063 (A3_0679)
+
+- 원 rationale: 상태: 이벤트 전날 밤 부담 갖지 말라며 마음으로 응원하겠다는 누아르 등에게 지휘관이 고맙다고 답한다 / 선후·근거: 같은 이야기 앞 기록 D1__095__059의 참가 수락 뒤 이벤트 전날 밤 메시지에서 지휘관이 고마움을 답한다
+- Neon subject:DIRECTION_REVERSED — blabla_bunnyx777_002 L12~13:   [MSG SENDER="누아르"] /     숙소까지 데려다 주셔서 감사드려요
+- Neon subject:DIRECTION_REVERSED — blabla_bunnyx777_002 L54~55:   [MSG SENDER="누아르"] /     점장님께서 저희를 위해 참가해주신 것만으로도 너무 감사한걸요
+- Neon subject:DIRECTION_REVERSED — blabla_bunnyx777_002 L69~70:   [MSG SENDER="누아르"] /     마음으로 응원하고 있을게요ㅠㅠ
+- Neon target:DIRECTION_REVERSED — blabla_bunnyx777_002 L12~13:   [MSG SENDER="누아르"] /     숙소까지 데려다 주셔서 감사드려요
+- Neon target:DIRECTION_REVERSED — blabla_bunnyx777_002 L54~55:   [MSG SENDER="누아르"] /     점장님께서 저희를 위해 참가해주신 것만으로도 너무 감사한걸요
+- Neon claimants:WRONG_CLAIMANT — blabla_bunnyx777_002 L12~13:   [MSG SENDER="누아르"] /     숙소까지 데려다 주셔서 감사드려요
+- Neon claimants:WRONG_CLAIMANT — blabla_bunnyx777_002 L54~55:   [MSG SENDER="누아르"] /     점장님께서 저희를 위해 참가해주신 것만으로도 너무 감사한걸요
+- Neon claimants:WRONG_CLAIMANT — blabla_bunnyx777_002 L69~70:   [MSG SENDER="누아르"] /     마음으로 응원하고 있을게요ㅠㅠ
+
+### D1__198__007 (A3_0681)
+
+- 원 rationale: 상태: 택티컬티택이 대를 위한 소의 희생이라는 선택지에 부친의 그런 방식이 너무나 싫었으나 막상 그 상황이 되니 자신도 같은 선택을 해버린다고 말한다 / 선후·근거: 장면 내 기억 소거 발언 결합으로 화자를 잉그리드로 특정하므로 가능성으로 두며 과거 반감의 성립 시점이 특정되지 않는 선택지 갈래의 독립 기록이다
+
+### D1__074__005 (A3_0692)
+
+- 원 rationale: 상태: 라피의 '세븐스 드워프 자매! 출격이야!' 호명에 스노우 화이트가 '좋다!'라고 즉각 수락하며 두 사람의 호칭 호응과 공동 출격 협력이 성립한다 / 선후·근거: chapter_48_05 L52-L54에서 라피의 외침(L53) 직후 스노우 화이트의 수락(L54)으로 쌍방 협력이 확인된다
+
+### D1__074__039 (A3_0695)
+
+- 원 rationale: 상태: 세실이 지휘관이 잠깐이라고는 해도 에덴에 머무르게 되어 에덴의 공지방에 초대되었다며 제몫을 다해주길 기대한다고 말한다 / 선후·근거: 에덴_Notice_00 L3-L8, L15-L20에서 에덴 임시 체류에 관한 세실의 발언이 처음 제시된다
+- Neon relation_type:WRONG_RELATION_TYPE — 에덴_Notice_00 L6~7:   [MSG SENDER="세실"] /     에덴의 공지방이에요
+- Neon relation_type:WRONG_RELATION_TYPE — 에덴_Notice_00 L15~16:   [MSG SENDER="세실"] /     잠깐이라고는 해도 당신도 에덴에 머무르게 됐으니
+- Neon relation_type:WRONG_RELATION_TYPE — 에덴_Notice_00 L18~19:   [MSG SENDER="세실"] /     모쪼록 제몫을 다해주길 기대할게요
+
+### D1__050__029 (A3_0697)
+
+- 원 rationale: 상태: 프레자일이 과거 리버린과 다시 한번 식스오와 일한다면 둘 다 죽기로 약속했다고 상기시키고(main_30_01 L62-L65), main_30_02에서도 그 일을 다시 하게 된다면 혼자 보내기엔 외로울 테니 자신도 같이 가겠다고 말한다(L44, L46) / 선후·근거: main_30_01과 main_30_02(연표 630) 이전 과거에 맺은 조건부 동반 사망 약속 회고로 성립 장면을 특정할 수 없어 독립 기록으로 둔다. 리버린을 원망해야 한다는 말(main_30_02 L45)은 프레자일의 판단이며 약속 내용이 아니다
+- Neon bidirectional:BIDIRECTIONAL_WRONG — main_30_01 L62~65: 프레자일: 우리 약속했지? / 프레자일: 다시 한번 더 식스오랑 일 한다면. / 철컥. / 프레자일: 둘 다 죽기로.
+- Neon bidirectional:BIDIRECTIONAL_WRONG — main_30_02 L44~46: 프레자일: 잘못은 그 일이 한 거니까···. 만약 다시 한번 더 그 일을 하게 된다면. / 프레자일: 그건 리버린의 의지일 테고, 그럼 저는 리버린을 원망해야죠. / 프레자일: 혼자 보내기엔 외로울 테니··· 그땐 저도 같이···.
+
+### D1__081__006 (A3_0699)
+
+- 원 rationale: 상태: 모두 정리했다며 다친 데 없는지 살피는 릴리바이스에게 스노우 화이트가 죽지 말라고 청하고 릴리바이스가 응이라고 답하여 죽지 않겠다는 약속이 성립한다 / 선후·근거: ark_guardian_14 회상 장면에서만 묘사된 교전 직후의 약속으로 별도 성립 장면이 원문에 없어 독립 기록으로 둔다
+- Neon temporal_anchor:ANCHOR_INVALID — ark_guardian_14 L13~13: 생생한 기억이 떠오른다.
+- Neon temporal_anchor:ANCHOR_INVALID — ark_guardian_14 L82~87: 릴리바이스: 조금, 후. 조금 걸렸지만, 다 정리했어. 어디 다친데 후우, 없지? / 스노우 화이트: ···언니. / 릴리바이스: 그래. 여기 있어. / 스노우 화이트: 죽지 마요. / 릴리바이스: ··· ···. / 릴리바이스: 응.
+
+### D1__119__031 (A3_0704)
+
+- 원 rationale: 상태: 엑시아가 메이든에게 우리의 동료가 되라고 먼저 권한다(아직 성립하지 않은 한 방향 제안이며 수락은 D1__119__032) / 선후·근거: d.ark_hero_07 회상 속 과거 제안으로 별도의 성립 장면이나 시점 문장이 없어 말한 장면 이전의 독립 기록으로 둔다
+
+### D1__073__043 (A3_0709)
+
+- 원 rationale: 상태: 지엔이 인류의 방주 이주가 결정된 뒤 이권 싸움 끝에 V.T.C.와 인류연합군이 반반씩 나누는 조건으로 중앙 정부로 통합했다고 설명한다 / 선후·근거: 과거 방주 이주 결정 시점의 통합 합의를 전하는 지엔의 회고 진술이므로 독립 기록으로 둔다
+- Neon relation_type:WRONG_RELATION_TYPE — main_43_14 L43~45: 지엔: 그러던 중 인류의 방주 이주가 결정되고, V.T.C.와 인류연합군은 중앙 정부로 통합하게 돼요. / 지엔: 인류를 위해 우리 모두의 힘을 합쳐야 할 때. 같은 말로 포장했지만 실제로는 이권 싸움 때문이죠. / 지엔: 사이좋게 반반씩 해먹는걸로 결정 났지만요.
+
+### DR1__020__026 (A3_0710)
+
+- 원 rationale: 상태: 메이드로서도 비밀 요원으로서도 필요하지 않다는 지휘관의 답에 벨벳이 자신은 주인님에게 그다지 쓸모가 없다며 대놓고 내치고 쓸모없이 버렸다고 말한다 / 선후·근거: 술자리 대화(velvet_03)에서 지휘관이 자신을 내쳤다는 불만을 제기한다
+- Neon record_whole:QUOTE_CONTEXT_DISTORTED — velvet_03 L128~128:   [OPTION TEXT="그냥 널··· 소중히 해주고 싶었어."]
+- Neon record_whole:QUOTE_CONTEXT_DISTORTED — velvet_03 L151~155: 벨벳: 아아~ 이게 뭐야. / 벨벳: 주인님이 대놓고 이렇게 내칠 줄은 몰랐네. / 벨벳: 시간도 늦었고 갈 데도 없는데, 쓸모없이 버려진 벨벳은 어쩌나~ / 뭔가 변명을 하려 했으나, 취해서 제대로 되질 않는다. / 그렇다고 이대로 우는소리를 하는 벨벳을 내버려둘 수 없었던 나는.
+- Neon record_whole:QUOTE_CONTEXT_DISTORTED — velvet_03 L158~158: 그대로 벨벳을 꽉 껴안았다.
+
+### D1__085__004 (A3_0711)
+
+- 원 rationale: 상태: 프리바티가 커플 입장권을 두고 자신과 지휘관은 커플이 아니라고 말한다 / 선후·근거: memories_teller_33 L35-L36의 진술이다. 아니스가 프리바티 혼자 사랑에 빠졌다고 본 D1__085__003과 함께 참일 수 있어 반박으로 잇지 않고 독립 기록으로 둔다
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — memories_teller_33 L35~36: 프리바티: 커, 커플 입장권이요? 커플? / 프리바티: 아, 아니잖··· 아요? 우리.
+
+### D1__036__007 (A3_0713)
+
+- 원 rationale: 상태: 스노우 화이트가 요한과 세실이 긍지 때문에 방주의 힘을 빌리지 않고 퀸을 죽이고 싶어 한다고 말한다 / 선후·근거: main_44_08에서 방주와의 협력에 대한 스노우 화이트의 진술로 처음 확인된다
+
+### DI2__008__056 (A3_0717)
+
+- 원 rationale: 상태: 모인 기념으로 함께 사진을 찍으며 태어나 처음 느껴보는 따뜻한 체온에 레이블의 마음이 빠르게 기울어 간다 / 선후·근거: 같은 회상 장면 안 앞 기록 DI2__008__055의 악수 뒤에 이어지는 기념 촬영에서 레이블의 호감이 깊어진다
+- Neon temporal_anchor:ANCHOR_INVALID — sin_editor_10 L41~41: 어디서 본 듯한 익숙한 장면에, 소녀는 망설여졌어요.
+- Neon temporal_anchor:ANCHOR_INVALID — sin_editor_10 L85~87: 태어나 처음 느껴보는 누군가의 체온. / 처음이기에 더 소중했고. / 소녀의 마음은 빠른 속도로 기울어 갔어요.
+
+### D1__094__037 (A3_0719)
+
+- 원 rationale: 상태: D가 임무와 돌발상황 대응을 위해 지휘관을 여보라 부르는 현재 부부 설정을 유지하고 있다고 밝힌다 / 선후·근거: 앞 기록 D1__094__019(연표 590 직후) 이후 X가 K의 처분을 지휘관에게 맡긴 lord_for_justice_12(연표 681)와 K가 지휘관 직속이 된 blabla_siegeperilous_001 다음 장면인 blabla_siegeperilous_002에서 우리의 현재 설정으로 이어진다
+- Neon supporting_evidence:EVIDENCE_NOT_SUPPORT — lord_for_justice_12 L203~205: X: K의 처분을 자네에게 맡기겠네. / X: 죽이든, 기억을 지우든, 노예로 삼든, 모른 척하든. / X: 전부, 자네의 [선택]일세.
+- Neon supporting_evidence:EVIDENCE_NOT_SUPPORT — blabla_siegeperilous_001 L48~50:   [MSG SENDER="K"] /     이제 지휘관 직속이니까 /   [MSG_END]
+- Neon order_basis:ORDER_BASIS_UNSUPPORTED — blabla_siegeperilous_001 L48~50:   [MSG SENDER="K"] /     이제 지휘관 직속이니까 /   [MSG_END]
+- Neon order_basis:ORDER_BASIS_UNSUPPORTED — blabla_siegeperilous_002 L45~50:   [MSG SENDER="D"] /     너도 우리의 현재 설정을 알아야 /   [MSG_END] /   [MSG SENDER="D"] /     돌발상황에도 대응할 수 있어 /   [MSG_END]
+
+### DR1__022__005 (A3_0722)
+
+- 원 rationale: 상태: 아르카나가 웃으며 벤치를 떠난 에이미를 보며 십년감수했다며 하마터면 잃을 뻔했다고 안도한다 / 선후·근거: 학생 아르카나 경로인 2x2_love_1ch_22에서 쌍방 친구 지칭과 함께 드러난 아르카나의 일방 안도 감정이므로 나누어 독립 기록으로 둔다
+
+### D1__178__026 (A3_0723)
+
+- 원 rationale: 상태: 양산형 니케가 도로시가 로드급이 튀어나온 상황에서 자신의 목숨을 구해줬다고 말한다 / 선후·근거: over_zone_27 대화 직전에 일어난 구조 사실을 말한 것이며 별도 성립 장면이 없어 standalone으로 둔다
+- Neon record_whole:NON_RELATION_ONE_OFF_EVENT — over_zone_27 L4~5: 도로시: 괜찮으신가요? / 양산형 니케: 구, 구해주셔서 감사합니다. 갑자기 여기서 로드급이 튀어나올 줄은 몰랐어요.
+- Neon record_whole:NON_RELATION_ONE_OFF_EVENT — over_zone_27 L35~35: 양산형 니케: 거기다 제 목숨까지 구해주셨으니, 제가 할 수 있는 거라면 뭐든 하겠습니다.
+
+### D1__063__038 (A3_0728)
+
+- 원 rationale: 상태: 그레텔이 예전에는 궤도 엘리베이터에서 떨어지기 전까지 함께 있기만 해도 서로의 생각을 알았고 서로가 또 다른 자신이었다고 회고한다 / 선후·근거: gingerbreadhouse_07에서 추락 이전 과거의 쌍방 일체감을 회고하나 성립 시점 장면이 특정되지 않아 standalone으로 둔다
+- Neon bidirectional:BIDIRECTIONAL_WRONG — gingerbreadhouse_07 L64~65: 그레텔: 예전엔 함께 있기만 해도 서로의 생각을 알았는데, / 그레텔: ···궤도 엘리베이터에서 떨어져 다시 깨어난 다음부터,
+- Neon bidirectional:BIDIRECTIONAL_WRONG — gingerbreadhouse_07 L70~70: 그레텔: 헨젤은 또 다른 그레텔이고, 그레텔은 또 다른 헨젤이었는데.
+
+### D1__048__039 (A3_0737)
+
+- 원 rationale: 상태: 지휘관이 자신들을 버리지 않고 구하러 올 것이라는 말에 해머링이 마이티 툴즈 선배들이 칭찬하고 믿으니 자신도 지휘관을 믿는다고 말한다 / 선후·근거: main_29_10 회상 구간의 발화이며 다른 신뢰 기록과 선후를 잇지 않아 standalone으로 둔다
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — main_29_10 L92~93: 해머링: 저도 그럴 것 같슴다. / 해머링: 마이티 툴즈 선배들이 엄청 칭찬했슴다. 선배님들이 믿으니 저도 믿슴다.
+
+### D1__034__018 (A3_0743)
+
+- 원 rationale: 상태: 미러가 릴리스의 뇌에 남은 NIMPH가 현재도 계속해서 퀸을 공격하고 있다고 말한다 / 선후·근거: goddess_fall_22(연표 840) 시점에 진행 중인 공격 상태를 밝힌다
+- Neon subject:WRONG_SUBJECT — goddess_fall_22 L81~84: 미러: 퀸께서는 릴리스의 뇌에 자신의 정보를 덮어썼지만. / 미러: 릴리스의 뇌에 남은 NIMPH가 계속 퀸을 공격하고 있거든요. / 미러: 물론 퀸께서 패배할 리는 없겠지만··· 불안 요소는 없애놓는 게 좋죠. / 미러: 아무튼 그걸 없애야, 퀸께서는 진정한 퀸이 될 수 있어요.
+
+### C1__220__002 (A3_0750)
+
+- 원 rationale: 질문: 소라가 쓰지 않는 클럽 커튼 뒤에 숨겨 두었다가 지휘관에게 들킨 '물건' 더미의 정체는 무엇인가 / 답: 소라가 지상에서 모아 몰래 밀반입한 구급약·의료 도구·식량·탐험 도구 등의 밀수 물자다(over_the_horizon_13 L94, L99, L106-L107) / 근거: seedy_club_07에서 소라가 지휘관이 이런 일에 말려드는 게 싫다며 '제 말 무슨 뜻인지 알죠?'라고 하자 지휘관이 못 본 걸로 하겠다고 넘어가는데, 이는 over_the_horizon_13에서 소라의 밀반입 물자를 확인하고 승리의 날개 호를 찾을 때까지 밀수를 모른 척 눈감아 주기로 한 설정과 맞물린다.
+
+### DR1__013__032 (A3_0752)
+
+- 원 rationale: 상태: 라푼젤이 피나는 도로시의 친구라고 말한다 / 선후·근거: over_zone_21(연표 70)의 제3자 라푼젤 진술로 사슬 밖에 둔다
+- Neon record_whole:SAME_STATE_SPLIT — over_zone_21 L22~24: 라푼젤: 도로시가 만들어낸 존재인 만큼, 도로시의 상식 안에서만 [행동]하겠죠. / 라푼젤: 피나는 도로시의 친구예요. 옆에 두면 즐겁고 행복한 존재죠. / 라푼젤: 그 역할에 충실할 테니 자아를 잡아먹을 일은 일어나지 않을 거예요.
+
+### D1__163__025 (A3_0753)
+
+- 원 rationale: 상태: 율하가 오늘도 불여우가 부사령관 부관이니 뭐니 하면서 자신에게 이거 해라 저거 해라 시키고 이건 싫다 저건 싫다 했다고 전한다 / 선후·근거: blabla_yulha_003 메시지 이전에 받은 지시를 전하며 불여우 호칭만 나와 다른 장면과 결합해야 파피용임이 특정되므로 가능성·standalone으로 둔다
+- Neon subject:EVIDENCE_NOT_SUPPORT — blabla_yulha_003 L49~49: 불여ㅕㅕㅕㅕㅕㅕㅕㅕㅕㅕ우ㅜㅜㅜ
+- Neon subject:EVIDENCE_NOT_SUPPORT — blabla_yulha_003 L61~61: 부사려ㅕㅕㅕ엉관 부관이니 뭐니 하면서어
+
+### D1__094__064 (A3_0754)
+
+- 원 rationale: 상태: 다음 날 지휘관과 D가 실제로 만나 여보라 부르며 설정 연습을 진행한다 / 선후·근거: 앞 기록 D1__094__021의 내일 연습 예정 발언에 이어 다음 날인 k_02에서 연습이 실행된다
+- Neon record_whole:SAME_STATE_SPLIT — kill_the_lord_03 L122~124: D: 그런 [설정] 이야. / D: 어떤 상황에서든 연기가 자연스러울 수 있도록, 최대한 많이 외워두는 게 좋을 거야. / 태블릿엔 우리가 연기할 부부에 대한 설정이 아주 자세하고도 빽빽이 쓰여있었다.
+- Neon record_whole:SAME_STATE_SPLIT — k_02 L42~42: D: 네, 여보.
+- Neon record_whole:SAME_STATE_SPLIT — k_02 L58~59: K: 야, D. 근데 너 이젠 평소에도 그 설정대로 하는 거야? / D: ···연습 중에 쉰다고 갑자기 방에 들어온 사람이 누구였지?
+
+### D1__141__047 (A3_0763)
+
+- 원 rationale: 상태: 도망가겠다는 파피용에게 세실이 안전 루트를 직접 짜 두었다며 더 이상은 안 된다고 붙잡지 않고 보내주어 인질 억류와 사역이 끝난다 / 선후·근거: 앞 기록 D1__141__046에서 일을 돕고 이사벨에게 안전 루트를 전해 받은 뒤 에덴에서 빠져나오기 직전 회상 시점에 일어난 일이다
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — goddess_fall_21 L3~5: 그리고 에덴에서 빠져나오기 전의 일을 회상했다. / 파피용: 나는 도망갈 거야. / 세실: 그렇군요.
+
+### D1__008__058 (A3_0769)
+
+- 원 rationale: 상태: 미실리스를 빼 달라는 슈엔의 요청을 받아 엔더슨이 "이번 회의는 미실리스는 제외하고 진행하지."라고 정하고 실제로 미실리스 없이 회의를 진행한다. 슈엔이 미실리스를 대표해 낸 요청이 회의 진행에 반영된 장면이다 / 선후·근거: 같은 장면 neverland_01 L6의 전언 바로 뒤 L8에서 제외 결정이 이뤄진다
+- Neon record_whole:SAME_STATE_SPLIT — neverland_01 L5~9: 잉그리드: 음? 근데 슈엔은 안 보이는군. / 엔더슨: 슈엔은 연말이라 바쁘다고 미실리스는 제외해 달라더군. / 머스탱: Oh-! 역시 슈엔은 방주 제일가는 Busy girl이군 Yo-! / 엔더슨: 그렇기 때문에, 이번 회의는 미실리스는 제외하고 진행하지. / 엔더슨: 지상 북부 기지 주변에서 온천장이 발견됐다고 하네.
+- Neon epistemic_status:CLAIM_AS_ESTABLISHED — neverland_01 L6~8: 엔더슨: 슈엔은 연말이라 바쁘다고 미실리스는 제외해 달라더군. / 머스탱: Oh-! 역시 슈엔은 방주 제일가는 Busy girl이군 Yo-! / 엔더슨: 그렇기 때문에, 이번 회의는 미실리스는 제외하고 진행하지.
+
+### D1__201__067 (A3_0770)
+
+- 원 rationale: 상태: 사쿠라의 항쟁 선포로 협력자가 진짜임을 깨달은 길로틴이 곤란해하다가, 무너뜨려야 할 적이 어디 있냐는 사쿠라의 물음에 오의를 쓸 때라며 달려가 자리를 피한다 / 선후·근거: 앞 기록 D1__201__065의 협력 호응 뒤에 현 장면(L100-L101, L107-L109, L121-L126, L141)의 이탈 행동이 이어진다
+- Neon prev_link_ids:ROLEPLAY_LINKED_TO_CANON — wings_of_victory_04 L89~90: 길로틴: 그래. 사람은 언제나 도움이 된다. / 길로틴: 특히 일대다 전투에 능숙한 사람이라면, 아주 멋있지··· 아니, 큰 전력이 되지 않겠나.
+- Neon prev_link_ids:ROLEPLAY_LINKED_TO_CANON — wings_of_victory_04 L107~109: 길로틴: 생각지 못하게 마주친 협력자가 [진짜]였다니. / 길로틴: 제 4의 벽을 무너뜨리는 이런 상황은 정말이지··· 큭. / 길로틴: 매번 날 참 곤란하게 만드는군.
+
+### D1__176__015 (A3_0772)
+
+- 원 rationale: 상태: 미러는 다시 저쪽으로 돌아가 버린 도로시 하나 정도로 현재 판도가 뒤집힐 리는 없다고 평가한다 / 선후·근거: chapter_50_01 L125-L126, L131, L133에서 상대편으로 돌아간 도로시에 대한 현재 전황 평가를 밝힌다
+
+### D1__157__008 (A3_0774)
+
+- 원 rationale: 상태: 신데렐라가 베르누이아가 헨젤과 그레텔을 위해 자신에게 힘을 가르쳐 주었다고 이해하며 긴 시간 가족들을 구해주고 아껴준 데 감사하고 더 이야기하지 못해 아쉬워한다 / 선후·근거: 어제 저녁 연구실 회상 장면에서 나를 지킬 힘을 가르쳐 준 뒤의 대화이므로 D1__157__005의 불안과 경계에서 감사와 호감으로 바뀌었다
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — gingerbreadhouse_17 L101~102: 어제 저녁. 가출 계획을 듣기 전, 베르누이아의 연구실. / 신데렐라: 그러니까···.
+
+### D1__071__010 (A3_0779)
+
+- 원 rationale: 상태: 리버렐리오가 가짜 퀸을 잡기 위해 반쪽짜리 헬레틱인 레비아탄 측과 목적을 위해 잠시 협력하는 것이라면 참을 수 있다고 말한다 / 선후·근거: main_42_05(연표 850)에서 리버렐리오가 일시적 협력 관계를 언명한다
+- Neon record_whole:SAME_STATE_SPLIT — main_42_05 L197~199: 리버렐리오: 협력하는 거네. / 리버렐리오: 인간, 유사 인간, 반쪽짜리 헬레틱이. / 리버렐리오: 가짜 퀸을 잡기 위해.
+- Neon record_whole:SAME_STATE_SPLIT — main_42_05 L204~205: 리버렐리오: 하지만 목적을 위해 잠시 협력하는 거라면, 참을 수 있어. / 레비아탄: 우리가 참아주는 거야.
+
+### D1__205__016 (A3_0781)
+
+- 원 rationale: 상태: 토크쇼 발언으로 볼륨에게 공개사과를 요구하는 팬 백여 명의 시위가 테트라 본사 앞에서 열리고 볼륨과 매니저가 그 앞에서 해명한 정황으로 볼륨이 테트라 라인 소속임을 시사한다 / 선후·근거: volume_03에서 아나운서가 테트라 본사 앞 볼륨 시위 현장을 보도한다
+- Neon claimants:WRONG_CLAIMANT — volume_03 L131~133: 아나운서: 다음은 연예계 소식입니다. 테트라 본사 앞, 볼륨의 시위 현장입니다. / 아나운서: 토크쇼 발언 때문인데요. 팬들 백여 명은 볼륨에게 공개사과를 요청했습니다. / 아나운서: 매니저와 볼륨은 팬들 앞에서 해명을 한 상태지만 팬들의 흥분은 좀처럼 가라앉지···.
+
+### D1__015__032 (A3_0790)
+
+- 원 rationale: 상태: 베스티의 회상 속에서 은화가 가장 완벽한 전술로 어떤 적과 상황에서도 반드시 완벽하게 승리해 내는 것이 자신들 앱솔루트라고 말하며 결속을 다진다 / 선후·근거: absolute_20의 과거 회상 장면으로 연표상 정확한 성립 시점을 특정하지 않고 독립 기록으로 둔다
+- Neon relation_type:WRONG_RELATION_TYPE — absolute_20 L60~66: 은화: 그러니까. / 은화: 쫄지 마. / 은화: 가장 완벽한 전술로, / 은화: 어떤 적이든, 어떤 상황이든···! / 은화: 반드시 완벽하게 승리해 내는 것. / 은화: 그것이 우리, / 은화: 앱솔루트다.
+
+### D1__118__055 (A3_0792)
+
+- 원 rationale: 상태: 차임이 마리안이 어제 자신과 탈로스에게도 사랑한다고 말했다고 회고한다 / 선후·근거: goddess_fall_05 회상 장면 안에서 그 전날의 일을 말한 것으로 성립 장면을 특정할 수 없어 독립 기록으로 둔다
+- Neon supporting_evidence:QUOTE_CONTEXT_DISTORTED — goddess_fall_05 L43~46: 차임: 그러고 보니 저랑 탈로스한테도 어제 사랑한다고···. / T.A.L.O.S.: 그와 같은 직설적인 애정 표현은 처음 들어봤습니다. 좋았습니다. / 차임: 좋았냐? 응? / T.A.L.O.S.: 사랑합니다, 킬로.
+- Neon anchor:ANCHOR_INVALID — goddess_fall_05 L43~46: 차임: 그러고 보니 저랑 탈로스한테도 어제 사랑한다고···. / T.A.L.O.S.: 그와 같은 직설적인 애정 표현은 처음 들어봤습니다. 좋았습니다. / 차임: 좋았냐? 응? / T.A.L.O.S.: 사랑합니다, 킬로.
+- Neon anchor:ANCHOR_INVALID — eden_spear_12 L115~119: 마리안: 차임. / 마리안: 고마웠어요. / 마리안: 크라운도, 킬로도, 탈로스도. 모두. / 마리안: 너무 고마웠어요. / 마리안: 사랑해요.
+
+### C1__050__028 (A3_0803)
+
+- 원 rationale: 질문: 모더니아가 뻗은 마테리얼 H의 촉수가 라피의 배를 꿰뚫고도 왜 라피를 흡수하지 못했는가 / 답: 마테리얼 H(인디빌리아)는 니케의 NIMPH(378g)만 흡수하는데 라피에게는 NIMPH가 없었기 때문이다(main_36_05 L6-L16) / 근거: main_12_09에서 라피의 뇌에 NIMPH가 없다는 사실이 확인된 뒤 main_13_10에서 모더니아가 마테리얼 H의 촉수로 라피를 흡수하지 못해 의아해했고, main_36_05에서 마테리얼 H가 니케의 NIMPH만 흡수했다는 사실이 밝혀져 두 장면을 결합하면 원인이 설명된다.
+- Neon record_whole:NOT_A_REVEAL — main_13_10 L70~71: 모더니아: ···어? / 모더니아: 왜 흡수가 안되죠?
+- Neon record_whole:NOT_A_REVEAL — main_36_05 L15~16: 라피: 그럼 인디빌리아는 니케의 NIMPH만 흡수했다는 얘기야? / 레비아탄: 그런 것 같은데?
+
+### C1__150__009 (A3_0804)
+
+- 원 rationale: 질문: 보안이 철저한 시지 패러리스 이용 통로를 통해 금서고에 침입한 인물은 누구인가 / 답: 시지 패러리스 소속인 K다(lord_for_justice_08 L11-L12) / 근거: 아르카나가 시지 패러리스 이용 통로임을 밝히며 K를 바라보았고, 뒤 장면에서 금서고에서 사라진 책들이 K가 있던 안전 가옥에서 발견된다.
+
+### DI2__008__024 (A3_0805)
+
+- 원 rationale: 상태: 며칠 전 지휘관이 조사를 도와주겠다고 답하자 레이블이 감사해하며 이로써 데이트에 한 걸음 다가갔다고 기뻐한다 / 선후·근거: label_01 첫머리 회상 구간(며칠 전)에서 전날 준비와 당일 외출에 앞서 드러난 레이블의 연애 기대다
+- Neon temporal_anchor:ANCHOR_INVALID — label_01 L2~2: 며칠 전.
+- Neon temporal_anchor:ANCHOR_INVALID — label_01 L36~37: 레이블: 가, 감사합니다···! / 레이블: 조, 좋아··· 이, 이걸로··· 데이트에··· 한걸음 다가갔···.
+- Neon temporal_anchor:ANCHOR_INVALID — label_01 L49~49: 당일 아침.
+
+### D1__054__043 (A3_0809)
+
+- 원 rationale: 상태: 지휘관의 요청에 신데렐라가 왕자님 대신 주인님이라 고쳐 부르고 지휘관이 맞아라고 호응하여 메이드복 착용 중 주인님 호칭 합의가 성립한다 / 선후·근거: 같은 장면 most_beautiful_maid_02 L48-L55의 요청에 이어 L64-L69에서 실제로 주인님이라 부르며 합의된다
+- Neon prev_link_ids:ROLEPLAY_LINKED_TO_CANON — most_beautiful_maid_02 L49~49: 그 메이드복을 입고 있는 동안, 신데렐라는 메이드니까.
+- Neon prev_link_ids:ROLEPLAY_LINKED_TO_CANON — most_beautiful_maid_02 L53~53: 날 왕자님이 아닌 [주인님]이라고 불러줘.
+- Neon prev_link_ids:ROLEPLAY_LINKED_TO_CANON — most_beautiful_maid_02 L64~65: 신데렐라: 그럼 왕자··· 아니, 주인님도. / 신데렐라: 메이드 카페에서 일하는 메이드로서의 내 모습을 보고 싶다는 거지?
+- Neon progression:ROLEPLAY_LINKED_TO_CANON — most_beautiful_maid_02 L49~49: 그 메이드복을 입고 있는 동안, 신데렐라는 메이드니까.
+- Neon progression:ROLEPLAY_LINKED_TO_CANON — most_beautiful_maid_02 L64~65: 신데렐라: 그럼 왕자··· 아니, 주인님도. / 신데렐라: 메이드 카페에서 일하는 메이드로서의 내 모습을 보고 싶다는 거지?
+
+### D1__147__047 (A3_0810)
+
+- 원 rationale: 상태: 방주로 들어가기로 결정하고 중앙 정부로 통합하는 계약 자리에서, V.T.C.가 지상에서 하던 연구를 방주에서도 이어갈 수 있도록 미실리스 인더스트리와 협약해 M.M.R.이라는 독자적인 연구소를 가질 수 있게 하는 조건을 제시해 계약서에 명시했다 / 선후·근거: 방주 입주 및 중앙 정부 통합 계약 시점의 협약 조건임을 원문이 직접 밝힌다
+- Neon bidirectional:BIDIRECTIONAL_WRONG — good_world_12 L23~25: 백학: V.T.C.는 지상에서 연구하던 것들을 방주에서도 이어서 연구할 수 있도록, / 백학: 미실리스 인더스트리와 협약하여 / 백학: M.M.R.이라는 독자적인 연구소를 가질 수 있게 하는 것을.
+- Neon bidirectional:BIDIRECTIONAL_WRONG — good_world_12 L35~36: 백학: 그리고 각 세력의 대표가 모인 자리에서, / 백학: 계약서에 다음과 같이 명시하였죠.
+
+### D1__163__069 (A3_0814)
+
+- 원 rationale: 상태: 에피넬의 상태를 전하는 루마니에게 지휘관이 자신이 에피넬을 지키겠다고 다짐한다 / 선후·근거: epinel_01 선택 갈래에서 지휘관이 보호 의지를 말한다
+- Neon context_scope:WRONG_CONTEXT_SCOPE — epinel_01 L236~236: 내가 잘 케어할게
+- Neon context_scope:WRONG_CONTEXT_SCOPE — epinel_01 L238~238: 내가 에피넬을 지킬게
+
+### C1__033__014 (A3_0826)
+
+- 원 rationale: 질문: 왜 라피에게서 '레드 후드'가 발현되게 되었는가 / 답: 과거 D.E.E.P.이 쌍둥이 초거대 코어의 공존 가능성을 시험하기 위해 양산형인 라피와 페어리 테일 모델인 레드 후드에게 공존 시술을 행했기 때문이다(footstep_walk_run_20 L155-L172) / 근거: 라피 본인도 정확히 몰랐던 이중 코어·레드 후드 공존의 기원이 D.E.E.P.의 시도에 있음을 후속 장면(footstep_walk_run_25, 26)과 결합해 확인할 수 있다.
+- Neon record_whole:NOT_A_REVEAL — blabla_rapi_004 L16~16: 레드 후드 말씀이시군요.
+- Neon record_whole:NOT_A_REVEAL — blabla_rapi_004 L25~25: 저도 정확히 이것이 무엇인지 모릅니다.
+- Neon record_whole:NOT_A_REVEAL — footstep_walk_run_20 L163~164: D.E.E.P.: 페어리 테일 모델과 양산형은 시도해 본 적이 없다. / D.E.E.P.: 이건 좋은 기회가 되겠군.
+- Neon record_whole:NOT_A_REVEAL — footstep_walk_run_20 L167~168: D.E.E.P.: 공존의 가능성을 열어둬야 하지. / 레드 후드: 뭐라는 거야.
+
+### DR1__021__015 (A3_0827)
+
+- 원 rationale: 상태: 메어리에게 치료가 불가능하다는 답을 들은 솔린이 노라를 조금이라도 더 오래 살게 하고 진짜 꿈을 이뤄주고 싶다는 뜻을 밝힌다 / 선후·근거: 노라가 아까 객실에서 얘기하는 것을 다 들었다고 말한 직전 객실 대화 회상으로, 같은 이야기 진행상 앞 기록 DR1__021__014 뒤의 일이다
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — terminus_ticket_21 L10~10: 노라: 아까 객실에서 얘기하는 거, 다 들었다.
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — terminus_ticket_21 L40~42: 솔린: 메어리, 의사잖아···. 대단한 의사잖아···! / 솔린: 어떻게 해도 안되는 거야?! / 메어리: 죄송해요.
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — terminus_ticket_21 L65~66: 솔린: 그게, 할매를 조금이라도 더 오래 살게 할 방법인 거지? / 솔린: ···할매의 진짜 꿈을 이뤄줄 수 있다면.
+
+### D1__080__006 (A3_0831)
+
+- 원 rationale: 상태: 마리안이 미러가 자신을 이렇게 만들어준 덕분에 여신상을 막아설 수 있다며 고맙다는 말을 하고 싶다고 밝힌다 / 선후·근거: 공식 연표 960인 chapter_49_04에서 마리안이 직접 말한 현재 감사 표현이다
+- Neon record_whole:QUOTE_CONTEXT_DISTORTED — chapter_49_04 L14~15: 마리안: 고맙다는 말은 하고 싶어요. / 마리안: 저를 이렇게 만들어준 덕분에, 저걸 막아설 수 있으니까.
+- Neon record_whole:QUOTE_CONTEXT_DISTORTED — chapter_49_04 L18~19: 마리안: 글쎄요. 말씀드려야 하나요? / 마리안: 사람도, 니케도, 랩쳐도, 그 어떤 것도 아닌 당신에게.
+- Neon record_whole:QUOTE_CONTEXT_DISTORTED — chapter_49_04 L55~55: 마리안: 아주··· 불쾌해요.
+
+### D1__082__035 (A3_0834)
+
+- 원 rationale: 상태: 지문이 그레텔을 리틀 머메이드의 잃어버린 동료로 지목한다 / 선후·근거: mudfish_00 L28-L36의 회상 장면(flashback)으로 성립 시점을 특정하지 않아 독립 기록으로 둔다
+- Neon record_whole:SAME_STATE_SPLIT — mudfish_00 L29~29: 필사적으로 지상에 올라 동료들을 찾아다닌지 수년.
+- Neon record_whole:SAME_STATE_SPLIT — mudfish_00 L34~34: 리틀 머메이드: [···그레텔.]
+- Neon record_whole:SAME_STATE_SPLIT — mudfish_00 L36~36: 그녀는 아직 잃어버린 동료들을 전부 찾아내지 못했다.
+- Neon bidirectional:BIDIRECTIONAL_WRONG — mudfish_00 L34~34: 리틀 머메이드: [···그레텔.]
+- Neon bidirectional:BIDIRECTIONAL_WRONG — mudfish_00 L36~36: 그녀는 아직 잃어버린 동료들을 전부 찾아내지 못했다.
+
+### D1__040__003 (A3_0835)
+
+- 원 rationale: 상태: 잉그리드가 언더월드 퀸이 도반과의 트러블 때문에 근신 중이었다고 말한다 / 선후·근거: main_23_02 이전의 트러블을 언급한 제3자 진술이며 해당 트러블의 성립 시점이 원문에서 특정되지 않으므로 standalone으로 둔다
+- Neon bidirectional:BIDIRECTIONAL_WRONG — main_23_02 L111~111: 잉그리드: 언더월드 퀸을? 도반과의 트러블 때문에 근신 중 아니었나?
+
+### D1__171__046 (A3_0837)
+
+- 원 rationale: 상태: 수정에 잠식된 라플라스 등 맞은편에서 레비아탄 뒤의 검은 액체가 솟아오르며 강철의 번뜩임이 보이고 레비아탄은 코어를 끌어안고 검은 액체 속으로 사라진다 / 선후·근거: main_36_11 L97, L105, L108-L112 지문에서 적대적 이탈 행동이 이루어진다
+
+### D1__022__018 (A3_0838)
+
+- 원 rationale: 상태: 맥스웰이 드레이크도 없던 시절 슈엔·맥스웰·라플라스를 완전 메티스 초기 중의 초기 멤버라고 부른다 / 선후·근거: project_matis_00 발화 장면 이전의 초기 시절을 회고하며 다른 기록과 선후 사슬을 이루지 않아 독립 기록으로 둔다
+- Neon record_whole:QUOTE_CONTEXT_DISTORTED — project_matis_00 L26~26: 슈엔: 이번에도 미실리스의 성과가 가장 낮으면···.
+- Neon record_whole:QUOTE_CONTEXT_DISTORTED — project_matis_00 L32~33: 슈엔: 새로운 슈트를 줄 때 지상에서 급하게 준 감이 있었기도 했으니까. / 슈엔: 오랜만에 얼굴도 볼 겸 겸사겸사 온 거야.
+- Neon record_whole:QUOTE_CONTEXT_DISTORTED — project_matis_00 L42~42: 맥스웰: 드레이크도 없던 시절의, 완전 메티스 초기 중의 초기 멤버잖아?
+- Neon record_whole:QUOTE_CONTEXT_DISTORTED — project_matis_00 L44~44: 라플라스: 그런 의미에서, 이번 테스트는 마치 프로토타입이었던 그 시절을 떠올리며!
+
+### C1__234__009 (A3_0840)
+
+- 원 rationale: 질문: 랩쳐가 인간을 발견하면 죽이지 않고 최대한 온전한 상태로 포획하려 하는 이유(인간이 쓸모가 있다는 의미)는 무엇인가 / 답: 랩쳐가 장기간 활동에 필요한 동력을 얻기 위해 인간을 포획해 재료로 썼기 때문이다(main_21_02 L3-L10) / 근거: hongryeon_01에서 홍련이 랩쳐가 인간을 온전히 포획하는 이유가 쓸모가 많기 때문이라 암시하고, main_21_02에서 세실이 초기 랩쳐가 동력 확보를 위해 인간을 포획해 재료로 썼음을 설명한다.
+
+### D1__157__010 (A3_0847)
+
+- 원 rationale: 상태: 신데렐라가 다시 와도 되는지 묻자 베르누이아가 망아지들을 데리고 돌아오라고 허락하고 신데렐라가 꼭 돌아오겠다고 답해 재방문 약속이 성립한다 / 선후·근거: 어제 저녁 연구실 회상 장면에서 D1__157__009의 요구 직후 상호 확인으로 약속이 성립한다
+- Neon temporal_anchor:ANCHOR_INVALID — gingerbreadhouse_17 L101~101: 어제 저녁. 가출 계획을 듣기 전, 베르누이아의 연구실.
+- Neon temporal_anchor:ANCHOR_INVALID — gingerbreadhouse_17 L164~168: 신데렐라: 우리가 여기에 다시··· 와도 돼? / 베르누이아: 그럼 얻을 것들만 다 얻고 도망칠 생각이었니? / 베르누이아: 이상한 생각 말고, 내 망아지들을 데리고 돌아올 생각이나 하렴. / 신데렐라: ··· ···. / 신데렐라: ···응. 꼭 돌아올게.
+
+### D1__148__072 (A3_0850)
+
+- 원 rationale: 상태: 한슨의 대답이 마음에 들지 않는다며 머스탱이 한슨에게 머스탱이라는 자리를 주기는 힘들겠다고 거절한다 / 선후·근거: 같은 회상 장면 앞 기록 D1__148__071의 신분 승계 제안을 일단 거절한다
+- Neon temporal_anchor:ANCHOR_INVALID — star_anis_22 L29~30: 현재. T.T. STAR 공연까지 2시간 전. / 테트라 라인 임원진용 병원.
+- Neon temporal_anchor:ANCHOR_INVALID — star_anis_23 L96~98: 머스탱: 흠···. / 머스탱: 이건 좀 마음에 안 드는 대답이군. / 머스탱: [머스탱]을 주긴 좀 힘들겠어.
+
+### DI2__009__043 (A3_0861)
+
+- 원 rationale: 상태: 율하에게 무슨 일이 있느냐는 질문에 애드미가 율하에게는 일방적으로 혼나기만 한다고 답한다 / 선후·근거: blabla_admi_005의 선택지 한 갈래에서만 나오는 진술이라 독립 기록으로 둔다
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — blabla_admi_005 L42~42: 율하에겐 일방적으로 혼나기만 해서
+
+### D1__040__039 (A3_0864)
+
+- 원 rationale: 상태: 요한이 세실의 말에 이어 방주도 에덴에 관여할 수 없으며 방주가 무너져도 그것뿐인 얘기라고 방주→에덴 방향의 불개입을 말한다(에덴→방주 불개입은 세실의 말로 D1__040__038) / 선후·근거: eden_spear_00(연표 800)에서 요한이 밝힌 입장이다
+
+### D1__169__016 (A3_0868)
+
+- 원 rationale: 상태: 도로시가 요한과 함께 있던 에덴 소속 니케 3기가 모두 에덴의 중앙 연구실에서 세실의 손에 의해 태어난 첨단 기술의 필그림이라고 설명한다 / 선후·근거: main_19_09 L87-L96에서 과거 세실이 해당 필그림 3기를 제작한 사실을 말하며 제작 시점은 특정되지 않아 독립 기록으로 둔다
+- Neon target:WRONG_TARGET — main_19_09 L88~89: 도로시: 에덴으로 오시는 길에,  이곳 소속의 니케 3기를 만나셨겠죠? / 도로시: 요한과 함께 있던 그 아이들이요.
+- Neon target:WRONG_TARGET — main_19_09 L95~96: 도로시: 그들 모두 아득한 첨단 기술로 제작된 필그림이랍니다. / 도로시: 모두 이곳에서,  세실의 손에 의해 태어났죠.
+
+### D1__053__005 (A3_0878)
+
+- 원 rationale: 상태: 잉그리드가 엠마 일행은 알아야 할 것 같다며 라피에게 무슨 일이 일어났고 어떤 비밀이 있었는지 미리 알려주어 신뢰·배려를 보였다고 엠마가 말한다 / 선후·근거: 연표 640의 main_31_05 이전 과거 일을 말하나 성립 장면을 특정할 수 없어 독립으로 둔다
+- Neon record_whole:NON_RELATION_ONE_OFF_EVENT — main_31_05 L36~37: 엠마: 응. 잉그리드가 말해줬어. / 엠마: 우리는 알아야 할 것 같다면서.
+
+### D1__201__037 (A3_0888)
+
+- 원 rationale: 상태: 전보다 편해져 잡담도 많이 하고 조율할 부분도 많았다는 말에 K가 그런가라며 신경 쓰지 않아 잘 모르겠다고 답한다 / 선후·근거: 앞 기록 D1__201__036에 이어 바로 뒤 줄(L79)에서 K가 의문을 표한다
+- Neon bidirectional:BIDIRECTIONAL_WRONG — church_07 L77~79: 아르카나: 네. 전보다는 좀 편해져서 잡담도 많이 해요. / D: 네가 추가로 출입 허가를 받으면서 조율해야 할 부분이 많더군. / K: 그런가? 신경 안 써서 잘 모르겠는데.
+
+### D1__112__022 (A3_0889)
+
+- 원 rationale: 상태: 홍련이 지휘관과 자신은 인사까지 차릴 필요 없는 우리 사이이자 오랜 시간을 함께 보낸 친한 사이라고 말한다 / 선후·근거: 두 이야기에서 홍련이 쌍방 친밀 관계를 거듭 말하며 연표 없는 메모가 함께 있어 독립으로 둔다
+- Neon record_whole:SAME_STATE_SPLIT — memories_teller_13 L121~121: 홍련: 뭘 인사까지. 우리 사이에.
+- Neon record_whole:SAME_STATE_SPLIT — blabla_pioneer_002 L61~61: 이또한친한이들과오랜시간을보낸증거이니
+- Neon record_whole:SAME_STATE_SPLIT — new_year_new_sword_14 L23~26: 이런 시대에 살고 있다는 게 믿기지 않을 정도로, / 참 좋은 도령이라고 할 수 있지. / 홍련: 음~ 도령 생각하니, 또 보고 싶구만. / 홍련: 조만간 또 좋은 술을 들고~ 놀러 가야겠군.
+
+### C1__066__037 (A3_0890)
+
+- 원 rationale: 질문: 의식을 잃은 그레이브가 왜 관 속의 아나키오르를 자신의 보물·우상·이상향이라 부르며 애타게 되찾으려 하는가 / 답: 관 속의 존재는 그레이브가 언체인드로 고쳐 더 이상 헬레틱이 아닌 신데렐라이기 때문이다(main_32_03 L3-L11) / 근거: 헬레틱 아나키오르를 향한 그레이브의 순수한 헌신에 당황했던 라피가 main_32_03에서 신데렐라가 이미 탈헬레틱화되었음을 확인한다.
+- Neon record_whole:NOT_A_REVEAL — main_31_10 L284~284: 그레이브: 나의··· 보물···.
+- Neon record_whole:NOT_A_REVEAL — main_31_10 L290~291: 그레이브: 나의··· 우상···. / 그레이브: 나의··· 이상··· 향···.
+- Neon record_whole:NOT_A_REVEAL — main_32_03 L3~6: 라피: 아나키오르··· 아니. 신데렐라는 이제 헬레틱이 아니라고? / 그레이브: 아니다. / 라피: ···최초의 헬레틱으로 등록되었다고 하던데. / 그레이브: 고쳤다.
+- Neon record_whole:NOT_A_REVEAL — main_32_03 L8~8: ···언체인드.
+- Neon record_whole:NOT_A_REVEAL — main_32_03 L11~11: 그레이브: !! 맞다!
+
+### D1__080__050 (A3_0891)
+
+- 원 rationale: 상태: 도로시가 홍련 앞에서 스스로를 임시 리더라고 칭하며 직접 나서려 한다 / 선후·근거: 공식 연표 40인 red_ash_21에서 임시 리더 복종 거래가 성립한 뒤 연표 51인 ark_guardian_02에서 도로시가 임시 리더 지위를 자처한다
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — ark_guardian_02 L97~101: 도로시: 금방 왔네요. 아무 말도 못 하고 온 건 아니죠? / 홍련: ··· ···. / 도로시: ··· ···. / 도로시: 하아··· 안 되겠네요. 일단은 임시 리더인 제가···. / 홍련: 스노우 화이트를! 아이 취급하지 마시게!
+
+### D1__076__023 (A3_0895)
+
+- 원 rationale: 상태: 식스오가 에닉이 미끼로 둔 엔드리스의 하이 스펙 하드웨어에 자신을 모두 집어넣어 장악하고, 그 바디로 방주 공중을 날며 카운터스와 교전한다 / 선후·근거: main_45_04에서 엔드리스를 장악하고 이어지는 main_45_06에서 같은 장악 상태로 바디를 운용한다
+- Neon relation_type:WRONG_RELATION_TYPE — main_45_04 L63~66: 식스오는 그렇게나 바랬던 하이 스펙의 하드웨어에 자신을 모두 집어넣는다. / 그리고 느껴지는 실체감에, 다시 한번 환호한다. / 에닉: 식스오가 미끼를 물었습니다. / 에닉: 엔드리스. 식스오에게 장악당한 것을 확인.
+- Neon relation_type:WRONG_RELATION_TYPE — main_45_04 L107~108: 에닉: 반면, 엔드리스는 아직 자아가 싹트지 않았습니다. / 에닉: 미끼로 쓰기에 적합합니다.
+
+### D1__178__016 (A3_0900)
+
+- 원 rationale: 상태: 사장이 중앙 정부 니케 관리부의 고위 간부 몇과 연줄을 맺고 주기적으로 그들에게 막대한 양의 부를 안겨줬다 / 선후·근거: license_to_kill_10의 서류철 지문에서 과거 행적으로 서술되며 성립 시점을 특정할 수 없어 standalone으로 둔다
+- Neon target:WRONG_TARGET — license_to_kill_10 L35~36: 사장은 중앙 정부 니케 관리부의 고위 간부 몇과 연줄이 있었으며, / 주기적으로 그들에게 막대한 양의 부를 안겨줬다.
+
+### D1__156__034 (A3_0902)
+
+- 원 rationale: 상태: 특무대원이 은퇴를 잠시 미루고 오스왈드의 데이터 조작 부탁을 수락해 평범한 니케로 둔갑시키기로 한다 / 선후·근거: 같은 01장면 통화에서 앞 기록 D1__156__032의 안부 확인 뒤 오스왈드의 요청을 받아들여 조력이 성립한다
+- Neon progression:FALSE_CHANGE — pretty_star_01 L232~233: 특무대원: ···그, 특무실장님 딸이기도 해서 혹시나 특이 사항이 없을까 싶어 데이터를 좀 확인해 봤는데요. / 특무대원: 프리시아. 타고났습니다.
+- Neon progression:FALSE_CHANGE — pretty_star_01 L258~260: 특무대원: 알겠습니다. 평범하기 짝이 없는 니케로 둔갑시켜 보겠습니다. / 오스왈드: 가능하겠습니까. / 특무대원: 저희가 늘 하던 일이지 않습니까. 간단합니다.
+
+### D1__157__009 (A3_0904)
+
+- 원 rationale: 상태: 베르누이아가 신데렐라에게 다시 돌아와서 침식 메커니즘을 알려줄 생각이나 하라고 요구한다 / 선후·근거: 어제 저녁 가출 계획을 듣기 전 연구실 회상 장면에서 귀환과 침식 메커니즘 공유를 요구한다
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — gingerbreadhouse_17 L101~101: 어제 저녁. 가출 계획을 듣기 전, 베르누이아의 연구실.
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — gingerbreadhouse_17 L162~163: 베르누이아: 헛소리 말고, / 베르누이아: 다시 돌아와서 침식 메커니즘을 알려줄 생각이나 하거라.
+
+### C1__047__029 (A3_0914)
+
+- 원 rationale: 질문: 왜 앨리스는 북부의 현실을 '하트 여왕' 같은 동화 속 개념으로 인식하고 말하는가 / 답: 앨리스가 과거 동화책 '이상한 나라의 앨리스'를 읽기만 해도 행복해져서 매일 그것만 읽었기 때문이다(alice_01 L104-115) / 근거: 앨리스가 부르는 '하트 여왕'·'토끼 씨'가 동화 '이상한 나라의 앨리스'의 등장인물이며, 과거 매일 그 책만 읽으며 행복을 느꼈다는 회상이 간접적으로 그 배경을 설명한다.
+- Neon record_whole:CLUE_TO_CLUE_ONLY — main_05_04 L54~54: 앨리스: 이곳은 나쁜 하트 여왕 때문에 얼어버린 세계에요.
+- Neon record_whole:CLUE_TO_CLUE_ONLY — alice_01 L104~104: 토끼 씨는 이상한 나라의 앨리스를 골라 주었습니다.
+- Neon record_whole:CLUE_TO_CLUE_ONLY — alice_01 L113~115: 앨리스: 예전에는 매일매일 이것만 읽었었는데···. / 앨리스: 너무 좋아해서. / 앨리스: 이 책을 읽기만 해도 행복해졌었어요.
+
+### DR1__015__007 (A3_0922)
+
+- 원 rationale: 상태: 위장 중인 D가 본명 D를 부른 지휘관에게 목소리를 낮추어 시그널 앞에서는 '디아나'라고 불러 달라고 요청한다 / 선후·근거: 같은 장면 앞 줄의 DR1__015__006에서 시그널에게 디아나로 불린 직후 시그널이 자리를 비운 사이 지휘관에게도 같은 가명 호칭 유지를 당부하므로 줄 순서에 따라 잇는다
+- Neon prev_link_ids:ROLEPLAY_LINKED_TO_CANON — observation_post_07 L36~38: D: 네? D라뇨? 저, 말인가요? / D가 목소리 낮추어 말했다. / D: (시그널 앞에선 디아나라 불러줘.)
+- Neon prev_link_ids:ROLEPLAY_LINKED_TO_CANON — observation_post_07 L26~26: 시그널: 디아나, 잠시 여기서 기다리고 계세요.
+- Neon progression:ROLEPLAY_LINKED_TO_CANON — observation_post_07 L36~38: D: 네? D라뇨? 저, 말인가요? / D가 목소리 낮추어 말했다. / D: (시그널 앞에선 디아나라 불러줘.)
+- Neon progression:ROLEPLAY_LINKED_TO_CANON — observation_post_07 L87~88: 시그널: 디아나는 어땠나요? / D: 음~
+- Neon order_basis:ORDER_BASIS_UNSUPPORTED — observation_post_07 L36~38: D: 네? D라뇨? 저, 말인가요? / D가 목소리 낮추어 말했다. / D: (시그널 앞에선 디아나라 불러줘.)
+- Neon order_basis:ORDER_BASIS_UNSUPPORTED — observation_post_07 L87~88: 시그널: 디아나는 어땠나요? / D: 음~
+
+### DR1__008__006 (A3_0929)
+
+- 원 rationale: 상태: 길로틴이 메이든을 동료이자 벗·친구, 영혼으로 맺어진 전장의 불꽃으로 여기며 두 사람의 동료·우정 관계를 거듭 말한다 / 선후·근거: main_23_18에서 메이든이 쓰러질 때 동료로 생각하고 있었음을 깨닫고, 여러 이야기에서 일관되게 벗·마음이 맞는 동료·친구로 일컫는다
+- Neon record_whole:SAME_STATE_SPLIT — d.ark_hero_04 L93~93: 길로틴: 벗이여. 굳이 나서서 고통을 짊어질 필요는···.
+- Neon record_whole:SAME_STATE_SPLIT — d.ark_hero_04 L97~98: 길로틴: 다만, 무슨 일이 있을 땐 이 몸이 개입할 거다. / 길로틴: 그것만큼은 이 길로틴 드 메피스토도 양보할 수 없다.
+- Neon record_whole:SAME_STATE_SPLIT — main_23_18 L59~60: 길로틴: 내가 분노하고 있었음을. / 길로틴: 내가 메이든을 동료로 생각하고 있었음을.
+- Neon record_whole:SAME_STATE_SPLIT — ice_dragon_saga_08 L11~11: 길로틴: 메이든··· 벗으로서 진심 어린 충고 하나 하지.
+
+### D1__148__009 (A3_0933)
+
+- 원 rationale: 상태: 아니스가 한슨에게 중요한 일이 맞는지 거듭 따져 물은 뒤 지금처럼 늦지 말고 빨리 해결하고 돌아오라고 질책한다 / 선후·근거: 같은 이야기의 앞 기록 D1__148__008 뒤에 이어지는 star_anis_19에서 늦은 한슨을 다그치는 태도로 바뀐다
+
+### C1__135__003 (A3_0936)
+
+- 원 rationale: 질문: 단순 마비를 일으키던 침식이 왜 말이나 행동을 단조롭게 반복하게 하는 이상 침식 반응으로 발전했나 / 답: 레드 슈즈가 자신의 인격 데이터를 침식에 심어 개량했으나 인격 데이터가 우수하지 못해 다채로운 행동을 하지 못하고 랩쳐에게 유리한 행동만 반복하게 되었기 때문이다(old_tales_20 L45-L57) / 근거: 단순 마비에서 반복 행동으로 변한 초기 이상 침식의 양상과 레드 슈즈가 말한 개량형 침식의 증상·한계가 일치한다.
+
+### D1__015__038 (A3_0939)
+
+- 원 rationale: 상태: 수송기에서 지휘관이 은화에게 "덕분에 살았어. 고맙···."이라며 목숨을 구해 준 데 감사를 표하다 말이 끊긴다. 은화의 냉담한 응답(D1__015__001)과 방향이 다른 지휘관→은화의 감사다 / 선후·근거: main_04_11(연표 160) L46의 선택지 대사이며 같은 방향의 다른 기록과 잇지 않고 독립 기록으로 둔다
+- Neon record_whole:NON_RELATION_ONE_OFF_EVENT — main_04_11 L46~46: 덕분에 살았어. 고맙···.
+- Neon record_whole:NON_RELATION_ONE_OFF_EVENT — main_04_11 L49~50: 은화: 말 걸지 마. / 은화: 명령이라서 응했을 뿐이니까.
+
+### DR1__020__022 (A3_0943)
+
+- 원 rationale: 상태: 시킬 일을 묻는 벨벳에게 지휘관이 밥부터 부탁하고 주인님을 위해 힘내보겠다는 벨벳을 따라 주방으로 향하며 일일 전속 메이드 체험이 시작된다 / 선후·근거: 앞 기록(DR1__020__021)의 제안 직후 지휘관의 요청과 이동으로 체험이 성립한다
+- Neon temporal_anchor:ANCHOR_INVALID — velvet_01 L9~12: 순간 다시 머리가 아파오며, 뒤죽박죽이던 기억이··· 조금씩 맞춰지기 시작했다. / 그래, 그건 어제 있었던 일이다. / 지잉- / 벨벳: 안뇽♥
+
+### DR1__003__055 (A3_0947)
+
+- 원 rationale: 상태: 지휘관이 힘을 가지게 된 때에도 아니스는 자신의 동료일 것이라고 말하고, 제3자들에게 아니스를 신하가 아닌 내 동료라고 규정한다 / 선후·근거: 본편과 서브퀘스트·개인 에피소드에서 아니스를 동료로 지목하는 지휘관의 같은 진술이 되풀이된다
+- Neon record_whole:SAME_STATE_SPLIT — main_28_02 L81~81: 이건 너희를 위한 것이기도 해.
+- Neon record_whole:SAME_STATE_SPLIT — main_28_02 L93~93: 너희들의 편을 들어주고 싶어.
+- Neon record_whole:SAME_STATE_SPLIT — main_28_02 L128~128: 그때도 너희는 내 동료일 테니까.
+
+### D1__034__021 (A3_0952)
+
+- 원 rationale: 상태: 요한이 과거 방주의 매스컴에서 자신이 지휘관 자격의 징표로 '샛별'이라는 이름으로 불렸다고 별칭의 유래를 밝힌다 / 선후·근거: main_20_13 이전 방주 시절 매스컴의 호칭 유래를 회고하나 최초 명명 시점은 특정되지 않아 독립 기록으로 둔다
+- Neon target:WRONG_TARGET — main_20_13 L150~151: 요한: 방주의 매스컴에서는 [샛별]이라는 이름으로 불리기도 했다. / 요한: 지휘관으로서 네 위에 설 자격은 있다는 의미···.
+- Neon relation_type:WRONG_RELATION_TYPE — main_20_13 L150~151: 요한: 방주의 매스컴에서는 [샛별]이라는 이름으로 불리기도 했다. / 요한: 지휘관으로서 네 위에 설 자격은 있다는 의미···.
+
+### DR1__001__057 (A3_0968)
+
+- 원 rationale: 상태: 뇌세척 뒤 지휘관 곁에 머무는 마리안이 지휘관이 다치는 것이 싫다며 자신들을 공격한 이들에게 총을 쏘고 자신이 지휘관을 지켜주겠다고 거듭 다짐한다 / 선후·근거: 처분·뇌세척 이후인 main_14_05, main_14_07과 외전 first_affection_05에서 다시 지휘관 보호 의지를 되풀이한다
+- Neon record_whole:SAME_STATE_SPLIT — main_00_00 L47~49: 마리안: 걱정 마세요. / 마리안: 저는 당신을 지키니까요. / 마리안: 무슨 일이 있어도.
+- Neon record_whole:SAME_STATE_SPLIT — main_01_03 L38~39: 마리안: 지휘관. 제 뒤에 있으세요. / 마리안: 제가 반드시 지켜드릴게요.
+- Neon record_whole:SAME_STATE_SPLIT — main_14_07 L87~88: 마리안: 걱정 마세요. / 마리안: 제가 지켜드릴게요.
+- Neon record_whole:SAME_STATE_SPLIT — first_affection_05 L15~15: 마리안: 어서 가요 지휘관! 제가 지켜줄게요!
+
+### D1__016__029 (A3_0969)
+
+- 원 rationale: 상태: 아니스가 엔더슨을 우리 부사령관 아저씨라 부르며 자신들의 뒤를 봐주고 있다고 말한다 / 선후·근거: 연표 310(main_14_10)에서 엔더슨의 비호·후원 관계 진술이 처음 확인된다
+- Neon target:WRONG_TARGET — main_14_10 L13~13: 네온: 음··· 그럼 우린 어떡하나요?
+- Neon target:WRONG_TARGET — main_14_10 L17~17: 아니스: 우리 부사령관 아저씨가 뒤를 봐주고 있는데도?
+
+### DR1__021__012 (A3_0974)
+
+- 원 rationale: 상태: 지상 선로 발견으로 AZX가 소수의 시민과 동행해 출격하게 되자 솔린이 달려와 자신이 준 티켓이 있으니 노라도 함께 지상에 올라갈 수 있다고 알린다 / 선후·근거: 회상 도입문이 길었던 기다림의 끝이자 여행 시작의 날이라 밝히고 솔린이 자신이 준 티켓을 언급하므로 앞 기록 DR1__021__010의 티켓 선물 뒤이자 지상 여정 이전이다
+- Neon temporal_anchor:ANCHOR_INVALID — terminus_ticket_00 L20~21: 길었던 기다림의 끝. / 그 시작의 날로 되돌아 가보겠다.
+- Neon temporal_anchor:ANCHOR_INVALID — terminus_ticket_00 L43~44: 솔린: 아니, 그게 아냐! / 솔린: 노라 할매도 같이 가는 거라고!
+- Neon anchor:ANCHOR_INVALID — terminus_ticket_00 L54~55: 솔린: 그래서, 노라 할매도 올라갈 수 있어. / 솔린: 내가 준 티켓이 있으니까!
+
+### D1__118__013 (A3_0985)
+
+- 원 rationale: 상태: 라푼젤이 마리안은 현재 방주로 돌아갈 수 있을지 기약이 없어 방주가 머물 곳이 되지 못한다고 말한다 / 선후·근거: 연표 320인 second_affection_06 현재 시점의 거주 불가 상태 진술이다
+- Neon relation_type:WRONG_RELATION_TYPE — second_affection_06 L48~51: 라푼젤: 마리안에겐 머물 곳이 필요해요. / 라푼젤: 아직 제대로 여물지 않은 정신인데, 중심을 잡아줄 물리적인 것이 필요해요. / 라푼젤: 장소만큼 확실한 것이 없겠죠. / 라푼젤: 방주는 마리안에게 그런 곳이 되지 않겠죠. 쫓겨난 곳이고, 돌아갈 수 있을지 기약이 없는 곳이니까요.
+
+### D1__171__036 (A3_0986)
+
+- 원 rationale: 상태: 인간을 대체하고 싶은 것이냐는 물음에 레비아탄이 자신들은 인간을 대체하려 하지 않고 인간과 함께 살아갈 생각도 하지 않는다고 밝힌다 / 선후·근거: main_36_05 L42-L49에서 확인되는 단일 기록이다
+
+### D1__174__024 (A3_0990)
+
+- 원 rationale: 상태: 네온의 바디 자체가 D.E.E.P.에게 옥새 같은 열쇠가 되어 밖에 있는 수리된 D.E.E.P.들을 네온이 입맛대로 부릴 수 있다고 에테르가 말한다 / 선후·근거: main_44_17 회상 구간에서 에테르가 설명한 권한이며 회상 기록에 별도 anchor를 두지 않아 standalone으로 둔다
+- Neon temporal_anchor:ANCHOR_INVALID — main_44_17 L225~225: 1시간 전. M.M.R. P층.
+- Neon temporal_anchor:ANCHOR_INVALID — main_44_17 L269~269: 에테르: 지금 저 밖에 있는, 수리된 D.E.E.P.들을 네 입맛대로 부릴 수 있어.
+
+### D1__158__057 (A3_0992)
+
+- 원 rationale: 상태: 기사 댓글 작성자가 보도와 반대로 마일즈 부사령관이 다 망친 일을 샛별(요한)이 수습해 준 것이라 들었다고 전언한다 / 선후·근거: 같은 장면에서 앞 기록 D1__158__056의 지난 20일 방어전 기사에 정면으로 반박하는 댓글이며, 별칭 샛별만 나와 가능성으로 둔다
+- Neon record_whole:NON_RELATION_ONE_OFF_EVENT — 데일리아크기사스크랩_04 L12~12: ㄴ ?? 이거 반대 아님? 마일즈 부사령관이 다 말아먹은 거 샛별이 수습해준 거라던데
+
+### D1__013__051 (A3_0996)
+
+- 원 rationale: 상태: 에닉에게 잘 말해 달라는 부탁에 지휘관이 "약속할게."라고 하자 슈엔이 "그, 그래. 고마워."라고 답한다. 지휘 관계(D1__013__026)와 별개인 슈엔→지휘관의 감사다 / 선후·근거: 같은 장면 main_26_15 L31-34의 문답이며 같은 방향의 다른 기록과 잇지 않는다
+
+### B1__event_lost_relics__fading_affection__part_003__007 (A3_1001)
+
+- 원 rationale: '벌써 따라오다니···!', '점점··· 빠르게 따라오고 있어.'에는 직접 화자 지문이 없으나, 마리안과 지휘관이 블랙스미스의 진동을 함께 감지해 도망치는 상황이며 직후 마리안은 존댓말('지휘관 이쪽으로···!')로 외치는 반면 평서형 반말('~있어')을 쓰는 동행자는 지휘관(7호, char_지휘관)이므로 가능성으로 판정한다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — fading_affection_2239 L4~6: 마리안은 패닉에 빠져, 지휘관을 이끌었다. / "지휘관 이쪽으로···!" / 그리고 지휘관을 이끌고, 호수에 반쯤 잠겨 있는 무너진 건물로 들어갔다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — fading_affection_2117 L7~7: [REDACT]지휘관[/REDACT]이 [REDACT]7호[/REDACT]가 아니 [REDACT]지휘관[/REDACT]이 아니 [REDACT]7호[/REDACT]가 남자가 마리안을 불렀지만, 뒤돌아보지 않는다.
+
+### DR1__001__095 (A3_1008)
+
+- 원 rationale: 상태: 검은 달의 고농도 다크 매터 때문인지 인자가 예전만큼은 아니라는 지휘관의 답을 듣고 라피가 마리안과의 끈이 완전히 사라진 게 아니라 다행이라고 평한다 / 선후·근거: chapter_50_25에서 제3자인 라피가 두 사람의 이어진 끈을 평가한다
+
+### D1__158__062 (A3_1015)
+
+- 원 rationale: 상태: 녹음자가 상대(레드 후드)를 친구라 부르며 그동안 같이 놀아서 즐거웠다고 친구 관계를 확인한다 / 선후·근거: 00장면과 03장면에서 같은 쌍방 친구 호칭이 유지되어 한 기록에 묶으며, 끝점 특정에 다른 장면(main_26_10) 결합이 필요해 가능성으로 둔다
+- Neon target:EVIDENCE_NOT_SUPPORT — 잘지내라친구_00 L2~7: 안녕 친구? 와 이거 생각보다 엄청 부끄럽네. / 그래도 이렇게라도 인사를 해야 할 것 같아서, / 부끄러움을 무릅쓰고 이 기계에다가 녹음하고 있는 거야. / 이거 잘 되고 있는 거 맞나? 뭐 잘 되겠지. / 네가 떠난 지 벌써··· 몇 년이지? 아무튼 오래됐네. / 보고 싶다 인마.
+- Neon target:EVIDENCE_NOT_SUPPORT — 잘지내라친구_03 L8~9: 그동안 같이 놀아서 즐거웠어. / 잘 지내라, 친구.
+
+### C1__039__021 (A3_1016)
+
+- 원 rationale: 질문: 율하는 지휘관 앞에서 왜 초조하게 다리를 떨며, 전날 호텔에서 지휘관이 무엇을 기억할까 신경 쓰는가 / 답: 전날 밤 호텔 방에서 취한 율하가 지휘관을 침대로 밀치고 목을 비롯해 이곳저곳을 물었다(yulha_03 L137-L144) / 근거: 지휘관이 기억을 잊었다는 말에 멈췄던 다리 떨기가, yulha_03에서 지휘관이 그 일을 기억났다고 하자 다시 시작된다(L160-L162). 초조함의 원인이라고 직접 말하지는 않아 가능성이다.
+- Neon record_whole:NOT_A_REVEAL — yulha_01 L7~8: 달달달달- / 율하가 한쪽 다리를 떨었다.
+- Neon record_whole:NOT_A_REVEAL — yulha_03 L140~140: 목을 물렸다.
+- Neon record_whole:NOT_A_REVEAL — yulha_03 L161~161: 율하가 한쪽 다리를 떨기 시작했다.
+
+### D1__152__026 (A3_1017)
+
+- 원 rationale: 상태: 마르차나가 최선을 다해 돕겠다는 티아와 나가 두 사람에게 고맙다고 말한다 / 선후·근거: 같은 장면 앞 기록 D1__152__023의 상의 제안 뒤 티아의 조력 다짐에 감사를 표한다
+
+### D1__082__056 (A3_1022)
+
+- 원 rationale: 상태: 우주에서 떨어진 리틀 머메이드가 그레텔의 이름을 부르고 그리워하며 찾기 위해 수년간 지상을 돌아다닌다 / 선후·근거: mudfish_00 L28-L37의 회상 장면(flashback)으로 성립 시점을 특정하지 않아 독립 기록으로 둔다
+- Neon record_whole:SAME_STATE_SPLIT — mudfish_00 L28~29: 우주에서 떨어져, / 필사적으로 지상에 올라 동료들을 찾아다닌지 수년.
+- Neon record_whole:SAME_STATE_SPLIT — mudfish_00 L34~37: 리틀 머메이드: [···그레텔.] / 지상을 돌아다닌 지 수년, / 그녀는 아직 잃어버린 동료들을 전부 찾아내지 못했다. / 그러니 그리운 그들을 찾기 위해, 다시 물 위로 올라가야 했다.
+
+### C1__045__005 (A3_1026)
+
+- 원 rationale: 질문: 기존 지휘관은 왜 랩쳐에게 먹힐 리 없는 소구경 대인 화기를 들고 인류의 원수라고 외치며 무모하게 돌격했는가 / 답: 사관학교의 짧은 교육 기간 동안 실전 지식 대신 인류를 구원할 영웅이라는 정신 교육을 주로 주입받아 무모하게 행동하기 때문이다(rapi_01 L99-L108) / 근거: 특정 개인을 직접 지칭하지는 않으나 같은 화자 라피가 지휘관들의 높은 사망률과 사고 원인을 사관학교의 정신 교육 실태로 설명한다.
+- Neon record_whole:NOT_A_REVEAL — main_00_04 L8~10: 아니스: 대인 화기를 들고는 랩쳐한테 막 쏴재끼더라고. / 아니스: [랩쳐-! 인류의 원수-!]라고 하면서. / 아니스: 그런 소구경 화기가 랩쳐한테 먹힐 리가 없을텐데도, 그랬어.
+- Neon record_whole:NOT_A_REVEAL — rapi_01 L99~100: 라피: 그래서 그 1년 동안 지휘관 후보생들은 정신 교육을 주로 받습니다. / 라피: 인류를 구원할 이는 너희들이다, 니케는 지휘관과 인류를 위해서만 존재한다.
+- Neon record_whole:NOT_A_REVEAL — rapi_01 L107~108: 라피: 그러다 보니 지휘관의 사망률은 매우 높습니다. / 라피: 제대로 된 지식 없이 작전에 투입되고, 니케를 막 다루는 행동 때문에 사고가 끊이지 않죠.
+
+### D1__003__068 (A3_1030)
+
+- 원 rationale: 상태: 비서 자리를 두고 농담하던 중 지휘관이 "그때도 너희는 내 동료일 테니까."라고 해 라피 일행을 자신의 동료로 지목한다. 동료 관계는 쌍방이고 화자는 지휘관이다 / 선후·근거: main_28_02(연표 610) L128의 진술이며 다른 기록과 사슬로 잇지 않는다
+- Neon record_whole:SAME_STATE_SPLIT — main_11_04 L26~26: [OPTION TEXT="내 동료들이 지켜줄 테니까."]
+- Neon record_whole:SAME_STATE_SPLIT — main_28_02 L128~128: [OPTION TEXT="그때도 너희는 내 동료일 테니까."]
+
+### D1__057__002 (A3_1039)
+
+- 원 rationale: 상태: 지휘관의 설명을 들은 은화가 헬레틱 중에서도 세력이 나뉘어 있고 포비스트는 일명 직계한테 열등감을 느끼고 있다고 정리한다 / 선후·근거: 공식 연표상 앞 기록(660) 뒤인 main_34_04(연표 670) L57-L59에서 포비스트의 대직계 반목 상태가 은화의 판단으로 이어진다
+
+### DR1__001__055 (A3_1041)
+
+- 원 rationale: 상태: 지휘관이 마리안이 입을 옷으로 자신의 잘 다려진 행사 셔츠를 샤워실에 넣어 주어 마리안이 이를 받아 입는다 / 선후·근거: first_affection_02에서 실제로 셔츠를 건네 입히고 first_affection_06에서 마리안이 지휘관이 준 옷이라고 되짚는다
+
+### B1__event_lost_relics__fading_affection__part_002__003 (A3_1042)
+
+- 원 rationale: 작성자 마리안과 동행해 랩쳐 무리를 처치한 뒤 반말로 말을 건네고 마리안이 존댓말로 답하는 동행자 지휘관의 목소리이며, fading_affection_2117과 maria-n_26을 통해 이 동행자 지휘관(7호)이 char_지휘관임이 확인된다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — fading_affection_2120 L4~4: 마리안과 지휘관은 큰 피해 없이 랩쳐 무리를 잡는 데 성공한다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — fading_affection_2120 L7~8: 마리안은 그들이 숨어있던 편의점을 바라보았다. / 자꾸 무언가 잊고 있다는 위화감이 느껴졌지만,
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — fading_affection_2120 L11~11: 그들이 가야 할 길은 멀기에 지금은 그저 앞으로 나아가기로 했다.
+
+### D1__197__019 (A3_1047)
+
+- 원 rationale: 상태: 손님이 왔다는 말 직후 숲속요정의 계정이 블록·삭제되어 지휘관의 메시지가 전달되지 않고 두 사람의 연락이 두절된다 / 선후·근거: 앞 기록 D1__197__017 직후인 숲속요정_00 L228-239에서 블록·삭제된 계정 안내가 거듭 뜨며 연락이 끊긴다
+
+### B1__event_lost_relics__fading_affection__part_004__020 (A3_1049)
+
+- 원 rationale: '마리안. 괜찮은 것 맞지?'라고 물은 뒤 마리안이 따라나서는 동행자가 같은 장면 지문(L0004)과 직전 대화 분기(2311)에서 직접 '지휘관'으로 서술되며, 2117 및 maria-n_24·maria-n_26으로 주인공 지휘관(char_지휘관)임이 확인된다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — fading_affection_2309 L4~4: 마리안은 아무런 기억을 떠올리지 못한 채, 미묘한 위화감을 안고 지휘관을 따라나선다.
+- Neon reveals_identity:FALSE_IDENTITY_REVEAL — fading_affection_2309 L4~4: 마리안은 아무런 기억을 떠올리지 못한 채, 미묘한 위화감을 안고 지휘관을 따라나선다.
+
+### D1__013__048 (A3_1056)
+
+- 원 rationale: 상태: 말도 없이 가버려 얼마나 섭섭했는지 아느냐는 엠마의 말에 라피가 "···미안해."라고 사과한다. 엠마→라피의 섭섭함(D1__013__043)과 방향이 다른 라피→엠마의 사과다 / 선후·근거: 재회 장면 main_04_11(연표 160) L64-65의 문답이며 같은 방향의 다른 기록이 없어 독립 기록으로 둔다
+
+### C1__180__012 (A3_1057)
+
+- 원 rationale: 질문: 한슨이 판을 한 번에 뒤집기 위해 택한 극단적인 방법은 무엇인가 / 답: 한슨 자신이 차량에서 숨진 채 발견된 것으로 꾸며 공개된 테트라 라인 비리 사태의 주모자 책임을 뒤집어쓰고 퇴장하는 것이다(star_anis_23 L135-L140) / 근거: star_anis_16에서 극단적인 방법을 결심하고 떠난 한슨이 에닉과의 신분 변경 계획을 실행한 뒤, 테트라 비리 폭로 직후 한슨의 사망 속보로 모든 비리의 주모자가 되는 전개가 이어진다.
+- Neon record_whole:NOT_A_REVEAL — star_anis_23 L136~137: 남자 아나운서: 테트라 라인에서 이사직을 맡고 있는 한슨이 오늘 오후 / 남자 아나운서: 평소 자신이 몰던 차량에서 숨진 채 발견되었다고 합니다.
+- Neon record_whole:NOT_A_REVEAL — star_anis_23 L140~141: 여자 아나운서: 이 모든 일의 주모자가 되겠네요. / 남자 아나운서: [되겠네]라는 말은 좀 위험하지 않을까요?
+- Neon record_whole:NOT_A_REVEAL — star_anis_23 L40~41: 한슨: 제가. / 한슨: 머스탱이 되겠습니다.
+- Neon record_whole:NOT_A_REVEAL — star_anis_23 L71~72: 한슨: 한슨은 죽습니다. / 한슨: 이 세상에 없는 사람이 되겠죠.
+
+### D1__077__032 (A3_1063)
+
+- 원 rationale: 상태: 홍련이 과거 언니와 함께 검 한 자루를 들고 랩쳐들과 싸우기만 하던 나날을 보내다 언니가 화무십일홍만 남기고 죽었다고 회고한다 / 선후·근거: over_zone_11(연표 60)에서 과거 전우·자매로서 함께 싸운 시절을 돌아본 회고다
+- Neon bidirectional:BIDIRECTIONAL_WRONG — over_zone_11 L64~65: 홍련: 언니와 함께 검 한 자루 들고 랩쳐들과 싸우기만 하던 나날의 연속이었네. / 홍련: 그러다 언니가 죽어버렸지. 이 검, 화무십일홍만 남겨놓고.
+- Neon subject:DIRECTION_REVERSED — over_zone_11 L64~64: 홍련: 언니와 함께 검 한 자루 들고 랩쳐들과 싸우기만 하던 나날의 연속이었네.
+- Neon target:DIRECTION_REVERSED — over_zone_11 L64~64: 홍련: 언니와 함께 검 한 자루 들고 랩쳐들과 싸우기만 하던 나날의 연속이었네.
+
+### C1__052__004 (A3_1068)
+
+- 원 rationale: 질문: 에바가 '고독'이라는 마음을 이해하고 있는 것 같다는 에블라의 생각이 단순한 망상이었나, 실제 감정이었나 / 답: 에바와 에블라 박사가 융합해 탄생한 퀸의 기원은 실제로 외로움이라는 감정이며 그 외로움을 채워 줄 반려를 찾는다(maria-n_17 L64-L65) / 근거: 일기장에서 에블라가 A.I 에바의 '고독' 이해 여부를 의심하고, 같은 장면 앞부분(maria-n_17 L35)에서 에바와 에블라의 융합체로 밝혀진 퀸의 기원이 외로움이라고 설명한다.
+
+### D1__171__005 (A3_1077)
+
+- 원 rationale: 상태: 그레이브가 라피는 갓데스와 이어져 있으니 직접 전해 주는 것이 맞다고 말한다 / 선후·근거: main_33_00 L146-L147 회상 구간에서 발화된 기록으로 별도 성립 장면을 특정할 수 없어 standalone으로 둔다
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — main_33_00 L144~144: 그레이브: 너 레드 후드 이어받았다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — main_33_00 L146~147: 그레이브: 갓데스와 이어져있다. / 그레이브: 그러니 네가 전해주는 게 맞다.
+
+### B1__event_lost_relics__fading_affection__part_002__017 (A3_1083)
+
+- 원 rationale: 뛰어가도 괜찮겠냐는 작성자 마리안의 질문에 잘 따라가겠다고 반말로 답하는 동행자 지휘관의 목소리로 L2~L4가 화자를 지휘관으로 연결하며, fading_affection_2117·maria-n_26에서 이 지휘관(7호)이 char_지휘관임이 확인된다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — fading_affection_2227 L2~4: 지휘관이 묘하게 초조해 보인다고 느낀 마리안은 이상하게 자신도 함께 초조해진다고 느꼈다. / "지금부터 뛰어가게 될 텐데, 괜찮으시겠어요?" / "괜찮아. 잘 따라갈게."
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — fading_affection_2117 L6~7: "마리안!!" / [REDACT]지휘관[/REDACT]이 [REDACT]7호[/REDACT]가 아니 [REDACT]지휘관[/REDACT]이 아니 [REDACT]7호[/REDACT]가 남자가 마리안을 불렀지만, 뒤돌아보지 않는다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — maria-n_26 L480~481: 에닉: 7호의 행방 확인 중. / 에닉: 니케 마리아 타입 처분 후 스쿼드 04-F의 지휘관으로 임명.
+
+### C1__214__012 (A3_1086)
+
+- 원 rationale: 질문: 쪽지 작성자는 누구에게 왜 '잘 잤냐고 물어보지 않기'를 하지 말아야 할 일 첫 번째로 적어 두었는가 / 답: 마리안이 자신과의 기억이 지워진 채 수송기에 잠들어 있던 7호(지휘관)가 잠에서 깨어났을 때, 오늘 임무를 함께하게 된 초면의 니케로 대해야 했기 때문이다(fading_affection_8301 L5-L15) / 근거: 같은 쪽지의 '가위바위보'·'파란 장미'·'사랑한다고 말하지 않…' 항목이 마리안과 7호의 추억과 일치하며, fading_affection_8301에서 수송기 안에서 눈을 뜬 7호에게 마리안이 처음 만난 임무 동행자로 인사하는 장면이 이어진다.
+- Neon record_whole:NOT_A_REVEAL — 하지 말아야 할 일_00 L2~2: 1. 잘 잤냐고 물어보지 않기.
+- Neon record_whole:NOT_A_REVEAL — fading_affection_8301 L5~13: 나는 눈을 뜬다. / "??" / 익숙한 듯 낯선 수송기 안이다. / "벌써··· 깨어나셨군요···." / 놀란 표정의 여성은 이내, 다정하게 웃는다. / "안녕하세요?" / "전··· 오늘 임무를 함께하게 된···." / 그녀가 말을 흐린다. / "니케예요."
+
+### D1__059__004 (A3_1099)
+
+- 원 rationale: 상태: 릴리바이스가 레드 후드와 스노우 화이트를 친구 관계로 언급하며 친구로서 잘 달래 주라고 권한다 / 선후·근거: red_ash_03에서 확인되는 제3자 릴리바이스의 진술이다
+- Neon bidirectional:BIDIRECTIONAL_WRONG — red_ash_03 L88~90: 릴리바이스: 가서 좀 달래줘. / 레드 후드: 어··· 네가 직접 하는 게 낫지 않을까? / 릴리바이스: 친구로서 잘 달래주란 얘기야. 내가 가면 위로 말고는 해줄 게 없을걸?
+
+### D1__030__023 (A3_1110)
+
+- 원 rationale: 상태: 라푼젤이 자신이 알던 레드 후드는 어떤 적이나 어려운 임무 앞에서도 체념하지 않고 정면 돌파하는 사람이었다고 회고함 / 선후·근거: red_ash_09 L108-L111에서 이전부터 알아 온 레드 후드의 모습을 말하나 성립 시점은 특정되지 않아 독립 기록으로 둠
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — red_ash_09 L108~111: 라푼젤: 있잖아요, 레드 후드. / 라푼젤: 제가 아는 레드 후드라는 사람은 절대 포기하는 사람이 아니었어요. / 라푼젤: 어떤 적이 눈앞에 있든, 어떤 어려운 임무든. / 라푼젤: 욕과 고성을 내뱉으며 정면 돌파하는 사람이었지, [아 이건 안되겠구나]라고 체념하는 사람이 아니었어요.
+
+### C1__078__055 (A3_1115)
+
+- 원 rationale: 질문: 네온이 [P] 엘리베이터를 타고 내려가 도달한 장소의 정체는 무엇인가 / 답: 에닉에게 처벌받아 하반신 파츠를 잃고 유사 코어로 연명하는 V.T.C.의 기술 특화형 니케 집단 'D.E.E.P.'이 갇혀 있는 M.M.R. 지하 구역이다(main_43_14 L57-L82) / 근거: 엘리베이터와 P 문 너머 입구에서 마주친 존재들(main_41_11)에 대해 지엔이 그 장소와 D.E.E.P.의 정체를 설명한다.
+- Neon record_whole:NOT_A_REVEAL — main_40_14 L120~120: 크게 쓰인 [P] 알파벳만이 보였다.
+- Neon record_whole:NOT_A_REVEAL — main_43_14 L56~58: 네온: 그럼 제가 입구에서 봤던 분들은 V.T.C.의 생존자분들이신가요? / 지엔: 조금 달라요. 저것들은 D.E.E.P.이라고 하는데. / 지엔: V.T.C.가 만든 기술 특화형 니케들이에요.
+
+### C1__208__003 (A3_1119)
+
+- 원 rationale: 질문: 완전히 떠났다고 생각한 레드 후드와 관련해 라피를 특정 장소로 이끈 '무의식중의 무엇'의 실체는 무엇이며 레드 후드는 정말 완전히 사라진 상태였는가 / 답: 레드 후드가 완전히 사라진 것이 아니라 라피의 코어에 레드 후드의 미약한 에너지가 아직 남아 있었고 이후에야 완전히 융합되어 사라짐(main_35_00 L5-L6) / 근거: 피라_00 L90-L92에서 라피는 레드 후드가 완전히 떠났고 무의식중의 무엇일 뿐이라 추측했으나, 이후 main_34_12와 main_35_00 L5-L6에서 코어에 남아 있던 미약한 에너지가 라피와 완전히 융합되었음이 밝혀진다.
+- Neon record_whole:NOT_A_REVEAL — 피라_00 L90~92: 라피: 그건 아닙니다. / 라피: 레드 후드는 떠났습니다. 완전히. / 라피: 아마 제가 레드 후드와 함께 있을 때 새겨진 무의식중의 무엇이겠죠.
+- Neon record_whole:NOT_A_REVEAL — main_35_00 L5~6: 잉그리드: 일단···. / 잉그리드: 코어에 남아있던 미약한 에너지는 사라졌다. 정황상 너와 완전히 융합되었다고 보는 게 맞겠군.
+
+### D1__188__022 (A3_1124)
+
+- 원 rationale: 상태: 혼자 트롬베를 타고 가려는 크라운에게 T.A.L.O.S.가 자신도 차임·킬로와 마찬가지로 속도가 느려질 것을 염려해 말을 아끼고 있으나 마리안의 안부가 걱정되어 동행하고 싶다고 밝힌다 / 선후·근거: 에덴 인근 지상 시점으로부터 며칠 전 크라운 왕국 회상 장면에서 처음 제시되는 동행 희망 진술이다
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — goddess_fall_05 L2~2: 며칠 전, 크라운 왕국.
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — goddess_fall_05 L62~63: T.A.L.O.S.: 차임과 킬로는 지금 마리안의 안부가 걱정되어 동행하고 싶지만 속도가 느려질 것을 염려해 말을 아끼고 있는 것이라 판단됩니다. / T.A.L.O.S.: 저도 마찬가지입니다.
+
+### D1__074__004 (A3_1125)
+
+- 원 rationale: 상태: 함께 나서자는 스노우 화이트의 말에 라피가 두 사람을 '세븐스 드워프 자매'라 부르며 출격을 외친다 / 선후·근거: 연표 950인 chapter_48_05 L52-L53에서 라피가 두 사람을 자매 호칭으로 묶어 부르는 발언이 처음 나타난다
+- Neon claimants:WRONG_CLAIMANT — chapter_48_05 L52~54: 스노우 화이트: 우리도 간다! / 라피: 세븐스 드워프 자매! 출격이야! / 스노우 화이트: !! 좋다!
+
+### D1__020__029 (A3_1128)
+
+- 원 rationale: 상태: 잉그리드가 시뮬레이션 테스트에서 지휘관을 은화의 파트너로 선택해 시작을 지시한다 / 선후·근거: 연표가 없는 eunhwa_tactical_00 안의 회상 구간으로 다른 기록과 선후 근거가 없어 독립 기록으로 둔다
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — eunhwa_tactical_00 L42~43: 조금 전. / 잉그리드: 두 명 모두 왔나.
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — eunhwa_tactical_00 L130~131: 잉그리드: 어쨌든 이상의 이유가 제군을 은화의 파트너로 선택한 이유다. / 잉그리드: 다른 질문 사항이라도 있나?
+- Neon temporal_anchor:EVIDENCE_NOT_SUPPORT — eunhwa_tactical_00 L136~136: 잉그리드: 좋군. 그렇다면 시작하도록 해라.
+
+### C1__257__003 (A3_1132)
+
+- 원 rationale: 질문: 지휘관의 프로필에서 소속·계급·임관일 이외의 인적 사항은 왜 감춰져 공란으로 비어 있는가 / 답: 지휘관이 탄생한 프로젝트를 세상에 알리지 않기 위해 부사령관들과 3대 CEO들에게도 비밀로 한 채 극비리에 진행했기 때문이다(wisdom_spring_14 L88-L91) / 근거: 지휘관이 해당 프로젝트의 7호라는 설정을 결합하면, 미실리스 연구원인 맥스웰이 열람한 프로필에 임관 전 이력이 일절 공개되지 않은 까닭이 설명된다.
+
+### D1__051__055 (A3_1136)
+
+- 원 rationale: 상태: 트로니가 앞으로 함께하게 되었다며 잘 부탁한다고 정식으로 인사하자 지휘관도 잘 부탁한다고 화답해 상호 인사가 성립한다 / 선후·근거: 연표 미상 메신저 대화 blabla_trony_001에서 인사와 화답으로 성립하며 다른 기록과 선후 근거가 없어 사슬 밖에 둔다
+
+### DR1__023__006 (A3_1148)
+
+- 원 rationale: 상태: 닥터 마리아가 마리아-n의 말을 끊으며 자신에게 말을 걸지도 아무 말도 하지도 말라고 냉담하게 물리친다 / 선후·근거: 같은 장면에서 앞 기록 DR1__023__005의 요청을 곧바로 끊고 거절한다
+- Neon progression:FALSE_CHANGE — maria-n_10 L31~36: 닥터 마리아: 프로젝트는 끝이야. / 마리아-n: ···예? / 닥터 마리아: 응. 끝이야. / 닥터 마리아: 나는 실패했어. / 닥터 마리아: 너는 릴리바이스의 발끝에도 미치지 못했어. / 닥터 마리아: 앞으로도 그렇겠지. 가망이 없겠지.
+- Neon progression:FALSE_CHANGE — maria-n_10 L71~75: 마리아-n: 박사님이 알려주면 좋겠어요. / 마리아-n: 그래서 저는 박사님이 포기하지 않았으면 좋겠- / 닥터 마리아: 아, 네가 할 일을 알려줄게. / 닥터 마리아: 나한테 말 걸지 말고, 아무 말도 하지 마. / 닥터 마리아: 알겠지?
+- Neon prev_link_ids:FALSE_CHANGE — maria-n_10 L65~72: 마리아-n: 박사님. / 마리아-n: 저는 뭔가요. / 마리아-n: 뭘 위해 만들어졌나요. / 닥터 마리아: ···몰라. / 마리아-n: 저는 알고 싶어요. / 마리아-n: 하지만 저는 몰라요. 알 수 없어요. / 마리아-n: 박사님이 알려주면 좋겠어요. / 마리아-n: 그래서 저는 박사님이 포기하지 않았으면 좋겠-
+- Neon prev_link_ids:FALSE_CHANGE — maria-n_10 L31~36: 닥터 마리아: 프로젝트는 끝이야. / 마리아-n: ···예? / 닥터 마리아: 응. 끝이야. / 닥터 마리아: 나는 실패했어. / 닥터 마리아: 너는 릴리바이스의 발끝에도 미치지 못했어. / 닥터 마리아: 앞으로도 그렇겠지. 가망이 없겠지.
+
+### D1__030__012 (A3_1151)
+
+- 원 rationale: 상태: 사고 전환을 겪은 스노우 화이트의 머릿속 정보가 재조립되며 향후 전투에서 매우 유의미한 라푼젤에 대한 정보는 남기되 함께한 추억은 버림 / 선후·근거: ark_guardian_24(연표 51) L9-L11, L24-L28 지문으로 확인됨
 

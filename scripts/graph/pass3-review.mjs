@@ -62,6 +62,8 @@ export const gpaths = (run) => {
     groupsDir: path.join(root, 'groups'),
     reviewPlan: (g) => path.join(root, 'review', `plan_g${g2(g)}.json`),
     rewritePlan: (g) => path.join(root, 'review', `plan_g${g2(g)}_rewrite.json`),
+    recheckPlan: (g) => path.join(root, 'review', `plan_g${g2(g)}_recheck.json`),
+    recheckCandidates: (g) => path.join(root, 'review', `recheck_g${g2(g)}.json`),
     reviewBundles: path.join(root, 'review', 'bundles'),
     reviewShards: path.join(root, 'review', 'shards'),
     reviewStamps: path.join(root, 'review', 'stamps'),
@@ -86,11 +88,29 @@ export const gpaths = (run) => {
 // rationale의 줄 인용: "main_34_03 L28-L36"처럼 장면과 함께, 또는 "L67-L73"처럼 줄만
 const SCENE_CITE_RE = /(?<![A-Za-z0-9_.-])([A-Za-z][A-Za-z0-9.-]*(?:_[A-Za-z0-9.-]+)+)\s*L(\d+)(?:\s*[-~–]\s*L?(\d+))?/g;
 const BARE_CITE_RE = /(?<![A-Za-z0-9_.-])L(\d+)(?:\s*[-~–]\s*L?(\d+))?/g;
-export const citesOf = (text, defaultScene = null) => {
+// 한글·공백이 든 장면 ID("LIE CAUSE RECOL_14", "제니퍼f_00")는 위 정규식이 못 읽는다 → 등록 장면 목록에서 그런 ID만 골라 먼저 찾는다(2026-12-08)
+const specialCiteRe = new WeakMap();
+const specialCiteReOf = (sceneIds) => {
+  if (!sceneIds) return null;
+  if (specialCiteRe.has(sceneIds)) return specialCiteRe.get(sceneIds);
+  const ids = [...(sceneIds instanceof Map ? sceneIds.keys() : sceneIds)].filter((sid) => !/^[A-Za-z][A-Za-z0-9.-]*(?:_[A-Za-z0-9.-]+)+$/.test(sid)).sort((a, b) => b.length - a.length);
+  const re = ids.length ? new RegExp(`(${ids.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\s*L(\\d+)(?:\\s*[-~–]\\s*L?(\\d+))?`, 'gu') : null;
+  specialCiteRe.set(sceneIds, re);
+  return re;
+};
+/** sceneIds(선택): 등록 장면 ID 모음(같은 객체를 되풀이해 넘기면 정규식을 다시 만들지 않는다). 주면 한글·공백 장면 ID 인용도 읽는다 */
+export const citesOf = (text, defaultScene = null, sceneIds = null) => {
   const t = String(text ?? '');
   const out = [];
   const used = [];
+  const overlaps = (a, b) => used.some(([x, y]) => a < y && b > x);
+  const special = specialCiteReOf(sceneIds);
+  if (special) for (const m of t.matchAll(special)) {
+    out.push([m[1], Number(m[2]), Number(m[3] ?? m[2])]);
+    used.push([m.index, m.index + m[0].length]);
+  }
   for (const m of t.matchAll(SCENE_CITE_RE)) {
+    if (overlaps(m.index, m.index + m[0].length)) continue;
     out.push([m[1], Number(m[2]), Number(m[3] ?? m[2])]);
     used.push([m.index, m.index + m[0].length]);
   }
@@ -218,6 +238,8 @@ export const listGroups = (G) => (fs.existsSync(G.groupsDir) ? fs.readdirSync(G.
 /** 규칙 3.4 사용자 결정(2026-12-08, 맞장구·화자가 다른 되풀이) 전의 규칙 해시. 이 규칙으로 낸 판정의 같은 SAME_STATE_SPLIT 철회는 재판정으로 보낸다 */
 export const PRE_1208_RULES_SHA256 = new Set(['2fc6c7d8418c781654ee9a592e7d43fbffb9c5e1c83dd9ea91826373e3026e08']);
 export const OLD_RULES_SPLIT = 'old_rules_same_state_split';
+/** 규칙 3.4 밤 결정(38c84317, 2026-12-08 21:42) 전의 규칙 해시. 두 판정이 모두 이 뒤 규칙으로 났으면 3.4 재검토 후보에서 뺀다 */
+export const PRE_3_4_RULES_SHA256 = new Set([...PRE_1208_RULES_SHA256, '5ab84dfff26d5457a1efc4b9a2ead3b5ee11ff7ef07d11315b5fba11905d9b21']);
 
 /** 비교 기록 하나의 처리(합치는 규칙). oldRules: 두 판정 중 하나라도 12-08 결정 전 규칙으로 냈다 */
 // 두 판정이 모두 같은 상태 분할을 들었는지: 칸이 달라도(progression / record_whole) 같이 센다.
@@ -343,7 +365,7 @@ const nearContext = ({ sb, unit, inItems, ctx, kind }) => {
 
 /** 재판정자 이름(의견 이름표). 계획에 없으면 회차군 1·2의 Carbon */
 export const DEFAULT_REVIEWER = 'Opus';
-export const DEFAULT_REWRITER = 'Carbon';
+export const DEFAULT_REWRITER = 'Opus'; // 회차군 3부터 rationale 재작성도 Opus(사용자 결정 2026-12-08 밤, Max 플랜)
 /** 기록 → 재판정자 이름. 계획의 묶음에 reviewer가 있으면 그 묶음 기록은 그 이름(시험 묶음, 2026-12-08), 없으면 계획의 reviewer */
 const reviewerOf = (run, g) => {
   const plan = readJsonIfExists(gpaths(run).reviewPlan(g));
@@ -352,6 +374,8 @@ const reviewerOf = (run, g) => {
   for (const b of plan?.bundles ?? []) if (b.reviewer) for (const id of b.link_ids ?? []) byLink.set(id, b.reviewer);
   return (linkId) => byLink.get(linkId) ?? base;
 };
+/** 회차군 3부터 최종 판정 입력의 재판정 의견 이름표는 모델 이름 대신 '재판정자' */
+export const HIDE_REVIEWER_FROM_GROUP = 3;
 /** 회차군 3부터: rationale 재작성은 재판정에서 떼어 최종 판정 뒤 마지막 단계(P3W)로 미룬다(사용자 결정 2026-12-08) */
 export const DEFER_REWRITE_FROM_GROUP = 3;
 const rewriteDeferred = (run, g) => readJsonIfExists(gpaths(run).reviewPlan(g))?.deferred_rewrite === true;
@@ -360,6 +384,14 @@ const rewriteDeferred = (run, g) => readJsonIfExists(gpaths(run).reviewPlan(g))?
 const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT, reviewer = DEFAULT_REVIEWER, mode = g >= DEFER_REWRITE_FROM_GROUP ? 'rejudge' : 'all' } = {}) => {
   const G = gpaths(run);
   const grp = loadGroup(run, g);
+  let recheck = new Map();
+  let recheckCurrent = new Map();
+  if (mode === 'recheck') {
+    const cand = readJsonIfExists(G.recheckCandidates(g));
+    if (!cand) throw new Error(`재검토 후보가 없다: recheck-candidates --group=${g}부터`);
+    recheck = new Map(cand.candidates.map((c) => [c.link_id, `${RECHECK_REASON}:${c.patterns.join(',')}`]));
+    recheckCurrent = new Map(cand.candidates.map((c) => [c.link_id, c.current]));
+  }
   let adjudicated = new Set();
   if (mode === 'rewrite') {
     if (!rewriteDeferred(run, g)) throw new Error(`회차군 ${g}은 재작성을 재판정과 함께 했다(rewrite-input 대상 아님)`);
@@ -369,7 +401,8 @@ const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT, reviewer = D
     if (pending.length) throw new Error(`최종 판정이 끝나지 않았다: ${pending.map((b) => b.bundle_id).join(', ')}`);
     adjudicated = new Set(adj.bundles.flatMap((b) => b.link_ids));
   }
-  const wanted = (r) => (mode === 'all' ? !!r.task : mode === 'rejudge' ? r.task === 'rejudge' : r.task === 'rewrite' && !adjudicated.has(r.link_id));
+  const wanted = (r) => (mode === 'recheck' ? recheck.has(r.link_id) : mode === 'all' ? !!r.task : mode === 'rejudge' ? r.task === 'rejudge' : r.task === 'rewrite' && !adjudicated.has(r.link_id));
+  const judged = (r) => r.task === 'rejudge' || mode === 'recheck';
   const ctx = makeCtx();
   const src = new Map(grp.bundles.map((bid) => [bid, sourceBundle(run, bid)]));
   const p1 = new Map(grp.bundles.map((bid) => [bid, shardVerdicts(run, 1, bid)]));
@@ -386,7 +419,7 @@ const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT, reviewer = D
       if (!byPair.has(k)) byPair.set(k, []);
       byPair.get(k).push(r);
     }
-    for (const [pk, rs] of byPair) units.push({ bid, pk, kind: rs[0].kind, records: rs, weight: rs.reduce((n, r) => n + (r.task === 'rejudge' ? 1 : 0.5), 0) });
+    for (const [pk, rs] of byPair) units.push({ bid, pk, kind: rs[0].kind, records: rs, weight: rs.reduce((n, r) => n + (judged(r) ? 1 : 0.5), 0) });
   }
   const packs = [];
   let cur = null;
@@ -399,7 +432,7 @@ const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT, reviewer = D
   fs.mkdirSync(G.reviewBundles, { recursive: true });
   const planBundles = [];
   packs.forEach((pk, i) => {
-    const bundleId = `${mode === 'rewrite' ? 'P3W' : 'P3R'}${g}__${pad(i + 1)}`;
+    const bundleId = `${mode === 'rewrite' ? 'P3W' : mode === 'recheck' ? 'P3RX' : 'P3R'}${g}__${pad(i + 1)}`;
     const kind = pk.kind;
     const items = [];
     const context = [];
@@ -417,8 +450,9 @@ const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT, reviewer = D
         ranges.push(...rangesOfView(view));
         const a = p1.get(u.bid).get(r.link_id);
         const b = p2.get(u.bid).get(r.link_id);
-        if (r.task === 'rejudge') {
-          items.push({ link_id: r.link_id, task: 'rejudge', ...(r.rejudge_reason ? { reason: r.rejudge_reason } : {}), record: view, judgments: [stripVerdict(a), stripVerdict(b)] });
+        if (judged(r)) {
+          const reason = mode === 'recheck' ? recheck.get(r.link_id) : r.rejudge_reason;
+          items.push({ link_id: r.link_id, task: 'rejudge', ...(reason ? { reason } : {}), record: view, judgments: [stripVerdict(a), stripVerdict(b)], ...(mode === 'recheck' ? { current: recheckCurrent.get(r.link_id) } : {}) });
           ranges.push(...rangesOfVerdict(a), ...rangesOfVerdict(b));
         } else {
           const orig = ctx.origByKind[kind].get(r.link_id);
@@ -469,8 +503,8 @@ const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT, reviewer = D
       excerpt_chars: excerpt.length,
     });
   });
-  const plan = { schema_version: 'pass3-review-plan-0.1.0', run, group: g, reviewer, ...(mode === 'all' ? {} : mode === 'rejudge' ? { deferred_rewrite: true } : { stage: 'rewrite' }), generated_at: new Date().toISOString(), bundles: planBundles };
-  await writeJsonAtomic(mode === 'rewrite' ? G.rewritePlan(g) : G.reviewPlan(g), plan);
+  const plan = { schema_version: 'pass3-review-plan-0.1.0', run, group: g, reviewer, ...(mode === 'all' ? {} : mode === 'rejudge' ? { deferred_rewrite: true } : { stage: mode }), generated_at: new Date().toISOString(), bundles: planBundles };
+  await writeJsonAtomic(mode === 'rewrite' ? G.rewritePlan(g) : mode === 'recheck' ? G.recheckPlan(g) : G.reviewPlan(g), plan);
   return plan;
 };
 
@@ -506,7 +540,7 @@ export const checkRationale = (text, { kind, store, origById, evidenceRanges = [
   const t = normalizeWhitespaceOnly(text);
   if (t.length < RATIONALE_MIN || t.length > RATIONALE_MAX) errors.push(`길이가 ${RATIONALE_MIN}~${RATIONALE_MAX}자 밖이다(${t.length}자)`);
   if (kind === 'D' && !/^상태: .+ \/ 선후·근거: .+/.test(t)) errors.push('D rationale은 "상태: … / 선후·근거: …" 형식이다');
-  for (const [sid, a, b] of citesOf(t)) {
+  for (const [sid, a, b] of citesOf(t, null, store.sceneOrder ?? null)) {
     if (!store.has(sid)) { errors.push(`등록 장면이 아니다: ${sid}`); continue; }
     const total = store.lines(sid).length - 1;
     if (a < 1 || b > total || a > b) errors.push(`${sid} L${a}~L${b}가 장면(${total}줄) 밖이다`);
@@ -648,6 +682,102 @@ const reviewResults = (run, g) => {
     for (const it of readJson(path.join(G.reviewShards, `${b.bundle_id}.json`)).items) out.set(it.link_id, { ...it, review_bundle: b.bundle_id });
   }
   return out;
+};
+
+/** 3.4 재검토(P3RX) 결과: link_id → 출력 항목. 반영할 때 이 결과가 그 기록의 지금 상태보다 앞선다 */
+export const recheckResults = (run, g) => {
+  const G = gpaths(run);
+  const out = new Map();
+  for (const b of readJsonIfExists(G.recheckPlan(g))?.bundles ?? []) {
+    if (!stampValid(G.reviewStamps, G.reviewBundles, G.reviewShards, b.bundle_id)) continue;
+    for (const it of readJson(path.join(G.reviewShards, `${b.bundle_id}.json`)).items) out.set(it.link_id, { ...it, review_bundle: b.bundle_id });
+  }
+  return out;
+};
+
+// ---------------------------------------------------------------------------
+// 규칙 3.4(2026-12-08 밤, 38c84317) 전에 판정된 D 기록 재검토 후보
+
+export const RECHECK_REASON = 'rule_3_4_recheck';
+/** 3.4 새 내용별 기계 신호. 지금 상태(st.record)로 본다. 후보일 뿐이고 판정은 재판정자가 원문으로 한다 */
+export const recheckPatterns = (x) => {
+  const ids = (es) => (es ?? []).map((e) => e.entity_id ?? e.term_key ?? e.item_id ?? e.name);
+  const S = ids(x.subject);
+  const T = ids(x.target);
+  const C = ids(x.claimants);
+  const rt = x.rationale ?? '';
+  const out = [];
+  // 한 사람만의 쌍방 진술 → false
+  if (x.bidirectional === true && x.epistemic_status === 'claimed' && C.length === 1 && (S.includes(C[0]) || T.includes(C[0]))) out.push('one_sided_mutual');
+  // 회상을 장면으로 보여 주는 구간은 scene_present
+  if (x.temporal_anchor === 'past_before_scene' && /회상 장면|회상에서|회상으로 보여|플래시백|과거 장면/.test(rt)) out.push('shown_flashback');
+  // 도움 거절·협력 종료·거리 두기 = affinity_or_trust
+  if (x.relation_type !== 'affinity_or_trust' && /도움을? 거절|협력(을)? (끝|종료|그만)|거리를? 두|손을 떼|결별/.test(rt)) out.push('coop_end_type');
+  // 이탈·오사·자책·경기만으로 적대를 만들지 않음
+  if (x.relation_type === 'conflict_or_hostility' && /이탈|오사|사고|자책|자기를 탓|경기|승패|전적|시합/.test(rt)) out.push('weak_hostility');
+  return out;
+};
+
+/** 최종 판정 결과(도장이 맞는 묶음만): link_id → 출력 항목 */
+const adjudicationResults = (run, g) => {
+  const G = gpaths(run);
+  const out = new Map();
+  for (const b of readJsonIfExists(G.adjPlan(g))?.bundles ?? []) {
+    if (!stampValid(G.adjStamps, G.adjBundles, G.adjShards, b.bundle_id)) continue;
+    for (const it of readJson(path.join(G.adjShards, `${b.bundle_id}.json`)).items) out.set(it.link_id, { ...it, adj_bundle: b.bundle_id });
+  }
+  return out;
+};
+
+/** 회차군 1 최종 판정 중 12-08 규칙 결정(f9b3d5db)과 어긋난다고 본 기록(사용자 결정 기록 pass3-rule-decisions-1208) */
+export const RECHECK_MANUAL = { 1: ['D1__016__005', 'D1__168__023'] };
+
+/** 3.4(2026-12-08 밤, 38c84317) 전 규칙으로 판정된 D 기록에서 다시 볼 후보를 고른다(사용자 2026-12-09: 가장 품질 높은 쪽으로).
+ *  - 지금 상태(최종 판정 > 재판정 > 두 GPT 합침)에 3.4 신호가 걸리는 기록
+ *  - 회차군 1·2: 옛 규칙의 같은 상태 분할 철회(두 판정이 SAME_STATE_SPLIT로 같이 철회), 최종 판정을 받았어도 넣는다
+ *  - RECHECK_MANUAL
+ *  빼는 것: 회차군 3부터 감사·재판정을 받은 기록(새 규칙으로 봄) */
+const buildRecheckCandidates = async (run, g) => {
+  const G = gpaths(run);
+  const grp = loadGroup(run, g);
+  const ctx = makeCtx();
+  const reviews = reviewResults(run, g);
+  const adjs = adjudicationResults(run, g);
+  const p1 = new Map(grp.bundles.map((bid) => [bid, shardVerdicts(run, 1, bid)]));
+  const names = new Map();
+  for (const bid of grp.bundles) for (const a of sourceBundle(run, bid).allowed_refs) if (!names.has(a.key)) names.set(a.key, a.name);
+  const audited = g >= DEFER_REWRITE_FROM_GROUP ? new Set((readJsonIfExists(G.auditKey(g))?.entries ?? []).map((e) => e.link_id)) : new Set();
+  const manual = new Set(RECHECK_MANUAL[g] ?? []);
+  const oldBundles = new Set(grp.bundles.filter((bid) => [1, 2].some((p) => PRE_3_4_RULES_SHA256.has(readJson(path.join(pathsOf(run, p).stamps, `${bid}.json`)).rules_sha256))));
+  const candidates = [];
+  const skipped = { not_D: 0, judged_after_3_4: 0, new_rules: 0, pending: 0, retracted_no_signal: 0 };
+  for (const r of grp.records) {
+    if (r.kind !== 'D') { skipped.not_D += 1; continue; }
+    if (!oldBundles.has(r.bundle_id) && !manual.has(r.link_id)) { skipped.judged_after_3_4 += 1; continue; }
+    if (g >= DEFER_REWRITE_FROM_GROUP && (r.task === 'rejudge' || audited.has(r.link_id))) { skipped.new_rules += 1; continue; }
+    const orig = ctx.origByKind.D.get(r.link_id);
+    let st;
+    const adj = adjs.get(r.link_id);
+    if (adj && adj.verdict !== 'UNDECIDED') {
+      const rec = adj.verdict === 'RETRACT' ? orig : applyFix('D', orig, adj.verdict === 'NEEDS_FIX' ? adj.proposed : null, { store: ctx.store, names, additions: adj.evidence_additions ?? [] });
+      st = { verdict: adj.verdict, record: rec, by: 'adjudication' };
+    } else {
+      st = finalStateOf({ r, orig, p1v: p1.get(r.bundle_id).get(r.link_id), review: reviews.get(r.link_id), store: ctx.store, names, deferRewrite: true });
+    }
+    if (!st) { skipped.pending += 1; continue; }
+    const patterns = [];
+    if (g < DEFER_REWRITE_FROM_GROUP && r.outcome === 'agreed' && r.final_verdict === 'RETRACT' && citesSplitBoth(r) && !r.rejudge_reason) patterns.push(OLD_RULES_SPLIT);
+    if (manual.has(r.link_id)) patterns.push('adjudicated_before_rules');
+    if (st.verdict !== 'RETRACT') patterns.push(...recheckPatterns(st.record));
+    else if (!patterns.length) { skipped.retracted_no_signal += 1; continue; }
+    if (!patterns.length) continue;
+    const { rationale, ...view } = viewRecord('D', st.record, viewInputs('D'));
+    const decidedBy = st.by === 'adjudication' ? '최종 판정' : st.by === 'carbon' ? '재판정자' : 'GPT 1·2';
+    candidates.push({ link_id: r.link_id, bundle_id: r.bundle_id, patterns, current: { verdict: st.verdict, decided_by: decidedBy, record: view } });
+  }
+  const doc = { schema_version: 'pass3-recheck-candidates-0.2.0', run, group: g, rules_commit: '38c84317', generated_at: new Date().toISOString(), skipped, candidates };
+  await writeJsonAtomic(G.recheckCandidates(g), doc);
+  return doc;
 };
 
 // ---------------------------------------------------------------------------
@@ -1058,7 +1188,8 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false }
   const G = gpaths(run);
   const grp = loadGroup(run, g);
   const dis = readJson(`${G.adjudication(g)}_disagreements.json`);
-  const reviewerFor = reviewerOf(run, g);
+  // 회차군 3부터 최종 판정 입력에는 재판정자 모델 이름을 숨긴다(같은 모델 Opus가 자기 판정에 기울지 않게, 사용자 결정 2026-12-08 밤)
+  const reviewerFor = g >= HIDE_REVIEWER_FROM_GROUP ? () => '재판정자' : reviewerOf(run, g);
   const key = readJson(G.auditKey(g));
   const ctx = makeCtx();
   const cards = new Map();
@@ -1202,10 +1333,11 @@ const argValue = (args, name) => {
 const statusOf = (run, g, which) => {
   const G = gpaths(run);
   const list = which === 'review' ? (readJsonIfExists(G.reviewPlan(g))?.bundles ?? [])
+    : which === 'recheck' ? (readJsonIfExists(G.recheckPlan(g))?.bundles ?? [])
     : which === 'rewrite' ? (readJsonIfExists(G.rewritePlan(g))?.bundles ?? [])
     : which === 'adjudicate' ? (readJsonIfExists(G.adjPlan(g))?.bundles ?? [])
     : [...new Set((readJsonIfExists(G.auditKey(g))?.entries ?? []).map((e) => e.audit_bundle))].map((bundle_id) => ({ bundle_id }));
-  const dirs = which === 'review' || which === 'rewrite' ? [G.reviewStamps, G.reviewBundles, G.reviewShards]
+  const dirs = which === 'review' || which === 'rewrite' || which === 'recheck' ? [G.reviewStamps, G.reviewBundles, G.reviewShards]
     : which === 'adjudicate' ? [G.adjStamps, G.adjBundles, G.adjShards]
     : [G.auditStamps, G.auditBundles, G.auditShards];
   return list.map((b) => {
@@ -1245,6 +1377,21 @@ const main = async () => {
     return;
   }
 
+  if (cmd === 'recheck-candidates') {
+    const doc = await buildRecheckCandidates(run, needGroup());
+    const by = {};
+    for (const c of doc.candidates) for (const p of c.patterns) by[p] = (by[p] ?? 0) + 1;
+    console.log(`[recheck-candidates] 회차군 ${g}: 후보 ${doc.candidates.length}건(${Object.entries(by).map(([k, v]) => `${k} ${v}`).join(', ')}) | 뺀 것 ${JSON.stringify(doc.skipped)} → ${relPath(gpaths(run).recheckCandidates(g))}`);
+    return;
+  }
+
+  if (cmd === 'recheck-input') {
+    const plan = await buildReview(run, needGroup(), { reviewer: argValue(args, 'reviewer') ?? DEFAULT_REVIEWER, mode: 'recheck' });
+    for (const b of plan.bundles) console.log(`[recheck-input] ${b.bundle_id}: 재검토 ${b.rejudge}, 같은 쌍 다른 기록 ${b.context} | 입력 ${b.input_chars.toLocaleString()}자, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
+    console.log(`[recheck-input] 회차군 ${plan.group}(재판정자 ${plan.reviewer}): ${plan.bundles.length}묶음, 재검토 ${plan.bundles.reduce((n, b) => n + b.rejudge, 0)} → ${relPath(gpaths(run).recheckPlan(plan.group))}`);
+    return;
+  }
+
   if (cmd === 'review-input') {
     const plan = await buildReview(run, needGroup(), { reviewer: argValue(args, 'reviewer') ?? DEFAULT_REVIEWER });
     for (const b of plan.bundles) console.log(`[review-input] ${b.bundle_id}: 재판정 ${b.rejudge}, 재작성 ${b.rewrite}, 같은 쌍 다른 기록 ${b.context} | 입력 ${b.input_chars.toLocaleString()}자, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
@@ -1279,7 +1426,7 @@ const main = async () => {
     return;
   }
 
-  if (cmd === 'review-status' || cmd === 'rewrite-status' || cmd === 'audit-status' || cmd === 'adjudicate-status') {
+  if (cmd === 'review-status' || cmd === 'rewrite-status' || cmd === 'recheck-status' || cmd === 'audit-status' || cmd === 'adjudicate-status') {
     const rows = statusOf(run, needGroup(), cmd.split('-')[0]);
     for (const b of rows) console.log(`[${b.tag}] ${b.bundle_id}`);
     const n = (t) => rows.filter((b) => b.tag === t).length;
@@ -1311,7 +1458,7 @@ const main = async () => {
     return;
   }
 
-  throw new Error('명령: group [--make --limit=40 --tier=1 --bundles=a,b] | review-input --group=N | review-validate <id>… | review-status --group=N | rewrite-input --group=N(최종 판정 뒤) | rewrite-validate <id>… | rewrite-status --group=N | audit-input --group=N [--expand-fixes] | audit-validate <id>… | audit-status --group=N | audit-check --group=N | adjudicate-input --group=N [--max-items] [--all] | adjudicate-validate <id>… | adjudicate-status --group=N (모두 --run=main 기본)');
+  throw new Error('명령: group [--make --limit=40 --tier=1 --bundles=a,b] | review-input --group=N | recheck-candidates --group=N | recheck-input --group=N | recheck-status --group=N | review-validate <id>… | review-status --group=N | rewrite-input --group=N(최종 판정 뒤) | rewrite-validate <id>… | rewrite-status --group=N | audit-input --group=N [--expand-fixes] | audit-validate <id>… | audit-status --group=N | audit-check --group=N | adjudicate-input --group=N [--max-items] [--all] | adjudicate-validate <id>… | adjudicate-status --group=N (모두 --run=main 기본)');
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {

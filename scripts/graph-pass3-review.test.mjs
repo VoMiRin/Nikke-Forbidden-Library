@@ -24,6 +24,8 @@ test('rationale 줄 인용: 장면과 함께 쓴 인용, 줄만 쓴 인용은 �
   assert.deepEqual(citesOf('원문 L67-L73에서'), []);
   assert.deepEqual(citesOf('원문 L67-L73에서', 'main_01_02'), [['main_01_02', 67, 73]]);
   assert.deepEqual(citesOf('maria-n_13 L289에서 처음'), [['maria-n_13', 289, 289]]);
+  const ids = new Map([['LIE CAUSE RECOL_14', 0], ['제니퍼f_00', 1], ['main_01_02', 2]]);
+  assert.deepEqual(citesOf('LIE CAUSE RECOL_14 L98-103, 제니퍼f_00 L7, main_01_02 L1', null, ids), [['LIE CAUSE RECOL_14', 98, 103], ['제니퍼f_00', 7, 7], ['main_01_02', 1, 1]]);
   const adds = [{ scene_id: 'main_01_02', line_start: 4, line_end: 4 }, { scene_id: 'main_01_02', line_start: 9, line_end: 9 }];
   assert.deepEqual(citedAdditions('main_01_02 L1-L4에서', adds), [adds[0]]);
   assert.deepEqual(citedAdditions('L9에서', adds, 'main_01_02'), [adds[1]]);
@@ -110,4 +112,13 @@ test('neonOnlyRetract: Neon만 철회를 낸 갈림만 고른다', () => {
   assert.equal(neonOnlyRetract({ ...base, gpt: [{ verdict: 'RETRACT' }, { verdict: 'CONFIRMED' }] }), false);
   assert.equal(neonOnlyRetract({ ...base, carbon: { verdict: 'RETRACT' } }), false);
   assert.equal(neonOnlyRetract({ ...base, disagreement: 'neon_holds' }), false);
+});
+
+test('3.4 재검토 신호: 한 사람만의 쌍방 진술·보여 주는 회상', async () => {
+  const { recheckPatterns } = await import('./graph/pass3-review.mjs');
+  const e = (id) => ({ ref: 'entity', entity_id: id });
+  const base = { subject: [e('a')], target: [e('b')], claimants: [e('a')], bidirectional: true, epistemic_status: 'claimed', relation_type: 'affinity_or_trust', temporal_anchor: 'scene_present', rationale: '상태: … / 선후·근거: …' };
+  assert.deepEqual(recheckPatterns(base), ['one_sided_mutual']);
+  assert.deepEqual(recheckPatterns({ ...base, claimants: [e('c')] }), [], '제3자의 말은 쌍방이 맞다');
+  assert.deepEqual(recheckPatterns({ ...base, bidirectional: false, temporal_anchor: 'past_before_scene', rationale: '상태: 회상 장면에서 … / 선후·근거: …' }), ['shown_flashback']);
 });
