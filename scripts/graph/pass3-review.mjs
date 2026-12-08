@@ -344,7 +344,14 @@ const nearContext = ({ sb, unit, inItems, ctx, kind }) => {
 /** 재판정자 이름(의견 이름표). 계획에 없으면 회차군 1·2의 Carbon */
 export const DEFAULT_REVIEWER = 'Opus';
 export const DEFAULT_REWRITER = 'Carbon';
-const reviewerOf = (run, g) => readJsonIfExists(gpaths(run).reviewPlan(g))?.reviewer ?? 'Carbon';
+/** 기록 → 재판정자 이름. 계획의 묶음에 reviewer가 있으면 그 묶음 기록은 그 이름(시험 묶음, 2026-12-08), 없으면 계획의 reviewer */
+const reviewerOf = (run, g) => {
+  const plan = readJsonIfExists(gpaths(run).reviewPlan(g));
+  const base = plan?.reviewer ?? 'Carbon';
+  const byLink = new Map();
+  for (const b of plan?.bundles ?? []) if (b.reviewer) for (const id of b.link_ids ?? []) byLink.set(id, b.reviewer);
+  return (linkId) => byLink.get(linkId) ?? base;
+};
 /** 회차군 3부터: rationale 재작성은 재판정에서 떼어 최종 판정 뒤 마지막 단계(P3W)로 미룬다(사용자 결정 2026-12-08) */
 export const DEFER_REWRITE_FROM_GROUP = 3;
 const rewriteDeferred = (run, g) => readJsonIfExists(gpaths(run).reviewPlan(g))?.deferred_rewrite === true;
@@ -1051,7 +1058,7 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false }
   const G = gpaths(run);
   const grp = loadGroup(run, g);
   const dis = readJson(`${G.adjudication(g)}_disagreements.json`);
-  const reviewer = reviewerOf(run, g);
+  const reviewerFor = reviewerOf(run, g);
   const key = readJson(G.auditKey(g));
   const ctx = makeCtx();
   const cards = new Map();
@@ -1128,15 +1135,15 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false }
         const entry = key.entries.find((e) => e.link_id === r.link_id);
         const n = neon.get(entry.audit_id);
         const opinions = [{ by: 'GPT 1', ...stripVerdict(a) }, { by: 'GPT 2', ...stripVerdict(b) }];
-        if (rv?.task === 'rejudge') opinions.push({ by: reviewer, ...stripVerdict(rv), rationale_new: rv.rationale_new });
-        if (rv?.task === 'rewrite') opinions.push({ by: reviewer, rationale_new: rv.rationale_new, fix_doubtful: rv.fix_doubtful, doubt_line_refs: rv.doubt_line_refs });
+        if (rv?.task === 'rejudge') opinions.push({ by: reviewerFor(r.link_id), ...stripVerdict(rv), rationale_new: rv.rationale_new });
+        if (rv?.task === 'rewrite') opinions.push({ by: reviewerFor(r.link_id), rationale_new: rv.rationale_new, fix_doubtful: rv.fix_doubtful, doubt_line_refs: rv.doubt_line_refs });
         opinions.push({ by: 'Neon', saw: cards.get(entry.audit_id).claim, verdict: n.verdict, evidence_tier: n.evidence_tier, independent_confidence: n.independent_confidence, issues: n.issues });
         items.push({
           link_id: r.link_id,
           task: 'adjudicate',
           disagreement: row.disagreement,
           record: view,
-          current: { verdict: st.verdict, decided_by: st.by === 'carbon' ? reviewer : 'GPT 1·2', record: stView },
+          current: { verdict: st.verdict, decided_by: st.by === 'carbon' ? reviewerFor(r.link_id) : 'GPT 1·2', record: stView },
           opinions,
         });
         ranges.push(...rangesOfView(view), ...rangesOfView(stView), ...rangesOfVerdict(a), ...rangesOfVerdict(b));
