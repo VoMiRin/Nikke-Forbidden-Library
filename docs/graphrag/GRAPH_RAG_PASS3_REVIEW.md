@@ -1,6 +1,6 @@
-# GraphRAG Pass 3 재판정과 rationale 재작성 (Gemini Carbon)
+# GraphRAG Pass 3 재판정과 rationale 재작성
 
-이 문서는 Pass 3 재판정자(Gemini Carbon)가 읽는다. 판정 기준은 `GRAPH_RAG_PASS3_RULES.md`이고, 이 문서는 재판정 묶음의 입력·출력과 일하는 순서를 정한다.
+이 문서는 Pass 3 재판정자가 읽는다(회차군 1·2는 Gemini Carbon, 회차군 3부터 Opus). 판정 기준은 `GRAPH_RAG_PASS3_RULES.md`이고, 이 문서는 재판정 묶음의 입력·출력과 일하는 순서를 정한다.
 
 ## 1. 할 일
 

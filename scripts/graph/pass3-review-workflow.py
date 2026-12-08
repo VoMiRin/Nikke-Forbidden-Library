@@ -1,5 +1,5 @@
 # Pass 3 재판정·rationale 재작성을 agy run_workflow로 돌리는 스크립트(Pass 2 D 판정 스크립트를 따른다, 2026-12-07).
-# 감독관(Gemini Carbon)이 run_workflow(ScriptPath=<이 파일 절대 경로>, Args={"run": "main", "group": 1})로 실행한다.
+# 감독관(회차군 1·2는 Gemini Carbon, 3부터 Opus — 2026-12-08)이 run_workflow(ScriptPath=<이 파일 절대 경로>, Args={"run": "main", "group": 1})로 실행한다.
 # Args: run(기본 main), group(필수), bundles(재판정 묶음 ID 목록, 주면 그것만), max_followups
 # 일반 python3로는 돌지 않는다(agent·parallel·log·phase·args는 run_workflow가 넣어 준다).
 #

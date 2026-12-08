@@ -1,6 +1,6 @@
 // Pass 3 두 판정을 합친 뒤의 단계(2026-12-07 사용자 승인: 합치는 규칙·근거 보강 반영 방식)
 // - 회차군(group): 두 GPT 판정이 모두 통과한 묶음 몇십 개를 한 단위로 묶고, 그때의 비교 결과를 고정한다
-// - 재판정(review, Gemini Carbon): 판정이 갈린 기록과 같은 구조 수정(B)은 기록 전체를 다시 판정하고,
+// - 재판정(review, 회차군 1·2는 Gemini Carbon, 3부터 Opus — 2026-12-08 사용자, Carbon quota): 판정이 갈린 기록과 같은 구조 수정(B)은 기록 전체를 다시 판정하고,
 //   같은 기계 수정(A) 중 rationale을 다시 써야 하는 기록은 rationale 한 칸만 새로 쓴다
 // - 감사(audit, Gemini Neon): GPT·Carbon 판정과 Pass 2 rationale·확신도를 가린 블라인드 카드로 원문만 보고 판정한다
 //   재판정 기록은 전수, 같은 수정(A)·같은 철회는 25%, 확정은 위험 가중 5%(설계 2.4절)
@@ -336,7 +336,11 @@ const nearContext = ({ sb, unit, inItems, ctx, kind }) => {
   return samePair.filter((x) => picked.has(x.link_id));
 };
 
-const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT } = {}) => {
+/** 재판정자 이름(의견 이름표). 계획에 없으면 회차군 1·2의 Carbon */
+export const DEFAULT_REVIEWER = 'Opus';
+const reviewerOf = (run, g) => readJsonIfExists(gpaths(run).reviewPlan(g))?.reviewer ?? 'Carbon';
+
+const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT, reviewer = DEFAULT_REVIEWER } = {}) => {
   const G = gpaths(run);
   const grp = loadGroup(run, g);
   const ctx = makeCtx();
@@ -438,7 +442,7 @@ const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT } = {}) => {
       excerpt_chars: excerpt.length,
     });
   });
-  const plan = { schema_version: 'pass3-review-plan-0.1.0', run, group: g, generated_at: new Date().toISOString(), bundles: planBundles };
+  const plan = { schema_version: 'pass3-review-plan-0.1.0', run, group: g, reviewer, generated_at: new Date().toISOString(), bundles: planBundles };
   await writeJsonAtomic(G.reviewPlan(g), plan);
   return plan;
 };
@@ -995,7 +999,7 @@ const reviewMarkdown = (res, grp, ctx) => {
   for (const [s, v] of Object.entries(res.strata)) lines.push(`- ${s}: ${v.audited}장 중 갈림 ${v.disagree}`);
   lines.push(`- 같은 수정(A)·같은 철회 표본 불일치율 ${(100 * res.fix_sample.rate).toFixed(1)}% (층마다 문턱 ${100 * res.fix_sample.threshold}%)${res.fix_sample.expand_needed ? ` → **${res.fix_sample.expand_strata.join('·')} 나머지 전부 감사로 확대**(audit-input --expand-fixes=${res.fix_sample.expand_strata.join(',')})` : ''}`);
   lines.push(`- 확신도: 같음 ${res.confidence.same}, 한 단계 차이 ${res.confidence.one}(최종 값 유지), 두 단계 ${res.confidence.two} | evidence_tier 다름 ${res.evidence_tier_differs}`, '');
-  lines.push('| 카드 | 기록 | 층 | 갈림 | 최종 | Neon | GPT 1 / 2 | Carbon |', '|---|---|---|---|---|---|---|---|');
+  lines.push('| 카드 | 기록 | 층 | 갈림 | 최종 | Neon | GPT 1 / 2 | 재판정 |', '|---|---|---|---|---|---|---|---|');
   const fmt = (v) => (v ? `${v.verdict}${v.issues?.length ? ` ${v.issues.join(' ')}` : ''}` : '-');
   for (const r of res.disagreements) {
     const n = r.neon;
@@ -1021,6 +1025,7 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS } = {}) => {
   const G = gpaths(run);
   const grp = loadGroup(run, g);
   const dis = readJson(`${G.adjudication(g)}_disagreements.json`);
+  const reviewer = reviewerOf(run, g);
   const key = readJson(G.auditKey(g));
   const ctx = makeCtx();
   const cards = new Map();
@@ -1094,15 +1099,15 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS } = {}) => {
         const entry = key.entries.find((e) => e.link_id === r.link_id);
         const n = neon.get(entry.audit_id);
         const opinions = [{ by: 'GPT 1', ...stripVerdict(a) }, { by: 'GPT 2', ...stripVerdict(b) }];
-        if (rv?.task === 'rejudge') opinions.push({ by: 'Carbon', ...stripVerdict(rv), rationale_new: rv.rationale_new });
-        if (rv?.task === 'rewrite') opinions.push({ by: 'Carbon', rationale_new: rv.rationale_new, fix_doubtful: rv.fix_doubtful, doubt_line_refs: rv.doubt_line_refs });
+        if (rv?.task === 'rejudge') opinions.push({ by: reviewer, ...stripVerdict(rv), rationale_new: rv.rationale_new });
+        if (rv?.task === 'rewrite') opinions.push({ by: reviewer, rationale_new: rv.rationale_new, fix_doubtful: rv.fix_doubtful, doubt_line_refs: rv.doubt_line_refs });
         opinions.push({ by: 'Neon', saw: cards.get(entry.audit_id).claim, verdict: n.verdict, evidence_tier: n.evidence_tier, independent_confidence: n.independent_confidence, issues: n.issues });
         items.push({
           link_id: r.link_id,
           task: 'adjudicate',
           disagreement: row.disagreement,
           record: view,
-          current: { verdict: st.verdict, decided_by: st.by === 'carbon' ? 'Carbon' : 'GPT 1·2', record: stView },
+          current: { verdict: st.verdict, decided_by: st.by === 'carbon' ? reviewer : 'GPT 1·2', record: stView },
           opinions,
         });
         ranges.push(...rangesOfView(view), ...rangesOfView(stView), ...rangesOfVerdict(a), ...rangesOfVerdict(b));
@@ -1188,7 +1193,7 @@ const main = async () => {
       const o = doc.summary.outcomes;
       console.log(`[group] ${run} 회차군 ${doc.group}: 묶음 ${doc.bundles.length}개(${doc.bundles[0]} ~ ${doc.bundles.at(-1)}), 기록 ${doc.records.length}`);
       console.log(`[group] 확정 ${o.confirmed} | 같은 수정 A ${o.agreed_fix_A}·B ${o.agreed_fix_B} | 같은 철회 ${o.agreed_retract} | 갈림 ${o.disputed}`);
-      console.log(`[group] Carbon 재판정 ${doc.summary.tasks.rejudge}(그중 옛 규칙 같은 상태 철회 ${doc.summary.tasks.rejudge_old_rules_split ?? 0}), rationale 재작성 ${doc.summary.tasks.rewrite} | 근거 보강 반영 ${doc.summary.additions.applied}, 후보 ${doc.summary.additions.candidate}`);
+      console.log(`[group] 재판정 ${doc.summary.tasks.rejudge}(그중 옛 규칙 같은 상태 철회 ${doc.summary.tasks.rejudge_old_rules_split ?? 0}), rationale 재작성 ${doc.summary.tasks.rewrite} | 근거 보강 반영 ${doc.summary.additions.applied}, 후보 ${doc.summary.additions.candidate}`);
       console.log(`[group] → ${relPath(gpaths(run).groupFile(doc.group))}`);
       return;
     }
@@ -1197,9 +1202,9 @@ const main = async () => {
   }
 
   if (cmd === 'review-input') {
-    const plan = await buildReview(run, needGroup());
+    const plan = await buildReview(run, needGroup(), { reviewer: argValue(args, 'reviewer') ?? DEFAULT_REVIEWER });
     for (const b of plan.bundles) console.log(`[review-input] ${b.bundle_id}: 재판정 ${b.rejudge}, 재작성 ${b.rewrite}, 같은 쌍 다른 기록 ${b.context} | 입력 ${b.input_chars.toLocaleString()}자, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
-    console.log(`[review-input] 회차군 ${plan.group}: ${plan.bundles.length}묶음, 재판정 ${plan.bundles.reduce((n, b) => n + b.rejudge, 0)}, 재작성 ${plan.bundles.reduce((n, b) => n + b.rewrite, 0)} → ${relPath(gpaths(run).reviewPlan(plan.group))}`);
+    console.log(`[review-input] 회차군 ${plan.group}(재판정자 ${plan.reviewer}): ${plan.bundles.length}묶음, 재판정 ${plan.bundles.reduce((n, b) => n + b.rejudge, 0)}, 재작성 ${plan.bundles.reduce((n, b) => n + b.rewrite, 0)} → ${relPath(gpaths(run).reviewPlan(plan.group))}`);
     return;
   }
 
