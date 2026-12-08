@@ -219,9 +219,13 @@ export const PRE_1208_RULES_SHA256 = new Set(['2fc6c7d8418c781654ee9a592e7d43fbf
 export const OLD_RULES_SPLIT = 'old_rules_same_state_split';
 
 /** 비교 기록 하나의 처리(합치는 규칙). oldRules: 두 판정 중 하나라도 12-08 결정 전 규칙으로 냈다 */
+// 두 판정이 모두 같은 상태 분할을 들었는지: 칸이 달라도(progression / record_whole) 같이 센다.
+const isSplit = (i) => i.endsWith(':SAME_STATE_SPLIT');
+const citesSplitBoth = (r) => (r.issues_both ?? []).some(isSplit)
+  || ((r.issues_p1_only ?? []).some(isSplit) && (r.issues_p2_only ?? []).some(isSplit));
 export const taskOf = (r, { oldRules = false } = {}) => {
   if (r.outcome === 'confirmed') return { final_verdict: 'CONFIRMED', task: null };
-  if (oldRules && r.outcome === 'agreed' && r.final_verdict === 'RETRACT' && (r.issues_both ?? []).some((i) => i.endsWith(':SAME_STATE_SPLIT'))) {
+  if (oldRules && r.outcome === 'agreed' && r.final_verdict === 'RETRACT' && citesSplitBoth(r)) {
     return { final_verdict: null, task: 'rejudge', rejudge_reason: OLD_RULES_SPLIT };
   }
   if (r.outcome === 'agreed' && r.final_verdict === 'RETRACT') return { final_verdict: 'RETRACT', task: null };
