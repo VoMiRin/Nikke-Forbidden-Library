@@ -1,0 +1,828 @@
+{
+ "schema_version": "pass3-review-shard-0.1.0",
+ "bundle_id": "P3J2__010",
+ "items": [
+  {
+   "link_id": "D1__090__050",
+   "task": "adjudicate",
+   "verdict": "RETRACT",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "record_whole",
+     "code": "NON_RELATION_ONE_OFF_EVENT",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "blabla_ade_004",
+       "line_start": 28,
+       "line_end": 28,
+       "quote": "계속 이곳을 사용하고자 하는데"
+      },
+      {
+       "scene_id": "blabla_ade_004",
+       "line_start": 34,
+       "line_end": 34,
+       "quote": "난 괜찮아"
+      },
+      {
+       "scene_id": "blabla_ade_004",
+       "line_start": 49,
+       "line_end": 49,
+       "quote": "주인님께 연락드리겠습니다"
+      }
+     ]
+    },
+    {
+     "field": "prev_link_ids",
+     "code": "PREV_LINK_RETRACTED",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "blabla_ade_004",
+       "line_start": 28,
+       "line_end": 28,
+       "quote": "계속 이곳을 사용하고자 하는데"
+      }
+     ]
+    }
+   ],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "DR1__014__030",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "lord_for_justice_05",
+       "line_start": 79,
+       "line_end": 79,
+       "quote": "알았어. 고마워, 목단."
+      },
+      {
+       "scene_id": "lord_for_justice_05",
+       "line_start": 82,
+       "line_end": 82,
+       "quote": "목단: 우리 사이에 이런 걸로 뭘 고마워하고 그래."
+      }
+     ]
+    },
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "두 사람의 막역한 사이를 확인한다",
+     "line_refs": [
+      {
+       "scene_id": "lord_for_justice_05",
+       "line_start": 82,
+       "line_end": 82,
+       "quote": "목단: 우리 사이에 이런 걸로 뭘 고마워하고 그래."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": false,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 고마워하는 지휘관에게 목단이 우리 사이에 이런 걸로 뭘 고마워하느냐고 말하며 지휘관에 대한 친밀감을 드러낸다 / 선후·근거: lord_for_justice_05 L79의 지휘관의 감사에 이어진 L82의 목단 한쪽의 말이며, 같은 장면에서 앞 기록 DR1__014__029의 상호 조력 합의 직후 이어진다"
+  },
+  {
+   "link_id": "D1__094__017",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "context_scope",
+     "code": "WRONG_CONTEXT_SCOPE",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "kill_the_lord_02",
+       "line_start": 11,
+       "line_end": 11,
+       "quote": "D: 모든 [사실] 조사가 끝나면 결정을 내려."
+      },
+      {
+       "scene_id": "kill_the_lord_02",
+       "line_start": 31,
+       "line_end": 31,
+       "quote": "왜 또 내가 결정권자가 된 거야?"
+      },
+      {
+       "scene_id": "kill_the_lord_02",
+       "line_start": 35,
+       "line_end": 36,
+       "quote": "K: 네가 지난번에 일을 깔끔하게 잘 처리했잖아?\nK: 그래서 또 맡긴 거지 뭐."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": "canon",
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "kill_the_lord_02",
+     "line_start": 11,
+     "line_end": 11,
+     "quote": "D: 모든 [사실] 조사가 끝나면 결정을 내려."
+    },
+    {
+     "scene_id": "kill_the_lord_02",
+     "line_start": 31,
+     "line_end": 31,
+     "quote": "왜 또 내가 결정권자가 된 거야?"
+    },
+    {
+     "scene_id": "kill_the_lord_02",
+     "line_start": 35,
+     "line_end": 36,
+     "quote": "K: 네가 지난번에 일을 깔끔하게 잘 처리했잖아?\nK: 그래서 또 맡긴 거지 뭐."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: K가 이번 임무에서도 지휘관이 타겟을 죽일지 말지 결정하고 D와 자신은 그 결정을 따르는 쪽이라고 말한다 / 선후·근거: 이 말은 kill_the_lord_02 L20-L22의 선택지 한 갈래에 나오지만, 갈래 앞 L11에서 D가 조사가 끝나면 결정을 내리라고 하고 갈래 뒤 공통 구간 L31에서 지휘관이 왜 또 자신이 결정권자가 됐느냐고 묻자 K가 L35-L36에서 지난번에 잘 처리해서 또 맡겼다고 답한다. 어느 갈래에서도 지휘관이 결정권자이므로 정사로 두며, 앞뒤 기록이 없어 독립 기록이다"
+  },
+  {
+   "link_id": "D1__094__031",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "d_03",
+       "line_start": 157,
+       "line_end": 158,
+       "quote": "D: 아니. 너에 대한 흥미는 아직 그대로다.\nD: 하지만 다시 확인해야 할 것 같군."
+      },
+      {
+       "scene_id": "d_03",
+       "line_start": 164,
+       "line_end": 166,
+       "quote": "D: 나에게 내려온 지령 속 네 모습과.\nD: 내가 직접 확인한 네 모습이 너무나도 다르다.\nD: 그래서 확인이 필요해."
+      },
+      {
+       "scene_id": "d_03",
+       "line_start": 181,
+       "line_end": 182,
+       "quote": "D: 당장 널 죽이진 않겠지만.\nD: 아직 안심하긴 이르다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "가능성",
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [
+    {
+     "scene_id": "d_03",
+     "line_start": 181,
+     "line_end": 182,
+     "quote": "D: 당장 널 죽이진 않겠지만.\nD: 아직 안심하긴 이르다."
+    }
+   ],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__095__021",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "order_basis",
+     "code": "ORDER_BASIS_UNSUPPORTED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "over_zone_11",
+       "line_start": 65,
+       "line_end": 67,
+       "quote": "홍련: 그러다 언니가 죽어버렸지. 이 검, 화무십일홍만 남겨놓고.\n홍련: 그러다 자네들을 만났네.\n홍련: 릴리스도, 레드 후드도 좋은 이들이었지."
+      },
+      {
+       "scene_id": "hongryeon_blackshadow_04",
+       "line_start": 11,
+       "line_end": 12,
+       "quote": "릴리바이스: 그러고 보니 홍련. 우리랑 같이 실전 투입은 처음이지?\n홍련: 그렇다네."
+      }
+     ]
+    },
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "언니 사후 일행을 만나 함께 싸우던 시점을 직접 가리키므로 앞 기록 D1__095__015에 이어지는 과거 우호다",
+     "line_refs": [
+      {
+       "scene_id": "over_zone_11",
+       "line_start": 66,
+       "line_end": 69,
+       "quote": "홍련: 그러다 자네들을 만났네.\n홍련: 릴리스도, 레드 후드도 좋은 이들이었지.\n홍련: 아. 물론 자네들도 좋은 이들일세.\n홍련: 그래서 힘내서 또 싸웠네."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": "unknown",
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 홍련이 언니가 죽은 뒤 만난 릴리스와 레드 후드가 좋은 이들이었기에 힘내서 또 싸웠다고 과거를 회고한다 / 선후·근거: over_zone_11 L64-L69의 회고로, 일행을 만난 뒤 함께 싸운 기간의 우호를 말해 앞 기록 D1__095__015의 동료 수용과 같은 우호를 잇는다. 다만 회고가 가리키는 기간은 만남(L66)부터 시작해 D1__095__015의 첫 실전보다 뒤라는 원문 근거가 없어 순서 근거는 미상으로 둔다"
+  },
+  {
+   "link_id": "D1__096__022",
+   "task": "adjudicate",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "DI2__004__002",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "QUOTE_CONTEXT_DISTORTED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "모른 채 있는 것이 더 안전하다고 비밀을 숨긴다",
+     "line_refs": [
+      {
+       "scene_id": "queen's_order_03",
+       "line_start": 26,
+       "line_end": 27,
+       "quote": "로산나: 비밀.\n로산나: 더 알게 되면 이쪽이랑 엮이니까 안돼."
+      },
+      {
+       "scene_id": "queen's_order_03",
+       "line_start": 32,
+       "line_end": 32,
+       "quote": "로산나: 그래도 모른채 있는 게 더 안전해."
+      },
+      {
+       "scene_id": "queen's_order_03",
+       "line_start": 38,
+       "line_end": 39,
+       "quote": "로산나: 하아··· 그래. 미스터도 왜 이런 재난을 겪고 있는지 정도는 알아야지.\n로산나: 누군가가 내가 가던 음식점에 폭탄을 설치했어."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [
+    {
+     "scene_id": "queen's_order_03",
+     "line_start": 38,
+     "line_end": 39,
+     "quote": "로산나: 하아··· 그래. 미스터도 왜 이런 재난을 겪고 있는지 정도는 알아야지.\n로산나: 누군가가 내가 가던 음식점에 폭탄을 설치했어."
+    }
+   ],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 로산나가 무슨 일이 있었는지 묻는 지휘관에게 비밀이라며 더 알게 되면 자신들 쪽과 엮이니 안 되고 모른 채 있는 게 더 안전하다고 말하며 지휘관의 연루를 막으려 한다 / 선후·근거: queen's_order_03의 L22-L32에서 처음 확인되는 연루 차단과 선 긋기 태도다. 지휘관이 이미 총격전도 겪었다고 하자 로산나는 L38-L39에서 왜 이런 재난을 겪는지 정도는 알아야 한다며 음식점 폭탄 일을 알려 준다"
+  },
+  {
+   "link_id": "DI2__004__016",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "prev_link_ids",
+     "code": "PREV_LINK_RETRACTED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "queen's_order_07",
+       "line_start": 93,
+       "line_end": 95,
+       "quote": "로산나: 내가 목을 맡긴 건 인간, 니케 생을 통틀어 단 한 번 밖에 없었어.\n로산나: 두 번째가 바로 미스터라고.\n로산나: 그러니 잘 부탁해."
+      },
+      {
+       "scene_id": "queen's_order_11",
+       "line_start": 80,
+       "line_end": 80,
+       "quote": "로산나: 함께해서 고마웠어."
+      }
+     ]
+    },
+    {
+     "field": "progression",
+     "code": "PREV_LINK_RETRACTED",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "queen's_order_11",
+       "line_start": 80,
+       "line_end": 80,
+       "quote": "로산나: 함께해서 고마웠어."
+      }
+     ]
+    },
+    {
+     "field": "order_basis",
+     "code": "PREV_LINK_RETRACTED",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "queen's_order_07",
+       "line_start": 95,
+       "line_end": 95,
+       "quote": "로산나: 그러니 잘 부탁해."
+      },
+      {
+       "scene_id": "queen's_order_11",
+       "line_start": 80,
+       "line_end": 80,
+       "quote": "로산나: 함께해서 고마웠어."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": "continues",
+    "prev_link_ids": [
+     "DI2__004__008"
+    ],
+    "order_basis": "script",
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 로산나가 자신에게 휘말려 고생하고 함께해 준 지휘관에게 고마워하며, 지휘관이 없었으면 자신도 여기 없었을 것이고 신세 진 것도 많으니 옷 한 벌을 제대로 지어주겠다고 거듭 밝힌다 / 선후·근거: queen's_order_07에서 목을 맡긴 앞 기록 DI2__004__008 뒤 queen's_order_11의 L71-L72, L80에서 감사를 표하고, 폭력 사건을 머스탱 쪽에서 처리해 주기로 한 뒤인 blabla_queensorder_002 L45-L53, L96-L104와 바빴던 때가 지난 blabla_queensorder_003 L42-L56에서 같은 감사를 되풀이한다"
+  },
+  {
+   "link_id": "D1__098__029",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "QUOTE_CONTEXT_DISTORTED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "페퍼 언니를 왜 좋아하느냐는 주황색 머리의 소녀의 물음에 지휘관이 가장 좋아하는 걸 말했을 뿐이라고 답한다",
+     "line_refs": [
+      {
+       "scene_id": "pepper_01",
+       "line_start": 109,
+       "line_end": 110,
+       "quote": "  [MSG SENDER=\"오렌지 퍼펙트\"]\n    페퍼 언니 왜 좋아해요?"
+      },
+      {
+       "scene_id": "pepper_01",
+       "line_start": 114,
+       "line_end": 116,
+       "quote": "      [OPTION TEXT=\"예뻐서\"]\n        [MSG SENDER=\"오렌지 퍼펙트\"]\n          뭐야 그럼 성격은 별로라는 거네요?"
+      },
+      {
+       "scene_id": "pepper_01",
+       "line_start": 119,
+       "line_end": 121,
+       "quote": "      [OPTION TEXT=\"성격이 좋아서\"]\n        [MSG SENDER=\"오렌지 퍼펙트\"]\n          뭐야 그럼 얼굴은 별로라는 거네요?"
+      },
+      {
+       "scene_id": "pepper_01",
+       "line_start": 126,
+       "line_end": 127,
+       "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    가장 좋아하는 걸 말했을 뿐이야"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "pepper_00",
+     "line_start": 85,
+     "line_end": 88,
+     "quote": "  [OPTION TEXT=\"가짜 남자친구가 되어 달라고?\"]\n  [OPTION_END]\n[CHOICE_END]\n페퍼: ···네. 딱 병원에 있을 때까지만. 부탁드릴게요."
+    },
+    {
+     "scene_id": "pepper_00",
+     "line_start": 120,
+     "line_end": 120,
+     "quote": "  [OPTION TEXT=\"알겠어. 남자친구가 되어줄게.\"]"
+    },
+    {
+     "scene_id": "pepper_01",
+     "line_start": 109,
+     "line_end": 125,
+     "quote": "  [MSG SENDER=\"오렌지 퍼펙트\"]\n    페퍼 언니 왜 좋아해요?\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    [CHOICE_START]\n      [OPTION TEXT=\"예뻐서\"]\n        [MSG SENDER=\"오렌지 퍼펙트\"]\n          뭐야 그럼 성격은 별로라는 거네요?\n        [MSG_END]\n      [OPTION_END]\n      [OPTION TEXT=\"성격이 좋아서\"]\n        [MSG SENDER=\"오렌지 퍼펙트\"]\n          뭐야 그럼 얼굴은 별로라는 거네요?\n        [MSG_END]\n      [OPTION_END]\n    [CHOICE_END]\n  [MSG_END]"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 페퍼 언니를 왜 좋아하느냐는 '오렌지 퍼펙트'의 물음에 예뻐서 또는 성격이 좋아서라고 답한 뒤, 그럼 다른 쪽은 별로라는 거냐는 반문에 지휘관이 가장 좋아하는 걸 말했을 뿐이라고 답한다 / 선후·근거: pepper_00 L85-L88, L120에서 합의한 가짜 남자친구 역할로 pepper_01 L109-L127 메신저 대화에서 한 대답이라 roleplay_or_sim 독립 기록으로 둔다"
+  },
+  {
+   "link_id": "D1__099__009",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "blabla_xxx_001",
+       "line_start": 19,
+       "line_end": 19,
+       "quote": "우리 공범자잖아요"
+      },
+      {
+       "scene_id": "blabla_xxx_001",
+       "line_start": 28,
+       "line_end": 28,
+       "quote": "대체 무슨 이야길 하려고?"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": false,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "blabla_xxx_001",
+     "line_start": 9,
+     "line_end": 14,
+     "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    왜 방을 새로 팠어?\n  [MSG_END]\n  [MSG SENDER=\"메어리\"]\n    비밀 얘기를 하고 싶어서요?\n  [MSG_END]"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__179__008",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "bluewater_wisland_21",
+       "line_start": 130,
+       "line_end": 131,
+       "quote": "리타: 내가 탈출선을 만들 수 있다고 했을 때,\n리타: 가장 신이 나서 달려든 게 애송이 네놈이었다는 걸."
+      },
+      {
+       "scene_id": "bluewater_wisland_16",
+       "line_start": 17,
+       "line_end": 19,
+       "quote": "리타: 그래서 내가, 작업 도중 틈틈이 설계를 해 보았다.\n리타: 니케의 하중을 버틸 수 있으면서도.\n리타: 이 섬에 있는 재료만으로도 만들어낼 수 있는··· 탈출용 선박을."
+      },
+      {
+       "scene_id": "bluewater_wisland_20",
+       "line_start": 3,
+       "line_end": 5,
+       "quote": "리타: ···좋다.\n리타: 이제 재료도 다 모였겠다,\n리타: 본격적으로 탈출용 선박을 만들어 보자꾸나!"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "가능성",
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "bluewater_wisland_16",
+     "line_start": 17,
+     "line_end": 19,
+     "quote": "리타: 그래서 내가, 작업 도중 틈틈이 설계를 해 보았다.\n리타: 니케의 하중을 버틸 수 있으면서도.\n리타: 이 섬에 있는 재료만으로도 만들어낼 수 있는··· 탈출용 선박을."
+    },
+    {
+     "scene_id": "bluewater_wisland_20",
+     "line_start": 3,
+     "line_end": 5,
+     "quote": "리타: ···좋다.\n리타: 이제 재료도 다 모였겠다,\n리타: 본격적으로 탈출용 선박을 만들어 보자꾸나!"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__100__025",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "앵커가 실망해",
+     "line_refs": [
+      {
+       "scene_id": "helm_01",
+       "line_start": 142,
+       "line_end": 144,
+       "quote": "앵커: ···그렇구나.\n앵커는 품을 뒤적거렸다.\n그리고 뭔가를 헬름에게 집어던졌다!"
+      }
+     ]
+    },
+    {
+     "field": "progression",
+     "code": "FALSE_CHANGE",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "helm_01",
+       "line_start": 137,
+       "line_end": 139,
+       "quote": "앵커: 헬름. 너무해.\n헬름: 우리는 군인이야. 군인은 상관의 명령에 절대복종해야 해.\n앵커: 그런데 우리는 같은 스쿼드잖아. 친구 아냐?"
+      }
+     ]
+    },
+    {
+     "field": "prev_link_ids",
+     "code": "FALSE_CHANGE",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "helm_01",
+       "line_start": 137,
+       "line_end": 139,
+       "quote": "앵커: 헬름. 너무해.\n헬름: 우리는 군인이야. 군인은 상관의 명령에 절대복종해야 해.\n앵커: 그런데 우리는 같은 스쿼드잖아. 친구 아냐?"
+      }
+     ]
+    },
+    {
+     "field": "order_basis",
+     "code": "FALSE_CHANGE",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "helm_01",
+       "line_start": 137,
+       "line_end": 139,
+       "quote": "앵커: 헬름. 너무해.\n헬름: 우리는 군인이야. 군인은 상관의 명령에 절대복종해야 해.\n앵커: 그런데 우리는 같은 스쿼드잖아. 친구 아냐?"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": "standalone",
+    "prev_link_ids": [],
+    "order_basis": "not_applicable",
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "helm_01",
+     "line_start": 137,
+     "line_end": 137,
+     "quote": "앵커: 헬름. 너무해."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 상관과 부하라며 선을 긋는 헬름의 말에 앵커가 그렇구나 하고 답한 뒤 품을 뒤적거려 헬름에게 뭔가를 집어던지고 등을 돌려 뛰어간다 / 선후·근거: helm_01 L141-L147에서 지문과 행동으로 확인되는 마찰이다. 앵커는 친구 아니냐고 묻기(D1__100__023) 전에도 L137에서 헬름에게 너무하다고 불만을 표해 같은 언쟁 흐름 안의 일이므로 전환 사슬로 잇지 않고 독립 기록으로 둔다"
+  }
+ ]
+}
