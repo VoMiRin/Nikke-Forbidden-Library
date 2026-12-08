@@ -691,7 +691,14 @@ export const claimOf = (kind, rec, prevRecs = [], siblingRecs = []) => {
   return { ...rest, cited: (rec.supporting_evidence ?? []).map((e) => ({ ...rangeOf(e), ...(typeof e.reveals_identity === 'boolean' ? { reveals_identity: e.reveals_identity } : {}) })), contradicting: (rec.contradicting_evidence ?? []).map(rangeOf) };
 };
 
+export const EXPAND_STRATA = ['fix_A', 'retract'];
+/** 확대할 층 목록. true면 둘 다(옛 동작), 배열이면 그 층만 */
+const expandList = (x) => (x === true ? EXPAND_STRATA : Array.isArray(x) ? x : []);
+
 const buildAudit = async (run, g, { expandFixes = false, rates = AUDIT_RATES } = {}) => {
+  const expandSet = new Set(expandList(expandFixes));
+  for (const s of expandSet) if (!EXPAND_STRATA.includes(s)) throw new Error(`확대할 수 없는 층 ${s}(${EXPAND_STRATA.join('·')})`);
+  const expanding = expandSet.size > 0;
   const G = gpaths(run);
   const grp = loadGroup(run, g);
   const ctx = makeCtx();
@@ -718,8 +725,8 @@ const buildAudit = async (run, g, { expandFixes = false, rates = AUDIT_RATES } =
   for (const [s, ids] of byStratum) {
     const rate = rates[s] ?? 0;
     const sorted = [...ids].sort((a, b) => hashUnit(`pass3-audit|${a}`) - hashUnit(`pass3-audit|${b}`));
-    let pick = expandFixes ? ((s === 'fix_A' || s === 'retract') ? sorted : []) : sorted.filter((id) => hashUnit(`pass3-audit|${id}`) < rate);
-    if (!expandFixes && !pick.length && sorted.length && rate > 0) pick = [sorted[0]];
+    let pick = expanding ? (expandSet.has(s) ? sorted : []) : sorted.filter((id) => hashUnit(`pass3-audit|${id}`) < rate);
+    if (!expanding && !pick.length && sorted.length && rate > 0) pick = [sorted[0]];
     for (const id of pick) if (!done.has(id)) chosen.push(id);
   }
   // 카드 순서는 층이 드러나지 않게 해시로 섞는다
@@ -799,7 +806,7 @@ const buildAudit = async (run, g, { expandFixes = false, rates = AUDIT_RATES } =
       });
     }
   }
-  key.batches.push({ at: new Date().toISOString(), expand_fixes: expandFixes, rates, bundles: newBundles, pending_rejudge: pending.length });
+  key.batches.push({ at: new Date().toISOString(), expand_fixes: expanding ? [...expandSet] : false, rates, bundles: newBundles, pending_rejudge: pending.length });
   await writeJsonAtomic(G.auditKey(g), key);
   return { key, added: newBundles, pending, population: Object.fromEntries([...byStratum].map(([s, ids]) => [s, ids.length])) };
 };
@@ -958,8 +965,12 @@ const auditCheck = async (run, g) => {
   }
   const fixAudited = (strata.fix_A?.audited ?? 0) + (strata.retract?.audited ?? 0);
   const fixDisagree = (strata.fix_A?.disagree ?? 0) + (strata.retract?.disagree ?? 0);
-  const expanded = key.batches.some((b) => b.expand_fixes);
-  const expand = !expanded && (fixAudited < 5 ? fixDisagree >= 2 : fixDisagree / fixAudited > EXPAND_THRESHOLD);
+  // 문턱은 층마다 따로 본다(2026-12-08 사용자: 회차군 2에서 같은 철회 47%·같은 수정 16%). 한 층은 한 번만 확대한다
+  const expandedSet = new Set(key.batches.flatMap((b) => expandList(b.expand_fixes)));
+  const over = (s) => { const v = strata[s]; if (!v?.audited) return false; return v.audited < 5 ? v.disagree >= 2 : v.disagree / v.audited > EXPAND_THRESHOLD; };
+  const expandStrata = EXPAND_STRATA.filter((s) => !expandedSet.has(s) && over(s));
+  const expanded = expandedSet.size > 0;
+  const expand = expandStrata.length > 0;
   const res = {
     schema_version: 'pass3-adjudication-0.1.0',
     run,
@@ -967,7 +978,7 @@ const auditCheck = async (run, g) => {
     generated_at: new Date().toISOString(),
     audited: key.entries.length,
     strata,
-    fix_sample: { audited: fixAudited, disagree: fixDisagree, rate: fixAudited ? fixDisagree / fixAudited : 0, threshold: EXPAND_THRESHOLD, expanded, expand_needed: expand },
+    fix_sample: { audited: fixAudited, disagree: fixDisagree, rate: fixAudited ? fixDisagree / fixAudited : 0, threshold: EXPAND_THRESHOLD, expanded, expanded_strata: [...expandedSet], expand_needed: expand, expand_strata: expandStrata },
     confidence: confStats,
     evidence_tier_differs: tierDiff,
     disagreements: rows,
@@ -982,7 +993,7 @@ const reviewMarkdown = (res, grp, ctx) => {
   const lines = [`# Pass 3 회차군 ${res.group} 감사 비교 (${res.generated_at.slice(0, 10)})`, ''];
   lines.push(`- 감사 카드 ${res.audited}장, 갈림 ${res.disagreements.length}건`);
   for (const [s, v] of Object.entries(res.strata)) lines.push(`- ${s}: ${v.audited}장 중 갈림 ${v.disagree}`);
-  lines.push(`- 같은 수정(A)·같은 철회 표본 불일치율 ${(100 * res.fix_sample.rate).toFixed(1)}% (문턱 ${100 * res.fix_sample.threshold}%)${res.fix_sample.expand_needed ? ' → **나머지 전부 감사로 확대**(audit-input --expand-fixes)' : ''}`);
+  lines.push(`- 같은 수정(A)·같은 철회 표본 불일치율 ${(100 * res.fix_sample.rate).toFixed(1)}% (층마다 문턱 ${100 * res.fix_sample.threshold}%)${res.fix_sample.expand_needed ? ` → **${res.fix_sample.expand_strata.join('·')} 나머지 전부 감사로 확대**(audit-input --expand-fixes=${res.fix_sample.expand_strata.join(',')})` : ''}`);
   lines.push(`- 확신도: 같음 ${res.confidence.same}, 한 단계 차이 ${res.confidence.one}(최종 값 유지), 두 단계 ${res.confidence.two} | evidence_tier 다름 ${res.evidence_tier_differs}`, '');
   lines.push('| 카드 | 기록 | 층 | 갈림 | 최종 | Neon | GPT 1 / 2 | Carbon |', '|---|---|---|---|---|---|---|---|');
   const fmt = (v) => (v ? `${v.verdict}${v.issues?.length ? ` ${v.issues.join(' ')}` : ''}` : '-');
@@ -1227,7 +1238,8 @@ const main = async () => {
   }
 
   if (cmd === 'audit-input') {
-    const r = await buildAudit(run, needGroup(), { expandFixes: args.includes('--expand-fixes') });
+    const ef = argValue(args, 'expand-fixes');
+    const r = await buildAudit(run, needGroup(), { expandFixes: ef ? ef.split(',').map((x) => x.trim()).filter(Boolean) : args.includes('--expand-fixes') });
     if (r.population) console.log(`[audit-input] 층별 모집단 ${Object.entries(r.population).map(([s, n]) => `${s} ${n}`).join(', ')}`);
     for (const b of r.added) console.log(`[audit-input] ${b.bundle_id}: 카드 ${b.cards} | 입력 ${b.input_chars.toLocaleString()}자, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
     const by = {};
@@ -1243,7 +1255,7 @@ const main = async () => {
     const s = r.res;
     console.log(`[audit-check] 회차군 ${g}: 카드 ${s.audited}장, 갈림 ${s.disagreements.length}건`);
     for (const [k, v] of Object.entries(s.strata)) console.log(`[audit-check]   ${k}: ${v.audited}장 중 갈림 ${v.disagree}`);
-    console.log(`[audit-check] 같은 수정(A)·같은 철회 표본 불일치 ${s.fix_sample.disagree}/${s.fix_sample.audited}(${(100 * s.fix_sample.rate).toFixed(1)}%)${s.fix_sample.expand_needed ? ' → 문턱 초과: audit-input --expand-fixes로 나머지 전부 감사' : ''}`);
+    console.log(`[audit-check] 같은 수정(A)·같은 철회 표본 불일치 ${s.fix_sample.disagree}/${s.fix_sample.audited}(${(100 * s.fix_sample.rate).toFixed(1)}%), 층마다 문턱 ${100 * s.fix_sample.threshold}%${s.fix_sample.expand_needed ? ` → 문턱 초과: audit-input --expand-fixes=${s.fix_sample.expand_strata.join(',')}로 그 층 나머지 전부 감사` : ''}`);
     console.log(`[audit-check] 확신도 같음 ${s.confidence.same}·한 단계 ${s.confidence.one}·두 단계 ${s.confidence.two} | evidence_tier 다름 ${s.evidence_tier_differs}`);
     console.log(`[audit-check] → ${relPath(r.out)}_disagreements.json, ${relPath(r.out)}_review.md`);
     return;
