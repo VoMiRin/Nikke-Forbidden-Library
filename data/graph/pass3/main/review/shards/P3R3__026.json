@@ -1,0 +1,839 @@
+{
+ "schema_version": "pass3-review-shard-0.1.0",
+ "bundle_id": "P3R3__026",
+ "items": [
+  {
+   "link_id": "D1__112__003",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "toy_shop_04",
+     "line_start": 24,
+     "line_end": 25,
+     "quote": "미카와 벨로타는 서로를 마주보았다.\n벨로타: 메이드와의 벌칙을 건 룰렛 게임 아니겠어~?"
+    },
+    {
+     "scene_id": "neverland_27",
+     "line_start": 36,
+     "line_end": 37,
+     "quote": "루드밀라: 오랜만에 전초기에 내려왔더니 길이 낯설구나.\n루드밀라: 시간 되면 이 몸과 장난감 가게에 가지 않겠나?"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__112__024",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "memories_teller_14",
+       "line_start": 108,
+       "line_end": 110,
+       "quote": "라푼젤: 형제님을 돕고 싶지만, 조금이라도 서두르는 게 좋겠어요.\n스노우 화이트: 그 녀석이라면 알아서 할 거다. 걱정할 필요는 없다.\n홍련: 맞는 말일세. 알아서 잘할 테지."
+      },
+      {
+       "scene_id": "memories_teller_14",
+       "line_start": 105,
+       "line_end": 105,
+       "quote": "라푼젤: 제 입장에서는, 엄청 귀한 로봇 형제님인 셈이죠."
+      }
+     ]
+    },
+    {
+     "field": "anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "memories_teller_14",
+       "line_start": 94,
+       "line_end": 94,
+       "quote": "이브: 아, 그 셋은···."
+      },
+      {
+       "scene_id": "memories_teller_14",
+       "line_start": 136,
+       "line_end": 136,
+       "quote": "이브: ···그렇게 셋은 콤을 추적하러 떠났어."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": {
+     "kind": "script",
+     "scene_id": null,
+     "evidence": [
+      {
+       "scene_id": "memories_teller_14",
+       "line_start": 94,
+       "line_end": 94,
+       "quote": "이브: 아, 그 셋은···."
+      }
+     ]
+    },
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "가능성",
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "memories_teller_13",
+     "line_start": 127,
+     "line_end": 128,
+     "quote": "일레그: 지, 지휘관 씨!\n일레그: 빠, 빨리 여기로 좀 와봐야 할 것 같은데여···!"
+    },
+    {
+     "scene_id": "memories_teller_13",
+     "line_start": 135,
+     "line_end": 135,
+     "quote": "  [OPTION TEXT=\"미안. 잠시만 갔다 올게.\"]"
+    },
+    {
+     "scene_id": "memories_teller_14",
+     "line_start": 130,
+     "line_end": 131,
+     "quote": "라푼젤: 낯선 자매님. 형제님한테는 잘 전해주세요.\n라푼젤: 서둘러야 해서, 먼저 가본다고요."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 라푼젤이 형제님을 돕고 싶지만 서두르자고 하자 스노우 화이트가 '그 녀석이라면 알아서 할 거다'라고 하고, 홍련이 맞는 말이라며 알아서 잘할 것이라고 답한다. 형제님·그 녀석은 앞서 자리를 뜬 지휘관을 가리키는 것으로 읽혀 홍련이 지휘관의 능력을 믿는 것으로 본다 / 선후·근거: 이브가 들려주는 회상(memories_teller_14 L94)을 장면으로 보여 주는 구간의 L108-110이다. 지휘관이 일레그의 부름에 자리를 뜬 memories_teller_13 L127-135와 라푼젤이 형제님에게 먼저 간다고 전해 달라는 memories_teller_14 L130-131을 결합한 해석이라 가능성으로 두고, 회상 구간 기록이라 순서 사슬에 쓰지 않고 독립으로 둔다"
+  },
+  {
+   "link_id": "D1__112__029",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "new_year_new_sword_03",
+       "line_start": 53,
+       "line_end": 55,
+       "quote": "인류연합군 장교: 크흠, 흠! 그동안의 테스트들로 너희의 성과를 높이 사,\n인류연합군 장교: 근접 전투 스쿼드라는 이름으로,  임무를 받아 전장에 나설 수 있게 되었다.\n인류연합군 장교: 따, 따라서 근접형으로 제작된 특수 개량 양산 개체 A,  근접 전투형 니케 10명은."
+      },
+      {
+       "scene_id": "new_year_new_sword_03",
+       "line_start": 58,
+       "line_end": 58,
+       "quote": "홍련: 우리와 함께한다고? 인간의 몸으로?"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": {
+     "kind": "timeline",
+     "scene_id": "new_year_new_sword_03",
+     "evidence": [
+      {
+       "scene_id": "new_year_new_sword_03",
+       "line_start": 53,
+       "line_end": 55,
+       "quote": "인류연합군 장교: 크흠, 흠! 그동안의 테스트들로 너희의 성과를 높이 사,\n인류연합군 장교: 근접 전투 스쿼드라는 이름으로,  임무를 받아 전장에 나설 수 있게 되었다.\n인류연합군 장교: 따, 따라서 근접형으로 제작된 특수 개량 양산 개체 A,  근접 전투형 니케 10명은."
+      },
+      {
+       "scene_id": "new_year_new_sword_03",
+       "line_start": 58,
+       "line_end": 58,
+       "quote": "홍련: 우리와 함께한다고? 인간의 몸으로?"
+      }
+     ]
+    },
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 지휘관이 근접 전투 스쿼드 소속이었냐고 묻자 홍련이 '그렇다네'라며 과거 소속을 직접 인정한다 / 선후·근거: new_year_new_sword_02 L81-86의 과거 소속 진술이며, 그 소속은 new_year_new_sword_03 L53-58에서 인류연합군 장교가 근접 전투형 니케 10명에게 근접 전투 스쿼드라는 이름으로 임무를 받게 되었다고 알리고 홍련이 그 자리에서 '우리와 함께한다고?'라고 답하는 장면에서 성립한다"
+  },
+  {
+   "link_id": "D1__180__026",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "new_year_new_sword_07",
+       "line_start": 70,
+       "line_end": 72,
+       "quote": "홍련: 한 번 이야기를 꺼냈으면 끝까지 이야기해야지.\n홍련: 계속 좋은 성과라···.\n홍련: 그럴 리가 있겠는가."
+      },
+      {
+       "scene_id": "new_year_new_sword_07",
+       "line_start": 76,
+       "line_end": 77,
+       "quote": "휘익-!\n홍련: 정신 차리게! 지금 자네가 베려는 게 뭔지는 아는 겐가?"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": {
+     "kind": "script",
+     "scene_id": null,
+     "evidence": [
+      {
+       "scene_id": "new_year_new_sword_07",
+       "line_start": 70,
+       "line_end": 72,
+       "quote": "홍련: 한 번 이야기를 꺼냈으면 끝까지 이야기해야지.\n홍련: 계속 좋은 성과라···.\n홍련: 그럴 리가 있겠는가."
+      }
+     ]
+    },
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__180__031",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "subject",
+     "code": "WRONG_SUBJECT",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "lion_heart_02",
+       "line_start": 56,
+       "line_end": 60,
+       "quote": "길로틴: 나는 그대를 무어라 부르면 되지?\n레오나: ···아.\n레오나: 이 친구는 티미라고 해.\n길로틴: 티미 데 비스타.\n길로틴: 아주 멋진 이름을 갖고 있군."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": "entity:char_길로틴",
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 길로틴이 무어라 부르면 되냐고 묻고 레오나가 '이 친구는 티미라고 해'라고 소개하자, 길로틴이 티미를 '티미 데 비스타'라 부르며 아주 멋진 이름이라고 해 길로틴이 붙인 호칭이 생긴다 / 선후·근거: lion_heart_02 L55-62에서 길로틴이 그 자리에서 새 호칭으로 부르고 비스킷이 이름이 아주 멋있어졌다고 받는 것으로 확인된다"
+  },
+  {
+   "link_id": "D1__113__080",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "lord_for_justice_04",
+     "line_start": 117,
+     "line_end": 119,
+     "quote": "목단: 실마리를 잡은 건 바로 얼마 전이야.\n목단: 방주에서 다시 [미스트]가 유통되고 있다는 정보를 얻었거든.\n목단: 그래서 열심히 쫓아왔는데···."
+    },
+    {
+     "scene_id": "lord_for_justice_04",
+     "line_start": 126,
+     "line_end": 126,
+     "quote": "목단: 숨어서 자기들 은신처로 들어가는 거 확인한 다음에 바로 덮쳤는데."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__180__044",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "두 조직의 공동 이해관계와 연대 행동을 직접 밝힌다",
+     "line_refs": [
+      {
+       "scene_id": "dirty_backyard_13",
+       "line_start": 108,
+       "line_end": 110,
+       "quote": "로산나: 그 자식은 명백하게 언더월드 퀸의 영역을 침범했잖아?\n로산나: 모란회의 추락은 언더월드 퀸에게도 타격이 크니까.\n로산나: 우리도 대놓고 움직이려고 해."
+      }
+     ]
+    },
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "dirty_backyard_13",
+       "line_start": 109,
+       "line_end": 110,
+       "quote": "로산나: 모란회의 추락은 언더월드 퀸에게도 타격이 크니까.\n로산나: 우리도 대놓고 움직이려고 해."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "가능성",
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 로산나가 그 자식이 언더월드 퀸의 영역을 명백하게 침범했고 모란회의 추락은 언더월드 퀸에게도 타격이 크다며 자신들도 대놓고 움직이겠다고 말한다. 모란회와 이해를 함께하는 언더월드 퀸의 협력 의사로 읽힌다 / 선후·근거: dirty_backyard_13 L107-110의 로산나 발언이며, 모란회와 함께 움직인다고 직접 말하지는 않아 이해관계에서 미루어 본 관계로 가능성에 둔다"
+  },
+  {
+   "link_id": "D1__115__020",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "죽으려다 실패하고 기억을 지운 뒤 지휘관 방 욕조에 있었던 일을 회고하므로 앞 기록 D1__115__019 이후임이 원문으로 확인된다",
+     "line_refs": [
+      {
+       "scene_id": "k_04",
+       "line_start": 25,
+       "line_end": 25,
+       "quote": "  [OPTION TEXT=\"기억을 지우고, 내 방 욕조에 있었을 때.\"]"
+      },
+      {
+       "scene_id": "lord_for_justice_01",
+       "line_start": 88,
+       "line_end": 89,
+       "quote": "K는 다시 욕조 안에서 몸을 웅크렸다.\nK: ···냅두라니까. 기운 좀 차리면 내 발로 나갈 테니까."
+      },
+      {
+       "scene_id": "lord_for_justice_13",
+       "line_start": 213,
+       "line_end": 215,
+       "quote": "K: ···그래. 그럼 보여줘 봐. 참고 좀 하게.\nK: 네 정의는 뭔지.\nK: 어떤 길을··· 따라가야 하는지."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "k_01",
+     "line_start": 89,
+     "line_end": 96,
+     "quote": "D: ···변했군.\nK: 그래? 지휘관 말로는 아무것도 안 변했다던데.\nK: ··· ···.\nK: ···뭐, 변하긴 했지.\nK: 인간은 변해. 원래 인간이었던 니케도 마찬가지고.\nK: 그래서··· 되게 싫어했었는데.\nK: 이젠, 뭐. 신경 안 쓰기로 했어.\nK: ···그렇네. 그런 일도 있었지 참."
+    },
+    {
+     "scene_id": "lord_for_justice_14",
+     "line_start": 47,
+     "line_end": 53,
+     "quote": "D: ···변했군.\nK: 그래? 지휘관 말로는 아무것도 안 변했다던데.\nK: ··· ···.\nK: ···뭐, 변하긴 했지.\nK: 인간은 변해. 원래 인간이었던 니케도 마찬가지고.\nK: 그래서··· 되게 싫어했었는데.\nK: 이젠, 뭐. 신경 안 쓰기로 했어."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 온천에서 K가 지휘관의 등에 기댄 채 자신이 인간과 자기 자신을 싫어하는 건 맞지만 지휘관은 그렇게까지 싫지 않다고 말한다 / 선후·근거: k_04 L20-27에서 지휘관이 K가 죽으려다 실패하고 기억을 지운 뒤 자기 방 욕조에 있던 때를 떠올리는 대화에 K가 L133-136으로 답한다. 욕조 일은 lord_for_justice_01의 일이라 그것만으로는 앞 기록 D1__115__019(lord_for_justice_13) 뒤임이 확인되지 않고, 같은 캐릭터 에피소드의 k_01 L89-96에서 K가 lord_for_justice_14 L47-53의 D와의 대화를 그런 일도 있었다고 떠올리므로 이 에피소드가 D1__115__019 뒤로 이어진다"
+  },
+  {
+   "link_id": "D1__181__011",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "kill_the_lord_10",
+       "line_start": 59,
+       "line_end": 61,
+       "quote": "중년 남자: 카밀라님이 매일 나눠주시는 이 향. 이걸 맡고 있으면 그렇게 안정돼요.\n남자는 방에 있는 디퓨저를 가리켰다.\n중년 남자: 기도에 도움이 되는 향인데, 아주 효과 만점이더라구요."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "가능성",
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__116__051",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "theater_08",
+     "line_start": 14,
+     "line_end": 14,
+     "quote": "베이: 리와인드 스쿼드의 리더 베이야. 잘 부탁해."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__118__012",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "relation_type",
+     "code": "WRONG_RELATION_TYPE",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "second_affection_06",
+       "line_start": 51,
+       "line_end": 51,
+       "quote": "라푼젤: 방주는 마리안에게 그런 곳이 되지 않겠죠. 쫓겨난 곳이고, 돌아갈 수 있을지 기약이 없는 곳이니까요."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": "affiliation",
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 라푼젤이 방주는 마리안이 쫓겨난 곳이고 돌아갈 수 있을지 기약이 없는 곳이라고 말해, 마리안이 과거에 방주에서 쫓겨났다고 전한다 / 선후·근거: second_affection_06 L48-51의 라푼젤 진술이며 추방이 이뤄진 장면을 원문에서 특정할 수 없어 독립 기록으로 둔다"
+  },
+  {
+   "link_id": "D1__118__022",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "progression",
+     "code": "EVIDENCE_NOT_SUPPORT",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "last_kingdom_22",
+       "line_start": 87,
+       "line_end": 87,
+       "quote": "킬로: 여러분을 두고 갈 순 없을 것 같아요."
+      },
+      {
+       "scene_id": "last_kingdom_31",
+       "line_start": 4,
+       "line_end": 5,
+       "quote": "킬로: 죄송해요. 저는 돌아갈게요.\n크라운: ···그런가요. 알겠습니다."
+      }
+     ]
+    },
+    {
+     "field": "supporting_evidence",
+     "code": "QUOTE_CONTEXT_DISTORTED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "호감과 보탬이 되고 싶은 마음을 털어놓는다",
+     "line_refs": [
+      {
+       "scene_id": "last_kingdom_31",
+       "line_start": 4,
+       "line_end": 4,
+       "quote": "킬로: 죄송해요. 저는 돌아갈게요."
+      },
+      {
+       "scene_id": "last_kingdom_31",
+       "line_start": 17,
+       "line_end": 19,
+       "quote": "킬로: 여, 여러분들 너무 좋은 분들이고, 그래서 더 힘들어요.\n킬로: 민폐만 끼치는 것 같고, 그런데도 여러분은 저 챙겨주시고.\n킬로: 제가··· 못 견딜 것 같아요."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": "changes_from",
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [
+     {
+      "scene_id": "last_kingdom_31",
+      "line_start": 4,
+      "line_end": 6,
+      "quote": "킬로: 죄송해요. 저는 돌아갈게요.\n크라운: ···그런가요. 알겠습니다.\n크라운: 비밀 통로는 아직 무사합니다. 그곳을 통해 나갈 수 있어요."
+     }
+    ],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 크라운이 마음을 정했냐고 묻자 킬로가 죄송하다며 돌아가겠다고 말해, 일행을 두고 갈 수 없어 돕겠다던 앞 상태에서 떠나는 쪽으로 바뀐다. 킬로는 일행이 너무 좋은 분들이라 더 힘들고 민폐만 끼치는 것 같아 못 견디겠다며 자신도 활약하고 도움이 되고 싶었다고 털어놓는다 / 선후·근거: 같은 이야기에서 잔류·조력이 성립한 앞 기록 D1__118__021 뒤, 장면 진행으로 이어지는 last_kingdom_31 L2-6과 L17-20에서 떠나겠다는 결정과 그 이유가 확인된다"
+  },
+  {
+   "link_id": "D1__118__038",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "relation_type",
+     "code": "WRONG_RELATION_TYPE",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "last_kingdom_20",
+       "line_start": 15,
+       "line_end": 15,
+       "quote": "T.A.L.O.S.: 특수 개체 토커티브입니다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": "status_or_rank",
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: T.A.L.O.S.가 나타난 토커티브를 '특수 개체 토커티브'라고 식별해 특수 개체라는 등급·분류로 부른다 / 선후·근거: 연표 530인 last_kingdom_20 L15에서 처음 확인되는 분류 진술이다"
+  },
+  {
+   "link_id": "D1__118__039",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "relation_type",
+     "code": "WRONG_RELATION_TYPE",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "last_kingdom_35",
+       "line_start": 3,
+       "line_end": 3,
+       "quote": "킬로: 특수 개체, 토커티브가 옵니다!"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": "status_or_rank",
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 킬로가 다가오는 토커티브를 '특수 개체, 토커티브'라고 불러 특수 개체라는 등급·분류를 말한다 / 선후·근거: 공식 연표상 D1__118__038(연표 530)보다 뒤인 연표 540 last_kingdom_35 L3에서 다른 화자인 킬로가 같은 분류를 다시 말한다"
+  },
+  {
+   "link_id": "D1__118__056",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "goddess_fall_05",
+       "line_start": 2,
+       "line_end": 2,
+       "quote": "며칠 전, 크라운 왕국."
+      },
+      {
+       "scene_id": "goddess_fall_05",
+       "line_start": 77,
+       "line_end": 77,
+       "quote": "현재, 에덴 인근의 지상."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": {
+     "kind": "script",
+     "scene_id": null,
+     "evidence": [
+      {
+       "scene_id": "goddess_fall_05",
+       "line_start": 2,
+       "line_end": 2,
+       "quote": "며칠 전, 크라운 왕국."
+      }
+     ]
+    },
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  }
+ ]
+}

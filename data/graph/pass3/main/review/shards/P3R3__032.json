@@ -1,0 +1,939 @@
+{
+ "schema_version": "pass3-review-shard-0.1.0",
+ "bundle_id": "P3R3__032",
+ "items": [
+  {
+   "link_id": "C1__115__009",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "mica_03",
+     "line_start": 38,
+     "line_end": 38,
+     "quote": "미카: 제가 예전에 벨로타가 죽으면 따라 죽는다고 해서 그런가 봐요."
+    },
+    {
+     "scene_id": "mica_03",
+     "line_start": 61,
+     "line_end": 62,
+     "quote": "벨로타: 죽으면 이제 끝이니까.\n벨로타: 이번처럼 니케로 되살아 나는 일은 없어."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__123__007",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "AMBIGUOUS",
+   "issues": [
+    {
+     "field": "link_verdict",
+     "code": "NOT_A_REVEAL",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "last_kingdom_27",
+       "line_start": 9,
+       "line_end": 10,
+       "quote": "홍련: 나는 일대일에서는 그 누구에게도 지지 않네.\n홍련: ···응? 뭔가 기억이···."
+      },
+      {
+       "scene_id": "new_year_new_sword_03",
+       "line_start": 13,
+       "line_end": 14,
+       "quote": "장화: 이걸로 985전 976승 9무인가?\n홍련: 은근 슬쩍 승을 올릴 생각 말게. 975승 10무일세."
+      }
+     ]
+    },
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "hongryeon_blackshadow_01",
+       "line_start": 2,
+       "line_end": 2,
+       "quote": "홍련: ···내 비록 릴리스에겐 완패했으나."
+      },
+      {
+       "scene_id": "red_ash_lost_10",
+       "line_start": 92,
+       "line_end": 94,
+       "quote": "홍련: 나를 쓰러뜨린다면 생각해 보\n빠악!!\n릴리바이스가 내려치듯 휘두른 주먹에, 홍련은 땅바닥으로 꽂히듯 쓰러졌다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "판단 보류",
+    "link_verdict": "판단 보류",
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "new_year_new_sword_03",
+     "line_start": 13,
+     "line_end": 13,
+     "quote": "장화: 이걸로 985전 976승 9무인가?"
+    }
+   ],
+   "added_contradicting_evidence": [
+    {
+     "scene_id": "hongryeon_blackshadow_01",
+     "line_start": 2,
+     "line_end": 2,
+     "quote": "홍련: ···내 비록 릴리스에겐 완패했으나."
+    },
+    {
+     "scene_id": "red_ash_lost_10",
+     "line_start": 92,
+     "line_end": 94,
+     "quote": "홍련: 나를 쓰러뜨린다면 생각해 보\n빠악!!\n릴리바이스가 내려치듯 휘두른 주먹에, 홍련은 땅바닥으로 꽂히듯 쓰러졌다."
+    }
+   ],
+   "alternative_candidates": [
+    {
+     "candidate_ref": "lines:hongryeon_blackshadow_01:2-4",
+     "line_refs": [
+      {
+       "scene_id": "hongryeon_blackshadow_01",
+       "line_start": 2,
+       "line_end": 2,
+       "quote": "홍련: ···내 비록 릴리스에겐 완패했으나."
+      },
+      {
+       "scene_id": "red_ash_lost_10",
+       "line_start": 94,
+       "line_end": 94,
+       "quote": "릴리바이스가 내려치듯 휘두른 주먹에, 홍련은 땅바닥으로 꽂히듯 쓰러졌다."
+      }
+     ]
+    }
+   ],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 홍련이 일대일에서는 누구에게도 지지 않는다고 말한 직후 문득 떠오른 과거 일대일 패배의 기억은 무엇인가(last_kingdom_27 L9-L10) / 답: 판단 보류. 후보 하나는 언니 장화와의 검술 대련에서 985전 975패 10무로 한 번도 이기지 못한 일이다(new_year_new_sword_03 L6, L13-L14) / 근거: last_kingdom_27은 떠오른 기억의 내용을 말하지 않는다. 홍련이 릴리스에겐 완패했다고 말한 일(hongryeon_blackshadow_01 L2)과 릴리바이스의 주먹 한 방에 쓰러진 일(red_ash_lost_10 L92-L94)도 있어, 어느 패배를 가리키는지 원문만으로 정할 수 없다."
+  },
+  {
+   "link_id": "C1__234__013",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "AMBIGUOUS",
+   "issues": [
+    {
+     "field": "link_verdict",
+     "code": "NOT_A_REVEAL",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "hongryeon_01",
+       "line_start": 175,
+       "line_end": 176,
+       "quote": "홍련: 그럼에도 나는 검을 휘둘러야 하네.\n홍련: 약속이니까. ···아니. 저주인가."
+      },
+      {
+       "scene_id": "new_year_new_sword_13",
+       "line_start": 39,
+       "line_end": 42,
+       "quote": "장화: 련··· 강해져야 해.\n장화가 홍련을 끌어안았다.\n장화: 누구에게도··· 휘둘리지 않도록···.\n홍련: 알겠네, 알겠으니까···!"
+      }
+     ]
+    },
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "new_year_new_sword_12",
+       "line_start": 50,
+       "line_end": 51,
+       "quote": "장화: 그러면 증명해 봐.\n장화: 인류를 지키며 살 거라는, 그 마음이 영원할 거라던, 네 말을."
+      }
+     ]
+    },
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "언니의 검 화무십일홍을 물려받으며 한 마지막 다짐이 검을 계속 휘두르는 이유로 이어진다",
+     "line_refs": [
+      {
+       "scene_id": "new_year_new_sword_14",
+       "line_start": 45,
+       "line_end": 47,
+       "quote": "내 검, [백일홍]의 칼날 반쪽이.\n언니의 바디와 함께, 본부로 회수되어 버려서.\n계속 지상에서 살아남으려면 언니의 검을 쓰는 것 말고는 방법이 없었네."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "판단 보류",
+    "link_verdict": "판단 보류",
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 홍련이 높은 위험에도 검을 계속 휘둘러야 하는 이유로 말한 '약속'은 무엇인가(hongryeon_01 L175-L176) / 답: 판단 보류. 후보는 언니 장화가 마지막에 강해져야 한다, 누구에게도 휘둘리지 않도록이라고 하자 홍련이 알겠다고 답한 일이다(new_year_new_sword_13 L39-L42) / 근거: hongryeon_01은 약속의 내용을 말하지 않고 곧바로 저주라고 고쳐 말한다. new_year_new_sword_13의 문답은 검을 계속 휘두르는 일을 직접 말하지 않고, 장화가 증명해 보라던 홍련의 예전 말(new_year_new_sword_12 L50-L51)도 있어 어느 쪽이 그 약속인지 원문만으로 정할 수 없다. 홍련이 언니의 검을 쓰게 된 까닭은 자신의 검이 회수되어 다른 방법이 없었기 때문이라고 따로 적혀 있다(new_year_new_sword_14 L45-L47)."
+  },
+  {
+   "link_id": "C1__117__001",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "휴식일부터 이미 동물들을 보내줄 작정이었음이 드러난다",
+     "line_refs": [
+      {
+       "scene_id": "lion_heart_04",
+       "line_start": 97,
+       "line_end": 102,
+       "quote": "레오나: 오늘 이렇게 모두를 데리고 나온 이유는···.\n레오나: 확인하고 싶은 게 있어서였어.\n비스킷: 확인하고 싶은 거요?\n레오나: 응.\n레오나: 동물들이 우리 없이도 괜찮을까.\n레오나: ···우리는 동물들 없이 괜찮을까."
+      },
+      {
+       "scene_id": "lion_heart_12",
+       "line_start": 126,
+       "line_end": 126,
+       "quote": "레오나: 계속 생각했어."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "lion_heart_07",
+     "line_start": 92,
+     "line_end": 95,
+     "quote": "비스킷: 이번에 산 옷들이랑 배양육도 다 챙기는 거죠?\n레오나: 응, 맞아.\n레오나: 지상은 아직 조금 추울 테니까.\n레오나: 음식을 구하기도 힘들 거고."
+    },
+    {
+     "scene_id": "lion_heart_12",
+     "line_start": 126,
+     "line_end": 126,
+     "quote": "레오나: 계속 생각했어."
+    },
+    {
+     "scene_id": "lion_heart_13",
+     "line_start": 71,
+     "line_end": 73,
+     "quote": "네로: 갑자기 우릴 데리고 쉰답시고 동물들이랑 떨어져 있질 않냥.\n네로: 맹수들만 우르르 모아 지상으로 간다고 하질 않냥.\n네로: 딱 보고 알았다냥."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 레오나가 맹수들의 옷을 직접 사겠다며 내 손으로 뭐라도 해주고 싶다고 중얼거리고 얼버무린 숨은 사정은 무엇인가(lion_heart_03 L137) / 답: 계속 생각해 온 끝에 자신이 맡은 맹수들과 마지막 인사를 하고 모두 지상에 풀어줄 생각이었기 때문이다(lion_heart_12 L115, L121, L126) / 근거: 쇼핑몰에서 산 옷들을 지상행 짐에 챙기고(lion_heart_07 L92-L95), 네로는 휴식을 핑계로 동물들과 떨어지고 맹수들만 지상으로 데려간다는 것을 보고 알았다고 말한다(lion_heart_13 L71-L73). 옷을 산 일과 작별 계획을 묶어야 이어지므로 간접 연결이다."
+  },
+  {
+   "link_id": "C1__117__013",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "dirty_backyard_13",
+     "line_start": 48,
+     "line_end": 48,
+     "quote": "로산나: 미스트는 포그 할로우에서만 만들어지고 있었고."
+    },
+    {
+     "scene_id": "dirty_backyard_13",
+     "line_start": 41,
+     "line_end": 42,
+     "quote": "사쿠라: 누명을 씌운 것도, 아우터 림 내부에서 목단의 좋지 않은 소문을 퍼뜨린 것도.\n사쿠라: 전부 다 식스오, 그쪽에서 꾸민 일인 것으로 확인되었습니다."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__119__028",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "d.ark_hero_12",
+     "line_start": 118,
+     "line_end": 122,
+     "quote": "붉게 물든 공간 속.\n트로니를 응시하는 수많은 시선이 드러났다.\n그들은 묻고 있었다.\n트로니, 넌 히어로가 맞냐고.\n그날. 방주의 동력원을 본 뒤로."
+    },
+    {
+     "scene_id": "d.ark_hero_03",
+     "line_start": 46,
+     "line_end": 47,
+     "quote": "일레그: 방주의 동력원을 본 뒤론 하루도 빠짐없이 연구실로 출근했잖아여?\n트로니: 응, 그랬지."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__120__030",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "kill_the_lord_11",
+     "line_start": 84,
+     "line_end": 91,
+     "quote": "D: 아니, 아직 남은 한 명의 실종자를 찾지 못했어.\nD: 그 사람을 찾은 후에 판단한다.\n[CHOICE_START]\n[OPTION TEXT=\"그게 누군데?\"]\n[OPTION_END]\n[CHOICE_END]\nD: 타겟이 계속 이야기하던 그 사람.\nD: 불치병이 나았다던 타겟의 남편."
+    },
+    {
+     "scene_id": "kill_the_lord_13",
+     "line_start": 31,
+     "line_end": 31,
+     "quote": "D가 도끼를 휘두르자, 이불이 찢겨나갔다."
+    },
+    {
+     "scene_id": "kill_the_lord_12",
+     "line_start": 5,
+     "line_end": 6,
+     "quote": "D: 3층.\n3층 복도 역시 복도 양쪽으로 문이 가득했다."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__120__009",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "kill_the_lord_08",
+     "line_start": 82,
+     "line_end": 82,
+     "quote": "D: ···회장이 있어."
+    },
+    {
+     "scene_id": "kill_the_lord_08",
+     "line_start": 145,
+     "line_end": 149,
+     "quote": "화려한 중년 여성: 남편이 사업을 하다가 사기를 당했어요.\n화려한 중년 여성: 그것 때문에 한 때는 집도, 회사도 휘청했었죠.\n화려한 중년 여성: 그런데 여기 온 이후로 일이 술술 풀리지 뭐예요!\n화려한 중년 여성: 사기꾼도 잡고, 남편 사업은 한층 더 성장하고.\n화려한 중년 여성: 지금은 중앙 정부에서도 엄청 높은 자리에 올라가 있답니다~ 호호."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__120__021",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "kill_the_lord_11",
+     "line_start": 67,
+     "line_end": 67,
+     "quote": "[OPTION TEXT=\"아까 그 기적··· 진짜였을까?\"]"
+    },
+    {
+     "scene_id": "kill_the_lord_12",
+     "line_start": 168,
+     "line_end": 168,
+     "quote": "카밀라: 두 분도 아까 그 기적을 보셨잖아요···!"
+    },
+    {
+     "scene_id": "kill_the_lord_09",
+     "line_start": 50,
+     "line_end": 50,
+     "quote": "D: 그럴 리 없어."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__123__004",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "AMBIGUOUS",
+   "issues": [
+    {
+     "field": "link_verdict",
+     "code": "NOT_A_REVEAL",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "last_kingdom_23",
+       "line_start": 11,
+       "line_end": 12,
+       "quote": "라푼젤: 방주 쪽에 큰일이 난 모양이에요. 아마 많이 바쁘겠죠.\n라푼젤: 연락은 몇 번 넣어봤지만, 통신 상태가 안 좋은지 닿지 않네요."
+      },
+      {
+       "scene_id": "eden_spear_01",
+       "line_start": 109,
+       "line_end": 109,
+       "quote": "세실: 10시간 정도 전에 일어난 일이에요. 첩보는 방금 들어왔고요."
+      }
+     ]
+    },
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "last_kingdom_27",
+       "line_start": 2,
+       "line_end": 2,
+       "quote": "인디빌리아: 제가 말했죠? 마음만 먹으면 언제든 들어올 수 있다고."
+      },
+      {
+       "scene_id": "eden_spear_01",
+       "line_start": 105,
+       "line_end": 105,
+       "quote": "세실: 토커티브와 인디빌리아가 방주 안에서 부활했다는 첩보가 있어요."
+      }
+     ]
+    },
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "토커티브와 인디빌리아가 방주에서 부활해 밀려난 뒤 크라운 왕국을 습격하기까지의 시점과 방주 테러 수습이라는 정황이 맞물린다",
+     "line_refs": [
+      {
+       "scene_id": "eden_spear_01",
+       "line_start": 109,
+       "line_end": 109,
+       "quote": "세실: 10시간 정도 전에 일어난 일이에요. 첩보는 방금 들어왔고요."
+      },
+      {
+       "scene_id": "last_kingdom_27",
+       "line_start": 2,
+       "line_end": 2,
+       "quote": "인디빌리아: 제가 말했죠? 마음만 먹으면 언제든 들어올 수 있다고."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "판단 보류",
+    "link_verdict": "판단 보류",
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "eden_spear_01",
+     "line_start": 112,
+     "line_end": 112,
+     "quote": "세실: 두 기의 니케가, 니힐리스타와 인디빌리아, 토커티브를 방주 밖으로 밀어냈다고 해요."
+    },
+    {
+     "scene_id": "eden_spear_01",
+     "line_start": 117,
+     "line_end": 117,
+     "quote": "세실: 도로시와 라피가 밀어냈다고 해요."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 라푼젤이 '방주 쪽에 큰일이 난 모양'이라고 말한 큰일은 무슨 사건인가(last_kingdom_23 L11-L12) / 답: 판단 보류. 후보는 토커티브와 인디빌리아가 방주 안에서 부활했다가 도로시와 라피에게 방주 밖으로 밀려나고 방주 테러가 진압되어 수습에 들어간 일이다(eden_spear_01 L105, L112, L117, L121) / 근거: last_kingdom_23은 큰일의 내용을 말하지 않고 연락도 닿지 않는다고만 한다. 공식 연표로 eden_spear_01(800)은 last_kingdom_23(540)보다 뒤인데 그 부활은 첩보 기준 10시간 전 일이라 하고(eden_spear_01 L109), 토커티브와 인디빌리아는 last_kingdom에서 이미 크라운 왕국 쪽에 있어(last_kingdom_27 L2) 선후가 맞지 않으므로 이 사건이 그 큰일이라고 정할 수 없다."
+  },
+  {
+   "link_id": "C1__123__022",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "마리안이 랩쳐들의 여왕(퀸)으로 각성해 가는 존재이기 때문이다",
+     "line_refs": [
+      {
+       "scene_id": "last_kingdom_36",
+       "line_start": 21,
+       "line_end": 23,
+       "quote": "마리안은 쏟아지듯 전진해 오는 랩쳐 부대들을 공격하기 시작했다.\n마리안: ··· ···.\n마리안: ···미안해요."
+      },
+      {
+       "scene_id": "last_kingdom_44",
+       "line_start": 138,
+       "line_end": 141,
+       "quote": "인디빌리아와 토커티브는 마리안의 앞에 무릎을 꿇었다.\n자신의 의지와는 상관없이 몸에 새겨진 본능에 의해.\n토커티브: [···분부대로 하겠습니다.]\n토커티브: [여왕님.]"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "last_kingdom_38",
+     "line_start": 11,
+     "line_end": 12,
+     "quote": "토커티브: [그럴 리가. 이미 인자가 활성화되었을 텐데.]\n토커티브: [어째서 유사 인간의 편에서···.]"
+    },
+    {
+     "scene_id": "last_kingdom_44",
+     "line_start": 138,
+     "line_end": 139,
+     "quote": "인디빌리아와 토커티브는 마리안의 앞에 무릎을 꿇었다.\n자신의 의지와는 상관없이 몸에 새겨진 본능에 의해."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [
+    {
+     "candidate_ref": "lines:goddess_fall_06:28-37",
+     "line_refs": [
+      {
+       "scene_id": "goddess_fall_06",
+       "line_start": 36,
+       "line_end": 36,
+       "quote": "마리안: 니케도, 사람도, 랩쳐도. 모두 서로를 사랑할 수 있는 세계를 만들고 싶어요."
+      }
+     ]
+    }
+   ],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 마리안은 왜 전진해 오는 랩쳐 부대들을 공격하면서 '미안해요'라고 사과했는가(last_kingdom_36 L21-L23) / 답: 마리안이 랩쳐 쪽과 이어진 존재이기 때문으로 읽힌다. 토커티브는 랩쳐를 막는 마리안을 보고 이미 인자가 활성화되었을 텐데 어째서 유사 인간 편에서 싸우냐고 하고(last_kingdom_38 L11-L12), 뒤에 마리안이 랩쳐들을 돌려보내라고 하자 인디빌리아와 토커티브가 본능에 의해 무릎을 꿇고 '여왕님'이라 부른다(last_kingdom_44 L126, L138-L141) / 근거: 원문은 사과의 이유를 직접 말하지 않는다. 마리안이 랩쳐들이 따르는 존재라는 공개를 사과와 묶어야 이어지므로 간접 연결이다."
+  },
+  {
+   "link_id": "C1__137__012",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "해당 신규 보스 레이드는 메이든이 파티로 공략하다가 미클리어 상태로 남긴 유일한 보스 레이드다",
+     "line_refs": [
+      {
+       "scene_id": "ice_dragon_saga_04",
+       "line_start": 54,
+       "line_end": 55,
+       "quote": "길로틴: 단 하나의 보스 레이드를 제외한 모든 보스 레이드를,\n길로틴: 솔로 플레이로 클리어했단 걸 말이다."
+      },
+      {
+       "scene_id": "d.ark_hero_01",
+       "line_start": 41,
+       "line_end": 43,
+       "quote": "셋이 플레이하고 있던 게임은 [파이널 퀘스트 온라인].\n어제 신규 보스 레이드가 업데이트되었다더니,\n그걸 클리어하기 위해 모인 듯하다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "ice_dragon_saga_27",
+     "line_start": 92,
+     "line_end": 99,
+     "quote": "엑시아: 그때 같이 외쳤잖아요-\n엑시아: 아직 우리 앞엔- 클리어해야 할 레이드가 남아 있다고-\n엑시아: 우리의 싸움은- 지금부터라고 말이에요-\n메이든: !!\n엑시아: 메이든-\n엑시아: 이번엔- 레이드 마지막 페이즈-\n엑시아: 꼭 보는 거예요-\n엑시아: 다 같이- 말이죠-"
+    },
+    {
+     "scene_id": "d.ark_hero_02",
+     "line_start": 169,
+     "line_end": 169,
+     "quote": "엑시아: 아직 우리 앞엔- 클리어해야 할 레이드가 남아 있잖아요-"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 메이든의 아바타 [블랙로즈]가 [파이널 퀘스트 온라인]에서 솔로 플레이로 클리어하지 못한 '단 하나의 보스 레이드'는 무엇인가(ice_dragon_saga_04 L53-L55) / 답: 어제 업데이트되어 메이든이 파티로 공략하던, 아직 클리어되지 않은 신규 보스 레이드일 가능성이 있다(d.ark_hero_01 L38, L41-L43) / 근거: 엑시아는 d.ark_hero_02 L169에서 함께 외친 '아직 우리 앞엔 클리어해야 할 레이드가 남아 있다'를 ice_dragon_saga_27 L92-L99에서 되짚으며 이번엔 레이드 마지막 페이즈를 다 같이 꼭 보자고 해, 그 레이드가 아직 클리어되지 않았음을 보여 준다. 다만 그것이 길로틴이 말한 단 하나의 예외라고 원문이 직접 말하지는 않으므로 간접 연결이다."
+  },
+  {
+   "link_id": "C1__290__002",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "d.ark_hero_01",
+     "line_start": 22,
+     "line_end": 22,
+     "quote": "메이든: 저, [블랙로즈]. [사이코뮤]의 기대에 꼭 부응할게요!"
+    },
+    {
+     "scene_id": "d.ark_hero_04",
+     "line_start": 84,
+     "line_end": 87,
+     "quote": "메이든: 사장님. 그 테러를 계획하고 있다는 이들이 정말···.\n메이든: 정말 제가 아는 [일렉트릭 쇼크] 스쿼드가 맞나요?\n잉그리드: 그래. [일렉트릭 쇼크] 스쿼드의 일레그와 트로니.\n잉그리드: 그 둘이 제군들의 다음 타겟이다."
+    },
+    {
+     "scene_id": "d.ark_hero_12",
+     "line_start": 147,
+     "line_end": 149,
+     "quote": "메이든: 가보세요, 일레그가 기다리고 있어요.\n트로니: 고마워.\n메이든에게 살짝 고개를 숙여 보인 트로니가 복도 끝의 방을 향해 달려갔다."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__128__007",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "메어리에게 며칠간 치료를 받은 일이 있었다",
+     "line_refs": [
+      {
+       "scene_id": "mary_baygoddess_03",
+       "line_start": 115,
+       "line_end": 115,
+       "quote": "메어리: 해독제를 완성했어요."
+      },
+      {
+       "scene_id": "mary_baygoddess_04",
+       "line_start": 97,
+       "line_end": 97,
+       "quote": "다음 날 아침."
+      },
+      {
+       "scene_id": "mary_baygoddess_04",
+       "line_start": 105,
+       "line_end": 106,
+       "quote": "목소리도 잘 나온다!\n어제의 괴로웠던 일이 거짓말인 것처럼 매우 멀쩡하다!"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "mary_baygoddess_01",
+     "line_start": 203,
+     "line_end": 204,
+     "quote": "메어리: 데이터베이스에 등록된 독과 유사하지만 다른 독이에요.\n메어리: 가져온 해독제는 소용이 없겠어요."
+    },
+    {
+     "scene_id": "mary_baygoddess_03",
+     "line_start": 115,
+     "line_end": 117,
+     "quote": "메어리: 해독제를 완성했어요.\n메어리: 예상대로 물고기에 성게의 독을 중화하는 성분이 있었고.\n메어리: 물고기 다섯 마리에게서 그 성분을 추출, 가지고 있던 해독제와 조합했어요."
+    },
+    {
+     "scene_id": "mary_baygoddess_04",
+     "line_start": 136,
+     "line_end": 137,
+     "quote": "메어리: 제가 어제 주사 놓기 전에 말씀드렸죠?\n메어리: 사소한 부작용이 있다고."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 메어리가 지휘관을 보며 성게 같은 것에 찔리면 치료하는 데 오래 걸린다며 의미심장하게 웃은 까닭은 무엇인가(beauty_full_shot_11 L20-L22) / 답: 해변에서 지휘관이 밀려온 성게를 밟아 찔렸고(mary_baygoddess_01 L117-L118), 가져온 해독제가 소용없는 독이라(mary_baygoddess_01 L203-L204) 메어리가 물고기에서 성분을 뽑아 해독제를 만들어 주사로 치료한 일이 있었다(mary_baygoddess_03 L115-L117, mary_baygoddess_04 L136-L137) / 근거: 두 장면 모두 해변에서 메어리와 지휘관 사이에 성게 독 치료가 언급되며, 메어리의 의미심장한 말은 그 성게 독 사건을 가리키는 것으로 읽힌다. beauty_full_shot_11은 그 사건을 직접 말하지 않으므로 간접 연결이다."
+  },
+  {
+   "link_id": "C1__251__010",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "old_tales_06",
+     "line_start": 39,
+     "line_end": 39,
+     "quote": "붉은 눈의 신데렐라의 움직임이 멈췄다. 동시에 유리 구두의 공격이 멈췄다."
+    },
+    {
+     "scene_id": "old_tales_06",
+     "line_start": 42,
+     "line_end": 47,
+     "quote": "리틀 머메이드: [잠들어ㄹ···.]\n퍼억!\n리틀 머메이드: !!\n붉은 눈의 신데렐라의 주먹이 리틀 머메이드의 턱을 때린다.\n뇌가 흔들려 쓰러진 리틀 머메이드.\n언령을 내뱉기 위해 입을 움직이지만, 생각대로 입이 움직이지 않는다."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__006__021",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "AMBIGUOUS",
+   "issues": [
+    {
+     "field": "link_verdict",
+     "code": "NOT_A_REVEAL",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "old_tales_18",
+       "line_start": 65,
+       "line_end": 68,
+       "quote": "에이브: 명령조로 얘기하지 마. 언령이 발동되니까.\n리틀 머메이드: [···주면 나아질 것 같아.]\n리틀 머메이드: 쿨럭, 쿨럭.\n에이브: ···말하지 말라니까 정말 말 안 듣네."
+      },
+      {
+       "scene_id": "old_tales_17",
+       "line_start": 35,
+       "line_end": 36,
+       "quote": "에이브: 너한테 엉망으로 당한 후에 죽는 날만 기다리고 있었는데, 오스왈드가 와서 우릴 회수해 갔어.\n에이브: 수리하고, 뭐 이것저것 한다고 두 달이 훌쩍 지나버렸지."
+      }
+     ]
+    },
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "old_tales_06",
+       "line_start": 38,
+       "line_end": 40,
+       "quote": "리틀 머메이드: [정지.]\n붉은 눈의 신데렐라의 움직임이 멈췄다. 동시에 유리 구두의 공격이 멈췄다.\n리틀 머메이드: 쿨럭! 쿨럭!"
+      }
+     ]
+    },
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "턱이 완전히 날아갔다가 억지로 이어 붙인 상태라 말하면 위험하기 때문이다",
+     "line_refs": [
+      {
+       "scene_id": "old_tales_18",
+       "line_start": 65,
+       "line_end": 65,
+       "quote": "에이브: 명령조로 얘기하지 마. 언령이 발동되니까."
+      },
+      {
+       "scene_id": "old_tales_09",
+       "line_start": 48,
+       "line_end": 51,
+       "quote": "에이브: ···언령 발동이 문제가 아냐.\n에이브: 너 턱이 완전히 날아갔었다고.\n에이브: 억지로 이어 붙인 거니까 말하지 마.\n에이브: 잘못하면 진짜 죽어."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "판단 보류",
+    "link_verdict": "판단 보류",
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "old_tales_09",
+     "line_start": 51,
+     "line_end": 51,
+     "quote": "에이브: 잘못하면 진짜 죽어."
+    }
+   ],
+   "added_contradicting_evidence": [
+    {
+     "scene_id": "old_tales_18",
+     "line_start": 65,
+     "line_end": 65,
+     "quote": "에이브: 명령조로 얘기하지 마. 언령이 발동되니까."
+    },
+    {
+     "scene_id": "old_tales_06",
+     "line_start": 38,
+     "line_end": 40,
+     "quote": "리틀 머메이드: [정지.]\n붉은 눈의 신데렐라의 움직임이 멈췄다. 동시에 유리 구두의 공격이 멈췄다.\n리틀 머메이드: 쿨럭! 쿨럭!"
+    }
+   ],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 세이렌은 말을 한 뒤 왜 기침을 하며, 에이브는 왜 그토록 말을 말리는가(old_tales_18 L67-L68) / 답: 판단 보류. 후보는 old_tales_09에서 에이브가 언령 발동이 아니라 턱이 완전히 날아갔다가 억지로 이어 붙인 것이 문제라며 잘못하면 진짜 죽는다고 말린 일이다(old_tales_09 L46-L51) / 근거: old_tales_18에서 에이브는 명령조로 얘기하지 말라며 언령이 발동되니까라고 이유를 직접 말하고(old_tales_18 L65), 그 사이 수리하며 두 달이 지났다고 한다(old_tales_17 L35-L36). 턱 부상 전에도 언령을 쓴 뒤 기침한 일이 있어(old_tales_06 L38-L40) 기침과 만류가 턱 부상 때문인지 원문만으로 정할 수 없다."
+  }
+ ]
+}

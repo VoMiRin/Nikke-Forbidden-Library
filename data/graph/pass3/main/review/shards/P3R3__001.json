@@ -1,0 +1,641 @@
+{
+ "schema_version": "pass3-review-shard-0.1.0",
+ "bundle_id": "P3R3__001",
+ "items": [
+  {
+   "link_id": "DR1__020__015",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "DR1__020__023",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__139__067",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "target",
+     "code": "WRONG_TARGET",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fatal_maid_00",
+       "line_start": 31,
+       "line_end": 31,
+       "quote": "에이드: 벨벳도 우리 스쿼드 들어온 지 좀 지났고,"
+      },
+      {
+       "scene_id": "fatal_maid_02",
+       "line_start": 119,
+       "line_end": 119,
+       "quote": "벨벳: 나, 정식으로 네 소속이 되고, 메이드 포 유에 들어왔잖아~"
+      }
+     ]
+    },
+    {
+     "field": "relation_type",
+     "code": "WRONG_RELATION_TYPE",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fatal_maid_06",
+       "line_start": 53,
+       "line_end": 53,
+       "quote": "에이드: 그래도 저희 스쿼드 들어오시고 나서는···."
+      }
+     ]
+    },
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fatal_maid_00",
+       "line_start": 31,
+       "line_end": 31,
+       "quote": "에이드: 벨벳도 우리 스쿼드 들어온 지 좀 지났고,"
+      }
+     ]
+    },
+    {
+     "field": "prev_link_ids",
+     "code": "PREV_LINK_RETRACTED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "coins_in_rush_17",
+       "line_start": 231,
+       "line_end": 231,
+       "quote": "···벨벳은 갑자기 천장에서 드리워진 로프를 잡고 그대로 사라져 버렸다."
+      }
+     ]
+    },
+    {
+     "field": "progression",
+     "code": "FALSE_CHANGE",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fatal_maid_00",
+       "line_start": 31,
+       "line_end": 31,
+       "quote": "에이드: 벨벳도 우리 스쿼드 들어온 지 좀 지났고,"
+      }
+     ]
+    },
+    {
+     "field": "order_basis",
+     "code": "ORDER_BASIS_UNSUPPORTED",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fatal_maid_00",
+       "line_start": 31,
+       "line_end": 31,
+       "quote": "에이드: 벨벳도 우리 스쿼드 들어온 지 좀 지났고,"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": "entity:squad_메이드_포_유",
+    "bidirectional": false,
+    "roles": null,
+    "relation_type": "affiliation",
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": "standalone",
+    "prev_link_ids": [],
+    "order_basis": "not_applicable",
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "fatal_maid_02",
+     "line_start": 119,
+     "line_end": 119,
+     "quote": "벨벳: 나, 정식으로 네 소속이 되고, 메이드 포 유에 들어왔잖아~"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 에이드가 벨벳도 우리 스쿼드에 들어온 지 좀 지났다고 말하고(fatal_maid_00 L31) 벨벳이 저희 스쿼드에 들어온 뒤의 일을 꺼내(fatal_maid_06 L53) 벨벳이 에이드가 속한 스쿼드의 구성원이라고 진술한다. 그 스쿼드가 메이드 포 유임은 벨벳 자신의 말(fatal_maid_02 L119)로 확인된다 / 선후·근거: 에이드의 진술(claimed)이다. 코인 러시 대치 기록(D1__139__065, D1__139__077)은 벨벳과 에이드 두 사람 사이의 기록이라 이 소속 기록의 앞 기록이 아니므로 사슬 밖에 둔다"
+  },
+  {
+   "link_id": "D1__139__072",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "temporal_anchor",
+     "code": "PAST_AS_PRESENT",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fatal_maid_06",
+       "line_start": 48,
+       "line_end": 52,
+       "quote": "벨벳: ···에이드. 너, 나 싫어하지 않았어?\n벨벳: 코인 러시에서 나 쫓아다닐 때, 아주 독기가 풀풀 날렸잖아.\n에이드: 시, 싫어하는게 아니라···!\n에이드: ···코인 러시에서는 상황이 상황이었으니까요.\n에이드: 벨벳이 주인님을 노리기도 했고요."
+      }
+     ]
+    },
+    {
+     "field": "anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fatal_maid_06",
+       "line_start": 51,
+       "line_end": 51,
+       "quote": "에이드: ···코인 러시에서는 상황이 상황이었으니까요."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": "past_before_scene",
+    "clear_anchor": false,
+    "anchor": {
+     "kind": "script",
+     "scene_id": null,
+     "evidence": [
+      {
+       "scene_id": "fatal_maid_06",
+       "line_start": 51,
+       "line_end": 52,
+       "quote": "에이드: ···코인 러시에서는 상황이 상황이었으니까요.\n에이드: 벨벳이 주인님을 노리기도 했고요."
+      }
+     ]
+    },
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__139__075",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__140__002",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "DR1__020__040",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "reborn_evil_14",
+       "line_start": 50,
+       "line_end": 51,
+       "quote": "데이파라: 아빠가 지상에서 다치신 뒤로···\n데이파라: 엄마가 이상해졌어요···."
+      },
+      {
+       "scene_id": "reborn_evil_14",
+       "line_start": 8,
+       "line_end": 10,
+       "quote": "데이파라: 평범했다.\n데이파라: 아빠와 엄마랑 함께 보내는 일상은.\n데이파라: 지금도 생생하게 떠오르곤 한다."
+      }
+     ]
+    },
+    {
+     "field": "progression",
+     "code": "FALSE_CHANGE",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "reborn_evil_14",
+       "line_start": 65,
+       "line_end": 67,
+       "quote": "데이파라: 내일은 말이죠.\n데이파라: 엄마가 일하는 센터에 찾아가 보려고요.\n데이파라: 걱정돼서, 도시락이라도 싸 가야지."
+      },
+      {
+       "scene_id": "reborn_evil_14",
+       "line_start": 83,
+       "line_end": 84,
+       "quote": "데이파라: ···아무도 없네.\n데이파라: 도시락이라도 두고 가야 하나?"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": {
+     "kind": "script",
+     "scene_id": null,
+     "evidence": [
+      {
+       "scene_id": "reborn_evil_14",
+       "line_start": 8,
+       "line_end": 10,
+       "quote": "데이파라: 평범했다.\n데이파라: 아빠와 엄마랑 함께 보내는 일상은.\n데이파라: 지금도 생생하게 떠오르곤 한다."
+      }
+     ]
+    },
+    "progression": "continues",
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__187__042",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "reborn_evil_22",
+     "line_start": 36,
+     "line_end": 38,
+     "quote": "질: 아직 늦지 않았으니, 지금이라도 다른 분들을 쫓아가셔도 돼요.\n질: 괴생명체는 저희가 상대할 테니까요.\n폴리: 맞아영. 괜히 저 때문에 남아 계실 필요는···"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [
+    {
+     "code": "ESTABLISHED_DOWNGRADED",
+     "line_refs": [
+      {
+       "scene_id": "reborn_evil_22",
+       "line_start": 36,
+       "line_end": 38,
+       "quote": "질: 아직 늦지 않았으니, 지금이라도 다른 분들을 쫓아가셔도 돼요.\n질: 괴생명체는 저희가 상대할 테니까요.\n폴리: 맞아영. 괜히 저 때문에 남아 계실 필요는···"
+      }
+     ]
+    }
+   ],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__140__050",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "progression",
+     "code": "FALSE_CHANGE",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "delta_04",
+       "line_start": 196,
+       "line_end": 196,
+       "quote": "델타: 그런 걸로도 [평범한] 축에 들 수 있다면, 저도 한번 시도해보고 싶습니다."
+      },
+      {
+       "scene_id": "delta_04",
+       "line_start": 202,
+       "line_end": 202,
+       "quote": "델타: 여기 제가 자빠뜨릴 수 있는 존경하는 상관께서도 계시지 않습니까."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": "continues",
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 델타가 평범한 축에 들기 위한 도전이라며 존경하는 상관인 지휘관을 자빠뜨리는 군부물 하극상 로맨스 코미디를 시도해 보고 싶다고 말하고 돌입해도 되는지 묻는다(delta_04 L193-L205) / 선후·근거: 같은 이야기의 앞 기록 D1__140__048(경외·감사) 다음 화에서 지휘관을 존경하는 상관이라 부르는 호의가 이어진다(delta_04 L202). 시도의 이유는 평범해지려는 것이어서(delta_04 L196) 관계가 다른 상태로 바뀌지는 않는다"
+  },
+  {
+   "link_id": "D1__141__018",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "eden_spear_06",
+       "line_start": 35,
+       "line_end": 36,
+       "quote": "요한: 그러지 않을 이유가 없다.\n요한: 하지만 지금까지 모두 실패했다."
+      },
+      {
+       "scene_id": "eden_spear_06",
+       "line_start": 43,
+       "line_end": 44,
+       "quote": "요한: 하지만 파이오니아는 다르지.\n요한: 그렇기에 함께 할 수 없다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": false,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__141__023",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "progression",
+     "code": "FALSE_CHANGE",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "goddess_fall_04",
+       "line_start": 130,
+       "line_end": 130,
+       "quote": "니힐리스타: 아직 우리 [협력]은 유효해. 아무것도 바뀌지 않았어."
+      },
+      {
+       "scene_id": "goddess_fall_04",
+       "line_start": 133,
+       "line_end": 133,
+       "quote": "나유타: 좋소. 에덴으로 돌아가겠소."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": "continues",
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__188__013",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__188__014",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "goddess_fall_02",
+       "line_start": 50,
+       "line_end": 52,
+       "quote": "홍련: 궁금한 게 많은 얼굴이군.\n홍련: 잠시 동안의 동맹이겠으나 궁금한 게 있다면 괘념치 말고 물어보시게.\n이사벨: 퀸을 쓰러뜨리면 어떻게 할 거야?"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": false,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__141__062",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__142__035",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__142__051",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  }
+ ]
+}

@@ -1,0 +1,836 @@
+{
+  "schema_version": "pass3-review-shard-0.1.0",
+  "bundle_id": "P3R4__001",
+  "items": [
+    {
+      "link_id": "D1__121__015",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "relation_type",
+          "code": "WRONG_RELATION_TYPE",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "anchor_innocentmaid_00",
+              "line_start": 124,
+              "line_end": 125,
+              "quote": "코코아: 주인을 견습 메이드로 등록해써.\n코코아: 주인. 앵커 말 잘 들어야대."
+            },
+            {
+              "scene_id": "anchor_innocentmaid_00",
+              "line_start": 198,
+              "line_end": 198,
+              "quote": "그렇게. 내 메이드로서의 생활이 시작되었다."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": "status_or_rank",
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 코코아가 메이드 카페에서 지휘관을 앵커 밑의 견습 메이드로 등록해 지휘관이 견습 메이드 자리를 얻고 메이드 생활이 시작된다 / 선후·근거: anchor_innocentmaid_00 L2의 메이드 카페에서 L122-125의 등록과 L198의 지문으로 성립하며, 다른 기록과 앞뒤 근거가 없어 사슬 밖에 둔다"
+    },
+    {
+      "link_id": "D1__122__056",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "bidirectional",
+          "code": "BIDIRECTIONAL_WRONG",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "coin_rush_show_down_02",
+              "line_start": 68,
+              "line_end": 70,
+              "quote": "신: 에이~ 아니긴~ 같은 스쿼드인데 못 믿는거야?\n신: 동료를 못 믿는 길티에게 벌점 10점~\n길티: ··· ···."
+            }
+          ]
+        },
+        {
+          "field": "subject",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "coin_rush_show_down_02",
+              "line_start": 68,
+              "line_end": 69,
+              "quote": "신: 에이~ 아니긴~ 같은 스쿼드인데 못 믿는거야?\n신: 동료를 못 믿는 길티에게 벌점 10점~"
+            }
+          ]
+        },
+        {
+          "field": "target",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "coin_rush_show_down_02",
+              "line_start": 69,
+              "line_end": 69,
+              "quote": "신: 동료를 못 믿는 길티에게 벌점 10점~"
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": "entity:char_신",
+        "target_ref": "entity:char_길티",
+        "bidirectional": false,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 신이 길티에게 같은 스쿼드인데 못 믿느냐며 길티를 동료라고 말한다. 길티가 받아 확인하지 않아 신의 일방 주장이다 / 선후·근거: 연표 921 coin_rush_show_down_02 L68-69에서 신이 말한 동료 관계다"
+    },
+    {
+      "link_id": "DI2__006__020",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "relation_type",
+          "code": "WRONG_RELATION_TYPE",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "rupee_02",
+              "line_start": 132,
+              "line_end": 132,
+              "quote": "루피: 채널을 꾸준히 봐준 루팡들은 이미 알고 있겠지만, 루피는 [루셰]라는 패션 회사를 운영하고 있어."
+            },
+            {
+              "scene_id": "flower_park_03",
+              "line_start": 69,
+              "line_end": 70,
+              "quote": "루피: 내가 대표 권한으루 줄게.\n루피: 세계 평화를 위해서라두, 이런 좋은 모델은 루셰를 입어줘야지!"
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": "command_or_hierarchy",
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "rupee_02",
+          "line_start": 132,
+          "line_end": 132,
+          "quote": "루피: 채널을 꾸준히 봐준 루팡들은 이미 알고 있겠지만, 루피는 [루셰]라는 패션 회사를 운영하고 있어."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 루피가 루셰라는 패션 회사를 운영한다고 밝히고, 대표 권한으로 아르카나에게 신상 원피스를 커스텀해 주기로 홍보 조건과 함께 합의하며, 루셰 본사·지점과 온라인 배송 창고를 돌며 무작위 박스 10개를 열어보는 등 루셰를 관리한다 / 선후·근거: flower_park_03 L69-80의 대표 권한 행사·합의, rupee_02 L132의 운영 언급과 L135-140의 지문 행동으로 확인된다"
+    },
+    {
+      "link_id": "D1__123__028",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "DI2__006__026",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "relation_type",
+          "code": "WRONG_RELATION_TYPE",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "go_ninja_thief_02",
+              "line_start": 75,
+              "line_end": 76,
+              "quote": "팬텀: 다음 테스트는.\n팬텀: 나의 조수, 퀀시가 봐줄 것이오."
+            }
+          ]
+        },
+        {
+          "field": "subject",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "go_ninja_thief_02",
+              "line_start": 76,
+              "line_end": 76,
+              "quote": "팬텀: 나의 조수, 퀀시가 봐줄 것이오."
+            }
+          ]
+        },
+        {
+          "field": "target",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "go_ninja_thief_02",
+              "line_start": 76,
+              "line_end": 76,
+              "quote": "팬텀: 나의 조수, 퀀시가 봐줄 것이오."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": "entity:char_팬텀",
+        "target_ref": "entity:char_퀀시",
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": "command_or_hierarchy",
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 팬텀이 델타 앞에서 퀀시를 자신의 조수라고 칭하며 다음 테스트를 퀀시가 봐줄 것이라고 말한다. 팬텀이 퀀시를 조수로 거느린다는 팬텀의 말이다 / 선후·근거: go_ninja_thief_02 L74-76에서 팬텀이 밝힌 지칭이며 다른 이야기 기록과의 직접 선후 근거는 없다"
+    },
+    {
+      "link_id": "DI2__006__027",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "relation_type",
+          "code": "WRONG_RELATION_TYPE",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "go_ninja_thief_02",
+              "line_start": 75,
+              "line_end": 76,
+              "quote": "팬텀: 다음 테스트는.\n팬텀: 나의 조수, 퀀시가 봐줄 것이오."
+            },
+            {
+              "scene_id": "go_ninja_thief_02",
+              "line_start": 80,
+              "line_end": 81,
+              "quote": "퀀시: 델타의 능력을 먼저 확인해야 하니까~\n퀀시: 만약 델타의 방에서 기지까지 탈출 루트를 뚫는다면 어떤 식으로 뚫을 건지, 내일까지 고민해 봐."
+            }
+          ]
+        },
+        {
+          "field": "subject",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "go_ninja_thief_02",
+              "line_start": 76,
+              "line_end": 76,
+              "quote": "팬텀: 나의 조수, 퀀시가 봐줄 것이오."
+            }
+          ]
+        },
+        {
+          "field": "target",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "go_ninja_thief_02",
+              "line_start": 76,
+              "line_end": 76,
+              "quote": "팬텀: 나의 조수, 퀀시가 봐줄 것이오."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": "entity:char_팬텀",
+        "target_ref": "entity:char_퀀시",
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": "command_or_hierarchy",
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 팬텀이 조수인 퀀시에게 델타의 다음 테스트를 맡기고, 퀀시가 이를 받아 델타에게 내일까지 탈출 루트를 고민해 보라는 과제를 내주며 맡은 테스트를 진행한다 / 선후·근거: 같은 장면 go_ninja_thief_02 L75-82에서 DI2__006__026의 조수 지칭에 이어 실제로 테스트 진행을 맡기고 수행한다"
+    },
+    {
+      "link_id": "D1__125__017",
+      "task": "rejudge",
+      "verdict": "RETRACT",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "SAME_STATE_SPLIT",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "phantom_thief_vs_detective_05",
+              "line_start": 88,
+              "line_end": 88,
+              "quote": "팬텀: 내 당신의 마음을 모르는 건 아니니 특별히 이번엔 함께 하도록 하겠소."
+            },
+            {
+              "scene_id": "phantom_thief_vs_detective_05",
+              "line_start": 90,
+              "line_end": 93,
+              "quote": "팬텀: 서로에게 무슨 일이 생기든.\n팬텀: 그건 각자의 책임이오.\n팬텀: 알겠소?\n미란다: 예! 알겠습니다!"
+            }
+          ]
+        }
+      ],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__125__018",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "supporting_evidence",
+          "code": "SAME_STATE_SPLIT",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "phantom_thief_vs_detective_05",
+              "line_start": 85,
+              "line_end": 88,
+              "quote": "미란다: 예! 맞습니다!\n팬텀: ··· ···.\n팬텀: 알겠소.\n팬텀: 내 당신의 마음을 모르는 건 아니니 특별히 이번엔 함께 하도록 하겠소."
+            }
+          ]
+        },
+        {
+          "field": "prev_link_ids",
+          "code": "PREV_LINK_RETRACTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "phantom_thief_vs_detective_05",
+              "line_start": 92,
+              "line_end": 93,
+              "quote": "팬텀: 알겠소?\n미란다: 예! 알겠습니다!"
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": [
+          "D1__125__016"
+        ],
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [
+          {
+            "scene_id": "phantom_thief_vs_detective_05",
+            "line_start": 85,
+            "line_end": 86,
+            "quote": "미란다: 예! 맞습니다!\n팬텀: ··· ···."
+          }
+        ],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 미란다가 괴도로서 정의를 실현하고 싶다고 답하자 팬텀이 서로 무슨 일이 생기든 각자 책임지는 조건으로 이번에 함께하겠다고 하고, 미란다가 이를 수락해 두 사람의 작전 동행·협력이 성립한다 / 선후·근거: D1__125__016의 협력 선언에 이어 같은 이야기의 phantom_thief_vs_detective_05 L85-93에서 팬텀의 조건 제시와 미란다의 수락으로 확정된다"
+    },
+    {
+      "link_id": "D1__125__023",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__125__025",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "DI2__006__035",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "progression",
+          "code": "ORDER_BASIS_UNSUPPORTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "go_ninja_thief_00",
+              "line_start": 58,
+              "line_end": 60,
+              "quote": "팬텀: 그럼, 다섯이 된 정의 괴도단.\n팬텀: 방주의 정의를 지키기 위해.\n팬텀: 완전체로 다시 활동을 시작하도록 하겠소!"
+            }
+          ]
+        },
+        {
+          "field": "prev_link_ids",
+          "code": "ORDER_BASIS_UNSUPPORTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "phantom_thief_vs_detective_13",
+              "line_start": 146,
+              "line_end": 147,
+              "quote": "정의 괴도단: 이렇게 넷이 합쳐, 방주의 정의를 지키는 우리가 바로!\n정의 괴도단: 정의 괴도단이오!"
+            },
+            {
+              "scene_id": "go_ninja_thief_00",
+              "line_start": 41,
+              "line_end": 41,
+              "quote": "팬텀: 정의 괴도단, 넷이 다 모였군."
+            }
+          ]
+        },
+        {
+          "field": "order_basis",
+          "code": "ORDER_BASIS_UNSUPPORTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "go_ninja_thief_00",
+              "line_start": 60,
+              "line_end": 60,
+              "quote": "팬텀: 완전체로 다시 활동을 시작하도록 하겠소!"
+            }
+          ]
+        },
+        {
+          "field": "rationale",
+          "code": "QUOTE_CONTEXT_DISTORTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "출동 작전에서도 일행과 함께 예고장으로 비행기를 접어 던지며 참여한다",
+          "line_refs": [
+            {
+              "scene_id": "go_ninja_thief_08",
+              "line_start": 84,
+              "line_end": 85,
+              "quote": "미란다: 괴도 경찰 미란다, 이번 작전에서는.\n미란다: 경찰 미란다로 참여하겠습니다!!"
+            },
+            {
+              "scene_id": "go_ninja_thief_08",
+              "line_start": 92,
+              "line_end": 92,
+              "quote": "우리는 팬텀의 신호에 따라, 예고장으로 비행기를 접어 창문 틈으로 던지기 시작했다."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": "continues",
+        "prev_link_ids": [
+          "DI2__006__033"
+        ],
+        "order_basis": "script",
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 미란다가 정의 괴도단의 기존 4인 일원으로 모여 새로운 괴도를 맞고 다섯이 된 괴도단 활동을 다시 시작하며, 출동 작전에서는 신고가 들어가 괴도 경찰이 아닌 경찰 미란다로 참여하기로 한다 / 선후·근거: go_ninja_thief_00 L41의 넷이 다 모였다는 말과 L58-60의 다시 활동을 시작한다는 말로 DI2__006__033의 4인 정의 괴도단 선언 뒤의 일임이 드러나 이어지며, go_ninja_thief_08 L73-75·L83-92에서 같은 소속 활동이 유지된다"
+    },
+    {
+      "link_id": "DI2__006__041",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "INFERRED",
+      "issues": [
+        {
+          "field": "confidence",
+          "code": "CONFIDENCE_TOO_HIGH",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "acpuhohoholdit_11",
+              "line_start": 39,
+              "line_end": 40,
+              "quote": "미란다: 괴도 경찰 미란다도 갑니다!\n팬텀: ···역시, 정의 괴도단. 의리를 잊지 않는군."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": "가능성",
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 팬텀이 직접 나서겠다고 하고 델타가 동참하자 미란다가 괴도 경찰 미란다도 간다며 동행을 자처한다. 괴도 이름으로 자신을 부른 말이라 정의 괴도단 소속을 밝힌 것으로 읽히나 괴도단을 직접 말하지는 않았다 / 선후·근거: acpuhohoholdit_11 L37-39의 미란다 발화이며 연표 없는 다른 이야기 기록과 순서를 정할 수 없어 독립으로 둔다"
+    },
+    {
+      "link_id": "DI2__006__042",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "DI2__006__063",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "bidirectional",
+          "code": "BIDIRECTIONAL_WRONG",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "acpuhohoholdit_20",
+              "line_start": 38,
+              "line_end": 38,
+              "quote": "키리: 미란다라는 동료가 있는데, 그 분은 언제나 이렇게 저희를 반갑게 안아주거든요."
+            }
+          ]
+        },
+        {
+          "field": "subject",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "acpuhohoholdit_20",
+              "line_start": 38,
+              "line_end": 38,
+              "quote": "키리: 미란다라는 동료가 있는데, 그 분은 언제나 이렇게 저희를 반갑게 안아주거든요."
+            }
+          ]
+        },
+        {
+          "field": "target",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "acpuhohoholdit_20",
+              "line_start": 38,
+              "line_end": 38,
+              "quote": "키리: 미란다라는 동료가 있는데, 그 분은 언제나 이렇게 저희를 반갑게 안아주거든요."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": "entity:char_키리",
+        "target_ref": "entity:char_미란다",
+        "bidirectional": false,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 키리가 초췌한 여자에게 미란다라는 동료가 있다고 소개한다. 미란다가 받아 확인한 말은 없어 키리 쪽의 동료 지칭이다 / 선후·근거: acpuhohoholdit_20 L38에서 키리가 밝힌 동료 지칭으로 다른 이야기 기록과의 직접 선후 근거가 없어 독립으로 둔다"
+    },
+    {
+      "link_id": "D1__127__020",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "anchor",
+          "code": "ANCHOR_INVALID",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "old_tales_20",
+              "line_start": 85,
+              "line_end": 86,
+              "quote": "신데렐라: 나한테 침식을 집어넣은 게 너야?\n레드 슈즈: 예. 마지막 정비 때 넣었죠."
+            },
+            {
+              "scene_id": "old_tales_05",
+              "line_start": 7,
+              "line_end": 7,
+              "quote": "에이브: 합류하기 전에, 마지막 조정 해야지."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": {
+          "kind": "timeline",
+          "scene_id": "old_tales_05",
+          "evidence": [
+            {
+              "scene_id": "old_tales_05",
+              "line_start": 7,
+              "line_end": 7,
+              "quote": "에이브: 합류하기 전에, 마지막 조정 해야지."
+            },
+            {
+              "scene_id": "old_tales_05",
+              "line_start": 13,
+              "line_end": 13,
+              "quote": "에이브: 내가 메인으로 조정하고, 레드 슈즈가 서포트할 거야."
+            },
+            {
+              "scene_id": "old_tales_05",
+              "line_start": 38,
+              "line_end": 38,
+              "quote": "메인터넌스 룸에는 기계 조작음과 에이브와 레드 슈즈의 숨소리, 발걸음 소리만 울려 퍼졌다."
+            },
+            {
+              "scene_id": "old_tales_20",
+              "line_start": 85,
+              "line_end": 86,
+              "quote": "신데렐라: 나한테 침식을 집어넣은 게 너야?\n레드 슈즈: 예. 마지막 정비 때 넣었죠."
+            }
+          ]
+        },
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 리틀 머메이드가 레드 슈즈를 뛰어난 연기와 언변으로 모두를 속이고 신데렐라를 헬레틱으로 만들어 자신들의 이야기를 망친 존재로 떠올린다 / 선후·근거: gingerbreadhouse_00 L90-95에서 제3자인 리틀 머메이드가 떠올린 과거 일이며, 레드 슈즈가 침식을 넣은 마지막 정비(old_tales_20 L85-86)가 레드 슈즈가 서포트한 old_tales_05 L7-38의 마지막 조정이라 그 장면을 성립 시점으로 둔다. 이어 갈 앞뒤 기록이 없어 독립 기록으로 둔다"
+    },
+    {
+      "link_id": "D1__183__001",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    }
+  ]
+}

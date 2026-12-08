@@ -1,0 +1,845 @@
+{
+ "schema_version": "pass3-review-shard-0.1.0",
+ "bundle_id": "P3R3__012",
+ "items": [
+  {
+   "link_id": "D1__210__021",
+   "task": "rejudge",
+   "verdict": "RETRACT",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "record_whole",
+     "code": "SAME_STATE_SPLIT",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "chocolate_please_00",
+       "line_start": 275,
+       "line_end": 275,
+       "quote": "델타: 그럼 저희 세명을 지금부터 초콜릿 괴도단이라고 부르도록 하겠습니다."
+      },
+      {
+       "scene_id": "chocolate_please_00",
+       "line_start": 291,
+       "line_end": 291,
+       "quote": "크러스트: 저, 저는 망토도 가면도 없는데 함께 해도 괜찮은 건가요?"
+      },
+      {
+       "scene_id": "chocolate_please_00",
+       "line_start": 293,
+       "line_end": 293,
+       "quote": "그럼! 당연하지."
+      },
+      {
+       "scene_id": "chocolate_please_00",
+       "line_start": 303,
+       "line_end": 305,
+       "quote": "크러스트: 그, 그렇다면 저는···! 식사를 담당할게요!\n이럴 수가! 지금까지 괴도단 중에 가장 쓸모 있는 포지션이다···!\n크러스트: 저도 잘 부탁드릴게요!"
+      },
+      {
+       "scene_id": "chocolate_please_00",
+       "line_start": 311,
+       "line_end": 311,
+       "quote": "크러스트: 네!"
+      }
+     ]
+    }
+   ],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__210__022",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "prev_link_ids",
+     "code": "PREV_LINK_RETRACTED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "chocolate_please_00",
+       "line_start": 275,
+       "line_end": 275,
+       "quote": "델타: 그럼 저희 세명을 지금부터 초콜릿 괴도단이라고 부르도록 하겠습니다."
+      },
+      {
+       "scene_id": "chocolate_please_00",
+       "line_start": 293,
+       "line_end": 293,
+       "quote": "그럼! 당연하지."
+      }
+     ]
+    },
+    {
+     "field": "progression",
+     "code": "PREV_LINK_RETRACTED",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "chocolate_please_00",
+       "line_start": 303,
+       "line_end": 305,
+       "quote": "크러스트: 그, 그렇다면 저는···! 식사를 담당할게요!\n이럴 수가! 지금까지 괴도단 중에 가장 쓸모 있는 포지션이다···!\n크러스트: 저도 잘 부탁드릴게요!"
+      }
+     ]
+    },
+    {
+     "field": "order_basis",
+     "code": "PREV_LINK_RETRACTED",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "chocolate_please_00",
+       "line_start": 311,
+       "line_end": 311,
+       "quote": "크러스트: 네!"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": "standalone",
+    "prev_link_ids": [],
+    "order_basis": "not_applicable",
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "chocolate_please_00",
+     "line_start": 275,
+     "line_end": 275,
+     "quote": "델타: 그럼 저희 세명을 지금부터 초콜릿 괴도단이라고 부르도록 하겠습니다."
+    },
+    {
+     "scene_id": "chocolate_please_00",
+     "line_start": 291,
+     "line_end": 293,
+     "quote": "크러스트: 저, 저는 망토도 가면도 없는데 함께 해도 괜찮은 건가요?\n[CHOICE_START]\n  [OPTION TEXT=\"그럼! 당연하지.\"]"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 델타가 그 자리의 세 명을 지금부터 초콜릿 괴도단이라 부르기로 하고(chocolate_please_00 L275), 망토도 가면도 없는데 함께해도 되느냐는 크러스트의 물음에 지휘관이 당연하다고 받으며(L291-L293), 크러스트가 식사를 맡겠다며 잘 부탁한다고 하고 지휘관의 초콜릿 괴도단 가 볼까라는 말에 네라고 응해 크러스트의 초콜릿 괴도단 소속이 성립한다 / 선후·근거: chocolate_please_00 L275-L311의 상호 수락으로 이 장면에서 성립하며 앞 기록 없이 사슬 밖에 둔다"
+  },
+  {
+   "link_id": "D1__210__029",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "subject",
+     "code": "WRONG_SUBJECT",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fool_metal_panic_04",
+       "line_start": 130,
+       "line_end": 130,
+       "quote": "시프티: 거대 융합 괴수 네오 알테마 자우르스 계속 풀네임으로 부를 거예요?"
+      },
+      {
+       "scene_id": "fool_metal_panic_04",
+       "line_start": 133,
+       "line_end": 133,
+       "quote": "시프티: 그냥 거대 괴수라고 부르죠."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": "entity:char_시프티",
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 메카미 시프티가 거대 융합 괴수 네오 알테마 자우르스를 계속 풀네임으로 부르자 시프티가 계속 풀네임으로 부를 거냐고 묻고 그냥 거대 괴수라고 부르자고 약칭을 제안한다. 이름을 줄여 부르자는 시프티 쪽의 제안이다 / 선후·근거: fool_metal_panic_04 L130-L133에서 시프티가 약칭을 처음 제안한다"
+  },
+  {
+   "link_id": "D1__210__030",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "subject",
+     "code": "WRONG_SUBJECT",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fool_metal_panic_04",
+       "line_start": 133,
+       "line_end": 134,
+       "quote": "시프티: 그냥 거대 괴수라고 부르죠.\n메카미 시프티: 거대 괴수는 불멸. 언젠가 반드시 부활해요."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": "entity:char_시프티",
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 그냥 거대 괴수라고 부르자는 시프티의 제안 직후 메카미 시프티가 거대 괴수라는 호칭으로 설명을 이어 가며 시프티가 붙인 약칭이 받아들여진다 / 선후·근거: 앞 기록 D1__210__029의 제안 직후 fool_metal_panic_04 L134-L135에서 약칭이 수용·사용되어 성립한다"
+  },
+  {
+   "link_id": "D1__210__031",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [
+    {
+     "scene_id": "fool_metal_panic_04",
+     "line_start": 89,
+     "line_end": 90,
+     "quote": "시프티: 그··· 메카 시프티는 1년 전에 완성되었었는데요.\n시프티: 여기서 120광년 떨어진 곳이라는 게 말이 안 되잖아요."
+    }
+   ],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__166__081",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "subject",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fool_metal_panic_12",
+       "line_start": 70,
+       "line_end": 70,
+       "quote": "메카미 시프티: 살아있을 줄은 몰랐네요. 저 유인원 님이 거짓말을 한 거였어요."
+      }
+     ]
+    },
+    {
+     "field": "target",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fool_metal_panic_12",
+       "line_start": 72,
+       "line_end": 72,
+       "quote": "거짓말이 아니라 나도 진짜 죽은 줄 알았어."
+      },
+      {
+       "scene_id": "fool_metal_panic_12",
+       "line_start": 75,
+       "line_end": 75,
+       "quote": "메카미 시프티: 역시 유인원 따위를 믿는 게 아니었어요."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": "entity:char_메카미_시프티",
+    "target_ref": "entity:char_지휘관",
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 살아 있는 메카 시프티를 본 메카미 시프티가 지휘관이 거짓말을 한 것이었다고 비난하자, 지휘관이 거짓말이 아니라 자신도 진짜 죽은 줄 알았다고 해명하며 반박한다(fool_metal_panic_12 L70-L74). 메카미 시프티가 지휘관을 불신하는 상태를 둘러싼 다툼에서 지휘관 쪽의 반박 진술이다 / 선후·근거: 앞 기록 D1__166__080의 거짓말 지적 직후 같은 장면 L72에서 반박하며, 뒤 기록 D1__166__082에서 메카미 시프티가 이를 받아들이지 않는다"
+  },
+  {
+   "link_id": "D1__211__020",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "main_04_19",
+     "line_start": 21,
+     "line_end": 24,
+     "quote": "아니스: ···잠깐만. 이 미러볼 라이트는 설마.\n???: Yes! 그 설마입니Da!\n???: 방주의 Entertainment를 책임지는 테트라 라인의 C! E! O!\n머스탱: 머스탱입니다Da!"
+    },
+    {
+     "scene_id": "maid_in_valentine_01",
+     "line_start": 3,
+     "line_end": 5,
+     "quote": "머스탱: My Maid들! 이게 대체 무슨 일인가Yo?!\n에이드: ··· ···.\n코코아: ··· ···."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__211__037",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "subject",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "blabla_talentum_003",
+       "line_start": 57,
+       "line_end": 57,
+       "quote": "그런 상황이니 아무래도 우리 상인 연합이"
+      },
+      {
+       "scene_id": "blabla_talentum_003",
+       "line_start": 60,
+       "line_end": 60,
+       "quote": "고객님에게 작은 도움을 줄 수 있을 것 같아서 ^^"
+      }
+     ]
+    },
+    {
+     "field": "target",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "blabla_talentum_003",
+       "line_start": 105,
+       "line_end": 105,
+       "quote": "고객님이 카운터스와 함께 우릴 좌표까지 데려다 주면"
+      },
+      {
+       "scene_id": "blabla_talentum_003",
+       "line_start": 108,
+       "line_end": 108,
+       "quote": "소득의 일부를 고객님에게 쉐어해 주겠다는 거지"
+      }
+     ]
+    },
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "blabla_talentum_003",
+       "line_start": 105,
+       "line_end": 105,
+       "quote": "고객님이 카운터스와 함께 우릴 좌표까지 데려다 주면"
+      },
+      {
+       "scene_id": "blabla_talentum_003",
+       "line_start": 108,
+       "line_end": 108,
+       "quote": "소득의 일부를 고객님에게 쉐어해 주겠다는 거지"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": "entity:org_상인_연합",
+    "target_ref": "entity:char_지휘관",
+    "bidirectional": false,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 도라가 상인 연합을 대표해 고객님인 지휘관에게 작은 도움을 줄 수 있다며, 지휘관이 카운터스와 함께 자신들을 좌표까지 데려다 주면 소득의 일부를 쉐어해 주겠다고 거래를 제안한다. 지휘관이 받기 전의 상인 연합 쪽 일방 제안이다 / 선후·근거: 메신저 blabla_talentum_003 L56-L61, L101-L109에서 도라가 조건을 제시하며, 지휘관의 수락과 계약 성립은 뒤 기록 D1__211__038에 있다"
+  },
+  {
+   "link_id": "D1__213__001",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "blabla_schooloflock_004",
+       "line_start": 58,
+       "line_end": 58,
+       "quote": "나 아직 그거 기억해"
+      },
+      {
+       "scene_id": "blabla_schooloflock_004",
+       "line_start": 61,
+       "line_end": 61,
+       "quote": "1학년 때 파르페 먹자고 했던 거"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": false,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "DR1__001__013",
+   "task": "rejudge",
+   "verdict": "RETRACT",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "record_whole",
+     "code": "EVIDENCE_NOT_SUPPORT",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "maria-n_15",
+       "line_start": 333,
+       "line_end": 336,
+       "quote": "에닉: 추론.\n에닉: 7호와 니케 마리아 모델의 친밀도가 높아질수록 달성률이 상승하며\n에닉: 이후의 퀸 인자 발생 확률이 높을 것으로 추정.\n에닉: 해당 추론을 염두에 둔 채 지속적인 관찰 필요."
+      }
+     ]
+    }
+   ],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "DR1__001__046",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "DR1__001__074",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "subject",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "second_affection_15",
+       "line_start": 65,
+       "line_end": 65,
+       "quote": "마리안: 지휘관. 라피. 아니스. 네온."
+      },
+      {
+       "scene_id": "second_affection_15",
+       "line_start": 68,
+       "line_end": 68,
+       "quote": "마리안: 저를 지켜주세요."
+      }
+     ]
+    },
+    {
+     "field": "target",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "second_affection_15",
+       "line_start": 68,
+       "line_end": 68,
+       "quote": "마리안: 저를 지켜주세요."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": "entity:char_마리안",
+    "target_ref": "entity:char_지휘관",
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 마리안이 지휘관과 라피·아니스·네온, 스노우 화이트·홍련·라푼젤, 크라운·차임의 이름을 차례로 부르며 저를 지켜 달라고 바란다. 지휘관에게 자신의 보호를 맡기고 바라는 마리안 쪽의 진술이다 / 선후·근거: second_affection_15 L65-L68의 발화이며, 이어서 자신도 모두를 지키겠다고 한 다짐은 DR1__001__075에 따로 있다"
+  },
+  {
+   "link_id": "D1__003__018",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "prev_link_ids",
+     "code": "PREV_LINK_RETRACTED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_04_16",
+       "line_start": 80,
+       "line_end": 80,
+       "quote": "모두, 라피의 기억이 사라지지 않은 사실을 숨겨줘."
+      },
+      {
+       "scene_id": "main_24_11",
+       "line_start": 189,
+       "line_end": 189,
+       "quote": "살아있어줘서."
+      }
+     ]
+    },
+    {
+     "field": "progression",
+     "code": "PREV_LINK_RETRACTED",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_26_06",
+       "line_start": 126,
+       "line_end": 126,
+       "quote": "나한텐 아마 그 무엇보다 소중하겠지."
+      }
+     ]
+    },
+    {
+     "field": "order_basis",
+     "code": "PREV_LINK_RETRACTED",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_24_11",
+       "line_start": 189,
+       "line_end": 189,
+       "quote": "살아있어줘서."
+      }
+     ]
+    },
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "쌍방 동료 지목이라",
+     "line_refs": [
+      {
+       "scene_id": "main_28_02",
+       "line_start": 128,
+       "line_end": 128,
+       "quote": "그때도 너희는 내 동료일 테니까."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": "continues",
+    "prev_link_ids": [
+     "D1__003__011"
+    ],
+    "order_basis": "official_timeline",
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 지휘관이 라피에게 고맙다며 살아 있어 줘서라고 하고(main_24_11 L185-L189), 우리는 서로를 희생시키지 않으며 라피도 그렇게 생각한다고 확신하고(main_25_10 L71-L76), 레드 후드에게 라피가 그 무엇보다 소중하다고 말하며(main_26_06 L122-L126), 라피 일행이 방주의 뜻에 맞지 않는 선택을 했을 때 편을 들어 주고 싶다고 하고(main_28_02 L84-L93), 날 믿어 달라고 한다(main_31_09 L128). 모두 지휘관의 진술이다. main_28_02의 \"그때도 너희는 내 동료일 테니까.\"는 지휘관의 동료 지목이라 따로 기록한다(D1__003__068) / 선후·근거: 앞 기록 D1__003__011(main_04_16, 연표 160) 뒤인 main_24_11(연표 490)부터 main_31_09(연표 640)까지 공식 연표 순서대로 라피를 향한 신뢰와 아끼는 마음의 표현이 깊어진다"
+  },
+  {
+   "link_id": "DR1__002__002",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "DR1__004__007",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "supporting_evidence",
+     "code": "EVIDENCE_NOT_SUPPORT",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "blabla_ex_all_003",
+       "line_start": 91,
+       "line_end": 91,
+       "quote": "오늘부터 좀 더 많이 나갈게"
+      },
+      {
+       "scene_id": "blabla_ex_all_003",
+       "line_start": 174,
+       "line_end": 174,
+       "quote": "카운터스의 단합을 위해!"
+      },
+      {
+       "scene_id": "blabla_ex_all_003",
+       "line_start": 177,
+       "line_end": 177,
+       "quote": "같이 가자~ 네~온~"
+      },
+      {
+       "scene_id": "blabla_ex_all_003",
+       "line_start": 183,
+       "line_end": 183,
+       "quote": "연대책임이라니"
+      }
+     ]
+    },
+    {
+     "field": "rationale",
+     "code": "QUOTE_CONTEXT_DISTORTED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "연표 미지정 메신저(blabla_ex_all_003)에 걸친 같은 애착·기여 의지 진술의 되풀이",
+     "line_refs": [
+      {
+       "scene_id": "blabla_ex_all_003",
+       "line_start": 174,
+       "line_end": 174,
+       "quote": "카운터스의 단합을 위해!"
+      },
+      {
+       "scene_id": "blabla_ex_all_003",
+       "line_start": 183,
+       "line_end": 183,
+       "quote": "연대책임이라니"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [
+     4
+    ],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 아니스가 발목 잡는 짐 덩어리가 아니라 카운터스의 당당한 멤버이자 에이스로 활약하며 힘을 보태고 싶다고 말하고(main_35_10 L85-L88), 특수별동대에서 좋은 동료들을 많이 만났다고 하며(main_38_07 L77-L78), 카운터스의 힘이 되고 싶어 찾아온 것이냐는 머스탱의 물음에 그렇다며 활약하고 싶다고 답하고(main_39_17 L78-L80), 지상에 올라가 카운터스의 일원으로 활약하겠다고 다짐한다(main_40_17 L48-L51) / 선후·근거: 본편(연표 730~810)에 걸친 같은 애착·기여 의지 진술의 되풀이로 사슬 밖에 둔다"
+  },
+  {
+   "link_id": "D1__006__024",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "main_43_00",
+     "line_start": 11,
+     "line_end": 13,
+     "quote": "네온은 멍한 표정을 유지한 채, 그저 걸어만 가고 있다.\n그러기를 한참.\n지엔: 프로텍터가 있네요?"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  }
+ ]
+}

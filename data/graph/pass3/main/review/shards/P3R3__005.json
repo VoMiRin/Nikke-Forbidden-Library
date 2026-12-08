@@ -1,0 +1,133 @@
+{
+"schema_version": "pass3-review-shard-0.1.0",
+"bundle_id": "P3R3__005",
+"items": [
+{"link_id":"D1__153__007","task":"rejudge","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+ "issues":[
+  {"field":"progression","code":"ORDER_BASIS_UNSUPPORTED","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,"line_refs":[{"scene_id":"project_matis_07","line_start":35,"line_end":35,"quote":"엔메: 네 메이드는 스파이 혐의가 있어 즉결 처분했다."},{"scene_id":"project_matis_06","line_start":64,"line_end":64,"quote":"지엔: 니는 아버지가 정말 그걸 스파이라 죽였다 생각해요?"}]},
+  {"field":"temporal_anchor","code":"ANCHOR_INVALID","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,"line_refs":[{"scene_id":"project_matis_07","line_start":29,"line_end":31,"quote":"소녀는 그날을 기억했다.\n엔메: 메이드인 척 스파이를 하고 있었다니.\n엔메: 겁도 없군."}]},
+  {"field":"anchor","code":"ANCHOR_INVALID","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,"line_refs":[{"scene_id":"project_matis_07","line_start":29,"line_end":29,"quote":"소녀는 그날을 기억했다."}]}
+ ],
+ "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":"scene_present","clear_anchor":false,"anchor":{"kind":"script","scene_id":null,"evidence":[{"scene_id":"project_matis_07","line_start":29,"line_end":29,"quote":"소녀는 그날을 기억했다."}]},"progression":"initial","prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+ "evidence_additions":[{"scene_id":"project_matis_07","line_start":32,"line_end":33,"quote":"라라라는 이름을 가진 소녀의 메이드가 스파이라는 명목으로,\n아버지의 손에 목숨을 잃었던 날을."}],
+ "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":"상태: 슈엔이 기억하는 그날을 보여 주는 회상(project_matis_07 L29)에서 엔메가 메이드인 척 스파이를 했다며 슈엔의 메이드를 스파이 혐의로 즉결 처분했고 조금 더 두었으면 슈엔을 인질로 잡고 협박했을 것이라고 말한다(L30-L31, L35-L36). 지문은 그 메이드가 라라이며 스파이라는 명목으로 아버지의 손에 목숨을 잃었다고 적는다(L32-L33) / 선후·근거: 회상 표지 L29를 script anchor로 둔 회상 장면 안의 상태이며, 이 동기 진술에 맞서는 뒤 기록 D1__153__008이 있어 사슬의 시작으로 둔다"},
+
+{"link_id":"D1__153__008","task":"rejudge","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+ "issues":[
+  {"field":"rationale","code":"RATIONALE_OVERREACH","rationale_action":"REWRITE_REQUIRED","rationale_quote":"스파이라는 증거가 없다며","line_refs":[{"scene_id":"project_matis_06","line_start":66,"line_end":67,"quote":"지엔: 그 메이드가 스파이라는 증거 본 적 있어요?\n지엔: 어디서 어떻게 스파이로서 행동했는지는 들어봤나요?"}]},
+  {"field":"order_basis","code":"ORDER_BASIS_UNSUPPORTED","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,"line_refs":[{"scene_id":"project_matis_07","line_start":29,"line_end":29,"quote":"소녀는 그날을 기억했다."},{"scene_id":"project_matis_07","line_start":32,"line_end":33,"quote":"라라라는 이름을 가진 소녀의 메이드가 스파이라는 명목으로,\n아버지의 손에 목숨을 잃었던 날을."},{"scene_id":"project_matis_06","line_start":64,"line_end":64,"quote":"지엔: 니는 아버지가 정말 그걸 스파이라 죽였다 생각해요?"}]}
+ ],
+ "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":"script","confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+ "evidence_additions":[{"scene_id":"project_matis_06","line_start":49,"line_end":51,"quote":"지엔: 아가라면 절대 그 메이드를 니케로 만들지 못했을 거잖아요?\n슈엔: 당연한 거 아니야?\n슈엔: 어떻게··· 내가 불편해했다는 이유만으로 라라를 니케로 만들 수 있어!"}],
+ "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":"상태: 지엔이 슈엔에게 아버지(엔메)가 정말 그 메이드를 스파이라서 죽였다고 생각하느냐, 스파이라는 증거를 본 적 있느냐고 되물으며 아버지의 목적에 부합하거나 거슬려서 죽었을 것이라고 주장한다(project_matis_06 L64-L69). 그 메이드는 같은 대화에서 슈엔이 라라라고 부른다(L49-L51) / 선후·근거: 스파이 혐의로 처분했다는 앞 기록 D1__153__007의 엔메 진술과 부딪힌다. 그 진술은 project_matis_07에서 슈엔이 기억하는 라라가 죽은 날의 일이라 이 장면보다 앞서므로 script로 잇는다"},
+
+{"link_id":"D1__153__009","task":"rejudge","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+ "issues":[
+  {"field":"order_basis","code":"ORDER_BASIS_UNSUPPORTED","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,"line_refs":[{"scene_id":"project_matis_06","line_start":69,"line_end":70,"quote":"지엔: 아버지의 목적에 부합하거나 거슬려서 죽었을 거예요. 분명히.\n슈엔: 말도 안 돼···."},{"scene_id":"project_matis_06","line_start":107,"line_end":108,"quote":"슈엔: 라라의 일도! 나를 걱정해서 그렇게 행동하신 걸 거야.\n슈엔: 내가 다칠까 봐, 먼저 공격하신 걸 거야."}]}
+ ],
+ "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":"script","confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+ "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":"상태: 지엔의 말에 슈엔이 말도 안 된다고 하고(project_matis_06 L70), 뒤에 맥스웰에게 아버님(엔메)이 라라의 일도 자신을 걱정해서, 자신이 다칠까 봐 먼저 공격한 것이라고 주장한다(L107-L108) / 선후·근거: 같은 장면에서 앞 기록 D1__153__008의 지엔 주장(L64-L69)에 맞서는 반박이라 줄 순서를 근거로 script로 잇는다"},
+
+{"link_id":"D1__192__038","task":"rejudge","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+ "issues":[
+  {"field":"subject","code":"WRONG_SUBJECT","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,"line_refs":[{"scene_id":"persona_on_frontline_04","line_start":71,"line_end":71,"quote":"유키코: ···네, 네. 일단은··· 곰이라고 불러주세요."}]}
+ ],
+ "proposed":{"subject_ref":"entity:char_유키코","target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+ "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":"상태: 애초에 곰이 맞는 거냐는 지휘관의 물음에 유키코가 함께 온 곰을 일단은 '곰'이라고 불러 달라고 요청한다 / 선후·근거: persona_on_frontline_04 L66-L71에서 유키코가 곰의 호칭을 요청하며, 이 요청의 수락은 뒤 기록 D1__192__039로 이어진다"},
+
+{"link_id":"D1__192__039","task":"rejudge","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+ "issues":[
+  {"field":"subject","code":"WRONG_SUBJECT","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,"line_refs":[{"scene_id":"persona_on_frontline_04","line_start":71,"line_end":71,"quote":"유키코: ···네, 네. 일단은··· 곰이라고 불러주세요."},{"scene_id":"persona_on_frontline_04","line_start":73,"line_end":73,"quote":"[OPTION TEXT=\"으, 응.\"]"},{"scene_id":"persona_on_frontline_04","line_start":76,"line_end":76,"quote":"곰: 곰은 곰곰이다곰!"}]}
+ ],
+ "proposed":{"subject_ref":"entity:char_유키코","target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+ "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":"상태: 곰을 일단 '곰'이라고 불러 달라는 유키코의 요청을 지휘관이 '으, 응.'으로 수락하고 곰도 '곰은 곰곰이다곰!'이라 자칭하며 화자 표기가 '곰'으로 정해져 호칭이 합의된다 / 선후·근거: 앞 기록 D1__192__038의 요청 직후 persona_on_frontline_04 L71-L76에서 수락과 자칭이 이어진다"},
+
+{"link_id":"D1__153__036","task":"rejudge","verdict":"NEEDS_FIX","evidence_tier":"INFERRED",
+ "issues":[
+  {"field":"rationale","code":"RATIONALE_OVERREACH","rationale_action":"REWRITE_REQUIRED","rationale_quote":"곰→지휘관 방향의 보은·협력 다짐이 처음 드러난다","line_refs":[{"scene_id":"persona_on_frontline_11","line_start":218,"line_end":219,"quote":"유키코: 레오나 씨도 걱정하는 것 같았고···. 곰. 괜찮지?\n곰: 당연하다곰! 숙소랑 밥 잔뜩 얻어먹은 은혜를 제대로 갚겠다곰!"},{"scene_id":"persona_on_frontline_04","line_start":156,"line_end":157,"quote":"곰: 곰도 잘 부탁해곰!\n곰: 사건 해결을 위해 같이 노력하는 거다곰!"}]},
+  {"field":"confidence","code":"CONFIDENCE_TOO_HIGH","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,"line_refs":[{"scene_id":"persona_on_frontline_04","line_start":88,"line_end":88,"quote":"[OPTION TEXT=\"내가 지내는 본부에 방을 마련해 줄 테니까.\"]"},{"scene_id":"persona_on_frontline_11","line_start":219,"line_end":219,"quote":"곰: 당연하다곰! 숙소랑 밥 잔뜩 얻어먹은 은혜를 제대로 갚겠다곰!"}]}
+ ],
+ "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":"가능성","link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+ "evidence_additions":[{"scene_id":"persona_on_frontline_11","line_start":215,"line_end":217,"quote":"모나: ···D-섀도나 의식 소실 사건에 대한 건 거래 내용에는 없었지만···.\n퀸(마코토): 그래. 이대로 내버려 둘 수는 없지. 이 건도 돕도록 할게.\n유키코: 응. 우리도 그냥 둘 수는 없어!"},{"scene_id":"persona_on_frontline_04","line_start":88,"line_end":88,"quote":"[OPTION TEXT=\"내가 지내는 본부에 방을 마련해 줄 테니까.\"]"}],
+ "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":"상태: D-섀도와 의식 소실 사건도 돕자는 일행의 말 끝에 유키코가 괜찮냐고 묻자 곰이 숙소랑 밥을 잔뜩 얻어먹은 은혜를 제대로 갚겠다며 사건 해결에 동참하겠다고 다짐한다(persona_on_frontline_11 L215-L219). 대사가 은혜를 준 상대를 부르지 않아 그 상대가 지휘관임은 지휘관이 본부에 방을 마련해 주겠다고 한 persona_on_frontline_04 L88과 결합해야 하므로 가능성으로 둔다 / 선후·근거: 이 쌍의 곰→지휘관 보은·협력 다짐 사슬의 시작이며, 뒤 기록 D1__153__038로 이어진다"},
+
+{"link_id":"D1__153__047","task":"rejudge","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+ "issues":[
+  {"field":"progression","code":"FALSE_CHANGE","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,"line_refs":[{"scene_id":"persona_on_frontline_13","line_start":197,"line_end":198,"quote":"인자해 보이는 남자: 그동안 제 [그림자]들과 좋은 시간을 보내주십시오.\n인자해 보이는 남자: ···[저의] 방주에서 말입니다."},{"scene_id":"persona_on_frontline_25","line_start":194,"line_end":195,"quote":"인자해 보이는 남자: 이제 방주고 뭐고 상관 없어!\n인자해 보이는 남자: 너··· 너 한 새X는 꼭 죽인다···!"}]},
+  {"field":"prev_link_ids","code":"FALSE_CHANGE","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,"line_refs":[{"scene_id":"persona_on_frontline_13","line_start":197,"line_end":198,"quote":"인자해 보이는 남자: 그동안 제 [그림자]들과 좋은 시간을 보내주십시오.\n인자해 보이는 남자: ···[저의] 방주에서 말입니다."},{"scene_id":"persona_on_frontline_13","line_start":141,"line_end":141,"quote":"또다시 거미줄이, 오직 나만을 노리고 날아든다."}]}
+ ],
+ "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":"continues","prev_link_ids":["D1__153__046"],"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+ "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":"상태: 인자해 보이는 남자(앨든)가 이제 방주고 뭐고 상관없다며 너(지휘관) 한 명은 꼭 죽이겠다고 살의를 드러낸다(persona_on_frontline_25 L194-L195) / 선후·근거: 같은 이야기 선형 진행상 13장면 끝에서 자신의 방주에서 그림자들과 좋은 시간을 보내라며 대립을 선언한 앞 기록 D1__153__046의 적대가 25장면에서 방주보다 지휘관을 죽이는 쪽으로 깊어진다"},
+
+{"link_id":"D1__192__048","task":"rejudge","verdict":"RETRACT","evidence_tier":"AMBIGUOUS",
+ "issues":[
+  {"field":"record_whole","code":"QUOTE_CONTEXT_DISTORTED","rationale_action":"NONE","rationale_quote":"유키코가 알겠다고 수락한다","line_refs":[{"scene_id":"persona_on_frontline_08","line_start":16,"line_end":19,"quote":"아이기스: [정의 괴도단]에서는 무슨 활동을 합니까?\n퀀시: 당연히 정의를 지키는 괴도 활동을 하지~\n퀀시: [정의], [괴도]단이니까.\n유키코: 괴도지만 정의···. 뭐, 의적이라는 것도 있으니까. 응. 알겠어."},{"scene_id":"persona_on_frontline_23","line_start":149,"line_end":149,"quote":"유키코: 저기··· 나는 괴도가 아닌데, 괜찮은 거야···?"}]}
+ ],
+ "proposed":null,
+ "evidence_additions":[],
+ "added_contradicting_evidence":[{"scene_id":"persona_on_frontline_23","line_start":149,"line_end":149,"quote":"유키코: 저기··· 나는 괴도가 아닌데, 괜찮은 거야···?"},{"scene_id":"persona_on_frontline_23","line_start":171,"line_end":171,"quote":"퀀시: 글쎄~ 아직 들어오겠다고는 안 했잖아~"}],
+ "alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":null},
+
+{"link_id":"D1__153__066","task":"rejudge","verdict":"CONFIRMED","evidence_tier":"INFERRED",
+ "issues":[],"proposed":null,
+ "evidence_additions":[{"scene_id":"miranda_00","line_start":153,"line_end":154,"quote":"[MSG SENDER=\"Mr. 0\"]\n감사부 팀장입니다"}],
+ "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":null},
+
+{"link_id":"D1__154__019","task":"rejudge","verdict":"CONFIRMED","evidence_tier":"EXTRACTED",
+ "issues":[],"proposed":null,
+ "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":null},
+
+{"link_id":"D1__154__031","task":"rejudge","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+ "issues":[
+  {"field":"prev_link_ids","code":"PREV_LINK_RETRACTED","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,"line_refs":[{"scene_id":"guilty_00","line_start":176,"line_end":176,"quote":"길티: 더 얘기하기 싫은데··· 계속 말 걸면 어떻게 하지···."},{"scene_id":"guilty_02","line_start":194,"line_end":194,"quote":"길티가 양팔을 틀어쥐었다."}]},
+  {"field":"progression","code":"PREV_LINK_RETRACTED","rationale_action":"NONE","rationale_quote":null,"line_refs":[{"scene_id":"guilty_00","line_start":170,"line_end":170,"quote":"길티: 내 잘못 아니라더니, 거짓말 한 거네··· 거짓말하는 사람 싫은데···."},{"scene_id":"guilty_02","line_start":200,"line_end":203,"quote":"꽈드득-\n길티: 아직도 내가 죄가 없다고 믿어···?\n뚜둑.\n의식을 잃었다."}]},
+  {"field":"order_basis","code":"PREV_LINK_RETRACTED","rationale_action":"NONE","rationale_quote":null,"line_refs":[{"scene_id":"guilty_00","line_start":176,"line_end":176,"quote":"길티: 더 얘기하기 싫은데··· 계속 말 걸면 어떻게 하지···."},{"scene_id":"guilty_02","line_start":190,"line_end":191,"quote":"투두둑-!\n길티의 구속 끈이 끊어져 버렸다!"}]}
+ ],
+ "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":"changes_from","prev_link_ids":["D1__154__028"],"order_basis":"script","confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+ "evidence_additions":[{"scene_id":"guilty_03","line_start":110,"line_end":110,"quote":"길티: 그건 내가 저번에 교관의 팔을 부러뜨렸으니까··· 아니 아니, 이게 중요한 게 아닌데에···!"}],
+ "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":"상태: 길티가 구속 끈을 끊고 지휘관의 양팔을 틀어쥔 채 아직도 자기가 죄가 없다고 믿느냐고 물으며 팔을 꺾어 지휘관이 의식을 잃는다(guilty_02 L190-L203). 팔을 부러뜨린 일은 guilty_03 L110에서 길티가 직접 말한다 / 선후·근거: 같은 이야기 앞 기록 D1__154__028(guilty_00)의 불신·대화 거부 상태에서 guilty_02의 물리적 가해 행동으로 넘어간다"},
+
+{"link_id":"D1__155__001","task":"rejudge","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+ "issues":[
+  {"field":"progression","code":"ORDER_BASIS_UNSUPPORTED","rationale_action":"KEEP","rationale_quote":null,"line_refs":[{"scene_id":"maria-n_05","line_start":111,"line_end":112,"quote":"에닉: 랩쳐 퀸을 만들어낸 자.\n에닉: 에블라 박사의 딸로서."},{"scene_id":"maria-n_06","line_start":3,"line_end":3,"quote":"닥터 마리아: 퀸은 어머니가 만든 게 아니야···!"}]}
+ ],
+ "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":"initial","prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+ "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":null},
+
+{"link_id":"D1__155__002","task":"rejudge","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+ "issues":[
+  {"field":"order_basis","code":"ORDER_BASIS_UNSUPPORTED","rationale_action":"KEEP","rationale_quote":null,"line_refs":[{"scene_id":"maria-n_05","line_start":111,"line_end":112,"quote":"에닉: 랩쳐 퀸을 만들어낸 자.\n에닉: 에블라 박사의 딸로서."},{"scene_id":"maria-n_06","line_start":2,"line_end":3,"quote":"닥터 마리아: 닥··· 쳐···!\n닥터 마리아: 퀸은 어머니가 만든 게 아니야···!"}]}
+ ],
+ "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":"script","confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+ "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":null},
+
+{"link_id":"D1__155__003","task":"rejudge","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+ "issues":[
+  {"field":"order_basis","code":"ORDER_BASIS_UNSUPPORTED","rationale_action":"KEEP","rationale_quote":null,"line_refs":[{"scene_id":"maria-n_06","line_start":3,"line_end":6,"quote":"닥터 마리아: 퀸은 어머니가 만든 게 아니야···!\n에닉: 결정적인 원인을 제공했죠.\n닥터 마리아: 그건 사고야!\n에닉: 오만함에 기인한 사고입니다."}]}
+ ],
+ "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":"script","confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+ "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":null},
+
+{"link_id":"D1__155__004","task":"rejudge","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+ "issues":[
+  {"field":"order_basis","code":"ORDER_BASIS_UNSUPPORTED","rationale_action":"KEEP","rationale_quote":null,"line_refs":[{"scene_id":"maria-n_06","line_start":10,"line_end":11,"quote":"에닉: 하지만 원인 제공자임에는 틀림이 없습니다.\n닥터 마리아: 아니··· 라고···."}]}
+ ],
+ "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":"script","confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+ "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[],
+ "rationale_new":null}
+]
+}
