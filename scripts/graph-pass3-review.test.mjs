@@ -1,7 +1,7 @@
 // Pass 3 합친 뒤 단계 시험: 근거 보강 인용 판별, 수정 반영, rationale 기계 검사, 감사 출력 검증·비교
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyFix, checkRationale, citedAdditions, citesOf, claimOf, compareAudit, taskOf, validateAuditShard } from './graph/pass3-review.mjs';
+import { applyFix, checkRationale, citedAdditions, citesOf, claimOf, compareAudit, neonOnlyRetract, taskOf, validateAuditShard } from './graph/pass3-review.mjs';
 
 const LINES = { main_01_02: ['', '가: 오늘부터 내가 지휘한다.', '나: 웃기지 마.', '가: 그래도 따라와.', '나: ···알겠어.'] };
 const store = { lines: (sid) => LINES[sid] ?? null, has: (sid) => sid in LINES };
@@ -101,4 +101,13 @@ test('감사 비교: 성립↔철회는 갈림, 확신도 한 단계는 통계�
   assert.equal(compareAudit(exp('RETRACT', null), neon('RETRACT', null)).disagree, null);
   assert.deepEqual([compareAudit(exp('CONFIRMED'), neon('CONFIRMED', '가능성')).disagree, compareAudit(exp('CONFIRMED'), neon('CONFIRMED', '가능성')).conf_gap], [null, 1]);
   assert.equal(compareAudit(exp('CONFIRMED'), neon('CONFIRMED', '판단 보류')).disagree, 'confidence_gap');
+});
+
+test('neonOnlyRetract: Neon만 철회를 낸 갈림만 고른다', () => {
+  const base = { disagreement: 'neon_retract', expected: { verdict: 'CONFIRMED' }, gpt: [{ verdict: 'CONFIRMED' }, { verdict: 'NEEDS_FIX' }], carbon: { verdict: 'CONFIRMED' } };
+  assert.equal(neonOnlyRetract(base), true);
+  assert.equal(neonOnlyRetract({ ...base, carbon: null }), true);
+  assert.equal(neonOnlyRetract({ ...base, gpt: [{ verdict: 'RETRACT' }, { verdict: 'CONFIRMED' }] }), false);
+  assert.equal(neonOnlyRetract({ ...base, carbon: { verdict: 'RETRACT' } }), false);
+  assert.equal(neonOnlyRetract({ ...base, disagreement: 'neon_holds' }), false);
 });

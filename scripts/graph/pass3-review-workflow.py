@@ -1,6 +1,6 @@
 # Pass 3 재판정·rationale 재작성을 agy run_workflow로 돌리는 스크립트(Pass 2 D 판정 스크립트를 따른다, 2026-12-07).
 # 감독관(회차군 1·2는 Gemini Carbon, 3부터 Opus — 2026-12-08)이 run_workflow(ScriptPath=<이 파일 절대 경로>, Args={"run": "main", "group": 1})로 실행한다.
-# Args: run(기본 main), group(필수), bundles(재판정 묶음 ID 목록, 주면 그것만), max_followups
+# Args: run(기본 main), group(필수), stage(review 기본 | rewrite: 회차군 3부터 최종 판정 뒤 rationale 재작성 P3W), bundles(묶음 ID 목록, 주면 그것만), max_followups
 # 일반 python3로는 돌지 않는다(agent·parallel·log·phase·args는 run_workflow가 넣어 준다).
 #
 # - 재판정 묶음(P3R<g>__NNN)마다 새 맥락의 판정자 하나(model="inherit": 감독관과 같은 모델). 판정자끼리 맥락을 나누지 않는다
@@ -18,8 +18,12 @@ GROUP = int(args["group"])
 ROOT = os.path.join("data", "graph", "pass3", RUN)
 OUT_DIR = os.path.join(ROOT, "review", "workflow")
 MAX_FOLLOWUPS = int(args.get("max_followups", 2))
+STAGE = args.get("stage", "review")
+if STAGE not in ("review", "rewrite"):
+    raise ValueError(f"stage는 review 또는 rewrite: {STAGE}")
+PLAN = f"plan_g{GROUP:02d}.json" if STAGE == "review" else f"plan_g{GROUP:02d}_rewrite.json"
 
-with open(os.path.join(ROOT, "review", f"plan_g{GROUP:02d}.json"), encoding="utf-8") as f:
+with open(os.path.join(ROOT, "review", PLAN), encoding="utf-8") as f:
     plan = json.load(f)
 only = set(args.get("bundles") or [])
 if only - {b["bundle_id"] for b in plan["bundles"]}:
@@ -35,7 +39,7 @@ JUDGE = """너는 GraphRAG Pass 3 재판정자다. 재판정 묶음 하나만 �
    기록마다 먼저 원문을 읽고 스스로 판단한 뒤 두 GPT 판정과 비교하라. 두 판정은 참고 자료이고 답이 아니다.
    발췌에 없는 앞뒤 문맥은 node scripts/graph/pass3.mjs show <scene_id> [시작 끝] 으로 읽는다. ID는 node scripts/graph/pass3.mjs entity <이름>.
 3. 출력 {output} 하나만 써라. schema_version은 pass3-review-shard-0.1.0, bundle_id는 {bundle_id}다.
-4. node scripts/graph/pass3-review.mjs review-validate {bundle_id} --run={run} 을 실행한다. 실패하면 최대 3회 고쳐 다시 실행한다.
+4. node scripts/graph/pass3-review.mjs {stage}-validate {bundle_id} --run={run} 을 실행한다. 실패하면 최대 3회 고쳐 다시 실행한다.
    경고는 원문으로 확인하고 남긴 이유를 보고하라. 통과하려고 근거를 지어내거나 판정을 바꾸지 마라.
 5. REVIEW 문서 8절 형식의 보고를 finish 도구로 한 번에 내라."""
 
@@ -44,7 +48,7 @@ REPORT = {"type": "string"}
 
 def status_line(bundle_id):
     out = subprocess.run(
-        ["node", "scripts/graph/pass3-review.mjs", "review-status", f"--group={GROUP}", f"--run={RUN}"],
+        ["node", "scripts/graph/pass3-review.mjs", f"{STAGE}-status", f"--group={GROUP}", f"--run={RUN}"],
         capture_output=True, text=True,
     ).stdout
     for line in out.splitlines():
@@ -56,7 +60,7 @@ def status_line(bundle_id):
 async def judge(b):
     bid = b["bundle_id"]
     rec = {"bundle_id": bid, "started_at": time.time(), "turns": [], "error": None}
-    prompt = JUDGE.format(run=RUN, **b)
+    prompt = JUDGE.format(run=RUN, stage=STAGE, **{"rejudge": 0, **b})
     judge_agent = agent(prompt, schema=REPORT, role=f"Pass 3 재판정자 {bid}", model="inherit")
     try:
         report = await judge_agent("지시대로 이 묶음을 재판정하라.")
@@ -67,7 +71,7 @@ async def judge(b):
                 break
             report = await judge_agent(
                 f"감독 스크립트가 확인해 보니 이 묶음이 통과 상태가 아니다: {line}\n"
-                f"node scripts/graph/pass3-review.mjs review-validate {bid} --run={RUN} 를 실행해 오류를 고치고(지시 4번), 8절 형식으로 다시 보고하라."
+                f"node scripts/graph/pass3-review.mjs {STAGE}-validate {bid} --run={RUN} 를 실행해 오류를 고치고(지시 4번), 8절 형식으로 다시 보고하라."
             )
             rec["turns"].append({"kind": "followup", "report": report, "status_after": status_line(bid)})
     except Exception as e:  # 한 묶음의 실패가 다른 묶음을 취소하지 않게 한다

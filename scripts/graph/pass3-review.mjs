@@ -61,6 +61,7 @@ export const gpaths = (run) => {
     groupFile: (g) => path.join(root, 'groups', `group_${g2(g)}.json`),
     groupsDir: path.join(root, 'groups'),
     reviewPlan: (g) => path.join(root, 'review', `plan_g${g2(g)}.json`),
+    rewritePlan: (g) => path.join(root, 'review', `plan_g${g2(g)}_rewrite.json`),
     reviewBundles: path.join(root, 'review', 'bundles'),
     reviewShards: path.join(root, 'review', 'shards'),
     reviewStamps: path.join(root, 'review', 'stamps'),
@@ -342,11 +343,26 @@ const nearContext = ({ sb, unit, inItems, ctx, kind }) => {
 
 /** 재판정자 이름(의견 이름표). 계획에 없으면 회차군 1·2의 Carbon */
 export const DEFAULT_REVIEWER = 'Opus';
+export const DEFAULT_REWRITER = 'Carbon';
 const reviewerOf = (run, g) => readJsonIfExists(gpaths(run).reviewPlan(g))?.reviewer ?? 'Carbon';
+/** 회차군 3부터: rationale 재작성은 재판정에서 떼어 최종 판정 뒤 마지막 단계(P3W)로 미룬다(사용자 결정 2026-12-08) */
+export const DEFER_REWRITE_FROM_GROUP = 3;
+const rewriteDeferred = (run, g) => readJsonIfExists(gpaths(run).reviewPlan(g))?.deferred_rewrite === true;
 
-const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT, reviewer = DEFAULT_REVIEWER } = {}) => {
+/** mode: all(회차군 1·2) | rejudge(재판정만, 재작성은 미룸) | rewrite(최종 판정 뒤 재작성만, 최종 판정에 든 기록은 뺌) */
+const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT, reviewer = DEFAULT_REVIEWER, mode = g >= DEFER_REWRITE_FROM_GROUP ? 'rejudge' : 'all' } = {}) => {
   const G = gpaths(run);
   const grp = loadGroup(run, g);
+  let adjudicated = new Set();
+  if (mode === 'rewrite') {
+    if (!rewriteDeferred(run, g)) throw new Error(`회차군 ${g}은 재작성을 재판정과 함께 했다(rewrite-input 대상 아님)`);
+    const adj = readJsonIfExists(G.adjPlan(g));
+    if (!adj) throw new Error('최종 판정 계획이 없다: 감사·최종 판정 뒤에 rewrite-input을 돌린다');
+    const pending = statusOf(run, g, 'adjudicate').filter((b) => b.tag !== 'done');
+    if (pending.length) throw new Error(`최종 판정이 끝나지 않았다: ${pending.map((b) => b.bundle_id).join(', ')}`);
+    adjudicated = new Set(adj.bundles.flatMap((b) => b.link_ids));
+  }
+  const wanted = (r) => (mode === 'all' ? !!r.task : mode === 'rejudge' ? r.task === 'rejudge' : r.task === 'rewrite' && !adjudicated.has(r.link_id));
   const ctx = makeCtx();
   const src = new Map(grp.bundles.map((bid) => [bid, sourceBundle(run, bid)]));
   const p1 = new Map(grp.bundles.map((bid) => [bid, shardVerdicts(run, 1, bid)]));
@@ -358,7 +374,7 @@ const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT, reviewer = D
   const units = [];
   for (const bid of grp.bundles) {
     const byPair = new Map();
-    for (const r of grp.records.filter((x) => x.bundle_id === bid && x.task)) {
+    for (const r of grp.records.filter((x) => x.bundle_id === bid && wanted(x))) {
       const k = r.pair_key ?? r.link_id;
       if (!byPair.has(k)) byPair.set(k, []);
       byPair.get(k).push(r);
@@ -376,7 +392,7 @@ const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT, reviewer = D
   fs.mkdirSync(G.reviewBundles, { recursive: true });
   const planBundles = [];
   packs.forEach((pk, i) => {
-    const bundleId = `P3R${g}__${pad(i + 1)}`;
+    const bundleId = `${mode === 'rewrite' ? 'P3W' : 'P3R'}${g}__${pad(i + 1)}`;
     const kind = pk.kind;
     const items = [];
     const context = [];
@@ -446,8 +462,8 @@ const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT, reviewer = D
       excerpt_chars: excerpt.length,
     });
   });
-  const plan = { schema_version: 'pass3-review-plan-0.1.0', run, group: g, reviewer, generated_at: new Date().toISOString(), bundles: planBundles };
-  await writeJsonAtomic(G.reviewPlan(g), plan);
+  const plan = { schema_version: 'pass3-review-plan-0.1.0', run, group: g, reviewer, ...(mode === 'all' ? {} : mode === 'rejudge' ? { deferred_rewrite: true } : { stage: 'rewrite' }), generated_at: new Date().toISOString(), bundles: planBundles };
+  await writeJsonAtomic(mode === 'rewrite' ? G.rewritePlan(g) : G.reviewPlan(g), plan);
   return plan;
 };
 
@@ -619,8 +635,8 @@ const stampValid = (stampDir, bundleDir, shardDir, id) => {
 const reviewResults = (run, g) => {
   const G = gpaths(run);
   const out = new Map();
-  if (!fs.existsSync(G.reviewPlan(g))) return out;
-  for (const b of readJson(G.reviewPlan(g)).bundles) {
+  const bundles = [G.reviewPlan(g), G.rewritePlan(g)].flatMap((p) => readJsonIfExists(p)?.bundles ?? []);
+  for (const b of bundles) {
     if (!stampValid(G.reviewStamps, G.reviewBundles, G.reviewShards, b.bundle_id)) continue;
     for (const it of readJson(path.join(G.reviewShards, `${b.bundle_id}.json`)).items) out.set(it.link_id, { ...it, review_bundle: b.bundle_id });
   }
@@ -633,8 +649,8 @@ const reviewResults = (run, g) => {
 const hashUnit = (s) => parseInt(sha256(s).slice(0, 8), 16) / 0x100000000;
 
 /** 기록 하나의 최종 상태: 판정·확신도·카드에 보일 기록(철회·판단 불가면 원 기록) */
-export const finalStateOf = ({ r, orig, p1v, review, store, names }) => {
-  if (r.task === 'rewrite' && !review) return null; // Carbon이 기계 수정을 의심(fix_doubtful)하면 전수 감사로 가므로 재작성 결과를 기다린다
+export const finalStateOf = ({ r, orig, p1v, review, store, names, deferRewrite = false }) => {
+  if (r.task === 'rewrite' && !review && !deferRewrite) return null; // Carbon이 기계 수정을 의심(fix_doubtful)하면 전수 감사로 가므로 재작성 결과를 기다린다
   if (r.task === 'rejudge') {
     if (!review) return null;
     const v = review.verdict;
@@ -722,7 +738,7 @@ const buildAudit = async (run, g, { expandFixes = false, rates = AUDIT_RATES } =
   const pending = [];
   for (const r of grp.records) {
     const orig = ctx.origByKind[r.kind].get(r.link_id);
-    const st = finalStateOf({ r, orig, p1v: p1.get(r.bundle_id).get(r.link_id), review: reviews.get(r.link_id), store: ctx.store, names });
+    const st = finalStateOf({ r, orig, p1v: p1.get(r.bundle_id).get(r.link_id), review: reviews.get(r.link_id), store: ctx.store, names, deferRewrite: rewriteDeferred(run, g) });
     if (!st) { pending.push(r.link_id); continue; }
     states.set(r.link_id, { ...st, stratum: stratumOf(r, st, reviews.get(r.link_id)) });
   }
@@ -1025,7 +1041,13 @@ const reviewMarkdown = (res, grp, ctx) => {
 
 export const ADJ_MAX_ITEMS = 12;
 
-const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS } = {}) => {
+/** 회차군 3부터: Neon만 철회를 낸 갈림(지금 상태·GPT 1·2·재판정 누구도 철회하지 않음)은 최종 판정에서 빼고 지금 상태를 둔다.
+ *  회차군 2에서 이 갈림 93건 중 Neon 쪽으로 간 것은 6건(사용자 결정 2026-12-08) */
+export const SKIP_NEON_ONLY_RETRACT_FROM_GROUP = 3;
+export const neonOnlyRetract = (x) => x.disagreement === 'neon_retract' && x.expected?.verdict !== 'RETRACT'
+  && !(x.gpt ?? []).some((v) => v?.verdict === 'RETRACT') && x.carbon?.verdict !== 'RETRACT';
+
+const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false } = {}) => {
   const G = gpaths(run);
   const grp = loadGroup(run, g);
   const dis = readJson(`${G.adjudication(g)}_disagreements.json`);
@@ -1046,7 +1068,10 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS } = {}) => {
   const names = new Map();
   for (const sb of src.values()) for (const a of sb.allowed_refs) if (!names.has(a.key)) names.set(a.key, a.name);
   const finalOf = (r) => (r.task === 'rejudge' ? reviews.get(r.link_id)?.verdict ?? 'REJUDGE' : r.final_verdict);
-  const rows = new Map(dis.disagreements.map((x) => [x.link_id, x]));
+  const skipNeonOnly = !all && g >= SKIP_NEON_ONLY_RETRACT_FROM_GROUP;
+  const skipped = skipNeonOnly ? dis.disagreements.filter(neonOnlyRetract).map((x) => x.link_id) : [];
+  const skippedSet = new Set(skipped);
+  const rows = new Map(dis.disagreements.filter((x) => !skippedSet.has(x.link_id)).map((x) => [x.link_id, x]));
 
   const units = [];
   for (const bid of grp.bundles) {
@@ -1098,7 +1123,7 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS } = {}) => {
         const a = p1.get(u.bid).get(r.link_id);
         const b = p2.get(u.bid).get(r.link_id);
         const rv = reviews.get(r.link_id);
-        const st = finalStateOf({ r, orig, p1v: a, review: rv, store: ctx.store, names });
+        const st = finalStateOf({ r, orig, p1v: a, review: rv, store: ctx.store, names, deferRewrite: rewriteDeferred(run, g) });
         const { rationale, ...stView } = viewRecord(kind, st.record, viewInputs(kind));
         const entry = key.entries.find((e) => e.link_id === r.link_id);
         const n = neon.get(entry.audit_id);
@@ -1155,7 +1180,7 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS } = {}) => {
       excerpt_chars: excerpt.length,
     });
   });
-  const plan = { schema_version: 'pass3-adjudicate-plan-0.1.0', run, group: g, generated_at: new Date().toISOString(), bundles: planBundles };
+  const plan = { schema_version: 'pass3-adjudicate-plan-0.1.0', run, group: g, generated_at: new Date().toISOString(), ...(skipNeonOnly ? { skipped_neon_only_retract: skipped.sort() } : {}), bundles: planBundles };
   await writeJsonAtomic(G.adjPlan(g), plan);
   return plan;
 };
@@ -1170,9 +1195,10 @@ const argValue = (args, name) => {
 const statusOf = (run, g, which) => {
   const G = gpaths(run);
   const list = which === 'review' ? (readJsonIfExists(G.reviewPlan(g))?.bundles ?? [])
+    : which === 'rewrite' ? (readJsonIfExists(G.rewritePlan(g))?.bundles ?? [])
     : which === 'adjudicate' ? (readJsonIfExists(G.adjPlan(g))?.bundles ?? [])
     : [...new Set((readJsonIfExists(G.auditKey(g))?.entries ?? []).map((e) => e.audit_bundle))].map((bundle_id) => ({ bundle_id }));
-  const dirs = which === 'review' ? [G.reviewStamps, G.reviewBundles, G.reviewShards]
+  const dirs = which === 'review' || which === 'rewrite' ? [G.reviewStamps, G.reviewBundles, G.reviewShards]
     : which === 'adjudicate' ? [G.adjStamps, G.adjBundles, G.adjShards]
     : [G.auditStamps, G.auditBundles, G.auditShards];
   return list.map((b) => {
@@ -1205,27 +1231,35 @@ const main = async () => {
     return;
   }
 
+  if (cmd === 'rewrite-input') {
+    const plan = await buildReview(run, needGroup(), { reviewer: argValue(args, 'reviewer') ?? DEFAULT_REWRITER, mode: 'rewrite' });
+    for (const b of plan.bundles) console.log(`[rewrite-input] ${b.bundle_id}: 재작성 ${b.rewrite}, 같은 쌍 다른 기록 ${b.context} | 입력 ${b.input_chars.toLocaleString()}자, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
+    console.log(`[rewrite-input] 회차군 ${plan.group}(재작성 ${plan.reviewer}): ${plan.bundles.length}묶음, 재작성 ${plan.bundles.reduce((n, b) => n + b.rewrite, 0)} → ${relPath(gpaths(run).rewritePlan(plan.group))}`);
+    return;
+  }
+
   if (cmd === 'review-input') {
     const plan = await buildReview(run, needGroup(), { reviewer: argValue(args, 'reviewer') ?? DEFAULT_REVIEWER });
     for (const b of plan.bundles) console.log(`[review-input] ${b.bundle_id}: 재판정 ${b.rejudge}, 재작성 ${b.rewrite}, 같은 쌍 다른 기록 ${b.context} | 입력 ${b.input_chars.toLocaleString()}자, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
-    console.log(`[review-input] 회차군 ${plan.group}(재판정자 ${plan.reviewer}): ${plan.bundles.length}묶음, 재판정 ${plan.bundles.reduce((n, b) => n + b.rejudge, 0)}, 재작성 ${plan.bundles.reduce((n, b) => n + b.rewrite, 0)} → ${relPath(gpaths(run).reviewPlan(plan.group))}`);
+    console.log(`[review-input] 회차군 ${plan.group}(재판정자 ${plan.reviewer}): ${plan.bundles.length}묶음, 재판정 ${plan.bundles.reduce((n, b) => n + b.rejudge, 0)}, 재작성 ${plan.bundles.reduce((n, b) => n + b.rewrite, 0)}${plan.deferred_rewrite ? '(재작성은 최종 판정 뒤 rewrite-input)' : ''} → ${relPath(gpaths(run).reviewPlan(plan.group))}`);
     return;
   }
 
   if (cmd === 'adjudicate-input') {
-    const plan = await buildAdjudicate(run, needGroup(), { maxItems: Number(argValue(args, 'max-items') ?? ADJ_MAX_ITEMS) });
+    const plan = await buildAdjudicate(run, needGroup(), { maxItems: Number(argValue(args, 'max-items') ?? ADJ_MAX_ITEMS), all: args.includes('--all') });
     for (const b of plan.bundles) console.log(`[adjudicate-input] ${b.bundle_id}: 판정 ${b.items}, 같은 쌍 다른 기록 ${b.context} | 입력 ${b.input_chars.toLocaleString()}바이트, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
-    console.log(`[adjudicate-input] 회차군 ${plan.group}: ${plan.bundles.length}묶음, 갈린 기록 ${plan.bundles.reduce((n, b) => n + b.items, 0)} → ${relPath(gpaths(run).adjPlan(plan.group))}`);
+    console.log(`[adjudicate-input] 회차군 ${plan.group}: ${plan.bundles.length}묶음, 갈린 기록 ${plan.bundles.reduce((n, b) => n + b.items, 0)}${plan.skipped_neon_only_retract ? `(Neon만 철회 ${plan.skipped_neon_only_retract.length}건은 빼고 지금 상태 유지)` : ''} → ${relPath(gpaths(run).adjPlan(plan.group))}`);
     return;
   }
 
-  if (cmd === 'review-validate' || cmd === 'audit-validate' || cmd === 'adjudicate-validate') {
+  if (cmd === 'review-validate' || cmd === 'rewrite-validate' || cmd === 'audit-validate' || cmd === 'adjudicate-validate') {
     const ids = args.filter((a) => !a.startsWith('--'));
     if (!ids.length) throw new Error(`${cmd} <bundle_id>… --run=<run>`);
     const ctx = makeCtx();
     let failed = 0;
     for (const id of ids) {
-      if ((cmd === 'adjudicate-validate') !== id.startsWith('P3J')) throw new Error(`${cmd}에 맞지 않는 묶음 ${id}`);
+      const want = { 'adjudicate-validate': 'P3J', 'rewrite-validate': 'P3W', 'review-validate': 'P3R', 'audit-validate': 'P3A' }[cmd];
+      if (!id.startsWith(want)) throw new Error(`${cmd}에 맞지 않는 묶음 ${id}`);
       const r = cmd === 'audit-validate' ? runValidateAudit(run, id, ctx) : runValidateReview(run, id, ctx);
       if (r.status === 'missing') { console.log(`[new] ${id}: 출력 없음`); failed += 1; continue; }
       console.log(`[${r.status}] ${id}: 오류 ${r.errors.length}, 경고 ${r.warnings.length}${r.counts ? ` | ${JSON.stringify(r.counts)}` : ''}`);
@@ -1238,7 +1272,7 @@ const main = async () => {
     return;
   }
 
-  if (cmd === 'review-status' || cmd === 'audit-status' || cmd === 'adjudicate-status') {
+  if (cmd === 'review-status' || cmd === 'rewrite-status' || cmd === 'audit-status' || cmd === 'adjudicate-status') {
     const rows = statusOf(run, needGroup(), cmd.split('-')[0]);
     for (const b of rows) console.log(`[${b.tag}] ${b.bundle_id}`);
     const n = (t) => rows.filter((b) => b.tag === t).length;
@@ -1270,7 +1304,7 @@ const main = async () => {
     return;
   }
 
-  throw new Error('명령: group [--make --limit=40 --tier=1 --bundles=a,b] | review-input --group=N | review-validate <id>… | review-status --group=N | audit-input --group=N [--expand-fixes] | audit-validate <id>… | audit-status --group=N | audit-check --group=N | adjudicate-input --group=N [--max-items] | adjudicate-validate <id>… | adjudicate-status --group=N (모두 --run=main 기본)');
+  throw new Error('명령: group [--make --limit=40 --tier=1 --bundles=a,b] | review-input --group=N | review-validate <id>… | review-status --group=N | rewrite-input --group=N(최종 판정 뒤) | rewrite-validate <id>… | rewrite-status --group=N | audit-input --group=N [--expand-fixes] | audit-validate <id>… | audit-status --group=N | audit-check --group=N | adjudicate-input --group=N [--max-items] [--all] | adjudicate-validate <id>… | adjudicate-status --group=N (모두 --run=main 기본)');
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
