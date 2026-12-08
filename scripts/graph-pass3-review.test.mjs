@@ -36,6 +36,10 @@ test('합치는 규칙: 확정 / 같은 철회 / 같은 기계 수정(재작성 
   assert.deepEqual(taskOf({ outcome: 'agreed', final_verdict: 'NEEDS_FIX', route: 'A', rationale_rewrite: true }), { final_verdict: 'NEEDS_FIX', task: 'rewrite' });
   assert.deepEqual(taskOf({ outcome: 'agreed', final_verdict: 'NEEDS_FIX', route: 'B' }), { final_verdict: null, task: 'rejudge' });
   assert.deepEqual(taskOf({ outcome: 'disputed' }), { final_verdict: null, task: 'rejudge' });
+  const split = { outcome: 'agreed', final_verdict: 'RETRACT', issues_both: ['record_whole:SAME_STATE_SPLIT'] };
+  assert.deepEqual(taskOf(split), { final_verdict: 'RETRACT', task: null });
+  assert.deepEqual(taskOf(split, { oldRules: true }), { final_verdict: null, task: 'rejudge', rejudge_reason: 'old_rules_same_state_split' });
+  assert.deepEqual(taskOf({ ...split, issues_both: ['record_whole:EVIDENCE_NOT_SUPPORT'] }, { oldRules: true }), { final_verdict: 'RETRACT', task: null });
 });
 
 test('수정 반영: 낮추는 수정·화자·근거 빼기/더하기, 인용은 원문에서 다시 만든다', () => {

@@ -214,9 +214,16 @@ const timelineMap = (obj) => new Map(Object.entries(obj ?? {}).map(([sid, n]) =>
 
 export const listGroups = (G) => (fs.existsSync(G.groupsDir) ? fs.readdirSync(G.groupsDir).filter((f) => /^group_\d+\.json$/.test(f)).map((f) => readJson(path.join(G.groupsDir, f))) : []);
 
-/** 비교 기록 하나의 처리(합치는 규칙) */
-export const taskOf = (r) => {
+/** 규칙 3.4 사용자 결정(2026-12-08, 맞장구·화자가 다른 되풀이) 전의 규칙 해시. 이 규칙으로 낸 판정의 같은 SAME_STATE_SPLIT 철회는 재판정으로 보낸다 */
+export const PRE_1208_RULES_SHA256 = new Set(['2fc6c7d8418c781654ee9a592e7d43fbffb9c5e1c83dd9ea91826373e3026e08']);
+export const OLD_RULES_SPLIT = 'old_rules_same_state_split';
+
+/** 비교 기록 하나의 처리(합치는 규칙). oldRules: 두 판정 중 하나라도 12-08 결정 전 규칙으로 냈다 */
+export const taskOf = (r, { oldRules = false } = {}) => {
   if (r.outcome === 'confirmed') return { final_verdict: 'CONFIRMED', task: null };
+  if (oldRules && r.outcome === 'agreed' && r.final_verdict === 'RETRACT' && (r.issues_both ?? []).some((i) => i.endsWith(':SAME_STATE_SPLIT'))) {
+    return { final_verdict: null, task: 'rejudge', rejudge_reason: OLD_RULES_SPLIT };
+  }
   if (r.outcome === 'agreed' && r.final_verdict === 'RETRACT') return { final_verdict: 'RETRACT', task: null };
   if (r.outcome === 'agreed' && r.route === 'A') return { final_verdict: 'NEEDS_FIX', task: r.rationale_rewrite ? 'rewrite' : null };
   return { final_verdict: null, task: 'rejudge' };
@@ -245,9 +252,10 @@ const makeGroup = async (run, { limit, tiers, bundles: only }) => {
   const g = groups.length ? Math.max(...groups.map((x) => x.group)) + 1 : 1;
   const shards = {};
   for (const b of chosen) shards[b.bundle_id] = [1, 2].map((p) => sha256(fs.readFileSync(path.join(pathsOf(run, p).shards, `${b.bundle_id}.json`), 'utf8')));
+  const oldRulesBundles = new Set(chosen.filter((b) => [P1, P2].some((P) => PRE_1208_RULES_SHA256.has(readJson(path.join(P.stamps, `${b.bundle_id}.json`)).rules_sha256))).map((b) => b.bundle_id));
   const records = res.records.map((r) => {
     const orig = ctx.origByKind[r.kind].get(r.link_id);
-    const t = taskOf(r);
+    const t = taskOf(r, { oldRules: oldRulesBundles.has(r.bundle_id) });
     const holds = t.final_verdict === 'CONFIRMED' || t.final_verdict === 'NEEDS_FIX';
     const cited = holds ? citedAdditions(orig.rationale, r.evidence_additions, soleScene(orig)) : [];
     const citedKeys = new Set(cited.map((e) => `${e.scene_id}:${e.line_start}-${e.line_end}`));
@@ -269,7 +277,7 @@ const makeGroup = async (run, { limit, tiers, bundles: only }) => {
     shards_sha256: shards,
     summary: {
       ...res.summary,
-      tasks: { rejudge: count((r) => r.task === 'rejudge'), rewrite: count((r) => r.task === 'rewrite') },
+      tasks: { rejudge: count((r) => r.task === 'rejudge'), rewrite: count((r) => r.task === 'rewrite'), rejudge_old_rules_split: count((r) => r.rejudge_reason === OLD_RULES_SPLIT) },
       additions: { applied: records.reduce((n, r) => n + r.additions_applied.length, 0), candidate: records.reduce((n, r) => n + r.additions_candidate.length, 0) },
     },
     records,
@@ -298,12 +306,13 @@ const sourceBundle = (run, bid) => readJson(path.join(pathsOf(run).bundles, `${b
 // ---------------------------------------------------------------------------
 // 재판정 입력(Carbon)
 
-/** 같은 쌍의 다른 기록 중 맡은 기록과 사슬로 두 걸음 안이거나 근거 장면이 겹치는 기록(원 묶음의 기록 보기) */
+/** 같은 쌍의 다른 기록 중 맡은 기록과 사슬로 세 걸음 안이거나(앞 기록이 철회돼도 그 앞 상태가 보이게, 12-08) 근거 장면이 겹치는 기록(원 묶음의 기록 보기) */
+const NEAR_CHAIN_STEPS = 3;
 const nearContext = ({ sb, unit, inItems, ctx, kind }) => {
   const viewOf = (id) => sb.records.find((x) => x.link_id === id);
   const samePair = sb.records.filter((x) => !inItems.has(x.link_id) && (ctx.origByKind[kind].get(x.link_id).pair_key ?? x.link_id) === unit.pk);
   const near = new Set(inItems);
-  for (let step = 0; step < 2; step++) {
+  for (let step = 0; step < NEAR_CHAIN_STEPS; step++) {
     for (const x of [...samePair, ...unit.records.map((r) => viewOf(r.link_id))]) {
       const prev = x.prev_link_ids ?? [];
       if (near.has(x.link_id)) prev.forEach((p) => near.add(p));
@@ -378,7 +387,7 @@ const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT } = {}) => {
         const a = p1.get(u.bid).get(r.link_id);
         const b = p2.get(u.bid).get(r.link_id);
         if (r.task === 'rejudge') {
-          items.push({ link_id: r.link_id, task: 'rejudge', record: view, judgments: [stripVerdict(a), stripVerdict(b)] });
+          items.push({ link_id: r.link_id, task: 'rejudge', ...(r.rejudge_reason ? { reason: r.rejudge_reason } : {}), record: view, judgments: [stripVerdict(a), stripVerdict(b)] });
           ranges.push(...rangesOfVerdict(a), ...rangesOfVerdict(b));
         } else {
           const orig = ctx.origByKind[kind].get(r.link_id);
@@ -389,7 +398,7 @@ const buildReview = async (run, g, { maxWeight = REVIEW_MAX_WEIGHT } = {}) => {
           ranges.push(...rangesOfVerdict(a), ...rangesOfView(appliedView));
         }
       }
-      // 같은 쌍의 다른 기록 중 사슬로 두 걸음 안이거나 근거 장면이 겹치는 것. 두 GPT 판정이 정한 처리만 붙인다
+      // 같은 쌍의 다른 기록 중 사슬로 세 걸음 안이거나 근거 장면이 겹치는 것. 두 GPT 판정이 정한 처리만 붙인다
       for (const x of nearContext({ sb, unit: u, inItems, ctx, kind })) {
         const gr = recById.get(x.link_id);
         const pass3 = gr.task === 'rejudge' ? 'REJUDGE' : gr.final_verdict;
@@ -1168,7 +1177,7 @@ const main = async () => {
       const o = doc.summary.outcomes;
       console.log(`[group] ${run} 회차군 ${doc.group}: 묶음 ${doc.bundles.length}개(${doc.bundles[0]} ~ ${doc.bundles.at(-1)}), 기록 ${doc.records.length}`);
       console.log(`[group] 확정 ${o.confirmed} | 같은 수정 A ${o.agreed_fix_A}·B ${o.agreed_fix_B} | 같은 철회 ${o.agreed_retract} | 갈림 ${o.disputed}`);
-      console.log(`[group] Carbon 재판정 ${doc.summary.tasks.rejudge}, rationale 재작성 ${doc.summary.tasks.rewrite} | 근거 보강 반영 ${doc.summary.additions.applied}, 후보 ${doc.summary.additions.candidate}`);
+      console.log(`[group] Carbon 재판정 ${doc.summary.tasks.rejudge}(그중 옛 규칙 같은 상태 철회 ${doc.summary.tasks.rejudge_old_rules_split ?? 0}), rationale 재작성 ${doc.summary.tasks.rewrite} | 근거 보강 반영 ${doc.summary.additions.applied}, 후보 ${doc.summary.additions.candidate}`);
       console.log(`[group] → ${relPath(gpaths(run).groupFile(doc.group))}`);
       return;
     }
