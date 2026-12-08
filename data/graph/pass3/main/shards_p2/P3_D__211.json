@@ -1,0 +1,290 @@
+{
+  "schema_version": "pass3-shard-0.3.0",
+  "bundle_id": "P3_D__211",
+  "kind": "D",
+  "verdicts": [
+    {
+      "link_id": "D1__210__021",
+      "verdict": "RETRACT",
+      "evidence_tier": "INFERRED",
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "QUOTE_CONTEXT_DISTORTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "역할과 합류 의사를 밝힌 초기 발화다",
+          "line_refs": [
+            {"scene_id":"chocolate_please_00","line_start":275,"line_end":275,"quote":"델타: 그럼 저희 세명을 지금부터 초콜릿 괴도단이라고 부르도록 하겠습니다."},
+            {"scene_id":"chocolate_please_00","line_start":291,"line_end":291,"quote":"크러스트: 저, 저는 망토도 가면도 없는데 함께 해도 괜찮은 건가요?"},
+            {"scene_id":"chocolate_please_00","line_start":293,"line_end":293,"quote":"그럼! 당연하지."},
+            {"scene_id":"chocolate_please_00","line_start":303,"line_end":303,"quote":"크러스트: 그, 그렇다면 저는···! 식사를 담당할게요!"}
+          ]
+        }
+      ],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": []
+    },
+    {
+      "link_id": "D1__210__022",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "rationale",
+          "code": "QUOTE_CONTEXT_DISTORTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "크러스트가 네라고 응답하여 크러스트의 초콜릿 괴도단 소속이 성립한다",
+          "line_refs": [
+            {"scene_id":"chocolate_please_00","line_start":275,"line_end":275,"quote":"델타: 그럼 저희 세명을 지금부터 초콜릿 괴도단이라고 부르도록 하겠습니다."},
+            {"scene_id":"chocolate_please_00","line_start":291,"line_end":291,"quote":"크러스트: 저, 저는 망토도 가면도 없는데 함께 해도 괜찮은 건가요?"},
+            {"scene_id":"chocolate_please_00","line_start":293,"line_end":293,"quote":"그럼! 당연하지."}
+          ]
+        },
+        {
+          "field": "supporting_evidence",
+          "code": "EVIDENCE_NOT_SUPPORT",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {"scene_id":"chocolate_please_00","line_start":293,"line_end":293,"quote":"그럼! 당연하지."},
+            {"scene_id":"chocolate_please_00","line_start":307,"line_end":307,"quote":"좋아. 그럼, 초콜릿 괴도단! 가볼까?"}
+          ]
+        },
+        {
+          "field": "progression",
+          "code": "FALSE_CHANGE",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {"scene_id":"chocolate_please_00","line_start":291,"line_end":291,"quote":"크러스트: 저, 저는 망토도 가면도 없는데 함께 해도 괜찮은 건가요?"},
+            {"scene_id":"chocolate_please_00","line_start":293,"line_end":293,"quote":"그럼! 당연하지."}
+          ]
+        },
+        {
+          "field": "prev_link_ids",
+          "code": "PREV_LINK_RETRACTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {"scene_id":"chocolate_please_00","line_start":303,"line_end":303,"quote":"크러스트: 그, 그렇다면 저는···! 식사를 담당할게요!"}
+          ]
+        },
+        {
+          "field": "order_basis",
+          "code": "PREV_LINK_RETRACTED",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {"scene_id":"chocolate_please_00","line_start":293,"line_end":293,"quote":"그럼! 당연하지."}
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":"standalone","prev_link_ids":[],"order_basis":"not_applicable","confidence":null,"link_verdict":null,"drop_supporting_indices":[],
+        "add_supporting_evidence":[
+          {"scene_id":"chocolate_please_00","line_start":275,"line_end":275,"quote":"델타: 그럼 저희 세명을 지금부터 초콜릿 괴도단이라고 부르도록 하겠습니다."},
+          {"scene_id":"chocolate_please_00","line_start":291,"line_end":291,"quote":"크러스트: 저, 저는 망토도 가면도 없는데 함께 해도 괜찮은 건가요?"},
+          {"scene_id":"chocolate_please_00","line_start":293,"line_end":293,"quote":"그럼! 당연하지."}
+        ],
+        "drop_reveal_indices":[]
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": []
+    },
+    {
+      "link_id": "D1__210__027",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field":"bidirectional","code":"BIDIRECTIONAL_WRONG","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,
+          "line_refs":[{"scene_id":"chocolate_please_03","line_start":87,"line_end":88,"quote":"목단: 전초기지엔 동생도 있으니까 동생이랑 우리를 믿고 허락해 준 게 아닐까?\n목단: 로산나의 말마따나, 에닉한테도 우리와의 의리가 생긴 걸 수도 있고!"}]
+        },
+        {
+          "field":"rationale","code":"RATIONALE_OVERREACH","rationale_action":"REWRITE_REQUIRED","rationale_quote":"목단이 제기한 쌍방 의리 추측이다",
+          "line_refs":[{"scene_id":"chocolate_please_03","line_start":88,"line_end":88,"quote":"목단: 로산나의 말마따나, 에닉한테도 우리와의 의리가 생긴 걸 수도 있고!"}]
+        }
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":false,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions": [],
+      "added_contradicting_evidence": [
+        {"scene_id":"chocolate_please_03","line_start":89,"line_end":90,"quote":"로산나: 의리 같은 소리 하네.\n로산나: 뭐, 크게 보면 전초기지는 방주가 아니다~ 라고 생각한 걸 수도 있지."}
+      ],
+      "alternative_candidates": [],
+      "upgrade_flags": []
+    },
+    {
+      "link_id": "D1__210__028",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field":"bidirectional","code":"BIDIRECTIONAL_WRONG","rationale_action":"KEEP","rationale_quote":null,
+          "line_refs":[{"scene_id":"chocolate_please_03","line_start":88,"line_end":90,"quote":"목단: 로산나의 말마따나, 에닉한테도 우리와의 의리가 생긴 걸 수도 있고!\n로산나: 의리 같은 소리 하네.\n로산나: 뭐, 크게 보면 전초기지는 방주가 아니다~ 라고 생각한 걸 수도 있지."}]
+        }
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":false,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions": [], "added_contradicting_evidence": [], "alternative_candidates": [], "upgrade_flags": []
+    },
+    {
+      "link_id":"D1__166__070","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__166__071","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id": "D1__210__029",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field":"subject","code":"WRONG_SUBJECT","rationale_action":"KEEP","rationale_quote":null,
+          "line_refs":[{"scene_id":"fool_metal_panic_04","line_start":133,"line_end":133,"quote":"시프티: 그냥 거대 괴수라고 부르죠."}]
+        }
+      ],
+      "proposed":{"subject_ref":"entity:char_시프티","target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions": [], "added_contradicting_evidence": [], "alternative_candidates": [], "upgrade_flags": []
+    },
+    {
+      "link_id": "D1__210__030",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field":"subject","code":"WRONG_SUBJECT","rationale_action":"KEEP","rationale_quote":null,
+          "line_refs":[{"scene_id":"fool_metal_panic_04","line_start":133,"line_end":134,"quote":"시프티: 그냥 거대 괴수라고 부르죠.\n메카미 시프티: 거대 괴수는 불멸. 언젠가 반드시 부활해요."}]
+        }
+      ],
+      "proposed":{"subject_ref":"entity:char_시프티","target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions": [], "added_contradicting_evidence": [], "alternative_candidates": [], "upgrade_flags": []
+    },
+    {
+      "link_id": "D1__210__031",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field":"anchor","code":"ANCHOR_INVALID","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,
+          "line_refs":[{"scene_id":"fool_metal_panic_04","line_start":83,"line_end":85,"quote":"메카미 시프티: 메카 시프티님이 탄생 직후, 우주를 향해 지식이 가득 담긴 전파를 쏘아 보냈어요.\n메카미 시프티: 그 전파가 어느 이름 없는 행성에 닿았고, 지식을 받은 생명체들이 빠르게 진화하기 시작했죠.\n메카미 시프티: 그렇게, 시프티 행성이 탄생했습니다."}]
+        },
+        {
+          "field":"rationale","code":"QUOTE_CONTEXT_DISTORTED","rationale_action":"REWRITE_REQUIRED","rationale_quote":"메카 시프티 탄생 직후라는 원문 시점 표현을 anchor로 두며",
+          "line_refs":[{"scene_id":"fool_metal_panic_04","line_start":83,"line_end":83,"quote":"메카미 시프티: 메카 시프티님이 탄생 직후, 우주를 향해 지식이 가득 담긴 전파를 쏘아 보냈어요."}]
+        }
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":{"kind":"script","scene_id":null,"evidence":[{"scene_id":"fool_metal_panic_04","line_start":84,"line_end":85,"quote":"메카미 시프티: 그 전파가 어느 이름 없는 행성에 닿았고, 지식을 받은 생명체들이 빠르게 진화하기 시작했죠.\n메카미 시프티: 그렇게, 시프티 행성이 탄생했습니다."}]},"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions": [],
+      "added_contradicting_evidence": [
+        {"scene_id":"fool_metal_panic_04","line_start":89,"line_end":90,"quote":"시프티: 그··· 메카 시프티는 1년 전에 완성되었었는데요.\n시프티: 여기서 120광년 떨어진 곳이라는 게 말이 안 되잖아요."}
+      ],
+      "alternative_candidates": [], "upgrade_flags": []
+    },
+    {
+      "link_id": "D1__210__032",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field":"anchor","code":"ANCHOR_INVALID","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,
+          "line_refs":[{"scene_id":"fool_metal_panic_04","line_start":89,"line_end":90,"quote":"시프티: 그··· 메카 시프티는 1년 전에 완성되었었는데요.\n시프티: 여기서 120광년 떨어진 곳이라는 게 말이 안 되잖아요."}]
+        },
+        {
+          "field":"rationale","code":"QUOTE_CONTEXT_DISTORTED","rationale_action":"REWRITE_REQUIRED","rationale_quote":"1년 전 완성이라는 원문 시점 표현을 anchor로 둔다",
+          "line_refs":[{"scene_id":"fool_metal_panic_04","line_start":89,"line_end":89,"quote":"시프티: 그··· 메카 시프티는 1년 전에 완성되었었는데요."}]
+        }
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":true,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions": [],
+      "added_contradicting_evidence": [
+        {"scene_id":"fool_metal_panic_04","line_start":91,"line_end":92,"quote":"메카미 시프티: 120 광년은 빛의 속도로 120년이 걸린다는 얘기입니다.\n메카미 시프티: 하지만! 광속보다 1000배 빠르게 움직인다면 40일이 좀 넘죠!"}
+      ],
+      "alternative_candidates": [], "upgrade_flags": []
+    },
+    {
+      "link_id":"D1__210__033","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],
+      "added_contradicting_evidence":[{"scene_id":"fool_metal_panic_04","line_start":93,"line_end":94,"quote":"리타: 이놈아! 광속의 1000배라니 말이 되는 소릴 하거라!\n리타: 아직 인류는 광속의 발끝도 쫓아가지 못했는데, 무슨 수로 광속의 1000배를 만들어내냔 말이더냐!"}],
+      "alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__166__074","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__166__075","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__166__076","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__166__077","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],
+      "upgrade_flags":[{"code":"ESTABLISHED_DOWNGRADED","line_refs":[{"scene_id":"fool_metal_panic_08","line_start":105,"line_end":105,"quote":"가자. 지상으로. 내가 데려다줄게."},{"scene_id":"fool_metal_panic_08","line_start":118,"line_end":118,"quote":"메카미 시프티: 좋아요! 함께 가요! 하등한 유인원과 고등 생명체의 화합이라니, 벌써 설레네요!"}]}]
+    },
+    {
+      "link_id":"D1__166__078","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__166__079","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__166__080","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],
+      "added_contradicting_evidence":[{"scene_id":"fool_metal_panic_12","line_start":72,"line_end":72,"quote":"거짓말이 아니라 나도 진짜 죽은 줄 알았어."}],
+      "alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__166__081","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],
+      "added_contradicting_evidence":[{"scene_id":"fool_metal_panic_12","line_start":75,"line_end":76,"quote":"메카미 시프티: 역시 유인원 따위를 믿는 게 아니었어요.\n메카미 시프티: 거짓말을 할 지능이 있었다는 게 놀랍네요."}],
+      "alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__166__082","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],
+      "added_contradicting_evidence":[{"scene_id":"fool_metal_panic_12","line_start":72,"line_end":72,"quote":"거짓말이 아니라 나도 진짜 죽은 줄 알았어."}],
+      "alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__166__092","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__166__093","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__166__095","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__210__046","verdict":"CONFIRMED","evidence_tier":"INFERRED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__210__047","verdict":"CONFIRMED","evidence_tier":"INFERRED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id": "D1__211__003",
+      "verdict": "RETRACT",
+      "evidence_tier": "INFERRED",
+      "issues": [
+        {
+          "field":"record_whole","code":"NON_RELATION_ONE_OFF_EVENT","rationale_action":"NONE","rationale_quote":null,
+          "line_refs":[
+            {"scene_id":"blabla_ludmilla_005","line_start":55,"line_end":55,"quote":"네베 씨한텐 다시 자도 된다고 할게요!!"},
+            {"scene_id":"blabla_ludmilla_005","line_start":58,"line_end":58,"quote":"고마워요 병아리 씨!!"}
+          ]
+        }
+      ],
+      "proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__211__012","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__211__013","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__211__014","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__211__016","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    }
+  ]
+}

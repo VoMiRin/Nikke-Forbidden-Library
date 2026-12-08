@@ -1,0 +1,199 @@
+{
+  "schema_version": "pass3-shard-0.3.0",
+  "bundle_id": "P3_D__179",
+  "kind": "D",
+  "verdicts": [
+    {
+      "link_id": "D1__191__017",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "claimants",
+          "code": "WRONG_CLAIMANT",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {"scene_id":"star_anis_23","line_start":106,"line_end":106,"quote":"한슨: 당신의 아들이, 평생 당신 흉내를 내며, 당신의 회사를 이어받는다."},
+            {"scene_id":"star_anis_23","line_start":151,"line_end":151,"quote":"ELYSION Line. 0: 머스탱 흉내를 내겠다는 건가. 한슨."}
+          ]
+        },
+        {
+          "field": "bidirectional",
+          "code": "BIDIRECTIONAL_WRONG",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {"scene_id":"star_anis_23","line_start":168,"line_end":168,"quote":"머스탱: 아쉽지만, Me가 아꼈던 한슨이 내건 Deal이니 반드시 지킬 수밖에 없겠군Yo."}
+          ]
+        },
+        {
+          "field": "rationale",
+          "code": "QUOTE_CONTEXT_DISTORTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "머스탱이 한슨의 소원을 들어주는 대신",
+          "line_refs": [
+            {"scene_id":"star_anis_23","line_start":162,"line_end":163,"quote":"머스탱: 두 분께서 한슨의 Wish를 들어주는 대Sin.\n머스탱: 테트라 라인은 Second 지상 탈환전에서 Support로 빠집니Da."}
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref":null,"target_ref":null,"bidirectional":false,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":["entity:char_한슨"],"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]
+      },
+      "evidence_additions": [
+        {"scene_id":"star_anis_23","line_start":151,"line_end":151,"quote":"ELYSION Line. 0: 머스탱 흉내를 내겠다는 건가. 한슨."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id": "D1__191__018",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field":"epistemic_status","code":"CLAIM_AS_ESTABLISHED","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,
+          "line_refs":[{"scene_id":"star_anis_23","line_start":170,"line_end":172,"quote":"머스탱: Deal 내용에 Wrong 한 점이 있나Yo?\nELYSION Line. 0: 없다.\nMISSILIS Line. 0: 없어. 다 맞아."}]
+        },
+        {
+          "field":"claimants","code":"WRONG_CLAIMANT","rationale_action":"NONE","rationale_quote":null,
+          "line_refs":[{"scene_id":"star_anis_23","line_start":171,"line_end":172,"quote":"ELYSION Line. 0: 없다.\nMISSILIS Line. 0: 없어. 다 맞아."}]
+        },
+        {
+          "field":"supporting_evidence","code":"EVIDENCE_NOT_SUPPORT","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,
+          "line_refs":[{"scene_id":"star_anis_23","line_start":174,"line_end":174,"quote":"머스탱: Me가 누구Jyo?"},{"scene_id":"star_anis_23","line_start":177,"line_end":177,"quote":"ELYSION Line. 0: 머스탱이군."}]
+        },
+        {
+          "field":"progression","code":"FALSE_CHANGE","rationale_action":"REWRITE_REQUIRED","rationale_quote":null,
+          "line_refs":[{"scene_id":"star_anis_23","line_start":168,"line_end":168,"quote":"머스탱: 아쉽지만, Me가 아꼈던 한슨이 내건 Deal이니 반드시 지킬 수밖에 없겠군Yo."},{"scene_id":"star_anis_23","line_start":170,"line_end":171,"quote":"머스탱: Deal 내용에 Wrong 한 점이 있나Yo?\nELYSION Line. 0: 없다."}]
+        },
+        {
+          "field":"rationale","code":"RATIONALE_OVERREACH","rationale_action":"REWRITE_REQUIRED","rationale_quote":"그를 머스탱으로 인정하여 테트라 라인과 엘리시온 사이의 거래 합의가 확정된다",
+          "line_refs":[{"scene_id":"star_anis_23","line_start":170,"line_end":171,"quote":"머스탱: Deal 내용에 Wrong 한 점이 있나Yo?\nELYSION Line. 0: 없다."},{"scene_id":"star_anis_23","line_start":177,"line_end":177,"quote":"ELYSION Line. 0: 머스탱이군."}]
+        }
+      ],
+      "proposed": {
+        "subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":"claimed","claimants_refs":["entity:char_ELYSION_Line_0","entity:char_MISSILIS_Line_0"],"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":"continues","prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[1],"add_supporting_evidence":[],"drop_reveal_indices":[]
+      },
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__001","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__002","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__003","verdict":"RETRACT","evidence_tier":"INFERRED",
+      "issues":[
+        {
+          "field":"record_whole","code":"NON_RELATION_ONE_OFF_EVENT","rationale_action":"NONE","rationale_quote":null,
+          "line_refs":[{"scene_id":"b-side_idol_04","line_start":128,"line_end":128,"quote":"민트: 빨리, 옷 세탁이 먼저예요!"},{"scene_id":"b-side_idol_04","line_start":157,"line_end":157,"quote":"민트: 저때문에 이렇게 됐는데, 이대로 그냥 못 보내요."},{"scene_id":"b-side_idol_04","line_start":162,"line_end":162,"quote":"나는 민트의 강한 주장으로, 결국 함께 숙소로 가게 되었다."}]
+        }
+      ],
+      "proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__004","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__006","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__007","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__010","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__016","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[{"scene_id":"b-side_idol_13","line_start":71,"line_end":71,"quote":"내 팔을 잡고 있는 민트의 손에 힘이 살짝 들어간다."}],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__017","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__011","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[{"scene_id":"b-side_idol_12","line_start":7,"line_end":7,"quote":"머스탱: My Precious Idol과 Commander의 금단의 Love라니!"}],
+      "added_contradicting_evidence":[{"scene_id":"b-side_idol_00","line_start":76,"line_end":76,"quote":"난 그런 적 없는···."}],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__012","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+      "issues":[
+        {
+          "field":"temporal_anchor","code":"PAST_AS_PRESENT","rationale_action":"KEEP","rationale_quote":null,
+          "line_refs":[{"scene_id":"b-side_idol_00","line_start":76,"line_end":76,"quote":"난 그런 적 없는···."}]
+        },
+        {
+          "field":"rationale","code":"RATIONALE_OVERREACH","rationale_action":"REWRITE_REQUIRED","rationale_quote":"민트를 호칭으로 부른 바 없다는 뜻을 밝힌다",
+          "line_refs":[{"scene_id":"b-side_idol_00","line_start":73,"line_end":73,"quote":"민트: 저를 [자기]라고 불러주는걸요?"},{"scene_id":"b-side_idol_00","line_start":76,"line_end":76,"quote":"난 그런 적 없는···."}]
+        }
+      ],
+      "proposed":{
+        "subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":"past_before_scene","clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]
+      },
+      "evidence_additions":[],"added_contradicting_evidence":[{"scene_id":"b-side_idol_00","line_start":73,"line_end":73,"quote":"민트: 저를 [자기]라고 불러주는걸요?"}],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__013","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+      "issues":[
+        {
+          "field":"bidirectional","code":"BIDIRECTIONAL_WRONG","rationale_action":"KEEP","rationale_quote":null,
+          "line_refs":[{"scene_id":"b-side_idol_00","line_start":65,"line_end":65,"quote":"···마, 맞는 말이긴 한데 나는 그게 아니-"},{"scene_id":"b-side_idol_00","line_start":87,"line_end":87,"quote":"민트: 우리의 예쁜 사랑, 지켜봐주세요 사장님~"}]
+        }
+      ],
+      "proposed":{
+        "subject_ref":null,"target_ref":null,"bidirectional":false,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]
+      },
+      "evidence_additions":[{"scene_id":"b-side_idol_12","line_start":7,"line_end":7,"quote":"머스탱: My Precious Idol과 Commander의 금단의 Love라니!"}],
+      "added_contradicting_evidence":[{"scene_id":"b-side_idol_12","line_start":26,"line_end":26,"quote":"민트: 아, 이것 참~ 농담도 못 하겠네요."},{"scene_id":"b-side_idol_12","line_start":30,"line_end":30,"quote":"민트: 금단의 사랑이라니, 그럴리가 없잖아요."}],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__014","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+      "issues":[
+        {
+          "field":"bidirectional","code":"BIDIRECTIONAL_WRONG","rationale_action":"KEEP","rationale_quote":null,
+          "line_refs":[{"scene_id":"b-side_idol_12","line_start":23,"line_end":23,"quote":"그··· 나, 나는···."},{"scene_id":"b-side_idol_12","line_start":26,"line_end":27,"quote":"민트: 아, 이것 참~ 농담도 못 하겠네요.\n민트: 됐어요, 됐어. 그만 허둥대요, 아기 고양이 씨."},{"scene_id":"b-side_idol_12","line_start":30,"line_end":30,"quote":"민트: 금단의 사랑이라니, 그럴리가 없잖아요."}]
+        }
+      ],
+      "proposed":{
+        "subject_ref":null,"target_ref":null,"bidirectional":false,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]
+      },
+      "evidence_additions":[],"added_contradicting_evidence":[{"scene_id":"b-side_idol_12","line_start":15,"line_end":15,"quote":"민트: 우리의 예쁜 사랑, 지켜봐주세요 사장님~"}],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__019","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__020","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__023","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[{"scene_id":"mint_01","line_start":121,"line_end":123,"quote":"민트: 오늘저녁에뭐먹을까.\n[CHOICE_START]\n  [OPTION TEXT=\"···아무거나.\"]"}],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__024","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__025","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__027","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__150__034","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"DR1__022__059","verdict":"CONFIRMED","evidence_tier":"INFERRED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"DR1__022__060","verdict":"CONFIRMED","evidence_tier":"INFERRED","issues":[],"proposed":null,
+      "evidence_additions":[{"scene_id":"flower_park_00","line_start":55,"line_end":59,"quote":"플로라: 후후.\n플로라: 튤립, 새 보금자리로 이사한 기분이 어떠신가요?\n플로라: 음?\n플로라: 토양이 살짝 불편하시다고요?\n플로라: 흠, 알겠어요. 바로 도와드리도록 하죠."}],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"DR1__022__061","verdict":"CONFIRMED","evidence_tier":"INFERRED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    }
+  ]
+}
