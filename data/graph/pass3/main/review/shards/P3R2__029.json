@@ -1,0 +1,729 @@
+{
+  "schema_version": "pass3-review-shard-0.1.0",
+  "bundle_id": "P3R2__029",
+  "items": [
+    {
+      "link_id": "DR1__015__026",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "INFERRED",
+      "issues": [
+        {
+          "field": "rationale",
+          "code": "QUOTE_CONTEXT_DISTORTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "지휘관이 자신을 집사라 소개한 점",
+          "line_refs": [
+            {
+              "scene_id": "nya_nya_paradise_02",
+              "line_start": 30,
+              "line_end": 30,
+              "quote": "[OPTION TEXT=\"집사야.\"]"
+            },
+            {
+              "scene_id": "nya_nya_paradise_02",
+              "line_start": 32,
+              "line_end": 32,
+              "quote": "[OPTION TEXT=\"야옹~\"]"
+            }
+          ]
+        },
+        {
+          "field": "supporting_evidence",
+          "code": "WRONG_CONTEXT_SCOPE",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "nya_nya_paradise_02",
+              "line_start": 30,
+              "line_end": 30,
+              "quote": "[OPTION TEXT=\"집사야.\"]"
+            },
+            {
+              "scene_id": "nya_nya_paradise_14",
+              "line_start": 27,
+              "line_end": 27,
+              "quote": "네로와 지휘관 집사에게."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [0],
+        "add_supporting_evidence": [
+          {
+            "scene_id": "blabla_nyanyaparadise_005",
+            "line_start": 81,
+            "line_end": 83,
+            "quote": "[MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    응 우리의 추억들을 지우고 싶지 않아서\n  [MSG_END]"
+          },
+          {
+            "scene_id": "nya_nya_paradise_14",
+            "line_start": 27,
+            "line_end": 28,
+            "quote": "네로와 지휘관 집사에게.\n나는 무지개다리를 무사히 건너서 고양이 별에 잘 도착했어."
+          }
+        ],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "blabla_nyanyaparadise_005",
+          "line_start": 55,
+          "line_end": 55,
+          "quote": "애드미 님이 퇴장하셨습니다."
+        },
+        {
+          "scene_id": "blabla_nyanyaparadise_005",
+          "line_start": 61,
+          "line_end": 61,
+          "quote": "비스킷 님이 퇴장하셨습니다."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: '고양이가 세상을 구한다' 대화방에 입장한 '알 수 없음'(루루로 추정)이 집사(지휘관)와 네로를 부르며 사랑하고 고마우며 아프지 말고 잘 지내라는 인사를 남기고 퇴장한다 / 선후·근거: blabla_nyanyaparadise_005 L2-L5·L55·L61·L72-L83에서 루루가 고양이 별에 간 뒤 다른 이들이 모두 퇴장해 네로와 집사인 지휘관만 남은 대화방 정황과 nya_nya_paradise_14 L27-L28의 '지휘관 집사' 호칭을 blabla_nyanyaparadise_006 L2-L25와 결합해 발신자가 루루로 이어지며(가능성), 생전 애정 행동인 DR1__015__023 이후의 메시지로 원문상 순서가 확인된다"
+    },
+    {
+      "link_id": "DR1__015__015",
+      "task": "rewrite",
+      "rationale_new": "상태: 네로가 물에 빠져 허우적거리는 루루를 건져 올리고 풀숲으로 데려가 산책해도 괜찮은 영역을 알려 주며, 곤히 잠든 루루를 쓰다듬고 루루 옆에 앉아 머리를 쓰다듬으며 돌본다 / 선후·근거: nya_nya_paradise_04 L93-L99, nya_nya_paradise_06 L74-L79, nya_nya_paradise_09 L100-L101, nya_nya_paradise_12 L74-L75에서 지문과 행동으로 확인되는 초기 보호·돌봄 성립 기록이다",
+      "fix_doubtful": false,
+      "doubt_line_refs": []
+    },
+    {
+      "link_id": "D1__099__043",
+      "task": "rewrite",
+      "rationale_new": "상태: 레오나가 사자 티미의 이름을 소개해 인사를 시키고, 자신이 맹수들을 돌본다며 티미가 밥을 달라고 보챈다고 말하거나 우리 티미는 아주 착하고 순한 사자라고 소개한다 / 선후·근거: nya_nya_paradise_05 L36-L42, blabla_leona_001 L41-L46·L68-L73·L109-L111, lion_heart_00 L17-L19에서 레오나의 대사로 드러나는 초기 보호·애정 진술이다",
+      "fix_doubtful": false,
+      "doubt_line_refs": []
+    },
+    {
+      "link_id": "D1__100__025",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "rationale",
+          "code": "RATIONALE_OVERREACH",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "앵커가 실망해",
+          "line_refs": [
+            {
+              "scene_id": "helm_01",
+              "line_start": 142,
+              "line_end": 144,
+              "quote": "앵커: ···그렇구나.\n앵커는 품을 뒤적거렸다.\n그리고 뭔가를 헬름에게 집어던졌다!"
+            }
+          ]
+        },
+        {
+          "field": "progression",
+          "code": "FALSE_CHANGE",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "helm_01",
+              "line_start": 126,
+              "line_end": 126,
+              "quote": "앵커: 우와, 진짜 최악."
+            },
+            {
+              "scene_id": "helm_01",
+              "line_start": 137,
+              "line_end": 139,
+              "quote": "앵커: 헬름. 너무해.\n헬름: 우리는 군인이야. 군인은 상관의 명령에 절대복종해야 해.\n앵커: 그런데 우리는 같은 스쿼드잖아. 친구 아냐?"
+            }
+          ]
+        },
+        {
+          "field": "prev_link_ids",
+          "code": "FALSE_CHANGE",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "helm_01",
+              "line_start": 137,
+              "line_end": 139,
+              "quote": "앵커: 헬름. 너무해.\n헬름: 우리는 군인이야. 군인은 상관의 명령에 절대복종해야 해.\n앵커: 그런데 우리는 같은 스쿼드잖아. 친구 아냐?"
+            }
+          ]
+        },
+        {
+          "field": "order_basis",
+          "code": "FALSE_CHANGE",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "helm_01",
+              "line_start": 137,
+              "line_end": 139,
+              "quote": "앵커: 헬름. 너무해.\n헬름: 우리는 군인이야. 군인은 상관의 명령에 절대복종해야 해.\n앵커: 그런데 우리는 같은 스쿼드잖아. 친구 아냐?"
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": "standalone",
+        "prev_link_ids": [],
+        "order_basis": "not_applicable",
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 상관과 부하라며 선을 긋는 헬름의 말에 앵커가 그렇구나 하고 답한 뒤 품을 뒤적거려 헬름에게 뭔가를 집어던지고 등을 돌려 뛰어간다 / 선후·근거: helm_01 L141-L147에서 지문과 행동으로 확인되는 마찰 행동이며, 앞서 이미 불만을 표하던 언쟁 흐름 안의 일이라 전환 사슬로 잇지 않고 독립 기록으로 둔다"
+    },
+    {
+      "link_id": "D1__100__054",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__100__058",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [
+        {
+          "scene_id": "blabla_mast_005",
+          "line_start": 39,
+          "line_end": 49,
+          "quote": "[MSG SENDER=\"마스트\"]\n    원래 좋아하는 사람은\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    평소에도 보고싶고\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    갑자기도 보고싶고\n  [MSG_END]\n  [MSG SENDER=\"마스트\"]\n    그냥 계속 보고싶은 거요"
+        },
+        {
+          "scene_id": "blabla_mast_005",
+          "line_start": 51,
+          "line_end": 51,
+          "quote": "[MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]"
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__100__059",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [
+        {
+          "scene_id": "blabla_mast_005",
+          "line_start": 33,
+          "line_end": 34,
+          "quote": "[MSG SENDER=\"마스트\"]\n    내가 주인장 보고 싶으면 안 되는 거요?"
+        },
+        {
+          "scene_id": "blabla_mast_005",
+          "line_start": 51,
+          "line_end": 51,
+          "quote": "[MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]"
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__101__050",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "context_scope",
+          "code": "WRONG_CONTEXT_SCOPE",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "school_of_lock_01",
+              "line_start": 14,
+              "line_end": 14,
+              "quote": "아니스: 그래서 거기 이사장이 슈엔이잖아~"
+            },
+            {
+              "scene_id": "school_of_lock_01",
+              "line_start": 23,
+              "line_end": 23,
+              "quote": "아니스: 거기 이사장이 슈엔인 거 모를 줄 알았더니."
+            },
+            {
+              "scene_id": "school_of_lock_01",
+              "line_start": 26,
+              "line_end": 26,
+              "quote": "아니스: 흠··· 슈엔이 이사장인 학교에 가는 게 좀 그렇긴 한데."
+            }
+          ]
+        },
+        {
+          "field": "rationale",
+          "code": "QUOTE_CONTEXT_DISTORTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "school_of_lock_01 선택지 한 옵션 안의 메모이므로 branch 독립 기록으로 둔다",
+          "line_refs": [
+            {
+              "scene_id": "school_of_lock_01",
+              "line_start": 23,
+              "line_end": 23,
+              "quote": "아니스: 거기 이사장이 슈엔인 거 모를 줄 알았더니."
+            },
+            {
+              "scene_id": "school_of_lock_01",
+              "line_start": 25,
+              "line_end": 26,
+              "quote": "[CHOICE_END]\n아니스: 흠··· 슈엔이 이사장인 학교에 가는 게 좀 그렇긴 한데."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": "canon",
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "school_of_lock_01",
+          "line_start": 23,
+          "line_end": 23,
+          "quote": "아니스: 거기 이사장이 슈엔인 거 모를 줄 알았더니."
+        },
+        {
+          "scene_id": "school_of_lock_01",
+          "line_start": 25,
+          "line_end": 26,
+          "quote": "[CHOICE_END]\n아니스: 흠··· 슈엔이 이사장인 학교에 가는 게 좀 그렇긴 한데."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 아니스가 미미르 부속 고등학교의 이사장이 슈엔이라고 말한다 / 선후·근거: school_of_lock_01 L8-L15와 다른 선택지 갈래인 L23 및 선택지 밖 공통 대사인 L25-L26 모두에서 아니스가 슈엔이 이사장이라고 진술하므로 정사 독립 기록으로 둔다"
+    },
+    {
+      "link_id": "D1__101__051",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "rationale",
+          "code": "RATIONALE_OVERREACH",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "축제 결재권자인 슈엔",
+          "line_refs": [
+            {
+              "scene_id": "2x2_love_2ch_49",
+              "line_start": 97,
+              "line_end": 97,
+              "quote": "아르카나: ···이거 결재는, 누구한테 받아요?"
+            },
+            {
+              "scene_id": "2x2_love_2ch_49",
+              "line_start": 102,
+              "line_end": 102,
+              "quote": "아르카나: ···설마, 슈엔 님?"
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 아르카나가 설마 슈엔이냐며 미미르 부속고가 미실리스 산하인 만큼 슈엔이 학교 이사장 같은 포지션이 아니냐고 묻는다 / 선후·근거: 병렬 루트 장면 2x2_love_2ch_49 L13, L102-L109의 선택지 옵션 안에서 처음 나온 아르카나의 진술이다"
+    },
+    {
+      "link_id": "D1__101__052",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__101__055",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__101__056",
+      "task": "rejudge",
+      "verdict": "RETRACT",
+      "evidence_tier": "AMBIGUOUS",
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "EVIDENCE_NOT_SUPPORT",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "2x2_love_2ch_49",
+              "line_start": 107,
+              "line_end": 109,
+              "quote": "아르카나: 여기 미실리스 산하인 거잖아요?\n    아르카나: 그러면 슈엔 님이 그, 만화나 드라마 같은 데서 나오는.\n    아르카나: 학교 이사장이나 뭐 그런 포지션 아니에요?"
+            },
+            {
+              "scene_id": "2x2_love_2ch_49",
+              "line_start": 111,
+              "line_end": 111,
+              "quote": "[OPTION TEXT=\"그··· 렇기는 한데···.\"]"
+            },
+            {
+              "scene_id": "2x2_love_2ch_49",
+              "line_start": 114,
+              "line_end": 115,
+              "quote": "아르카나: 음··· 좀 껄끄럽지 않겠어요?\n    아르카나: 여러 가지 일이 있었으니까요."
+            }
+          ]
+        },
+        {
+          "field": "rationale",
+          "code": "QUOTE_CONTEXT_DISTORTED",
+          "rationale_action": "NONE",
+          "rationale_quote": "미미르 부속고가 미실리스 산하라는 아르카나의 말에 지휘관이 그렇기는 하다고 수긍한다",
+          "line_refs": [
+            {
+              "scene_id": "2x2_love_2ch_49",
+              "line_start": 108,
+              "line_end": 109,
+              "quote": "아르카나: 그러면 슈엔 님이 그, 만화나 드라마 같은 데서 나오는.\n    아르카나: 학교 이사장이나 뭐 그런 포지션 아니에요?"
+            },
+            {
+              "scene_id": "2x2_love_2ch_49",
+              "line_start": 111,
+              "line_end": 111,
+              "quote": "[OPTION TEXT=\"그··· 렇기는 한데···.\"]"
+            }
+          ]
+        }
+      ],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "DR1__016__012",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__102__042",
+      "task": "rejudge",
+      "verdict": "RETRACT",
+      "evidence_tier": "AMBIGUOUS",
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "EVIDENCE_NOT_SUPPORT",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "2x2_love_1ch_01",
+              "line_start": 32,
+              "line_end": 33,
+              "quote": "에테르: 그리고 그걸 실행하기 위해서는, 학교에 자연스럽게 녹아들 사람들이 필요하지.\n에테르: 7호 같은."
+            },
+            {
+              "scene_id": "2x2_love_1ch_01",
+              "line_start": 39,
+              "line_end": 39,
+              "quote": "[OPTION TEXT=\"그러니까, 나 보고 학교에 들어가라는 거지?\"]"
+            },
+            {
+              "scene_id": "2x2_love_1ch_01",
+              "line_start": 42,
+              "line_end": 44,
+              "quote": "에테르: 그래.\n에테르: 학교의 분위기를 자연스럽게 풀어줬으면 좋겠어.\n에테르: 딱, 축제가 끝날 때까지 말이야."
+            },
+            {
+              "scene_id": "2x2_love_1ch_01",
+              "line_start": 97,
+              "line_end": 97,
+              "quote": "[OPTION TEXT=\"나는 그냥··· 지휘관 아닐까? 아니면 지난번처럼 시험관 같은 거려나.\"]"
+            }
+          ]
+        }
+      ],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__102__046",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "prev_link_ids",
+          "code": "PREV_LINK_RETRACTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "2x2_love_1ch_01",
+              "line_start": 146,
+              "line_end": 146,
+              "quote": "당분간 내가 지내야 하는 곳, 미미르 부속 고등학교 내부에 있는 기숙사로 들어왔다."
+            }
+          ]
+        },
+        {
+          "field": "progression",
+          "code": "PREV_LINK_RETRACTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "2x2_love_1ch_01",
+              "line_start": 146,
+              "line_end": 146,
+              "quote": "당분간 내가 지내야 하는 곳, 미미르 부속 고등학교 내부에 있는 기숙사로 들어왔다."
+            },
+            {
+              "scene_id": "2x2_love_1ch_04",
+              "line_start": 130,
+              "line_end": 130,
+              "quote": "나와 아르카나는, 각자의 이름이 써져있는 자리에 앉았다."
+            }
+          ]
+        },
+        {
+          "field": "order_basis",
+          "code": "PREV_LINK_RETRACTED",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "2x2_love_1ch_01",
+              "line_start": 146,
+              "line_end": 146,
+              "quote": "당분간 내가 지내야 하는 곳, 미미르 부속 고등학교 내부에 있는 기숙사로 들어왔다."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": "standalone",
+        "prev_link_ids": [],
+        "order_basis": "not_applicable",
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "2x2_love_1ch_04",
+          "line_start": 135,
+          "line_end": 135,
+          "quote": "아르카나: 공식적으로 입학할 시기는 아니라서, 전학으로 처리된다고 들었어요."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 새 학기 날 단정한 옷을 입은 지휘관이 전학 처리된 학생으로서 미미르 부속 고등학교에서 자기 이름이 적힌 자리에 앉아 학생 대상 새학기 연설에 참석하며 학교에 소속된다 / 선후·근거: 2x2_love_1ch_04 L7-L10, L130, L135, L146-L158의 학생 선택지 갈래 안에서 학생 소속이 성립하며, 앞 기록 철회로 독립 기록으로 둔다(전학 처리는 D1__102__045)"
+    },
+    {
+      "link_id": "D1__102__051",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__102__052",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "progression",
+          "code": "FALSE_CHANGE",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "rei_00",
+              "line_start": 12,
+              "line_end": 12,
+              "quote": "에테르: 1학기 협동 평가 전까지 여러분의 임시 교사를 맡아주게 됐네."
+            },
+            {
+              "scene_id": "rei_00",
+              "line_start": 62,
+              "line_end": 64,
+              "quote": "···얼마 후, 수업 시간. 학생들은 필기에 집중하고 있다.\n[CHOICE_START]\n  [OPTION TEXT=\"협동 평가의 제한 시간은 총 30분이야.\"]"
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": "continues",
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "schema_version": "pass3-shard-0.3.0",
+  "bundle_id": "P3_D__071",
+  "kind": "D",
+  "verdicts": [
+    {
+      "link_id": "D1__068__025",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "claimants",
+          "code": "WRONG_CLAIMANT",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {"scene_id":"main_40_11","line_start":37,"line_end":38,"quote":"바이퍼: 저번 주만 해도 우리한테 이것저것 갖다 바치면서 잘 좀 봐달라고 꼬리치기 바쁘더니.\n칼슨: 그땐 그때고. 지금 생각하니 너무 열받아서 말이야."}
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,
+        "claimants_refs":["entity:char_바이퍼","entity:char_칼슨"],"context_scope":null,"temporal_anchor":null,
+        "clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,
+        "link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]
+      },
+      "evidence_additions": [
+        {"scene_id":"main_40_11","line_start":18,"line_end":18,"quote":"바이퍼: 아핫. 말 좀 조심하는 게 좋겠다. 이그조틱 앞에서 아무 말이나 막 하네?"}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id": "D1__068__026",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"main_40_11","line_start":37,"line_end":37,"quote":"바이퍼: 저번 주만 해도 우리한테 이것저것 갖다 바치면서 잘 좀 봐달라고 꼬리치기 바쁘더니."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],
+      "upgrade_flags":[
+        {"code":"ESTABLISHED_DOWNGRADED","line_refs":[{"scene_id":"main_40_11","line_start":18,"line_end":20,"quote":"바이퍼: 아핫. 말 좀 조심하는 게 좋겠다. 이그조틱 앞에서 아무 말이나 막 하네?\n칼슨: 이그조틱은 염병. 니들이 벌인 일 때문에 아우터 림이 아주 살기가 빡빡해졌어요.\n칼슨: 너희가 방주에 구멍을 내는 바람에 중앙 정부에서 끄나풀을 여기 박아놓은 것 말고는 바뀐 거 없잖아?"}]}
+      ]
+    },
+    {
+      "link_id": "DR1__011__040",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues":[
+        {
+          "field":"claimants","code":"WRONG_CLAIMANT","rationale_action":"KEEP","rationale_quote":null,
+          "line_refs":[
+            {"scene_id":"main_44_12","line_start":77,"line_end":77,"quote":"식스오: 제가 뒤를 봐주고 있는 라이온에 볼일이 있는 것 같군요"},
+            {"scene_id":"main_44_12","line_start":83,"line_end":83,"quote":"라이온: 우리 라이온은 식스오와 손을 잡았어."}
+          ]
+        }
+      ],
+      "proposed":{
+        "subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,
+        "claimants_refs":["entity:char2_라이온","entity:char_식스오"],"context_scope":null,"temporal_anchor":null,
+        "clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,
+        "link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]
+      },
+      "evidence_additions":[
+        {"scene_id":"main_44_12","line_start":77,"line_end":77,"quote":"식스오: 제가 뒤를 봐주고 있는 라이온에 볼일이 있는 것 같군요"}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],
+      "upgrade_flags":[
+        {"code":"ESTABLISHED_DOWNGRADED","line_refs":[{"scene_id":"main_44_12","line_start":109,"line_end":111,"quote":"라이온: 시, 식스오···!\n식스오: 지금 헤도니아의 비밀 장부의 일부를 중앙 정부 감찰부에 전송했어요\n식스오: 조만간 연락이 오겠네요"}]}
+      ]
+    },
+    {
+      "link_id": "DR1__011__042",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues":[
+        {
+          "field":"subject","code":"DIRECTION_REVERSED","rationale_action":"KEEP","rationale_quote":null,
+          "line_refs":[{"scene_id":"main_44_12","line_start":261,"line_end":261,"quote":"라이온: 그러니 지금 빠지는 게 맞아. 언더월드 퀸에게 붙는 것도 맞고."}]
+        },
+        {
+          "field":"target","code":"DIRECTION_REVERSED","rationale_action":"KEEP","rationale_quote":null,
+          "line_refs":[{"scene_id":"main_44_12","line_start":238,"line_end":238,"quote":"칼슨: 어, 어째서 식스오를 배신하고 언더월드 퀸에게 붙은 겁니까, 예?"}]
+        },
+        {
+          "field":"bidirectional","code":"BIDIRECTIONAL_WRONG","rationale_action":"KEEP","rationale_quote":null,
+          "line_refs":[{"scene_id":"main_44_12","line_start":144,"line_end":147,"quote":"라이온: 리, 리스트를 줄게. 많아.\n바이퍼: 음. 그럼 나랑 얘기할까?\n식스오: 재밌는 상황이네요 라이온. 저를 배신하는 건가요?\n라이온: ··· ···."}]
+        },
+        {
+          "field":"relation_type","code":"WRONG_RELATION_TYPE","rationale_action":"KEEP","rationale_quote":null,
+          "line_refs":[
+            {"scene_id":"main_44_12","line_start":194,"line_end":194,"quote":"로산나: 그 리스트로 식스오에게 한 방 먹일 수 있다면···. 까짓거 헤도니아에 넣어주지."},
+            {"scene_id":"main_44_12","line_start":196,"line_end":197,"quote":"라이온: ···그렇지는 않을 거야.\n라이온은 자신의 핸드폰을 조작한 후 바이퍼에게 건넸다."},
+            {"scene_id":"main_44_12","line_start":238,"line_end":238,"quote":"칼슨: 어, 어째서 식스오를 배신하고 언더월드 퀸에게 붙은 겁니까, 예?"}
+          ]
+        }
+      ],
+      "proposed":{
+        "subject_ref":"entity:org_라이온","target_ref":"entity:char_식스오","bidirectional":false,"roles":null,
+        "relation_type":"conflict_or_hostility","epistemic_status":null,"claimants_refs":null,"context_scope":null,
+        "temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,
+        "confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]
+      },
+      "evidence_additions":[
+        {"scene_id":"main_44_12","line_start":194,"line_end":197,"quote":"로산나: 그 리스트로 식스오에게 한 방 먹일 수 있다면···. 까짓거 헤도니아에 넣어주지.\n로산나: 하지만 거짓말이거나 아무것도 아니라면···. 글쎄 어떻게 해야 할지 잘 모르겠네.\n라이온: ···그렇지는 않을 거야.\n라이온은 자신의 핸드폰을 조작한 후 바이퍼에게 건넸다."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],
+      "upgrade_flags":[
+        {"code":"ESTABLISHED_DOWNGRADED","line_refs":[
+          {"scene_id":"main_44_12","line_start":197,"line_end":197,"quote":"라이온은 자신의 핸드폰을 조작한 후 바이퍼에게 건넸다."},
+          {"scene_id":"main_44_12","line_start":202,"line_end":202,"quote":"바이퍼: 좋아. 복사 완료."}
+        ]}
+      ]
+    },
+    {
+      "link_id":"D1__172__044","verdict":"CONFIRMED","evidence_tier":"INFERRED","issues":[],"proposed":null,
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__071__007","verdict":"NEEDS_FIX","evidence_tier":"INFERRED",
+      "issues":[
+        {
+          "field":"anchor","code":"ANCHOR_INVALID","rationale_action":"KEEP","rationale_quote":null,
+          "line_refs":[
+            {"scene_id":"chapter_50_26","line_start":304,"line_end":306,"quote":"나유타: 일곱 조율자는 방치되었고, 인류는 방주로 숨어들어갔소.\n나유타: 그 후로 오랜 시간이 흘렀소.\n나유타: ···천외의 퀸은 내려오지 않고, 지상에서는 퀸이 필요한 일곱 조율자에 의해 퀸이 계속 생겨나고 있었소."},
+            {"scene_id":"chapter_50_26","line_start":308,"line_end":308,"quote":"나유타: 새롭게 만들어진 퀸은 인자 살해자 소저에 의해 만들어지는 족족 사라졌으나, 언제 인자 살해자 소저를 압도할 퀸이 생겨날지 모르는 일."}
+          ]
+        }
+      ],
+      "proposed":{
+        "subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,
+        "claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,
+        "anchor":{"kind":"script","scene_id":null,"evidence":[
+          {"scene_id":"chapter_50_26","line_start":304,"line_end":306,"quote":"나유타: 일곱 조율자는 방치되었고, 인류는 방주로 숨어들어갔소.\n나유타: 그 후로 오랜 시간이 흘렀소.\n나유타: ···천외의 퀸은 내려오지 않고, 지상에서는 퀸이 필요한 일곱 조율자에 의해 퀸이 계속 생겨나고 있었소."},
+          {"scene_id":"chapter_50_26","line_start":308,"line_end":308,"quote":"나유타: 새롭게 만들어진 퀸은 인자 살해자 소저에 의해 만들어지는 족족 사라졌으나, 언제 인자 살해자 소저를 압도할 퀸이 생겨날지 모르는 일."}
+        ]},
+        "progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,
+        "drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]
+      },
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"DR1__011__046","verdict":"CONFIRMED","evidence_tier":"INFERRED","issues":[],"proposed":null,
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"DR1__011__047","verdict":"CONFIRMED","evidence_tier":"INFERRED","issues":[],"proposed":null,
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"DR1__011__051","verdict":"CONFIRMED","evidence_tier":"INFERRED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"main_41_03","line_start":141,"line_end":142,"quote":"리버렐리오: 맞아. [원래의] 퀸이야.\n리버렐리오: 나의 어머니."},
+        {"scene_id":"main_42_05","line_start":206,"line_end":207,"quote":"레비아탄: 약해진 직계 따위, 지금의 우리라면 없애버리는 건 일도 아니니까.\n리버렐리오: 그건 그렇겠지."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"DR1__011__052","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"DR1__011__053","verdict":"CONFIRMED","evidence_tier":"INFERRED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"main_41_03","line_start":147,"line_end":148,"quote":"리버렐리오: 어머니가 오셨을 때, 지상에는 어머니의 자식들을 제외한 것은 있어선 안 돼.\n리버렐리오: 나는 그걸 위해 움직이는 거야."},
+        {"scene_id":"main_42_15","line_start":465,"line_end":466,"quote":"리버렐리오: 나는 이번 사태를 겪으며 생각이 바뀌었어.\n리버렐리오: 바뀌지 않을 것이라 생각했던 것이 바뀌는 것을 목격했으니까."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"DR1__011__054","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],
+      "upgrade_flags":[
+        {"code":"ESTABLISHED_DOWNGRADED","line_refs":[{"scene_id":"main_44_08","line_start":229,"line_end":233,"quote":"그리고 양손을 뻗어, 부드럽게 리버렐리오의 뺨을 어루만진다.\n리버렐리오는 두 눈을 감고 그 손에 뺨을 비볐다.\n리버렐리오: 아아··· 어머니.\n리버렐리오: 이런 날을··· 얼마나 꿈꿔왔는지.\n리버렐리오: 사랑해요, 어머니."}]}
+      ]
+    },
+    {
+      "link_id":"DR1__011__079","verdict":"CONFIRMED","evidence_tier":"INFERRED","issues":[],"proposed":null,
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__068__048","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__068__049","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__068__050","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],
+      "upgrade_flags":[
+        {"code":"ESTABLISHED_DOWNGRADED","line_refs":[{"scene_id":"chapter_48_06","line_start":7,"line_end":10,"quote":"라피가 세븐스 드워프 제로를 전개, 베히모스를 잡은 채 공중으로 치솟는다.\n추락하고 있는 리버렐리오 바디의 코어 정면까지 상승한 후, 드릴을 전개한다.\n라피: 드릴로 코어 부근을 갈아낼 테니, 집게로 뜯어버려!\n베히모스: 오케이! 맡겨줘!"}]}
+      ]
+    },
+    {
+      "link_id":"D1__173__012","verdict":"CONFIRMED","evidence_tier":"INFERRED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"main_41_07","line_start":101,"line_end":101,"quote":"바하무트: 퀸이··· 태어났다···!"},
+        {"scene_id":"main_41_07","line_start":106,"line_end":110,"quote":"지면의 다크 매터가 끓어오르듯 요동친다.\n그리고 한곳으로 모여들어 작은 사람의 형태를 한다.\n다크 매터는 살아있는 것 마냥 꿈틀대다\n어느 한 소녀의 모습이 되었다.\n온리 원: ··· ···."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"DR1__011__059","verdict":"NEEDS_FIX","evidence_tier":"INFERRED",
+      "issues":[
+        {"field":"anchor","code":"ANCHOR_INVALID","rationale_action":"KEEP","rationale_quote":null,"line_refs":[
+          {"scene_id":"main_41_07","line_start":101,"line_end":101,"quote":"바하무트: 퀸이··· 태어났다···!"},
+          {"scene_id":"main_41_07","line_start":106,"line_end":110,"quote":"지면의 다크 매터가 끓어오르듯 요동친다.\n그리고 한곳으로 모여들어 작은 사람의 형태를 한다.\n다크 매터는 살아있는 것 마냥 꿈틀대다\n어느 한 소녀의 모습이 되었다.\n온리 원: ··· ···."}
+        ]}
+      ],
+      "proposed":{
+        "subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,
+        "claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,
+        "anchor":{"kind":"timeline","scene_id":"main_41_07","evidence":[
+          {"scene_id":"main_41_07","line_start":101,"line_end":101,"quote":"바하무트: 퀸이··· 태어났다···!"},
+          {"scene_id":"main_41_07","line_start":106,"line_end":110,"quote":"지면의 다크 매터가 끓어오르듯 요동친다.\n그리고 한곳으로 모여들어 작은 사람의 형태를 한다.\n다크 매터는 살아있는 것 마냥 꿈틀대다\n어느 한 소녀의 모습이 되었다.\n온리 원: ··· ···."}
+        ]},
+        "progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,
+        "drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]
+      },
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"DR1__011__060","verdict":"NEEDS_FIX","evidence_tier":"INFERRED",
+      "issues":[
+        {"field":"anchor","code":"ANCHOR_INVALID","rationale_action":"KEEP","rationale_quote":null,"line_refs":[
+          {"scene_id":"main_41_07","line_start":101,"line_end":101,"quote":"바하무트: 퀸이··· 태어났다···!"},
+          {"scene_id":"main_41_07","line_start":106,"line_end":110,"quote":"지면의 다크 매터가 끓어오르듯 요동친다.\n그리고 한곳으로 모여들어 작은 사람의 형태를 한다.\n다크 매터는 살아있는 것 마냥 꿈틀대다\n어느 한 소녀의 모습이 되었다.\n온리 원: ··· ···."}
+        ]}
+      ],
+      "proposed":{
+        "subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,
+        "claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,
+        "anchor":{"kind":"timeline","scene_id":"main_41_07","evidence":[
+          {"scene_id":"main_41_07","line_start":101,"line_end":101,"quote":"바하무트: 퀸이··· 태어났다···!"},
+          {"scene_id":"main_41_07","line_start":106,"line_end":110,"quote":"지면의 다크 매터가 끓어오르듯 요동친다.\n그리고 한곳으로 모여들어 작은 사람의 형태를 한다.\n다크 매터는 살아있는 것 마냥 꿈틀대다\n어느 한 소녀의 모습이 되었다.\n온리 원: ··· ···."}
+        ]},
+        "progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,
+        "drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]
+      },
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"DR1__011__062","verdict":"NEEDS_FIX","evidence_tier":"INFERRED",
+      "issues":[
+        {"field":"anchor","code":"ANCHOR_INVALID","rationale_action":"KEEP","rationale_quote":null,"line_refs":[
+          {"scene_id":"main_41_07","line_start":101,"line_end":101,"quote":"바하무트: 퀸이··· 태어났다···!"},
+          {"scene_id":"main_41_07","line_start":106,"line_end":110,"quote":"지면의 다크 매터가 끓어오르듯 요동친다.\n그리고 한곳으로 모여들어 작은 사람의 형태를 한다.\n다크 매터는 살아있는 것 마냥 꿈틀대다\n어느 한 소녀의 모습이 되었다.\n온리 원: ··· ···."}
+        ]}
+      ],
+      "proposed":{
+        "subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,
+        "claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,
+        "anchor":{"kind":"timeline","scene_id":"main_41_07","evidence":[
+          {"scene_id":"main_41_07","line_start":101,"line_end":101,"quote":"바하무트: 퀸이··· 태어났다···!"},
+          {"scene_id":"main_41_07","line_start":106,"line_end":110,"quote":"지면의 다크 매터가 끓어오르듯 요동친다.\n그리고 한곳으로 모여들어 작은 사람의 형태를 한다.\n다크 매터는 살아있는 것 마냥 꿈틀대다\n어느 한 소녀의 모습이 되었다.\n온리 원: ··· ···."}
+        ]},
+        "progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,
+        "drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]
+      },
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"D1__173__032","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],
+      "upgrade_flags":[
+        {"code":"ESTABLISHED_DOWNGRADED","line_refs":[{"scene_id":"main_41_09","line_start":39,"line_end":42,"quote":"미세스 미스: 곡과 안무는 곧 완성될 거야. 스테이지 기획도 끝날 테고.\n미세스 미스: 아, 예약도 시작했어.\n아니스: 예약? 무슨 예약?\n미세스 미스: 무슨 예약이겠니. 공연 예약이지."}]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,538 @@
+{
+  "schema_version": "pass3-review-shard-0.1.0",
+  "bundle_id": "P3R2__010",
+  "items": [
+    {
+      "link_id": "D1__061__035",
+      "task": "rewrite",
+      "rationale_new": "상태: 심심해하던 레비아탄이 원래 먼 곳에서 일하는 지즈가 무엇을 하는지 연락도 되지 않는다며 언급해 지즈와의 유대 가능성을 간접적으로 드러낸다 / 선후·근거: main_35_13 L23-L24(연표 730)에서 레비아탄의 말로 처음 언급된다",
+      "fix_doubtful": false,
+      "doubt_line_refs": []
+    },
+    {
+      "link_id": "D1__061__036",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "bidirectional",
+          "code": "BIDIRECTIONAL_WRONG",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_37_09",
+              "line_start": 94,
+              "line_end": 95,
+              "quote": "지즈: 반가워 친구들.\n지즈: 흐헤. 나 레비랑 베히모스, 바하무트 말고 다른 친구 생기는 거 처음이야."
+            }
+          ]
+        },
+        {
+          "field": "subject",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_37_09",
+              "line_start": 95,
+              "line_end": 95,
+              "quote": "지즈: 흐헤. 나 레비랑 베히모스, 바하무트 말고 다른 친구 생기는 거 처음이야."
+            }
+          ]
+        },
+        {
+          "field": "target",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_37_09",
+              "line_start": 95,
+              "line_end": 95,
+              "quote": "지즈: 흐헤. 나 레비랑 베히모스, 바하무트 말고 다른 친구 생기는 거 처음이야."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": "entity:char_지즈",
+        "target_ref": "entity:char_레비아탄",
+        "bidirectional": false,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 지즈가 드레이크 일행에게 레비아탄을 베히모스·바하무트와 함께 자신의 친구라고 소개한다 / 선후·근거: main_37_09 L94-L95(연표 770)에서 지즈가 레비아탄을 자신의 친구로 처음 언급한다"
+    },
+    {
+      "link_id": "D1__061__037",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "supporting_evidence",
+          "code": "SAME_STATE_SPLIT",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_40_08",
+              "line_start": 127,
+              "line_end": 127,
+              "quote": "지즈: 나는 레비를 믿어."
+            },
+            {
+              "scene_id": "chapter_47_04",
+              "line_start": 225,
+              "line_end": 225,
+              "quote": "지즈: 으, 응. 알겠어. 레비를 믿을게."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [
+          {
+            "scene_id": "chapter_47_04",
+            "line_start": 222,
+            "line_end": 225,
+            "quote": "레비아탄: 그건 괜찮을 거야. 우리가 두르고 있거나 사용하는 다크 매터는 이미 우리랑 일체화된 거나 마찬가지니까.\n레비아탄: 원형이 아니라, 변화가 끝난 상태니까 괜찮아.\n레비아탄: 아마도.\n지즈: 으, 응. 알겠어. 레비를 믿을게."
+          }
+        ],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 지즈가 제일 되고 싶은 대상이 레비아탄이라며 칭찬받고 싶어 하고, 레비아탄이 죽으면 따라 죽겠다며 구제 불능인 모습까지 포함해 레비아탄을 제일 좋아하고 믿는다고 일관된 애정과 신뢰를 표한다 / 선후·근거: main_37_10 L13-L15(연표 770)부터 main_38_02 L20, L45-L47, L85-L88(780), main_39_10 L170-L171(790), main_40_04 L32-L33·main_40_08 L126-L128·main_40_09 L75-L77(810), chapter_47_04 L222-L225(940)까지 같은 방향의 애정과 신뢰를 되풀이한다"
+    },
+    {
+      "link_id": "D1__061__044",
+      "task": "rejudge",
+      "verdict": "RETRACT",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "SAME_STATE_SPLIT",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_40_08",
+              "line_start": 127,
+              "line_end": 127,
+              "quote": "지즈: 나는 레비를 믿어."
+            },
+            {
+              "scene_id": "chapter_47_04",
+              "line_start": 225,
+              "line_end": 225,
+              "quote": "지즈: 으, 응. 알겠어. 레비를 믿을게."
+            }
+          ]
+        },
+        {
+          "field": "prev_link_ids",
+          "code": "PREV_LINK_RETRACTED",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_42_05",
+              "line_start": 110,
+              "line_end": 111,
+              "quote": "레비아탄: ···이제 안 그럴 거야. 그러니 나 혼자···.\n지즈: 못 믿겠어. 같이 갈 거야."
+            }
+          ]
+        }
+      ],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__062__030",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "INFERRED",
+      "issues": [
+        {
+          "field": "rationale",
+          "code": "RATIONALE_OVERREACH",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "라플라스가 모험을 떠날 때 함께 모험에 나섰음을 밝히므로",
+          "line_refs": [
+            {
+              "scene_id": "maiden_icerose_03",
+              "line_start": 71,
+              "line_end": 74,
+              "quote": "맥스웰: 라플라스는,\n맥스웰: 이 세계를 구해야만 진정한 히어로가 된다며 모험에 나섰어.\n맥스웰: 드레이크는,\n맥스웰: 라플라스를 진정한 히어로로 만든 뒤에 쓰러뜨려야만 진정한 빌런이 될 수 있을 거라며 모험에 나섰고."
+            }
+          ]
+        },
+        {
+          "field": "confidence",
+          "code": "CONFIDENCE_TOO_HIGH",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "maiden_icerose_03",
+              "line_start": 73,
+              "line_end": 74,
+              "quote": "맥스웰: 드레이크는,\n맥스웰: 라플라스를 진정한 히어로로 만든 뒤에 쓰러뜨려야만 진정한 빌런이 될 수 있을 거라며 모험에 나섰고."
+            },
+            {
+              "scene_id": "maiden_icerose_03",
+              "line_start": 78,
+              "line_end": 78,
+              "quote": "맥스웰: 세계를 구하지 못한 라플라스가 실종된 시점에서, 드레이크랑 내 모험은 끝났어."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": "가능성",
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 배역 맥락에서 맥스웰이 과거 드레이크가 라플라스를 진정한 히어로로 만든 뒤 쓰러뜨려야 진정한 빌런이 될 수 있다며 모험에 나섰다고 회고해, 라플라스를 돕거나 동행했을 가능성을 내비친다 / 선후·근거: maiden_icerose_03 L71-L78에서 라플라스와 드레이크가 각각 모험에 나섰던 과거 시점을 맥스웰이 회고하므로 첫 기록으로 둔다"
+    },
+    {
+      "link_id": "D1__062__031",
+      "task": "rewrite",
+      "rationale_new": "상태: 배역 맥락에서 맥스웰이 세계를 구하지 못한 라플라스가 실종된 시점에 드레이크와 자신의 모험이 끝났다고 회고해, 라플라스를 향한 드레이크의 조력·동행 가능성도 그 시점에 끝났음을 시사한다 / 선후·근거: 앞선 모험 출발(D1__062__030) 이후 maiden_icerose_03 L78-L80에서 라플라스 실종 시점에 드레이크의 모험이 끝났다고 맥스웰이 밝힌다",
+      "fix_doubtful": false,
+      "doubt_line_refs": []
+    },
+    {
+      "link_id": "D1__062__043",
+      "task": "rejudge",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__062__044",
+      "task": "rejudge",
+      "verdict": "RETRACT",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "SAME_STATE_SPLIT",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_42_15",
+              "line_start": 414,
+              "line_end": 415,
+              "quote": "레비아탄: 세이렌과도 다시 만날 수 있었고, 그.\n레비아탄: 동료··· 로 받아들여 줘서."
+            },
+            {
+              "scene_id": "chapter_49_05",
+              "line_start": 57,
+              "line_end": 57,
+              "quote": "레비아탄: 우리는 너흴 돕는 거지, 방주를 돕는 게 아니야."
+            },
+            {
+              "scene_id": "chapter_50_05",
+              "line_start": 106,
+              "line_end": 106,
+              "quote": "레비아탄: 야. 니들 꺼져. 남자의 동료가 되겠다고 했지 너희랑 동료한다고 한 적 없으니까."
+            }
+          ]
+        },
+        {
+          "field": "bidirectional",
+          "code": "BIDIRECTIONAL_WRONG",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "chapter_50_05",
+              "line_start": 106,
+              "line_end": 106,
+              "quote": "레비아탄: 야. 니들 꺼져. 남자의 동료가 되겠다고 했지 너희랑 동료한다고 한 적 없으니까."
+            }
+          ]
+        }
+      ],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__062__057",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "subject",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_36_00",
+              "line_start": 108,
+              "line_end": 108,
+              "quote": "[OPTION TEXT=\"공통의 적을 두고 임시 동료가 되는 것도 나쁘지 않잖아?\"]"
+            }
+          ]
+        },
+        {
+          "field": "target",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_36_00",
+              "line_start": 111,
+              "line_end": 111,
+              "quote": "레비아탄: 내, 내가 너희들을 어떻게 믿고···."
+            }
+          ]
+        },
+        {
+          "field": "bidirectional",
+          "code": "BIDIRECTIONAL_WRONG",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "main_36_00",
+              "line_start": 156,
+              "line_end": 156,
+              "quote": "[OPTION TEXT=\"자, 어떻게 할래?\"]"
+            },
+            {
+              "scene_id": "main_36_00",
+              "line_start": 164,
+              "line_end": 164,
+              "quote": "[OPTION TEXT=\"받아들이지 않을 이유가 없다고 생각하는데.\"]"
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": "entity:char_지휘관",
+        "target_ref": "entity:char_레비아탄",
+        "bidirectional": false,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 지휘관이 레비아탄에게 베히모스를 살리고 싶은 쪽과 정보가 필요한 쪽이 서로 도와주자며 공통의 적을 둔 임시 동료가 되자고 일방 제안한다 / 선후·근거: main_36_00 L107-L110, L116-L123, L159-L166(연표 750)에서 지휘관이 레비아탄에게 협력과 임시 동료를 먼저 제안한다"
+    },
+    {
+      "link_id": "D1__063__007",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "rationale",
+          "code": "RATIONALE_OVERREACH",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "신데렐라의 태도를 보고 L87에서 연민으로 누그러졌다",
+          "line_refs": [
+            {
+              "scene_id": "old_tales_18",
+              "line_start": 70,
+              "line_end": 72,
+              "quote": "신데렐라: 그래. 알겠어.\n신데렐라: 이해해. 못 믿겠지.\n신데렐라: 기다릴게."
+            },
+            {
+              "scene_id": "old_tales_18",
+              "line_start": 86,
+              "line_end": 87,
+              "quote": "헨젤: 헨젤은 무서운 건 어쩔 수 없다고 생각해.\n헨젤: 그레텔은 신데렐라가 조금 가엾다고 생각해."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [
+        {
+          "scene_id": "old_tales_18",
+          "line_start": 45,
+          "line_end": 45,
+          "quote": "헨젤: 그레텔은 신데렐라를 죽이고 싶어 해."
+        }
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 신데렐라가 못 믿는 것을 이해하며 기다리겠다고 말한 뒤, 헨젤이 그레텔은 신데렐라가 조금 가엾다고 생각한다고 전한다 / 선후·근거: 같은 장면 old_tales_18 안에서 앞선 L45의 죽이고 싶어 한다는 진술(D1__063__006) 뒤 L70-L72를 거쳐 L86-L87에서 가엾게 여긴다는 진술로 바뀐다"
+    },
+    {
+      "link_id": "D1__063__013",
+      "task": "rewrite",
+      "rationale_new": "상태: 신데렐라가 에이브에게 그레텔을 함께 가야 이길 수 있는 필요한 존재라고 말하고, 너희들을 위해 해피 엔딩으로 끝날 동화를 이어 쓰겠다고 약속하며, 진심으로 소중한 가족으로 믿고 싶었다고 밝히고 베르누이아에게도 내 가족들을 구해주고 아껴줘서 고맙다고 말한다 / 선후·근거: 같은 이야기 선형 진행상 앞선 불신·경고(D1__063__032)에서 old_tales_23 L95-L97(24번째)의 필요·신뢰로 전환되어 old_tales_25 L84-L95(26번째), gingerbreadhouse_14 L88-L92 및 gingerbreadhouse_17 L101, L151-L153(연표 855, 전날 저녁 회상)까지 이어진다",
+      "fix_doubtful": false,
+      "doubt_line_refs": []
+    },
+    {
+      "link_id": "D1__063__035",
+      "task": "rejudge",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "temporal_anchor",
+          "code": "PAST_AS_PRESENT",
+          "rationale_action": "KEEP",
+          "rationale_quote": null,
+          "line_refs": [
+            {
+              "scene_id": "gingerbreadhouse_17",
+              "line_start": 101,
+              "line_end": 101,
+              "quote": "어제 저녁. 가출 계획을 듣기 전, 베르누이아의 연구실."
+            }
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": null,
+        "target_ref": null,
+        "bidirectional": null,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": "past_before_scene",
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": [],
+        "add_supporting_evidence": [],
+        "drop_reveal_indices": []
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    }
+  ]
+}
