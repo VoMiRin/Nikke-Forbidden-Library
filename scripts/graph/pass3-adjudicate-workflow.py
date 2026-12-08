@@ -32,7 +32,7 @@ JUDGE = """너는 GraphRAG Pass 3 최종 판정자다. 최종 판정 묶음 하�
 1. docs/graphrag/GRAPH_RAG_PASS3_RULES.md(판정 기준)와 docs/graphrag/GRAPH_RAG_PASS3_ADJUDICATE.md(이 일의 입력·출력·순서)를 읽어라.
    ADJUDICATE 문서 8절에서 읽지 말라고 한 파일은 열지 마라. Pass 2 D 규칙(docs/graphrag/GRAPH_RAG_PASS2_D_RULES.md)은 필요할 때 찾아봐도 된다.
 2. 입력 {input}, 발췌 {excerpts}. 감사에서 갈린 기록 {items}건이다.
-   기록마다 먼저 원문을 읽고 스스로 판단한 뒤 네 의견(GPT 1·2, Carbon, Neon)과 비교하라. 의견은 참고 자료이고 다수결로 정하지 않는다.
+   기록마다 먼저 원문을 읽고 스스로 판단한 뒤 네 의견(GPT 1·2, 재판정자(Carbon 또는 Opus), Neon)과 비교하라. 의견은 참고 자료이고 다수결로 정하지 않는다.
    발췌에 없는 앞뒤 문맥은 node scripts/graph/pass3.mjs show <scene_id> [시작 끝] 으로 읽는다. ID는 node scripts/graph/pass3.mjs entity <이름>.
 3. 출력 {output} 하나만 써라. schema_version은 pass3-review-shard-0.1.0, bundle_id는 {bundle_id}다.
 4. node scripts/graph/pass3-review.mjs adjudicate-validate {bundle_id} --run={run} 을 실행한다. 실패하면 최대 3회 고쳐 다시 실행한다.
