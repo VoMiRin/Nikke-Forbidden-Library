@@ -2,8 +2,8 @@
   "schema_version": "pass3-adjudication-0.1.0",
   "run": "main",
   "group": 3,
-  "generated_at": "2026-12-08T15:08:34.972Z",
-  "audited": 1152,
+  "generated_at": "2026-12-08T16:46:10.878Z",
+  "audited": 1605,
   "strata": {
     "confirmed_low": {
       "audited": 65,
@@ -20,6 +20,10 @@
     "retract": {
       "audited": 198,
       "disagree": 74
+    },
+    "rejudge": {
+      "audited": 453,
+      "disagree": 86
     }
   },
   "fix_sample": {
@@ -36,11 +40,11 @@
     "expand_strata": []
   },
   "confidence": {
-    "same": 655,
-    "one": 195,
-    "two": 1
+    "same": 970,
+    "one": 257,
+    "two": 2
   },
-  "evidence_tier_differs": 262,
+  "evidence_tier_differs": 347,
   "disagreements": [
     {
       "audit_id": "A3_0002",
@@ -14514,6 +14518,5291 @@
         }
       ],
       "carbon": null
+    },
+    {
+      "audit_id": "A3_1173",
+      "link_id": "D1__064__028",
+      "kind": "D",
+      "bundle_id": "P3_D__258",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "main_38_11",
+                "line_start": 182,
+                "line_end": 182,
+                "quote": "레비아탄: 그, 글러트니! 글러트니이이이···!!"
+              },
+              {
+                "scene_id": "main_38_11",
+                "line_start": 189,
+                "line_end": 190,
+                "quote": "레비아탄: 아··· 아아아···!\n레비아탄: 미안··· 미안해··· 세이렌···."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "record_whole:NON_RELATION_ONE_OFF_EVENT"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1179",
+      "link_id": "D1__050__031",
+      "kind": "D",
+      "bundle_id": "P3_D__250",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "QUOTE_CONTEXT_DISTORTED",
+            "line_refs": [
+              {
+                "scene_id": "main_30_02",
+                "line_start": 38,
+                "line_end": 38,
+                "quote": "아니스: ···그렇다고 해서 같이 죽다니, 너무 과격한 것 아냐?"
+              },
+              {
+                "scene_id": "main_30_02",
+                "line_start": 43,
+                "line_end": 46,
+                "quote": "프레자일: 리버린의 잘못으로 죽은 건 아니죠. 하지만 동생은 죽었어요. 일에 잘못 휘말려서요.\n프레자일: 잘못은 그 일이 한 거니까···. 만약 다시 한번 더 그 일을 하게 된다면.\n프레자일: 그건 리버린의 의지일 테고, 그럼 저는 리버린을 원망해야죠.\n프레자일: 혼자 보내기엔 외로울 테니··· 그땐 저도 같이···."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "record_whole:EVIDENCE_NOT_SUPPORT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1185",
+      "link_id": "DR1__023__010",
+      "kind": "D",
+      "bundle_id": "P3_D__189",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "relation_type",
+            "code": "WRONG_RELATION_TYPE",
+            "line_refs": [
+              {
+                "scene_id": "maria-n_13",
+                "line_start": 398,
+                "line_end": 399,
+                "quote": "마리안은 닥터 마리아에게 이 기분을 털어놓고 싶었지만\n언제나와 다름없는 물체를 바라보는 그 눈빛에 말과 감정을 삼킨다."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "prev_link_ids:PREV_LINK_RETRACTED",
+            "progression:PREV_LINK_RETRACTED",
+            "order_basis:PREV_LINK_RETRACTED",
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "prev_link_ids:PREV_LINK_RETRACTED",
+            "progression:PREV_LINK_RETRACTED",
+            "order_basis:PREV_LINK_RETRACTED",
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "prev_link_ids:PREV_LINK_RETRACTED",
+          "progression:PREV_LINK_RETRACTED",
+          "order_basis:PREV_LINK_RETRACTED"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1187",
+      "link_id": "DR1__012__005",
+      "kind": "D",
+      "bundle_id": "P3_D__275",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "k_01",
+                "line_start": 113,
+                "line_end": 113,
+                "quote": "K: 아예 가명도 정하지 왜."
+              },
+              {
+                "scene_id": "k_01",
+                "line_start": 115,
+                "line_end": 115,
+                "quote": "[OPTION TEXT=\"그럼 하던대로 스티브로 할까?\"]"
+              },
+              {
+                "scene_id": "k_01",
+                "line_start": 118,
+                "line_end": 118,
+                "quote": "K: ···너 원래 이렇게 뻔뻔했냐?"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "context_scope:WRONG_CONTEXT_SCOPE"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "context_scope:WRONG_CONTEXT_SCOPE",
+            "progression:ORDER_BASIS_UNSUPPORTED",
+            "prev_link_ids:ORDER_BASIS_UNSUPPORTED",
+            "order_basis:ORDER_BASIS_UNSUPPORTED",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "context_scope:WRONG_CONTEXT_SCOPE",
+          "progression:ROLEPLAY_LINKED_TO_CANON",
+          "prev_link_ids:ROLEPLAY_LINKED_TO_CANON",
+          "order_basis:ROLEPLAY_LINKED_TO_CANON",
+          "rationale:RATIONALE_OVERREACH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1189",
+      "link_id": "D1__067__057",
+      "kind": "D",
+      "bundle_id": "P3_D__245",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "anchor",
+            "code": "ANCHOR_INVALID",
+            "line_refs": [
+              {
+                "scene_id": "enter_heaven_07",
+                "line_start": 41,
+                "line_end": 41,
+                "quote": "E.H.: 그때 생각했어."
+              },
+              {
+                "scene_id": "enter_heaven_07",
+                "line_start": 47,
+                "line_end": 51,
+                "quote": "E.H.: 그리고··· 결론을 내렸어.\nE.H.: 엘리시온의 후계자가 그래서는 안되는 거라면.\nE.H.: 이 자리를 버리겠다고.\n잉그리드: 하퍼!!\n엘리시온 하퍼: ···잉그리드. 왔구나."
+              },
+              {
+                "scene_id": "enter_heaven_07",
+                "line_start": 95,
+                "line_end": 97,
+                "quote": "엘리시온 하퍼: 그러니 멀리서, 언젠가 네가 만들 엘리시온의 새로운 정예들을···.\n엘리시온 하퍼: 최고의 택티컬로 싸울 [앱솔루트] 스쿼드와\n엘리시온 하퍼: 폭주하는 니케들을 통제해 줄 [익스터너] 스쿼드를 기다리고 있을게."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:SAME_STATE_SPLIT"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "supporting_evidence:SAME_STATE_SPLIT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1195",
+      "link_id": "DR1__005__028",
+      "kind": "D",
+      "bundle_id": "P3_D__229",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "target",
+            "code": "WRONG_TARGET",
+            "line_refs": [
+              {
+                "scene_id": "main_27_02",
+                "line_start": 14,
+                "line_end": 15,
+                "quote": "시프티: 예. 정식으로 특수별동대 전속 오퍼레이터로 발령받았어요.\n시프티: 아무래도 특수별동대분들이랑 가장 호흡을 많이 맞춘 오퍼레이터이기도 하고."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "target:WRONG_TARGET"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "target:WRONG_TARGET"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1196",
+      "link_id": "D1__033__033",
+      "kind": "D",
+      "bundle_id": "P3_D__236",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "QUOTE_CONTEXT_DISTORTED",
+            "line_refs": [
+              {
+                "scene_id": "boom_the_ghost_27",
+                "line_start": 36,
+                "line_end": 39,
+                "quote": "도로시: 방주에서 촉망받는 특수별동대의 일원을 제가 죽인다면,\n도로시: 지금까지 쌓아놨던 것이 무너질 수도 있을 테니까요.\n라피: ··· ···.\n도로시: 그렇기 때문에, 잘못된 선택이 될 뻔했다는 의미에요."
+              },
+              {
+                "scene_id": "boom_the_ghost_23",
+                "line_start": 121,
+                "line_end": 122,
+                "quote": "도로시: 놔요. 저는 다른 니케와 달리 인간을 공격할 수 있어요.\n도로시: 죽고 싶지 않으면 놓으라고요."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "anchor:ANCHOR_INVALID",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "anchor:ANCHOR_INVALID",
+            "rationale:RATIONALE_OVERREACH",
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "anchor:ANCHOR_INVALID"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1203",
+      "link_id": "D1__151__003",
+      "kind": "D",
+      "bundle_id": "P3_D__180",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "blabla_drake_001",
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "내가 인정한 녀석과 함께 일하지"
+              },
+              {
+                "scene_id": "blabla_drake_001",
+                "line_start": 46,
+                "line_end": 46,
+                "quote": "인정"
+              },
+              {
+                "scene_id": "blabla_drake_001",
+                "line_start": 103,
+                "line_end": 103,
+                "quote": "앞으로가 기대되는군"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1204",
+      "link_id": "D1__194__049",
+      "kind": "D",
+      "bundle_id": "P3_D__190",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "maria-n_12",
+                "line_start": 105,
+                "line_end": 106,
+                "quote": "6호: 다 무의미해.\n6호: 그래서 나는 여기에 있을거야. 가만히."
+              },
+              {
+                "scene_id": "maria-n_12",
+                "line_start": 112,
+                "line_end": 114,
+                "quote": "6호: 앉자.\n6호: 그냥 있자. 아무것도 하지 말고.\n에닉: 작전 투입 후 시작 지점 인근에서 농성."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "progression:ORDER_BASIS_UNSUPPORTED"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "progression:ORDER_BASIS_UNSUPPORTED"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "progression:ORDER_BASIS_UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1206",
+      "link_id": "D1__062__047",
+      "kind": "D",
+      "bundle_id": "P3_D__254",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "temporal_anchor",
+            "code": "PAST_AS_PRESENT",
+            "line_refs": [
+              {
+                "scene_id": "main_36_01",
+                "line_start": 65,
+                "line_end": 67,
+                "quote": "라피: 나는 너 때문에 머리가 망가질 뻔했어.\n라피: 베히모스에게는 죽을 뻔했고.\n라피: 피장파장이야. 결론적으로 내가 이긴 것뿐이지."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1210",
+      "link_id": "D1__198__003",
+      "kind": "D",
+      "bundle_id": "P3_D__195",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "코인_러시_00",
+                "line_start": 100,
+                "line_end": 100,
+                "quote": "아주 잠시라도 아픔을 잊을 수 있는 즐거움을 드리고 싶어요"
+              },
+              {
+                "scene_id": "코인_러시_00",
+                "line_start": 103,
+                "line_end": 103,
+                "quote": "그게 우리 코인 러시가"
+              },
+              {
+                "scene_id": "코인_러시_00",
+                "line_start": 106,
+                "line_end": 106,
+                "quote": "테트라의 니케가 할 일이니까요"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "UNDECIDED",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "relation_type:EVIDENCE_NOT_SUPPORT",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "INFERRED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1222",
+      "link_id": "D1__034__058",
+      "kind": "D",
+      "bundle_id": "P3_D__237",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "claimants",
+            "code": "WRONG_CLAIMANT",
+            "line_refs": [
+              {
+                "scene_id": "main_20_14",
+                "line_start": 41,
+                "line_end": 42,
+                "quote": "도로시: 좋아요. 제게도 손해될 이야기는 아닌 것 같네요.\n도로시: 하지만 몇 가지 조건이 있어요."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "subject:WRONG_SUBJECT",
+            "target:WRONG_TARGET",
+            "bidirectional:BIDIRECTIONAL_WRONG"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "subject:DIRECTION_REVERSED",
+            "target:DIRECTION_REVERSED",
+            "bidirectional:BIDIRECTIONAL_WRONG"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "supporting_evidence:EVIDENCE_NOT_SUPPORT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1231",
+      "link_id": "D1__146__008",
+      "kind": "D",
+      "bundle_id": "P3_D__172",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "2x2_love_2ch_47",
+                "line_start": 215,
+                "line_end": 216,
+                "quote": "아르카나: 미미르 부속 고등학교, 통합 P반 아르카나.\n아르카나: 선배에게 할 말이 있습니다!"
+              },
+              {
+                "scene_id": "2x2_love_1ch_04",
+                "line_start": 135,
+                "line_end": 135,
+                "quote": "아르카나: 공식적으로 입학할 시기는 아니라서, 전학으로 처리된다고 들었어요."
+              },
+              {
+                "scene_id": "2x2_love_1ch_04",
+                "line_start": 141,
+                "line_end": 141,
+                "quote": "아르카나: 미미르 부속고 같은 학교는 따로 없어서, 말이 전학이지 입학이나 다름 없대요."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "context_scope:WRONG_CONTEXT_SCOPE"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1233",
+      "link_id": "DR1__006__038",
+      "kind": "D",
+      "bundle_id": "P3_D__232",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "QUOTE_CONTEXT_DISTORTED",
+            "line_refs": [
+              {
+                "scene_id": "blabla_crow_001",
+                "line_start": 63,
+                "line_end": 63,
+                "quote": "옆에 가까이 두진 마"
+              },
+              {
+                "scene_id": "blabla_crow_001",
+                "line_start": 105,
+                "line_end": 105,
+                "quote": "불발탄을 다루듯이 해야 하는 법이야"
+              },
+              {
+                "scene_id": "blabla_crow_001",
+                "line_start": 167,
+                "line_end": 167,
+                "quote": "앞으로 골치는 제법 아파지겠지만"
+              },
+              {
+                "scene_id": "blabla_crow_001",
+                "line_start": 170,
+                "line_end": 170,
+                "quote": "적어도 심심하진 않게 해주지"
+              },
+              {
+                "scene_id": "blabla_crow_001",
+                "line_start": 176,
+                "line_end": 176,
+                "quote": "···크로우는 읽고도 답장이 없다."
+              },
+              {
+                "scene_id": "blabla_crow_001",
+                "line_start": 179,
+                "line_end": 179,
+                "quote": "뭐든 정도껏 할 의사는 없는 듯하다."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "prev_link_ids:PREV_LINK_RETRACTED",
+            "progression:PREV_LINK_RETRACTED",
+            "order_basis:PREV_LINK_RETRACTED"
+          ]
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:SAME_STATE_SPLIT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "prev_link_ids:PREV_LINK_RETRACTED",
+          "progression:PREV_LINK_RETRACTED",
+          "order_basis:PREV_LINK_RETRACTED"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1235",
+      "link_id": "D1__150__003",
+      "kind": "D",
+      "bundle_id": "P3_D__179",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": "가능성",
+        "issues": []
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "record_whole:NON_RELATION_ONE_OFF_EVENT"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "record_whole:NON_RELATION_ONE_OFF_EVENT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1240",
+      "link_id": "D1__175__014",
+      "kind": "D",
+      "bundle_id": "P3_D__272",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "main_46_07",
+                "line_start": 116,
+                "line_end": 118,
+                "quote": "하얀색 방주. 퀸을 만들기 위해 지어진 의식용 공간.\n하지만 이제는 집이 되어버린 곳.\n리버렐리오에 의해 엉망이 되었지만, 수복하는 것조차도 즐거웠던 공간."
+              },
+              {
+                "scene_id": "main_46_07",
+                "line_start": 120,
+                "line_end": 121,
+                "quote": "베히모스: 다시 오면 돼. 우리 집이니까.\n레비아탄: 아, 응. 그렇지."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "progression:SAME_STATE_SPLIT",
+            "prev_link_ids:SAME_STATE_SPLIT",
+            "order_basis:ORDER_BASIS_UNSUPPORTED"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1251",
+      "link_id": "DR1__004__022",
+      "kind": "D",
+      "bundle_id": "P3_D__219",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "AMBIGUOUS",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "QUOTE_CONTEXT_DISTORTED",
+            "line_refs": [
+              {
+                "scene_id": "main_41_12",
+                "line_start": 8,
+                "line_end": 9,
+                "quote": "지엔: 요즘도 그렇게 [사이 좋게] 지내고 있어요?\n네온: 그럼요. 사이 좋죠. 여전히."
+              },
+              {
+                "scene_id": "main_41_12",
+                "line_start": 75,
+                "line_end": 76,
+                "quote": "네온: 미실리스랑 거래하는 건 안 내키는데요.\n지엔: 우리 착한 동생이 회사를 참 잘 일궈놨네."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "bidirectional:BIDIRECTIONAL_WRONG",
+            "subject:DIRECTION_REVERSED",
+            "target:DIRECTION_REVERSED"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "bidirectional:BIDIRECTIONAL_WRONG",
+            "subject:DIRECTION_REVERSED",
+            "target:DIRECTION_REVERSED"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "AMBIGUOUS",
+        "issues": [
+          "bidirectional:BIDIRECTIONAL_WRONG",
+          "subject:DIRECTION_REVERSED",
+          "target:DIRECTION_REVERSED",
+          "confidence:CONFIDENCE_TOO_HIGH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1261",
+      "link_id": "D1__203__043",
+      "kind": "D",
+      "bundle_id": "P3_D__203",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NON_RELATION_ONE_OFF_EVENT",
+            "line_refs": [
+              {
+                "scene_id": "mihara_03",
+                "line_start": 73,
+                "line_end": 73,
+                "quote": "율하: ···A.C.P.U가 웬일로 머리를 숙이고 부탁한다 했더니, 그럴 만 했네."
+              }
+            ]
+          },
+          {
+            "field": "target",
+            "code": "WRONG_TARGET",
+            "line_refs": [
+              {
+                "scene_id": "mihara_03",
+                "line_start": 68,
+                "line_end": 69,
+                "quote": "프리바티: 멈추세요! 트라이앵글입니다!\n미하라: 와. 트라이앵글이 왔네?"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "INFERRED",
+          "issues": []
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "rationale:RATIONALE_OVERREACH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1267",
+      "link_id": "D1__047__036",
+      "kind": "D",
+      "bundle_id": "P3_D__247",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NON_RELATION_ONE_OFF_EVENT",
+            "line_refs": [
+              {
+                "scene_id": "main_26_01",
+                "line_start": 33,
+                "line_end": 33,
+                "quote": "[MESSENGER_START TITLE=\"택티컬티택\" PARTICIPANTS=\"지휘관,택티컬티택\"]"
+              },
+              {
+                "scene_id": "main_26_01",
+                "line_start": 38,
+                "line_end": 38,
+                "quote": "보안 이슈로 더미 id와 더미 방을 팠다"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "target:WRONG_TARGET"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "target:WRONG_TARGET"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1268",
+      "link_id": "D1__164__085",
+      "kind": "D",
+      "bundle_id": "P3_D__206",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "sakura_03",
+                "line_start": 163,
+                "line_end": 163,
+                "quote": "사쿠라: 이제 보니 제가 주인도 못 알아보는 개를 키우고 있었군요."
+              },
+              {
+                "scene_id": "sakura_04",
+                "line_start": 77,
+                "line_end": 77,
+                "quote": "사쿠라: ··· ···주인을 무는 개는 필요 없습니다만."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "progression:EVIDENCE_NOT_SUPPORT",
+            "rationale:QUOTE_CONTEXT_DISTORTED"
+          ]
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:SAME_STATE_SPLIT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1280",
+      "link_id": "D1__160__022",
+      "kind": "D",
+      "bundle_id": "P3_D__198",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": []
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:SAME_STATE_SPLIT"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "record_whole:SAME_STATE_SPLIT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1286",
+      "link_id": "D1__156__072",
+      "kind": "D",
+      "bundle_id": "P3_D__192",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "gingerbreadhouse_17",
+                "line_start": 156,
+                "line_end": 157,
+                "quote": "베르누이아: 내 망아지들이란다.\n베르누이아: 과거엔 어떨지 모르지만, 지금은 내 소유의 귀한 것들이야."
+              },
+              {
+                "scene_id": "gingerbreadhouse_17",
+                "line_start": 175,
+                "line_end": 176,
+                "quote": "베르누이아: [너희는 내 소유니까, 멋대로 다치지 말고.]\n베르누이아: [멀쩡한 모습으로 돌아오거라. 이 가출 망아지들아.]"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "prev_link_ids:PREV_LINK_RETRACTED",
+            "progression:PREV_LINK_RETRACTED",
+            "order_basis:PREV_LINK_RETRACTED"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "prev_link_ids:PREV_LINK_RETRACTED"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "prev_link_ids:PREV_LINK_RETRACTED"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1287",
+      "link_id": "C1__290__013",
+      "kind": "C",
+      "bundle_id": "P3_C__020",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NOT_A_REVEAL",
+            "line_refs": [
+              {
+                "scene_id": "blabla_freezeacpu_002",
+                "line_start": 121,
+                "line_end": 121,
+                "quote": "그나저나 키리랑 지휘관이 연락을 안 보네영"
+              },
+              {
+                "scene_id": "blabla_freezeacpu_002",
+                "line_start": 130,
+                "line_end": 130,
+                "quote": "별일 없어야 할 텐데영"
+              },
+              {
+                "scene_id": "a.c.p.u._freeze_06",
+                "line_start": 146,
+                "line_end": 148,
+                "quote": "???: 저어···.\n키리: 끄아아아아악!!\n그리고 키리의 자신감은 5초 만에 무너지고 말았다."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "record_whole:NOT_A_REVEAL"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "rationale:RATIONALE_OVERREACH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1290",
+      "link_id": "D1__156__090",
+      "kind": "D",
+      "bundle_id": "P3_D__193",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "gingerbreadhouse_17",
+                "line_start": 156,
+                "line_end": 157,
+                "quote": "베르누이아: 내 망아지들이란다.\n베르누이아: 과거엔 어떨지 모르지만, 지금은 내 소유의 귀한 것들이야."
+              },
+              {
+                "scene_id": "gingerbreadhouse_17",
+                "line_start": 175,
+                "line_end": 176,
+                "quote": "베르누이아: [너희는 내 소유니까, 멋대로 다치지 말고.]\n베르누이아: [멀쩡한 모습으로 돌아오거라. 이 가출 망아지들아.]"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "prev_link_ids:PREV_LINK_RETRACTED",
+            "progression:PREV_LINK_RETRACTED",
+            "order_basis:PREV_LINK_RETRACTED"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "prev_link_ids:PREV_LINK_RETRACTED",
+            "progression:PREV_LINK_RETRACTED",
+            "order_basis:PREV_LINK_RETRACTED"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "prev_link_ids:PREV_LINK_RETRACTED"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1292",
+      "link_id": "D1__107__013",
+      "kind": "D",
+      "bundle_id": "P3_D__291",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "blabla_novel_001",
+                "line_start": 7,
+                "line_end": 7,
+                "quote": "오늘부터,같은,건물에서,지내게된,"
+              },
+              {
+                "scene_id": "blabla_novel_001",
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "노벨이라고,)@합니다,,,"
+              },
+              {
+                "scene_id": "blabla_novel_001",
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "반가워"
+              },
+              {
+                "scene_id": "blabla_novel_001",
+                "line_start": 122,
+                "line_end": 122,
+                "quote": "···아무래도 아주 흥미로운 동거인이 생긴 것 같다."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:SAME_STATE_SPLIT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1296",
+      "link_id": "D1__192__039",
+      "kind": "D",
+      "bundle_id": "P3_D__184",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "subject",
+            "code": "WRONG_SUBJECT",
+            "line_refs": [
+              {
+                "scene_id": "persona_on_frontline_04",
+                "line_start": 68,
+                "line_end": 68,
+                "quote": "[OPTION TEXT=\"···아니, 애초에 곰이 맞는 거야?\"]"
+              },
+              {
+                "scene_id": "persona_on_frontline_04",
+                "line_start": 71,
+                "line_end": 71,
+                "quote": "유키코: ···네, 네. 일단은··· 곰이라고 불러주세요."
+              },
+              {
+                "scene_id": "persona_on_frontline_04",
+                "line_start": 73,
+                "line_end": 73,
+                "quote": "[OPTION TEXT=\"으, 응.\"]"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "subject:WRONG_SUBJECT"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "subject:WRONG_SUBJECT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "subject:WRONG_SUBJECT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1317",
+      "link_id": "D1__081__036",
+      "kind": "D",
+      "bundle_id": "P3_D__277",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": "가능성",
+        "issues": []
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "rationale:QUOTE_CONTEXT_DISTORTED",
+            "confidence:CONFIDENCE_TOO_HIGH",
+            "anchor:ANCHOR_INVALID"
+          ]
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "record_whole:WRONG_TARGET",
+            "rationale:QUOTE_CONTEXT_DISTORTED"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "issues": [
+          "record_whole:QUOTE_CONTEXT_DISTORTED"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1321",
+      "link_id": "DR1__004__021",
+      "kind": "D",
+      "bundle_id": "P3_D__219",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "AMBIGUOUS",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "QUOTE_CONTEXT_DISTORTED",
+            "line_refs": [
+              {
+                "scene_id": "main_41_12",
+                "line_start": 7,
+                "line_end": 9,
+                "quote": "지엔: 우리 예쁜 동생이 카운터스한테 신세를 참 많이 졌다고 들었어요.\n지엔: 요즘도 그렇게 [사이 좋게] 지내고 있어요?\n네온: 그럼요. 사이 좋죠. 여전히."
+              },
+              {
+                "scene_id": "main_41_12",
+                "line_start": 75,
+                "line_end": 76,
+                "quote": "네온: 미실리스랑 거래하는 건 안 내키는데요.\n지엔: 우리 착한 동생이 회사를 참 잘 일궈놨네."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "AMBIGUOUS",
+        "issues": [
+          "confidence:CONFIDENCE_TOO_HIGH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1323",
+      "link_id": "D1__139__072",
+      "kind": "D",
+      "bundle_id": "P3_D__162",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "relation_type",
+            "code": "WRONG_RELATION_TYPE",
+            "line_refs": [
+              {
+                "scene_id": "fatal_maid_06",
+                "line_start": 50,
+                "line_end": 52,
+                "quote": "에이드: 시, 싫어하는게 아니라···!\n에이드: ···코인 러시에서는 상황이 상황이었으니까요.\n에이드: 벨벳이 주인님을 노리기도 했고요."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "temporal_anchor:PAST_AS_PRESENT",
+            "anchor:ANCHOR_INVALID"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "relation_type:WRONG_RELATION_TYPE",
+            "temporal_anchor:PAST_AS_PRESENT",
+            "anchor:ANCHOR_INVALID"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "temporal_anchor:PAST_AS_PRESENT",
+          "anchor:ANCHOR_INVALID"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1329",
+      "link_id": "D1__050__044",
+      "kind": "D",
+      "bundle_id": "P3_D__250",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "QUOTE_CONTEXT_DISTORTED",
+            "line_refs": [
+              {
+                "scene_id": "main_29_00",
+                "line_start": 12,
+                "line_end": 16,
+                "quote": "시프티: 그래야 병력을 공식적으로 해당 지역에 파견할 수 있으니까요.\n네온: 아하. 필그림 분들은 그래도 그나마 호의적이니까요?\n시프티: 예. 필그림으로 분류된 지상의 니케와 교전을 벌인 케이스는 아주 소수이며 피해도 경미했었으니까요.\n시프티: 현재 상황은 탐색보다는 타격에 중점을 두는 게 맞다고 판단했어요.\n시프티: 그래서, 지성체를 헬레틱으로 특정할 필요가 있었다 쪽에 가깝죠."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "confidence:CONFIDENCE_TOO_HIGH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1335",
+      "link_id": "DR1__006__036",
+      "kind": "D",
+      "bundle_id": "P3_D__232",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "가능성",
+        "issues": [
+          {
+            "field": "bidirectional",
+            "code": "BIDIRECTIONAL_WRONG",
+            "line_refs": [
+              {
+                "scene_id": "blabla_crow_001",
+                "line_start": 158,
+                "line_end": 158,
+                "quote": "어차피 한 팀으로 구르게 된 거"
+              },
+              {
+                "scene_id": "blabla_crow_001",
+                "line_start": 164,
+                "line_end": 164,
+                "quote": "그런 고로 잘 부탁한다"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:SAME_STATE_SPLIT"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "supporting_evidence:SAME_STATE_SPLIT",
+            "progression:ORDER_BASIS_UNSUPPORTED"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "record_whole:SAME_STATE_SPLIT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1337",
+      "link_id": "D1__166__044",
+      "kind": "D",
+      "bundle_id": "P3_D__210",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NON_RELATION_ONE_OFF_EVENT",
+            "line_refs": [
+              {
+                "scene_id": "fool_burst_day_00",
+                "line_start": 84,
+                "line_end": 84,
+                "quote": "시프티: 메카 시프티. 줄여서 메시라고 불러주세요."
+              },
+              {
+                "scene_id": "fool_burst_day_00",
+                "line_start": 86,
+                "line_end": 86,
+                "quote": "그렇게는 부르지 않는 게 좋겠어."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "subject:WRONG_SUBJECT",
+            "prev_link_ids:ORDER_BASIS_UNSUPPORTED",
+            "progression:ORDER_BASIS_UNSUPPORTED",
+            "order_basis:ORDER_BASIS_UNSUPPORTED"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "subject:WRONG_SUBJECT",
+            "prev_link_ids:EVIDENCE_NOT_SUPPORT",
+            "progression:EVIDENCE_NOT_SUPPORT",
+            "order_basis:ORDER_BASIS_UNSUPPORTED"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "subject:WRONG_SUBJECT",
+          "prev_link_ids:EVIDENCE_NOT_SUPPORT",
+          "progression:EVIDENCE_NOT_SUPPORT",
+          "order_basis:ORDER_BASIS_UNSUPPORTED"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1345",
+      "link_id": "D1__067__031",
+      "kind": "D",
+      "bundle_id": "P3_D__260",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": "가능성",
+        "issues": []
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "record_whole:EVIDENCE_NOT_SUPPORT"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "issues": [
+          "record_whole:EVIDENCE_NOT_SUPPORT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1348",
+      "link_id": "DR1__018__003",
+      "kind": "D",
+      "bundle_id": "P3_D__292",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "footstep_walk_run_13",
+                "line_start": 75,
+                "line_end": 78,
+                "quote": "칼리아: 사, 사신···!\n라피: ···사신?\n칼리아: 너, 너, 너랑 같이 있으면 주, 죽는다고! 너, 너 빼고 다 죽는다고!\n칼리아: 라, 라피라는 이름 자체가 죽음을 부르는 이름이라고···!"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "subject:WRONG_SUBJECT"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "subject:WRONG_SUBJECT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1361",
+      "link_id": "DR1__002__002",
+      "kind": "D",
+      "bundle_id": "P3_D__215",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "main_00_03",
+                "line_start": 49,
+                "line_end": 50,
+                "quote": "라피: 마리안이라 했나? 소속과 병과는?\n마리안: 실버건 스쿼드 소속이에요. 병과는 기관총 사수입니다."
+              },
+              {
+                "scene_id": "main_07_06",
+                "line_start": 43,
+                "line_end": 44,
+                "quote": "???: 실버건··· 스쿼드의···. 마리안이라고··· 합니다.\n???: 잘··· 부탁··· 드립니다···."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "claimants:WRONG_CLAIMANT"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1363",
+      "link_id": "DR1__004__033",
+      "kind": "D",
+      "bundle_id": "P3_D__223",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "main_05_06",
+                "line_start": 16,
+                "line_end": 17,
+                "quote": "앨리스: ···시종. 당신은 혹시 토끼 씨인가요?\n앨리스: 함께 하트의 여왕을 쓰러뜨리고, 저를 행복의 세계로 데려다줄 토끼 씨인가요?"
+              },
+              {
+                "scene_id": "blabla_alice_003",
+                "line_start": 99,
+                "line_end": 99,
+                "quote": "동료에는 앨리스도 포함이야"
+              },
+              {
+                "scene_id": "blabla_alice_003",
+                "line_start": 114,
+                "line_end": 114,
+                "quote": "저랑도 동료인 게 당연하겠네요!"
+              },
+              {
+                "scene_id": "blabla_alice_003",
+                "line_start": 117,
+                "line_end": 117,
+                "quote": "맞아 정확해"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "claimants:WRONG_CLAIMANT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "claimants:WRONG_CLAIMANT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1365",
+      "link_id": "D1__049__020",
+      "kind": "D",
+      "bundle_id": "P3_D__249",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "main_30_13",
+                "line_start": 56,
+                "line_end": 56,
+                "quote": "프레자일: 이걸 식스오한테 가져다주려고?"
+              },
+              {
+                "scene_id": "main_30_13",
+                "line_start": 74,
+                "line_end": 76,
+                "quote": "프레자일: ···그렇게까지 식스오를 무서워하면서 살 바엔.\n프레자일: 죽는 게 낫겠다. 그치?\n프레자일: 그럼 다른 사람한테 상처도 안 줄테고, 무서운 것도 사라질 테니까."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:WRONG_RELATION_TYPE"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1366",
+      "link_id": "D1__145__076",
+      "kind": "D",
+      "bundle_id": "P3_D__171",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "QUOTE_CONTEXT_DISTORTED",
+            "line_refs": [
+              {
+                "scene_id": "enter_heaven_11",
+                "line_start": 16,
+                "line_end": 19,
+                "quote": "E.H.: 그럼에도 꺼려 하던 날 설득한 건···.\nE.H.: 어머니였어.\nE.H.: [네가 뭘 원하는지 들어는 보겠다. 사태를 수습하고 싶다면 와라.]\nE.H.: 라고 메시지를 보내오셨지."
+              },
+              {
+                "scene_id": "enter_heaven_11",
+                "line_start": 34,
+                "line_end": 35,
+                "quote": "E.H.: 예상했듯 그 자리 자체가 함정이었지.\nE.H.: 어머니가 만든··· 거대한 함정."
+              },
+              {
+                "scene_id": "enter_heaven_11",
+                "line_start": 85,
+                "line_end": 86,
+                "quote": "E.H.: 그날 이후, 엔터 헤븐의 수장인 나를 죽이지 못했다는 이유로,\nE.H.: 어머니는 모든 책임을 지고 엘리시온의 CEO 자리에서 물러나셨거든."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "confidence:CONFIDENCE_TOO_HIGH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1369",
+      "link_id": "D1__188__014",
+      "kind": "D",
+      "bundle_id": "P3_D__165",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "goddess_fall_02",
+                "line_start": 44,
+                "line_end": 47,
+                "quote": "홍련: 이사벨 낭자는 공중전이 특기인데, 괜히 나와 엮여 손해를 보는 것 아닌가?\n이사벨: 무장의 사거리가 짧아 반쯤은 접근전을 해야 해. 손해 볼 것까진 아니니 걱정 마.\n홍련: 뭐 몸으로 같이 구르는 처지에 함께 힘내 보세.\n이사벨: ···그래. 잘 부탁해."
+              },
+              {
+                "scene_id": "goddess_fall_02",
+                "line_start": 50,
+                "line_end": 51,
+                "quote": "홍련: 궁금한 게 많은 얼굴이군.\n홍련: 잠시 동안의 동맹이겠으나 궁금한 게 있다면 괘념치 말고 물어보시게."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:SAME_STATE_SPLIT"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "bidirectional:BIDIRECTIONAL_WRONG"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "bidirectional:BIDIRECTIONAL_WRONG"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1371",
+      "link_id": "D1__175__002",
+      "kind": "D",
+      "bundle_id": "P3_D__271",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": []
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:WRONG_RELATION_TYPE"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "record_whole:WRONG_RELATION_TYPE"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1379",
+      "link_id": "D1__175__004",
+      "kind": "D",
+      "bundle_id": "P3_D__271",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": []
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:WRONG_RELATION_TYPE"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "record_whole:WRONG_RELATION_TYPE"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1384",
+      "link_id": "DR1__023__033",
+      "kind": "D",
+      "bundle_id": "P3_D__190",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "target",
+            "code": "WRONG_TARGET",
+            "line_refs": [
+              {
+                "scene_id": "fading_affection_1212",
+                "line_start": 4,
+                "line_end": 6,
+                "quote": "[다시 한번 잘 부탁해. 마리아-2.]\n[···응? 네 이름?]\n[어··· 나를 베이스로 만든 거니까 그렇게 지었지?]"
+              },
+              {
+                "scene_id": "maria-n_09",
+                "line_start": 189,
+                "line_end": 190,
+                "quote": "닥터 마리아: 어··· 나를 베이스로 만든 거니까 그렇게 지었지?\n닥터 마리아: 그런데 너무 똑같으면 헷갈릴 것 같아서, 마리아-2로 부르기로 한거야."
+              }
+            ]
+          },
+          {
+            "field": "context_scope",
+            "code": "WRONG_CONTEXT_SCOPE",
+            "line_refs": [
+              {
+                "scene_id": "maria-n_09",
+                "line_start": 189,
+                "line_end": 190,
+                "quote": "닥터 마리아: 어··· 나를 베이스로 만든 거니까 그렇게 지었지?\n닥터 마리아: 그런데 너무 똑같으면 헷갈릴 것 같아서, 마리아-2로 부르기로 한거야."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "target:WRONG_TARGET"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "target:WRONG_TARGET"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1386",
+      "link_id": "D1__166__018",
+      "kind": "D",
+      "bundle_id": "P3_D__209",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "goddess_fall_mini_03",
+                "line_start": 75,
+                "line_end": 78,
+                "quote": "하란: 만약 그 긴 시간 동안 아무도 찾아낼 수 없어서 괴로워진다면,\n하란: 그래서 다시금 죽고 싶어진다면.\n하란: 그땐.\n하란: 내가 너를 고통 없이 끝내주마."
+              },
+              {
+                "scene_id": "goddess_fall_mini_03",
+                "line_start": 90,
+                "line_end": 91,
+                "quote": "하란: 하란이라고 한단다.\n하란: 앞으로 잘 지내보자꾸나."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:SAME_STATE_SPLIT"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1388",
+      "link_id": "D1__064__051",
+      "kind": "D",
+      "bundle_id": "P3_D__258",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "main_42_03",
+                "line_start": 48,
+                "line_end": 52,
+                "quote": "리틀 머메이드: [레비의 삶은 반짝이고 있어?]\n리틀 머메이드: [그 어두운 동굴을 벗어났어?]\n레비아탄: 나··· 는···.\n리틀 머메이드: [그랬으면 좋겠어.]\n리틀 머메이드: [레비는 내가 진짜 좋아하는 친구니까.]"
+              },
+              {
+                "scene_id": "main_42_03",
+                "line_start": 108,
+                "line_end": 110,
+                "quote": "리틀 머메이드가 레비아탄을 끌어안았다.\n리틀 머메이드: [너를 다시 만날 수 있어서, 너무 기뻐.]\n리틀 머메이드: [나의 소중한 친구.]"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "bidirectional:BIDIRECTIONAL_WRONG",
+            "subject:WRONG_SUBJECT",
+            "target:WRONG_TARGET",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "subject:DIRECTION_REVERSED",
+            "target:DIRECTION_REVERSED",
+            "bidirectional:BIDIRECTIONAL_WRONG",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "subject:DIRECTION_REVERSED",
+          "target:DIRECTION_REVERSED",
+          "bidirectional:BIDIRECTIONAL_WRONG",
+          "rationale:RATIONALE_OVERREACH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1390",
+      "link_id": "D1__198__014",
+      "kind": "D",
+      "bundle_id": "P3_D__196",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "통화기록028594_02",
+                "line_start": 6,
+                "line_end": 6,
+                "quote": "A: 실험 결과는 저희가 예측할 수 있는 부분이 아닙···."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1403",
+      "link_id": "D1__192__048",
+      "kind": "D",
+      "bundle_id": "P3_D__185",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": []
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "record_whole:QUOTE_CONTEXT_DISTORTED"
+          ]
+        },
+        {
+          "verdict": "UNDECIDED",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "epistemic_status:DECLARATION_AS_ESTABLISHED",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "issues": [
+          "record_whole:QUOTE_CONTEXT_DISTORTED"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1418",
+      "link_id": "D1__210__031",
+      "kind": "D",
+      "bundle_id": "P3_D__211",
+      "stratum": "rejudge",
+      "disagreement": "confidence_gap",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": "판단 보류",
+        "issues": []
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "anchor:ANCHOR_INVALID",
+            "rationale:QUOTE_CONTEXT_DISTORTED"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1422",
+      "link_id": "DR1__022__001",
+      "kind": "D",
+      "bundle_id": "P3_D__172",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": "가능성",
+        "issues": [
+          {
+            "field": "bidirectional",
+            "code": "BIDIRECTIONAL_WRONG",
+            "line_refs": [
+              {
+                "scene_id": "2x2_love_1ch_09",
+                "line_start": 228,
+                "line_end": 228,
+                "quote": "에이미: 아아. 아르카나요?"
+              },
+              {
+                "scene_id": "2x2_love_1ch_09",
+                "line_start": 233,
+                "line_end": 233,
+                "quote": "에이미: 네. 인사하기도 했고, 기숙사 룸메이트여서요."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "record_whole:EVIDENCE_NOT_SUPPORT"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "record_whole:EVIDENCE_NOT_SUPPORT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1428",
+      "link_id": "D1__067__055",
+      "kind": "D",
+      "bundle_id": "P3_D__245",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "anchor",
+            "code": "ANCHOR_INVALID",
+            "line_refs": [
+              {
+                "scene_id": "enter_heaven_07",
+                "line_start": 41,
+                "line_end": 41,
+                "quote": "E.H.: 그때 생각했어."
+              },
+              {
+                "scene_id": "enter_heaven_07",
+                "line_start": 47,
+                "line_end": 51,
+                "quote": "E.H.: 그리고··· 결론을 내렸어.\nE.H.: 엘리시온의 후계자가 그래서는 안되는 거라면.\nE.H.: 이 자리를 버리겠다고.\n잉그리드: 하퍼!!\n엘리시온 하퍼: ···잉그리드. 왔구나."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "supporting_evidence:SAME_STATE_SPLIT"
+          ]
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:SAME_STATE_SPLIT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "record_whole:SAME_STATE_SPLIT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1431",
+      "link_id": "D1__157__034",
+      "kind": "D",
+      "bundle_id": "P3_D__194",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "progression",
+            "code": "FALSE_CHANGE",
+            "line_refs": [
+              {
+                "scene_id": "콜렉터_00",
+                "line_start": 194,
+                "line_end": 194,
+                "quote": "그래도 도와주고 싶어."
+              },
+              {
+                "scene_id": "콜렉터_00",
+                "line_start": 204,
+                "line_end": 204,
+                "quote": "덕분에 오랜만에 배를 좀 채울 수 있었습죠"
+              },
+              {
+                "scene_id": "콜렉터_00",
+                "line_start": 207,
+                "line_end": 207,
+                "quote": "무리해서 보상을 준 거 아냐?"
+              },
+              {
+                "scene_id": "콜렉터_01",
+                "line_start": 54,
+                "line_end": 54,
+                "quote": "우리 지휘관님이 그때 신경 써주시는 바람에"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1434",
+      "link_id": "DR1__012__021",
+      "kind": "D",
+      "bundle_id": "P3_D__266",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "main_43_04",
+                "line_start": 18,
+                "line_end": 20,
+                "quote": "프리 랫: 솔직히 얼마나 꼴 보기 싫었는 줄 알아?\n프리 랫: 아무것도 없는 놈이 너를 몸종이랍시고 부리면서 말이나 행동을 그따위로 하던 게.\n스톨 3세: 돈 받고 하던 일이라서 나는 괜찮았어."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "relation_type:WRONG_RELATION_TYPE"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1437",
+      "link_id": "D1__064__020",
+      "kind": "D",
+      "bundle_id": "P3_D__258",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "QUOTE_CONTEXT_DISTORTED",
+            "line_refs": [
+              {
+                "scene_id": "old_tales_05",
+                "line_start": 76,
+                "line_end": 82,
+                "quote": "신데렐라: 세이렌. 헨젤. 그레텔.\n신데렐라: 먼저 갈게.\n신데렐라: 따라와. 더 늦기 전에.\n리틀 머메이드: 아으. 아우으.\n헨젤: 헨젤과 그레텔은 신데렐라가 건방지다고 생각해.\n헨젤: 그러니 코를 납작하게 만들어줘야겠다고 다짐했어.\n신데렐라: 후후. 기대할게."
+              },
+              {
+                "scene_id": "old_tales_05",
+                "line_start": 118,
+                "line_end": 118,
+                "quote": "웃고 떠드는 동료들."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1441",
+      "link_id": "D1__036__006",
+      "kind": "D",
+      "bundle_id": "P3_D__238",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "ark_guardian_00",
+                "line_start": 45,
+                "line_end": 47,
+                "quote": "세실: 그 사람을 통해서 방주에게 니케 제작 기술을 양도해달라고 요구해 볼 생각이예요.\n스노우 화이트: 너는 그래도 괜찮은 건가?\n세실: 당연히 안 괜찮죠. 자존심도 상하고 기분도 나빠요."
+              },
+              {
+                "scene_id": "main_44_05",
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "[OPTION TEXT=\"방주를 싫어하는 것 아니었어?\"]"
+              },
+              {
+                "scene_id": "main_44_05",
+                "line_start": 21,
+                "line_end": 21,
+                "quote": "세실: 싫어해요. 말할 것도 없죠."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:SAME_STATE_SPLIT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1447",
+      "link_id": "D1__034__039",
+      "kind": "D",
+      "bundle_id": "P3_D__237",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "main_21_03",
+                "line_start": 85,
+                "line_end": 88,
+                "quote": "하란: 같은 적을 두고 함께 싸운 전우이기도 하고.\n노아: 켁. 쟤들이 전우? 그냥 우리 서포트 아니었어?\n아니스: 꼬맹이가 버릇이 없네.\n노아: 난 없어도 되거든~ 너희보다 쎄니까~ 꼬우면 쎄지시던가~"
+              },
+              {
+                "scene_id": "main_21_03",
+                "line_start": 97,
+                "line_end": 98,
+                "quote": "네온: 귀엽네요.\n아니스: 애다 애야."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "target:WRONG_TARGET"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "confidence:CONFIDENCE_TOO_HIGH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1451",
+      "link_id": "D1__158__052",
+      "kind": "D",
+      "bundle_id": "P3_D__196",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "relation_type",
+            "code": "WRONG_RELATION_TYPE",
+            "line_refs": [
+              {
+                "scene_id": "여자친구의편지_03",
+                "line_start": 2,
+                "line_end": 12,
+                "quote": "자기야 나는 지금 임시 대피소에 와있어.\n이 편지도 써봤자 보낼 수도 없겠지.\n근데 지금 편지라도 안쓰면 미쳐버릴 것 같아.\n라디오에서 자기가 있는 부대가 전멸했다는 내용이 나오더라?\n제발 부탁이니까 살아있으면 연락 좀 해줘.\n내가 휴대폰 고치라고 몇 번을 말했잖아.\n이러면 우리가 서로 살았는지 죽었는지 어떻게 알아?\n나 보고 싶긴 한 거야? 날 사랑하긴 했니?\n나였으면 진작 휴대폰 고치고 연락했을 거야.\n나 정말 너무 힘들어.\n제발 연락 줘."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "progression:FALSE_CHANGE",
+            "prev_link_ids:FALSE_CHANGE",
+            "order_basis:FALSE_CHANGE",
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1454",
+      "link_id": "D1__043__052",
+      "kind": "D",
+      "bundle_id": "P3_D__244",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NON_RELATION_ONE_OFF_EVENT",
+            "line_refs": [
+              {
+                "scene_id": "chapter_50_28",
+                "line_start": 44,
+                "line_end": 45,
+                "quote": "버닝엄: 물론 그만한 힘을 가진 니케들을 개인의 직속으로만 두는 것이 괜찮은가에 대한 많은 얘기가 있었지만···.\n버닝엄: 그 개인이 자네야."
+              },
+              {
+                "scene_id": "chapter_50_28",
+                "line_start": 49,
+                "line_end": 49,
+                "quote": "[OPTION TEXT=\"···감사합니다.\"]"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "record_whole:NON_RELATION_ONE_OFF_EVENT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1456",
+      "link_id": "D1__156__071",
+      "kind": "D",
+      "bundle_id": "P3_D__192",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "progression",
+            "code": "FALSE_CHANGE",
+            "line_refs": [
+              {
+                "scene_id": "gingerbreadhouse_17",
+                "line_start": 156,
+                "line_end": 157,
+                "quote": "베르누이아: 내 망아지들이란다.\n베르누이아: 과거엔 어떨지 모르지만, 지금은 내 소유의 귀한 것들이야."
+              },
+              {
+                "scene_id": "gingerbreadhouse_17",
+                "line_start": 175,
+                "line_end": 176,
+                "quote": "베르누이아: [너희는 내 소유니까, 멋대로 다치지 말고.]\n베르누이아: [멀쩡한 모습으로 돌아오거라. 이 가출 망아지들아.]"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "progression:FALSE_CHANGE",
+            "prev_link_ids:FALSE_CHANGE",
+            "rationale:QUOTE_CONTEXT_DISTORTED"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "prev_link_ids:PREV_LINK_RETRACTED",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "prev_link_ids:PREV_LINK_RETRACTED",
+          "rationale:RATIONALE_OVERREACH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1460",
+      "link_id": "D1__119__025",
+      "kind": "D",
+      "bundle_id": "P3_D__299",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "d.ark_hero_06",
+                "line_start": 33,
+                "line_end": 34,
+                "quote": "아크레인저 블랙: 그들의 희망을 지켜낸 네가 히어로가 아니면, 누가 히어로겠나.\n아크레인저 블랙: 감사를 표하지."
+              },
+              {
+                "scene_id": "ark_ranger_21",
+                "line_start": 85,
+                "line_end": 85,
+                "quote": "아크레인저 블랙: ···고맙다. 트로니."
+              },
+              {
+                "scene_id": "ark_ranger_21",
+                "line_start": 87,
+                "line_end": 87,
+                "quote": "아크레인저 블랙: 그래. 나야말로 방주의 영웅이 도와준다니 영광이다."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "temporal_anchor:PAST_AS_PRESENT",
+            "anchor:ANCHOR_INVALID"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "anchor:ANCHOR_INVALID"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1464",
+      "link_id": "D1__163__022",
+      "kind": "D",
+      "bundle_id": "P3_D__203",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "relation_type",
+            "code": "WRONG_RELATION_TYPE",
+            "line_refs": [
+              {
+                "scene_id": "privaty_04",
+                "line_start": 145,
+                "line_end": 146,
+                "quote": "프리바티: 전초기지는 니케를 위한 곳이라는 거···.\n프리바티: 여전히 제게도 유효한 건가요?"
+              },
+              {
+                "scene_id": "privaty_04",
+                "line_start": 153,
+                "line_end": 153,
+                "quote": "[OPTION TEXT=\"이곳은 니케 프리바티의 집이 되면 되지.\"]"
+              },
+              {
+                "scene_id": "privaty_04",
+                "line_start": 162,
+                "line_end": 163,
+                "quote": "프리바티: 아뇨.\n프리바티: 그걸로 충분해요."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "relation_type:WRONG_RELATION_TYPE"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1473",
+      "link_id": "D1__086__038",
+      "kind": "D",
+      "bundle_id": "P3_D__281",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": "가능성",
+        "issues": []
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "rationale:RATIONALE_OVERREACH",
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "record_whole:NON_RELATION_ONE_OFF_EVENT",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "record_whole:NON_RELATION_ONE_OFF_EVENT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1479",
+      "link_id": "D1__078__001",
+      "kind": "D",
+      "bundle_id": "P3_D__272",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "supporting_evidence",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "ark_guardian_00",
+                "line_start": 49,
+                "line_end": 49,
+                "quote": "세실: 하지만 이번 퀸 공략전을 통해 깨달은 게 있어요."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1481",
+      "link_id": "D1__081__042",
+      "kind": "D",
+      "bundle_id": "P3_D__276",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": "가능성",
+        "issues": [
+          {
+            "field": "epistemic_status",
+            "code": "CLAIM_AS_ESTABLISHED",
+            "line_refs": [
+              {
+                "scene_id": "ark_guardian_09",
+                "line_start": 35,
+                "line_end": 35,
+                "quote": "릴리바이스: 아니. 너한테만 이야기하려고."
+              },
+              {
+                "scene_id": "ark_guardian_09",
+                "line_start": 113,
+                "line_end": 114,
+                "quote": "스노우 화이트.\n나는 죽어."
+              },
+              {
+                "scene_id": "ark_guardian_09",
+                "line_start": 124,
+                "line_end": 126,
+                "quote": "스노우 화이트: 호, 혹시나 무슨 일 있으면 꼭 얘기해줘야 해요. 알겠죠?\n스노우 화이트: 언니는 항상 무리하니까.\n릴리바이스: 응. 물론이지."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "order_basis:ORDER_BASIS_UNSUPPORTED",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "order_basis:ORDER_BASIS_UNSUPPORTED",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "order_basis:ORDER_BASIS_UNSUPPORTED",
+          "rationale:RATIONALE_OVERREACH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1486",
+      "link_id": "D1__181__011",
+      "kind": "D",
+      "bundle_id": "P3_D__296",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": "가능성",
+        "issues": [
+          {
+            "field": "subject",
+            "code": "DIRECTION_REVERSED",
+            "line_refs": [
+              {
+                "scene_id": "kill_the_lord_10",
+                "line_start": 59,
+                "line_end": 61,
+                "quote": "중년 남자: 카밀라님이 매일 나눠주시는 이 향. 이걸 맡고 있으면 그렇게 안정돼요.\n남자는 방에 있는 디퓨저를 가리켰다.\n중년 남자: 기도에 도움이 되는 향인데, 아주 효과 만점이더라구요."
+              }
+            ]
+          },
+          {
+            "field": "target",
+            "code": "DIRECTION_REVERSED",
+            "line_refs": [
+              {
+                "scene_id": "kill_the_lord_10",
+                "line_start": 59,
+                "line_end": 61,
+                "quote": "중년 남자: 카밀라님이 매일 나눠주시는 이 향. 이걸 맡고 있으면 그렇게 안정돼요.\n남자는 방에 있는 디퓨저를 가리켰다.\n중년 남자: 기도에 도움이 되는 향인데, 아주 효과 만점이더라구요."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "confidence:CONFIDENCE_TOO_HIGH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1489",
+      "link_id": "D1__003__018",
+      "kind": "D",
+      "bundle_id": "P3_D__214",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "supporting_evidence",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "main_31_09",
+                "line_start": 126,
+                "line_end": 130,
+                "quote": "라피: ··· ···.\n[CHOICE_START]\n  [OPTION TEXT=\"날 믿어줘. 최악의 상황은 일어나지 않을 거야.\"]\n  [OPTION_END]\n[CHOICE_END]"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "prev_link_ids:PREV_LINK_RETRACTED",
+            "progression:PREV_LINK_RETRACTED",
+            "order_basis:PREV_LINK_RETRACTED",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "prev_link_ids:PREV_LINK_RETRACTED",
+            "progression:PREV_LINK_RETRACTED",
+            "order_basis:PREV_LINK_RETRACTED",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "prev_link_ids:PREV_LINK_RETRACTED",
+          "progression:PREV_LINK_RETRACTED",
+          "order_basis:PREV_LINK_RETRACTED",
+          "rationale:RATIONALE_OVERREACH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1498",
+      "link_id": "D1__020__054",
+      "kind": "D",
+      "bundle_id": "P3_D__226",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NON_RELATION_ONE_OFF_EVENT",
+            "line_refs": [
+              {
+                "scene_id": "main_34_04",
+                "line_start": 27,
+                "line_end": 29,
+                "quote": "은화가 던진 USB를 라피가 받았다.\n은화: 잉그리드가 준비한 택티컬 업 OS다.\n은화: 확인해 보고 맘에 들면 정식으로 요청해. 네 취향에 맞게 변경을 요구해도 좋아."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "epistemic_status:CLAIM_AS_ESTABLISHED",
+            "claimants:WRONG_CLAIMANT",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "subject:WRONG_SUBJECT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "subject:WRONG_SUBJECT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1506",
+      "link_id": "D1__047__031",
+      "kind": "D",
+      "bundle_id": "P3_D__247",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "epistemic_status",
+            "code": "CLAIM_AS_ESTABLISHED",
+            "line_refs": [
+              {
+                "scene_id": "main_26_01",
+                "line_start": 418,
+                "line_end": 420,
+                "quote": "레드 후드는 갓데스 스쿼드의 니케다.\n즉, 실존했던 니케라는 얘기다.\n잉그리드가 말한 [방주가 뒤집어질 수도 있다]는 의미가 뭔지 알 것 같다."
+              },
+              {
+                "scene_id": "main_26_01",
+                "line_start": 426,
+                "line_end": 426,
+                "quote": "어떤 일이 일어날지 나는 짐작조차 할 수 없을 것 같다."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "anchor:ANCHOR_INVALID"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1510",
+      "link_id": "D1__163__021",
+      "kind": "D",
+      "bundle_id": "P3_D__203",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "relation_type",
+            "code": "WRONG_RELATION_TYPE",
+            "line_refs": [
+              {
+                "scene_id": "privaty_04",
+                "line_start": 145,
+                "line_end": 146,
+                "quote": "프리바티: 전초기지는 니케를 위한 곳이라는 거···.\n프리바티: 여전히 제게도 유효한 건가요?"
+              },
+              {
+                "scene_id": "privaty_04",
+                "line_start": 151,
+                "line_end": 151,
+                "quote": "프리바티: 제 집은 여전히 중앙 정부인데도?"
+              },
+              {
+                "scene_id": "privaty_04",
+                "line_start": 153,
+                "line_end": 153,
+                "quote": "이곳은 니케 프리바티의 집이 되면 되지."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "relation_type:WRONG_RELATION_TYPE"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1513",
+      "link_id": "DR1__001__013",
+      "kind": "D",
+      "bundle_id": "P3_D__213",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": "가능성",
+        "issues": []
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "record_whole:EVIDENCE_NOT_SUPPORT"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "record_whole:EVIDENCE_NOT_SUPPORT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1516",
+      "link_id": "D1__158__064",
+      "kind": "D",
+      "bundle_id": "P3_D__196",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "잘지내라친구_00",
+                "line_start": 6,
+                "line_end": 7,
+                "quote": "네가 떠난 지 벌써··· 몇 년이지? 아무튼 오래됐네.\n보고 싶다 인마."
+              },
+              {
+                "scene_id": "잘지내라친구_03",
+                "line_start": 2,
+                "line_end": 5,
+                "quote": "네가 이걸 볼 날이 올진 모르겠지만,\n네 생일 선물로 사 준 그 뭐냐.\n태양열로 충전되는 카세트 플레이어.\n항상 네가 짱박아두던 곳에 놔뒀어. 고맙지?"
+              },
+              {
+                "scene_id": "잘지내라친구_03",
+                "line_start": 8,
+                "line_end": 9,
+                "quote": "그동안 같이 놀아서 즐거웠어.\n잘 지내라, 친구."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "INFERRED",
+          "issues": []
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "record_whole:NON_RELATION_ONE_OFF_EVENT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1522",
+      "link_id": "DR1__023__034",
+      "kind": "D",
+      "bundle_id": "P3_D__190",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "context_scope",
+            "code": "WRONG_CONTEXT_SCOPE",
+            "line_refs": [
+              {
+                "scene_id": "maria-n_09",
+                "line_start": 194,
+                "line_end": 195,
+                "quote": "닥터 마리아: 그럼, 다시 한번 잘 부탁해. 마리아-2.\n닥터 마리아: 우리는 이제 운명공동체야."
+              },
+              {
+                "scene_id": "fading_affection_1213",
+                "line_start": 10,
+                "line_end": 12,
+                "quote": "그날, 쑥스러움을 숨기던 웃음을 기억한다.\n그날의 따뜻함을, 목소리를 기억한다.\n[우리는 이제 운명공동체야.]"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "target:WRONG_TARGET",
+            "bidirectional:BIDIRECTIONAL_WRONG",
+            "anchor:ANCHOR_INVALID"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "target:WRONG_TARGET",
+            "bidirectional:BIDIRECTIONAL_WRONG",
+            "anchor:ANCHOR_INVALID"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "bidirectional:BIDIRECTIONAL_WRONG",
+          "anchor:ANCHOR_INVALID"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1525",
+      "link_id": "C1__123__003",
+      "kind": "C",
+      "bundle_id": "P3_C__005",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": "가능성",
+        "issues": []
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "record_whole:NOT_A_REVEAL"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "record_whole:NOT_A_REVEAL"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1527",
+      "link_id": "D1__020__005",
+      "kind": "D",
+      "bundle_id": "P3_D__226",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "UNDECIDED",
+        "evidence_tier": "AMBIGUOUS",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "main_23_05",
+                "line_start": 22,
+                "line_end": 23,
+                "quote": "목단: 그럼 얘기가 빠르겠어. 나 여기 그 녀석들 잡으러 왔거든.\n목단: 이그조틱은 아우터 림과 연이 있으니까, 여기부터 털어보려고."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "UNDECIDED",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "relation_type:EVIDENCE_NOT_SUPPORT"
+          ]
+        },
+        {
+          "verdict": "UNDECIDED",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "relation_type:EVIDENCE_NOT_SUPPORT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "UNDECIDED",
+        "evidence_tier": "AMBIGUOUS",
+        "issues": [
+          "relation_type:WRONG_RELATION_TYPE"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1531",
+      "link_id": "D1__040__027",
+      "kind": "D",
+      "bundle_id": "P3_D__241",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NON_RELATION_ONE_OFF_EVENT",
+            "line_refs": [
+              {
+                "scene_id": "main_23_01",
+                "line_start": 45,
+                "line_end": 47,
+                "quote": "도로시: 버닝엄 부사령관님은 어디에 계신가요?\n아니스: ···그 인간은 왜 찾는데?\n도로시: 아. 저를 초대한 분이 버닝엄 부사령관님이거든요."
+              },
+              {
+                "scene_id": "main_23_01",
+                "line_start": 62,
+                "line_end": 65,
+                "quote": "버닝엄: 지, 진짜 왔다고?\n도로시: 어머. 그냥 한 번 해본 말이었나요?\n버닝엄: 아, 아니. 그건 아냐.\n버닝엄: 벼, 병력을 그쪽으로 보내겠다. 거, 거기서 대기, 대기해 줘."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "record_whole:NON_RELATION_ONE_OFF_EVENT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1534",
+      "link_id": "C1__050__011",
+      "kind": "C",
+      "bundle_id": "P3_C__002",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NOT_A_REVEAL",
+            "line_refs": [
+              {
+                "scene_id": "main_12_08",
+                "line_start": 123,
+                "line_end": 124,
+                "quote": "길로틴: 어쩔 수 없군. 쓰지 않으려 했지만.\n길로틴: 나의 눈에 잠든 마왕의 봉인을 지금 풀겠다."
+              },
+              {
+                "scene_id": "main_12_08",
+                "line_start": 128,
+                "line_end": 130,
+                "quote": "라플라스의 총구에 모여든 에너지가 산산이 흩어졌다.\n길로틴: 크크큭···. 또 저질러버렸군.\n길로틴: 두렵다. 이 힘이 가져올 파멸이."
+              },
+              {
+                "scene_id": "ice_dragon_saga_04",
+                "line_start": 102,
+                "line_end": 103,
+                "quote": "잉그리드: 잉크가 새로이 제작한 시뮬레이션 테스트 도중 길로틴이 허가 없이 안구를 사용했다.\n잉그리드: 앞으로 36시간 이내에 중앙 정부로부터 사후승인을 받지 않으면 길로틴의 뇌가 파괴되는 상황이지."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "rationale:QUOTE_CONTEXT_DISTORTED",
+            "link_verdict:NOT_A_REVEAL",
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "record_whole:NOT_A_REVEAL",
+            "rationale:QUOTE_CONTEXT_DISTORTED"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "rationale:QUOTE_CONTEXT_DISTORTED"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1536",
+      "link_id": "D1__079__063",
+      "kind": "D",
+      "bundle_id": "P3_D__274",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": []
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:SAME_STATE_SPLIT",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "record_whole:SAME_STATE_SPLIT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1544",
+      "link_id": "D1__066__033",
+      "kind": "D",
+      "bundle_id": "P3_D__259",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "star_anis_02",
+                "line_start": 92,
+                "line_end": 93,
+                "quote": "민트: 응.\n민트: 쟤가 반짝반짝 빛나는 걸 보고 싶어."
+              },
+              {
+                "scene_id": "star_anis_17",
+                "line_start": 26,
+                "line_end": 27,
+                "quote": "민트: 그런데 저 둘은 아니야. 저 둘은 노력했고, 열심히 했어. 존중받아야 해.\n민트: 둘 건드리지 마. 죽여버릴 거야. 내 아이돌들한테 오물을 뿌리지 마."
+              },
+              {
+                "scene_id": "star_anis_21",
+                "line_start": 65,
+                "line_end": 68,
+                "quote": "민트: 같은 팀이니까 좀 돌려쓰자. 뭐 어때.\n아니스: ··· ···.\n아니스: 될 수 있을까. 방주의 별이.\n민트: 너라면··· 아니, 우리라면 할 수 있어."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "bidirectional:BIDIRECTIONAL_WRONG",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "bidirectional:BIDIRECTIONAL_WRONG",
+          "rationale:RATIONALE_OVERREACH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1558",
+      "link_id": "D1__162__029",
+      "kind": "D",
+      "bundle_id": "P3_D__202",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "progression",
+            "code": "FALSE_CHANGE",
+            "line_refs": [
+              {
+                "scene_id": "signal_04",
+                "line_start": 15,
+                "line_end": 17,
+                "quote": "로잘린: [선배. 좋아해요.]\n로잘린: [선배 주위에 아무리 많은 니케가 있어도 괜찮아요. 그래도 선배가 좋아요!]\n로잘린: [전장에서뿐만 아니라 선배의 일상도 오퍼레이팅 할 수 있게 해주시면 안 될까요?]"
+              },
+              {
+                "scene_id": "signal_04",
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "올란도: [···미안. 나 사실 좋아하는 사람이 있어.]"
+              },
+              {
+                "scene_id": "signal_04",
+                "line_start": 22,
+                "line_end": 23,
+                "quote": "올란도: [미안. 처음엔 분명히 널 좋아하는 것 같았지만 아니었어.]\n올란도: [난 네 오퍼레이팅이 점점 집착처럼 느껴져서··· 더는 좋아할 수 없을 거 같다.]"
+              }
+            ]
+          },
+          {
+            "field": "prev_link_ids",
+            "code": "FALSE_CHANGE",
+            "line_refs": [
+              {
+                "scene_id": "signal_04",
+                "line_start": 15,
+                "line_end": 17,
+                "quote": "로잘린: [선배. 좋아해요.]\n로잘린: [선배 주위에 아무리 많은 니케가 있어도 괜찮아요. 그래도 선배가 좋아요!]\n로잘린: [전장에서뿐만 아니라 선배의 일상도 오퍼레이팅 할 수 있게 해주시면 안 될까요?]"
+              },
+              {
+                "scene_id": "signal_04",
+                "line_start": 18,
+                "line_end": 18,
+                "quote": "올란도: [···미안. 나 사실 좋아하는 사람이 있어.]"
+              },
+              {
+                "scene_id": "signal_04",
+                "line_start": 22,
+                "line_end": 23,
+                "quote": "올란도: [미안. 처음엔 분명히 널 좋아하는 것 같았지만 아니었어.]\n올란도: [난 네 오퍼레이팅이 점점 집착처럼 느껴져서··· 더는 좋아할 수 없을 거 같다.]"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "context_scope:WRONG_CONTEXT_SCOPE"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "context_scope:WRONG_CONTEXT_SCOPE",
+            "progression:FALSE_CHANGE",
+            "prev_link_ids:FALSE_CHANGE",
+            "order_basis:ORDER_BASIS_UNSUPPORTED"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "context_scope:WRONG_CONTEXT_SCOPE"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1561",
+      "link_id": "DR1__016__002",
+      "kind": "D",
+      "bundle_id": "P3_D__289",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NON_RELATION_ONE_OFF_EVENT",
+            "line_refs": [
+              {
+                "scene_id": "dazzling_cupid_04",
+                "line_start": 31,
+                "line_end": 31,
+                "quote": "지금 당장은 결정 못 하겠어. 그러니까, 시간을 좀 줘."
+              },
+              {
+                "scene_id": "dazzling_cupid_04",
+                "line_start": 38,
+                "line_end": 38,
+                "quote": "임시 선생직이 끝나는 날까지."
+              },
+              {
+                "scene_id": "dazzling_cupid_04",
+                "line_start": 42,
+                "line_end": 43,
+                "quote": "티아: 으웅~ 당장 가지고 싶지만~\n티아: 그 화살은 선생님 거니까, 알았어!"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "record_whole:NON_RELATION_ONE_OFF_EVENT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1563",
+      "link_id": "D1__049__026",
+      "kind": "D",
+      "bundle_id": "P3_D__249",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "relation_type",
+            "code": "WRONG_RELATION_TYPE",
+            "line_refs": [
+              {
+                "scene_id": "main_44_14",
+                "line_start": 36,
+                "line_end": 37,
+                "quote": "프레자일: ···리버린은 식스오와 오랜 시간 일 했어요.\n프레자일: 아마 가장 오래 같이 일 한 사이일걸요."
+              }
+            ]
+          },
+          {
+            "field": "bidirectional",
+            "code": "BIDIRECTIONAL_WRONG",
+            "line_refs": [
+              {
+                "scene_id": "main_44_14",
+                "line_start": 36,
+                "line_end": 37,
+                "quote": "프레자일: ···리버린은 식스오와 오랜 시간 일 했어요.\n프레자일: 아마 가장 오래 같이 일 한 사이일걸요."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "context_scope:WRONG_CONTEXT_SCOPE",
+            "anchor:ANCHOR_INVALID"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "relation_type:WRONG_RELATION_TYPE",
+            "bidirectional:BIDIRECTIONAL_WRONG"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1566",
+      "link_id": "D1__030__041",
+      "kind": "D",
+      "bundle_id": "P3_D__234",
+      "stratum": "rejudge",
+      "disagreement": "neon_holds",
+      "expected": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "bidirectional",
+            "code": "BIDIRECTIONAL_WRONG",
+            "line_refs": [
+              {
+                "scene_id": "blabla_laplace_001",
+                "line_start": 58,
+                "line_end": 58,
+                "quote": "그러니 너와 같이 할 수 있는 일은 없다!"
+              },
+              {
+                "scene_id": "blabla_laplace_001",
+                "line_start": 61,
+                "line_end": 61,
+                "quote": "우리는 동료야"
+              },
+              {
+                "scene_id": "blabla_laplace_001",
+                "line_start": 64,
+                "line_end": 64,
+                "quote": "동료!"
+              },
+              {
+                "scene_id": "blabla_laplace_001",
+                "line_start": 67,
+                "line_end": 67,
+                "quote": "같은 목적으로 움직이면 동료야"
+              }
+            ]
+          },
+          {
+            "field": "subject",
+            "code": "DIRECTION_REVERSED",
+            "line_refs": [
+              {
+                "scene_id": "blabla_laplace_001",
+                "line_start": 58,
+                "line_end": 58,
+                "quote": "그러니 너와 같이 할 수 있는 일은 없다!"
+              },
+              {
+                "scene_id": "blabla_laplace_001",
+                "line_start": 61,
+                "line_end": 61,
+                "quote": "우리는 동료야"
+              },
+              {
+                "scene_id": "blabla_laplace_001",
+                "line_start": 64,
+                "line_end": 64,
+                "quote": "동료!"
+              },
+              {
+                "scene_id": "blabla_laplace_001",
+                "line_start": 67,
+                "line_end": 67,
+                "quote": "같은 목적으로 움직이면 동료야"
+              }
+            ]
+          },
+          {
+            "field": "target",
+            "code": "DIRECTION_REVERSED",
+            "line_refs": [
+              {
+                "scene_id": "blabla_laplace_001",
+                "line_start": 58,
+                "line_end": 58,
+                "quote": "그러니 너와 같이 할 수 있는 일은 없다!"
+              },
+              {
+                "scene_id": "blabla_laplace_001",
+                "line_start": 61,
+                "line_end": 61,
+                "quote": "우리는 동료야"
+              },
+              {
+                "scene_id": "blabla_laplace_001",
+                "line_start": 64,
+                "line_end": 64,
+                "quote": "동료!"
+              },
+              {
+                "scene_id": "blabla_laplace_001",
+                "line_start": 67,
+                "line_end": 67,
+                "quote": "같은 목적으로 움직이면 동료야"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "subject:DIRECTION_REVERSED",
+            "target:DIRECTION_REVERSED",
+            "bidirectional:BIDIRECTIONAL_WRONG"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "subject:WRONG_SUBJECT",
+            "target:WRONG_TARGET",
+            "bidirectional:BIDIRECTIONAL_WRONG"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "record_whole:SAME_STATE_SPLIT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1571",
+      "link_id": "D1__040__069",
+      "kind": "D",
+      "bundle_id": "P3_D__242",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NON_RELATION_ONE_OFF_EVENT",
+            "line_refs": [
+              {
+                "scene_id": "main_23_01",
+                "line_start": 47,
+                "line_end": 47,
+                "quote": "도로시: 아. 저를 초대한 분이 버닝엄 부사령관님이거든요."
+              },
+              {
+                "scene_id": "main_23_01",
+                "line_start": 62,
+                "line_end": 65,
+                "quote": "버닝엄: 지, 진짜 왔다고?\n도로시: 어머. 그냥 한 번 해본 말이었나요?\n버닝엄: 아, 아니. 그건 아냐.\n버닝엄: 벼, 병력을 그쪽으로 보내겠다. 거, 거기서 대기, 대기해 줘."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "record_whole:NON_RELATION_ONE_OFF_EVENT"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1593",
+      "link_id": "D1__040__028",
+      "kind": "D",
+      "bundle_id": "P3_D__241",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "boom_the_ghost_27",
+                "line_start": 69,
+                "line_end": 72,
+                "quote": "도반 부대 니케: 하, 하지만 그것 이외에는 특별한 움직임은 없습니다.\n도반 부대 니케: 버닝엄 부사령관님과 부사령관실에서 주기적으로 만나는 것 이외에는···.\n도반: 버닝엄과는 무슨 얘길 했지?\n도반 부대 니케: 아, 알아낼 방법이 없습니다."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "confidence:CONFIDENCE_TOO_HIGH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1595",
+      "link_id": "D1__156__089",
+      "kind": "D",
+      "bundle_id": "P3_D__192",
+      "stratum": "rejudge",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "progression",
+            "code": "FALSE_CHANGE",
+            "line_refs": [
+              {
+                "scene_id": "gingerbreadhouse_17",
+                "line_start": 156,
+                "line_end": 157,
+                "quote": "베르누이아: 내 망아지들이란다.\n베르누이아: 과거엔 어떨지 모르지만, 지금은 내 소유의 귀한 것들이야."
+              },
+              {
+                "scene_id": "gingerbreadhouse_17",
+                "line_start": 175,
+                "line_end": 176,
+                "quote": "베르누이아: [너희는 내 소유니까, 멋대로 다치지 말고.]\n베르누이아: [멀쩡한 모습으로 돌아오거라. 이 가출 망아지들아.]"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "progression:FALSE_CHANGE",
+            "prev_link_ids:FALSE_CHANGE",
+            "rationale:QUOTE_CONTEXT_DISTORTED"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "prev_link_ids:PREV_LINK_RETRACTED",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "prev_link_ids:PREV_LINK_RETRACTED",
+          "rationale:RATIONALE_OVERREACH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1597",
+      "link_id": "D1__007__017",
+      "kind": "D",
+      "bundle_id": "P3_D__219",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "maria-n_14",
+                "line_start": 143,
+                "line_end": 143,
+                "quote": "아, 한가지 들은 건 목표 지점에 도착하면 작전 완료라고 했어."
+              },
+              {
+                "scene_id": "maria-n_14",
+                "line_start": 147,
+                "line_end": 147,
+                "quote": "이후에는 지휘관으로서 방주에서 일하게 될 거라고."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "relation_type:WRONG_RELATION_TYPE"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "relation_type:WRONG_RELATION_TYPE",
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "relation_type:WRONG_RELATION_TYPE"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1600",
+      "link_id": "DR1__001__074",
+      "kind": "D",
+      "bundle_id": "P3_D__213",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "second_affection_15",
+                "line_start": 65,
+                "line_end": 71,
+                "quote": "마리안: 지휘관. 라피. 아니스. 네온.\n마리안: 스노우 화이트. 홍련. 라푼젤.\n마리안: 그리고··· 크라운. 차임.\n마리안: 저를 지켜주세요.\n마리안: 저도 그렇게 할게요.\n마리안: 제가 반드시 지켜줄게요.\n마리안: 모두."
+              },
+              {
+                "scene_id": "main_14_14",
+                "line_start": 53,
+                "line_end": 53,
+                "quote": "마리안: 저는 지휘관 좋아요. 지휘관도 좋고 다 좋아해요."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "subject:DIRECTION_REVERSED",
+            "target:DIRECTION_REVERSED"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "subject:DIRECTION_REVERSED",
+            "target:DIRECTION_REVERSED"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "subject:DIRECTION_REVERSED",
+          "target:DIRECTION_REVERSED"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1604",
+      "link_id": "C1__211__020",
+      "kind": "C",
+      "bundle_id": "P3_C__008",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "CLUE_TO_CLUE_ONLY",
+            "line_refs": [
+              {
+                "scene_id": "저주받은보석.txt_03",
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "그녀의 몸 내부는 수정으로 가득 차 있었다."
+              },
+              {
+                "scene_id": "main_30_11",
+                "line_start": 15,
+                "line_end": 16,
+                "quote": "드릴리: 수정한테 거의 다 잡아먹혔어.\n드릴리: 내부는 수정으로 거의 꽉 찬 상태라고 보면 돼."
+              },
+              {
+                "scene_id": "main_30_11",
+                "line_start": 97,
+                "line_end": 98,
+                "quote": "카각. 카가각.\n해머링: ···음. 걸을 때 소리가 좀 이상하고, 옛날 게임처럼 동작이 뚝뚝 끊기긴 하지만 걸을 수 있슴다."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "rationale:RATIONALE_OVERREACH",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        },
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "record_whole:CLUE_TO_CLUE_ONLY"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "issues": []
+      }
     }
   ]
 }

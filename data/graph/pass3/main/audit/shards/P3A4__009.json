@@ -1,0 +1,285 @@
+{
+  "schema_version": "pass3-audit-shard-0.1.0",
+  "bundle_id": "P3A4__009",
+  "auditor_model": "gemini-neon",
+  "items": [
+    {
+      "audit_id": "A4_0161",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "INFERRED",
+      "independent_confidence": "가능성",
+      "issues": [
+        {
+          "field": "bidirectional",
+          "code": "BIDIRECTIONAL_WRONG",
+          "line_refs": [
+            {
+              "scene_id": "blabla_triangle_002",
+              "line_start": 120,
+              "line_end": 122,
+              "quote": "  [MSG SENDER=\"율하\"]\n    그래 가자 가\n  [MSG_END]"
+            },
+            {
+              "scene_id": "blabla_triangle_002",
+              "line_start": 132,
+              "line_end": 134,
+              "quote": "  [MSG SENDER=\"율하\"]\n    쟤가 단합하고 싶다잖아\n  [MSG_END]"
+            },
+            {
+              "scene_id": "blabla_triangle_002",
+              "line_start": 138,
+              "line_end": 140,
+              "quote": "  [MSG SENDER=\"율하\"]\n    너 혼자 안 귀찮아지게 놔둘 거 같아?\n  [MSG_END]"
+            }
+          ]
+        },
+        {
+          "field": "epistemic_status",
+          "code": "CLAIM_AS_ESTABLISHED",
+          "line_refs": [
+            {
+              "scene_id": "blabla_triangle_002",
+              "line_start": 114,
+              "line_end": 119,
+              "quote": "  [MSG SENDER=\"애드미\"]\n    사람 많은 건 싫지만\n  [MSG_END]\n  [MSG SENDER=\"애드미\"]\n    그래도 율하랑 지휘관도 같이 가는 거니까\n  [MSG_END]"
+            },
+            {
+              "scene_id": "blabla_triangle_002",
+              "line_start": 120,
+              "line_end": 122,
+              "quote": "  [MSG SENDER=\"율하\"]\n    그래 가자 가\n  [MSG_END]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "audit_id": "A4_0162",
+      "verdict": "RETRACT",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": null,
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "SAME_STATE_SPLIT",
+          "line_refs": [
+            {
+              "scene_id": "jinx_player_05",
+              "line_start": 39,
+              "line_end": 42,
+              "quote": "루주: 다음부터는 꼭 너희에게 먼저 이야기할게.\n블랑: 좋아~ 약속이다?\n누아르: 야, 약속이야···!\n루주: 응, 약속할게."
+            },
+            {
+              "scene_id": "jinx_player_10",
+              "line_start": 149,
+              "line_end": 152,
+              "quote": "블랑: 말만 해~\n블랑: 뭐든 다 해줄 테니까!\n루주: ···고마워.\n루주: 그럼, 이 게임으로 하자."
+            },
+            {
+              "scene_id": "jinx_player_14",
+              "line_start": 11,
+              "line_end": 17,
+              "quote": "블랑: 응? 뒷면이면 불운한 거 아니야?\n누아르: 해, 행운 충전 해줄까?\n루주: 부탁해.\n루주는 블랑과 누아르의 손을 한 쪽씩 잡았다.\n블랑: 충저어언~!\n누아르: 추, 충저어어언~!\n루주: 고마워."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "audit_id": "A4_0163",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A4_0164",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "INFERRED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A4_0165",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A4_0166",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A4_0167",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A4_0168",
+      "verdict": "RETRACT",
+      "evidence_tier": "AMBIGUOUS",
+      "independent_confidence": null,
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "NOT_A_REVEAL",
+          "line_refs": [
+            {
+              "scene_id": "main_18_17",
+              "line_start": 67,
+              "line_end": 71,
+              "quote": "크로우: 불꽃이 꺼졌다고 해서.\n크로우: 심지가 사라진 건 아니지.\n크로우: 언젠가 아주 자그마한 불씨라도 튀는 날.\n크로우: 심지는 이번보다 더 빠르게 타들어갈 거다.\n크로우: 그 화려한 불꽃놀이가 찾아오는 날."
+            },
+            {
+              "scene_id": "main_24_03",
+              "line_start": 99,
+              "line_end": 101,
+              "quote": "잉그리드: 말 그대로 단순히 그 일만 한 것으로 판명됐다.\n잉그리드: 그 행동들이 방주 테러에 연관이 있을 것이라고는 생각하지 않았다.\n잉그리드: 불꽃놀이라는 단어가 잡혔는데, 이것 역시 단순 불꽃놀이로 여긴 모양이다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "audit_id": "A4_0169",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "INFERRED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A4_0170",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "INFERRED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A4_0171",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A4_0172",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A4_0173",
+      "verdict": "RETRACT",
+      "evidence_tier": "INFERRED",
+      "independent_confidence": null,
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "SAME_STATE_SPLIT",
+          "line_refs": [
+            {
+              "scene_id": "blabla_maiden_002",
+              "line_start": 69,
+              "line_end": 77,
+              "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    당분간 좀 쉬도록 해\n  [MSG_END]\n  [MSG SENDER=\"메이든\"]\n    그러고 싶은데 사장님이 쉬게 해주실까요\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    내가 말해볼게\n  [MSG_END]"
+            },
+            {
+              "scene_id": "blabla_maiden_005",
+              "line_start": 128,
+              "line_end": 130,
+              "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    나는 그것까지 포함해서 닮았다고 생각했어\n  [MSG_END]"
+            },
+            {
+              "scene_id": "blabla_maiden_005",
+              "line_start": 149,
+              "line_end": 151,
+              "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    그런 의도는 아니었는데\n  [MSG_END]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "audit_id": "A4_0174",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A4_0175",
+      "verdict": "RETRACT",
+      "evidence_tier": "AMBIGUOUS",
+      "independent_confidence": null,
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "EVIDENCE_NOT_SUPPORT",
+          "line_refs": [
+            {
+              "scene_id": "pretty_star_02",
+              "line_start": 98,
+              "line_end": 100,
+              "quote": "교사: 방주에서 태어나자마자 버려져서, 시설을 전전하다가.\n교사: 이사장이 신문 한 면 장식용으로 쓰기 위해 선심 쓰듯 뿌린 취약 계층 특별 입학에 운 좋게 걸린 네가.\n교사: 지금까지 경험해 보지 못한 높은 수준의 공짜 숙소, 공짜 식당, 공짜 교육을 누리고 있는데."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "audit_id": "A4_0176",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A4_0177",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "INFERRED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A4_0178",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A4_0179",
+      "verdict": "RETRACT",
+      "evidence_tier": "AMBIGUOUS",
+      "independent_confidence": null,
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "EVIDENCE_NOT_SUPPORT",
+          "line_refs": [
+            {
+              "scene_id": "ark_ranger_04",
+              "line_start": 99,
+              "line_end": 102,
+              "quote": "아크레인저 블루: 그러니 레드가 블랙의 기분을 더 잘 아는 걸 테죠.\n아크레인저 블루: 정말 끝의 끝까지 경험해 보지 않으면, 포기하지 않을 거라는 걸.\n아크레인저 블루: 아아. 잔인하네요. 포기하게 만들기 위해 노력하라고 하는 모습이라니.\n아크레인저 블루: 하긴, 그렇게까지 하지 않으면 포기하지 않을 테니까요. 저 벽창호는."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "audit_id": "A4_0180",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "INFERRED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    }
+  ]
+}
