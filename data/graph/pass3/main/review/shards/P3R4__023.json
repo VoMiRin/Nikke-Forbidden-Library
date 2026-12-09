@@ -1,0 +1,765 @@
+{
+ "schema_version": "pass3-review-shard-0.1.0",
+ "bundle_id": "P3R4__023",
+ "items": [
+  {
+   "link_id": "C1__045__017",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "maria-n_25",
+     "line_start": 48,
+     "line_end": 48,
+     "quote": "그리고 [강화 시술]용 기계 안으로 들어간다."
+    },
+    {
+     "scene_id": "maria-n_23",
+     "line_start": 35,
+     "line_end": 35,
+     "quote": "마리안: ···저한테 침식까지 걸 정도로 하고 싶은 일이 뭔데요?"
+    },
+    {
+     "scene_id": "maria-n_25",
+     "line_start": 78,
+     "line_end": 79,
+     "quote": "방을 나간 후, 수송기가 있는 곳으로 향한다.\n램프 도어가 열리고 그 안으로 걸어간다."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__045__023",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_01_08",
+       "line_start": 58,
+       "line_end": 58,
+       "quote": "엔더슨: 만약에 누군가가 어떤 의도가 있어서 니케에게 침식을 심어놓았다고 한다면."
+      },
+      {
+       "scene_id": "maria-n_16",
+       "line_start": 45,
+       "line_end": 45,
+       "quote": "닥터 마리아: 마리안에게 침식을 걸어서 지상에 보내라는 건, 헬레틱으로 만들기 위해서가 아니야."
+      },
+      {
+       "scene_id": "maria-n_25",
+       "line_start": 65,
+       "line_end": 65,
+       "quote": "마리안: 그냥 [침식에 걸려서 사살당한 니케]가 되겠네요."
+      },
+      {
+       "scene_id": "maria-n_25",
+       "line_start": 97,
+       "line_end": 97,
+       "quote": "에닉: 퀸과 그 반려의 제작을 중지하시는 겁니까?"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "가능성",
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "maria-n_16",
+     "line_start": 45,
+     "line_end": 45,
+     "quote": "닥터 마리아: 마리안에게 침식을 걸어서 지상에 보내라는 건, 헬레틱으로 만들기 위해서가 아니야."
+    },
+    {
+     "scene_id": "maria-n_17",
+     "line_start": 135,
+     "line_end": 137,
+     "quote": "닥터 마리아: ···그래서, 강대한 힘을 가진 니케를 확보하는 수단으로.\n닥터 마리아: 실버건 스쿼드를 선택한 거네.\n에닉: 그렇습니다. 운이 좋았습니다."
+    },
+    {
+     "scene_id": "maria-n_17",
+     "line_start": 145,
+     "line_end": 145,
+     "quote": "에닉: 그 행위에 당신의 프로젝트가 지대한 영향을 미쳤다."
+    }
+   ],
+   "added_contradicting_evidence": [
+    {
+     "scene_id": "maria-n_25",
+     "line_start": 65,
+     "line_end": 65,
+     "quote": "마리안: 그냥 [침식에 걸려서 사살당한 니케]가 되겠네요."
+    },
+    {
+     "scene_id": "maria-n_25",
+     "line_start": 97,
+     "line_end": 100,
+     "quote": "에닉: 퀸과 그 반려의 제작을 중지하시는 겁니까?\n에닉: 인류의 미래를 버리는 겁니까?\n에닉: 당신의 미래를 포기하는 겁니까?\n닥터 마리아: 퀸이니 릴리바이스니 다 엿먹으라지."
+    }
+   ],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 마리안에게 의도적으로 침식을 심어 지상으로 내보낸 배후와 그 궁극적 의도는 무엇이었는가 / 답: 에닉이 닥터 마리아에게 마리안에게 침식을 걸어 지상에 보내게 했고(maria-n_16 L45), 강대한 힘을 가진 니케를 확보하는 수단으로 실버건 스쿼드를 골라 마리안을 퀸이 되라고 던져 주며 퀸의 존재를 말소하려 했다(maria-n_17 L135-L145) / 근거: main_01_08 L58에서 엔더슨은 누군가 의도를 가지고 니케에게 침식을 심었을 경우를 가정으로만 묻고, 답은 maria-n_16과 maria-n_17 두 장면을 결합해야 나온다. 또 마지막 비행에서는 마리안이 스스로 [침식에 걸려서 사살당한 니케]가 되는 길을 택하고(maria-n_25 L65) 닥터 마리아가 퀸과 반려의 제작을 멈춘 것으로 나와(maria-n_25 L97-L100) 연결은 간접적이다."
+  },
+  {
+   "link_id": "C1__047__026",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "maria-n_09",
+     "line_start": 213,
+     "line_end": 218,
+     "quote": "소녀: 넌 이름이 뭐야?\n소녀: 지휘관? 하하. 이상한 이름이네.\n소녀: 넌 어쩌다 여기 온 거야?\n소녀: 응? 병이 있다고? 그야 당연하지. 병원이니까.\n소녀: 나도 있어, 병. 뭐라더라··· 뇌가 뭐 어떻다고 했던 것 같은데.\n소녀: 아. 내 소개를 안 했구나."
+    },
+    {
+     "scene_id": "maria-n_20",
+     "line_start": 111,
+     "line_end": 114,
+     "quote": "닥터 마리아: 왜냐하면 네 오래된 기억에 남아 있는 그 남자 아이에 대한 기억은-\n마리안: 예. 박사님의 기억이겠죠.\n닥터 마리아: ··· ···.\n마리안: 저는 박사님의 기억을 기반으로 만들어졌으니까요."
+    },
+    {
+     "scene_id": "maria-n_00",
+     "line_start": 12,
+     "line_end": 13,
+     "quote": "닥터 마리아: 맞아. 내가 마리아야.\n닥터 마리아: 너의 오리지널."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__047__033",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "main_06_01",
+     "line_start": 29,
+     "line_end": 30,
+     "quote": "루드밀라: 북부의 전체 지도다.\n루드밀라: 그리고 화면에 표시된 것은 순례자, 즉 필그림의 목격 지점이다."
+    },
+    {
+     "scene_id": "main_06_01",
+     "line_start": 38,
+     "line_end": 39,
+     "quote": "루드밀라: 그리고 마침. 곧 이 포인트에 나타날 때가 되었다.\n루드밀라: 운이 좋으면 만날 수 있겠지."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__049__002",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "main_21_01",
+     "line_start": 27,
+     "line_end": 31,
+     "quote": "[OPTION TEXT=\"하지만 예전에 내가 손에 넣은 언체인드 탄환은.\"]\n  [OPTION_END]\n[CHOICE_END]\n[CHOICE_START]\n  [OPTION TEXT=\"탄환 자체로만 보면 평범한 탄환이라고 했어.\"]"
+    },
+    {
+     "scene_id": "main_21_01",
+     "line_start": 37,
+     "line_end": 37,
+     "quote": "[OPTION TEXT=\"···맞아.\"]"
+    },
+    {
+     "scene_id": "main_21_01",
+     "line_start": 54,
+     "line_end": 55,
+     "quote": "세실: 그래서 혹시나 싶어서 인간의 세포와 합성을 시도해 봤는데.\n세실: 탄환이라는 카테고리에 들어갈 수 있는 무언가가 만들어졌어요."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__050__015",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "QUOTE_CONTEXT_DISTORTED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "언체인드 노출을 추측하자 엔더슨이 거짓말이라 의심했고",
+     "line_refs": [
+      {
+       "scene_id": "main_09_14",
+       "line_start": 41,
+       "line_end": 45,
+       "quote": "라피: 이전에 기억 소거를 당했으나, 모든 걸 기억하고 있습니다.\n엔더슨: ···바보 같은 소릴···.\n잉그리드: ··· ···.\n잉그리드: 원인에 대해 짐작 가는 것이 있나?\n엔더슨: 뭘 상대해 주고 있는 건가. 거짓말일 것이 분명하네."
+      },
+      {
+       "scene_id": "main_09_14",
+       "line_start": 49,
+       "line_end": 49,
+       "quote": "라피: NIMPH를 죽이는 물질. 언체인드에 노출된 것이라 생각됩니다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "main_09_14",
+     "line_start": 41,
+     "line_end": 41,
+     "quote": "라피: 이전에 기억 소거를 당했으나, 모든 걸 기억하고 있습니다."
+    },
+    {
+     "scene_id": "main_12_09",
+     "line_start": 24,
+     "line_end": 24,
+     "quote": "잉그리드: 침식은 NIMPH에 랩쳐의 코드를 심어 변화시키는 메커니즘이다."
+    },
+    {
+     "scene_id": "main_12_09",
+     "line_start": 35,
+     "line_end": 35,
+     "quote": "잉그리드: 요는, 어떤 경위로 언체인드에 노출되어 뇌의 NIMPH가 소실되었나인데."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 기억 소거가 먹히지 않으며 NIMPH를 죽이는 언체인드에 노출된 것 같다는 라피의 주장은 거짓말이 아닌 사실인가 / 답: 침식 코드가 심어진 촉수에 당하고도 멀쩡한 것을 통해 라피의 뇌에 NIMPH가 없으며 기억 소거가 먹히지 않는다는 말이 사실임이 입증됨(main_12_09 L24-L28) / 근거: main_09_14에서 라피가 기억 소거를 당했으나 모든 걸 기억한다고 밝히자(L41) 엔더슨이 거짓말일 것이 분명하다고 했고(L45), 잉그리드가 원인을 묻자 라피가 언체인드에 노출된 것이라 추측한다(L49). main_12_09에서 잉그리드가 침식의 NIMPH 변형 메커니즘을 근거로 기억 소거가 먹히지 않는다는 말이 사실임을 확인하고, 언체인드에 노출되어 NIMPH가 소실된 것을 전제로 경위를 묻는다(L35)."
+  },
+  {
+   "link_id": "C1__050__017",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "maria-n_17",
+     "line_start": 25,
+     "line_end": 25,
+     "quote": "나유타: 그래서 그들은 A.I. 에바를 소멸시키기 위한 수단을 준비하오."
+    },
+    {
+     "scene_id": "maria-n_17",
+     "line_start": 33,
+     "line_end": 33,
+     "quote": "나유타: 아무튼 언체인드 개발 성공 직후, 성하의 몸에 그것이 들어가야 했기에 수많은 임상 실험이 있었소."
+    },
+    {
+     "scene_id": "maria-n_17",
+     "line_start": 43,
+     "line_end": 45,
+     "quote": "나유타: 허나 어딘가에 반드시 언체인드 보유자는 있을 것이외다.\n나유타: 당시에 저질렀던 임상 실험의 규모는 아주 거대했소.\n나유타: ···보통은 명을 달리했겠으나, 그 중 특출난 이는 분명히 있었을 터."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__292__003",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "물리적인 뇌세척을 받아 머리가 백지 상태가 된다",
+     "line_refs": [
+      {
+       "scene_id": "main_13_12",
+       "line_start": 36,
+       "line_end": 36,
+       "quote": "마나: 물리적인 뇌세척 말고는 방법이 없습니다."
+      },
+      {
+       "scene_id": "main_13_12",
+       "line_start": 42,
+       "line_end": 42,
+       "quote": "마나: 마리안의 머리가 말 그대로 백지가 됩니다."
+      },
+      {
+       "scene_id": "main_13_16",
+       "line_start": 33,
+       "line_end": 34,
+       "quote": "잉그리드: 뇌세척은 완벽했다.\n잉그리드: 하지만 자신의 이름과, 지휘관이라는 단어는 기억하고 있더군."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "main_13_12",
+     "line_start": 31,
+     "line_end": 31,
+     "quote": "마나: 코드 네임 토커티브가 마리안의 뇌에 직접, 물리적으로 코드를 심었습니다."
+    },
+    {
+     "scene_id": "blabla_infinityrail_003",
+     "line_start": 40,
+     "line_end": 40,
+     "quote": "나중에 물어보죠ㅎㅎ"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 솔린이 물었으나 답변이 미뤄진 마리안은 어떻게 되었는가 / 답: 토커티브가 마리안의 뇌에 직접, 물리적으로 코드를 심어 침식된 상태이며, 물리적인 뇌세척 말고는 치료 방법이 없고 그것을 하면 마리안의 머리가 말 그대로 백지가 된다(main_13_12 L31-L42) / 근거: blabla_infinityrail_003 L25-L34에서 솔린이 AZX가 크게 다친 뒤 마리안이 어떻게 됐는지 묻고 디젤이 나중에 묻자며 미루며(L40), main_13_12에서 마나가 마리안의 상태와 뇌세척 처치의 결과를 설명한다. 뇌세척을 실제로 받은 뒤의 상태는 이 공개 장면에 나오지 않는다."
+  },
+  {
+   "link_id": "C1__052__008",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "main_24_03",
+     "line_start": 110,
+     "line_end": 110,
+     "quote": "잉그리드: 어째서인지 먼저 올라간 일이 있었지."
+    },
+    {
+     "scene_id": "main_16_07",
+     "line_start": 97,
+     "line_end": 97,
+     "quote": "바이퍼: 물론이지. 속칭 아우터 림 정찰 부대."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__052__016",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "지상행 엘리베이터 잠금장치와 미실리스 메인 허브 파괴 등을 통해 실행된 이그조틱의 방주 테러 계획이며",
+     "line_refs": [
+      {
+       "scene_id": "main_24_03",
+       "line_start": 99,
+       "line_end": 101,
+       "quote": "잉그리드: 말 그대로 단순히 그 일만 한 것으로 판명됐다.\n잉그리드: 그 행동들이 방주 테러에 연관이 있을 것이라고는 생각하지 않았다.\n잉그리드: 불꽃놀이라는 단어가 잡혔는데, 이것 역시 단순 불꽃놀이로 여긴 모양이다."
+      }
+     ]
+    },
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_16_18",
+       "line_start": 12,
+       "line_end": 12,
+       "quote": "자칼: 방주의 첫··· 불꽃놀이."
+      },
+      {
+       "scene_id": "main_24_03",
+       "line_start": 101,
+       "line_end": 101,
+       "quote": "잉그리드: 불꽃놀이라는 단어가 잡혔는데, 이것 역시 단순 불꽃놀이로 여긴 모양이다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "가능성",
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "main_24_03",
+     "line_start": 96,
+     "line_end": 97,
+     "quote": "잉그리드: 지상으로 향하는 엘리베이터의 잠금장치를 부순 것. 청각 센서를 고의적으로 부순 후 익스터너와 싸운 것.\n잉그리드: 미실리스의 메인 허브를 부순 것. 모두 자칼이 자신의 의지대로 한 것이 사실이다."
+    },
+    {
+     "scene_id": "main_24_03",
+     "line_start": 103,
+     "line_end": 104,
+     "quote": "잉그리드: 그러기엔 지금까지 자칼은 크로우와 바이퍼의 명령에 무조건적으로 복종해 왔다는 것으로 판명됐다.\n잉그리드: 전후 사정을 따지지 않고, 그저 단순히 명령에만 따른 것이다."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 자칼이 기대하던 이그조틱의 '방주의 첫 불꽃놀이' 계획은 무엇인가 / 답: 자칼의 뇌 스캔에서 '불꽃놀이'라는 단어가 잡혔으나 자칼은 이를 단순한 불꽃놀이로 여겼고, 엘리베이터 잠금장치와 미실리스 메인 허브를 부순 일도 방주 테러와 연관 짓지 않은 채 크로우와 바이퍼의 명령에 따랐을 뿐이라고 잉그리드가 밝힌다(main_24_03 L96-L104) / 근거: main_16_18 L12-L13에서 자칼이 '방주의 첫··· 불꽃놀이'와 여기저기의 폭발을 기대한다. main_24_03 L101은 '이것 역시 단순 불꽃놀이로 여긴 모양'이라고만 해, 불꽃놀이가 방주 테러를 가리킨다는 것은 이 표현에서 추론한 것이고 계획의 내용을 직접 밝히지는 않는다."
+  },
+  {
+   "link_id": "C1__053__013",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "chapter_48_07",
+     "line_start": 176,
+     "line_end": 176,
+     "quote": "버닝엄: ···엔더슨. 생명 유지 장치가··· 지금··· 떨어졌···."
+    },
+    {
+     "scene_id": "chapter_48_07",
+     "line_start": 184,
+     "line_end": 184,
+     "quote": "과거, 버닝엄의 우상이자 영웅이었던"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__010__008",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__210__012",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "데일리아크기사스크랩_03",
+     "line_start": 4,
+     "line_end": 4,
+     "quote": "(데일리아크) 마르셀 버몬트 기자 = 중앙 정부에서 2차 지상 탈환전의 패전 책임을 물어 군 인사들을 대거 경질하겠다고 밝혔다."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__210__013",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "데일리아크기사스크랩_03",
+     "line_start": 8,
+     "line_end": 8,
+     "quote": "전시에 그가 세운 압도적인 성과를 인정하여, 중앙 정부는 오히려 차후 군대 개혁에 있어 그의 조언을 적극 수용할 예정이다."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "C1__025__003",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_23_02",
+       "line_start": 11,
+       "line_end": 11,
+       "quote": "머스탱: 심증은 확실하지Man, 결정적인 증거가 없군Yo."
+      },
+      {
+       "scene_id": "main_23_02",
+       "line_start": 13,
+       "line_end": 13,
+       "quote": "머스탱: Crow는 굴착용 Bomb을 구입 후 다시 Black Net에 등록했을 뿐이Go."
+      },
+      {
+       "scene_id": "main_18_17",
+       "line_start": 43,
+       "line_end": 47,
+       "quote": "크로우: [JohnD].\n크로우: 존 도(John Doe). 신원 미상의 시체.\n크로우: NIMPH가 없는 니케의 위험성을 알린.\n크로우: 최초의 발의자.\n크로우: 누구일 거 같아?"
+      }
+     ]
+    },
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "블랙넷에 등록해 유통시켰기 때문이다",
+     "line_refs": [
+      {
+       "scene_id": "main_23_02",
+       "line_start": 10,
+       "line_end": 11,
+       "quote": "잉그리드: 하지만 그것만으로는 확정할 수 없어.\n머스탱: 심증은 확실하지Man, 결정적인 증거가 없군Yo."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "가능성",
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "main_18_17",
+     "line_start": 43,
+     "line_end": 47,
+     "quote": "크로우: [JohnD].\n크로우: 존 도(John Doe). 신원 미상의 시체.\n크로우: NIMPH가 없는 니케의 위험성을 알린.\n크로우: 최초의 발의자.\n크로우: 누구일 거 같아?"
+    }
+   ],
+   "added_contradicting_evidence": [
+    {
+     "scene_id": "main_23_02",
+     "line_start": 10,
+     "line_end": 11,
+     "quote": "잉그리드: 하지만 그것만으로는 확정할 수 없어.\n머스탱: 심증은 확실하지Man, 결정적인 증거가 없군Yo."
+    }
+   ],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: E.H.가 지상으로 가져간 굴착용 폭탄에 어떻게 [JohnD](크로우)의 손길이 닿았는가 / 답: 머스탱이 크로우가 굴착용 폭탄을 구입한 뒤 다시 블랙넷에 등록했다고 말한다(main_23_02 L13). 다만 머스탱 스스로 결정적인 증거가 없다고 하고 잉그리드도 확정할 수 없다고 한다(main_23_02 L10-L11) / 근거: main_22_14 L15-L19에서 굴착용 폭탄 화면에 [JohnD]가 출력되며 폭발하고, [JohnD]는 main_18_17 L43-L47에서 크로우가 '[JohnD]. ··· 최초의 발의자. 누구일 거 같아?'라며 자신을 가리킨 이름이다. 공개 장면은 [JohnD]를 직접 말하지 않아 두 장면을 결합해야 하는 간접 연결이다."
+  },
+  {
+   "link_id": "C1__059__009",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "직접 완성해 밝힌다.",
+     "line_refs": [
+      {
+       "scene_id": "main_25_12",
+       "line_start": 94,
+       "line_end": 94,
+       "quote": "도로시: 자주 먹었었는데. 갓데···."
+      },
+      {
+       "scene_id": "main_26_11",
+       "line_start": 52,
+       "line_end": 52,
+       "quote": "도로시: 남아요 레드 후드. 당신만 있다면 우린 다시 갓데스로 돌아갈 수 있어요."
+      }
+     ]
+    },
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_25_12",
+       "line_start": 96,
+       "line_end": 97,
+       "quote": "네온: ···갓데?\n아니스: 갓데시움을 먹었다고? 에덴은 그런 것도 먹어?"
+      },
+      {
+       "scene_id": "main_26_11",
+       "line_start": 62,
+       "line_end": 62,
+       "quote": "도로시: 저는 다시 갓데스로 돌아갈 수 있어요."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "가능성",
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "main_25_12",
+     "line_start": 61,
+     "line_end": 62,
+     "quote": "아니스: 어? 어어?? 이, 이거 퓨어 초코바야!!\n아니스: 이거 순수 100% 지상 음식으로 만든 거야!"
+    },
+    {
+     "scene_id": "main_25_12",
+     "line_start": 93,
+     "line_end": 93,
+     "quote": "도로시: ···그리운 맛이네요."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 도로시가 순수 지상 재료로 만든 퓨어 초코바를 먹고 그리워하며 말하려다 멈춘 '갓데···'는 무엇인가 / 답: 도로시가 예전에 속했고 다시 돌아가고 싶어 하는 갓데스로 보인다(main_26_11 L52, L62) / 근거: main_25_12 L93-L94에서 도로시가 '그리운 맛이네요. 자주 먹었었는데. 갓데···.'라고 말하다 멈추고 아니스는 갓데시움으로 알아듣는다(L97). main_26_11에서 도로시가 레드 후드에게 '다시 갓데스로 돌아갈 수 있어요'라고 말한다. 뒤 장면은 초코바나 앞의 끊긴 말을 받지 않아, 끊긴 말이 갓데스라는 것은 같은 낱말과 '다시 돌아간다'는 말에서 추론한 간접 연결이다."
+  }
+ ]
+}
