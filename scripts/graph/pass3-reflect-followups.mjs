@@ -15,16 +15,23 @@ const speakerOf = (line) => {
   return m ? m[1].trim() : null;
 };
 
-/** 장면 줄마다 선택지 블록([CHOICE_START]~[CHOICE_END]) 안인지 */
+/**
+ * 장면 줄마다 갈래 안인지: 선택지가 둘 이상인 블록([CHOICE_START]~[CHOICE_END]) 안이면 true.
+ * 선택지가 하나뿐인 블록은 고를 게 없어 모든 플레이어가 보므로 갈래가 아니다(12-10).
+ * 바깥 블록이 갈래면 그 안의 한 선택지 블록 줄도 갈래 안이다.
+ */
 export const choiceMaskOf = (lines) => {
   const mask = new Array(lines.length).fill(false);
-  let depth = 0;
+  const stack = [];
+  const blocks = [];
   for (let i = 1; i < lines.length; i++) {
     const s = String(lines[i] ?? '').trim();
-    if (s.startsWith('[CHOICE_START]')) { depth += 1; mask[i] = true; continue; }
-    if (s.startsWith('[CHOICE_END]')) { mask[i] = true; depth = Math.max(0, depth - 1); continue; }
-    mask[i] = depth > 0;
+    if (s.startsWith('[CHOICE_START]')) { stack.push({ start: i, options: 0 }); continue; }
+    if (s.startsWith('[OPTION TEXT') && stack.length) { stack[stack.length - 1].options += 1; continue; }
+    if (s.startsWith('[CHOICE_END]') && stack.length) { const b = stack.pop(); blocks.push({ ...b, end: i }); }
   }
+  for (const b of stack) blocks.push({ ...b, end: lines.length - 1 });
+  for (const b of blocks) if (b.options >= 2) for (let i = b.start; i <= b.end; i++) mask[i] = true;
   return mask;
 };
 
@@ -110,7 +117,8 @@ export const scanDecisions = ({ states, origOf, store, exclude }) => {
     }
     // 결정 47: C 공개 줄이 선택지 블록 안에만
     if (st.kind === 'C' && r.confidence !== '가능성' && r.confidence !== '판단 보류') {
-      const revealScenes = new Set((r.target ?? []).map((x) => (x.ref === 'lines' ? x.scene_id : x.ref === 'item' ? x.item_id.split('__')[0] : null)).filter(Boolean));
+      const revealSide = r.roles?.reveal === 'subject' ? r.subject : r.target;
+      const revealScenes = new Set((revealSide ?? []).map((x) => (x.ref === 'lines' ? x.scene_id : x.ref === 'item' ? x.item_id.split('__')[0] : null)).filter(Boolean));
       const rev = (r.supporting_evidence ?? []).filter((e) => revealScenes.has(e.scene_id));
       if (rev.length) {
         const inside = rev.every((e) => { const m = maskOf(e.scene_id); for (let i = e.line_start; i <= e.line_end; i++) if (!m[i]) return false; return true; });

@@ -270,8 +270,14 @@ test('반영: 덮어쓰기 — B subject 항목 옮기기와 대안 빼기', () 
 });
 
 test('반영 뒤처리: 선택지 블록 표시와 같은 기록을 건드리는 항목 묶기', () => {
-  const lines = ['', 'a', '[CHOICE_START]', '  [OPTION TEXT="x"]', '  b', '  [OPTION_END]', '[CHOICE_END]', 'c'];
-  assert.deepEqual(choiceMaskOf(lines).slice(1), [false, true, true, true, true, true, false]);
+  // 선택지가 하나뿐인 블록은 갈래가 아니다(12-10)
+  const one = ['', 'a', '[CHOICE_START]', '  [OPTION TEXT="x"]', '  b', '  [OPTION_END]', '[CHOICE_END]', 'c'];
+  assert.deepEqual(choiceMaskOf(one).slice(1), [false, false, false, false, false, false, false]);
+  const two = ['', 'a', '[CHOICE_START]', '  [OPTION TEXT="x"]', '  b', '  [OPTION_END]', '  [OPTION TEXT="y"]', '  [OPTION_END]', '[CHOICE_END]', 'c'];
+  assert.deepEqual(choiceMaskOf(two).slice(1), [false, true, true, true, true, true, true, true, false]);
+  // 바깥이 갈래면 안쪽 한 선택지 블록도 갈래 안, 바깥이 한 선택지면 안쪽 두 선택지 블록만 갈래
+  const nest = ['', '[CHOICE_START]', '[OPTION TEXT="p"]', '  [CHOICE_START]', '  [OPTION TEXT="q"]', '  [OPTION_END]', '  [OPTION TEXT="r"]', '  [OPTION_END]', '  [CHOICE_END]', '[OPTION_END]', '[CHOICE_END]'];
+  assert.deepEqual(choiceMaskOf(nest).slice(1), [false, false, true, true, true, true, true, true, false, false]);
   const t = mergeTasks([
     { id: 'a', kind: 'k', link_ids: ['X', 'Y'], note: '', source: '' },
     { id: 'b', kind: 'k', link_ids: ['Y', 'Z'], note: '', source: '' },
