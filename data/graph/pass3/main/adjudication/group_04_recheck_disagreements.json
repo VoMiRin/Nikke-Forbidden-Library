@@ -1,0 +1,90 @@
+{
+  "schema_version": "pass3-adjudication-0.1.0",
+  "layer": "recheck",
+  "run": "main",
+  "group": 4,
+  "generated_at": "2026-12-09T08:59:24.248Z",
+  "audited": 7,
+  "strata": {
+    "recheck": {
+      "audited": 7,
+      "disagree": 1
+    }
+  },
+  "confidence": {
+    "same": 6,
+    "one": 0,
+    "two": 0
+  },
+  "evidence_tier_differs": 0,
+  "disagreements": [
+    {
+      "audit_id": "AX4_0001",
+      "link_id": "DR1__021__044",
+      "kind": "D",
+      "bundle_id": "P3_D__318",
+      "stratum": "recheck",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "recheck"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "pretty_star_07",
+                "line_start": 96,
+                "line_end": 97,
+                "quote": "프리시아: 좋은 아··· 으 눈물 날 것 같아. 좋은 아빠가 되려고 엄청 노력해줬어.\n프리시아: 나도 좋은 딸이 되려고 많이 노력했고."
+              },
+              {
+                "scene_id": "pretty_star_11",
+                "line_start": 140,
+                "line_end": 140,
+                "quote": "프리시아: 아빠가 한 일이잖아요. 이유가 있었을 거라 믿어."
+              },
+              {
+                "scene_id": "pretty_star_13",
+                "line_start": 129,
+                "line_end": 131,
+                "quote": "프리시아: ··· ···아빠.\n프리시아: 사랑해요.\n프리시아: 내 아빠가 되어줘서 고마워요."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "prior": {
+        "verdict": "CONFIRMED",
+        "by": "gpt"
+      },
+      "recheck": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      },
+      "carbon": null,
+      "adjudication": null
+    }
+  ]
+}
