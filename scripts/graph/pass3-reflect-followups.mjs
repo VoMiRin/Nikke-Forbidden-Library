@@ -218,3 +218,30 @@ export const collectRound1 = ({ res, manual }) => {
   for (const t of tasks) t.base_sha = Object.fromEntries(t.link_ids.map((id) => [id, states.get(id).p3f1_sha]));
   return { items, tasks, line_only: lineOnly };
 };
+
+/**
+ * P3F 2회차 대상(설계 4절 ⑧): 기계 정리 2회차 대기열(나눈 새 기록 포함) + 손 과제(사용자 결정·1회차 안건의 2회차 후보)
+ * + 결정 훑기 중 1회차에 보내지 않은 기록에 새로 걸린 것. base_sha = p3f2_sha
+ */
+export const collectRound2 = ({ res, manual, round1 }) => {
+  const { states, origOf, overrides, queue2, ctx } = res;
+  const sentBefore = new Set((round1?.tasks ?? []).flatMap((t) => t.link_ids));
+  const items = [];
+  let qn = 0;
+  for (const q of queue2 ?? []) items.push({ id: `Q${String(++qn).padStart(3, '0')}`, kind: `queue_${q.kind}`, link_ids: q.link_ids, note: q.note, source: '기계 정리 2회차 대기열' });
+  for (const m of manual?.items ?? []) {
+    const missing = m.link_ids.filter((id) => !states.has(id));
+    if (missing.length) throw new Error(`2회차 손 과제 ${m.id}: 없는 기록 ${missing.join(', ')}`);
+    items.push({ id: m.id, kind: `note_${m.kind}`, link_ids: m.link_ids, note: m.note, source: m.source });
+  }
+  const exclude = new Set([...overrides.map((e) => e.link_id), ...sentBefore]);
+  let sn = 0;
+  for (const x of [...scanDecisions({ states, origOf, store: ctx.store, exclude }), ...scanFlashback({ states, exclude })]) {
+    items.push({ id: `S${String(++sn).padStart(3, '0')}`, ...x });
+  }
+  const withIds = items.filter((x) => x.link_ids.length);
+  const lineOnly = items.filter((x) => !x.link_ids.length);
+  const tasks = mergeTasks(withIds);
+  for (const t of tasks) t.base_sha = Object.fromEntries(t.link_ids.map((id) => [id, states.get(id).p3f2_sha]));
+  return { items, tasks, line_only: lineOnly };
+};

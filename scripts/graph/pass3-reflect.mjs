@@ -6,6 +6,7 @@
 //
 //   node scripts/graph/pass3-reflect.mjs build [--run=main]      → reflect/state.json, reflect/queue.json, reflect/reflect_report.md
 //   node scripts/graph/pass3-reflect.mjs followups [--run=main]  → reflect/followups.json(P3F 1회차 대상)
+//   node scripts/graph/pass3-reflect.mjs followups --round=2      → reflect/followups_r2.json(P3F 2회차 대상: 대기열 2 + 손 과제 followups_manual_r2.json)
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,6 +36,8 @@ export const rpaths = (run) => {
     overrides: path.join(root, 'overrides.json'),
     manual: path.join(root, 'followups_manual.json'),
     followups: path.join(root, 'followups.json'),
+    manual2: path.join(root, 'followups_manual_r2.json'),
+    followups2: path.join(root, 'followups_r2.json'),
   };
 };
 
@@ -887,6 +890,22 @@ const main = async () => {
     console.log(`[build] → ${relPath(R.state)}, ${relPath(R.queue)}, ${relPath(R.report)} (${((Date.now() - t0) / 1000).toFixed(1)}초)`);
     return;
   }
+  if (cmd === 'followups' && Number(argValue(args, 'round') ?? 1) === 2) {
+    const { collectRound2 } = await import('./pass3-reflect-followups.mjs');
+    const R = rpaths(run);
+    const res = pipeline(run, { until: 'p3f2' });
+    const out = collectRound2({ res, manual: readJsonIfExists(R.manual2), round1: readJsonIfExists(R.followups) });
+    const byKind = out.items.reduce((m, x) => ((m[x.kind] = (m[x.kind] ?? 0) + 1), m), {});
+    await writeJsonAtomic(R.followups2, {
+      schema_version: 'pass3-reflect-followups-0.1.0', run, round: 2, generated_at: new Date().toISOString(),
+      note: 'P3F 1회차 입힘·덮어쓰기 2단계·기계 정리 2회차 뒤(⑦) 상태 기준. base_sha는 그 상태(p3f2_sha). 같은 기록을 건드리는 항목은 한 과제로 묶음',
+      counts: { items: out.items.length, tasks: out.tasks.length, records: new Set(out.tasks.flatMap((t) => t.link_ids)).size, by_kind: byKind },
+      tasks: out.tasks, line_only: out.line_only,
+    });
+    console.log(`[followups] 2회차 항목 ${out.items.length}, 과제 ${out.tasks.length}, 기록 ${new Set(out.tasks.flatMap((t) => t.link_ids)).size} ${JSON.stringify(byKind)}`);
+    console.log(`[followups] → ${relPath(R.followups2)}`);
+    return;
+  }
   if (cmd === 'followups') {
     const { collectRound1 } = await import('./pass3-reflect-followups.mjs');
     const R = rpaths(run);
@@ -906,12 +925,12 @@ const main = async () => {
   }
   if (cmd === 'followup-input') {
     const round = Number(argValue(args, 'round') ?? 1);
-    if (round !== 1) throw new Error('2회차 묶음은 아직 없다(1회차 반영 뒤 만든다)');
+    if (round !== 1 && round !== 2) throw new Error(`${round}회차는 없다`);
     const { buildFollowupInput } = await import('./pass3-reflect-p3f.mjs');
     const R = rpaths(run);
-    const fu = readJsonIfExists(R.followups);
-    if (!fu) throw new Error('followups.json이 없다(followups 명령 먼저)');
-    const res = pipeline(run, { until: 'p3f1' });
+    const fu = readJsonIfExists(round === 1 ? R.followups : R.followups2);
+    if (!fu) throw new Error(`${round === 1 ? 'followups.json' : 'followups_r2.json'}이 없다(followups --round=${round} 먼저)`);
+    const res = pipeline(run, { until: round === 1 ? 'p3f1' : 'p3f2' });
     const plan = await buildFollowupInput({ root: R.root, run, round, res, tasks: fu.tasks, names: namesOf(run) });
     const n = plan.bundles.reduce((m, b) => m + b.items, 0);
     const big = Math.max(...plan.bundles.map((b) => b.input_chars + b.excerpt_chars));

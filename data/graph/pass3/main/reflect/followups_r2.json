@@ -1,0 +1,2655 @@
+{
+  "schema_version": "pass3-reflect-followups-0.1.0",
+  "run": "main",
+  "round": 2,
+  "generated_at": "2026-12-09T23:39:13.873Z",
+  "note": "P3F 1회차 입힘·덮어쓰기 2단계·기계 정리 2회차 뒤(⑦) 상태 기준. base_sha는 그 상태(p3f2_sha). 같은 기록을 건드리는 항목은 한 과제로 묶음",
+  "counts": {
+    "items": 123,
+    "tasks": 115,
+    "records": 198,
+    "by_kind": {
+      "queue_revive_chain": 2,
+      "queue_revive_evidence": 2,
+      "queue_rationale_stale": 2,
+      "queue_split_pending": 42,
+      "note_user_decision": 19,
+      "note_chain": 12,
+      "note_same_state": 19,
+      "note_direction": 3,
+      "note_anchor": 10,
+      "note_confidence": 1,
+      "note_claimant": 2,
+      "note_scope": 2,
+      "note_revive": 1,
+      "flashback_scan": 6
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "T0001",
+      "link_ids": [
+        "D1__012__009",
+        "D1__012__007",
+        "D1__012__012"
+      ],
+      "items": [
+        {
+          "id": "Q001",
+          "kind": "queue_revive_chain",
+          "note": "되살린 기록의 종류·맥락·지위가 바뀌어 원래 사슬을 그대로 되돌릴 수 없다",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__012__009",
+            "D1__012__007"
+          ]
+        },
+        {
+          "id": "Q002",
+          "kind": "queue_revive_evidence",
+          "note": "x 근거와 겹치는 줄 2개를 y rationale이 인용하거나 x 근거 범위를 넘는다",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__012__012",
+            "D1__012__007"
+          ]
+        },
+        {
+          "id": "Q003",
+          "kind": "queue_revive_chain",
+          "note": "되살린 기록의 종류·맥락·지위가 바뀌어 원래 사슬을 그대로 되돌릴 수 없다",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__012__012",
+            "D1__012__007"
+          ]
+        },
+        {
+          "id": "M029",
+          "kind": "note_same_state",
+          "note": "되살린 007(footstep_walk_run_19 L20-36)과 012 근거 L31-36 겹침 / 009 initial이 L44-46·L65-73을 함께 품음 → 007 뒤 changes_from, 또는 L44-46을 007로",
+          "source": "P3F1 안건 [002]",
+          "link_ids": [
+            "D1__012__012",
+            "D1__012__007",
+            "D1__012__009"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__012__009": "62b052d0db1ba0410a63866ea35a1ed254376730f1a2252a658e017c10899b98",
+        "D1__012__007": "be2963dac0bc52195a4d298b0d11d66478a9d84dfce6c5048fe91b50579643b4",
+        "D1__012__012": "c435ec2e6552e7c12758b0546b0289d4833d4aaa1b7e67f91644a47651011aac"
+      }
+    },
+    {
+      "task_id": "T0002",
+      "link_ids": [
+        "D1__125__018",
+        "D1__125__017"
+      ],
+      "items": [
+        {
+          "id": "Q004",
+          "kind": "queue_revive_evidence",
+          "note": "x 근거와 겹치는 줄 1개를 y rationale이 인용하거나 x 근거 범위를 넘는다",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__125__018",
+            "D1__125__017"
+          ]
+        },
+        {
+          "id": "M069",
+          "kind": "note_chain",
+          "note": "되살린 앞 기록을 prev로 되돌리는 코드가 없어 PREV_LINK_RETRACTED로 적었음 → CHAIN_MISLINKED로 prev 확인",
+          "source": "P3F1 안건 [001]",
+          "link_ids": [
+            "D1__125__018"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__125__018": "d0c25cb5a57d9a080a63e33d0fdcd85b422d9bb768c5578de8620abdeff529e5",
+        "D1__125__017": "71f965584373ab4bb92b9053b80194df766fdfbb6522edde5837c185e95d7723"
+      }
+    },
+    {
+      "task_id": "T0003",
+      "link_ids": [
+        "D1__072__013"
+      ],
+      "items": [
+        {
+          "id": "Q005",
+          "kind": "queue_rationale_stale",
+          "note": "철회 기록 언급 D1__072__047",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__072__013"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__072__013": "b588da412d5894a10484c3ed8a7da389fa900baa0f7ad1d81fa7938d08654f08"
+      }
+    },
+    {
+      "task_id": "T0004",
+      "link_ids": [
+        "D1__072__014"
+      ],
+      "items": [
+        {
+          "id": "Q006",
+          "kind": "queue_rationale_stale",
+          "note": "기계 정리로 사슬이 바뀜",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__072__014"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__072__014": "b22a53f64a081f4de9eaf4b12ffd91508f476de8fb9cb8949b6d546d2a6e977c"
+      }
+    },
+    {
+      "task_id": "T0005",
+      "link_ids": [
+        "D1__080__009__s1"
+      ],
+      "items": [
+        {
+          "id": "Q007",
+          "kind": "queue_split_pending",
+          "note": "D1__080__009에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__080__009__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__080__009__s1": "28f5f962f666b84a17e9e9106298a02a4558ed5ca7b997fd7ef5e4cc5c37e861"
+      }
+    },
+    {
+      "task_id": "T0006",
+      "link_ids": [
+        "D1__087__012__s1"
+      ],
+      "items": [
+        {
+          "id": "Q008",
+          "kind": "queue_split_pending",
+          "note": "D1__087__012에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__087__012__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__087__012__s1": "f9d0c62e6adc069b6f1bd4ae5f045243c7c5a8c44be85d3254d301ca7dfdaa23"
+      }
+    },
+    {
+      "task_id": "T0007",
+      "link_ids": [
+        "D1__087__012__s2"
+      ],
+      "items": [
+        {
+          "id": "Q009",
+          "kind": "queue_split_pending",
+          "note": "D1__087__012에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__087__012__s2"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__087__012__s2": "81aaad63ec7cc315fced45fa0a4d30fcb47561ae4defd23c2f21f0d7346f0b05"
+      }
+    },
+    {
+      "task_id": "T0008",
+      "link_ids": [
+        "D1__087__014__s1"
+      ],
+      "items": [
+        {
+          "id": "Q010",
+          "kind": "queue_split_pending",
+          "note": "D1__087__014에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__087__014__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__087__014__s1": "8ec7482945cb5f5a2712d90b3d88e5c1ffc4761ef2ee2639cdf41146b6a97c89"
+      }
+    },
+    {
+      "task_id": "T0009",
+      "link_ids": [
+        "D1__087__014__s2"
+      ],
+      "items": [
+        {
+          "id": "Q011",
+          "kind": "queue_split_pending",
+          "note": "D1__087__014에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__087__014__s2"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__087__014__s2": "c7ac675e8d7974f5296e0810c159d627eae855019d996823f63cf2f739f3ee95"
+      }
+    },
+    {
+      "task_id": "T0010",
+      "link_ids": [
+        "D1__087__014__s3"
+      ],
+      "items": [
+        {
+          "id": "Q012",
+          "kind": "queue_split_pending",
+          "note": "D1__087__014에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__087__014__s3"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__087__014__s3": "f2e1c8600a29084cfe929701b4712df316b9a33e543a798fb8e7a70c673025e3"
+      }
+    },
+    {
+      "task_id": "T0011",
+      "link_ids": [
+        "D1__087__014__s4"
+      ],
+      "items": [
+        {
+          "id": "Q013",
+          "kind": "queue_split_pending",
+          "note": "D1__087__014에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__087__014__s4"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__087__014__s4": "e38ecb06b4b815d2cfa5638f748ef0f3420506c8215548cc1b9f0d93825962c2"
+      }
+    },
+    {
+      "task_id": "T0012",
+      "link_ids": [
+        "D1__087__014__s5"
+      ],
+      "items": [
+        {
+          "id": "Q014",
+          "kind": "queue_split_pending",
+          "note": "D1__087__014에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__087__014__s5"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__087__014__s5": "f91aea50ea075183c13727041a4615151f2e1f995a1c066b36d80f1268f4c26c"
+      }
+    },
+    {
+      "task_id": "T0013",
+      "link_ids": [
+        "D1__087__014__s6"
+      ],
+      "items": [
+        {
+          "id": "Q015",
+          "kind": "queue_split_pending",
+          "note": "D1__087__014에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__087__014__s6"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__087__014__s6": "c6db8506e95c939099354c6893e8172df4c4896ce150ccbc33c9cc992da78b7c"
+      }
+    },
+    {
+      "task_id": "T0014",
+      "link_ids": [
+        "D1__087__035__s1"
+      ],
+      "items": [
+        {
+          "id": "Q016",
+          "kind": "queue_split_pending",
+          "note": "D1__087__035에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__087__035__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__087__035__s1": "267555a4434efd7e7c64b6c0216c37b976396479eee0e0aef6fb59dc5e0a3f5e"
+      }
+    },
+    {
+      "task_id": "T0015",
+      "link_ids": [
+        "D1__087__035__s2"
+      ],
+      "items": [
+        {
+          "id": "Q017",
+          "kind": "queue_split_pending",
+          "note": "D1__087__035에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__087__035__s2"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__087__035__s2": "2fb6ec01586a4e9f285873932968ee3bc5059b86ddc196e9f92172ad8ab88560"
+      }
+    },
+    {
+      "task_id": "T0016",
+      "link_ids": [
+        "D1__091__054__s1"
+      ],
+      "items": [
+        {
+          "id": "Q018",
+          "kind": "queue_split_pending",
+          "note": "D1__091__054에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__091__054__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__091__054__s1": "12410be11a4f77f8bb120b127e22adb0a5a5c52ae37e62af935560d2ecd96863"
+      }
+    },
+    {
+      "task_id": "T0017",
+      "link_ids": [
+        "D1__111__042__s1"
+      ],
+      "items": [
+        {
+          "id": "Q019",
+          "kind": "queue_split_pending",
+          "note": "D1__111__042에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__111__042__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__111__042__s1": "0bf34cfa16410115df4bd47be271701dc180c487a883f64e3d50bc4dfcf417f3"
+      }
+    },
+    {
+      "task_id": "T0018",
+      "link_ids": [
+        "D1__111__072__s1"
+      ],
+      "items": [
+        {
+          "id": "Q020",
+          "kind": "queue_split_pending",
+          "note": "D1__111__072에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__111__072__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__111__072__s1": "9df9df0d658bbbc94db96458409fe220a91d7e7c61db3ae5dc7aedf99cd5a1f4"
+      }
+    },
+    {
+      "task_id": "T0019",
+      "link_ids": [
+        "D1__111__072__s2"
+      ],
+      "items": [
+        {
+          "id": "Q021",
+          "kind": "queue_split_pending",
+          "note": "D1__111__072에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__111__072__s2"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__111__072__s2": "92af854700bec97702080db71174acce859c132f52fc2297a85ea1b13cd875e1"
+      }
+    },
+    {
+      "task_id": "T0020",
+      "link_ids": [
+        "D1__111__072__s3"
+      ],
+      "items": [
+        {
+          "id": "Q022",
+          "kind": "queue_split_pending",
+          "note": "D1__111__072에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__111__072__s3"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__111__072__s3": "09d59dce1a55cda6531847af00b3b218eaf22b9b5cbcaaa2a79d527e4e936a51"
+      }
+    },
+    {
+      "task_id": "T0021",
+      "link_ids": [
+        "D1__111__072__s4"
+      ],
+      "items": [
+        {
+          "id": "Q023",
+          "kind": "queue_split_pending",
+          "note": "D1__111__072에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__111__072__s4"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__111__072__s4": "c43cb13338da88ce57e72c64eb6b60a7772d68c7a90fd28a845c63195217e1e8"
+      }
+    },
+    {
+      "task_id": "T0022",
+      "link_ids": [
+        "D1__112__004__s1"
+      ],
+      "items": [
+        {
+          "id": "Q024",
+          "kind": "queue_split_pending",
+          "note": "D1__112__004에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__112__004__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__112__004__s1": "98f5aabfc4a4029c0d2a0bcd74dd0f44387ef5dd63e12c52da6c8a813b164137"
+      }
+    },
+    {
+      "task_id": "T0023",
+      "link_ids": [
+        "D1__122__015__s1"
+      ],
+      "items": [
+        {
+          "id": "Q025",
+          "kind": "queue_split_pending",
+          "note": "D1__122__015에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__122__015__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__122__015__s1": "1e62ada072c7bc5b4c650ec0725662e8584df2224937e6e380b0eed3d8e3fb04"
+      }
+    },
+    {
+      "task_id": "T0024",
+      "link_ids": [
+        "D1__124__042__s1"
+      ],
+      "items": [
+        {
+          "id": "Q026",
+          "kind": "queue_split_pending",
+          "note": "D1__124__042에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__124__042__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__124__042__s1": "e5ee28582841fb0ad0c206c72026e05c072d52dac7d4825f835acc132a265428"
+      }
+    },
+    {
+      "task_id": "T0025",
+      "link_ids": [
+        "D1__128__044__s1"
+      ],
+      "items": [
+        {
+          "id": "Q027",
+          "kind": "queue_split_pending",
+          "note": "D1__128__044에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__128__044__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__128__044__s1": "f0848643cc6333c7c7ad73c96e9ff0fd5c8755366c2a9c1eb5d5dcaecaeb46e4"
+      }
+    },
+    {
+      "task_id": "T0026",
+      "link_ids": [
+        "D1__128__044__s2"
+      ],
+      "items": [
+        {
+          "id": "Q028",
+          "kind": "queue_split_pending",
+          "note": "D1__128__044에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__128__044__s2"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__128__044__s2": "5cab7d8b09b7a0bee6434dd7db5879977a3cf528de150f1fd4e764ce13aa3f34"
+      }
+    },
+    {
+      "task_id": "T0027",
+      "link_ids": [
+        "D1__154__034__s1"
+      ],
+      "items": [
+        {
+          "id": "Q029",
+          "kind": "queue_split_pending",
+          "note": "D1__154__034에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__154__034__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__154__034__s1": "609b52c6e9cbc3429798c61db65ae104119880a794e3e4d65cfa662dd9775c39"
+      }
+    },
+    {
+      "task_id": "T0028",
+      "link_ids": [
+        "D1__154__053__s1"
+      ],
+      "items": [
+        {
+          "id": "Q030",
+          "kind": "queue_split_pending",
+          "note": "D1__154__053에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__154__053__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__154__053__s1": "b61755331f613ebf7bb84f4bde338158cfdcf18cfaf606b3e19e3e55f2e9d68d"
+      }
+    },
+    {
+      "task_id": "T0029",
+      "link_ids": [
+        "D1__154__053__s2"
+      ],
+      "items": [
+        {
+          "id": "Q031",
+          "kind": "queue_split_pending",
+          "note": "D1__154__053에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__154__053__s2"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__154__053__s2": "3fc76c17188afd717b095ef00c10951e32dde4dd37363e2b05b114ac631d8c40"
+      }
+    },
+    {
+      "task_id": "T0030",
+      "link_ids": [
+        "D1__158__012__s1"
+      ],
+      "items": [
+        {
+          "id": "Q032",
+          "kind": "queue_split_pending",
+          "note": "D1__158__012에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__158__012__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__158__012__s1": "9a622e4e8a5cf0d73ca08f87b61e5372ec5f7f8965c0616ed3265fbc00cdfc43"
+      }
+    },
+    {
+      "task_id": "T0031",
+      "link_ids": [
+        "D1__161__001__s1"
+      ],
+      "items": [
+        {
+          "id": "Q033",
+          "kind": "queue_split_pending",
+          "note": "D1__161__001에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__161__001__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__161__001__s1": "fca7d915df60ae99f8e1612f963061321317a9e218738d3ee6a1964cfa7ea24d"
+      }
+    },
+    {
+      "task_id": "T0032",
+      "link_ids": [
+        "D1__161__065__s1"
+      ],
+      "items": [
+        {
+          "id": "Q034",
+          "kind": "queue_split_pending",
+          "note": "D1__161__065에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__161__065__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__161__065__s1": "2ac87cb4cd9f18dc68ec0a7bc5ddfee98d32680b0be9828674bfe38d9ad1e82f"
+      }
+    },
+    {
+      "task_id": "T0033",
+      "link_ids": [
+        "D1__161__065__s2"
+      ],
+      "items": [
+        {
+          "id": "Q035",
+          "kind": "queue_split_pending",
+          "note": "D1__161__065에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__161__065__s2"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__161__065__s2": "02fc4e66813aa053f76503a988468a5d7b0f28bacaa08cc7509c138dde42083c"
+      }
+    },
+    {
+      "task_id": "T0034",
+      "link_ids": [
+        "D1__164__031__s1"
+      ],
+      "items": [
+        {
+          "id": "Q036",
+          "kind": "queue_split_pending",
+          "note": "D1__164__031에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__164__031__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__164__031__s1": "7bbb93fb6836d2a233cc480f182a7f3cb9cb9daa08a6320698f560a479341a8c"
+      }
+    },
+    {
+      "task_id": "T0035",
+      "link_ids": [
+        "DI2__003__039__s1"
+      ],
+      "items": [
+        {
+          "id": "Q037",
+          "kind": "queue_split_pending",
+          "note": "DI2__003__039에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "DI2__003__039__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DI2__003__039__s1": "f41439891894695349f812bfebb25d75b5f941b0f1593cb54347b9328e70e87c"
+      }
+    },
+    {
+      "task_id": "T0036",
+      "link_ids": [
+        "DI2__003__039__s2"
+      ],
+      "items": [
+        {
+          "id": "Q038",
+          "kind": "queue_split_pending",
+          "note": "DI2__003__039에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "DI2__003__039__s2"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DI2__003__039__s2": "f83b7116614e540d206fedb173ef19099ead8a701c8b737a58fb6b7eec69a25d"
+      }
+    },
+    {
+      "task_id": "T0037",
+      "link_ids": [
+        "DI2__003__039__s3"
+      ],
+      "items": [
+        {
+          "id": "Q039",
+          "kind": "queue_split_pending",
+          "note": "DI2__003__039에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "DI2__003__039__s3"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DI2__003__039__s3": "7f62411554da1a4782520cfae3866efb6b5088e532f87987de0c223ef5e6fd4c"
+      }
+    },
+    {
+      "task_id": "T0038",
+      "link_ids": [
+        "DI2__008__035__s1"
+      ],
+      "items": [
+        {
+          "id": "Q040",
+          "kind": "queue_split_pending",
+          "note": "DI2__008__035에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "DI2__008__035__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DI2__008__035__s1": "b34c57a65e6bb49fd4a131ffe1e9f7547144fbd790cb2b1b903c2aacf44ebe79"
+      }
+    },
+    {
+      "task_id": "T0039",
+      "link_ids": [
+        "DI2__008__035__s2"
+      ],
+      "items": [
+        {
+          "id": "Q041",
+          "kind": "queue_split_pending",
+          "note": "DI2__008__035에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "DI2__008__035__s2"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DI2__008__035__s2": "a8b97b7bf0dcd0d6a6305f21177d6ec5fe65f55e61af640c0d9f627fab4a134a"
+      }
+    },
+    {
+      "task_id": "T0040",
+      "link_ids": [
+        "DI2__008__035__s3"
+      ],
+      "items": [
+        {
+          "id": "Q042",
+          "kind": "queue_split_pending",
+          "note": "DI2__008__035에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "DI2__008__035__s3"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DI2__008__035__s3": "cab2fe5a3d2f85ab207fa4906a71343542939ddfc641b88c5ae389fe019fd2ba"
+      }
+    },
+    {
+      "task_id": "T0041",
+      "link_ids": [
+        "DI2__008__035__s4"
+      ],
+      "items": [
+        {
+          "id": "Q043",
+          "kind": "queue_split_pending",
+          "note": "DI2__008__035에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "DI2__008__035__s4"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DI2__008__035__s4": "05ce8e90272bdf4be8d3a151b149285da6fcfa54343a894ed95adbd646b513af"
+      }
+    },
+    {
+      "task_id": "T0042",
+      "link_ids": [
+        "DI2__008__035__s5"
+      ],
+      "items": [
+        {
+          "id": "Q044",
+          "kind": "queue_split_pending",
+          "note": "DI2__008__035에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "DI2__008__035__s5"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DI2__008__035__s5": "5fa47161b0177d4f81927cc3ed97c2eae8475c9923273aea74d41062ef5ef834"
+      }
+    },
+    {
+      "task_id": "T0043",
+      "link_ids": [
+        "D1__084__018__s1"
+      ],
+      "items": [
+        {
+          "id": "Q045",
+          "kind": "queue_split_pending",
+          "note": "D1__084__018에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__084__018__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__084__018__s1": "136912ef5e6d5bdf5e98fc72a5ed061caa9f0bb06638a02e24415074e6adf4bd"
+      }
+    },
+    {
+      "task_id": "T0044",
+      "link_ids": [
+        "DR1__007__026__s1"
+      ],
+      "items": [
+        {
+          "id": "Q046",
+          "kind": "queue_split_pending",
+          "note": "DR1__007__026에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "DR1__007__026__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DR1__007__026__s1": "086d351ba67a84f5d3351726bdfe3c1509a8b5ac9e54ca614559ecebfd87bef7"
+      }
+    },
+    {
+      "task_id": "T0045",
+      "link_ids": [
+        "DR1__007__026__s2"
+      ],
+      "items": [
+        {
+          "id": "Q047",
+          "kind": "queue_split_pending",
+          "note": "DR1__007__026에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "DR1__007__026__s2"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DR1__007__026__s2": "5497d1073d5e6d77731ac3c19d519160099e169cd21a9d1f217a6d07b9af9427"
+      }
+    },
+    {
+      "task_id": "T0046",
+      "link_ids": [
+        "D1__121__030__s1"
+      ],
+      "items": [
+        {
+          "id": "Q048",
+          "kind": "queue_split_pending",
+          "note": "D1__121__030에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)",
+          "source": "기계 정리 2회차 대기열",
+          "link_ids": [
+            "D1__121__030__s1"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__121__030__s1": "f42e4ec248fc2580df334819b3d6f2de51bd5241b39fb52e78fec9eaac33773d"
+      }
+    },
+    {
+      "task_id": "T0047",
+      "link_ids": [
+        "D1__131__034"
+      ],
+      "items": [
+        {
+          "id": "M001",
+          "kind": "note_user_decision",
+          "note": "여러 날 이어 일한 임시 근무(휴가 내고 분점 근무) = affiliation으로 고친다. 같은 줄의 마스트 D1__184__033은 1회차에서 affiliation",
+          "source": "12-10 사용자 결정 안건 1(결정 28 보강)",
+          "link_ids": [
+            "D1__131__034"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__131__034": "4f0c531e463b145b0f400cb0c7f8a11d736b035bb956cb49885714f3abdb2ad7"
+      }
+    },
+    {
+      "task_id": "T0048",
+      "link_ids": [
+        "DR1__018__015",
+        "DR1__018__016",
+        "DR1__018__018"
+      ],
+      "items": [
+        {
+          "id": "M002",
+          "kind": "note_user_decision",
+          "note": "프리바티 메이드 카페 임시·가끔 근무 = affiliation으로 고친다(이벤트 기간 임시 메이드, 가끔 도와줌 모두). 같은 L48 드레이크 D1__181__001은 affiliation",
+          "source": "12-10 사용자 결정 안건 1",
+          "link_ids": [
+            "DR1__018__015",
+            "DR1__018__016",
+            "DR1__018__018"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DR1__018__015": "3c4e123bf1ad0fb939e28d1e7631ad36bb3d02ae5f6a0a510c8993e192675172",
+        "DR1__018__016": "102964b4c321cdadf0a3e56c0e9e03850c56afcb0beeaa0f572bba979884ee1c",
+        "DR1__018__018": "091d691904c5dd3242fa834e8d15e7681c253bbec025f2bf53475e7984a92cbc"
+      }
+    },
+    {
+      "task_id": "T0049",
+      "link_ids": [
+        "DR1__019__044"
+      ],
+      "items": [
+        {
+          "id": "M003",
+          "kind": "note_user_decision",
+          "note": "아르카나 \"저희 도서관\" = 상시 사서 → affiliation",
+          "source": "12-10 사용자 결정 안건 1",
+          "link_ids": [
+            "DR1__019__044"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DR1__019__044": "777c8dbed190c5d06b049e4cd9164bee4ff59f7456afe8a0921a8978654627db"
+      }
+    },
+    {
+      "task_id": "T0050",
+      "link_ids": [
+        "DR4__001__006"
+      ],
+      "items": [
+        {
+          "id": "M004",
+          "kind": "note_user_decision",
+          "note": "레이블 = 방주 도서관 상시 사서 → affiliation",
+          "source": "12-10 사용자 결정 안건 1",
+          "link_ids": [
+            "DR4__001__006"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DR4__001__006": "cd2183a2a2950645f60def4991797377e95ea1a0c92cdaa6f2116fd86fba800b"
+      }
+    },
+    {
+      "task_id": "T0051",
+      "link_ids": [
+        "C1__189__012"
+      ],
+      "items": [
+        {
+          "id": "M005",
+          "kind": "note_user_decision",
+          "note": "핵심 답(이름 브라이언)은 두 갈래 모두 나옴(persona_on_frontline_19 L71·L240) → branch_only_reveal false, 확신도 1회차 전 값(유력한 해석)으로. 재정부 소속은 갈래 1에서만이라고 rationale에 적는다",
+          "source": "12-10 사용자 결정 안건 3(결정 47 핵심 답 기준)",
+          "link_ids": [
+            "C1__189__012"
+          ]
+        }
+      ],
+      "base_sha": {
+        "C1__189__012": "05fc164c2ae341d4b388c54606c295fe02c6fc936f48b51d72dcb7cc27f6dfe7"
+      }
+    },
+    {
+      "task_id": "T0052",
+      "link_ids": [
+        "C1__120__019"
+      ],
+      "items": [
+        {
+          "id": "M006",
+          "kind": "note_user_decision",
+          "note": "핵심 답(구세주·기적 = 환각)은 두 갈래 모두 나옴(kill_the_lord_13 L49·L125) → branch_only_reveal false, 확신도 유력한 해석으로. 남편 사망은 갈래 1에서만이라고 rationale에 적는다",
+          "source": "12-10 사용자 결정 안건 3",
+          "link_ids": [
+            "C1__120__019"
+          ]
+        }
+      ],
+      "base_sha": {
+        "C1__120__019": "bf604d81491fa4b3b7309b45c43155a3050e3643cb444df18cadbf8dd74c89c1"
+      }
+    },
+    {
+      "task_id": "T0053",
+      "link_ids": [
+        "C1__120__024",
+        "C1__120__026",
+        "C1__120__027",
+        "C1__144__013",
+        "C1__174__002",
+        "C1__189__003",
+        "C1__231__015",
+        "C1__233__004",
+        "C1__251__017",
+        "C1__284__001"
+      ],
+      "items": [
+        {
+          "id": "M007",
+          "kind": "note_user_decision",
+          "note": "1회차에서 갈래 공개(branch_only_reveal true·가능성)로 둔 기록. 핵심 답이 모든 갈래에 나오는지 원문으로 확인: 모든 갈래에 나오면 false·확신도 되돌림·갈래만의 덧붙임은 rationale에, 아니면 그대로",
+          "source": "12-10 사용자 결정 안건 3",
+          "link_ids": [
+            "C1__120__024",
+            "C1__120__026",
+            "C1__120__027",
+            "C1__144__013",
+            "C1__174__002",
+            "C1__189__003",
+            "C1__231__015",
+            "C1__233__004",
+            "C1__251__017",
+            "C1__284__001"
+          ]
+        }
+      ],
+      "base_sha": {
+        "C1__120__024": "eef334dd13be89eb36f9910ba3f75b06ba3892de42e534b816fe06afc713e591",
+        "C1__120__026": "78083f39b859316e982a36654a698114fe79d3b9131815356bd592dac3910030",
+        "C1__120__027": "d6a62230ffe88459ca7cc3fa5f587ac7535d7adcc335a8b90ce56b1f6903701d",
+        "C1__144__013": "8c5903ae857cfa9d34f32bcad76aabdc818eef154eb0a788f5cdf6b8d8bb5f0f",
+        "C1__174__002": "9aaed23dade5b3b696bbf2b2e0d86a6bf3acf2121872b7fcf29c7ffd7fdcb17b",
+        "C1__189__003": "42cd0b2b829b120800a63a6dc1342017623596b0ce4e69f882357a2ce6e47036",
+        "C1__231__015": "62d5166526c4b715d4a51ea5f659ed83b53975eee2cce9e6bafc3d7492861d65",
+        "C1__233__004": "fef5e099e7bc4ae58b9974772942674d869183e919d0a3559681125848911d1f",
+        "C1__251__017": "b043a52c12cc90015049855b982d61a64c4f29efc356363c2f86f57529629c4c",
+        "C1__284__001": "de60583f5a4952ec6291df843c839eaac56a8d27902d9d44897ce27316a17489"
+      }
+    },
+    {
+      "task_id": "T0054",
+      "link_ids": [
+        "C1__270__003",
+        "C1__012__001"
+      ],
+      "items": [
+        {
+          "id": "M008",
+          "kind": "note_user_decision",
+          "note": "끝점과 질문·답이 같은 C 겹침 → 하나만 남기고 나머지 SAME_STATE_SPLIT 철회. 남길 쪽 = 근거가 더 온전한 쪽, 같으면 원래 맞던 쪽. 철회 쪽에만 있는 줄(블랙스미스 fading_affection_7202 L23-25 등)은 남는 쪽에 옮긴다",
+          "source": "12-10 사용자 결정 안건 4",
+          "link_ids": [
+            "C1__270__003",
+            "C1__012__001"
+          ]
+        }
+      ],
+      "base_sha": {
+        "C1__270__003": "52a55dafdb7175aa13a715e2a4ebb6b57f4fb670e4472670bf723a4e1ef65bda",
+        "C1__012__001": "d6355ad879a6949e5babd65eedb33919b87145b0fe4eeddcb97a96d9f24a20be"
+      }
+    },
+    {
+      "task_id": "T0055",
+      "link_ids": [
+        "D1__039__040",
+        "D1__039__065",
+        "D1__039__045"
+      ],
+      "items": [
+        {
+          "id": "M009",
+          "kind": "note_user_decision",
+          "note": "바이퍼가 \"그랬더니···\"~\"그렇게 말하는 거 있지?\"로 감싼 회고는 화면이 과거로 넘어가지 않으므로 past_before_scene. anchor = script enter_heaven_03 L75(\"처음 E.H.가 리더로 온 자리에서\")",
+          "source": "12-10 사용자 결정 자잘한 안건 1",
+          "link_ids": [
+            "D1__039__040",
+            "D1__039__065",
+            "D1__039__045"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__039__040": "e560131ba35b1416060af040b3d22a7963662f306960e0fe859333666985206b",
+        "D1__039__065": "917b519cb3c5483eb50820eac55709f3c0bf9b6dee9ed06225c28b339822d504",
+        "D1__039__045": "576a1974ad1c649f260b887af72a89cf0901f8062de4c76b014b292248ce9810"
+      }
+    },
+    {
+      "task_id": "T0056",
+      "link_ids": [
+        "D1__021__001"
+      ],
+      "items": [
+        {
+          "id": "M010",
+          "kind": "note_user_decision",
+          "note": "겹겹 회상 표지는 관계가 나오는 구간에 가장 가까운 표지: anchor를 absolute_14 L2 → L52(\"라피를 만나고.\")로",
+          "source": "12-10 사용자 결정 자잘한 안건 3",
+          "link_ids": [
+            "D1__021__001"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__021__001": "caf261df1b81684b4add32b3d6fd9e861348fd702d7e0df1306ac9b62a6f2968"
+      }
+    },
+    {
+      "task_id": "T0057",
+      "link_ids": [
+        "D1__136__164",
+        "D1__136__155"
+      ],
+      "items": [
+        {
+          "id": "M011",
+          "kind": "note_user_decision",
+          "note": "꿈 장면은 화면에 보여 주는 꿈이라 scene_present + 꿈 표지 anchor(155·156과 같게 2x2_love_2ch_02 L25). 맥락은 dream 유지",
+          "source": "12-10 사용자 결정 자잘한 안건 4",
+          "link_ids": [
+            "D1__136__164",
+            "D1__136__155"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__136__164": "fb6be9254c4f283084f82c56e21d51e44f4c5f2e376d4a86d0976c966f85d34b",
+        "D1__136__155": "0e90154491e1383e120462b3b0f5e932a60630b7ec26c03d22047fdae40dbb1f"
+      }
+    },
+    {
+      "task_id": "T0058",
+      "link_ids": [
+        "D1__129__058"
+      ],
+      "items": [
+        {
+          "id": "M012",
+          "kind": "note_user_decision",
+          "note": "설정 속 칭호 양도(길로틴의 기억) = canon + claimed(claimants 클로이·길로틴). 칭호는 두 사람의 설정 안에서만 의미",
+          "source": "12-10 사용자 결정 자잘한 안건 5(결정 32 모양)",
+          "link_ids": [
+            "D1__129__058"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__129__058": "47b06816bfafa4fbf0b089e9e0e1f1eb8d2e8a534603a9af2a20dbeb069a8461"
+      }
+    },
+    {
+      "task_id": "T0059",
+      "link_ids": [
+        "D1__087__036"
+      ],
+      "items": [
+        {
+          "id": "M013",
+          "kind": "note_user_decision",
+          "note": "그 일이 장면으로 나오면 연표 번호가 없어도 anchor kind timeline: miracle_snow_07 L63(루피가 특별 의상을 줌)",
+          "source": "12-10 사용자 결정 자잘한 안건 7",
+          "link_ids": [
+            "D1__087__036"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__087__036": "81ee30d77d389ad2d559e1a8bcf44171baaa86bcee4d1bb7efe644eee97841b5"
+      }
+    },
+    {
+      "task_id": "T0060",
+      "link_ids": [
+        "C1__089__012",
+        "C1__089__013"
+      ],
+      "items": [
+        {
+          "id": "M014",
+          "kind": "note_user_decision",
+          "note": "공개 줄 main_46_13 L77은 지휘관 추정, 확정 답은 013(main_46_15 L109) → 012 확신도 가능성(결정 25). 013은 판정 대상 아님 확인용",
+          "source": "12-10 사용자 결정 자잘한 안건 8",
+          "link_ids": [
+            "C1__089__012",
+            "C1__089__013"
+          ]
+        }
+      ],
+      "base_sha": {
+        "C1__089__012": "b105c98849a32a44a79f81f6d97a614369a62a95f5fd2d6cb524428f8c2a7b50",
+        "C1__089__013": "11795a97d29bee2f630e1924697a0842ce3393f5f14bc5f7e0ad021ce0b3c490"
+      }
+    },
+    {
+      "task_id": "T0061",
+      "link_ids": [
+        "D1__007__017",
+        "D1__007__018"
+      ],
+      "items": [
+        {
+          "id": "M015",
+          "kind": "note_user_decision",
+          "note": "방주에서 지휘관 직무로 일함·방주에서 추방(전초 기지 배속) = affiliation으로 되돌린다(1회차가 lore로 바꾼 것). rationale 다시 씀",
+          "source": "12-10 사용자 결정 자잘한 안건 9",
+          "link_ids": [
+            "D1__007__017",
+            "D1__007__018"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__007__017": "c2f11a77be2301d013b868df41f0697e44dafd8c3f584d1e440e7771307a4c57",
+        "D1__007__018": "8a54e9c6cc10d61922940c2b674288e45bf1bc838732c713369236184238242b"
+      }
+    },
+    {
+      "task_id": "T0062",
+      "link_ids": [
+        "D1__046__014"
+      ],
+      "items": [
+        {
+          "id": "M016",
+          "kind": "note_user_decision",
+          "note": "도로시가 방주에서 전용 채널을 받았다는 아니스의 말 = 되살림(lore, 아니스 claimed, 유력한 해석). 끝점은 채널을 준 쪽 방주",
+          "source": "12-10 사용자 결정 자잘한 안건 18",
+          "link_ids": [
+            "D1__046__014"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__046__014": "217e2553cecb267040f51074379f0fb4caa3c031c4098bed4f52893f8e3a0020"
+      }
+    },
+    {
+      "task_id": "T0063",
+      "link_ids": [
+        "D1__148__055",
+        "D1__148__053"
+      ],
+      "items": [
+        {
+          "id": "M017",
+          "kind": "note_user_decision",
+          "note": "같은 장면 앞에 같은 쌍·방향·종류 053이 있으므로 055는 initial이 아니라 053에서 continues(order_basis script, 같은 장면 줄 순서). CHAIN_MISLINKED",
+          "source": "12-10 사용자 결정 자잘한 안건 20",
+          "link_ids": [
+            "D1__148__055",
+            "D1__148__053"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__148__055": "5c3f8f6ce1f809f0a06095482937e2c1ee25b0049add79196d4e676ea83e335c",
+        "D1__148__053": "e1120008ad3480d63f002ef0a655b3ae600ff2d420e2e79fda99287fcc8f208a"
+      }
+    },
+    {
+      "task_id": "T0064",
+      "link_ids": [
+        "DR1__004__004"
+      ],
+      "items": [
+        {
+          "id": "M018",
+          "kind": "note_user_decision",
+          "note": "main_35_04 L30 \"···좋단 말이야. 여기.\"를 지지 근거에 더한다",
+          "source": "12-10 사용자 결정 자잘한 안건 21",
+          "link_ids": [
+            "DR1__004__004"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DR1__004__004": "7ab137e350619e61f04eb85486417ad0908a79b762fa430b40422512d9468b74"
+      }
+    },
+    {
+      "task_id": "T0065",
+      "link_ids": [
+        "D1__013__026",
+        "D1__013__045",
+        "D1__013__029"
+      ],
+      "items": [
+        {
+          "id": "M019",
+          "kind": "note_user_decision",
+          "note": "슈엔 하인 발언은 장면마다 새 계기(결정 27) → 045(main_45_02, 연표 910)·029(chapter_50_24, 연표 970)를 슈엔 claimed로 되살려 026(520) → 045 → 029 continues(official_timeline)로 잇고, 026에 옮겨 온 그 줄(main_45_02 L135-140, chapter_50_24 L219-221)은 026에서 뺀다",
+          "source": "12-10 사용자 결정 자잘한 안건 22",
+          "link_ids": [
+            "D1__013__026",
+            "D1__013__045",
+            "D1__013__029"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__013__026": "15148b950081aaa3c3e9719178144e125b272a96ababea9c33a80efe706c597b",
+        "D1__013__045": "ed1eff81a13339aac18271c3f44d1d74d9db3799fca6274383b28b39b6b86a75",
+        "D1__013__029": "e91f17238604aa8fd4960ef21f63845870d2ede906fdf6a16ae454613ea05d92"
+      }
+    },
+    {
+      "task_id": "T0066",
+      "link_ids": [
+        "D1__054__042",
+        "D1__054__043"
+      ],
+      "items": [
+        {
+          "id": "M020",
+          "kind": "note_chain",
+          "note": "말(다짐) → 실행이면 043은 changes_from(결정 14). 지금 continues",
+          "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)",
+          "link_ids": [
+            "D1__054__042",
+            "D1__054__043"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__054__042": "431c8b49471895cba662c725ab157d90a29dbf9623f4d91163ab7dc0e8d527c6",
+        "D1__054__043": "cbd1b50928ac96915335640536aba2e2ec4d85faef328a5a5160755a1ba9b983"
+      }
+    },
+    {
+      "task_id": "T0067",
+      "link_ids": [
+        "DR1__008__043",
+        "DR1__008__044",
+        "DR1__008__052",
+        "DR1__008__053"
+      ],
+      "items": [
+        {
+          "id": "M021",
+          "kind": "note_chain",
+          "note": "'지도를 줄게' → 실제로 건넴: 결정 14면 044는 changes_from. 재판정 FALSE_CHANGE로 continues가 된 것을 원문으로 다시 본다",
+          "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)",
+          "link_ids": [
+            "DR1__008__043",
+            "DR1__008__044"
+          ]
+        },
+        {
+          "id": "S003",
+          "kind": "flashback_scan",
+          "note": "같은 줄을 쓰는 DR1__008__044는 보여 주는 회상(scene_present+표지 줄)인데 이 기록은 past_before_scene → 결정 35·36·43 기준으로 맞추기",
+          "source": "P3J3__023 회상 일괄",
+          "link_ids": [
+            "DR1__008__052",
+            "DR1__008__044"
+          ]
+        },
+        {
+          "id": "S004",
+          "kind": "flashback_scan",
+          "note": "같은 줄을 쓰는 DR1__008__044는 보여 주는 회상(scene_present+표지 줄)인데 이 기록은 past_before_scene → 결정 35·36·43 기준으로 맞추기",
+          "source": "P3J3__023 회상 일괄",
+          "link_ids": [
+            "DR1__008__053",
+            "DR1__008__044"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DR1__008__043": "c95b81dbc5e21ea03680a76fcc6ebc0c7db92ac684dc93841bf7203c26dfd3f9",
+        "DR1__008__044": "35aa01db763178e1c389395e8d049d1124acabd47f28c55b2e27dfaabe9964fe",
+        "DR1__008__052": "487402e13d33a4d8e3e710f64caebb412f01071d00a657e30f3fa18036a7fcb7",
+        "DR1__008__053": "7ddc3c7adb03b84a03e198838b890c68ef686b2e2a2002df87804b8d70f31903"
+      }
+    },
+    {
+      "task_id": "T0068",
+      "link_ids": [
+        "DR1__022__050",
+        "DR1__022__051"
+      ],
+      "items": [
+        {
+          "id": "M022",
+          "kind": "note_chain",
+          "note": "051 standalone → 050에서 continues가 맞는지(같은 상태 되풀이면 SAME_STATE_SPLIT)",
+          "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)",
+          "link_ids": [
+            "DR1__022__050",
+            "DR1__022__051"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DR1__022__050": "1dcc253e21eb548fe854bf7c670d421d783fc569f459b4040108fa16bdb4b71e",
+        "DR1__022__051": "6bba770acbf39bb421cd955129e817144276513ecb928f07693942ae8b454ae0"
+      }
+    },
+    {
+      "task_id": "T0069",
+      "link_ids": [
+        "D1__049__007",
+        "D1__049__001"
+      ],
+      "items": [
+        {
+          "id": "M023",
+          "kind": "note_chain",
+          "note": "007(해머링→드릴리) initial인데 같은 방향·주장자 앞 기록 001이 있음 → continues로 이을지",
+          "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)",
+          "link_ids": [
+            "D1__049__007",
+            "D1__049__001"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__049__007": "c459d99f8a550757f825d8994e923a685d5e5610b2ace830e38945ef4047e28b",
+        "D1__049__001": "02a9c7e3ea4c686ad4610e07088508caf9f8c5dc57fee70e4dbed39a27715957"
+      }
+    },
+    {
+      "task_id": "T0070",
+      "link_ids": [
+        "D1__103__026",
+        "D1__103__027"
+      ],
+      "items": [
+        {
+          "id": "M024",
+          "kind": "note_chain",
+          "note": "아인 '친구라고 하기엔' → '친구 되고 싶다', 둘 다 initial → 027을 026에서 changes_from으로 이을지",
+          "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)",
+          "link_ids": [
+            "D1__103__026",
+            "D1__103__027"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__103__026": "6b6734e0d94f0c71ba19acd23185da3758b7548e22b8d3672797742b75c6fdb3",
+        "D1__103__027": "71ed362e2337c1dc476f96ac090c5e33d9347b17ee107421735f2ed4c82608f7"
+      }
+    },
+    {
+      "task_id": "T0071",
+      "link_ids": [
+        "D1__030__018",
+        "D1__030__017",
+        "D1__030__056",
+        "D1__030__057"
+      ],
+      "items": [
+        {
+          "id": "M025",
+          "kind": "note_chain",
+          "note": "018(라푼젤→홍련) prev=017인데 017은 방향이 뒤집혀 홍련→라푼젤. 같은 방향 시작 056으로 이을지(057도 017을 가리킴)",
+          "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)",
+          "link_ids": [
+            "D1__030__018",
+            "D1__030__017",
+            "D1__030__056",
+            "D1__030__057"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__030__018": "4af76203bd159ee1d05e4f999c0e1c57cd557f9d20804e3de59d3e7aca8c731e",
+        "D1__030__017": "1efbc6e3d48c852f77a6954ab2853e4c1a50afaf74b8d666948bec76b79b2a7b",
+        "D1__030__056": "6fc10d6eaeba830c545a51475b5f71dfee3b16440a8b0445eed8c2c240edd7e4",
+        "D1__030__057": "57b2739460f163a924df9b35601b06551b8584a7a98e12e9ee3a4c92443620b0"
+      }
+    },
+    {
+      "task_id": "T0072",
+      "link_ids": [
+        "D1__151__056",
+        "D1__151__057",
+        "D1__151__058",
+        "D1__151__059"
+      ],
+      "items": [
+        {
+          "id": "M026",
+          "kind": "note_chain",
+          "note": "나가→마르차나 사슬이 056→057(changes_from)·058(continues)로 갈라짐, 059←058. 058 prev를 057로 할지",
+          "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)",
+          "link_ids": [
+            "D1__151__056",
+            "D1__151__057",
+            "D1__151__058",
+            "D1__151__059"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__151__056": "7d94294d00145a3789d5226f5384dba5d9a50653dd4ca32f5661d26996c5e6f8",
+        "D1__151__057": "3f1cd2109a9e200b6a67851aa7a2dc96cd4b24b34448aed019a836235d775c1f",
+        "D1__151__058": "1ae2426c43df176322b51368f83c738aac99f8aa53a75a2712f6b11bc57baeda",
+        "D1__151__059": "d3742c345c43b1b01d52a5500a5bb527bd8fa7d2cc8a2553cc3164e46019dc80"
+      }
+    },
+    {
+      "task_id": "T0073",
+      "link_ids": [
+        "D1__117__079",
+        "D1__117__078",
+        "D1__117__074"
+      ],
+      "items": [
+        {
+          "id": "M027",
+          "kind": "note_chain",
+          "note": "079 prev를 074로 둠(메모는 078). 078이 살아 있는 T.A.L.O.S.→킬로 affinity이고 074보다 뒤면 078로",
+          "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)",
+          "link_ids": [
+            "D1__117__079",
+            "D1__117__078",
+            "D1__117__074"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__117__079": "449747baa2b72a9ad3536ad4604cf633b0a8f2b5d401da00cc1bc2b7f45c063f",
+        "D1__117__078": "cb7470fef6751ab15ac1bcc74d4f33ec60dec1c4290ccee759ec7328c253799b",
+        "D1__117__074": "eca1d439d485f2256dbbe8bac60cfec7d4ebae50edad2096369f706850358f4e"
+      }
+    },
+    {
+      "task_id": "T0074",
+      "link_ids": [
+        "D1__047__020",
+        "D1__047__022"
+      ],
+      "items": [
+        {
+          "id": "M028",
+          "kind": "note_same_state",
+          "note": "같은 근거 red_ash_08 L18-25 → 020에서 뺄지",
+          "source": "P3F1 안건 [001]",
+          "link_ids": [
+            "D1__047__020",
+            "D1__047__022"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__047__020": "61f8f2ae34870cb50c927d2f766f2b937fcb231a4193de4ff9ad270475f6e936",
+        "D1__047__022": "4e9fdcfdb83e40dbe58325f95f80163e6ad689f4ff5060afc6de68981d45ce24"
+      }
+    },
+    {
+      "task_id": "T0075",
+      "link_ids": [
+        "D1__110__058",
+        "D1__110__057"
+      ],
+      "items": [
+        {
+          "id": "M030",
+          "kind": "note_same_state",
+          "note": "058(쌍방 claimed·화자 지휘관, mica_snowbuddy_03 L140-142)이 057(established)과 근거 겹침 → SAME_STATE_SPLIT 여부, L142 지문을 claimed로 둔 것",
+          "source": "P3F1 안건 [012]",
+          "link_ids": [
+            "D1__110__058",
+            "D1__110__057"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__110__058": "e2b7da9bd16bb4598dfaa4ab5e301acfdb73dd541fb10f49c875b8bd353793cd",
+        "D1__110__057": "63cf12b4e641b0e57018a5c2191e97d5e914cbd2a56283fb875f97ea436f0e20"
+      }
+    },
+    {
+      "task_id": "T0076",
+      "link_ids": [
+        "D1__145__003",
+        "D1__145__004"
+      ],
+      "items": [
+        {
+          "id": "M031",
+          "kind": "note_same_state",
+          "note": "같은 상태 겹침(fatal_maid_06 L11-12)",
+          "source": "P3F1 안건 [013]",
+          "link_ids": [
+            "D1__145__003",
+            "D1__145__004"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__145__003": "c3fdf39b667896f6d43662c2ec5fa22f6561a7e8c0a3037347138afdebeee7f1",
+        "D1__145__004": "6e9157311e284922dcc2b2298ad22ca83f3d7a0b8696dc12dbdf27c9a40481db"
+      }
+    },
+    {
+      "task_id": "T0077",
+      "link_ids": [
+        "DI2__006__035",
+        "DI2__006__037"
+      ],
+      "items": [
+        {
+          "id": "M032",
+          "kind": "note_same_state",
+          "note": "근거 겹침, 사슬이 둘로 갈림",
+          "source": "P3F1 안건 [013]",
+          "link_ids": [
+            "DI2__006__035",
+            "DI2__006__037"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DI2__006__035": "76e1652dd7ec53adb04f16a6b0484e086f4c3373c582b28f39fb6aa78794a08e",
+        "DI2__006__037": "e56634303b5a7b3caf1a517eb011331f75e922e240990d7108fac7eb59e58385"
+      }
+    },
+    {
+      "task_id": "T0078",
+      "link_ids": [
+        "D1__142__033",
+        "D1__142__036"
+      ],
+      "items": [
+        {
+          "id": "M033",
+          "kind": "note_same_state",
+          "note": "결정 30 뒤 둘 다 쌍방·claimants [솔린,지휘관]·근거 겹침 → 같은 상태 합칠지",
+          "source": "P3F1 안건 [015]",
+          "link_ids": [
+            "D1__142__033",
+            "D1__142__036"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__142__033": "4dfe50e71491c622e4c36cae787256d0b6631c5cfd85471a478e7a8f7dcec8c0",
+        "D1__142__036": "c33365b086b5ab7ea962c7ca2a786d5f8536da15b48c7cbb2712a411ad661e55"
+      }
+    },
+    {
+      "task_id": "T0079",
+      "link_ids": [
+        "D1__110__034",
+        "D1__110__035"
+      ],
+      "items": [
+        {
+          "id": "M034",
+          "kind": "note_same_state",
+          "note": "같은 화자·같은 줄(neverland_09 L14-17), 확신도만 다름(가능성/유력)",
+          "source": "P3F1 안건 [015]",
+          "link_ids": [
+            "D1__110__034",
+            "D1__110__035"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__110__034": "cec82fcf1ec5c6f8986f1087ce175bb7f77755c6def5fedaca32cfef16e054a4",
+        "D1__110__035": "11d4fabde77d65475860d62a1f1c0c90de38babd4326994dd12e5b9257d50d70"
+      }
+    },
+    {
+      "task_id": "T0080",
+      "link_ids": [
+        "D1__158__016",
+        "D1__158__015"
+      ],
+      "items": [
+        {
+          "id": "M035",
+          "kind": "note_same_state",
+          "note": "rouge_00 L14-15를 같이 씀(016 루주 claimed, 015 established) → 같은 상태 겹침?",
+          "source": "P3F1 안건 [024]",
+          "link_ids": [
+            "D1__158__016",
+            "D1__158__015"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__158__016": "fdee19ed489fb9a1a2968029f0d1806c2cc899275a76fd49d3d3b26ccfe12fdc",
+        "D1__158__015": "08637a2debc4f2a7cbde7b39a0741df4dce9f50c02f0dc723b5e08e5c8aedd89"
+      }
+    },
+    {
+      "task_id": "T0081",
+      "link_ids": [
+        "D1__080__021",
+        "D1__080__056"
+      ],
+      "items": [
+        {
+          "id": "M036",
+          "kind": "note_same_state",
+          "note": "결정 30 뒤 같은 근거·continues(021 엔더슨 claimed)",
+          "source": "P3F1 안건 [029]",
+          "link_ids": [
+            "D1__080__021",
+            "D1__080__056"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__080__021": "4e4c7e043e68b395cb17eb2060770a641dabca34e9b320439efb3761e00f8d79",
+        "D1__080__056": "6d32aab0a8bf61c937b3dea0d016e7248ef070b1461b0411805b300955f9339f"
+      }
+    },
+    {
+      "task_id": "T0082",
+      "link_ids": [
+        "D1__091__021",
+        "D1__091__020"
+      ],
+      "items": [
+        {
+          "id": "M037",
+          "kind": "note_same_state",
+          "note": "021(코코아 한 방향)과 020 근거 겹침",
+          "source": "P3F1 안건 [029]",
+          "link_ids": [
+            "D1__091__021",
+            "D1__091__020"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__091__021": "34c8386a579933720a426c36fec3810b8e1997529d0bfc40a57c58b839095855",
+        "D1__091__020": "deb51143ed7169ab443a429b1590dcc9a2d7e5bdea172ae904b2577a8c49aff9"
+      }
+    },
+    {
+      "task_id": "T0083",
+      "link_ids": [
+        "D1__064__019",
+        "D1__064__026"
+      ],
+      "items": [
+        {
+          "id": "M038",
+          "kind": "note_same_state",
+          "note": "같은 줄 gingerbreadhouse_05 L25-30(019 신데렐라 주장 쌍방, 026 1회차에서 신데렐라 추가)",
+          "source": "P3F1 안건 [028]",
+          "link_ids": [
+            "D1__064__019",
+            "D1__064__026"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__064__019": "aced8aa4502046a35a0b65f98abf69e108cce34f0b8c1f83b54b99ac64311095",
+        "D1__064__026": "a46ca9beda82861f397d0e3ca94e8f7c122bf39c9f7caa68a69afcddc0ff67b9"
+      }
+    },
+    {
+      "task_id": "T0084",
+      "link_ids": [
+        "D1__109__042",
+        "D1__109__041"
+      ],
+      "items": [
+        {
+          "id": "M039",
+          "kind": "note_same_state",
+          "note": "042(베스티 쌍방)가 041과 같은 문답 → 철회 검토",
+          "source": "P3F1 안건 [030]",
+          "link_ids": [
+            "D1__109__042",
+            "D1__109__041"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__109__042": "cb15315a95739cb18711573b38f083ae13b50f44b0f030df14fca19e5c9de978",
+        "D1__109__041": "338f6a23c295b27675933506877c832f17fcd6a5fdf8cdcb6b747b8987c0194b"
+      }
+    },
+    {
+      "task_id": "T0085",
+      "link_ids": [
+        "D1__135__058",
+        "D1__135__060"
+      ],
+      "items": [
+        {
+          "id": "M040",
+          "kind": "note_same_state",
+          "note": "058(롬 한 방향 넓은 신뢰)이 060과 줄 겹침. 1회차 판정자는 유지 제안 → 확인",
+          "source": "P3F1 안건 [030]",
+          "link_ids": [
+            "D1__135__058",
+            "D1__135__060"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__135__058": "5a88cd6fb3a37918bca4fd65f2bc05eae8fea260bbb57d312c9238f2cd17dde3",
+        "D1__135__060": "4f607398ba630d658d4292fecb0bdd09f6197dafbe72aec7ad6abea24a052a76"
+      }
+    },
+    {
+      "task_id": "T0086",
+      "link_ids": [
+        "D1__064__045",
+        "D1__063__035"
+      ],
+      "items": [
+        {
+          "id": "M041",
+          "kind": "note_direction",
+          "note": "같은 근거 gingerbreadhouse_17 L153-157(베르누이아 \"네 가족이 아니야\")인데 bidirectional이 true/false로 갈림 → 맞춘다",
+          "source": "P3F1 안건 [032]",
+          "link_ids": [
+            "D1__064__045",
+            "D1__063__035"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__064__045": "e0bca2744515a92f9f019a149275a00dea57637df034ec4dd1afe6679ad50537",
+        "D1__063__035": "d38540e8c47132088d1311802a3079bb9744cc312c3cc209d8a58b2d907f1b71"
+      }
+    },
+    {
+      "task_id": "T0087",
+      "link_ids": [
+        "D1__175__034"
+      ],
+      "items": [
+        {
+          "id": "M042",
+          "kind": "note_direction",
+          "note": "바하무트→베히모스(false·claimed, 말한 이 베히모스) 방향이 거꾸로일 수 있음",
+          "source": "P3F1 안건 [032]",
+          "link_ids": [
+            "D1__175__034"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__175__034": "414dc1d65134ae4c96931409c01b6a058e6bcba8978142dd626a1630b32095e3"
+      }
+    },
+    {
+      "task_id": "T0088",
+      "link_ids": [
+        "D1__201__034",
+        "D1__201__035"
+      ],
+      "items": [
+        {
+          "id": "M043",
+          "kind": "note_same_state",
+          "note": "034(아르카나 방향)·035(쌍방, 1회차에서 아르카나 추가) 겹침",
+          "source": "P3F1 안건 [031]",
+          "link_ids": [
+            "D1__201__034",
+            "D1__201__035"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__201__034": "3cbbc4f027475201d4eb5e97ecc37aa355629c9720836c51d1eefd578a721eca",
+        "D1__201__035": "efe9816d3e546a18a5f88f3ee204bb529ff8b4c9d887a298fde8f9e7ed65151d"
+      }
+    },
+    {
+      "task_id": "T0089",
+      "link_ids": [
+        "DR1__011__040",
+        "DR1__011__041",
+        "DR1__011__042"
+      ],
+      "items": [
+        {
+          "id": "M044",
+          "kind": "note_same_state",
+          "note": "040·041 같은 화자·같은 줄 L83 → 합칠지(042가 040을 prev로)",
+          "source": "P3F1 안건 [031]",
+          "link_ids": [
+            "DR1__011__040",
+            "DR1__011__041",
+            "DR1__011__042"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DR1__011__040": "9ffe5048865a4e4b1915d6d0e1e289c3bc1b63b4940de573a932a1ba0aabbb9f",
+        "DR1__011__041": "eba3c663adf95bb2c4379e57a826619cf50c5af3f7fc9c7b721e8eced8e19d1f",
+        "DR1__011__042": "4d710e0f08d0863e402035e21acf5e2e56fa54f8965825937998e9e2fd153f05"
+      }
+    },
+    {
+      "task_id": "T0090",
+      "link_ids": [
+        "D1__010__025",
+        "D1__010__027"
+      ],
+      "items": [
+        {
+          "id": "M045",
+          "kind": "note_anchor",
+          "note": "025 past_before_scene인데 근거가 L42 회상 표지 뒤 보여 주는 회상 안 → scene_present·anchor를 027과 맞춘다",
+          "source": "P3F1 안건 [037]",
+          "link_ids": [
+            "D1__010__025",
+            "D1__010__027"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__010__025": "67b05fb25fb749f19827d322b781f7b87198f1e2b0fe0d8fc4155e47343bada9",
+        "D1__010__027": "ade9a1ab55323e5b90d9f9684bb5c70a828d3c17bd1f9e7ddb22c22e7e9ea403"
+      }
+    },
+    {
+      "task_id": "T0091",
+      "link_ids": [
+        "C1__271__037"
+      ],
+      "items": [
+        {
+          "id": "M046",
+          "kind": "note_confidence",
+          "note": "FA 회차 기억 전제(결정 37)로 가능성 → 유력한 해석 다시 볼 여지",
+          "source": "P3F1 안건 [036]",
+          "link_ids": [
+            "C1__271__037"
+          ]
+        }
+      ],
+      "base_sha": {
+        "C1__271__037": "886d933563d5e3678b908cb68b20017b3c6fe84226eae3902d5dcef6667a8448"
+      }
+    },
+    {
+      "task_id": "T0092",
+      "link_ids": [
+        "D1__121__030",
+        "D1__121__027"
+      ],
+      "items": [
+        {
+          "id": "M047",
+          "kind": "note_same_state",
+          "note": "030(소다 claimed 감사)·027(같은 악수 장면 쌍방 established) 겹침 경계",
+          "source": "P3F1 안건 [040]",
+          "link_ids": [
+            "D1__121__030",
+            "D1__121__027"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__121__030": "ce5b5f5cf0a8ddaef368864c6eb4b596daaf6143fdaf504bafcc91b4fb3e8afe",
+        "D1__121__027": "5477e2b0956cac85368970dbaaa53dfbd94e7de1eda4227e89533b1481b03e56"
+      }
+    },
+    {
+      "task_id": "T0093",
+      "link_ids": [
+        "DI2__002__011"
+      ],
+      "items": [
+        {
+          "id": "M048",
+          "kind": "note_claimant",
+          "note": "claimants에 목단 넣을지(L46 자기 말)",
+          "source": "P3F1 안건 [039]",
+          "link_ids": [
+            "DI2__002__011"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DI2__002__011": "f52712429a78d613844e3316405198bb064071a0f009075292dd48c559dcbbad"
+      }
+    },
+    {
+      "task_id": "T0094",
+      "link_ids": [
+        "DI2__003__035"
+      ],
+      "items": [
+        {
+          "id": "M049",
+          "kind": "note_claimant",
+          "note": "command claimants에 헬름 넣을지(L108-110 확인)",
+          "source": "P3F1 안건 [039]",
+          "link_ids": [
+            "DI2__003__035"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DI2__003__035": "7bc8ddefee496ad4e54c7e5cfd9aca8f57c9f710d2657040bc18bfb139319298"
+      }
+    },
+    {
+      "task_id": "T0095",
+      "link_ids": [
+        "DI2__003__042"
+      ],
+      "items": [
+        {
+          "id": "M050",
+          "kind": "note_direction",
+          "note": "지휘관→헬름인데 근거가 헬름→지휘관 줄 → 방향 재검토",
+          "source": "P3F1 안건 [039]",
+          "link_ids": [
+            "DI2__003__042"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DI2__003__042": "c74e2afa8376488a3564ce2b7c72cc430e8ea5a7281757c6f26857f0afbf18b2"
+      }
+    },
+    {
+      "task_id": "T0096",
+      "link_ids": [
+        "D1__047__041",
+        "D1__047__001"
+      ],
+      "items": [
+        {
+          "id": "M051",
+          "kind": "note_anchor",
+          "note": "같은 last_kingdom_32 보여 주는 회상인데 past_before_scene → scene_present·L33 표지",
+          "source": "P3F1 안건 [044]",
+          "link_ids": [
+            "D1__047__041"
+          ]
+        },
+        {
+          "id": "S002",
+          "kind": "flashback_scan",
+          "note": "같은 줄을 쓰는 D1__047__001는 보여 주는 회상(scene_present+표지 줄)인데 이 기록은 past_before_scene → 결정 35·36·43 기준으로 맞추기",
+          "source": "P3J3__023 회상 일괄",
+          "link_ids": [
+            "D1__047__041",
+            "D1__047__001"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__047__041": "f2476b89a931cb6192af05183117723f2f7256254dec273f77395f79f58ec3f6",
+        "D1__047__001": "790c5d70f96f7033e9bbc3d861fa00691881b742347f46270fafdb9926d80bfe"
+      }
+    },
+    {
+      "task_id": "T0097",
+      "link_ids": [
+        "D1__188__022",
+        "D1__188__023"
+      ],
+      "items": [
+        {
+          "id": "M052",
+          "kind": "note_anchor",
+          "note": "anchor에 L77(현재 시점 표지)이 함께 들어 있음 → 뺄지",
+          "source": "P3F1 안건 [044]",
+          "link_ids": [
+            "D1__188__022",
+            "D1__188__023"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__188__022": "be441bac33173cd23a4336e238ebe74df3debf61c284fac944420cddad0a9761",
+        "D1__188__023": "bf58fe399d28812047094666dca7d111669a4d6a87f5e0b679c88d299316d4ba"
+      }
+    },
+    {
+      "task_id": "T0098",
+      "link_ids": [
+        "DR1__005__031",
+        "DR1__005__029"
+      ],
+      "items": [
+        {
+          "id": "M053",
+          "kind": "note_anchor",
+          "note": "031 anchor null, 같은 회상 줄 029·030·032는 maria-n_20 L135-137 → 맞출지",
+          "source": "P3F1 안건 [049]",
+          "link_ids": [
+            "DR1__005__031",
+            "DR1__005__029"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DR1__005__031": "a8693fd9dfdbf31915296d85950d24c533035ba9918c12e60569602271c3c071",
+        "DR1__005__029": "c6ce8237f045c553a18e756d8ea88a710198c501bb5a337ae87e16af3521fc0d"
+      }
+    },
+    {
+      "task_id": "T0099",
+      "link_ids": [
+        "D1__145__068",
+        "D1__145__069"
+      ],
+      "items": [
+        {
+          "id": "M054",
+          "kind": "note_anchor",
+          "note": "표지 없는 회상 속 두 과거 시점, anchor 따로(L41-49/L47-54) → 같은 회상이면 하나로(겹겹 표지는 가장 가까운 표지)",
+          "source": "P3F1 안건 [047]",
+          "link_ids": [
+            "D1__145__068",
+            "D1__145__069"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__145__068": "562ff743f51635cb13a17635c46648f31c2d1806d00d90c2b34e2f550327d71a",
+        "D1__145__069": "d6da8f0886b298a6ae49ebfaea780767c98272ff7801776a082ee5bc89fc16a5"
+      }
+    },
+    {
+      "task_id": "T0100",
+      "link_ids": [
+        "D1__165__011"
+      ],
+      "items": [
+        {
+          "id": "M055",
+          "kind": "note_scope",
+          "note": "white_memory_19 정사 과거 회상인데 branch → 결정 16으로 canon(165__007~010은 1회차에서 canon)",
+          "source": "P3F1 안건 [051]",
+          "link_ids": [
+            "D1__165__011"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__165__011": "9137388e1058276cd143e4f79090b8dfceeb02770a7983193b5682fd7d14fd56"
+      }
+    },
+    {
+      "task_id": "T0101",
+      "link_ids": [
+        "DR1__002__034",
+        "DR1__002__023"
+      ],
+      "items": [
+        {
+          "id": "M056",
+          "kind": "note_chain",
+          "note": "사슬을 1회차에서 보지 않음 → 확인",
+          "source": "P3F1 안건 [059]",
+          "link_ids": [
+            "DR1__002__034",
+            "DR1__002__023"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DR1__002__034": "936886b4450b189afde715791c9c95ab5c2c7253e69281acbbc672caf032d141",
+        "DR1__002__023": "42f50b8f4fee89c0b31147b1b3b18b4f11712d54f37ec4a862732cac77c5e0c4"
+      }
+    },
+    {
+      "task_id": "T0102",
+      "link_ids": [
+        "D1__129__048",
+        "D1__129__046",
+        "D1__129__033"
+      ],
+      "items": [
+        {
+          "id": "M057",
+          "kind": "note_chain",
+          "note": "048(standalone)·046(Honey 제안) 사슬 후보(연표 없음, 결정 26) / 033은 clothing_store_03 L106-107이 지지·반대 근거에 함께 → 정리",
+          "source": "P3F1 안건 [060]",
+          "link_ids": [
+            "D1__129__048",
+            "D1__129__046",
+            "D1__129__033"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__129__048": "1d186b6dd4a89721a2fb077c073e482d61f6230ed930fe0a91011be65227c1f1",
+        "D1__129__046": "23893fdd4516b893c22af810f42e25f46ff6c8f142c38083675319924de4e0fb",
+        "D1__129__033": "8583a41042fc83a7a3aac8e0e9b3d257a6d58c51a2236e0516687b55bd07a406"
+      }
+    },
+    {
+      "task_id": "T0103",
+      "link_ids": [
+        "D1__143__010",
+        "D1__143__011"
+      ],
+      "items": [
+        {
+          "id": "M058",
+          "kind": "note_anchor",
+          "note": "같은 tt23 L39-45 겹침·anchor 다름",
+          "source": "P3F1 안건 [061]",
+          "link_ids": [
+            "D1__143__010",
+            "D1__143__011"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__143__010": "7a640839c6bca7135ec1676d2eee5f2bd51a93f2ff1c43ed6e9a96ea04436447",
+        "D1__143__011": "a9b18cb6319c55a80e7a294be3d9028062948abd411c9240b9f7db7c3bc5d5ea"
+      }
+    },
+    {
+      "task_id": "T0104",
+      "link_ids": [
+        "DR1__017__003",
+        "DR1__017__004",
+        "DR1__017__005",
+        "DR1__017__006"
+      ],
+      "items": [
+        {
+          "id": "M059",
+          "kind": "note_anchor",
+          "note": "003(naga_04 보여 주는 회상인데 past, L48-51) → 004·005와 맞추고, 006 anchor 다름 확인",
+          "source": "P3F1 안건 [061]",
+          "link_ids": [
+            "DR1__017__003",
+            "DR1__017__004",
+            "DR1__017__005",
+            "DR1__017__006"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DR1__017__003": "73c7f68b403509058840bff140449f0f5f2559187ca8488930da649594618789",
+        "DR1__017__004": "b01ef39079c8da6c0c883f9a6316dd52cd614829c3e2f9b08876fd5d485503f3",
+        "DR1__017__005": "6008a27d670b7c8763e1e387681c4e8da70f0543262e5671fb856c622af0f6dd",
+        "DR1__017__006": "1e508a578011a42880cae4e198c601b77829744d3259bc7f091592b66aeae958"
+      }
+    },
+    {
+      "task_id": "T0105",
+      "link_ids": [
+        "DI2__008__054",
+        "DI2__008__055",
+        "DI2__008__056"
+      ],
+      "items": [
+        {
+          "id": "M060",
+          "kind": "note_anchor",
+          "note": "anchor를 회상 표지 L41로 바꿀지",
+          "source": "P3F1 안건 [061]",
+          "link_ids": [
+            "DI2__008__054",
+            "DI2__008__055",
+            "DI2__008__056"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DI2__008__054": "ce9a313ff242a11c02dce86467d62caf974c45fce2f5c235563ac87ab868430c",
+        "DI2__008__055": "4eff0ba6ca8fe9e1bfcc7a22f018ea0c33ac9e4c10d9843af8d1b2747972f809",
+        "DI2__008__056": "633cce62d9c62cf6f1073566525e811257e387f4655e0aff92fa3dbc11783499"
+      }
+    },
+    {
+      "task_id": "T0106",
+      "link_ids": [
+        "D1__122__042",
+        "D1__122__044"
+      ],
+      "items": [
+        {
+          "id": "M061",
+          "kind": "note_scope",
+          "note": "실제 메이든→지휘관 감정인데 roleplay → canon",
+          "source": "P3F1 안건 [065]",
+          "link_ids": [
+            "D1__122__042",
+            "D1__122__044"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__122__042": "95d348b1860f0675b098e5f70c9967f5b2f98d135a51df85f0611a2e1e62f679",
+        "D1__122__044": "5d309a972c159c69c3381f7029279fd1765ce3a157d9b3a2c98095d1f2e2568f"
+      }
+    },
+    {
+      "task_id": "T0107",
+      "link_ids": [
+        "D1__129__057"
+      ],
+      "items": [
+        {
+          "id": "M062",
+          "kind": "note_anchor",
+          "note": "anchor null → ice_dragon_saga_21 L86(길로틴의 기억 표지)",
+          "source": "P3F1 안건 [065]",
+          "link_ids": [
+            "D1__129__057"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__129__057": "3d9706998139c4c8069eefbc22fe13dea5658ce5dfef9d38a380e310d91dbb3b"
+      }
+    },
+    {
+      "task_id": "T0108",
+      "link_ids": [
+        "D1__023__037",
+        "D1__023__036"
+      ],
+      "items": [
+        {
+          "id": "M063",
+          "kind": "note_revive",
+          "note": "철회된 037(T.A.L.O.S. claimed, last_kingdom_02 L86-91)은 되살린 038·039와 같은 모양 → 결정 27(되풀이는 같은 화자만)로 되살릴지. 되살리면 036에서 그 줄을 뺀다",
+          "source": "P3F1 안건 [069]",
+          "link_ids": [
+            "D1__023__037",
+            "D1__023__036"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__023__037": "ae0b4a1be2bf645ac4f7d1c4b4e832b15307b91410c26fff3dd2cb2b58da7d4b",
+        "D1__023__036": "4364b3b8b384e5f93de844642c82cb4b8529a9eff0ce667a04a8b12dc085aa45"
+      }
+    },
+    {
+      "task_id": "T0109",
+      "link_ids": [
+        "D1__130__052",
+        "D1__130__055"
+      ],
+      "items": [
+        {
+          "id": "M064",
+          "kind": "note_anchor",
+          "note": "anchor null → 054처럼 unbreakable_sphere_21 L93 script(결정 36)",
+          "source": "P3F1 안건 [068]",
+          "link_ids": [
+            "D1__130__052",
+            "D1__130__055"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__130__052": "479f1df7f4ed338136413856c7c9c8a6cd7b23464fa87fa0c3b55fa7af0a7449",
+        "D1__130__055": "c3ddabaafc99fb26f4dd2f4f6a406f07fb8800c5cbeb319f44da0f1ff419879d"
+      }
+    },
+    {
+      "task_id": "T0110",
+      "link_ids": [
+        "D1__164__079",
+        "D1__164__086"
+      ],
+      "items": [
+        {
+          "id": "M065",
+          "kind": "note_same_state",
+          "note": "079 근거 marciana_04 L35-36이 086(사과 established) 핵심 줄과 겹침 → 같은 상태를 둘로 나눈 것인지",
+          "source": "P3F1 안건 [068]",
+          "link_ids": [
+            "D1__164__079",
+            "D1__164__086"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__164__079": "625d32ff5005361c4626dfcdd2d5723ef4f0fd718b5504fc527611a1c66a7637",
+        "D1__164__086": "f9fc4ef3418688e6bc0a00f32285d29d6bf9769055e733eb748899a5e91a7b8f"
+      }
+    },
+    {
+      "task_id": "T0111",
+      "link_ids": [
+        "DR1__001__018",
+        "DR1__001__017"
+      ],
+      "items": [
+        {
+          "id": "M066",
+          "kind": "note_same_state",
+          "note": "018(claimed, maria-n_19 L152-155)과 017(established, L150-157) 줄 겹침",
+          "source": "P3F1 안건 [069]",
+          "link_ids": [
+            "DR1__001__018",
+            "DR1__001__017"
+          ]
+        }
+      ],
+      "base_sha": {
+        "DR1__001__018": "06494841599642defae83d970d4dbdd6a029fb84ad89b89fc355459fbc98ca33",
+        "DR1__001__017": "a0d4fa170ff4319d6ae9b6afd2adf1ab038096d4148f3f87a6da1aeece3772fb"
+      }
+    },
+    {
+      "task_id": "T0112",
+      "link_ids": [
+        "D1__008__024",
+        "D1__008__026",
+        "D1__008__028",
+        "D1__008__030",
+        "D1__008__031",
+        "D1__008__004"
+      ],
+      "items": [
+        {
+          "id": "M067",
+          "kind": "note_same_state",
+          "note": "024·026·028·030·031이 004의 근거 줄 project_matis_09 L14를 함께 들고 있음 → 맞는지",
+          "source": "P3F1 안건 [069]",
+          "link_ids": [
+            "D1__008__024",
+            "D1__008__026",
+            "D1__008__028",
+            "D1__008__030",
+            "D1__008__031",
+            "D1__008__004"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__008__024": "587ac4289e014c2cbac75e41a532f3ecd6ed09dd273654be05ab9f0a8462d753",
+        "D1__008__026": "4edab29f322cee7ff3f95310103ad56c4457a02d68d4c36df28a2c10fe387599",
+        "D1__008__028": "c8999377f4519f932753563cf2e13fcafb9668b1789935eea9cf2c6dcbe32937",
+        "D1__008__030": "5041ec2ed0fa5929ac7d6f0735c24bf265bfe319ef57469791b134dd3e5ba596",
+        "D1__008__031": "1a956c66ce14a95cb1c25efaab152ea2b805f403d9dab4e6eec51eca4d7d4e62",
+        "D1__008__004": "7e534dde60fda602ddd78a0dc0cf7e5f1baa1f87f52a8f0e3b2b16a040ce779f"
+      }
+    },
+    {
+      "task_id": "T0113",
+      "link_ids": [
+        "D1__006__021",
+        "D1__006__020"
+      ],
+      "items": [
+        {
+          "id": "M068",
+          "kind": "note_chain",
+          "note": "021(main_01_11 연표 120)이 020(main_43_13 연표 860, 네온 탄생 회상)에서 continues·script → 연표 거꾸로 사슬",
+          "source": "P3F1 안건 [045]",
+          "link_ids": [
+            "D1__006__021",
+            "D1__006__020"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__006__021": "0d79f9440b30ce58d79f446ef2337488450510fe58d566bdec410b3195e4c5d7",
+        "D1__006__020": "d020559628a8b6c9af8a725e25f4636b4319b22b5c67eefc1e9239df2afcacc9"
+      }
+    },
+    {
+      "task_id": "T0114",
+      "link_ids": [
+        "D1__039__004",
+        "DR1__021__063",
+        "D1__146__004"
+      ],
+      "items": [
+        {
+          "id": "S001",
+          "kind": "flashback_scan",
+          "note": "같은 줄을 쓰는 DR1__021__063는 보여 주는 회상(scene_present+표지 줄)인데 이 기록은 past_before_scene → 결정 35·36·43 기준으로 맞추기",
+          "source": "P3J3__023 회상 일괄",
+          "link_ids": [
+            "D1__039__004",
+            "DR1__021__063"
+          ]
+        },
+        {
+          "id": "S005",
+          "kind": "flashback_scan",
+          "note": "같은 줄을 쓰는 DR1__021__063는 보여 주는 회상(scene_present+표지 줄)인데 이 기록은 past_before_scene → 결정 35·36·43 기준으로 맞추기",
+          "source": "P3J3__023 회상 일괄",
+          "link_ids": [
+            "D1__146__004",
+            "DR1__021__063"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__039__004": "4ae3864fb7f861a80924e71c7bbb096f1ea8dbb951947161364676cf824141f0",
+        "DR1__021__063": "d20cdeae2df3217429661ea36c42ba855555fc926ff7518e0f5d3d1007bf172b",
+        "D1__146__004": "f9bd51c72e03ca1ba7edfc759b62c407f52dca1e7e7ba82cc7dcbca260c523ba"
+      }
+    },
+    {
+      "task_id": "T0115",
+      "link_ids": [
+        "D1__204__008",
+        "D1__204__009"
+      ],
+      "items": [
+        {
+          "id": "S006",
+          "kind": "flashback_scan",
+          "note": "같은 줄을 쓰는 D1__204__009는 보여 주는 회상(scene_present+표지 줄)인데 이 기록은 past_before_scene → 결정 35·36·43 기준으로 맞추기",
+          "source": "P3J3__023 회상 일괄",
+          "link_ids": [
+            "D1__204__008",
+            "D1__204__009"
+          ]
+        }
+      ],
+      "base_sha": {
+        "D1__204__008": "fc177be95e205fe3f4ec92132ab96a0e9104ea31b8e547eeef56780d7ddea98a",
+        "D1__204__009": "4f58c0b2af482d909d1cd73ab0d049887672db71cf942661f7478cf519ae904a"
+      }
+    }
+  ],
+  "line_only": []
+}

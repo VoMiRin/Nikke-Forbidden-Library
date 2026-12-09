@@ -1,0 +1,720 @@
+{
+ "schema_version": "pass3-reflect-followups-manual-0.1.0",
+ "note": "P3F 2회차 손 과제(12-10): 사용자 결정(안건 1~4, 자잘한 안건)과 1회차 안건의 2회차 후보, 사슬 고침(CHAIN_MISLINKED). 나눈 새 기록·기계 정리 2회차 대기열은 도구가 따로 넣는다",
+ "items": [
+  {
+   "id": "M001",
+   "kind": "user_decision",
+   "link_ids": [
+    "D1__131__034"
+   ],
+   "note": "여러 날 이어 일한 임시 근무(휴가 내고 분점 근무) = affiliation으로 고친다. 같은 줄의 마스트 D1__184__033은 1회차에서 affiliation",
+   "source": "12-10 사용자 결정 안건 1(결정 28 보강)"
+  },
+  {
+   "id": "M002",
+   "kind": "user_decision",
+   "link_ids": [
+    "DR1__018__015",
+    "DR1__018__016",
+    "DR1__018__018"
+   ],
+   "note": "프리바티 메이드 카페 임시·가끔 근무 = affiliation으로 고친다(이벤트 기간 임시 메이드, 가끔 도와줌 모두). 같은 L48 드레이크 D1__181__001은 affiliation",
+   "source": "12-10 사용자 결정 안건 1"
+  },
+  {
+   "id": "M003",
+   "kind": "user_decision",
+   "link_ids": [
+    "DR1__019__044"
+   ],
+   "note": "아르카나 \"저희 도서관\" = 상시 사서 → affiliation",
+   "source": "12-10 사용자 결정 안건 1"
+  },
+  {
+   "id": "M004",
+   "kind": "user_decision",
+   "link_ids": [
+    "DR4__001__006"
+   ],
+   "note": "레이블 = 방주 도서관 상시 사서 → affiliation",
+   "source": "12-10 사용자 결정 안건 1"
+  },
+  {
+   "id": "M005",
+   "kind": "user_decision",
+   "link_ids": [
+    "C1__189__012"
+   ],
+   "note": "핵심 답(이름 브라이언)은 두 갈래 모두 나옴(persona_on_frontline_19 L71·L240) → branch_only_reveal false, 확신도 1회차 전 값(유력한 해석)으로. 재정부 소속은 갈래 1에서만이라고 rationale에 적는다",
+   "source": "12-10 사용자 결정 안건 3(결정 47 핵심 답 기준)"
+  },
+  {
+   "id": "M006",
+   "kind": "user_decision",
+   "link_ids": [
+    "C1__120__019"
+   ],
+   "note": "핵심 답(구세주·기적 = 환각)은 두 갈래 모두 나옴(kill_the_lord_13 L49·L125) → branch_only_reveal false, 확신도 유력한 해석으로. 남편 사망은 갈래 1에서만이라고 rationale에 적는다",
+   "source": "12-10 사용자 결정 안건 3"
+  },
+  {
+   "id": "M007",
+   "kind": "user_decision",
+   "link_ids": [
+    "C1__120__024",
+    "C1__120__026",
+    "C1__120__027",
+    "C1__144__013",
+    "C1__174__002",
+    "C1__189__003",
+    "C1__231__015",
+    "C1__233__004",
+    "C1__251__017",
+    "C1__284__001"
+   ],
+   "note": "1회차에서 갈래 공개(branch_only_reveal true·가능성)로 둔 기록. 핵심 답이 모든 갈래에 나오는지 원문으로 확인: 모든 갈래에 나오면 false·확신도 되돌림·갈래만의 덧붙임은 rationale에, 아니면 그대로",
+   "source": "12-10 사용자 결정 안건 3"
+  },
+  {
+   "id": "M008",
+   "kind": "user_decision",
+   "link_ids": [
+    "C1__270__003",
+    "C1__012__001"
+   ],
+   "note": "끝점과 질문·답이 같은 C 겹침 → 하나만 남기고 나머지 SAME_STATE_SPLIT 철회. 남길 쪽 = 근거가 더 온전한 쪽, 같으면 원래 맞던 쪽. 철회 쪽에만 있는 줄(블랙스미스 fading_affection_7202 L23-25 등)은 남는 쪽에 옮긴다",
+   "source": "12-10 사용자 결정 안건 4"
+  },
+  {
+   "id": "M009",
+   "kind": "user_decision",
+   "link_ids": [
+    "D1__039__040",
+    "D1__039__065",
+    "D1__039__045"
+   ],
+   "note": "바이퍼가 \"그랬더니···\"~\"그렇게 말하는 거 있지?\"로 감싼 회고는 화면이 과거로 넘어가지 않으므로 past_before_scene. anchor = script enter_heaven_03 L75(\"처음 E.H.가 리더로 온 자리에서\")",
+   "source": "12-10 사용자 결정 자잘한 안건 1"
+  },
+  {
+   "id": "M010",
+   "kind": "user_decision",
+   "link_ids": [
+    "D1__021__001"
+   ],
+   "note": "겹겹 회상 표지는 관계가 나오는 구간에 가장 가까운 표지: anchor를 absolute_14 L2 → L52(\"라피를 만나고.\")로",
+   "source": "12-10 사용자 결정 자잘한 안건 3"
+  },
+  {
+   "id": "M011",
+   "kind": "user_decision",
+   "link_ids": [
+    "D1__136__164",
+    "D1__136__155"
+   ],
+   "note": "꿈 장면은 화면에 보여 주는 꿈이라 scene_present + 꿈 표지 anchor(155·156과 같게 2x2_love_2ch_02 L25). 맥락은 dream 유지",
+   "source": "12-10 사용자 결정 자잘한 안건 4"
+  },
+  {
+   "id": "M012",
+   "kind": "user_decision",
+   "link_ids": [
+    "D1__129__058"
+   ],
+   "note": "설정 속 칭호 양도(길로틴의 기억) = canon + claimed(claimants 클로이·길로틴). 칭호는 두 사람의 설정 안에서만 의미",
+   "source": "12-10 사용자 결정 자잘한 안건 5(결정 32 모양)"
+  },
+  {
+   "id": "M013",
+   "kind": "user_decision",
+   "link_ids": [
+    "D1__087__036"
+   ],
+   "note": "그 일이 장면으로 나오면 연표 번호가 없어도 anchor kind timeline: miracle_snow_07 L63(루피가 특별 의상을 줌)",
+   "source": "12-10 사용자 결정 자잘한 안건 7"
+  },
+  {
+   "id": "M014",
+   "kind": "user_decision",
+   "link_ids": [
+    "C1__089__012",
+    "C1__089__013"
+   ],
+   "note": "공개 줄 main_46_13 L77은 지휘관 추정, 확정 답은 013(main_46_15 L109) → 012 확신도 가능성(결정 25). 013은 판정 대상 아님 확인용",
+   "source": "12-10 사용자 결정 자잘한 안건 8"
+  },
+  {
+   "id": "M015",
+   "kind": "user_decision",
+   "link_ids": [
+    "D1__007__017",
+    "D1__007__018"
+   ],
+   "note": "방주에서 지휘관 직무로 일함·방주에서 추방(전초 기지 배속) = affiliation으로 되돌린다(1회차가 lore로 바꾼 것). rationale 다시 씀",
+   "source": "12-10 사용자 결정 자잘한 안건 9"
+  },
+  {
+   "id": "M016",
+   "kind": "user_decision",
+   "link_ids": [
+    "D1__046__014"
+   ],
+   "note": "도로시가 방주에서 전용 채널을 받았다는 아니스의 말 = 되살림(lore, 아니스 claimed, 유력한 해석). 끝점은 채널을 준 쪽 방주",
+   "source": "12-10 사용자 결정 자잘한 안건 18"
+  },
+  {
+   "id": "M017",
+   "kind": "user_decision",
+   "link_ids": [
+    "D1__148__055",
+    "D1__148__053"
+   ],
+   "note": "같은 장면 앞에 같은 쌍·방향·종류 053이 있으므로 055는 initial이 아니라 053에서 continues(order_basis script, 같은 장면 줄 순서). CHAIN_MISLINKED",
+   "source": "12-10 사용자 결정 자잘한 안건 20"
+  },
+  {
+   "id": "M018",
+   "kind": "user_decision",
+   "link_ids": [
+    "DR1__004__004"
+   ],
+   "note": "main_35_04 L30 \"···좋단 말이야. 여기.\"를 지지 근거에 더한다",
+   "source": "12-10 사용자 결정 자잘한 안건 21"
+  },
+  {
+   "id": "M019",
+   "kind": "user_decision",
+   "link_ids": [
+    "D1__013__026",
+    "D1__013__045",
+    "D1__013__029"
+   ],
+   "note": "슈엔 하인 발언은 장면마다 새 계기(결정 27) → 045(main_45_02, 연표 910)·029(chapter_50_24, 연표 970)를 슈엔 claimed로 되살려 026(520) → 045 → 029 continues(official_timeline)로 잇고, 026에 옮겨 온 그 줄(main_45_02 L135-140, chapter_50_24 L219-221)은 026에서 뺀다",
+   "source": "12-10 사용자 결정 자잘한 안건 22"
+  },
+  {
+   "id": "M020",
+   "kind": "chain",
+   "link_ids": [
+    "D1__054__042",
+    "D1__054__043"
+   ],
+   "note": "말(다짐) → 실행이면 043은 changes_from(결정 14). 지금 continues",
+   "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)"
+  },
+  {
+   "id": "M021",
+   "kind": "chain",
+   "link_ids": [
+    "DR1__008__043",
+    "DR1__008__044"
+   ],
+   "note": "'지도를 줄게' → 실제로 건넴: 결정 14면 044는 changes_from. 재판정 FALSE_CHANGE로 continues가 된 것을 원문으로 다시 본다",
+   "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)"
+  },
+  {
+   "id": "M022",
+   "kind": "chain",
+   "link_ids": [
+    "DR1__022__050",
+    "DR1__022__051"
+   ],
+   "note": "051 standalone → 050에서 continues가 맞는지(같은 상태 되풀이면 SAME_STATE_SPLIT)",
+   "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)"
+  },
+  {
+   "id": "M023",
+   "kind": "chain",
+   "link_ids": [
+    "D1__049__007",
+    "D1__049__001"
+   ],
+   "note": "007(해머링→드릴리) initial인데 같은 방향·주장자 앞 기록 001이 있음 → continues로 이을지",
+   "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)"
+  },
+  {
+   "id": "M024",
+   "kind": "chain",
+   "link_ids": [
+    "D1__103__026",
+    "D1__103__027"
+   ],
+   "note": "아인 '친구라고 하기엔' → '친구 되고 싶다', 둘 다 initial → 027을 026에서 changes_from으로 이을지",
+   "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)"
+  },
+  {
+   "id": "M025",
+   "kind": "chain",
+   "link_ids": [
+    "D1__030__018",
+    "D1__030__017",
+    "D1__030__056",
+    "D1__030__057"
+   ],
+   "note": "018(라푼젤→홍련) prev=017인데 017은 방향이 뒤집혀 홍련→라푼젤. 같은 방향 시작 056으로 이을지(057도 017을 가리킴)",
+   "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)"
+  },
+  {
+   "id": "M026",
+   "kind": "chain",
+   "link_ids": [
+    "D1__151__056",
+    "D1__151__057",
+    "D1__151__058",
+    "D1__151__059"
+   ],
+   "note": "나가→마르차나 사슬이 056→057(changes_from)·058(continues)로 갈라짐, 059←058. 058 prev를 057로 할지",
+   "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)"
+  },
+  {
+   "id": "M027",
+   "kind": "chain",
+   "link_ids": [
+    "D1__117__079",
+    "D1__117__078",
+    "D1__117__074"
+   ],
+   "note": "079 prev를 074로 둠(메모는 078). 078이 살아 있는 T.A.L.O.S.→킬로 affinity이고 074보다 뒤면 078로",
+   "source": "12-10 사용자 결정 안건 2(CHAIN_MISLINKED)"
+  },
+  {
+   "id": "M028",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__047__020",
+    "D1__047__022"
+   ],
+   "note": "같은 근거 red_ash_08 L18-25 → 020에서 뺄지",
+   "source": "P3F1 안건 [001]"
+  },
+  {
+   "id": "M029",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__012__012",
+    "D1__012__007",
+    "D1__012__009"
+   ],
+   "note": "되살린 007(footstep_walk_run_19 L20-36)과 012 근거 L31-36 겹침 / 009 initial이 L44-46·L65-73을 함께 품음 → 007 뒤 changes_from, 또는 L44-46을 007로",
+   "source": "P3F1 안건 [002]"
+  },
+  {
+   "id": "M030",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__110__058",
+    "D1__110__057"
+   ],
+   "note": "058(쌍방 claimed·화자 지휘관, mica_snowbuddy_03 L140-142)이 057(established)과 근거 겹침 → SAME_STATE_SPLIT 여부, L142 지문을 claimed로 둔 것",
+   "source": "P3F1 안건 [012]"
+  },
+  {
+   "id": "M031",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__145__003",
+    "D1__145__004"
+   ],
+   "note": "같은 상태 겹침(fatal_maid_06 L11-12)",
+   "source": "P3F1 안건 [013]"
+  },
+  {
+   "id": "M032",
+   "kind": "same_state",
+   "link_ids": [
+    "DI2__006__035",
+    "DI2__006__037"
+   ],
+   "note": "근거 겹침, 사슬이 둘로 갈림",
+   "source": "P3F1 안건 [013]"
+  },
+  {
+   "id": "M033",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__142__033",
+    "D1__142__036"
+   ],
+   "note": "결정 30 뒤 둘 다 쌍방·claimants [솔린,지휘관]·근거 겹침 → 같은 상태 합칠지",
+   "source": "P3F1 안건 [015]"
+  },
+  {
+   "id": "M034",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__110__034",
+    "D1__110__035"
+   ],
+   "note": "같은 화자·같은 줄(neverland_09 L14-17), 확신도만 다름(가능성/유력)",
+   "source": "P3F1 안건 [015]"
+  },
+  {
+   "id": "M035",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__158__016",
+    "D1__158__015"
+   ],
+   "note": "rouge_00 L14-15를 같이 씀(016 루주 claimed, 015 established) → 같은 상태 겹침?",
+   "source": "P3F1 안건 [024]"
+  },
+  {
+   "id": "M036",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__080__021",
+    "D1__080__056"
+   ],
+   "note": "결정 30 뒤 같은 근거·continues(021 엔더슨 claimed)",
+   "source": "P3F1 안건 [029]"
+  },
+  {
+   "id": "M037",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__091__021",
+    "D1__091__020"
+   ],
+   "note": "021(코코아 한 방향)과 020 근거 겹침",
+   "source": "P3F1 안건 [029]"
+  },
+  {
+   "id": "M038",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__064__019",
+    "D1__064__026"
+   ],
+   "note": "같은 줄 gingerbreadhouse_05 L25-30(019 신데렐라 주장 쌍방, 026 1회차에서 신데렐라 추가)",
+   "source": "P3F1 안건 [028]"
+  },
+  {
+   "id": "M039",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__109__042",
+    "D1__109__041"
+   ],
+   "note": "042(베스티 쌍방)가 041과 같은 문답 → 철회 검토",
+   "source": "P3F1 안건 [030]"
+  },
+  {
+   "id": "M040",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__135__058",
+    "D1__135__060"
+   ],
+   "note": "058(롬 한 방향 넓은 신뢰)이 060과 줄 겹침. 1회차 판정자는 유지 제안 → 확인",
+   "source": "P3F1 안건 [030]"
+  },
+  {
+   "id": "M041",
+   "kind": "direction",
+   "link_ids": [
+    "D1__064__045",
+    "D1__063__035"
+   ],
+   "note": "같은 근거 gingerbreadhouse_17 L153-157(베르누이아 \"네 가족이 아니야\")인데 bidirectional이 true/false로 갈림 → 맞춘다",
+   "source": "P3F1 안건 [032]"
+  },
+  {
+   "id": "M042",
+   "kind": "direction",
+   "link_ids": [
+    "D1__175__034"
+   ],
+   "note": "바하무트→베히모스(false·claimed, 말한 이 베히모스) 방향이 거꾸로일 수 있음",
+   "source": "P3F1 안건 [032]"
+  },
+  {
+   "id": "M043",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__201__034",
+    "D1__201__035"
+   ],
+   "note": "034(아르카나 방향)·035(쌍방, 1회차에서 아르카나 추가) 겹침",
+   "source": "P3F1 안건 [031]"
+  },
+  {
+   "id": "M044",
+   "kind": "same_state",
+   "link_ids": [
+    "DR1__011__040",
+    "DR1__011__041",
+    "DR1__011__042"
+   ],
+   "note": "040·041 같은 화자·같은 줄 L83 → 합칠지(042가 040을 prev로)",
+   "source": "P3F1 안건 [031]"
+  },
+  {
+   "id": "M045",
+   "kind": "anchor",
+   "link_ids": [
+    "D1__010__025",
+    "D1__010__027"
+   ],
+   "note": "025 past_before_scene인데 근거가 L42 회상 표지 뒤 보여 주는 회상 안 → scene_present·anchor를 027과 맞춘다",
+   "source": "P3F1 안건 [037]"
+  },
+  {
+   "id": "M046",
+   "kind": "confidence",
+   "link_ids": [
+    "C1__271__037"
+   ],
+   "note": "FA 회차 기억 전제(결정 37)로 가능성 → 유력한 해석 다시 볼 여지",
+   "source": "P3F1 안건 [036]"
+  },
+  {
+   "id": "M047",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__121__030",
+    "D1__121__027"
+   ],
+   "note": "030(소다 claimed 감사)·027(같은 악수 장면 쌍방 established) 겹침 경계",
+   "source": "P3F1 안건 [040]"
+  },
+  {
+   "id": "M048",
+   "kind": "claimant",
+   "link_ids": [
+    "DI2__002__011"
+   ],
+   "note": "claimants에 목단 넣을지(L46 자기 말)",
+   "source": "P3F1 안건 [039]"
+  },
+  {
+   "id": "M049",
+   "kind": "claimant",
+   "link_ids": [
+    "DI2__003__035"
+   ],
+   "note": "command claimants에 헬름 넣을지(L108-110 확인)",
+   "source": "P3F1 안건 [039]"
+  },
+  {
+   "id": "M050",
+   "kind": "direction",
+   "link_ids": [
+    "DI2__003__042"
+   ],
+   "note": "지휘관→헬름인데 근거가 헬름→지휘관 줄 → 방향 재검토",
+   "source": "P3F1 안건 [039]"
+  },
+  {
+   "id": "M051",
+   "kind": "anchor",
+   "link_ids": [
+    "D1__047__041"
+   ],
+   "note": "같은 last_kingdom_32 보여 주는 회상인데 past_before_scene → scene_present·L33 표지",
+   "source": "P3F1 안건 [044]"
+  },
+  {
+   "id": "M052",
+   "kind": "anchor",
+   "link_ids": [
+    "D1__188__022",
+    "D1__188__023"
+   ],
+   "note": "anchor에 L77(현재 시점 표지)이 함께 들어 있음 → 뺄지",
+   "source": "P3F1 안건 [044]"
+  },
+  {
+   "id": "M053",
+   "kind": "anchor",
+   "link_ids": [
+    "DR1__005__031",
+    "DR1__005__029"
+   ],
+   "note": "031 anchor null, 같은 회상 줄 029·030·032는 maria-n_20 L135-137 → 맞출지",
+   "source": "P3F1 안건 [049]"
+  },
+  {
+   "id": "M054",
+   "kind": "anchor",
+   "link_ids": [
+    "D1__145__068",
+    "D1__145__069"
+   ],
+   "note": "표지 없는 회상 속 두 과거 시점, anchor 따로(L41-49/L47-54) → 같은 회상이면 하나로(겹겹 표지는 가장 가까운 표지)",
+   "source": "P3F1 안건 [047]"
+  },
+  {
+   "id": "M055",
+   "kind": "scope",
+   "link_ids": [
+    "D1__165__011"
+   ],
+   "note": "white_memory_19 정사 과거 회상인데 branch → 결정 16으로 canon(165__007~010은 1회차에서 canon)",
+   "source": "P3F1 안건 [051]"
+  },
+  {
+   "id": "M056",
+   "kind": "chain",
+   "link_ids": [
+    "DR1__002__034",
+    "DR1__002__023"
+   ],
+   "note": "사슬을 1회차에서 보지 않음 → 확인",
+   "source": "P3F1 안건 [059]"
+  },
+  {
+   "id": "M057",
+   "kind": "chain",
+   "link_ids": [
+    "D1__129__048",
+    "D1__129__046",
+    "D1__129__033"
+   ],
+   "note": "048(standalone)·046(Honey 제안) 사슬 후보(연표 없음, 결정 26) / 033은 clothing_store_03 L106-107이 지지·반대 근거에 함께 → 정리",
+   "source": "P3F1 안건 [060]"
+  },
+  {
+   "id": "M058",
+   "kind": "anchor",
+   "link_ids": [
+    "D1__143__010",
+    "D1__143__011"
+   ],
+   "note": "같은 tt23 L39-45 겹침·anchor 다름",
+   "source": "P3F1 안건 [061]"
+  },
+  {
+   "id": "M059",
+   "kind": "anchor",
+   "link_ids": [
+    "DR1__017__003",
+    "DR1__017__004",
+    "DR1__017__005",
+    "DR1__017__006"
+   ],
+   "note": "003(naga_04 보여 주는 회상인데 past, L48-51) → 004·005와 맞추고, 006 anchor 다름 확인",
+   "source": "P3F1 안건 [061]"
+  },
+  {
+   "id": "M060",
+   "kind": "anchor",
+   "link_ids": [
+    "DI2__008__054",
+    "DI2__008__055",
+    "DI2__008__056"
+   ],
+   "note": "anchor를 회상 표지 L41로 바꿀지",
+   "source": "P3F1 안건 [061]"
+  },
+  {
+   "id": "M061",
+   "kind": "scope",
+   "link_ids": [
+    "D1__122__042",
+    "D1__122__044"
+   ],
+   "note": "실제 메이든→지휘관 감정인데 roleplay → canon",
+   "source": "P3F1 안건 [065]"
+  },
+  {
+   "id": "M062",
+   "kind": "anchor",
+   "link_ids": [
+    "D1__129__057"
+   ],
+   "note": "anchor null → ice_dragon_saga_21 L86(길로틴의 기억 표지)",
+   "source": "P3F1 안건 [065]"
+  },
+  {
+   "id": "M063",
+   "kind": "revive",
+   "link_ids": [
+    "D1__023__037",
+    "D1__023__036"
+   ],
+   "note": "철회된 037(T.A.L.O.S. claimed, last_kingdom_02 L86-91)은 되살린 038·039와 같은 모양 → 결정 27(되풀이는 같은 화자만)로 되살릴지. 되살리면 036에서 그 줄을 뺀다",
+   "source": "P3F1 안건 [069]"
+  },
+  {
+   "id": "M064",
+   "kind": "anchor",
+   "link_ids": [
+    "D1__130__052",
+    "D1__130__055"
+   ],
+   "note": "anchor null → 054처럼 unbreakable_sphere_21 L93 script(결정 36)",
+   "source": "P3F1 안건 [068]"
+  },
+  {
+   "id": "M065",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__164__079",
+    "D1__164__086"
+   ],
+   "note": "079 근거 marciana_04 L35-36이 086(사과 established) 핵심 줄과 겹침 → 같은 상태를 둘로 나눈 것인지",
+   "source": "P3F1 안건 [068]"
+  },
+  {
+   "id": "M066",
+   "kind": "same_state",
+   "link_ids": [
+    "DR1__001__018",
+    "DR1__001__017"
+   ],
+   "note": "018(claimed, maria-n_19 L152-155)과 017(established, L150-157) 줄 겹침",
+   "source": "P3F1 안건 [069]"
+  },
+  {
+   "id": "M067",
+   "kind": "same_state",
+   "link_ids": [
+    "D1__008__024",
+    "D1__008__026",
+    "D1__008__028",
+    "D1__008__030",
+    "D1__008__031",
+    "D1__008__004"
+   ],
+   "note": "024·026·028·030·031이 004의 근거 줄 project_matis_09 L14를 함께 들고 있음 → 맞는지",
+   "source": "P3F1 안건 [069]"
+  },
+  {
+   "id": "M068",
+   "kind": "chain",
+   "link_ids": [
+    "D1__006__021",
+    "D1__006__020"
+   ],
+   "note": "021(main_01_11 연표 120)이 020(main_43_13 연표 860, 네온 탄생 회상)에서 continues·script → 연표 거꾸로 사슬",
+   "source": "P3F1 안건 [045]"
+  },
+  {
+   "id": "M069",
+   "kind": "chain",
+   "link_ids": [
+    "D1__125__018"
+   ],
+   "note": "되살린 앞 기록을 prev로 되돌리는 코드가 없어 PREV_LINK_RETRACTED로 적었음 → CHAIN_MISLINKED로 prev 확인",
+   "source": "P3F1 안건 [001]"
+  }
+ ],
+ "deferred": [
+  {
+   "note": "미란다 감찰관 신분 첫 진술(miranda_00 L67 → 중앙정부 감사부)·미란다→지휘관 신뢰",
+   "source": "P3F1 안건 [057]·12-10",
+   "to": "다음 증분(애장품 스토리)"
+  },
+  {
+   "note": "좁은 노드 등록 후보: 아우터 림 구역(빅 마담 조직, D1__173__037), 방주의 동물(해피 주, D1__206__009)",
+   "source": "P3F1 안건 [025]·12-10",
+   "to": "다음 증분 A-2"
+  },
+  {
+   "note": "보호소(A2__065#E2) = 바우 와우 파라다이스(A2__058#E12) 합치기(사용자, bow_wow_paradise_12 L9)",
+   "source": "12-10 사용자",
+   "to": "다음 증분 A-2"
+  }
+ ]
+}
