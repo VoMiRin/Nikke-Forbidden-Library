@@ -1209,7 +1209,12 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false }
   const skipNeonOnly = !all && g >= SKIP_NEON_ONLY_RETRACT_FROM_GROUP;
   const skipped = skipNeonOnly ? dis.disagreements.filter(neonOnlyRetract).map((x) => x.link_id) : [];
   const skippedSet = new Set(skipped);
-  const rows = new Map(dis.disagreements.filter((x) => !skippedSet.has(x.link_id)).map((x) => [x.link_id, x]));
+  // 이미 출력이 있는 묶음은 그대로 두고, 그 묶음이 맡지 않은 갈림만 새 묶음으로 뒤에 붙인다(감사 카드가 더해져 갈림이 늘어난 경우)
+  const oldPlan = new Map((readJsonIfExists(G.adjPlan(g))?.bundles ?? []).map((b) => [b.bundle_id, b]));
+  const kept = [...oldPlan.values()].filter((b) => fs.existsSync(path.join(G.adjShards, `${b.bundle_id}.json`)));
+  const keptIds = new Set(kept.flatMap((b) => b.link_ids));
+  const offset = Math.max(0, ...kept.map((b) => Number(b.bundle_id.split('__')[1])));
+  const rows = new Map(dis.disagreements.filter((x) => !skippedSet.has(x.link_id) && !keptIds.has(x.link_id)).map((x) => [x.link_id, x]));
 
   const units = [];
   for (const bid of grp.bundles) {
@@ -1230,19 +1235,10 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false }
   }
 
   fs.mkdirSync(G.adjBundles, { recursive: true });
-  const planBundles = [];
-  // 이미 출력이 있는 묶음은 입력을 다시 쓰지 않는다(묶음 나누기는 갈린 기록만으로 정해져 ID가 그대로다)
-  const oldPlan = new Map((readJsonIfExists(G.adjPlan(g))?.bundles ?? []).map((b) => [b.bundle_id, b]));
+  const planBundles = [...kept];
   packs.forEach((pk, i) => {
-    const bundleId = `P3J${g}__${pad(i + 1)}`;
+    const bundleId = `P3J${g}__${pad(offset + i + 1)}`;
     const kind = pk.kind;
-    const ids = pk.units.flatMap((u) => u.records.map((r) => r.link_id));
-    const old = oldPlan.get(bundleId);
-    if (old && fs.existsSync(path.join(G.adjShards, `${bundleId}.json`))) {
-      if (JSON.stringify(old.link_ids) !== JSON.stringify(ids)) throw new Error(`${bundleId}: 출력이 있는데 맡은 기록이 바뀌었다`);
-      planBundles.push(old);
-      return;
-    }
     const items = [];
     const context = [];
     const ranges = [];

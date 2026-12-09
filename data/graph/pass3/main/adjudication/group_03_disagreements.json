@@ -2,8 +2,8 @@
   "schema_version": "pass3-adjudication-0.1.0",
   "run": "main",
   "group": 3,
-  "generated_at": "2026-12-08T16:46:10.878Z",
-  "audited": 1605,
+  "generated_at": "2026-12-09T02:22:02.534Z",
+  "audited": 1707,
   "strata": {
     "confirmed_low": {
       "audited": 65,
@@ -22,8 +22,8 @@
       "disagree": 74
     },
     "rejudge": {
-      "audited": 453,
-      "disagree": 86
+      "audited": 555,
+      "disagree": 97
     }
   },
   "fix_sample": {
@@ -40,11 +40,11 @@
     "expand_strata": []
   },
   "confidence": {
-    "same": 970,
-    "one": 257,
+    "same": 1016,
+    "one": 300,
     "two": 2
   },
-  "evidence_tier_differs": 347,
+  "evidence_tier_differs": 360,
   "disagreements": [
     {
       "audit_id": "A3_0002",
@@ -19802,6 +19802,743 @@
         "verdict": "CONFIRMED",
         "evidence_tier": "INFERRED",
         "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1611",
+      "link_id": "C1__251__022",
+      "kind": "C",
+      "bundle_id": "P3_C__026",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NOT_A_REVEAL",
+            "line_refs": [
+              {
+                "scene_id": "mihara_bondingchain_04",
+                "line_start": 68,
+                "line_end": 69,
+                "quote": "미하라: 후후, 그렇게··· 세이렌이 이 돌에 그 사람의 얼굴을 새겨주었지.\n미하라가 돌멩이에 새겨진 얼굴을 바라보았다."
+              },
+              {
+                "scene_id": "unbreakable_sphere_18",
+                "line_start": 138,
+                "line_end": 139,
+                "quote": "지엔: 알겠지만, 살아있는 니케의 바디 안에 랩쳐의 코어를 넣는 건,\n지엔: 사실상 죽겠다고 말하는 거랑 다름없는 거라서요."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "subject:WRONG_SUBJECT",
+            "record_whole:NOT_A_REVEAL"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "INFERRED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "rationale:RATIONALE_OVERREACH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1621",
+      "link_id": "B1__event_lost_relics__white_memory__part_001__020",
+      "kind": "B",
+      "bundle_id": "P3_B__007",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "FALSE_IDENTITY_REVEAL",
+            "line_refs": [
+              {
+                "scene_id": "white_memory_page_1001220",
+                "line_start": 2,
+                "line_end": 2,
+                "quote": "검은 든 채, 강물 앞에 선 홍련은 물속에서 유유히 헤엄치는 물고기를 향해 검을 살짝 휘둘렀다."
+              },
+              {
+                "scene_id": "white_memory_page_1001220",
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "홍련은 강물 앞에서 제대로 자세를 잡고, 스노우 화이트는 물고기를 잔뜩 잡아갈 수 있다는 희망에 차 눈을 빛냈다."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "EXTRACTED",
+          "issues": [
+            "reveals_identity:FALSE_IDENTITY_REVEAL"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1627",
+      "link_id": "C1__043__014",
+      "kind": "C",
+      "bundle_id": "P3_C__013",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "CLUE_TO_CLUE_ONLY",
+            "line_refs": [
+              {
+                "scene_id": "chapter_50_03",
+                "line_start": 186,
+                "line_end": 186,
+                "quote": "피노키오: 아저씨. 나는 무엇이니?"
+              },
+              {
+                "scene_id": "main_40_03",
+                "line_start": 113,
+                "line_end": 113,
+                "quote": "나유타: 일단 피노키오 소저는 니케로 추정되오."
+              },
+              {
+                "scene_id": "main_40_03",
+                "line_start": 120,
+                "line_end": 121,
+                "quote": "맥스웰: 그런데 성장했다고? 말이 돼?\n나유타: 소인도 그것이 의문이외다."
+              },
+              {
+                "scene_id": "main_40_03",
+                "line_start": 126,
+                "line_end": 127,
+                "quote": "맥스웰: 니케가··· 맞긴 한 거지?\n나유타: 아마도 그럴 것이외다."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "subject:WRONG_SUBJECT"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "subject:WRONG_SUBJECT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "subject:WRONG_SUBJECT"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1642",
+      "link_id": "B1__event_lost_relics__fading_affection__part_005__005",
+      "kind": "B",
+      "bundle_id": "P3_B__005",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "confidence": "유력한 해석",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "fading_affection_2315",
+                "line_start": 2,
+                "line_end": 4,
+                "quote": "지휘관이 두려워할 만한 마리안, 자신의 변화.\n기억의 공백.\n순간, 마리안은 마리아 박사와의 기억을 떠올린다."
+              },
+              {
+                "scene_id": "fading_affection_2315",
+                "line_start": 12,
+                "line_end": 14,
+                "quote": "마리안이 침식에 걸린 동안···.\n\"마리안?\"\n지휘관은 어떻게 됐을까?"
+              }
+            ]
+          },
+          {
+            "field": "reveals_identity",
+            "code": "FALSE_IDENTITY_REVEAL",
+            "line_refs": [
+              {
+                "scene_id": "fading_affection_2313",
+                "line_start": 2,
+                "line_end": 3,
+                "quote": "\"마리안?\"\n지휘관은 마리안이 계속 말이 없자, 걱정 가득한 눈으로 바라본다."
+              },
+              {
+                "scene_id": "fading_affection_2316",
+                "line_start": 5,
+                "line_end": 8,
+                "quote": "\"아니요. 정리하고 가요.\"\n\"···마리안?\"\n\"다녀올게요, 지휘관.\"\n\"마리안?!\""
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "INFERRED",
+          "issues": []
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "confidence:CONFIDENCE_TOO_HIGH",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1647",
+      "link_id": "C1__038__013",
+      "kind": "C",
+      "bundle_id": "P3_C__043",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "AMBIGUOUS",
+        "confidence": "판단 보류",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NOT_A_REVEAL",
+            "line_refs": [
+              {
+                "scene_id": "fading_affection_6211",
+                "line_start": 11,
+                "line_end": 12,
+                "quote": "마리안이 붉은 하늘 위로 몸을 맡긴다.\n꽃이 떨어져내렸다."
+              },
+              {
+                "scene_id": "fading_affection_2121",
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "마리안의 눈앞에 파란 장미가 내밀어졌다."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "UNDECIDED",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "link_verdict:NOT_A_REVEAL",
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        },
+        {
+          "verdict": "UNDECIDED",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "link_verdict:EVIDENCE_NOT_SUPPORT"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "AMBIGUOUS",
+        "issues": [
+          "link_verdict:EVIDENCE_NOT_SUPPORT",
+          "confidence:CONFIDENCE_TOO_HIGH",
+          "rationale:RATIONALE_OVERREACH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1648",
+      "link_id": "C1__208__001",
+      "kind": "C",
+      "bundle_id": "P3_C__014",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NOT_A_REVEAL",
+            "line_refs": [
+              {
+                "scene_id": "코인_러시_00",
+                "line_start": 139,
+                "line_end": 142,
+                "quote": "아니스: 보고 있는 동안 즐겁다. 아주 잠깐이지만 즐겁다.\n아니스: 그 잠깐을 위해 목숨을 거는 사람들도 있는 거야.\n아니스: ··· ···.\n아니스: 그렇지. 있지. 있었지."
+              },
+              {
+                "scene_id": "main_42_12",
+                "line_start": 32,
+                "line_end": 32,
+                "quote": "아니스: ···저런 것들 때문에 목숨을 걸었단 말이지. 내가."
+              },
+              {
+                "scene_id": "main_42_12",
+                "line_start": 54,
+                "line_end": 55,
+                "quote": "아니스: 그런 걸 위해 춤추고 노래하고, 목숨을 걸.\n아니스: 그럴 가치가 있다고 생각해?"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "record_whole:NOT_A_REVEAL",
+            "rationale:QUOTE_CONTEXT_DISTORTED"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "rationale:RATIONALE_OVERREACH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1672",
+      "link_id": "C1__119__028",
+      "kind": "C",
+      "bundle_id": "P3_C__022",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NOT_A_REVEAL",
+            "line_refs": [
+              {
+                "scene_id": "booms_day_12",
+                "line_start": 55,
+                "line_end": 56,
+                "quote": "트로니: 방주의 동력원.\n트로니: 일레그한테도 보여주고 싶어."
+              },
+              {
+                "scene_id": "d.ark_hero_13",
+                "line_start": 5,
+                "line_end": 6,
+                "quote": "동력원에서 뿜어져 나오는 빛에 의해 붉게 물든 공간.\n그곳에 널브러진 수많은 시신들이 트로니 앞을 막아섰다."
+              },
+              {
+                "scene_id": "d.ark_hero_13",
+                "line_start": 13,
+                "line_end": 13,
+                "quote": "트로니가 머리를 흔들자, 다시 원래의 복도가 나타났다."
+              },
+              {
+                "scene_id": "d.ark_hero_13",
+                "line_start": 35,
+                "line_end": 35,
+                "quote": "일레그: 동력원의 정체를 숨기려는 세력에게 쫓기는 신세가 되는 계."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "link_verdict:NOT_A_REVEAL",
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1694",
+      "link_id": "C1__240__008",
+      "kind": "C",
+      "bundle_id": "P3_C__042",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NOT_A_REVEAL",
+            "line_refs": [
+              {
+                "scene_id": "rosanna_01",
+                "line_start": 208,
+                "line_end": 210,
+                "quote": "로산나: 어차피 이쪽 세계의 사실 따위 알아서 좋을 게 없고.\n로산나: 특히 침묵의 계율이 걸려 있는 정보 따위를 알게 되면.\n로산나: 그 자체만으로 꽤 위험해질 수 있거든."
+              },
+              {
+                "scene_id": "rosanna_02",
+                "line_start": 12,
+                "line_end": 17,
+                "quote": "로산나: 안토니는?\n콘실리에리: 살아 있더군요.\n콘실리에리: 추락 사고가 있었을 때, 실제로 떨어진 게 대역이었다는 것 같습니다.\n로산나: 명줄 하나 질기군.\n로산나: 뭐, 됐어.\n로산나: 이젠 정말로 가야할 곳에 갔으니, 미스터를 노릴 일도 없겠지."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "rationale:RATIONALE_OVERREACH"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "INFERRED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "issues": []
+      }
+    },
+    {
+      "audit_id": "A3_1701",
+      "link_id": "B1__event_lost_relics__fading_affection__part_004__006",
+      "kind": "B",
+      "bundle_id": "P3_B__004",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "AMBIGUOUS",
+        "confidence": "판단 보류",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "fading_affection_2266",
+                "line_start": 6,
+                "line_end": 8,
+                "quote": "마리안과 지휘관이 블랙스미스의 코어를 향해 집중 사격했다.\n\"제발···!\"\n\"부서져라!!\""
+              },
+              {
+                "scene_id": "fading_affection_3129",
+                "line_start": 4,
+                "line_end": 7,
+                "quote": "귓가에 그날의 소리가 들려오는 듯했다.\n투두두두두-\n[\"제발···!\"]\n[\"부서져라!!\"]"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "reveals_identity:FALSE_IDENTITY_REVEAL",
+            "rationale:RATIONALE_OVERREACH",
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "rationale:RATIONALE_OVERREACH",
+            "reveals_identity:FALSE_IDENTITY_REVEAL",
+            "link_verdict:EVIDENCE_NOT_SUPPORT",
+            "confidence:CONFIDENCE_TOO_HIGH"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "AMBIGUOUS",
+        "issues": [
+          "reveals_identity:FALSE_IDENTITY_REVEAL",
+          "rationale:RATIONALE_OVERREACH",
+          "link_verdict:EVIDENCE_NOT_SUPPORT",
+          "confidence:CONFIDENCE_TOO_HIGH"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1703",
+      "link_id": "C1__211__026",
+      "kind": "C",
+      "bundle_id": "P3_C__039",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "AMBIGUOUS",
+        "confidence": "판단 보류",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "CLUE_TO_CLUE_ONLY",
+            "line_refs": [
+              {
+                "scene_id": "하모니큐브관찰일지_00",
+                "line_start": 5,
+                "line_end": 8,
+                "quote": "어쩌다 이곳까지 흘러들어왔는지는 기억나지 않는다.\n랩쳐와 전투를 했던 것 같은데, 정신을 차리고 보니 이 꼴이다.\n머리 위엔 하모니 큐브가 떠 있고, 나는 움직일 수 없다.\n하모니 큐브는 열심히 활동하는 듯하다."
+              },
+              {
+                "scene_id": "반드시사수하라_01",
+                "line_start": 2,
+                "line_end": 7,
+                "quote": "하, 하모니 큐브 발견! 하모니 큐브 발견!\n젠장···! 여기 방주 후보군이었잖아···!\n망할 놈의 고래는 왜 우리를 이런 곳으로···!\n지휘관은!\n노, 녹았다고? 하여간 이래서 인간은···!\n일단 주위의 랩쳐를 정리해!"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "RETRACT",
+          "evidence_tier": "AMBIGUOUS",
+          "issues": [
+            "record_whole:NOT_A_REVEAL"
+          ]
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "INFERRED",
+          "issues": []
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "AMBIGUOUS",
+        "issues": [
+          "link_verdict:EVIDENCE_NOT_SUPPORT",
+          "confidence:CONFIDENCE_TOO_HIGH",
+          "rationale:PRIOR_KNOWLEDGE_AS_EVIDENCE"
+        ]
+      }
+    },
+    {
+      "audit_id": "A3_1706",
+      "link_id": "C1__179__014",
+      "kind": "C",
+      "bundle_id": "P3_C__033",
+      "stratum": "rejudge",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "carbon"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "AMBIGUOUS",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "NOT_A_REVEAL",
+            "line_refs": [
+              {
+                "scene_id": "star_anis_06",
+                "line_start": 65,
+                "line_end": 67,
+                "quote": "아니스와 눈을 한번 마주친 후, PC 앞에 앉아 있는 프리카에게 USB를 건낸다.\n프리카: ···?\n요요: 프로그램이랑 매뉴얼이에요."
+              },
+              {
+                "scene_id": "star_anis_06",
+                "line_start": 72,
+                "line_end": 72,
+                "quote": "요요: 회사에 남는 계정 받아온 거니까 마음 놓고 써요."
+              },
+              {
+                "scene_id": "star_anis_07",
+                "line_start": 52,
+                "line_end": 55,
+                "quote": "요요가 품에서 작은 기계를 꺼내 든다.\n요요: 녹음 해놨어요.\n삣-\n요요: 프로그램과 매뉴얼은 내 작은 성의야."
+              },
+              {
+                "scene_id": "star_anis_07",
+                "line_start": 68,
+                "line_end": 69,
+                "quote": "요요: 리스크 관리 팀에서 편집해 줬어요.\n요요: 폭로하면 [1위 아이돌에게 열등감을 느껴 저지른 일]이라고 할 수 있겠죠."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "INFERRED",
+          "issues": []
+        },
+        {
+          "verdict": "NEEDS_FIX",
+          "evidence_tier": "INFERRED",
+          "issues": [
+            "rationale:QUOTE_CONTEXT_DISTORTED"
+          ]
+        }
+      ],
+      "carbon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "issues": [
+          "rationale:QUOTE_CONTEXT_DISTORTED"
+        ]
       }
     }
   ]

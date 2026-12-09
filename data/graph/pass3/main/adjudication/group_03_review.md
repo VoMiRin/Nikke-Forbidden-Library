@@ -1,13 +1,13 @@
-# Pass 3 회차군 3 감사 비교 (2026-12-08)
+# Pass 3 회차군 3 감사 비교 (2026-12-09)
 
-- 감사 카드 1605장, 갈림 347건
+- 감사 카드 1707장, 갈림 358건
 - confirmed_low: 65장 중 갈림 8
 - confirmed_high: 168장 중 갈림 23
 - fix_A: 721장 중 갈림 156
 - retract: 198장 중 갈림 74
-- rejudge: 453장 중 갈림 86
+- rejudge: 555장 중 갈림 97
 - 같은 수정(A)·같은 철회 표본 불일치율 25.0% (층마다 문턱 20%)
-- 확신도: 같음 970, 한 단계 차이 257(최종 값 유지), 두 단계 2 | evidence_tier 다름 347
+- 확신도: 같음 1016, 한 단계 차이 300(최종 값 유지), 두 단계 2 | evidence_tier 다름 360
 
 | 카드 | 기록 | 층 | 갈림 | 최종 | Neon | GPT 1 / 2 | 재판정 |
 |---|---|---|---|---|---|---|---|
@@ -358,6 +358,17 @@
 | A3_1597 | D1__007__017 | rejudge | neon_retract | NEEDS_FIX(유력한 해석, carbon) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT | NEEDS_FIX relation_type:WRONG_RELATION_TYPE / NEEDS_FIX relation_type:WRONG_RELATION_TYPE confidence:CONFIDENCE_TOO_HIGH | NEEDS_FIX relation_type:WRONG_RELATION_TYPE |
 | A3_1600 | DR1__001__074 | rejudge | neon_retract | NEEDS_FIX(유력한 해석, carbon) | RETRACT record_whole:SAME_STATE_SPLIT | NEEDS_FIX subject:DIRECTION_REVERSED target:DIRECTION_REVERSED / NEEDS_FIX subject:DIRECTION_REVERSED target:DIRECTION_REVERSED | NEEDS_FIX subject:DIRECTION_REVERSED target:DIRECTION_REVERSED |
 | A3_1604 | C1__211__020 | rejudge | neon_retract | CONFIRMED(가능성, carbon) | RETRACT record_whole:CLUE_TO_CLUE_ONLY | NEEDS_FIX rationale:RATIONALE_OVERREACH rationale:RATIONALE_OVERREACH / RETRACT record_whole:CLUE_TO_CLUE_ONLY | CONFIRMED |
+| A3_1611 | C1__251__022 | rejudge | neon_retract | NEEDS_FIX(가능성, carbon) | RETRACT record_whole:NOT_A_REVEAL | RETRACT subject:WRONG_SUBJECT record_whole:NOT_A_REVEAL / CONFIRMED | NEEDS_FIX rationale:RATIONALE_OVERREACH |
+| A3_1621 | B1__event_lost_relics__white_memory__part_001__020 | rejudge | neon_retract | CONFIRMED(유력한 해석, carbon) | RETRACT record_whole:FALSE_IDENTITY_REVEAL | NEEDS_FIX reveals_identity:FALSE_IDENTITY_REVEAL / CONFIRMED | CONFIRMED |
+| A3_1627 | C1__043__014 | rejudge | neon_retract | NEEDS_FIX(가능성, carbon) | RETRACT record_whole:CLUE_TO_CLUE_ONLY | NEEDS_FIX subject:WRONG_SUBJECT / NEEDS_FIX subject:WRONG_SUBJECT | NEEDS_FIX subject:WRONG_SUBJECT |
+| A3_1642 | B1__event_lost_relics__fading_affection__part_005__005 | rejudge | neon_retract | CONFIRMED(유력한 해석, carbon) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT reveals_identity:FALSE_IDENTITY_REVEAL | CONFIRMED / NEEDS_FIX confidence:CONFIDENCE_TOO_HIGH rationale:RATIONALE_OVERREACH | CONFIRMED |
+| A3_1647 | C1__038__013 | rejudge | neon_retract | NEEDS_FIX(판단 보류, carbon) | RETRACT record_whole:NOT_A_REVEAL | UNDECIDED link_verdict:NOT_A_REVEAL rationale:RATIONALE_OVERREACH / UNDECIDED link_verdict:EVIDENCE_NOT_SUPPORT | NEEDS_FIX link_verdict:EVIDENCE_NOT_SUPPORT confidence:CONFIDENCE_TOO_HIGH rationale:RATIONALE_OVERREACH |
+| A3_1648 | C1__208__001 | rejudge | neon_retract | NEEDS_FIX(가능성, carbon) | RETRACT record_whole:NOT_A_REVEAL | RETRACT record_whole:NOT_A_REVEAL rationale:QUOTE_CONTEXT_DISTORTED / NEEDS_FIX rationale:RATIONALE_OVERREACH | NEEDS_FIX rationale:RATIONALE_OVERREACH |
+| A3_1672 | C1__119__028 | rejudge | neon_retract | CONFIRMED(가능성, carbon) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX link_verdict:NOT_A_REVEAL confidence:CONFIDENCE_TOO_HIGH / CONFIRMED | CONFIRMED |
+| A3_1694 | C1__240__008 | rejudge | neon_retract | CONFIRMED(가능성, carbon) | RETRACT record_whole:NOT_A_REVEAL | NEEDS_FIX rationale:RATIONALE_OVERREACH / CONFIRMED | CONFIRMED |
+| A3_1701 | B1__event_lost_relics__fading_affection__part_004__006 | rejudge | neon_retract | NEEDS_FIX(판단 보류, carbon) | RETRACT record_whole:EVIDENCE_NOT_SUPPORT | NEEDS_FIX reveals_identity:FALSE_IDENTITY_REVEAL rationale:RATIONALE_OVERREACH confidence:CONFIDENCE_TOO_HIGH / NEEDS_FIX rationale:RATIONALE_OVERREACH reveals_identity:FALSE_IDENTITY_REVEAL link_verdict:EVIDENCE_NOT_SUPPORT confidence:CONFIDENCE_TOO_HIGH | NEEDS_FIX reveals_identity:FALSE_IDENTITY_REVEAL rationale:RATIONALE_OVERREACH link_verdict:EVIDENCE_NOT_SUPPORT confidence:CONFIDENCE_TOO_HIGH |
+| A3_1703 | C1__211__026 | rejudge | neon_retract | NEEDS_FIX(판단 보류, carbon) | RETRACT record_whole:CLUE_TO_CLUE_ONLY | RETRACT record_whole:NOT_A_REVEAL / CONFIRMED | NEEDS_FIX link_verdict:EVIDENCE_NOT_SUPPORT confidence:CONFIDENCE_TOO_HIGH rationale:PRIOR_KNOWLEDGE_AS_EVIDENCE |
+| A3_1706 | C1__179__014 | rejudge | neon_retract | NEEDS_FIX(가능성, carbon) | RETRACT record_whole:NOT_A_REVEAL | CONFIRMED / NEEDS_FIX rationale:QUOTE_CONTEXT_DISTORTED | NEEDS_FIX rationale:QUOTE_CONTEXT_DISTORTED |
 
 ## 갈린 기록의 원문 근거
 
@@ -2445,4 +2456,79 @@
 - Neon record_whole:CLUE_TO_CLUE_ONLY — 저주받은보석.txt_03 L9~9: 그녀의 몸 내부는 수정으로 가득 차 있었다.
 - Neon record_whole:CLUE_TO_CLUE_ONLY — main_30_11 L15~16: 드릴리: 수정한테 거의 다 잡아먹혔어. / 드릴리: 내부는 수정으로 거의 꽉 찬 상태라고 보면 돼.
 - Neon record_whole:CLUE_TO_CLUE_ONLY — main_30_11 L97~98: 카각. 카가각. / 해머링: ···음. 걸을 때 소리가 좀 이상하고, 옛날 게임처럼 동작이 뚝뚝 끊기긴 하지만 걸을 수 있슴다.
+
+### C1__251__022 (A3_1611)
+
+- 원 rationale: 질문: 주둔지 01에서 강해지기 위해 복도 끝 연구실로 향하며 '지금은 내가 할 수 있는 일을 하자. ···다녀올게.'라고 한 미하라는 무엇을 하러 가는 것인가 / 답: 글러트니를 잡을 힘을 얻기 위해 지엔과 거래하여 살아 있는 니케 바디 안에 랩쳐 코어를 넣는 실험을 받으러 가는 것(unbreakable_sphere_18 L138-L151) / 근거: 글러트니 탈출 직후 주둔지 01에 머무는 같은 시점(mihara_bondingchain_00 L6, L23)에 미하라가 강해지기 위해 지엔의 실험대 위에 오르기로 하는 장면과 이어진다.
+- Neon record_whole:NOT_A_REVEAL — mihara_bondingchain_04 L68~69: 미하라: 후후, 그렇게··· 세이렌이 이 돌에 그 사람의 얼굴을 새겨주었지. / 미하라가 돌멩이에 새겨진 얼굴을 바라보았다.
+- Neon record_whole:NOT_A_REVEAL — unbreakable_sphere_18 L138~139: 지엔: 알겠지만, 살아있는 니케의 바디 안에 랩쳐의 코어를 넣는 건, / 지엔: 사실상 죽겠다고 말하는 거랑 다름없는 거라서요.
+
+### B1__event_lost_relics__white_memory__part_001__020 (A3_1621)
+
+- 원 rationale: 강물 앞에서 검을 휘둘러 물고기를 반 토막 낸 뒤 이번엔 제대로 휘둘러 보겠다고 말한 목소리는 지문에서 강물 앞에 선 홍련의 발화로 직접 서술된다.
+- Neon record_whole:FALSE_IDENTITY_REVEAL — white_memory_page_1001220 L2~2: 검은 든 채, 강물 앞에 선 홍련은 물속에서 유유히 헤엄치는 물고기를 향해 검을 살짝 휘둘렀다.
+- Neon record_whole:FALSE_IDENTITY_REVEAL — white_memory_page_1001220 L12~12: 홍련은 강물 앞에서 제대로 자세를 잡고, 스노우 화이트는 물고기를 잔뜩 잡아갈 수 있다는 희망에 차 눈을 빛냈다.
+
+### C1__043__014 (A3_1627)
+
+- 원 rationale: 질문: 지금 모인 것들 중 자신과 같은 것이 하나도 없다며 랩칠리언에게 자신이 무엇인지 묻는 피노키오는 무엇인가 / 답: 피노키오를 직접 검사한 나유타는 몸을 이루는 물질과 코어·구조가 니케와 같아 니케로 추정된다고 한다(main_40_03 L113-L119). 일반 니케와 달리 성장하는 까닭은 나유타도 의문이라 하여 정체는 확정되지 않는다 / 근거: 같은 인물 피노키오의 종족에 대한 질문에 검사 결과로 일부 답한다. 추정에 그치므로 가능성이다.
+- Neon record_whole:CLUE_TO_CLUE_ONLY — chapter_50_03 L186~186: 피노키오: 아저씨. 나는 무엇이니?
+- Neon record_whole:CLUE_TO_CLUE_ONLY — main_40_03 L113~113: 나유타: 일단 피노키오 소저는 니케로 추정되오.
+- Neon record_whole:CLUE_TO_CLUE_ONLY — main_40_03 L120~121: 맥스웰: 그런데 성장했다고? 말이 돼? / 나유타: 소인도 그것이 의문이외다.
+- Neon record_whole:CLUE_TO_CLUE_ONLY — main_40_03 L126~127: 맥스웰: 니케가··· 맞긴 한 거지? / 나유타: 아마도 그럴 것이외다.
+
+### B1__event_lost_relics__fading_affection__part_005__005 (A3_1642)
+
+- 원 rationale: fading_affection_2315 L13의 '"마리안?"'은 직전(2313)부터 침묵하며 회상에 잠긴 마리안을 눈앞에서 부르는 동행자의 목소리로, 같은 연속 대화 장면인 2313 지문과 2316 마리안의 호칭을 통해 '지휘관'(char_지휘관)임이 직접 드러난다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — fading_affection_2315 L2~4: 지휘관이 두려워할 만한 마리안, 자신의 변화. / 기억의 공백. / 순간, 마리안은 마리아 박사와의 기억을 떠올린다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — fading_affection_2315 L12~14: 마리안이 침식에 걸린 동안···. / "마리안?" / 지휘관은 어떻게 됐을까?
+- Neon reveals_identity:FALSE_IDENTITY_REVEAL — fading_affection_2313 L2~3: "마리안?" / 지휘관은 마리안이 계속 말이 없자, 걱정 가득한 눈으로 바라본다.
+- Neon reveals_identity:FALSE_IDENTITY_REVEAL — fading_affection_2316 L5~8: "아니요. 정리하고 가요." / "···마리안?" / "다녀올게요, 지휘관." / "마리안?!"
+
+### C1__038__013 (A3_1647)
+
+- 원 rationale: 질문: 마리안이 창가에서 몸을 맡길 때 떨어져 내린 '꽃'은 무슨 꽃이며 어디서 난 것인가 / 답: 지휘관이 호수 산책로에서 마리안에게 건네준 파란 장미(fading_affection_2121 L9-L13) / 근거: 신도시 분기(2301→6211)에서는 꽃의 정체가 설명되지 않은 채 떨어지나, 같은 날의 다른 탐색 분기인 fading_affection_2121에서 지휘관이 마리안에게 길가에 핀 파란 장미를 선물한다.
+- Neon record_whole:NOT_A_REVEAL — fading_affection_6211 L11~12: 마리안이 붉은 하늘 위로 몸을 맡긴다. / 꽃이 떨어져내렸다.
+- Neon record_whole:NOT_A_REVEAL — fading_affection_2121 L9~9: 마리안의 눈앞에 파란 장미가 내밀어졌다.
+
+### C1__208__001 (A3_1648)
+
+- 원 rationale: 질문: 아니스가 과거형을 쓰며 떠올린, 보는 동안의 잠깐의 즐거움을 위해 목숨을 걸었던 사람들은 누구인가 / 답: 과거 방주의 아이돌로서 사람들을 위해 춤추고 노래하며 목숨을 걸었던 아니스 자신과 동료 아이돌들(main_42_12 L48-L55) / 근거: 코인_러시_00 L139-L142에서 아니스가 잠깐의 즐거움을 위해 목숨을 거는 사람들이 있었다고 회상하고, main_42_12 L32·L48-L55에서 과거 자신이 사람들을 위해 춤추고 노래하며 목숨을 걸었음을 직접 밝힌다.
+- Neon record_whole:NOT_A_REVEAL — 코인_러시_00 L139~142: 아니스: 보고 있는 동안 즐겁다. 아주 잠깐이지만 즐겁다. / 아니스: 그 잠깐을 위해 목숨을 거는 사람들도 있는 거야. / 아니스: ··· ···. / 아니스: 그렇지. 있지. 있었지.
+- Neon record_whole:NOT_A_REVEAL — main_42_12 L32~32: 아니스: ···저런 것들 때문에 목숨을 걸었단 말이지. 내가.
+- Neon record_whole:NOT_A_REVEAL — main_42_12 L54~55: 아니스: 그런 걸 위해 춤추고 노래하고, 목숨을 걸. / 아니스: 그럴 가치가 있다고 생각해?
+
+### C1__119__028 (A3_1672)
+
+- 원 rationale: 질문: 트로니가 일레그에게 보여주겠다고 한 방주의 동력원 공간에는 무엇이 있는가 / 답: 동력원의 빛에 붉게 물든 공간과 그곳에 널브러진 수많은 시신들(d.ark_hero_13 L5-L6) / 근거: d.ark_hero_13 L2-L13은 복도를 달리던 트로니가 본 환영이고 L13에서 머리를 흔들자 원래 복도가 나타나므로, 그 환영을 실제 동력원 공간의 광경으로 보려면 추론이 필요해 가능성이다.
+- Neon record_whole:NOT_A_REVEAL — booms_day_12 L55~56: 트로니: 방주의 동력원. / 트로니: 일레그한테도 보여주고 싶어.
+- Neon record_whole:NOT_A_REVEAL — d.ark_hero_13 L5~6: 동력원에서 뿜어져 나오는 빛에 의해 붉게 물든 공간. / 그곳에 널브러진 수많은 시신들이 트로니 앞을 막아섰다.
+- Neon record_whole:NOT_A_REVEAL — d.ark_hero_13 L13~13: 트로니가 머리를 흔들자, 다시 원래의 복도가 나타났다.
+- Neon record_whole:NOT_A_REVEAL — d.ark_hero_13 L35~35: 일레그: 동력원의 정체를 숨기려는 세력에게 쫓기는 신세가 되는 계.
+
+### C1__240__008 (A3_1694)
+
+- 원 rationale: 질문: 로산나가 침묵의 계율이 걸린 정보라 알면 위험하다며 지휘관에게 사실대로 말해 주지 않은, 지휘관을 노리는 자들의 정체는 무엇인가 / 답: 추락 사고 때 대역을 내세워 살아남은 안토니와 그 패거리였고, 콘실리에리가 그들을 정리했다(rosanna_02 L12-L17) / 근거: rosanna_01에서 로산나가 감춘 사실이 며칠 뒤 rosanna_02의 통화로 드러나지만, 감춘 정보가 바로 이것이라고 말하지는 않아 가능성이다.
+- Neon record_whole:NOT_A_REVEAL — rosanna_01 L208~210: 로산나: 어차피 이쪽 세계의 사실 따위 알아서 좋을 게 없고. / 로산나: 특히 침묵의 계율이 걸려 있는 정보 따위를 알게 되면. / 로산나: 그 자체만으로 꽤 위험해질 수 있거든.
+- Neon record_whole:NOT_A_REVEAL — rosanna_02 L12~17: 로산나: 안토니는? / 콘실리에리: 살아 있더군요. / 콘실리에리: 추락 사고가 있었을 때, 실제로 떨어진 게 대역이었다는 것 같습니다. / 로산나: 명줄 하나 질기군. / 로산나: 뭐, 됐어. / 로산나: 이젠 정말로 가야할 곳에 갔으니, 미스터를 노릴 일도 없겠지.
+
+### B1__event_lost_relics__fading_affection__part_004__006 (A3_1701)
+
+- 원 rationale: 감전으로 멈춘 블랙스미스의 코어를 마리안과 함께 집중 사격하며 반말('지금이야!!', '부서져라!!')로 외치는 인물이 지문에서 '지휘관'으로 직접 제시되고, 7호의 기록(3129)에서도 같은 장면이 회상되며 maria-n_24·maria-n_26으로 주인공 지휘관(char_지휘관)임이 확인된다.
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — fading_affection_2266 L6~8: 마리안과 지휘관이 블랙스미스의 코어를 향해 집중 사격했다. / "제발···!" / "부서져라!!"
+- Neon record_whole:EVIDENCE_NOT_SUPPORT — fading_affection_3129 L4~7: 귓가에 그날의 소리가 들려오는 듯했다. / 투두두두두- / ["제발···!"] / ["부서져라!!"]
+
+### C1__211__026 (A3_1703)
+
+- 원 rationale: 질문: 하모니 큐브 아래에 쓰러진 니케는 어쩌다 그곳까지 흘러들어와 랩쳐와 전투를 벌이게 되었는가 / 답: 고래(마더 웨일)에 의해 지상의 드문 하모니 큐브가 있는 방주 후보군으로 옮겨져 하모니 큐브를 사수하며 주위 랩쳐와 교전했다(반드시사수하라_01 L2-L8) / 근거: 지상에 드물게 남은 하모니 큐브 아래에서 랩쳐와 전투를 치른 뒤 기동 불능이 된 정황이 반드시사수하라 부대의 조우·교전 기록과 맞물린다.
+- Neon record_whole:CLUE_TO_CLUE_ONLY — 하모니큐브관찰일지_00 L5~8: 어쩌다 이곳까지 흘러들어왔는지는 기억나지 않는다. / 랩쳐와 전투를 했던 것 같은데, 정신을 차리고 보니 이 꼴이다. / 머리 위엔 하모니 큐브가 떠 있고, 나는 움직일 수 없다. / 하모니 큐브는 열심히 활동하는 듯하다.
+- Neon record_whole:CLUE_TO_CLUE_ONLY — 반드시사수하라_01 L2~7: 하, 하모니 큐브 발견! 하모니 큐브 발견! / 젠장···! 여기 방주 후보군이었잖아···! / 망할 놈의 고래는 왜 우리를 이런 곳으로···! / 지휘관은! / 노, 녹았다고? 하여간 이래서 인간은···! / 일단 주위의 랩쳐를 정리해!
+
+### C1__179__014 (A3_1706)
+
+- 원 rationale: 질문: 경쟁자인 요요는 왜 갑자기 찾아와 정가 2억 정도의 테트라 라인 전용 프로그램과 매뉴얼을 건네며 도와주는가(한슨의 '왜 갑자기···'에 요요는 답하지 않는다) / 답: 선물을 '내 작은 성의'라고 한 자신의 말을 녹음해 아니스의 폭언 앞에 붙이고, 리스크 관리 팀이 편집한 녹음본으로 아니스를 폭로할 수 있게 하려는 것이었다(star_anis_07 L52-L69) / 근거: star_anis_06 L138에서 요요가 아니스에게 한 '프로그램과 매뉴얼은 내 작은 성의야'가 star_anis_07 녹음본의 첫머리에 그대로 나오고, 요요가 편집 경위와 폭로에 쓸 방법을 직접 말한다. 선물을 건넨 동기를 요요가 말로 밝히지는 않고 녹음본의 쓰임에서 방문의 숨은 용도를 읽어야 하므로 가능성이다.
+- Neon record_whole:NOT_A_REVEAL — star_anis_06 L65~67: 아니스와 눈을 한번 마주친 후, PC 앞에 앉아 있는 프리카에게 USB를 건낸다. / 프리카: ···? / 요요: 프로그램이랑 매뉴얼이에요.
+- Neon record_whole:NOT_A_REVEAL — star_anis_06 L72~72: 요요: 회사에 남는 계정 받아온 거니까 마음 놓고 써요.
+- Neon record_whole:NOT_A_REVEAL — star_anis_07 L52~55: 요요가 품에서 작은 기계를 꺼내 든다. / 요요: 녹음 해놨어요. / 삣- / 요요: 프로그램과 매뉴얼은 내 작은 성의야.
+- Neon record_whole:NOT_A_REVEAL — star_anis_07 L68~69: 요요: 리스크 관리 팀에서 편집해 줬어요. / 요요: 폭로하면 [1위 아이돌에게 열등감을 느껴 저지른 일]이라고 할 수 있겠죠.
 
