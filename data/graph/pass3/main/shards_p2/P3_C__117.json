@@ -1,0 +1,572 @@
+{
+  "schema_version": "pass3-shard-0.3.0",
+  "bundle_id": "P3_C__117",
+  "kind": "C",
+  "verdicts": [
+    {
+      "link_id": "C1__148__019",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "rationale",
+          "code": "QUOTE_CONTEXT_DISTORTED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "K를 통해 지휘관의 핸드폰으로 '[항상 택티컬하게 행동하도록.]'이라는 전언을 보낸",
+          "line_refs": [
+            {"scene_id":"arcane_archive_08","line_start":160,"line_end":161,"quote":"K: [I]로부터의 전언.\nK: ···핸드폰 확인해 보란다."},
+            {"scene_id":"arcane_archive_08","line_start":166,"line_end":167,"quote":"핸드폰을 꺼내 화면을 켜자, 메시지가 하나 도착해 있다.\n[항상 택티컬하게 행동하도록.]"}
+          ]
+        },
+        {
+          "field": "rationale",
+          "code": "PRIOR_KNOWLEDGE_AS_EVIDENCE",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "엘리시온 사장 잉그리드",
+          "line_refs": [
+            {"scene_id":"arcane_archive_00","line_start":38,"line_end":38,"quote":"잉그리드: ···[I]."},
+            {"scene_id":"arcane_archive_00","line_start":42,"line_end":43,"quote":"시스템: [···인증되었습니다]\n시스템: [사용자 코드, I]"}
+          ]
+        }
+      ],
+      "proposed": {"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions": [
+        {"scene_id":"arcane_archive_00","line_start":36,"line_end":37,"quote":"그 모습을 바라보던 잉그리드는 휴대폰을 꺼내 조작했다.\n시스템: [인증 코드를 말씀해 주십시오]"}
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": []
+    },
+    {
+      "link_id": "C1__150__025",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [
+        {"scene_id":"lord_for_justice_00","line_start":65,"line_end":66,"quote":"X: [저지스]는 위원회일세. 그러니 모두가 평등하게 의견을 내고, 조율해야 하지.\nX: 하지만 우리의 코드네임은 숫자로 되어 있다네."}
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": []
+    },
+    {
+      "link_id": "C1__148__006",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field":"rationale",
+          "code":"RATIONALE_OVERREACH",
+          "rationale_action":"REWRITE_REQUIRED",
+          "rationale_quote":"잦은 기억 소거가 반복되면 NIMPH가 기억이 없는 상태를 정상으로 착각해 지워져선 안 되는 기억까지 알아서 지워버리기 때문이다",
+          "line_refs":[
+            {"scene_id":"arcane_archive_05","line_start":37,"line_end":37,"quote":"메어리: 과거에 비슷한 증상을 보였던 환자분의 기록이 데이터베이스에 남아 있어요."},
+            {"scene_id":"arcane_archive_05","line_start":41,"line_end":43,"quote":"메어리: 검사 결과, NIMPH가 초기화 된 것으로 파악.\n메어리: 그리고 그 원인은···.\n메어리: ···잦은 빈도의 기억 소거로 추정."}
+          ]
+        }
+      ],
+      "proposed": {"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions": [
+        {"scene_id":"arcane_archive_05","line_start":43,"line_end":43,"quote":"메어리: ···잦은 빈도의 기억 소거로 추정."},
+        {"scene_id":"arcane_archive_05","line_start":48,"line_end":49,"quote":"메어리: ···반복되는 자극과 경험에는 결국 익숙해지고, 적응하기 마련이죠.\n메어리: 그건 작용 기제가 뇌와 유사한 NIMPH도 마찬가지예요."}
+      ],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": []
+    },
+    {
+      "link_id":"C1__148__007",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"arcane_archive_02","line_start":36,"line_end":37,"quote":"팬텀: 우리는 같은 베스트셀러 스쿼드지만,\n팬텀: 서로가 구체적으로 어떤 업무를 하는지는 알지 못하오."},
+        {"scene_id":"arcane_archive_09","line_start":147,"line_end":150,"quote":"[OPTION TEXT=\"···매일 한 번씩 받는다고 들었어.\"]\n  [OPTION_END]\n[CHOICE_END]\n아르카나: 네. 최소한은요."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__008",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"arcane_archive_02","line_start":36,"line_end":37,"quote":"팬텀: 우리는 같은 베스트셀러 스쿼드지만,\n팬텀: 서로가 구체적으로 어떤 업무를 하는지는 알지 못하오."},
+        {"scene_id":"arcane_archive_09","line_start":140,"line_end":140,"quote":"아르카나: 구 열람실인 여기는 금서고로 사용 중이죠."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__009",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"arcane_archive_07","line_start":27,"line_end":28,"quote":"아르카나의 뒤를 쫓아 문 안으로 들어갔다.\n어두컴컴한 복도를 지나자···."},
+        {"scene_id":"arcane_archive_07","line_start":33,"line_end":34,"quote":"방주 도서관 것보다 오래되어 보이는 열람실 가운데에.\n아르카나가 멍하니 서 있었다."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__010",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"arcane_archive_03","line_start":110,"line_end":110,"quote":"저기 벽에 붙어 있는 사진들, 전부 아르카나 셀카인데?"},
+        {"scene_id":"arcane_archive_13","line_start":14,"line_end":14,"quote":"아르카나의 방에 붙어있던 수많은 사진이 떠올랐다."},
+        {"scene_id":"arcane_archive_13","line_start":70,"line_end":70,"quote":"아르카나: 네. 기억하려고 찍는 거 아니에요."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__011",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"arcane_archive_03","line_start":226,"line_end":226,"quote":"아르카나: 모르겠어요!"},
+        {"scene_id":"arcane_archive_04","line_start":3,"line_end":4,"quote":"한참 동안 두꺼운 책을 뒤적이던 아르카나가 고개를 들었다.\n아르카나: 찾았다!"}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__012",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"arcane_archive_04","line_start":110,"line_end":111,"quote":"아르카나: 니힐리스타, 인디빌리아.\n아르카나: 그리고 그 외에도, 당신은 수많은 적들을 쓰러뜨렸지만."},
+        {"scene_id":"arcane_archive_12","line_start":7,"line_end":11,"quote":"[카운터스 스쿼드]라고 적혀 있는 푯말 아래에,\n[내 최애!]라고 적힌 메모지가 붙어 있다.\n아르카나: 제가 금서고 관리자가 된 후에 기록한 스쿼드 중에,\n아르카나: 가장 뛰어난 활약을 보여주신 분들이에요.\n아르카나: 그쪽도 알죠? 카운터스."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__013",
+      "verdict":"NEEDS_FIX",
+      "evidence_tier":"INFERRED",
+      "issues":[
+        {
+          "field":"rationale",
+          "code":"RATIONALE_OVERREACH",
+          "rationale_action":"REWRITE_REQUIRED",
+          "rationale_quote":"오래된 열람실로 들어가기 위해서였다",
+          "line_refs":[
+            {"scene_id":"arcane_archive_07","line_start":2,"line_end":2,"quote":"여전히 멍한 상태인 아르카나를 따라 도서관으로 돌아왔다."},
+            {"scene_id":"arcane_archive_07","line_start":62,"line_end":64,"quote":"아르카나: 으, 응? 여기 설마···?\n아르카나는 황급히 주변을 두리번거렸다.\n아르카나: 그쪽. 여기는 어떻게 들어온 거예요?"}
+          ]
+        },
+        {
+          "field":"confidence",
+          "code":"CONFIDENCE_TOO_HIGH",
+          "rationale_action":"REWRITE_REQUIRED",
+          "rationale_quote":null,
+          "line_refs":[
+            {"scene_id":"arcane_archive_06","line_start":227,"line_end":228,"quote":"내 부름이 들리지 않는 것처럼,\n그대로 가게 밖으로 나갔다."},
+            {"scene_id":"arcane_archive_07","line_start":33,"line_end":34,"quote":"방주 도서관 것보다 오래되어 보이는 열람실 가운데에.\n아르카나가 멍하니 서 있었다."}
+          ]
+        }
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":"가능성","link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[
+        {"scene_id":"arcane_archive_06","line_start":213,"line_end":213,"quote":"방에도 사진 많이 붙어 있었잖아."},
+        {"scene_id":"arcane_archive_07","line_start":15,"line_end":15,"quote":"책장이 옆으로 밀려나고, 오래됐지만 튼튼해 보이는 문이 드러났다."},
+        {"scene_id":"arcane_archive_07","line_start":33,"line_end":34,"quote":"방주 도서관 것보다 오래되어 보이는 열람실 가운데에.\n아르카나가 멍하니 서 있었다."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__014",
+      "verdict":"NEEDS_FIX",
+      "evidence_tier":"EXTRACTED",
+      "issues":[
+        {
+          "field":"rationale",
+          "code":"QUOTE_CONTEXT_DISTORTED",
+          "rationale_action":"REWRITE_REQUIRED",
+          "rationale_quote":"관리자 아르카나만 출입할 수 있고",
+          "line_refs":[
+            {"scene_id":"arcane_archive_08","line_start":108,"line_end":109,"quote":"K: 원래 저기 아르카나가 관리자고, 쟤만 출입할 수 있거든?\nK: 그런데 방금 너한테도 출입 허가가 내려졌어."}
+          ]
+        }
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[],
+      "added_contradicting_evidence":[
+        {"scene_id":"arcane_archive_08","line_start":109,"line_end":109,"quote":"K: 그런데 방금 너한테도 출입 허가가 내려졌어."}
+      ],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__015",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"arcane_archive_09","line_start":81,"line_end":81,"quote":"아르카나: 아까 왜, 여기 문 열기 전에 제가 뭐라고 중얼거렸잖아요?"},
+        {"scene_id":"arcane_archive_09","line_start":83,"line_end":83,"quote":"죽음, 재탄생 뭐 그런 거였던 것 같은데."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__016",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"arcane_archive_09","line_start":115,"line_end":116,"quote":"아까 잠깐 봤던, 오래된 열람실에 다시 돌아왔다.\n아르카나: 여기가 좀 전에 말한 특급 기밀 보관소."},
+        {"scene_id":"arcane_archive_09","line_start":143,"line_end":144,"quote":"아르카나: 어쨌든. 제가 하는 일은 이 금서고를 관리하는 일.\n아르카나: 그리고 물론. 이 안에 있는 기록들은 전부 절대 밖에 새어나가서는 안 되는 최고 등급 기밀들이기 때문에."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__017",
+      "verdict":"NEEDS_FIX",
+      "evidence_tier":"INFERRED",
+      "issues":[
+        {
+          "field":"confidence",
+          "code":"CONFIDENCE_TOO_HIGH",
+          "rationale_action":"REWRITE_REQUIRED",
+          "rationale_quote":null,
+          "line_refs":[
+            {"scene_id":"arcane_archive_08","line_start":90,"line_end":91,"quote":"D: ···왕관의 무게.\nD: 여기에 있는 것들을 참고하면, 이겨내는 데에 도움이 될 거예요."},
+            {"scene_id":"arcane_archive_09","line_start":144,"line_end":144,"quote":"아르카나: 그리고 물론. 이 안에 있는 기록들은 전부 절대 밖에 새어나가서는 안 되는 최고 등급 기밀들이기 때문에."}
+          ]
+        }
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":"가능성","link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[
+        {"scene_id":"arcane_archive_09","line_start":140,"line_end":140,"quote":"아르카나: 구 열람실인 여기는 금서고로 사용 중이죠."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__018",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"arcane_archive_08","line_start":157,"line_end":157,"quote":"K: 나도 자세한 건 모르니까, 여기에 대해서는 쟤한테 설명 들어."},
+        {"scene_id":"arcane_archive_09","line_start":115,"line_end":116,"quote":"아까 잠깐 봤던, 오래된 열람실에 다시 돌아왔다.\n아르카나: 여기가 좀 전에 말한 특급 기밀 보관소."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__176__004",
+      "verdict":"NEEDS_FIX",
+      "evidence_tier":"INFERRED",
+      "issues":[
+        {
+          "field":"confidence",
+          "code":"CONFIDENCE_TOO_HIGH",
+          "rationale_action":"REWRITE_REQUIRED",
+          "rationale_quote":null,
+          "line_refs":[
+            {"scene_id":"2x2_love_2ch_36","line_start":33,"line_end":33,"quote":"아르카나: 그, 왜. D 님이랑 K 님이랑 마주쳤을 때도."},
+            {"scene_id":"arcane_archive_09","line_start":68,"line_end":69,"quote":"아르카나: 특급 기밀 보관소 보안은 시지 패러리스 분들 담당이거든요.\n아르카나: ···몇 번 뵐 일이 있었어요."}
+          ]
+        }
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":"가능성","link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[
+        {"scene_id":"arcane_archive_08","line_start":33,"line_end":34,"quote":"아르카나: 말 좀 들어요!!!\n···아르카나는 말 그대로, 내 바짓가랑이를 붙잡고 늘어지고 있다."},
+        {"scene_id":"arcane_archive_08","line_start":57,"line_end":59,"quote":"D: ···특급 침입자 경보가 떨어져서 임무 중에 바로 달려왔는데.\nD: 침입자가 여보···.\nD: ···너일 줄은 몰랐네."}
+      ],
+      "added_contradicting_evidence":[
+        {"scene_id":"arcane_archive_09","line_start":69,"line_end":69,"quote":"아르카나: ···몇 번 뵐 일이 있었어요."}
+      ],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__021",
+      "verdict":"RETRACT",
+      "evidence_tier":"EXTRACTED",
+      "issues":[
+        {
+          "field":"record_whole",
+          "code":"CLUE_TO_CLUE_ONLY",
+          "rationale_action":"REWRITE_REQUIRED",
+          "rationale_quote":null,
+          "line_refs":[
+            {"scene_id":"arcane_archive_10","line_start":61,"line_end":62,"quote":"아르카나: 네. 저희 베스트셀러 스쿼드를 만들고, 도서관 관리를 맡기신 분이 있어요.\n아르카나: 다른 일 하시다가 은퇴하고 도서관 관장으로 부임하셨다고 하거든요."},
+            {"scene_id":"arcane_archive_13","line_start":253,"line_end":256,"quote":"잉그리드: 베스트셀러 스쿼드의 창립자 말이다.\n잉그리드: 허가증에 서명이 남아 있었다.\n잉그리드: 이니셜 한 글자 뿐이기는 하지만.\n잉그리드: [O]라고 적혀있군."}
+          ]
+        }
+      ],
+      "proposed":null,
+      "evidence_additions":[],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[
+        {"candidate_ref":"item:pretty_star_14__clh_001","line_refs":[
+          {"scene_id":"pretty_star_14","line_start":65,"line_end":65,"quote":"오스왈드는 페이지의 마지막에 점을 찍는다."},
+          {"scene_id":"pretty_star_14","line_start":89,"line_end":91,"quote":"오스왈드: 그래. 고생 많았다.\n아서: 베스트셀러 스쿼드는 만들어질 겁니다. 아버지의 의지에 의해.\n아서: 잊혀져선 안되는 기록이, 후대의 후대까지 이어지겠죠."}
+        ]}
+      ],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__023",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"arcane_archive_11","line_start":9,"line_end":10,"quote":"아르카나가 제일 위 칸에 있는 책을 뽑았다.\n아르카나: 그걸 전부 정리, 요약한 거."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__024",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"arcane_archive_10","line_start":202,"line_end":205,"quote":"아르카나: 세상에 그 누구도 모르는 비밀이란 게 존재할 수 있을까요?\n아르카나: 만약 아무도 모른다면, 그건 비밀이 아니죠.\n아르카나: 기억도, 기록도 아니고···.\n아르카나: 아무것도 아닌, 그냥 그저 그뿐인 무언가."},
+        {"scene_id":"pretty_star_14","line_start":65,"line_end":68,"quote":"오스왈드는 페이지의 마지막에 점을 찍는다.\n책을 덮고, 그 위에 낡은 가죽 장갑을 얹은 후, 눈을 감는다.\n중앙 정부의 눈을 피해 기록을 남기는 것은 쉬운 일이 아니었다.\n하지만, 결국 해냈다."},
+        {"scene_id":"pretty_star_14","line_start":90,"line_end":92,"quote":"아서: 베스트셀러 스쿼드는 만들어질 겁니다. 아버지의 의지에 의해.\n아서: 잊혀져선 안되는 기록이, 후대의 후대까지 이어지겠죠.\n아서: 그리고 언젠가. 세상 밖으로 나올 겁니다."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__148__026",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__150__001",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__150__003",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"lord_for_justice_00","line_start":4,"line_end":14,"quote":"K는 조금 전 끌고 온 판결 대상들을 가라앉은 눈으로 내려다보고 있다.\n꽁꽁 묶인 채, 입에 테이프가 붙어 있는 남자 둘과 여자 하나.\n그들의 주위에는, 방주에서 [미스트]라고 불리는 약물들이 아무렇게나 널려 있다.\n잠시 후, K는 남자 중 한 명의 입에서 테이프를 떼어냈다.\n지익-\n겁에 질린 남자: 제발! 뭔가 오해가 있었을 거야!\n겁에 질린 남자: 히익, 목숨만은···!\n탕!\n팅. 털썩.\nK의 총에서 튀어 오른 탄피가 바닥에 떨어지는 것과 동시에.\n남자는 그대로 바닥에 쓰러졌다."},
+        {"scene_id":"lord_for_justice_00","line_start":30,"line_end":34,"quote":"탕!\n팅.\n또다시 K의 총에서 탄피가 튀어 오르고.\n털썩.\n남자는 악에 받친 얼굴 그대로 바닥에 쓰러졌다."},
+        {"scene_id":"lord_for_justice_00","line_start":40,"line_end":43,"quote":"그런 여자에게 잠시 시선을 준 K는 주머니에서 핸드폰을 꺼내 조작했다.\n신호음이 채 한 번 울리기도 전에, 달칵 소리와 함께 통화가 연결됐다.\n???: 보고.\nK: ···이의 요청. 집행 거부."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__150__004",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__150__006",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"lord_for_justice_02","line_start":39,"line_end":42,"quote":"[OPTION TEXT=\"···상처는 어떻게 된 거야?\"]\n  [OPTION_END]\n[CHOICE_END]\nK: 그것도··· 기억 안 나."},
+        {"scene_id":"lord_for_justice_11","line_start":22,"line_end":22,"quote":"VII: 기억을 지운 건, 다름 아닌 K 자신의 선택이다."},
+        {"scene_id":"lord_for_justice_11","line_start":35,"line_end":35,"quote":"그때 그 상처는 그럼···."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__150__007",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"lord_for_justice_03","line_start":17,"line_end":18,"quote":"아르카나: 긴급상황일 경우에는요.\n아르카나의 시선이 철문을 살펴보고 있는 K에게 향했다."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__150__008",
+      "verdict":"NEEDS_FIX",
+      "evidence_tier":"INFERRED",
+      "issues":[
+        {
+          "field":"rationale",
+          "code":"RATIONALE_OVERREACH",
+          "rationale_action":"REWRITE_REQUIRED",
+          "rationale_quote":"K가 금서고에 보관된 시지 패러리스 임무 기록 책들을 가져가려고 침입했다",
+          "line_refs":[
+            {"scene_id":"lord_for_justice_02","line_start":142,"line_end":143,"quote":"아르카나가 종이짝처럼 찢겨 나간 철문의 사진을 보여주었다.\n아르카나: 그중 하나가 이렇게 되어 있었어요."},
+            {"scene_id":"lord_for_justice_08","line_start":11,"line_end":12,"quote":"K는 안전 가옥에 널려 있는,\n금서고에서 가져온 것이 분명한 책들을 보고도 동요하지 않았다."}
+          ]
+        },
+        {
+          "field":"confidence",
+          "code":"CONFIDENCE_TOO_HIGH",
+          "rationale_action":"REWRITE_REQUIRED",
+          "rationale_quote":null,
+          "line_refs":[
+            {"scene_id":"lord_for_justice_08","line_start":8,"line_end":9,"quote":"미리 짐작했던 듯.\n···아니면, 이미 떠올렸던 듯."}
+          ]
+        }
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":"가능성","link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[
+        {"scene_id":"lord_for_justice_02","line_start":37,"line_end":37,"quote":"K: 그리고 나서 정신을 차려보니까, 방주에 있는 우리 안전 가옥이더라."},
+        {"scene_id":"lord_for_justice_03","line_start":131,"line_end":132,"quote":"아르카나는 군데군데 이가 빠진 책장을 살펴보았다.\n아르카나: 아무래도··· 시지 패러리스 두 분의 임무 내역인 것 같아요."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__035__015",
+      "verdict":"NEEDS_FIX",
+      "evidence_tier":"INFERRED",
+      "issues":[
+        {
+          "field":"rationale",
+          "code":"RATIONALE_OVERREACH",
+          "rationale_action":"REWRITE_REQUIRED",
+          "rationale_quote":"기억을 잃기 전의 K가 [특급 기밀 보관소 S-1452] 이름표가 붙은 열쇠를 지니고 직접 열었다",
+          "line_refs":[
+            {"scene_id":"lord_for_justice_03","line_start":87,"line_end":87,"quote":"아르카나: ···열려있네요."},
+            {"scene_id":"lord_for_justice_07","line_start":58,"line_end":58,"quote":"K는 멍하니 품속에서 낡은 열쇠 하나를 꺼냈다."},
+            {"scene_id":"lord_for_justice_07","line_start":69,"line_end":71,"quote":"K는 손에 쥔 낡은 열쇠를.\n[특급 기밀 보관소 S-1452] 라고 적힌 이름표가 붙어 있는 열쇠를.\n부서져라 쥐었다."}
+          ]
+        },
+        {
+          "field":"confidence",
+          "code":"CONFIDENCE_TOO_HIGH",
+          "rationale_action":"REWRITE_REQUIRED",
+          "rationale_quote":null,
+          "line_refs":[
+            {"scene_id":"lord_for_justice_03","line_start":82,"line_end":82,"quote":"문에는 [S-1452]라고 적힌 푯말과 함께, 투박한 자물쇠가 걸려있었지만···."},
+            {"scene_id":"lord_for_justice_07","line_start":69,"line_end":70,"quote":"K는 손에 쥔 낡은 열쇠를.\n[특급 기밀 보관소 S-1452] 라고 적힌 이름표가 붙어 있는 열쇠를."}
+          ]
+        }
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":"가능성","link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__150__010",
+      "verdict":"NEEDS_FIX",
+      "evidence_tier":"INFERRED",
+      "issues":[
+        {
+          "field":"rationale",
+          "code":"RATIONALE_OVERREACH",
+          "rationale_action":"REWRITE_REQUIRED",
+          "rationale_quote":"K가 시지 패러리스 안전 가옥으로 가져갔다",
+          "line_refs":[
+            {"scene_id":"lord_for_justice_08","line_start":11,"line_end":12,"quote":"K는 안전 가옥에 널려 있는,\n금서고에서 가져온 것이 분명한 책들을 보고도 동요하지 않았다."}
+          ]
+        },
+        {
+          "field":"rationale",
+          "code":"QUOTE_CONTEXT_DISTORTED",
+          "rationale_action":"REWRITE_REQUIRED",
+          "rationale_quote":"목단이 그 없어졌다는 기록들임을 확인한다",
+          "line_refs":[
+            {"scene_id":"lord_for_justice_08","line_start":13,"line_end":14,"quote":"목단: 이건··· 그거지?\n목단: 그 없어졌다는 기록들?"},
+            {"scene_id":"lord_for_justice_08","line_start":16,"line_end":16,"quote":"···그런 것 같아."}
+          ]
+        },
+        {
+          "field":"confidence",
+          "code":"CONFIDENCE_TOO_HIGH",
+          "rationale_action":"REWRITE_REQUIRED",
+          "rationale_quote":null,
+          "line_refs":[
+            {"scene_id":"lord_for_justice_08","line_start":8,"line_end":9,"quote":"미리 짐작했던 듯.\n···아니면, 이미 떠올렸던 듯."},
+            {"scene_id":"lord_for_justice_08","line_start":11,"line_end":12,"quote":"K는 안전 가옥에 널려 있는,\n금서고에서 가져온 것이 분명한 책들을 보고도 동요하지 않았다."}
+          ]
+        }
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":"가능성","link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[
+        {"scene_id":"lord_for_justice_08","line_start":3,"line_end":3,"quote":"방주에 위치한 시지 패러리스의 안전 가옥에 도착해 문을 열었다."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__150__011",
+      "verdict":"CONFIRMED",
+      "evidence_tier":"EXTRACTED",
+      "issues":[],
+      "proposed":null,
+      "evidence_additions":[
+        {"scene_id":"lord_for_justice_08","line_start":11,"line_end":14,"quote":"K는 안전 가옥에 널려 있는,\n금서고에서 가져온 것이 분명한 책들을 보고도 동요하지 않았다.\n목단: 이건··· 그거지?\n목단: 그 없어졌다는 기록들?"},
+        {"scene_id":"lord_for_justice_08","line_start":58,"line_end":59,"quote":"[정의를 위해 악은 존재해야 하므로.]\n[정의의 영속과 시지 패러리스의 제어를 위한 계획을 제시함.]"},
+        {"scene_id":"lord_for_justice_08","line_start":110,"line_end":110,"quote":"살펴보고 있던 책을 툭 떨어뜨린 K의 손이 벌벌 떨리고 있다."}
+      ],
+      "added_contradicting_evidence":[],
+      "alternative_candidates":[],
+      "upgrade_flags":[]
+    }
+  ]
+}

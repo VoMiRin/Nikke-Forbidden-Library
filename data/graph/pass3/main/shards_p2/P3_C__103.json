@@ -1,0 +1,315 @@
+{
+  "schema_version": "pass3-shard-0.3.0",
+  "bundle_id": "P3_C__103",
+  "kind": "C",
+  "verdicts": [
+    {
+      "link_id": "C1__109__010",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "INFERRED",
+      "issues": [
+        {
+          "field": "confidence",
+          "code": "CONFIDENCE_TOO_HIGH",
+          "rationale_action": "NONE",
+          "rationale_quote": null,
+          "line_refs": [
+            {"scene_id":"school_of_lock_07","line_start":149,"line_end":150,"quote":"라이: 여기엔 안 왔어.\n아인: ···필기시험 망쳐서 우울해졌나 보죠."},
+            {"scene_id":"school_of_lock_10","line_start":105,"line_end":105,"quote":"트리세라: 그런데 어떻게 실기시험을 보러 갈 수 있겠어요?"}
+          ]
+        },
+        {
+          "field": "rationale",
+          "code": "RATIONALE_OVERREACH",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": "이번 시험에서 탈락하면 리셋 한계로 연구소에 끌려가는 마지막 상황에서",
+          "line_refs": [
+            {"scene_id":"school_of_lock_10","line_start":110,"line_end":112,"quote":"트리세라: 전 이번이 마지막일 테니까요.\n트리세라: 이번에 떨어지면, 저.\n트리세라: 연구소 행이잖아요."},
+            {"scene_id":"school_of_lock_10","line_start":114,"line_end":115,"quote":"트리세라: 아닌가요, 선생님?\n마르차나: ···억측입니다."}
+          ]
+        }
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":"가능성","link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[
+        {"scene_id":"school_of_lock_10","line_start":36,"line_end":37,"quote":"트리세라: 전교 1, 2, 3등인 애들이 실기시험을 망치면,  한번은 구제해 주기 위해서만 사용되는.\n트리세라: 특별한 보험."},
+        {"scene_id":"school_of_lock_10","line_start":102,"line_end":105,"quote":"트리세라: 전··· 실기시험에 매번 긴장하고 떨어서 평가가 남들보다 좋지 못해,\n트리세라: 필기시험을 보험처럼 두고 살아왔는데.\n트리세라: 이제 그 보험마저 잃어버렸잖아요.\n트리세라: 그런데 어떻게 실기시험을 보러 갈 수 있겠어요?"},
+        {"scene_id":"school_of_lock_10","line_start":110,"line_end":111,"quote":"트리세라: 전 이번이 마지막일 테니까요.\n트리세라: 이번에 떨어지면, 저."}
+      ],
+      "added_contradicting_evidence":[{"scene_id":"school_of_lock_10","line_start":114,"line_end":115,"quote":"트리세라: 아닌가요, 선생님?\n마르차나: ···억측입니다."}],
+      "alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__109__011","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"school_of_lock_09","line_start":60,"line_end":61,"quote":"마르차나: 학생들의 시험을 위해 사용되는,\n마르차나: 지상으로 향하는 엘리베이터가 있는 곳입니다."},
+        {"scene_id":"school_of_lock_10","line_start":4,"line_end":4,"quote":"엘리베이터 앞에 양산형 니케 한 명만 덩그러니 서 있는 모습이 보였다."},
+        {"scene_id":"school_of_lock_10","line_start":11,"line_end":12,"quote":"마르차나: 양산형 분들의 복장을 입고 뭘 하는 건가요.\n마르차나: 트리세라."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__109__012","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"school_of_lock_08","line_start":16,"line_end":16,"quote":"아인: 트리세라 선배, 설마 포기한 거 아니에요?"},
+        {"scene_id":"school_of_lock_10","line_start":119,"line_end":121,"quote":"트리세라: 제가 이번에 탈락하면 끝일 걸 알아서!\n트리세라: 그러니까 가지 않겠다는 거예요.\n트리세라: ···평생 실험체가 되어 살 바에야."},
+        {"scene_id":"school_of_lock_10","line_start":123,"line_end":123,"quote":"트리세라: 죽어버리는 게 나으니까."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__109__013","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+      "issues":[
+        {"field":"rationale","code":"RATIONALE_OVERREACH","rationale_action":"REWRITE_REQUIRED","rationale_quote":"트리세라가 앞으로 벌일 일에 친구들이 휘말리지 않도록 시험을 중지시키고 학생들을 대피시키려 불을 질렀으나","line_refs":[
+          {"scene_id":"school_of_lock_09","line_start":35,"line_end":37,"quote":"마르차나: 어디까지나 추측일 뿐입니다만.\n마르차나: 시험을 중지시키고,\n마르차나: 학생들을 대피시키기 위해서였겠죠."},
+          {"scene_id":"school_of_lock_09","line_start":50,"line_end":51,"quote":"마르차나: 제가 그 아이를 잘 못 본 것이 아니라면.\n마르차나: 분명 앞으로 해야 할 일에 친구들이 휘말리지 않았으면 좋겠다고 생각했을 겁니다."}
+        ]}
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[
+        {"scene_id":"school_of_lock_09","line_start":35,"line_end":37,"quote":"마르차나: 어디까지나 추측일 뿐입니다만.\n마르차나: 시험을 중지시키고,\n마르차나: 학생들을 대피시키기 위해서였겠죠."},
+        {"scene_id":"school_of_lock_09","line_start":42,"line_end":44,"quote":"마르차나: 화재 경보 방송에서 들으셨듯,\n마르차나: 원래대로라면 아이들은 시험을 멈추고 대피 장소로 이동했을 겁니다.\n마르차나: 하지만 시험 장소가 바뀌고,"},
+        {"scene_id":"school_of_lock_09","line_start":50,"line_end":51,"quote":"마르차나: 제가 그 아이를 잘 못 본 것이 아니라면.\n마르차나: 분명 앞으로 해야 할 일에 친구들이 휘말리지 않았으면 좋겠다고 생각했을 겁니다."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__109__014","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__109__015","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"school_of_lock_09","line_start":53,"line_end":55,"quote":"마르차나: 차원이 다른 일이 될 테니까.\n마르차나: 그러니 아마 여기에 있을 겁니다.\n마르차나: 그 아이는··· 학교에서 이곳을 가장 싫어했으니까요."},
+        {"scene_id":"school_of_lock_10","line_start":123,"line_end":123,"quote":"트리세라: 죽어버리는 게 나으니까."},
+        {"scene_id":"school_of_lock_11","line_start":32,"line_end":32,"quote":"마르차나: 학생이 폭탄을 써서 엘리베이터와 함께 죽게 두는 게 구원이라고요?"}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__109__016","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"school_of_lock_09","line_start":54,"line_end":54,"quote":"마르차나: 그러니 아마 여기에 있을 겁니다."},
+        {"scene_id":"school_of_lock_09","line_start":60,"line_end":61,"quote":"마르차나: 학생들의 시험을 위해 사용되는,\n마르차나: 지상으로 향하는 엘리베이터가 있는 곳입니다."},
+        {"scene_id":"school_of_lock_11","line_start":32,"line_end":32,"quote":"마르차나: 학생이 폭탄을 써서 엘리베이터와 함께 죽게 두는 게 구원이라고요?"}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__109__017","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"school_of_lock_11","line_start":2,"line_end":5,"quote":"마르차나가 쏜 탄이 트리세라의 손을 맞췄다.\n파지지지직-\n트리세라: 으앗!\n트리세라가 쥐고 있던 리모컨을 놓쳤다."},
+        {"scene_id":"school_of_lock_11","line_start":21,"line_end":23,"quote":"천장 위에서 알 수 없는 전파가 들려왔다.\n파지지직-\n엘리베이터 안에서 무언가가 망가지는 소리가 들려왔다."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__007__002","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+      "issues":[
+        {"field":"rationale","code":"RATIONALE_OVERREACH","rationale_action":"REWRITE_REQUIRED","rationale_quote":"완성된 일곱 클론 중 7번째 개체다","line_refs":[
+          {"scene_id":"maria-n_17","line_start":197,"line_end":199,"quote":"에닉: 그렇습니다. 타입이 7종밖에 되지 않지만, 재생산 가능합니다.\n에닉: 육체의 전성기 때까지 성장시킨 기록이 연구소에 있으므로, 원할 때 얼마든지 해당 나이대로 재생산 할 수 있습니다.\n닥터 마리아: 왜 7호만 재생산 한거야?"}
+        ]}
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[
+        {"scene_id":"school_of_lock_13","line_start":5,"line_end":5,"quote":"에테르: 미미르 수석 연구원, 에테르야~"},
+        {"scene_id":"maria-n_17","line_start":161,"line_end":163,"quote":"에닉: 그래서 V.T.C.는 엔더슨을 복제하기로 합니다.\n닥터 마리아: ···프로젝트 Andersen Duplicate···.\n에닉: 엔더슨의 클론을 만드는 일은 수많은 난관에 부딪혔습니다."},
+        {"scene_id":"maria-n_17","line_start":180,"line_end":180,"quote":"에닉: 이후, 프로젝트 A.D.는 M.M.R.로 이관되어 진행됩니다."}
+      ],
+      "added_contradicting_evidence":[{"scene_id":"maria-n_17","line_start":197,"line_end":197,"quote":"에닉: 그렇습니다. 타입이 7종밖에 되지 않지만, 재생산 가능합니다."}],
+      "alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__110__001","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"dazzling_cupid_03","line_start":34,"line_end":34,"quote":"이건 내 번호···?"},
+        {"scene_id":"dazzling_cupid_03","line_start":41,"line_end":41,"quote":"진행자: 1등 상품에 당첨되셨습니다~!"}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__111__002","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"a.c.p.u._freeze_07","line_start":20,"line_end":20,"quote":"섬뜩한 분장을 한 여성은 키리에게 바구니 하나를 건네주었다."},
+        {"scene_id":"a.c.p.u._freeze_13","line_start":175,"line_end":177,"quote":"분장을 한 여자: 네, 맞아요!\n분장을 한 여자: 진짜 미각을 잃었는지 아닌지는 사탕을 드신 분들이 뭐라도 먹으면 확인하실 수 있을 거예요.\n분장을 한 여자: 다들 분명 멀쩡할 거예요."},
+        {"scene_id":"a.c.p.u._freeze_13","line_start":183,"line_end":184,"quote":"분장을 한 여자: 함정을 넣어서 뽑기를 하는 재미를 추가한 거죠.\n분장을 한 여자: 그러면 아이들이 좋아하거든요."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__111__003","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+      "issues":[
+        {"field":"rationale","code":"RATIONALE_OVERREACH","rationale_action":"REWRITE_REQUIRED","rationale_quote":"키리(일하던 직원에게 받은 사탕)에게서 넘겨받은","line_refs":[
+          {"scene_id":"a.c.p.u._freeze_09","line_start":61,"line_end":61,"quote":"드레이크: 일하던 직원한테 받았다고 하면서 나에게 사탕을 바치더군."},
+          {"scene_id":"a.c.p.u._freeze_13","line_start":168,"line_end":168,"quote":"분장을 한 여자: 물론 여기 일하는 분들한테 걸리면 귀찮아지긴 하겠지만요···."},
+          {"scene_id":"a.c.p.u._freeze_13","line_start":199,"line_end":200,"quote":"폴리: 그분은 이벤트 측 직원한테 넘기고 끝냈어영.\n폴리: 멋대로 건물의 창고를 가져다가 본인의 이벤트 무대로 사용했으니까영."}
+        ]}
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[
+        {"scene_id":"a.c.p.u._freeze_09","line_start":49,"line_end":49,"quote":"네온: 진짜, 지이이인짜 맛없었다구요."},
+        {"scene_id":"a.c.p.u._freeze_09","line_start":55,"line_end":56,"quote":"라피: 이 동물 모양 사탕이 빌런 사탕일테고.\n라피: 그럼 이 동그란 사탕은 뭐지?"},
+        {"scene_id":"a.c.p.u._freeze_09","line_start":59,"line_end":61,"quote":"라피: 키리가 준 사탕?\n드레이크: 그래.\n드레이크: 일하던 직원한테 받았다고 하면서 나에게 사탕을 바치더군."}
+      ],
+      "added_contradicting_evidence":[{"scene_id":"a.c.p.u._freeze_13","line_start":199,"line_end":200,"quote":"폴리: 그분은 이벤트 측 직원한테 넘기고 끝냈어영.\n폴리: 멋대로 건물의 창고를 가져다가 본인의 이벤트 무대로 사용했으니까영."}],
+      "alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__111__011","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"a.c.p.u._freeze_07","line_start":20,"line_end":24,"quote":"섬뜩한 분장을 한 여성은 키리에게 바구니 하나를 건네주었다.\n키리: 엇, 이건 뭐죠?\n키리: 사탕인가요?\n분장을 한 여자: 아, 네. 별 건 아니고요.\n분장을 한 여자: 직접 만든 사탕인데 조금 많이 만들어 버렸지 뭐예요."},
+        {"scene_id":"a.c.p.u._freeze_13","line_start":138,"line_end":138,"quote":"키리: 당신이 저에게 준 그 사탕들, 먹는 사람들의 미각을 잃게 만드는 사탕이잖아요!"},
+        {"scene_id":"a.c.p.u._freeze_13","line_start":184,"line_end":184,"quote":"분장을 한 여자: 그러면 아이들이 좋아하거든요."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__111__005","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+      "issues":[
+        {"field":"rationale","code":"RATIONALE_OVERREACH","rationale_action":"REWRITE_REQUIRED","rationale_quote":"키리가 일하던 직원에게 받아 드레이크에게 넘긴 동그란 사탕","line_refs":[
+          {"scene_id":"a.c.p.u._freeze_09","line_start":61,"line_end":61,"quote":"드레이크: 일하던 직원한테 받았다고 하면서 나에게 사탕을 바치더군."},
+          {"scene_id":"a.c.p.u._freeze_13","line_start":168,"line_end":168,"quote":"분장을 한 여자: 물론 여기 일하는 분들한테 걸리면 귀찮아지긴 하겠지만요···."},
+          {"scene_id":"a.c.p.u._freeze_13","line_start":199,"line_end":200,"quote":"폴리: 그분은 이벤트 측 직원한테 넘기고 끝냈어영.\n폴리: 멋대로 건물의 창고를 가져다가 본인의 이벤트 무대로 사용했으니까영."}
+        ]}
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[
+        {"scene_id":"a.c.p.u._freeze_09","line_start":58,"line_end":61,"quote":"드레이크: 아까 눈 나쁜 경찰에게 받은 사탕이다.\n라피: 키리가 준 사탕?\n드레이크: 그래.\n드레이크: 일하던 직원한테 받았다고 하면서 나에게 사탕을 바치더군."},
+        {"scene_id":"a.c.p.u._freeze_13","line_start":183,"line_end":184,"quote":"분장을 한 여자: 함정을 넣어서 뽑기를 하는 재미를 추가한 거죠.\n분장을 한 여자: 그러면 아이들이 좋아하거든요."},
+        {"scene_id":"a.c.p.u._freeze_13","line_start":206,"line_end":207,"quote":"노벨: 그럼 저희는 모두가 운 나쁘게 맛없는 사탕을 먹은 것입니까?\n네온: 정확히 말하면 저랑, 노벨이랑, 스승님이죠."}
+      ],
+      "added_contradicting_evidence":[{"scene_id":"a.c.p.u._freeze_13","line_start":199,"line_end":200,"quote":"폴리: 그분은 이벤트 측 직원한테 넘기고 끝냈어영.\n폴리: 멋대로 건물의 창고를 가져다가 본인의 이벤트 무대로 사용했으니까영."}],
+      "alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__111__007","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"a.c.p.u._freeze_09","line_start":85,"line_end":86,"quote":"노벨: 교묘하게 맛없는 사탕으로 장난을 친 것처럼 느껴지지만,\n노벨: 분명 먹는 사람으로 하여금 미각을 잃게 하는 끔찍한 사탕인 것입니다!"},
+        {"scene_id":"a.c.p.u._freeze_10","line_start":66,"line_end":67,"quote":"미란다: 엄청 맛이 이상한 사탕이라고 했습니다!\n미란다: 범인이 의도적으로 퍼뜨리고 있다고 합니다!"},
+        {"scene_id":"a.c.p.u._freeze_13","line_start":182,"line_end":184,"quote":"분장을 한 여자: 그리고 다 맛없는게 아니라, 맛없는 게 섞여 있는 거였어요.\n분장을 한 여자: 함정을 넣어서 뽑기를 하는 재미를 추가한 거죠.\n분장을 한 여자: 그러면 아이들이 좋아하거든요."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__211__022","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,"evidence_additions":[],"added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__112__004","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"red_ash_04","line_start":67,"line_end":69,"quote":"레드 후드: 난 그냥 시끄럽기만 하고 낡아빠진 고향에서 살던 촌놈이야.\n레드 후드: 내 근본은 거기에 있어.\n레드 후드: 그러니 근본으로 돌아가야지."},
+        {"scene_id":"red_ash_13","line_start":117,"line_end":117,"quote":"레드 후드: 죽는 건 고향에서. 이미 오래전부터 그렇게 정했어."},
+        {"scene_id":"red_ash_13","line_start":128,"line_end":128,"quote":"레드 후드: 이곳은 내가 죽을 장소가 아니야."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__008__003","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"red_ash_13","line_start":21,"line_end":21,"quote":"태양을 등지고 공중에 떠 있는 사람의 실루엣이."},
+        {"scene_id":"red_ash_13","line_start":35,"line_end":35,"quote":"지휘관은 핸드폰의 카메라로 실루엣을 바라보았다."},
+        {"scene_id":"red_ash_13","line_start":49,"line_end":49,"quote":"푸른색으로 빛나는 빔 줄기는 하늘을 가득 채울 듯한 기세로 일행에게 쏟아져내리기 시작했다."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__008__004","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+      "issues":[
+        {"field":"rationale","code":"RATIONALE_OVERREACH","rationale_action":"REWRITE_REQUIRED","rationale_quote":"아나키오르의 방패가 유리 구두임을 확인한다","line_refs":[
+          {"scene_id":"red_ash_26","line_start":56,"line_end":58,"quote":"스노우 화이트는 생각했다.\n신데렐라가 사라졌을 때, 전용 무장인 유리 구두도 함께 사라졌다고 했다.\n그렇다면 지금 아나키오르가 가진 방패가 유리 구두라고 보는 것이 타당할 것이다."}
+        ]}
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[{"scene_id":"red_ash_26","line_start":59,"line_end":60,"quote":"자체 기동이 가능한 방패는 확실히 방어 능력 면에서 본다면 최상이다.\n그런데 왜 가변 능력이 있는 거지? 그리고 왜 전용 [장비]가 아니라 전용 [무장]이지?"}],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__034__010","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"red_ash_07","line_start":46,"line_end":46,"quote":"릴리바이스: 그 과정에서 쇼크가 와서 사망한 것으로 보여."},
+        {"scene_id":"ark_guardian_01","line_start":30,"line_end":30,"quote":"라푼젤: 그 결과가 아나키오르라고 생각되거든요."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__112__006","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"red_ash_07","line_start":4,"line_end":4,"quote":"지휘관: 이곳, 엘리시온 제3 니케 연구소는 6시간 전 200여 기의 랩쳐에게 습격당했다."},
+        {"scene_id":"red_ash_13","line_start":4,"line_end":4,"quote":"릴리바이스: 그럼 이제 엘리베이터를 타고 우주로 가볼까?"},
+        {"scene_id":"red_ash_13","line_start":49,"line_end":49,"quote":"푸른색으로 빛나는 빔 줄기는 하늘을 가득 채울 듯한 기세로 일행에게 쏟아져내리기 시작했다."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__112__008","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"red_ash_16","line_start":9,"line_end":10,"quote":"릴리바이스: 신데렐라라는 말은 이제 금지.\n릴리바이스: 정식 코드 네임이 붙었어. [아나키오르]라고."},
+        {"scene_id":"red_ash_16","line_start":23,"line_end":23,"quote":"릴리바이스: 신체를 말도 안 되는 수준으로 개조하고, 침식으로 인류를 적대하게 만든 거지."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__035__027","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"red_ash_22","line_start":50,"line_end":51,"quote":"레드 후드: 응. 성녀님도 볼래?\n라푼젤: 예. 보여줘요."},
+        {"scene_id":"red_ash_22","line_start":53,"line_end":54,"quote":"짝!\n레드 후드: 으악! 왜, 왜 갑자기 뺨을 때리고 난리야!"},
+        {"scene_id":"red_ash_22","line_start":60,"line_end":62,"quote":"짝!\n레드 후드: 으헉!\n라푼젤: 죄, 죄송해요. 저도 모르게."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__112__011","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"red_ash_10","line_start":88,"line_end":89,"quote":"홍련: 스노우 화이트와는 잘 해결되었나?\n레드 후드: 응. 잘 해결됐어."},
+        {"scene_id":"red_ash_13","line_start":86,"line_end":86,"quote":"만전 상태인 갓데스 스쿼드 및 양산형 니케 100기 이상, 대량의 장거리 무기가 투입된 퀸 제거 작전은 실패."},
+        {"scene_id":"red_ash_13","line_start":118,"line_end":119,"quote":"레드 후드: 원래는 너희들과 같이 싸우다가 죽을 생각이었는데.\n레드 후드: 도망쳐서 살아버렸네."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__243__008","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[{"scene_id":"red_ash_11","line_start":78,"line_end":79,"quote":"현존하는 모든 니케의 기원이자.\n최초이자 최강의 니케."}],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__008__005","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"red_ash_26","line_start":59,"line_end":60,"quote":"자체 기동이 가능한 방패는 확실히 방어 능력 면에서 본다면 최상이다.\n그런데 왜 가변 능력이 있는 거지? 그리고 왜 전용 [장비]가 아니라 전용 [무장]이지?"},
+        {"scene_id":"red_ash_26","line_start":67,"line_end":67,"quote":"스노우 화이트: 다들! 방패가 바라보고 있는 방향에서 물러나요!!"}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__112__012","verdict":"CONFIRMED","evidence_tier":"EXTRACTED","issues":[],"proposed":null,
+      "evidence_additions":[
+        {"scene_id":"red_ash_16","line_start":9,"line_end":9,"quote":"릴리바이스: 신데렐라라는 말은 이제 금지."},
+        {"scene_id":"red_ash_16","line_start":19,"line_end":21,"quote":"라푼젤: 페어리 테일 모델 2세대로, 인류의 편에서 싸워야 했을 텐데요.\n릴리바이스: ···일전에 엘리시온 연구소에서 본 적 있지?\n릴리바이스: 랩쳐와 니케가 융합되어 있는 그거."}
+      ],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__112__014","verdict":"NEEDS_FIX","evidence_tier":"EXTRACTED",
+      "issues":[
+        {"field":"rationale","code":"RATIONALE_OVERREACH","rationale_action":"REWRITE_REQUIRED","rationale_quote":"믿을 수 없을 정도로 대단한 자아 덕분에 머릿속 NIMPH가 침식과 최종적인 공멸을 향해 계속 싸우며 버티고 있었기 때문이다","line_refs":[
+          {"scene_id":"footstep_walk_run_20","line_start":177,"line_end":179,"quote":"D.E.E.P.: 하지만··· NIMPH가 침식과 계속 싸우고 있어. 최종적으로는 공멸인가.\nD.E.E.P.: ···대단한 자아다. 믿을 수 없을 정도야.\nD.E.E.P.: 이렇게나 버티다니 기적이다."}
+        ]}
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":null,"link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[{"scene_id":"footstep_walk_run_20","line_start":174,"line_end":175,"quote":"D.E.E.P.: 침식 상태를 좀 볼까. 도와줄 수도 있을 것 같으니.\nD.E.E.P.이 레드 후드의 머리에 손을 올린다."}],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    },
+    {
+      "link_id":"C1__113__003","verdict":"NEEDS_FIX","evidence_tier":"INFERRED",
+      "issues":[
+        {"field":"rationale","code":"RATIONALE_OVERREACH","rationale_action":"REWRITE_REQUIRED","rationale_quote":"단기 결전용 바디의 남은 수명이 얼마 되지 않음을 직접 말한다","line_refs":[
+          {"scene_id":"red_ash_21","line_start":42,"line_end":42,"quote":"릴리바이스: 얼마나 남았을까요? 제 몸."},
+          {"scene_id":"red_ash_21","line_start":45,"line_end":46,"quote":"릴리바이스: 단기 결전을 목표로 제작된 바디인 만큼, 수명이 길 것이라고는 기대하진 않았지만···.\n릴리바이스: 막상 이렇게 되니···."}
+        ]},
+        {"field":"confidence","code":"CONFIDENCE_TOO_HIGH","rationale_action":"NONE","rationale_quote":null,"line_refs":[
+          {"scene_id":"red_ash_16","line_start":62,"line_end":64,"quote":"릴리바이스: ···슬슬 한계인가 봐요.\n지휘관: 아니. 그렇지 않아.\n릴리바이스: 저도 그랬으면 좋겠는데, 요즘 부쩍 잦네요."},
+          {"scene_id":"red_ash_21","line_start":45,"line_end":45,"quote":"릴리바이스: 단기 결전을 목표로 제작된 바디인 만큼, 수명이 길 것이라고는 기대하진 않았지만···."}
+        ]}
+      ],
+      "proposed":{"subject_ref":null,"target_ref":null,"bidirectional":null,"roles":null,"relation_type":null,"epistemic_status":null,"claimants_refs":null,"context_scope":null,"temporal_anchor":null,"clear_anchor":false,"anchor":null,"progression":null,"prev_link_ids":null,"order_basis":null,"confidence":"가능성","link_verdict":null,"drop_supporting_indices":[],"add_supporting_evidence":[],"drop_reveal_indices":[]},
+      "evidence_additions":[{"scene_id":"red_ash_16","line_start":55,"line_end":56,"quote":"지휘관은 릴리바이스의 어깨를 부축했다.\n릴리바이스: 미안해요. 1분만 이러고 있어줘요. 저 많이 무겁죠?"}],
+      "added_contradicting_evidence":[],"alternative_candidates":[],"upgrade_flags":[]
+    }
+  ]
+}
