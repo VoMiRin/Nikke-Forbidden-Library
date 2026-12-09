@@ -1,0 +1,786 @@
+{
+ "schema_version": "pass3-review-shard-0.1.0",
+ "bundle_id": "P3R5__008",
+ "items": [
+  {
+   "link_id": "D1__204__008",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__163__030",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__163__039",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__163__042",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "subject",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "blabla_talentum_002",
+       "line_start": 27,
+       "line_end": 31,
+       "quote": "  [MSG SENDER=\"얀\"]\n    그냥 니랑 내랑 오래 한 스쿼드에 있었고\n  [MSG_END]\n  [MSG SENDER=\"얀\"]\n    같이 사업하면서 득본 것도 많으니까 그렇제~"
+      }
+     ]
+    },
+    {
+     "field": "target",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "blabla_talentum_002",
+       "line_start": 27,
+       "line_end": 31,
+       "quote": "  [MSG SENDER=\"얀\"]\n    그냥 니랑 내랑 오래 한 스쿼드에 있었고\n  [MSG_END]\n  [MSG SENDER=\"얀\"]\n    같이 사업하면서 득본 것도 많으니까 그렇제~"
+      }
+     ]
+    },
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "blabla_talentum_002",
+       "line_start": 30,
+       "line_end": 37,
+       "quote": "  [MSG SENDER=\"얀\"]\n    같이 사업하면서 득본 것도 많으니까 그렇제~\n  [MSG_END]\n  [MSG SENDER=\"도라\"]\n    그래서 원하는 게 뭐야?\n  [MSG_END]\n  [MSG SENDER=\"도라\"]\n    일단 그것부터 밝히고 넘어가자"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": "entity:char_얀",
+    "target_ref": "entity:char_도라",
+    "bidirectional": false,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": null,
+    "add_supporting_evidence": null,
+    "drop_reveal_indices": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 얀이 도라에게 둘이 오래 한 스쿼드에 있었고 같이 사업하면서 득본 것도 많은 사이라고 말하나, 도라는 그래서 원하는 게 뭐냐고 되물을 뿐 이를 받지 않아 얀 쪽의 주장으로 둔다 / 선후·근거: blabla_talentum_002 L27-L32 얀의 말과 L33-L37 도라의 반응. 스쿼드 동행과 공동 사업의 시점은 특정되지 않아 standalone으로 둔다"
+  },
+  {
+   "link_id": "D1__204__034",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "QUOTE_CONTEXT_DISTORTED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "미실리스가 제품을 선택했다고 도라가 말한다",
+     "line_refs": [
+      {
+       "scene_id": "dolla_04",
+       "line_start": 168,
+       "line_end": 168,
+       "quote": "도라: 오늘 연락이 와서, 우리 회사 초대형 디스플레이를 본사 외벽에 설치하고 싶다더라?"
+      },
+      {
+       "scene_id": "dolla_04",
+       "line_start": 170,
+       "line_end": 171,
+       "quote": "도라: ··· ···디스플레이가 설치되고 나면 마케팅 효과가 엄청날 거야.\n도라: 하이테크의 상징, 미실리스가 선택한 제품. 캐치 프레이즈는 그 정도로 할까."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": null,
+    "add_supporting_evidence": null,
+    "drop_reveal_indices": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 도라가 이번 거래 의뢰주가 미실리스의 관계자였고, 오늘 미실리스 쪽에서 도라네 회사 초대형 디스플레이를 본사 외벽에 설치하고 싶다는 연락이 왔으며, 여러 회사를 재던 중 이번에 거래를 트면서 가산점을 받았다고 말한다 / 선후·근거: dolla_04 L167-L169에서 대화 시점 이전의 거래와 오늘 온 연락을 전한다. L171의 '미실리스가 선택한 제품'은 설치 뒤를 내다본 도라의 문구 구상이다. 거래 성립 시점은 특정되지 않는다"
+  },
+  {
+   "link_id": "D1__163__072",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "epinel_04",
+       "line_start": 189,
+       "line_end": 189,
+       "quote": "에피넬: 내가 어려울 때 코치가 그랬듯이,"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": {
+     "kind": "script",
+     "scene_id": null,
+     "evidence": [
+      {
+       "scene_id": "epinel_04",
+       "line_start": 189,
+       "line_end": 189,
+       "quote": "에피넬: 내가 어려울 때 코치가 그랬듯이,"
+      }
+     ]
+    },
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": null,
+    "add_supporting_evidence": null,
+    "drop_reveal_indices": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__164__004",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__205__009",
+   "task": "rejudge",
+   "verdict": "RETRACT",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "record_whole",
+     "code": "NON_RELATION_ONE_OFF_EVENT",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "noise_02",
+       "line_start": 53,
+       "line_end": 55,
+       "quote": "노이즈: 응. 미실리스에서 만들어준 건데.\n노이즈: 4만 개 정도의 미묘하게 다른 패턴의 사인을 만들어줘.\n노이즈: 일일이 팔 아프게 사인 안 해도 돼서, 앨범에 사인할 때 잘 사용했지."
+      }
+     ]
+    }
+   ],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__205__022",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "sin_04",
+       "line_start": 164,
+       "line_end": 165,
+       "quote": "아니스: 갱생관 3대 흉악범 중 한 명이 우리 기지에 와서.\n아니스: 같은 숙소에서 냉장고도 나눠 쓰고, 잠도 같이 잘 거라고?"
+      },
+      {
+       "scene_id": "sin_04",
+       "line_start": 170,
+       "line_end": 170,
+       "quote": "네온: 이건 좀 아닌 것 같은데요."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "가능성",
+    "link_verdict": null,
+    "drop_supporting_indices": null,
+    "add_supporting_evidence": null,
+    "drop_reveal_indices": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__205__023",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "subject",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "sin_04",
+       "line_start": 177,
+       "line_end": 178,
+       "quote": "신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···."
+      }
+     ]
+    },
+    {
+     "field": "target",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "sin_04",
+       "line_start": 177,
+       "line_end": 178,
+       "quote": "신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···."
+      }
+     ]
+    },
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "sin_04",
+       "line_start": 178,
+       "line_end": 178,
+       "quote": "신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···."
+      },
+      {
+       "scene_id": "sin_04",
+       "line_start": 179,
+       "line_end": 180,
+       "quote": "네온: ··· ···.\n네온: 음식에는 죄가 없긴 하죠."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": "entity:char_신",
+    "target_ref": "entity:char_네온",
+    "bidirectional": false,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": null,
+    "add_supporting_evidence": null,
+    "drop_reveal_indices": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 신이 이거 줄게라며 네온을 포함한 일행을 새 친구들이라 부르고 어색하게 지내기 싫다고 말하나, 네온은 음식에는 죄가 없긴 하다고만 할 뿐(L179-L180) 친구 관계를 받지 않아 신 쪽의 일방적인 호감 표현이다 / 선후·근거: sin_04 L159-L162에서 네온 등과 마주한 신이 L177-L178에서 말한다. 신→네온 앞 기록이 없어 initial로 둔다"
+  },
+  {
+   "link_id": "D1__205__026",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "subject",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "sin_04",
+       "line_start": 177,
+       "line_end": 178,
+       "quote": "신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···."
+      }
+     ]
+    },
+    {
+     "field": "target",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "sin_04",
+       "line_start": 177,
+       "line_end": 178,
+       "quote": "신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···."
+      }
+     ]
+    },
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "sin_04",
+       "line_start": 178,
+       "line_end": 178,
+       "quote": "신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···."
+      },
+      {
+       "scene_id": "sin_04",
+       "line_start": 171,
+       "line_end": 173,
+       "quote": "라피: ···이론상으로는 문제 없을 거야.\n라피: 본인의 능력을 제한하는 장치를 상시 착용하게 될 거고.\n라피: 여차할 땐 언제든 갱생관으로 돌려보낼 수 있으니까."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": "entity:char_신",
+    "target_ref": "entity:char_라피",
+    "bidirectional": false,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": null,
+    "add_supporting_evidence": null,
+    "drop_reveal_indices": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 신이 이거 줄게라며 라피를 포함한 일행을 새 친구들이라 부르고 어색하게 지내기 싫다고 말하나, 라피는 능력 제한 장치와 언제든 갱생관으로 돌려보낼 수 있다는 점만 말할 뿐(L171-L173) 친구 관계를 받지 않아 신 쪽의 일방적인 호감 표현이다 / 선후·근거: sin_04 L159-L162에서 라피 등과 마주한 신이 L177-L178에서 말한다. 신→라피 앞 기록이 없어 initial로 둔다"
+  },
+  {
+   "link_id": "D1__205__062",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "supporting_evidence",
+     "code": "EVIDENCE_NOT_SUPPORT",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "jackal_04",
+       "line_start": 50,
+       "line_end": 50,
+       "quote": "자칼과 함께 지휘관실을 나왔다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [
+     1
+    ],
+    "add_supporting_evidence": null,
+    "drop_reveal_indices": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [
+    {
+     "code": "ESTABLISHED_DOWNGRADED",
+     "line_refs": [
+      {
+       "scene_id": "jackal_04",
+       "line_start": 37,
+       "line_end": 40,
+       "quote": "네온: 안녕히 가세요.\n자칼: 크르르릉···.\n자칼: 너희랑 그런 게 무슨 상관이야!\n자칼: 나한테 말 걸지 마!"
+      }
+     ]
+    }
+   ],
+   "rationale_new": "상태: 작별 인사를 건네는 아니스와 네온에게 자칼이 으르렁거리며 너희와 그런 게 무슨 상관이냐, 나한테 말 걸지 말라고 쏘아붙여 적대감을 드러낸다 / 선후·근거: jackal_04 L36-L40에서 자칼 본인의 말로 처음 드러나며 앞 기록이 없어 initial로 둔다"
+  },
+  {
+   "link_id": "D1__206__002",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__206__005",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "cocoa_04",
+       "line_start": 14,
+       "line_end": 14,
+       "quote": "후줄근한 남자: 이거 사토우 씨 팔아넘긴 그 자식들이네?"
+      },
+      {
+       "scene_id": "cocoa_03",
+       "line_start": 8,
+       "line_end": 11,
+       "quote": "잉그리드: 조직원?\n잉그리드: 지금 어디 있는지 위치를 알 수 있나?\n[CHOICE_START]\n  [OPTION TEXT=\"바의 위치를 알려준다.\"]"
+      },
+      {
+       "scene_id": "cocoa_03",
+       "line_start": 30,
+       "line_end": 30,
+       "quote": "사쿠라: 사토우 군··· 당분간 자숙하랬더니 뭘 하고 돌아다닌 건지."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": {
+     "kind": "timeline",
+     "scene_id": "cocoa_03",
+     "evidence": [
+      {
+       "scene_id": "cocoa_03",
+       "line_start": 8,
+       "line_end": 11,
+       "quote": "잉그리드: 조직원?\n잉그리드: 지금 어디 있는지 위치를 알 수 있나?\n[CHOICE_START]\n  [OPTION TEXT=\"바의 위치를 알려준다.\"]"
+      },
+      {
+       "scene_id": "cocoa_03",
+       "line_start": 14,
+       "line_end": 16,
+       "quote": "잉그리드: ···들었겠지, 디?\n잉그리드: 죽여선 안 되지만 고문까지는 해도 좋다.\nD: ···라져."
+      },
+      {
+       "scene_id": "cocoa_03",
+       "line_start": 30,
+       "line_end": 30,
+       "quote": "사쿠라: 사토우 군··· 당분간 자숙하랬더니 뭘 하고 돌아다닌 건지."
+      }
+     ]
+    },
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": null,
+    "add_supporting_evidence": null,
+    "drop_reveal_indices": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 후줄근한 남자가 문 쪽에 나타난 코코아와 동행자(빗장을 지르는 지휘관)를 가리켜 사토우 씨를 팔아넘긴 자식들이라고 부른다 / 선후·근거: cocoa_04 L14의 대사가 가리키는 일은 cocoa_03 L8-L11에서 지휘관이 조직원들이 있는 바의 위치를 잉그리드에게 알려 주고 L14-L16에서 D가 그리로 가는 일로 원문에 나오며, L30에서 사쿠라가 이 일의 부하를 사토우로 부른다. 그래서 anchor를 cocoa_03으로 둔다"
+  },
+  {
+   "link_id": "D1__206__016",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__164__048",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "d_04",
+       "line_start": 23,
+       "line_end": 23,
+       "quote": "타겟과 며칠간 동행했을 때도"
+      },
+      {
+       "scene_id": "d_04",
+       "line_start": 156,
+       "line_end": 156,
+       "quote": "D: 너도 지휘관 출신이었지."
+      },
+      {
+       "scene_id": "d_04",
+       "line_start": 184,
+       "line_end": 184,
+       "quote": "[OPTION TEXT=\"···또다시 타겟이 된 거야?\"]"
+      },
+      {
+       "scene_id": "d_04",
+       "line_start": 231,
+       "line_end": 232,
+       "quote": "D와 나는 차를 마시며 여러 이야기를 나누었고.\n그렇게 오싹하고 섬뜩한 동행은 끝이 났다."
+      }
+     ]
+    },
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "IV 본인이 현재 시점에 직접 드러낸 적대적 무관심",
+     "line_refs": [
+      {
+       "scene_id": "d_04",
+       "line_start": 153,
+       "line_end": 154,
+       "quote": "D: 그가 부러웠나?\nD: 자료를 조작해 죽여버릴 정도로."
+      },
+      {
+       "scene_id": "d_04",
+       "line_start": 231,
+       "line_end": 232,
+       "quote": "D와 나는 차를 마시며 여러 이야기를 나누었고.\n그렇게 오싹하고 섬뜩한 동행은 끝이 났다."
+      }
+     ]
+    },
+    {
+     "field": "claimants",
+     "code": "WRONG_CLAIMANT",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "d_04",
+       "line_start": 153,
+       "line_end": 154,
+       "quote": "D: 그가 부러웠나?\nD: 자료를 조작해 죽여버릴 정도로."
+      },
+      {
+       "scene_id": "d_04",
+       "line_start": 161,
+       "line_end": 162,
+       "quote": "D: 네 자격지심으로 인하여 애먼 사람이 죽을 뻔했군.\nIV: 그건 내 알 바 아니다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": [
+     "entity:char_IV",
+     "entity:char_D"
+    ],
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "가능성",
+    "link_verdict": null,
+    "drop_supporting_indices": null,
+    "add_supporting_evidence": null,
+    "drop_reveal_indices": null
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "d_04",
+     "line_start": 153,
+     "line_end": 159,
+     "quote": "D: 그가 부러웠나?\nD: 자료를 조작해 죽여버릴 정도로.\nIV: ··· ···.\nD: 너도 지휘관 출신이었지.\nD: 그 누구의 눈에도 띄지 않는.\nD: 부러웠겠지.\nD: 그가 너와 다르게 특별한 대접을 받는 것이."
+    },
+    {
+     "scene_id": "d_04",
+     "line_start": 184,
+     "line_end": 184,
+     "quote": "  [OPTION TEXT=\"···또다시 타겟이 된 거야?\"]"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: D가 IV에게 그가 부러워 자료를 조작해 죽여 버리려 했느냐 묻고 네 자격지심으로 애먼 사람이 죽을 뻔했다고 하자, IV는 부정하지 않고 그건 내 알 바 아니라고 답한다. 그가 지휘관이라는 것은 여러 줄을 이어야 드러나 가능성으로 둔다 / 선후·근거: d_04 L153-L162의 D와 IV의 문답. D가 며칠간 동행한 타겟(L23-L26)과 D와 나의 동행이 끝났다는 지문(L231-L232), D의 '너도 지휘관 출신이었지'(L156), 지휘관의 '또다시 타겟이 된 거야?'(L184)를 이어 읽는다. 조작 시점은 특정되지 않아 앞 기록 없이 둔다"
+  }
+ ]
+}
