@@ -1,0 +1,749 @@
+{
+  "schema_version": "pass3-reflect-followups-manual-0.1.0",
+  "note": "노트(G2·G3_ADJ_NOTES, PASS3_REFLECT_TODO)에서 손으로 옮긴 P3F 대상. followups 명령이 자동 후보와 합쳐 followups.json을 만든다. link_ids가 빈 항목은 줄로 후보를 찾는 것. 판정이 정해진 것은 overrides.json, 범위 밖은 deferred",
+  "items": [
+    {
+      "id": "N001",
+      "kind": "same_state",
+      "link_ids": [
+        "DR1__022__050",
+        "DR1__022__051"
+      ],
+      "note": "리스→아니스 뒤집힘(050)과 묶음 밖 051이 같은 상태 분할인지",
+      "source": "P3R4__006 · REFLECT_TODO"
+    },
+    {
+      "id": "N002",
+      "kind": "same_state",
+      "link_ids": [
+        "D1__158__062",
+        "D1__158__063"
+      ],
+      "note": "062가 단방향이 되며 063과 같은 상태 → 063 SAME_STATE_SPLIT 철회 검토",
+      "source": "P3J3__005"
+    },
+    {
+      "id": "N003",
+      "kind": "same_state",
+      "link_ids": [
+        "D1__028__004",
+        "D1__028__003"
+      ],
+      "note": "되살린 004가 003(established)과 같은 줄",
+      "source": "P3RX1__006"
+    },
+    {
+      "id": "N004",
+      "kind": "same_state",
+      "link_ids": [
+        "D1__091__002",
+        "D1__091__001"
+      ],
+      "note": "쌍방 001과 방향 002가 같은 L40 → 002 SAME_STATE_SPLIT 검토",
+      "source": "P3RX2__005"
+    },
+    {
+      "id": "N005",
+      "kind": "same_state",
+      "link_ids": [
+        "D1__115__042",
+        "D1__115__043"
+      ],
+      "note": "false로 맞춘 claimed 042가 같은 장면 established 043과 일부 겹침(결정 1 제안/수락이면 둘 다 유지)",
+      "source": "P3RX2__007"
+    },
+    {
+      "id": "N006",
+      "kind": "same_state",
+      "link_ids": [
+        "D1__126__048",
+        "D1__126__049"
+      ],
+      "note": "같은 장면 established 049와 일부 겹침",
+      "source": "P3RX2__007"
+    },
+    {
+      "id": "N007",
+      "kind": "same_state",
+      "link_ids": [
+        "DI2__007__016",
+        "DI2__007__017"
+      ],
+      "note": "false로 맞춘 claimed 016이 같은 장면 established 017과 일부 겹침",
+      "source": "P3RX2__007"
+    },
+    {
+      "id": "N008",
+      "kind": "same_state",
+      "link_ids": [
+        "D1__139__022",
+        "D1__139__021"
+      ],
+      "note": "말(claimed) 022·지문(established) 021 같은 장면 같은 상태",
+      "source": "P3RX4__001"
+    },
+    {
+      "id": "N009",
+      "kind": "same_state",
+      "link_ids": [
+        "D1__163__016",
+        "D1__163__017"
+      ],
+      "note": "근거 겹침(분할로 지적될 수 있음)",
+      "source": "P3R5__007"
+    },
+    {
+      "id": "N010",
+      "kind": "same_state",
+      "link_ids": [
+        "D1__114__029",
+        "D1__114__031"
+      ],
+      "note": "029가 false 됨 → 같은 화자·근거 겹침",
+      "source": "P3W4__005"
+    },
+    {
+      "id": "N011",
+      "kind": "same_state",
+      "link_ids": [
+        "D1__110__068",
+        "D1__110__067"
+      ],
+      "note": "068이 false 됨 → 067(true)과 같은 화자·장면 근거 겹침",
+      "source": "P3W4__005"
+    },
+    {
+      "id": "N012",
+      "kind": "same_state",
+      "link_ids": [
+        "D1__212__010",
+        "D1__212__011"
+      ],
+      "note": "010이 false 됨 → 같은 쌍·근거 겹침",
+      "source": "P3W5__003"
+    },
+    {
+      "id": "N013",
+      "kind": "same_state",
+      "link_ids": [
+        "DI2__007__035",
+        "DI2__007__034"
+      ],
+      "note": "035(지휘관 확인, true, prev 034)와 034(false) 모양 맞추기",
+      "source": "P3J5__001 · P3R5__002"
+    },
+    {
+      "id": "N014",
+      "kind": "same_state",
+      "link_ids": [
+        "D1__175__001",
+        "D1__175__002",
+        "D1__175__003",
+        "D1__175__004"
+      ],
+      "note": "002·004가 origin_or_transformation으로 되살아남 → 철회된 001·003(claimed)을 맞출지(결정 6)",
+      "source": "P3J3__014"
+    },
+    {
+      "id": "N015",
+      "kind": "chain",
+      "link_ids": [
+        "D1__148__018",
+        "D1__148__016"
+      ],
+      "note": "같은 장면 conflict 018이 016 affinity 수정과 맞는지",
+      "source": "P3J3__003"
+    },
+    {
+      "id": "N016",
+      "kind": "chain",
+      "link_ids": [
+        "D1__212__019",
+        "DR1__001__072"
+      ],
+      "note": "affinity로 바뀐 두 기록의 같은 쌍 우호 사슬 다시",
+      "source": "P3J3__007"
+    },
+    {
+      "id": "N017",
+      "kind": "chain",
+      "link_ids": [
+        "D1__020__001",
+        "D1__020__002",
+        "D1__020__005"
+      ],
+      "note": "001이 affinity로 바뀌어 002·005 사슬",
+      "source": "P3J3__008"
+    },
+    {
+      "id": "N018",
+      "kind": "chain",
+      "link_ids": [
+        "D1__034__058",
+        "D1__034__060"
+      ],
+      "note": "058 방향 반전 → 060 사슬 표현",
+      "source": "P3J3__010"
+    },
+    {
+      "id": "N019",
+      "kind": "chain",
+      "link_ids": [
+        "D1__151__056",
+        "D1__151__057",
+        "D1__151__058",
+        "D1__152__016",
+        "D1__152__019"
+      ],
+      "note": "056·016이 affinity로 바뀜 → conflict continues 사슬(057·058·019) 종류 어긋남",
+      "source": "P3RX3__001"
+    },
+    {
+      "id": "N020",
+      "kind": "chain",
+      "link_ids": [
+        "DI2__007__037"
+      ],
+      "note": "target 크러스트로 → 지휘관-크러스트 쌍 사슬 확인",
+      "source": "P3R5__002"
+    },
+    {
+      "id": "N021",
+      "kind": "chain",
+      "link_ids": [
+        "D1__153__069"
+      ],
+      "note": "initial, miranda_00 미란다→감사부 기록과 사슬 확인",
+      "source": "P3R5__004"
+    },
+    {
+      "id": "N022",
+      "kind": "chain",
+      "link_ids": [
+        "D1__049__001",
+        "D1__049__002",
+        "D1__049__007"
+      ],
+      "note": "001이 해머링→드릴리 한 방향이 됨 → 002(continues 001) 사슬, 007(initial)을 001에 이을지",
+      "source": "P3JX3__001"
+    },
+    {
+      "id": "N023",
+      "kind": "chain",
+      "link_ids": [
+        "D1__069__016",
+        "D1__069__015"
+      ],
+      "note": "연표 없는 bitter_spice·b-side_idol_11을 main_41_09 뒤에 둔 order_basis(결정 26)",
+      "source": "P3JX2__001"
+    },
+    {
+      "id": "N024",
+      "kind": "chain",
+      "link_ids": [
+        "D1__117__079"
+      ],
+      "note": "initial인데 068~078 사슬 있음 → continues prev 078 후보",
+      "source": "P3J2__013"
+    },
+    {
+      "id": "N025",
+      "kind": "chain",
+      "link_ids": [
+        "D1__118__015",
+        "D1__117__060"
+      ],
+      "note": "실제 첫 지칭은 last_kingdom_00(L109·L131)",
+      "source": "P3W3__006"
+    },
+    {
+      "id": "N026",
+      "kind": "relation_type",
+      "link_ids": [
+        "D1__015__032"
+      ],
+      "note": "affiliation으로 바뀜 → 은화→앱솔루트 affiliation 기록과 겹침",
+      "source": "P3J3__008"
+    },
+    {
+      "id": "N027",
+      "kind": "relation_type",
+      "link_ids": [
+        "D1__076__024",
+        "D1__076__023"
+      ],
+      "note": "023이 origin으로 바뀜 → 024 철회 이유(SAME_STATE_SPLIT) 다시 확인",
+      "source": "P3J3__014"
+    },
+    {
+      "id": "N028",
+      "kind": "relation_type",
+      "link_ids": [
+        "D1__166__086",
+        "D1__166__088",
+        "D1__166__087"
+      ],
+      "note": "086·088 종류를 087·062(affinity)와 맞춰 보기",
+      "source": "P3R5__011"
+    },
+    {
+      "id": "N029",
+      "kind": "relation_type",
+      "link_ids": [
+        "D1__107__034"
+      ],
+      "note": "\"V.T.C.에서 왔어요\" affiliation → 결정 2(출신 = lore) 재검토",
+      "source": "P3J4__005"
+    },
+    {
+      "id": "N030",
+      "kind": "scope",
+      "link_ids": [
+        "D1__054__042",
+        "D1__054__045",
+        "D1__054__043"
+      ],
+      "note": "043→042 사슬, 042·045 context_scope roleplay_or_sim(같은 배역) 확인",
+      "source": "P3J3__012"
+    },
+    {
+      "id": "N031",
+      "kind": "scope",
+      "link_ids": [
+        "DR1__015__006",
+        "DR1__015__007"
+      ],
+      "note": "007 사슬이 맞으려면 006이 roleplay_or_sim이어야",
+      "source": "P3J3__016"
+    },
+    {
+      "id": "N032",
+      "kind": "scope",
+      "link_ids": [
+        "D1__122__037",
+        "D1__122__045",
+        "D1__122__046"
+      ],
+      "note": "시뮬레이션 속 실제 인물끼리 실명 관계 canon(045·046)에 같은 모양 037 등 맞추기",
+      "source": "P3J4__006"
+    },
+    {
+      "id": "N033",
+      "kind": "scope",
+      "link_ids": [
+        "D1__162__027",
+        "D1__162__026"
+      ],
+      "note": "작중 드라마 인물끼리 관계 — 026과 같이 roleplay_or_sim로",
+      "source": "P3R5__007"
+    },
+    {
+      "id": "N034",
+      "kind": "scope",
+      "link_ids": [
+        "D1__129__058"
+      ],
+      "note": "길로틴 기억 속 칭호 양도 roleplay 수정 — 시뮬레이션 속 인물 = 실제 대상 결정과 맞는지",
+      "source": "P3W4__001"
+    },
+    {
+      "id": "N035",
+      "kind": "scope",
+      "link_ids": [
+        "D1__122__032"
+      ],
+      "note": "정사 기록에 roleplay로 고친 maiden_icerose_00 파티 장면 근거가 섞임",
+      "source": "P3W4__005"
+    },
+    {
+      "id": "N036",
+      "kind": "endpoint",
+      "link_ids": [
+        "DR1__023__035",
+        "DR1__023__036"
+      ],
+      "note": "Dr→마리안 branch, 033·034와 같은 회상 근거 → 끝점(마리아-2?)·방향·scope",
+      "source": "P3J3__004"
+    },
+    {
+      "id": "N037",
+      "kind": "bidirectional",
+      "link_ids": [
+        "D1__069__018"
+      ],
+      "note": "contradicts 016·053 쌍방 — 한 사람 진술인지",
+      "source": "P3RX2__003"
+    },
+    {
+      "id": "N038",
+      "kind": "flashback",
+      "link_ids": [
+        "DI2__008__054",
+        "DI2__008__055"
+      ],
+      "note": "같은 회상 구간인데 055가 past_before_scene",
+      "source": "P3J3__002"
+    },
+    {
+      "id": "N039",
+      "kind": "flashback",
+      "link_ids": [
+        "D1__081__001",
+        "D1__081__003",
+        "D1__081__004"
+      ],
+      "note": "같은 스노우 화이트 회상 anchor 맞추기",
+      "source": "P3J3__015"
+    },
+    {
+      "id": "N040",
+      "kind": "flashback",
+      "link_ids": [
+        "D1__204__009",
+        "D1__204__010",
+        "D1__165__008",
+        "D1__165__009"
+      ],
+      "note": "같은 회상 장면인데 past_before_scene 남음",
+      "source": "P3RX3__002"
+    },
+    {
+      "id": "N041",
+      "kind": "flashback",
+      "link_ids": [
+        "DR1__017__002",
+        "DR1__017__004",
+        "DR1__017__005"
+      ],
+      "note": "회상 anchor 맞추기",
+      "source": "P3J4__005"
+    },
+    {
+      "id": "N042",
+      "kind": "flashback",
+      "link_ids": [
+        "D1__185__014"
+      ],
+      "note": "회상 scene_present + L4 anchor",
+      "source": "P3J4__001"
+    },
+    {
+      "id": "N043",
+      "kind": "flashback",
+      "link_ids": [
+        "D1__143__012"
+      ],
+      "note": "같은 회상 구간 past·standalone 확인",
+      "source": "P3R5__003"
+    },
+    {
+      "id": "N044",
+      "kind": "flashback",
+      "link_ids": [
+        "D1__160__048",
+        "D1__160__047"
+      ],
+      "note": "048 anchor를 047(mana_03 L17·L39-42)과 맞추기",
+      "source": "P3R5__006"
+    },
+    {
+      "id": "N045",
+      "kind": "flashback",
+      "link_ids": [
+        "DR1__011__018",
+        "D1__082__035",
+        "D1__082__042"
+      ],
+      "note": "mudfish_00 L28-36 같은 회상 근거 — 019·043·056·060처럼 scene_present + 표지 줄 script anchor로",
+      "source": "P3J3__023 · P3W3__005"
+    },
+    {
+      "id": "N046",
+      "kind": "flashback",
+      "link_ids": [
+        "D1__194__041",
+        "D1__194__040"
+      ],
+      "note": "040은 scene_present+L40 script로 고침, 041(사살은 보고만) 시점 함께",
+      "source": "P3J4__008"
+    },
+    {
+      "id": "N047",
+      "kind": "flashback",
+      "link_ids": [],
+      "note": "mary_04 L149-155 회상 표지 없는 페퍼 과거 대사 — 같은 줄 쓰는 D 기록 temporal_anchor 확인(후보는 도구가 줄로 찾음)",
+      "source": "P3R5__022"
+    },
+    {
+      "id": "N048",
+      "kind": "evidence",
+      "link_ids": [
+        "D1__129__049",
+        "D1__129__047",
+        "D1__129__048"
+      ],
+      "note": "철회 049 근거 L21-29(L31-39?) → 047로 옮길지 — 048(identity)에 줄 있음",
+      "source": "P3J2__015"
+    },
+    {
+      "id": "N049",
+      "kind": "evidence",
+      "link_ids": [
+        "DR1__021__069",
+        "DR1__021__046"
+      ],
+      "note": "판정자는 L203-204를 046으로 옮기자 했으나 046 rationale(R)이 persona_on_frontline_26을 따로 둔다고 함",
+      "source": "P3J2__017"
+    },
+    {
+      "id": "N050",
+      "kind": "evidence",
+      "link_ids": [
+        "D1__103__036"
+      ],
+      "note": "SAME_STATE_SPLIT 철회 근거 juvenile_days_13 L61-63이 살아 있는 기록에 없음(범위 겹침만 있음)",
+      "source": "기계 확인(줄 단위)"
+    },
+    {
+      "id": "N051",
+      "kind": "evidence",
+      "link_ids": [
+        "DR1__007__026",
+        "DR1__007__034"
+      ],
+      "note": "뺀 wings_of_victory_00 L109-113·blabla_inherit_001 L137-166을 받는 기록 없음(034 RETRACT) → 결정 42처럼 살릴지",
+      "source": "P3W4__003"
+    },
+    {
+      "id": "N052",
+      "kind": "evidence",
+      "link_ids": [
+        "D1__084__018"
+      ],
+      "note": "뺀 miracle_snow_09 L114-119를 받는 기록 없음",
+      "source": "P3W4__003"
+    },
+    {
+      "id": "N053",
+      "kind": "evidence",
+      "link_ids": [
+        "DR1__002__034",
+        "D1__008__004",
+        "D1__008__019"
+      ],
+      "note": "previous_states 앞 기록에 옛 SAME_STATE_SPLIT로 옮겨진 근거(034 main_16_05 L38-48 / 004 main_24_13 L107·coin_rush_show_down_00 L31-40·main_25_02 L204-209·miracle_snow_23 L2-11 / 019 main_24_13 L111)면 빼기",
+      "source": "P3JX1__001"
+    },
+    {
+      "id": "N054",
+      "kind": "evidence",
+      "link_ids": [
+        "D1__134__044",
+        "D1__134__043"
+      ],
+      "note": "044 철회 이유가 SAME_STATE_SPLIT이 아니면 043에 옮긴 근거 4개 다시",
+      "source": "P3JX2__001"
+    },
+    {
+      "id": "N055",
+      "kind": "evidence",
+      "link_ids": [
+        "D1__177__025"
+      ],
+      "note": "안젤리나→미실리스 반대 근거(miracle_snow_23 L25-26·56·62) 미반영 → 끝점·유력한 해석 재검토",
+      "source": "P3W4__004"
+    },
+    {
+      "id": "N056",
+      "kind": "evidence",
+      "link_ids": [
+        "C1__211__013"
+      ],
+      "note": "지지 근거에 마더웨일아종목격보고.wav_02 L2-4·main_27_00 L174 추가 후보",
+      "source": "P3W3__007"
+    },
+    {
+      "id": "N057",
+      "kind": "evidence",
+      "link_ids": [
+        "C1__060__026",
+        "C1__293__014",
+        "C1__022__033",
+        "C1__060__030",
+        "C1__068__011"
+      ],
+      "note": "근거 밖이라 rationale에서 뺀 내용(포비스트·아우터 림·블랙넷 마스터·T.T. STAR·매니저 리스) — 보강 후보면 올리고 rationale 다시",
+      "source": "P3W4__007"
+    },
+    {
+      "id": "N058",
+      "kind": "thanks",
+      "link_ids": [
+        "D1__081__041"
+      ],
+      "note": "스노우 화이트 '저도 감사··· 해요' 반사적 한마디 철회 후보(결정 3)",
+      "source": "P3W4__003"
+    },
+    {
+      "id": "N059",
+      "kind": "split42",
+      "link_ids": [
+        "D1__121__030"
+      ],
+      "note": "뺀 maid_cafe_08 L105-115 소다→블랑 감사(해 준 일 감사)를 이야기별 새 기록으로(결정 42·3). juvenile_days_04 쪽(D1__087__043)은 반사적 감사라 새 기록 없음",
+      "source": "P3J4__008"
+    },
+    {
+      "id": "N060",
+      "kind": "c_overlap",
+      "link_ids": [
+        "C1__088__006",
+        "C1__088__007",
+        "C1__088__018",
+        "C1__088__019",
+        "C1__088__022",
+        "C1__088__023"
+      ],
+      "note": "바꾼 subject(clh_002·clh_004·clh_005)와 같은 단서·공개 쌍 겹침",
+      "source": "P3R5__016"
+    },
+    {
+      "id": "N061",
+      "kind": "c_overlap",
+      "link_ids": [
+        "C1__040__002",
+        "C1__040__003"
+      ],
+      "note": "subject를 ice_dragon_saga_11__clh_003으로 → 같은 공개 기록 겹침, clh_002(머스탱 말투)에 남는 연결",
+      "source": "P3R5__018"
+    },
+    {
+      "id": "N062",
+      "kind": "c_overlap",
+      "link_ids": [
+        "C1__160__013"
+      ],
+      "note": "바꾼 대상과 같은 단서(교주의 일기) 다른 C 기록 겹침",
+      "source": "P3R5__019"
+    },
+    {
+      "id": "N063",
+      "kind": "c_contra",
+      "link_ids": [],
+      "note": "persona_on_frontline_27 L102-L104(공식 원인 D-WAVE, 그 남자는 주모자 아님) — '인자해 보이는 남자 = 원흉'으로 이은 C·D 기록은 반대 근거로 다시(후보는 도구가 줄로 찾음)",
+      "source": "P3R5__020"
+    },
+    {
+      "id": "N064",
+      "kind": "c_endpoint",
+      "link_ids": [
+        "C1__056__009",
+        "C1__056__010"
+      ],
+      "note": "공개 쪽을 main_23_08 L3-8(바이퍼 직접 인정)로 바꾸는 게 맞을 수 있음",
+      "source": "P3W4__006"
+    },
+    {
+      "id": "N065",
+      "kind": "c_confidence",
+      "link_ids": [
+        "C1__228__012",
+        "C1__288__002"
+      ],
+      "note": "같은 공개 n102_01 L182-195 엑시아 짐작 — 유력/가능성 맞추기",
+      "source": "P3W5__016"
+    },
+    {
+      "id": "N066",
+      "kind": "c_confidence",
+      "link_ids": [
+        "C1__055__004"
+      ],
+      "note": "공개가 요한의 꿈(goddess_fall_mini_09 L62)인데 유력한 해석",
+      "source": "P3W5__004"
+    },
+    {
+      "id": "N067",
+      "kind": "rationale",
+      "link_ids": [
+        "D1__003__018"
+      ],
+      "note": "'쌍방 동료 지목(D1__003__068)' — 068이 false가 됐으니 고칠 것",
+      "source": "P3W3__002"
+    },
+    {
+      "id": "N068",
+      "kind": "rationale",
+      "link_ids": [
+        "D1__209__001"
+      ],
+      "note": "'04에서 처음 확인' 고치기(003과 같음)",
+      "source": "P3R5__010"
+    },
+    {
+      "id": "N069",
+      "kind": "rationale",
+      "link_ids": [
+        "DR1__004__036"
+      ],
+      "note": "rationale이 DR1__004__034 근거 장면을 듦",
+      "source": "P3W4__002"
+    },
+    {
+      "id": "N070",
+      "kind": "rationale",
+      "link_ids": [
+        "C1__050__007"
+      ],
+      "note": "'잉그리드의 허가' — 원문은 '사장님'만(maiden_03 L109)",
+      "source": "P3W4__006"
+    }
+  ],
+  "deferred": [
+    {
+      "note": "쥰(char2_쥰)·루주 → 코인 러시 affiliation(main_22_05 L24 누아르 진술) D에 없음, 쥰 D 관계 0건",
+      "source": "REFLECT_TODO · 결정 28",
+      "to": "다음 증분 Pass 2"
+    },
+    {
+      "note": "ark_ranger_23 L36-37 트로니→머스탱 감사 근거 기록 있는지",
+      "source": "P3J3__003",
+      "to": "머스탱 분리 과제와 함께"
+    },
+    {
+      "note": "D1__163__047 앞에 더 이른 호의 기록(dolla_01 L185-186 칩 선물) 빠졌을 수 있음",
+      "source": "P3W3__002",
+      "to": "다음 증분 Pass 2"
+    },
+    {
+      "note": "C1__140__014 wisdom_spring_14 L49-L63(에테르가 마나 계정 복제) 다른 공개 기록",
+      "source": "P3R5__018",
+      "to": "다음 증분 C"
+    },
+    {
+      "note": "C1__006__012 mudfish_05 L98·L104-105 더 직접 답하는 공개(대안 후보)",
+      "source": "P3W4__010",
+      "to": "다음 증분 C"
+    },
+    {
+      "note": "old_tales_lost_02 질문에 old_tales_lost_03 L2-L3이 더 직접 답함 — 그 쌍 C 기록",
+      "source": "P3R5__017",
+      "to": "다음 증분 C"
+    },
+    {
+      "note": "elevator_08 L86 민트 \"T.T. STAR의 민트\" 소속 근거 후보",
+      "source": "P3R5__004",
+      "to": "다음 증분 D"
+    },
+    {
+      "note": "머스탱 분리: D1__149__058·D1__191__018·D1__149__059·D1__016__031·032(사슬이 아버지·한슨에 걸침)",
+      "source": "P3R4__007 · P3W3__001 · P3RX1__005",
+      "to": "머스탱 분리 과제"
+    },
+    {
+      "note": "C1__182__017 애니힐리오 개체/종류",
+      "source": "P3W5__014",
+      "to": "등록부 char_애니힐리오 재검토"
+    }
+  ]
+}

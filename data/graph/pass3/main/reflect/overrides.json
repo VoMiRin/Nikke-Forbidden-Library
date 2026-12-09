@@ -1,7 +1,496 @@
 {
   "schema_version": "pass3-reflect-overrides-0.1.0",
-  "note": "Pass 3 반영 덮어쓰기(설계 4절). stage 1은 P3F 앞, stage 2는 P3F 뒤 최종 고정. base_sha는 적용 전 상태(stage 1·2 모두 층 우선순위 직후 layer_sha 기준으로 시작, 코드 구현 때 단계별 sha로 바꿀 수 있음)",
+  "note": "Pass 3 반영 덮어쓰기(설계 4절). stage 1은 P3F 앞(되살림·끝점·종류 등 P3F가 보고 판정해야 하는 것), stage 2는 P3F 뒤 최종 고정. base_sha = 층 우선순위 직후 layer_sha(move_subject_lines는 받는 기록의 to_base_sha도). 한 기록에 여러 항목이면 적힌 순서대로 입힌다. evidence의 quote는 build가 원문에서 채운다. op: revive·set·add_evidence·drop_evidence·move_subject_lines·rationale·decide(판단 불가 결정)",
   "entries": [
+    {
+      "stage": 1,
+      "link_id": "D1__107__035",
+      "op": "revive",
+      "decision": "39",
+      "note": "V.T.C.=교단 조직, 거대 교단 따로 등록 안 함. target org_V.T.C. 그대로",
+      "base_sha": "7aa74ea198c5e82d8d8e7d76e383deabc31fccc1f13997584ad59b28ec1180c1"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__107__036",
+      "op": "revive",
+      "decision": "39",
+      "note": "V.T.C.=교단 조직, 거대 교단 따로 등록 안 함. target org_V.T.C. 그대로",
+      "base_sha": "40f89377d38abd74b1937a4b465e2b7280f3939464236e2006593976bb1e24fe"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__061__025",
+      "op": "set",
+      "set": {
+        "target": [
+          {
+            "ref": "entity",
+            "entity_id": "org_T.T.스타",
+            "name": "T.T.스타",
+            "entity_type": "organization"
+          }
+        ]
+      },
+      "decision": "40",
+      "note": "액세서리 브랜드 T.T.스타로 target 옮김",
+      "base_sha": "57f9f546b7e1c38ddf5962a8ba22d91fa3398f657cb1af76bc0ffc692008e7a7"
+    },
+    {
+      "stage": 1,
+      "link_id": "DR1__023__023",
+      "op": "set",
+      "set": {
+        "target": [
+          {
+            "ref": "term",
+            "term_key": "manual#마리아-n_복제_몸체",
+            "name": "마리아-n(복제 몸체)",
+            "entity_type": "faction_or_species"
+          }
+        ],
+        "confidence": "유력한 해석"
+      },
+      "decision": "41",
+      "note": "처분되는 이름 없는 몸체 = 부류. 판정자가 판단 보류로 낮춘 이유(마리안 합침)가 풀려 Pass 2 값(유력한 해석)으로 되돌림",
+      "rationale_new": "상태: 표적판이 나오는 곳에 서서 죽기 위해 태어났다며 말을 더듬고 잘했냐고 반복해 묻는 마리아-n에게 닥터 마리아가 나오라고 지시한 뒤 안 되겠다며 처분 결정을 내린다 / 선후·근거: 수집형 필드 대화 marian_dialog_02의 장면으로 다른 기록과 선후 근거가 없어 독립 기록으로 둔다. 처분되는 이 마리아-n은 필드 대화의 이름 없는 복제 몸체 하나라 본편의 마리안이 아닌 부류 마리아-n(복제 몸체)을 대상으로 둔다",
+      "base_sha": "cac174544c32d3846229173f15d40de6ea92fe1d210946dcc9f5fcc87fd37b20"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__186__024",
+      "op": "revive",
+      "decision": "31",
+      "note": "같은 대상 별칭 유래 자기 고리 identity_or_naming 허용. 이름 붙인 쪽이 등록 대상으로 원문에 없어(오래 일한 사람들 / 익명의 누군가) subject 그대로",
+      "base_sha": "2b8c7cccd4957cd2dfa065f773f8e3aabbf4cc8c40d0e30e2d1c104189f005d2"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__083__005",
+      "op": "revive",
+      "decision": "31",
+      "note": "같은 대상 별칭 유래 자기 고리 identity_or_naming 허용. 이름 붙인 쪽이 등록 대상으로 원문에 없어(오래 일한 사람들 / 익명의 누군가) subject 그대로",
+      "base_sha": "f19db8170ba6a12b05561026d92bc91901b21c14ebd87ae0a0fa878241f50129"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__030__041",
+      "op": "revive",
+      "decision": "1",
+      "note": "제안(claimed)·수락(established) 따로 적은 기록은 나눔 유지, SAME_STATE_SPLIT 아님",
+      "base_sha": "52f5b438fc6ab7e1d6cd4387fda38643ed9bb224c7c14dd25fcb7e5a0ce28cbb"
+    },
+    {
+      "stage": 1,
+      "link_id": "DR1__006__036",
+      "op": "revive",
+      "decision": "1",
+      "note": "제안(claimed)·수락(established) 따로 적은 기록은 나눔 유지, SAME_STATE_SPLIT 아님",
+      "base_sha": "2dd5e3bb240ee3c56ca311958aa7041968f437e163c2a9a05e74294285fad850"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__124__041",
+      "op": "revive",
+      "decision": "27 · P3J4__008",
+      "note": "jinx_player_14 행운 충전은 jinx_player_10과 다른 새 계기 → 따로 둠. 040·063으로 옮긴 jinx_player_14 근거는 되살림 뒤처리로 되돌림",
+      "base_sha": "7b65ca241f52e442828d37a7c30c9b3f3a495561618c3d4194a693af588a3290"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__124__064",
+      "op": "revive",
+      "decision": "27 · P3J4__008",
+      "note": "jinx_player_14 행운 충전은 jinx_player_10과 다른 새 계기 → 따로 둠. 040·063으로 옮긴 jinx_player_14 근거는 되살림 뒤처리로 되돌림",
+      "base_sha": "a0c7f6cbf58638a944f3ccfd18cab8ee7adf90cdca4013db14e1c98e8a7e606b"
+    },
+    {
+      "stage": 1,
+      "link_id": "DR3__001__008",
+      "op": "add_evidence",
+      "evidence": [
+        {
+          "scene_id": "blabla_rapunzel_001",
+          "line_start": 48,
+          "line_end": 59
+        }
+      ],
+      "decision": "12-09 A",
+      "note": "뺀 메신저 근거를 되돌림(설계 13절 2)",
+      "rationale_new": "상태: 라푼젤이 합류 포인트로 향하기 전 잠깐 다른 곳에 들러도 되겠냐고 물으며 그동안 호위는 걱정 말라고, 자신이 죽더라도 형제님은 꼭 지켜드리겠다고 다짐하고, 메신저에서도 지상에서 형제님이 자신을 필요로 하면 그 옆을 지키겠다며 언제든 연락 달라고 거듭 다짐한다 / 선후·근거: rapunzel_02 L111-L113은 같은 이야기 앞 장면 rapunzel_00에서 포인트까지 호위를 맡은 DR3__001__006에 이어 같은 여정에서 목숨을 건 호위 다짐으로 깊어지므로 continues로 잇는다. 메신저 blabla_rapunzel_001 L48-L59의 다짐은 이 여정과 순서 근거가 없지만 같은 다짐이 변화 없이 되풀이된 것이라 근거로 함께 둔다",
+      "base_sha": "8090f82b66e8c53c252020e2e04b6f897baf0c988f7e4948c5423d5cc8d8dee5"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__095__043",
+      "op": "set",
+      "set": {
+        "relation_type": "affiliation"
+      },
+      "decision": "28",
+      "note": "업소 상시 직원(게임 마스터·공연자·안전 요원·인턴 근무) = affiliation. 관계 종류만 바꿈(REFLECT_TODO 목록). D1__095__042·045는 철회 상태라 뺌",
+      "base_sha": "2f37180a53e4ee25e41f3ae5773a87a92f5f2b4c3a7fd60b4d2b92cfb1c22fe7"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__095__044",
+      "op": "set",
+      "set": {
+        "relation_type": "affiliation"
+      },
+      "decision": "28",
+      "note": "업소 상시 직원(게임 마스터·공연자·안전 요원·인턴 근무) = affiliation. 관계 종류만 바꿈(REFLECT_TODO 목록). D1__095__042·045는 철회 상태라 뺌",
+      "base_sha": "0decb3347b6f31c5c6326f068654e230f6c1474f7686ee72238d92d823da4274"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__095__046",
+      "op": "set",
+      "set": {
+        "relation_type": "affiliation"
+      },
+      "decision": "28",
+      "note": "업소 상시 직원(게임 마스터·공연자·안전 요원·인턴 근무) = affiliation. 관계 종류만 바꿈(REFLECT_TODO 목록). D1__095__042·045는 철회 상태라 뺌",
+      "base_sha": "e89045059ced3dfabf2f6e13f6c4c7786e235ba225b5c5a05b32dcfcbdb62868"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__095__047",
+      "op": "set",
+      "set": {
+        "relation_type": "affiliation"
+      },
+      "decision": "28",
+      "note": "업소 상시 직원(게임 마스터·공연자·안전 요원·인턴 근무) = affiliation. 관계 종류만 바꿈(REFLECT_TODO 목록). D1__095__042·045는 철회 상태라 뺌",
+      "base_sha": "65db5fb97a68e273a2f3110da0fb1123d0d8d5a1162c767b05c3cd5227eae21f"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__095__048",
+      "op": "set",
+      "set": {
+        "relation_type": "affiliation"
+      },
+      "decision": "28",
+      "note": "업소 상시 직원(게임 마스터·공연자·안전 요원·인턴 근무) = affiliation. 관계 종류만 바꿈(REFLECT_TODO 목록). D1__095__042·045는 철회 상태라 뺌",
+      "base_sha": "b255f848003953adad6935351c464366ca63dd5a488bd4b764de450a6e068422"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__158__016",
+      "op": "set",
+      "set": {
+        "relation_type": "affiliation"
+      },
+      "decision": "28",
+      "note": "업소 상시 직원(게임 마스터·공연자·안전 요원·인턴 근무) = affiliation. 관계 종류만 바꿈(REFLECT_TODO 목록). D1__095__042·045는 철회 상태라 뺌",
+      "base_sha": "ff486ac0afa8584b04b3e45e396be67fcaba1a54d60aea25e923c10da78bebdf"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__158__017",
+      "op": "set",
+      "set": {
+        "relation_type": "affiliation"
+      },
+      "decision": "28",
+      "note": "업소 상시 직원(게임 마스터·공연자·안전 요원·인턴 근무) = affiliation. 관계 종류만 바꿈(REFLECT_TODO 목록). D1__095__042·045는 철회 상태라 뺌",
+      "base_sha": "abfedadda1678364656101d9145df91f5253541148a5d8ce974d916064335e75"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__181__039",
+      "op": "set",
+      "set": {
+        "relation_type": "affiliation"
+      },
+      "decision": "28",
+      "note": "업소 상시 직원(게임 마스터·공연자·안전 요원·인턴 근무) = affiliation. 관계 종류만 바꿈(REFLECT_TODO 목록). D1__095__042·045는 철회 상태라 뺌",
+      "base_sha": "46f910c4f18dd813dbb6d96dbec89921ecc8bb3f0bf5667ff061739d1b3d559b"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__212__026",
+      "op": "set",
+      "set": {
+        "relation_type": "affiliation"
+      },
+      "decision": "28",
+      "note": "업소 상시 직원(게임 마스터·공연자·안전 요원·인턴 근무) = affiliation. 관계 종류만 바꿈(REFLECT_TODO 목록). D1__095__042·045는 철회 상태라 뺌",
+      "base_sha": "172f7aa1dd693e8791286e74c303a9f50651a6d996df68202f5e3f0715384991"
+    },
+    {
+      "stage": 1,
+      "link_id": "D1__152__024",
+      "op": "add_evidence",
+      "evidence": [
+        {
+          "scene_id": "wave_to_you_20",
+          "line_start": 159,
+          "line_end": 159
+        }
+      ],
+      "decision": "P3J3__003",
+      "note": "SAME_STATE_SPLIT 철회 D1__152__026의 남은 줄(겹침 판정은 범위 단위라 기계가 놓침)",
+      "base_sha": "4e67cb9bafbafe602240b4a44ddc1b9d817d3ea8153a75b3a0f43715672b69ef"
+    },
+    {
+      "stage": 2,
+      "link_id": "D1__163__027",
+      "op": "set",
+      "set": {
+        "context_scope": "canon"
+      },
+      "decision": "32",
+      "note": "길로틴 [협회]·[조직] 망상 설정 = canon + claimed. L189-190은 통화 뒤 대사로 결투 상황극 밖",
+      "base_sha": "d0a71015fda25a8f5ab7a6725703c4622e88f7165cc80119a98a47e27a9c8002"
+    },
+    {
+      "stage": 2,
+      "link_id": "D1__163__027",
+      "op": "drop_evidence",
+      "evidence": [
+        {
+          "scene_id": "guillotine_01",
+          "line_start": 57,
+          "line_end": 58
+        }
+      ],
+      "decision": "32",
+      "note": "결투 상황극 설명 줄은 이 주장의 근거가 아님",
+      "rationale_new": "상태: 길로틴이 [협회]에서도 아직 [조직]과의 마찰은 피하고 싶은 모양이라며, 쓸데없이 신중해서 몇 년이 가도 [조직]과 결판을 못 낸다고 말한다. 길로틴이 품고 있는 [협회]·[조직] 설정 안에서 두 집단이 맞서 있다는 길로틴의 주장이다 / 선후·근거: guillotine_01 L189-L190에서 통화가 끊어진 뒤 길로틴이 말한다. 결투 상황극 안의 대사가 아니라 길로틴 자신의 설정을 말한 것이라 정사 맥락에 두고, 사실 여부는 길로틴의 주장으로 남긴다",
+      "base_sha": "d0a71015fda25a8f5ab7a6725703c4622e88f7165cc80119a98a47e27a9c8002"
+    },
+    {
+      "stage": 2,
+      "link_id": "D1__056__024",
+      "op": "set",
+      "set": {
+        "claimants": [
+          {
+            "ref": "entity",
+            "entity_id": "char_리버렐리오",
+            "name": "리버렐리오",
+            "entity_type": "character"
+          },
+          {
+            "ref": "entity",
+            "entity_id": "char_지휘관",
+            "name": "지휘관",
+            "entity_type": "character"
+          }
+        ]
+      },
+      "decision": "30",
+      "note": "상대 확인 줄이 같은 기록 근거에 있어 bidirectional true → 확인한 지휘관도 claimants",
+      "base_sha": "1a9204a916170ad721897d9c8100de8e3a0416eece1d98759eddb800a23c6aaa"
+    },
+    {
+      "stage": 2,
+      "link_id": "D1__115__042",
+      "op": "set",
+      "set": {
+        "bidirectional": false
+      },
+      "decision": "30",
+      "note": "상대 확인이 별도 기록에만 있으면 claimed 쪽은 false(RULES 3.4). 재검토 최종 판정 P3JX2__001이 true로 둔 것을 사용자 결정으로 맞춤",
+      "base_sha": "84a9177fb3a0d54cda5ef1eea4b84d87ff75b61bb6b63c5dd39fb0ef5f92e235"
+    },
+    {
+      "stage": 2,
+      "link_id": "DI2__007__016",
+      "op": "set",
+      "set": {
+        "bidirectional": false
+      },
+      "decision": "30",
+      "note": "상대 확인이 별도 기록에만 있으면 claimed 쪽은 false(RULES 3.4). 재검토 최종 판정 P3JX2__001이 true로 둔 것을 사용자 결정으로 맞춤",
+      "base_sha": "48d68ee7cfb065e0d019eb09dc5471bcee9562b83bfdc39dbe95d82d9e286b77"
+    },
+    {
+      "stage": 2,
+      "link_id": "D1__069__031",
+      "op": "set",
+      "set": {
+        "bidirectional": true,
+        "claimants": [
+          {
+            "ref": "entity",
+            "entity_id": "char_프리카",
+            "name": "프리카",
+            "entity_type": "character"
+          },
+          {
+            "ref": "entity",
+            "entity_id": "char_민트",
+            "name": "민트",
+            "entity_type": "character"
+          }
+        ]
+      },
+      "decision": "12-08 맞장구",
+      "note": "사용자 12-08: D1__069__031(상대 맞장구) true 유지. 3.4 재검토 P3RX2__003이 false로 고친 것을 되돌리고 결정 30대로 맞장구한 민트도 claimants",
+      "base_sha": "8e729ddd029c9894ef4ca0a912000dd75d591619e461afc97e57617e743ec099"
+    },
+    {
+      "stage": 2,
+      "link_id": "D1__069__031",
+      "op": "add_evidence",
+      "evidence": [
+        {
+          "scene_id": "bitter_spice_14",
+          "line_start": 29,
+          "line_end": 30
+        }
+      ],
+      "decision": "12-08 맞장구",
+      "rationale_new": "상태: 불화설 질문에 민트가 곤란한 질문이 아니라며 프리카에게 동의를 구하자, 프리카가 이번 곡 작업을 하며 많이 싸우긴 했지만 딱히 불화까지는 아니라고 두 사람 사이를 말하고 민트도 종종 싸웠을 뿐이라고 받는다 / 선후·근거: 앞서 bitter_spice_05에서 기사로 제기된 불화설을 화해 이후인 bitter_spice_14에서 당사자 두 사람이 직접 부인한다",
+      "base_sha": "8e729ddd029c9894ef4ca0a912000dd75d591619e461afc97e57617e743ec099"
+    },
+    {
+      "stage": 2,
+      "link_id": "C1__271__002",
+      "op": "set",
+      "set": {
+        "confidence": "유력한 해석"
+      },
+      "decision": "37",
+      "note": "FADING AFFECTION 지휘관 회차 기억 = 유력한 해석(Pass 2 값으로 되돌림)",
+      "rationale_new": "질문: 남자는 왜 마리안의 팔을 붙잡으며 가지 말라고 해도 갈 거냐고 이미 겪어본 것처럼 묻는가 / 답: 앞선 장면(fading_affection_2221 L14-L21)에서 지휘관은 붉은 눈이 된 마리안을 보고 시간이 지나면 침식에 걸리는 것인지 의심했고, 팔을 붙잡아도 마리안은 '가야 해요'를 되풀이했다. 2271의 물음은 그 경험에서 나온 것으로 읽는다 / 근거: 2271 L3-L7에서 붉은 눈의 마리안 앞에서 남자가 팔을 붙잡고 '가지 말라고 해도, 갈 거지?'라고 묻고 마리안이 '갈 거예요'라고 답해 2221의 상황과 겹친다. 지휘관이 침식 시한을 알고 있었다는 말은 2318 L8-L9에 있다. 원문이 두 장면을 직접 잇지는 않지만, 지휘관의 기억이 회차를 넘어 이어진다는 MARIA-n 쪽 설정(에닉이 신체 외부 장치로 기억을 백업)과 이어 읽어 유력한 해석으로 둔다",
+      "base_sha": "1a6838b609f619182620aa66f9b93a2f488742d5bfbb59783557d44bbc9c147f"
+    },
+    {
+      "stage": 2,
+      "link_id": "C1__270__026",
+      "op": "set",
+      "set": {
+        "confidence": "유력한 해석"
+      },
+      "decision": "46",
+      "note": "최종 판정 P3J5__008(가능성)보다 결정 37 우선, Pass 2 값으로 되돌림",
+      "rationale_new": "질문: 지휘관은 마리안의 붉은 눈을 마주하자마자 어떻게 '벌써··· 시간이 다 됐구나.'라며 침식 시간 제한을 알고 있었는가(fading_affection_2259 L7-L8) / 답: 지휘관은 앞선 회차의 경험으로 마리안이 시간이 지나면 침식에 걸린다는 것을 이미 알고 있었다. 붉게 물들어 가는 눈을 본 지휘관이 '왜··· 벌써···.'라고 하자 마리안이 '역시··· 알고 계셨군요. 제가 시간이 지나면 침식에 걸린다는 걸.'이라고 말한다(fading_affection_2318 L5-L9) / 근거: 2318은 지휘관이 이미 알고 있었음을 확인하지만 어떻게 알게 되었는지는 말하지 않는다. 앞선 회차의 기억이라는 답은 지휘관의 기억이 회차를 넘어 이어진다는 MARIA-n 쪽 설정(에닉이 신체 외부 장치로 기억을 백업)과 이어 읽은 해석이라 유력한 해석으로 둔다",
+      "base_sha": "3359ea6a04ea953325309846470d8a7fb1ad33681b0c115fa12478f82a5b7598"
+    },
+    {
+      "stage": 2,
+      "link_id": "B1__event_stories__persona_on_frontline__001",
+      "op": "move_subject_lines",
+      "to": "B1__event_stories__persona_on_frontline__004",
+      "items": [
+        {
+          "ref": "item",
+          "item_id": "persona_on_frontline_01__unk_019",
+          "unknown_id": "unk_persona_on_frontline_01_L0130"
+        },
+        {
+          "ref": "item",
+          "item_id": "persona_on_frontline_01__unk_020",
+          "unknown_id": "unk_persona_on_frontline_01_L0131"
+        }
+      ],
+      "decision": "38",
+      "note": "01 L130·L131('알고 있어'·'···페르소나!')은 '이몸' 모나의 말(사용자: L138-140 '괴도에 가까워 보이는' 거인 = 모나 페르소나). 노트의 '__002(모나)'는 번호 착오 — __002는 곰, 모나(모르가나)는 __004",
+      "base_sha": "d347ea21417cf76d3d477983b507c0954caf011cb1b9614271f0c3daa51392ad",
+      "to_base_sha": "6727e666bee789654b0dc3eaa3a7bd6227bc664c067ea7ca17cc6532f181b42d"
+    },
+    {
+      "stage": 2,
+      "link_id": "B1__event_stories__persona_on_frontline__001",
+      "op": "set",
+      "set": {
+        "confidence": "유력한 해석"
+      },
+      "drop_alternatives": [
+        "entity:char_모르가나"
+      ],
+      "decision": "38",
+      "note": "남은 6줄 퀸(마코토) 유력한 해석(Pass 2 값), 대안 모르가나 뺌",
+      "base_sha": "d347ea21417cf76d3d477983b507c0954caf011cb1b9614271f0c3daa51392ad"
+    },
+    {
+      "stage": 2,
+      "link_id": "B1__event_stories__persona_on_frontline__001",
+      "op": "drop_evidence",
+      "evidence": [
+        {
+          "scene_id": "persona_on_frontline_01",
+          "line_start": 123,
+          "line_end": 131
+        }
+      ],
+      "decision": "38",
+      "base_sha": "d347ea21417cf76d3d477983b507c0954caf011cb1b9614271f0c3daa51392ad"
+    },
+    {
+      "stage": 2,
+      "link_id": "B1__event_stories__persona_on_frontline__001",
+      "op": "add_evidence",
+      "evidence": [
+        {
+          "scene_id": "persona_on_frontline_01",
+          "line_start": 123,
+          "line_end": 127,
+          "reveals_identity": false
+        }
+      ],
+      "decision": "38",
+      "rationale_new": "persona_on_frontline_01에서 지휘관 일행에게서 달아나는 괴도 가운데 동료를 '모나'라 부르는 쪽(L116, L124)으로, 다음 날 어제 괴도들을 만났던 옥상(persona_on_frontline_08 L20)에 다시 나타나 또 '모나'에게 이야기해 보자고 하는 괴도(L53)와 같은 짝이다. 그 뒤 따라간 아지트(persona_on_frontline_09 L2-L6)에서 이 소녀가 코드네임 [퀸]으로 인사하고(L55-L56) 모나와 같이 소환됐다고 말하며(L160), 모나가 어제와 오늘 너희들과 만났을 때의 일을 덧붙인다(L165). persona_on_frontline_26 L256-L257에서 본명 니지마 마코토를 밝힌다. 01 L130-L131('알고 있어', '···페르소나!')은 '이몸도 바라지 않았지만'(L128)이라 한 모나가 이어 페르소나를 부른 말로 보아 이 항목에서 뺐다.",
+      "base_sha": "d347ea21417cf76d3d477983b507c0954caf011cb1b9614271f0c3daa51392ad"
+    },
+    {
+      "stage": 2,
+      "link_id": "B1__event_stories__persona_on_frontline__003",
+      "op": "move_subject_lines",
+      "to": "B1__event_stories__persona_on_frontline__004",
+      "items": [
+        {
+          "ref": "item",
+          "item_id": "persona_on_frontline_08__unk_007",
+          "unknown_id": "unk_persona_on_frontline_08_L0052"
+        }
+      ],
+      "decision": "21 · P3J3__020",
+      "note": "08 L52('···이번에는 능력 안 썼는데')는 철가면 괴도가 고양이 같은 괴도를 바라본 직후의 말이라 모나 쪽",
+      "base_sha": "895fa6b6e3321de7cdd7ccb71bdc67c5b7c643b69e89a7dc510a7c27512e3ab4",
+      "to_base_sha": "6727e666bee789654b0dc3eaa3a7bd6227bc664c067ea7ca17cc6532f181b42d"
+    },
+    {
+      "stage": 2,
+      "link_id": "B1__event_stories__persona_on_frontline__004",
+      "op": "add_evidence",
+      "evidence": [
+        {
+          "scene_id": "persona_on_frontline_01",
+          "line_start": 128,
+          "line_end": 131,
+          "reveals_identity": false
+        }
+      ],
+      "decision": "38",
+      "note": "__001·__003에서 옮겨 온 항목의 근거",
+      "rationale_new": "옆 옥상에 내려선 두 괴도(persona_on_frontline_08 L40) 중 지휘관 일행에게 따지다가 미란다의 말 뒤 침묵한 쪽은, 철가면 같은 마스크를 쓴 괴도가 고양이 같은 괴도를 바라보고 '모나'라고 부르며 대화를 제안하자 이를 수락하는 흐름(L50-L56)으로 고양이 모습의 괴도 '모나'로 읽힌다. 철가면 괴도가 바라본 직후의 '···이번에는 능력 안 썼는데'(L52)도 모나의 말로 본다. 앞서 persona_on_frontline_01 L128-L131에서 '이몸도 바라지 않았지만'이라 한 괴도가 '알고 있어', '···페르소나!'라고 이어 말한 뒤 '괴도에 가까워 보이는' 거인 그림자가 솟아오르므로(L138-L140) 이 두 줄도 모나의 말로 본다. 직후 카페 장면(persona_on_frontline_09 L61-L62)에서 코드네임 '모나'로 통성명하고, 사건 해결 뒤 본명 '모르가나'를 밝힌다(persona_on_frontline_26 L259). 다만 ??? 대사를 두 괴도 중 누가 했는지 지문이 줄마다 지목하지 않고, 페르소나 소환에 놀라는 대사(persona_on_frontline_08 L98-L99)는 철가면 괴도의 말일 수도 있어 가능성으로 판정한다.",
+      "base_sha": "6727e666bee789654b0dc3eaa3a7bd6227bc664c067ea7ca17cc6532f181b42d"
+    },
+    {
+      "stage": 2,
+      "link_id": "DR1__001__115",
+      "op": "set",
+      "set": {
+        "anchor": {
+          "kind": "script",
+          "evidence": [
+            {
+              "scene_id": "fading_affection_3003",
+              "line_start": 2,
+              "line_end": 2
+            }
+          ]
+        }
+      },
+      "decision": "P3RX1__001",
+      "note": "DR1__001__116과 같은 보여 주는 회상 구간, 표지 줄 \"한 시간 전.\"",
+      "base_sha": "4877c82191201af01a6f0fdfcf4c607cbb7a50ead9e639e2974abc7277ec806a"
+    },
     {
       "stage": 2,
       "link_id": "D1__186__013",
