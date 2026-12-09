@@ -664,7 +664,7 @@ const runValidateReview = (run, id, ctx, { write = true } = {}) => {
   return { status, shard, text, ...r };
 };
 
-const stampValid = (stampDir, bundleDir, shardDir, id) => {
+export const stampValid = (stampDir, bundleDir, shardDir, id) => {
   const st = readJsonIfExists(path.join(stampDir, `${id}.json`));
   if (!st) return false;
   const sp = path.join(shardDir, `${id}.json`);
