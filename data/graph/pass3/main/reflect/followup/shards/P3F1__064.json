@@ -1,0 +1,287 @@
+{
+ "schema_version": "pass3-followup-shard-0.1.0",
+ "bundle_id": "P3F1__064",
+ "items": [
+  {
+   "link_id": "DI2__007__016",
+   "task": "followup",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "subject",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fitness_club_05",
+       "line_start": 12,
+       "line_end": 13,
+       "quote": "폴리: 지휘관, 안녕하세영.\n폴리: 키리도 새로 왔으니 팀워크를 맞추기 위해 함께 운동하기로 했어영."
+      }
+     ]
+    },
+    {
+     "field": "target",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fitness_club_05",
+       "line_start": 12,
+       "line_end": 13,
+       "quote": "폴리: 지휘관, 안녕하세영.\n폴리: 키리도 새로 왔으니 팀워크를 맞추기 위해 함께 운동하기로 했어영."
+      }
+     ]
+    },
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fitness_club_05",
+       "line_start": 13,
+       "line_end": 13,
+       "quote": "폴리: 키리도 새로 왔으니 팀워크를 맞추기 위해 함께 운동하기로 했어영."
+      }
+     ]
+    },
+    {
+     "field": "supporting_evidence",
+     "code": "EVIDENCE_NOT_SUPPORT",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "fitness_club_05",
+       "line_start": 42,
+       "line_end": 43,
+       "quote": "폴리: 키리도 괜찮은가영?\n키리: 저도 좋아요!"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "bidirectional": false,
+    "temporal_anchor": null,
+    "anchor": null,
+    "clear_anchor": false,
+    "order_basis": null,
+    "drop_supporting_indices": [
+     1
+    ],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": "entity:char_폴리",
+    "target_ref": "entity:char_키리",
+    "relation_type": null,
+    "roles": null,
+    "progression": null,
+    "prev_link_ids": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 폴리가 지휘관에게 키리도 새로 왔으니 팀워크를 맞추기 위해 함께 운동하기로 했다고 밝힌다(fitness_club_05 L13). 폴리 혼자 한 진술이고 키리가 이 말을 받아 확인하는 줄은 없어 폴리→키리 단방향으로 둔다 / 선후·근거: 같은 장면 뒤에서 키리가 저도 좋아요라고 답하고 함께 러닝머신에 오르는 실행(L42-L47)은 뒤 기록 DI2__007__017이 다루며, 이 기록은 그에 앞선 진술이다",
+   "split_parts": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "DI2__007__017",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "DI2__007__035",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "DI2__007__034",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "DR1__022__050",
+   "task": "followup",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "star_anis_10",
+       "line_start": 171,
+       "line_end": 172,
+       "quote": "리스: 그러다가 갑자기 쨘~ 하고 되게 그럴듯하게 해냈어.\n리스: 그게 나한테 엄청 위로가 됐어."
+      },
+      {
+       "scene_id": "star_anis_10",
+       "line_start": 179,
+       "line_end": 179,
+       "quote": "리스: 그때부터 아니스를 계속 봤고, 닮으려고 노력했어."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "bidirectional": null,
+    "temporal_anchor": null,
+    "anchor": {
+     "kind": "script",
+     "scene_id": null,
+     "evidence": [
+      {
+       "scene_id": "star_anis_10",
+       "line_start": 169,
+       "line_end": 172,
+       "quote": "리스: 그런데 아니스는 계속 열심히 했어.\n리스: 뭐 하나 특별할 것도 없었는데, 계속 열심히 하더라.\n리스: 그러다가 갑자기 쨘~ 하고 되게 그럴듯하게 해냈어.\n리스: 그게 나한테 엄청 위로가 됐어."
+      }
+     ]
+    },
+    "clear_anchor": false,
+    "order_basis": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": null,
+    "target_ref": null,
+    "relation_type": null,
+    "roles": null,
+    "progression": null,
+    "prev_link_ids": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "DR1__022__051",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__054__042",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__054__045",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__054__043",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__122__032",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "branch_only_reveal": false
+  }
+ ]
+}

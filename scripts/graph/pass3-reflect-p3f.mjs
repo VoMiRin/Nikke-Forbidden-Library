@@ -329,6 +329,25 @@ export const validateFollowupShard = ({ bundle, basis, shard, ctx, known }) => {
         if (e.where.endsWith('.proposed.epistemic_status') && prop.epistemic_status === 'established' && p2.epistemic_status === 'established') continue;
         if (e.where.endsWith('.proposed.link_verdict') && prop.link_verdict === p2.link_verdict) continue;
       }
+      // 되돌리기(올림)는 문제 코드가 아니라 upgrade_flags(CONFIDENCE_TOO_LOW·ESTABLISHED_DOWNGRADED)로 까닭을 적는다
+      if (e.code === 'ISSUE_PROPOSED_MISMATCH') {
+        const id = e.where.split('.')[0];
+        const it = seen.get(id);
+        const cur = basis.items[id]?.record ?? {};
+        const flags = new Set((it?.upgrade_flags ?? []).map((f) => f.code));
+        if (e.msg.startsWith('confidence를 고쳤는데') && CONF_RANK[it?.proposed?.confidence] < CONF_RANK[cur.confidence] && flags.has('CONFIDENCE_TOO_LOW')) continue;
+        if (e.msg.startsWith('epistemic_status를 고쳤는데') && it?.proposed?.epistemic_status === 'established' && cur.epistemic_status === 'claimed' && flags.has('ESTABLISHED_DOWNGRADED')) continue;
+      }
+      // 되돌리기만 하는 NEEDS_FIX는 issues가 비어도 된다(까닭은 upgrade_flags). 다른 칸을 고치면 ISSUE_PROPOSED_MISMATCH가 따로 잡는다
+      if (e.code === 'VERDICT_ISSUE_MISMATCH' && e.msg.startsWith('NEEDS_FIX는 issues를')) {
+        const id = e.where.split('.')[0];
+        const it = seen.get(id);
+        const cur = basis.items[id]?.record ?? {};
+        const flags = new Set((it?.upgrade_flags ?? []).map((f) => f.code));
+        const restoredConf = CONF_RANK[it?.proposed?.confidence] < CONF_RANK[cur.confidence] && flags.has('CONFIDENCE_TOO_LOW');
+        const restoredEs = it?.proposed?.epistemic_status === 'established' && cur.epistemic_status === 'claimed' && flags.has('ESTABLISHED_DOWNGRADED');
+        if (restoredConf || restoredEs) continue;
+      }
       errors.push(e);
     }
     warnings.push(...r.warnings.filter((w) => w.code !== 'RATIONALE_REWRITE_NEEDED'));
@@ -534,7 +553,11 @@ export const applyFollowups = (states, results, round, { store, names, recompute
     } else st.verdict = it.verdict;
     st.evidence_tier = it.evidence_tier ?? st.evidence_tier;
     if (it.rationale_new) st.rationale_from = bid;
-    st.upgrade_flags = [...(st.upgrade_flags ?? []), ...(it.upgrade_flags ?? []).map((f) => ({ ...f, by: bid }))];
+    // 되돌리기에 쓴 깃발은 이미 입혔으니 남기지 않는다
+    const restoredConf = it.proposed?.confidence && CONF_RANK[it.proposed.confidence] < CONF_RANK[before.confidence];
+    const restoredEs = it.proposed?.epistemic_status === 'established' && before.epistemic_status === 'claimed';
+    const keepFlag = (f) => !((f.code === 'CONFIDENCE_TOO_LOW' && restoredConf) || (f.code === 'ESTABLISHED_DOWNGRADED' && restoredEs));
+    st.upgrade_flags = [...(st.upgrade_flags ?? []), ...(it.upgrade_flags ?? []).filter(keepFlag).map((f) => ({ ...f, by: bid }))];
     st.alternative_candidates = [...(st.alternative_candidates ?? []), ...(it.alternative_candidates ?? [])];
     if (it.branch_only_reveal) st.branch_only_reveal = true;
     const touched = changedFields(before, st.record);

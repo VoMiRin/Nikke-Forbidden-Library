@@ -1,0 +1,451 @@
+{
+ "schema_version": "pass3-followup-shard-0.1.0",
+ "bundle_id": "P3F1__034",
+ "items": [
+  {
+   "link_id": "D1__139__022",
+   "task": "followup",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "claimants",
+     "code": "WRONG_CLAIMANT",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "absolute_02",
+       "line_start": 23,
+       "line_end": 23,
+       "quote": "솔져 F.A.: 저희 스쿼드에게 맡겨주시면 안 될까요···."
+      },
+      {
+       "scene_id": "absolute_02",
+       "line_start": 26,
+       "line_end": 26,
+       "quote": "솔져 E.G.: 저도 부탁드리겠습니다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": [
+     "entity:char_솔져_F_A",
+     "entity:char_솔져_E_G"
+    ],
+    "context_scope": null,
+    "bidirectional": null,
+    "temporal_anchor": null,
+    "anchor": null,
+    "clear_anchor": false,
+    "order_basis": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": null,
+    "target_ref": null,
+    "relation_type": null,
+    "roles": null,
+    "progression": null,
+    "prev_link_ids": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 솔져 F.A.가 생존자 확인을 '저희 스쿼드'에 맡겨 달라며 함께 싸워온 동료들의 마무리를 해 주고 싶다고 하고(absolute_02 L23-L25), 솔져 E.G.가 '저도 부탁드리겠습니다'로 같은 부탁에 함께한다(absolute_02 L26) / 선후·근거: absolute_02 L21-L26에서 두 사람이 말로 드러낸 같은 스쿼드 동료 관계의 처음 기록이다",
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__139__021",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "B1__event_lost_relics__old_tales_lost__001",
+   "task": "followup",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "직후 같은 제목 연작인 '침식 보고서 I -비공식-'으로 이어진다",
+     "line_refs": [
+      {
+       "scene_id": "old_tales_lost_05",
+       "line_start": 2,
+       "line_end": 3,
+       "quote": "침식이 NIMPH에 영향을 미친다는 것을 확인했으니 방향을 틀어 연구가 필요하다고 판단되지만,\n어째서인지 상부에서는 연구를 철저히 금지시키고 있다."
+      }
+     ]
+    },
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "구 V.T.C. 침식 실험실에서 발견된 보고서 담당자",
+     "line_refs": [
+      {
+       "scene_id": "old_tales_mini_memory_29",
+       "line_start": 2,
+       "line_end": 4,
+       "quote": "이곳의 주인의 단서로 보이는 무언가를 찾았습니다.\nV.T.C. 침식 연구 관련 보고서인데\n담당자가 레드 ㅅ"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "bidirectional": null,
+    "temporal_anchor": null,
+    "anchor": null,
+    "clear_anchor": false,
+    "order_basis": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": null,
+    "target_ref": null,
+    "relation_type": null,
+    "roles": null,
+    "progression": null,
+    "prev_link_ids": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "공식 침식 보고서는 침식이 니케의 신경에 영향을 미쳐 일순간 마비시키는 랩쳐의 기술이라 보고하고(old_tales_lost_00 L2-L4), 침식이 NIMPH에 [행동 정지] 계열 강제 명령을 내리는 것으로 확정됐다고 하며(old_tales_lost_03 L2-L3), 침식 치료 연구를 잠정 중단한다고 적는다(old_tales_lost_04 L6). 이어지는 비공식 보고서는 침식이 NIMPH에 영향을 미친다는 것을 확인했는데 상부가 연구를 금지했다고 적어(old_tales_lost_05 L2-L3) 공식 보고서의 연구를 잇는 내용이며, 제목으로 보아도 같은 연작일 가능성이 있다. 레드 슈즈는 침식의 시작이 니케를 잠깐 마비시키는 것이었고 초창기 침식은 NIMPH에 강제 침입해 [몸을 움직이지 마라]는 명령을 내리는 것이었으며 자신이 침식을 조사했다고 말하고(old_tales_20 L27-L28·L33·L39), V.T.C.에서 수많은 사례를 조사했다고 한다(old_tales_09 L151). 또 탐색한 곳의 주인 단서로 찾은 V.T.C. 침식 연구 관련 보고서의 담당자가 '레드 ㅅ'으로 적혀 있다(old_tales_mini_memory_29 L2-L4). 공식 보고서 본문에는 서명이 없어 간접 연결이므로 가능성으로 판정한다.",
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "B1__event_lost_relics__old_tales_mini_memory__rj__002",
+   "task": "followup",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "AMBIGUOUS",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "연이어 수정하다가 갓데스 스쿼드의 패배 후 자포자기한 폐기 시안을 남긴 작성자이나",
+     "line_refs": [
+      {
+       "scene_id": "old_tales_mini_memory_09",
+       "line_start": 4,
+       "line_end": 6,
+       "quote": "갓데스를 뛰어넘을 새로운 니케는 랩쳐의 것입니다!!\n랩쳐가 된 하얀 니케를 두 팔을 벌려 맞이하세요!\n꽁무니 빠지게 도망쳐봤자 모두 죽을테니깤ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "bidirectional": null,
+    "temporal_anchor": null,
+    "anchor": null,
+    "clear_anchor": false,
+    "order_basis": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": null,
+    "target_ref": null,
+    "relation_type": null,
+    "roles": null,
+    "progression": null,
+    "prev_link_ids": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "인류연합군을 향해 갓데스의 신화를 이어갈 새로운 니케의 개발 완료와 출전을 알리고(old_tales_mini_memory_05 L2·L4, old_tales_mini_memory_06 L4, old_tales_mini_memory_07 L4), 하얀 괴물이 갓데스 스쿼드 앞에 무릎 꿇을 것이라 하던 문안이(old_tales_mini_memory_08 L6), 마지막 문서에서는 도망쳐 봤자 모두 죽을 것이라고 적는다(old_tales_mini_memory_09 L6). 제목(시안·수정·폐기)으로 보아 같은 홍보물 시안을 고쳐 쓴 연작일 가능성이 있으나, 본문에 서명이나 소속 부서·개인 신원 단서가 전혀 없어 보류한다. 해당 홍보물 시안의 작성자를 가리키는 원문이 있어야 판정할 수 있다.",
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "B1__lost_relics__구시대의플레이리스트__001",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "AMBIGUOUS",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "B1__lost_relics__구시대의플레이리스트__002",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "AMBIGUOUS",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "B1__lost_relics__구시대의플레이리스트__003",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "AMBIGUOUS",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "B1__lost_relics__인터넷BJ라이브방송녹화분__rj__001",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "AMBIGUOUS",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "B1__lost_relics__지휘관모집공고__001",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "AMBIGUOUS",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "C1__009__014",
+   "task": "followup",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "본편 장면 '거짓된 사명 : A'(maria-n_14)에서 마리안이 직접 구체적으로 토로한다",
+     "line_refs": [
+      {
+       "scene_id": "maria-n_14",
+       "line_start": 320,
+       "line_end": 320,
+       "quote": "우리는 비록 거짓된 사명이라 할지라도"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "bidirectional": null,
+    "temporal_anchor": null,
+    "anchor": null,
+    "clear_anchor": false,
+    "order_basis": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": null,
+    "target_ref": null,
+    "relation_type": null,
+    "roles": null,
+    "progression": null,
+    "prev_link_ids": null
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "maria-n_14",
+     "line_start": 300,
+     "line_end": 300,
+     "quote": "남자가 마리안에게 손을 내민다."
+    },
+    {
+     "scene_id": "maria-n_14",
+     "line_start": 320,
+     "line_end": 322,
+     "quote": "우리는 비록 거짓된 사명이라 할지라도\n앞으로 나아갈 수 있어.\n마리안이 손을 뻗어 남자의 손을 잡는다."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 메모리 화자가 당장 자기 힘으로 해결할 수 없다고 한 '임무'이자, 지휘관이 그 속에서도 손을 내밀어 주었다는 '거짓된 사명'은 무엇인가(fading_affection_memory_1210 L5-L8) / 답: '릴리바이스의 재현'이라는 목표 아래 무슨 의미인지 알지 못한 채 수백 번 죽고 살아나며 랩쳐가 득실대는 지상의 목표 지점으로 거듭 나아가는 일이다(maria-n_14 L174-L177·L180) / 근거: 마리안이 이 일을 토로하고 '우린, 그걸 위해 태어난 거고요'라고 한 뒤(maria-n_14 L182-L183), 같은 장면에서 남자가 손을 내밀고(L300) 마리안이 '비록 거짓된 사명이라 할지라도' 앞으로 나아갈 수 있다며 그 손을 잡는다(L320-L322). 메모리의 '지휘관이 거짓된 사명 속에서도 내게 손을 내밀어 주었던 것처럼'(fading_affection_memory_1210 L7)이 이 장면의 손 내밂과 '거짓된 사명'을 그대로 받는다.",
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "C1__041__006",
+   "task": "followup",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "기록 제목이 '첫 번째 물방울'이고 신데렐라·에이브의 동료 시점인데, 같은 유실물 기록군에서 물방울을 가진 동료가 인어 소녀로 특정된다",
+     "line_refs": [
+      {
+       "scene_id": "old_tales_mini_memory_30",
+       "line_start": 8,
+       "line_end": 9,
+       "quote": "빨간 눈이 손을 뻗으면 무서워.\n나를 아프게 해."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "bidirectional": null,
+    "temporal_anchor": null,
+    "anchor": null,
+    "clear_anchor": false,
+    "order_basis": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": null,
+    "target_ref": null,
+    "relation_type": null,
+    "roles": null,
+    "progression": null,
+    "prev_link_ids": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 빨간 눈이 손을 뻗으면 무섭고 '나를 아프게 해'라고 독백한 이름 없는 화자 '나'는 누구인가(old_tales_mini_memory_30 L8-L9) / 답: 물방울을 가진 인어 소녀일 가능성이 있다(old_tales_mini_memory_37 L4) / 근거: 본문에는 화자의 이름이 없다. 기록 제목 '첫 번째 물방울'로 보아 '물방울을 가진 인어 소녀'(old_tales_mini_memory_37 L4)가 화자일 가능성이 있다. 제목에 기댄 추론이므로 가능성으로 둔다.",
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "C1__041__007",
+   "task": "followup",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "물방울 기록자의 정체(인어 소녀 리틀 머메이드)를 결합하면",
+     "line_refs": [
+      {
+       "scene_id": "old_tales_mini_memory_30",
+       "line_start": 9,
+       "line_end": 9,
+       "quote": "나를 아프게 해."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "bidirectional": null,
+    "temporal_anchor": null,
+    "anchor": null,
+    "clear_anchor": false,
+    "order_basis": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": null,
+    "target_ref": null,
+    "relation_type": null,
+    "roles": null,
+    "progression": null,
+    "prev_link_ids": null
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "old_tales_mini_memory_37",
+     "line_start": 4,
+     "line_end": 4,
+     "quote": "물방울을 가진 인어 소녀, 모든 걸 만들어내는 쌍둥이 소녀들,"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "질문: 침식에 걸린 신데렐라가 무섭다면서 빨간 눈이 '나를 아프게 해'라고 한 화자는 어떻게 아프게 당했는가(old_tales_mini_memory_30 L2·L9) / 답: 붉은 눈의 신데렐라의 주먹이 리틀 머메이드의 턱을 때리고, 계속해서 턱에 주먹을 날려 턱이 사라지게 했다(old_tales_06 L45·L49·L57) / 근거: 화자의 이름은 본문에 없다. 기록 제목 '첫 번째 물방울'로 보아 화자가 물방울을 가진 인어 소녀(old_tales_mini_memory_37 L4)일 가능성이 있고, 그렇다면 '나를 아프게 해'가 이 사건을 가리킬 가능성이 있다. 제목에 기댄 추론을 거치므로 가능성으로 둔다.",
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  }
+ ]
+}

@@ -31,6 +31,7 @@ Pass 3 판정(GPT 두 번 → 재판정 → 블라인드 감사 → 최종 판�
 - `proposed`의 칸·순번은 **지금 기록** 기준이다. `drop_supporting_indices`는 `current.record.supporting_evidence[].i`다. `rationale_quote`는 `current.record.rationale`에서 복사한다.
 - **올리기**
   - Pass 3가 낮춘 값을 Pass 2 원 값(`items[].pass2`)까지 되돌리는 것은 `proposed`로 한다. 대상은 확신도, `established`, C·B의 `link_verdict`다.
+  - 되돌리는 칸에는 `issues`를 붙이지 않고, 까닭을 `upgrade_flags`에 적는다(확신도는 `CONFIDENCE_TOO_LOW`, `established`는 `ESTABLISHED_DOWNGRADED`, 근거 줄 포함). 다른 칸을 함께 고치면 그 칸에는 `issues`를 붙인다. 되돌리기만 하면 `NEEDS_FIX`에 `issues`가 비어도 된다.
   - Pass 2 원 값보다 높이 올려야 하면 `upgrade_flags`에 적는다. 사용자가 정한다.
 - 끝점·관계 종류·사슬을 바꾸는 제안도 그대로 반영된다. 규칙 4.2절 첫 줄(다른 판정자가 다시 판정)은 이 일에 맞지 않는다. 그래서 더 조심해서 원문으로 확인한다.
 - 한 과제의 `link_ids`는 함께 본다. 그중 메모가 참고로만 든 기록도 판정한다. 고칠 것이 없으면 `CONFIRMED`다.
@@ -177,6 +178,7 @@ Pass 3 판정(GPT 두 번 → 재판정 → 블라인드 감사 → 최종 판�
 ```
 
 - 판정 칸(`verdict`~`upgrade_flags`)은 규칙 4.1·4.2절과 같다. 원 기록 자리에 지금 기록을 넣고 같은 기계 검사를 한다.
+  - `proposed`에서 `claimants_refs`·`prev_link_ids`는 고치지 않으면 `null`이다. `[]`는 "비운다"로 읽힌다. `drop_supporting_indices`·`add_supporting_evidence`·`drop_reveal_indices`는 고치지 않으면 `[]`다.
 - **`rationale_new`**
   - 언제 쓰는가
     - `NEEDS_FIX`이고 `REWRITE_REQUIRED` 지적이 있을 때만 쓴다. 그 밖에는 `null`이다.
