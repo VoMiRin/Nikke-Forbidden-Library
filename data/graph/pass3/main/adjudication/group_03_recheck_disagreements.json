@@ -1,0 +1,398 @@
+{
+  "schema_version": "pass3-adjudication-0.1.0",
+  "layer": "recheck",
+  "run": "main",
+  "group": 3,
+  "generated_at": "2026-12-09T03:36:19.836Z",
+  "audited": 42,
+  "strata": {
+    "recheck": {
+      "audited": 42,
+      "disagree": 6
+    }
+  },
+  "confidence": {
+    "same": 36,
+    "one": 3,
+    "two": 0
+  },
+  "evidence_tier_differs": 6,
+  "disagreements": [
+    {
+      "audit_id": "AX3_0001",
+      "link_id": "D1__049__001",
+      "kind": "D",
+      "bundle_id": "P3_D__249",
+      "stratum": "recheck",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "recheck"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "subject",
+            "code": "DIRECTION_REVERSED",
+            "line_refs": [
+              {
+                "scene_id": "main_27_06",
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "해머링: 아, 제 동료인 드릴리는 지금 장기 아르바이트 중임다."
+              }
+            ]
+          },
+          {
+            "field": "target",
+            "code": "DIRECTION_REVERSED",
+            "line_refs": [
+              {
+                "scene_id": "main_27_06",
+                "line_start": 12,
+                "line_end": 12,
+                "quote": "해머링: 아, 제 동료인 드릴리는 지금 장기 아르바이트 중임다."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "prior": {
+        "verdict": "CONFIRMED",
+        "by": "gpt"
+      },
+      "recheck": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "bidirectional:BIDIRECTIONAL_WRONG"
+        ]
+      },
+      "carbon": null,
+      "adjudication": null
+    },
+    {
+      "audit_id": "AX3_0011",
+      "link_id": "D1__141__072",
+      "kind": "D",
+      "bundle_id": "P3_D__166",
+      "stratum": "recheck",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "confidence": "가능성",
+        "by": "recheck"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": "가능성",
+        "issues": [
+          {
+            "field": "claimants",
+            "code": "WRONG_CLAIMANT",
+            "line_refs": [
+              {
+                "scene_id": "blank_ticket_04",
+                "line_start": 5,
+                "line_end": 9,
+                "quote": "솔린: 두 사람이 가봐.\n디젤: 하지만···.\n솔린: 디젤은 리더고.\n솔린: 브리드는 기관사잖아.\n솔린: 내가 남는 게 맞아."
+              },
+              {
+                "scene_id": "blank_ticket_04",
+                "line_start": 26,
+                "line_end": 26,
+                "quote": "브리드: 열차를 잘 부탁드립니다."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "prior": {
+        "verdict": "CONFIRMED",
+        "by": "gpt"
+      },
+      "recheck": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "INFERRED",
+        "issues": []
+      },
+      "carbon": null,
+      "adjudication": null
+    },
+    {
+      "audit_id": "AX3_0012",
+      "link_id": "D1__146__046",
+      "kind": "D",
+      "bundle_id": "P3_D__173",
+      "stratum": "recheck",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "recheck"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "SAME_STATE_SPLIT",
+            "line_refs": [
+              {
+                "scene_id": "2x2_love_1ch_24",
+                "line_start": 33,
+                "line_end": 33,
+                "quote": "  [OPTION TEXT=\"친구로서 에이미의 이야기를 듣고 싶어.\"]"
+              },
+              {
+                "scene_id": "2x2_love_1ch_24",
+                "line_start": 95,
+                "line_end": 96,
+                "quote": "에이미: 이야기 들어줘서 고마워요, 친구.\n에이미: 저는 기숙사로 돌아가 볼게요."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "prior": {
+        "verdict": "CONFIRMED",
+        "by": "gpt"
+      },
+      "recheck": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      },
+      "carbon": null,
+      "adjudication": null
+    },
+    {
+      "audit_id": "AX3_0013",
+      "link_id": "D1__077__018",
+      "kind": "D",
+      "bundle_id": "P3_D__272",
+      "stratum": "recheck",
+      "disagreement": "neon_retract",
+      "expected": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "recheck"
+      },
+      "neon": {
+        "verdict": "RETRACT",
+        "evidence_tier": "INFERRED",
+        "independent_confidence": null,
+        "issues": [
+          {
+            "field": "record_whole",
+            "code": "EVIDENCE_NOT_SUPPORT",
+            "line_refs": [
+              {
+                "scene_id": "main_46_05",
+                "line_start": 11,
+                "line_end": 15,
+                "quote": "스노우 화이트: 닮았군.\n스노우 화이트: 홍련과.\n장화: 그럴 수밖에. 같은 스쿼드였으니까.\n스노우 화이트: 양산형 니케들로 이뤄진 근접전용 스쿼드였던가.\n장화: 기억력 좋네? 그걸 다 기억하고 있어?"
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "prior": {
+        "verdict": "CONFIRMED",
+        "by": "gpt"
+      },
+      "recheck": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "issues": [
+          "bidirectional:BIDIRECTIONAL_WRONG"
+        ]
+      },
+      "carbon": null,
+      "adjudication": null
+    },
+    {
+      "audit_id": "AX3_0037",
+      "link_id": "D1__064__019",
+      "kind": "D",
+      "bundle_id": "P3_D__258",
+      "stratum": "recheck",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "recheck"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "bidirectional",
+            "code": "BIDIRECTIONAL_WRONG",
+            "line_refs": [
+              {
+                "scene_id": "거울_공주_01",
+                "line_start": 191,
+                "line_end": 193,
+                "quote": "신데렐라: 그 신념만큼은 일치했었다고 생각해.\n신데렐라: 헨젤, 그레텔, 세이렌···.\n신데렐라: ···모두."
+              },
+              {
+                "scene_id": "gingerbreadhouse_05",
+                "line_start": 25,
+                "line_end": 30,
+                "quote": "신데렐라: 헨젤과 그레텔에게 들었다고?\n베르누이아: 그래.\n베르누이아: 망아지들이 그러더구나.\n베르누이아: 자신들의 친구 중에, 못된 것에게 당해 [침식]으로 헬레틱이 된 친구가 있다고.\n베르누이아: 그게 아가씨 같은데, 맞니?\n신데렐라: ···맞아."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "prior": {
+        "verdict": "CONFIRMED",
+        "by": "gpt"
+      },
+      "recheck": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      },
+      "carbon": null,
+      "adjudication": null
+    },
+    {
+      "audit_id": "AX3_0042",
+      "link_id": "D1__147__031",
+      "kind": "D",
+      "bundle_id": "P3_D__175",
+      "stratum": "recheck",
+      "disagreement": "neon_fix",
+      "expected": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "confidence": "유력한 해석",
+        "by": "recheck"
+      },
+      "neon": {
+        "verdict": "NEEDS_FIX",
+        "evidence_tier": "EXTRACTED",
+        "independent_confidence": "유력한 해석",
+        "issues": [
+          {
+            "field": "claimants",
+            "code": "WRONG_CLAIMANT",
+            "line_refs": [
+              {
+                "scene_id": "good_world_06",
+                "line_start": 28,
+                "line_end": 28,
+                "quote": "백학: 제 계약자님이 운영하시는 [재단]과 계약하신 분이죠."
+              },
+              {
+                "scene_id": "good_world_06",
+                "line_start": 33,
+                "line_end": 37,
+                "quote": "사라: 네. 선생님이 말씀하신 대로···.\n사라: 방주 이주 당시, 부모님 없이 어린아이의 몸으로 혼자 방주에 들어왔던 제게,\n사라: 재단의 이름으로 성인이 될 때까지 후원을 해주는 대신.\n사라: 그분 대신 재단을 관리하고 계시는 백학 선생님께,\n사라: 매년 방주의 변화를 기록하여 편지를 보내는 계약을 맺고 있었답니다."
+              }
+            ]
+          }
+        ]
+      },
+      "gpt": [
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        },
+        {
+          "verdict": "CONFIRMED",
+          "evidence_tier": "EXTRACTED",
+          "issues": []
+        }
+      ],
+      "prior": {
+        "verdict": "CONFIRMED",
+        "by": "gpt"
+      },
+      "recheck": {
+        "verdict": "CONFIRMED",
+        "evidence_tier": "EXTRACTED",
+        "issues": []
+      },
+      "carbon": null,
+      "adjudication": null
+    }
+  ]
+}

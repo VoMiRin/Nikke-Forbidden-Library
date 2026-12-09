@@ -1,0 +1,40 @@
+{
+  "schema_version": "pass3-audit-shard-0.1.0",
+  "bundle_id": "P3AX3__003",
+  "auditor_model": "gemini-3.1-pro",
+  "items": [
+    {
+      "audit_id": "AX3_0041",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "AX3_0042",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": [
+        {
+          "field": "claimants",
+          "code": "WRONG_CLAIMANT",
+          "line_refs": [
+            {
+              "scene_id": "good_world_06",
+              "line_start": 28,
+              "line_end": 28,
+              "quote": "백학: 제 계약자님이 운영하시는 [재단]과 계약하신 분이죠."
+            },
+            {
+              "scene_id": "good_world_06",
+              "line_start": 33,
+              "line_end": 37,
+              "quote": "사라: 네. 선생님이 말씀하신 대로···.\n사라: 방주 이주 당시, 부모님 없이 어린아이의 몸으로 혼자 방주에 들어왔던 제게,\n사라: 재단의 이름으로 성인이 될 때까지 후원을 해주는 대신.\n사라: 그분 대신 재단을 관리하고 계시는 백학 선생님께,\n사라: 매년 방주의 변화를 기록하여 편지를 보내는 계약을 맺고 있었답니다."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
