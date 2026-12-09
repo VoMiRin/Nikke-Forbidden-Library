@@ -1,0 +1,525 @@
+{
+ "schema_version": "pass3-review-shard-0.1.0",
+ "bundle_id": "P3RX2__002",
+ "items": [
+  {
+   "link_id": "D1__055__010",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "claimants",
+     "code": "WRONG_CLAIMANT",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "거울_공주_00",
+       "line_start": 273,
+       "line_end": 274,
+       "quote": "라피: ···갓데스와 싸웠었다고 들었어.\n신데렐라: 그랬었지."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": [
+     "entity:char_라피",
+     "entity:char_신데렐라"
+    ],
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 라피가 헬레틱이었을 때의 이름 아나키오르를 짚으며 신데렐라가 갓데스와 싸웠었다고 들었다고 하자(거울_공주_00 L271-L273) 신데렐라가 그랬었다고 인정하고, 그때는 모두 죽이는 것이 갓데스를 구원할 길이라 생각했다고 말한다(L274-L280). 제3자 라피와 당사자 신데렐라가 함께 말한 과거 교전이다 / 선후·근거: '헬레틱이었을 때'(거울_공주_00 L271)를 script anchor로 둔 past_before_scene이며, old_tales_07의 충돌(D1__055__004·D1__055__005) 뒤 old_tales_08 L59-L61에서 헬레틱·아나키오르로 명명된 시기를 가리키므로 script 순서의 continues로 잇는다"
+  },
+  {
+   "link_id": "D1__055__031",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__059__010",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__059__042",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__059__036",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "relation_type",
+     "code": "WRONG_RELATION_TYPE",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "red_ash_15",
+       "line_start": 25,
+       "line_end": 26,
+       "quote": "스노우 화이트: 그리고 저는 절대 용서하지 않아요.\n스노우 화이트: 동료를 버리고 간 사람이니까."
+      },
+      {
+       "scene_id": "red_ash_20",
+       "line_start": 48,
+       "line_end": 48,
+       "quote": "스노우 화이트: 레드 후드는 날 버렸으니까."
+      },
+      {
+       "scene_id": "red_ash_13",
+       "line_start": 173,
+       "line_end": 173,
+       "quote": "레드 후드는 말없이 등 돌린 채 걸어갔다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": "affinity_or_trust",
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 스노우 화이트가 레드 후드는 동료를 버리고 간 사람이며 자신을 버렸다고 말한다(red_ash_15 L24-L26, red_ash_20 L42-L48). 레드 후드가 떠나 동행이 끝난 일을 스노우 화이트가 버림받은 것으로 주장하는 것이다 / 선후·근거: red_ash_13 L167-L173에서 레드 후드가 작별하고 등 돌린 채 떠난 일을 가리키는 과거 회고로, red_ash_15와 red_ash_20에서 거듭 말한다. 이 말을 반박하는 릴리바이스의 설명은 D1__059__037로 따로 둔다"
+  },
+  {
+   "link_id": "D1__059__022",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "temporal_anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_35_07",
+       "line_start": 54,
+       "line_end": 54,
+       "quote": "출발 전. 주둔지 01."
+      },
+      {
+       "scene_id": "main_35_07",
+       "line_start": 90,
+       "line_end": 92,
+       "quote": "드레이크: 좋다! 오늘 처음 만난 사이지만 네놈의 빌런 적극도를 높게 산다!\n드레이크: 오늘부터 널 빌런 연합에 넣어주지! 이름이 그레이브라고 했나?\n드레이크: 넌 오늘부터 그레이트 그레이브다! 빌런다운 멋진 이름이지!"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": "scene_present",
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__059__039",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "temporal_anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_35_07",
+       "line_start": 54,
+       "line_end": 54,
+       "quote": "출발 전. 주둔지 01."
+      },
+      {
+       "scene_id": "main_35_07",
+       "line_start": 95,
+       "line_end": 96,
+       "quote": "그레이브: ··· ···.\n그레이브: 시, 싫다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": "scene_present",
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "main_35_07",
+     "line_start": 90,
+     "line_end": 91,
+     "quote": "드레이크: 좋다! 오늘 처음 만난 사이지만 네놈의 빌런 적극도를 높게 산다!\n드레이크: 오늘부터 널 빌런 연합에 넣어주지! 이름이 그레이브라고 했나?"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__060__033",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__061__014",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__061__023",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__061__043",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__062__009",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "끝난 것은 두 사람 사이의 동행이므로 쌍방이다",
+     "line_refs": [
+      {
+       "scene_id": "maiden_icerose_03",
+       "line_start": 78,
+       "line_end": 78,
+       "quote": "맥스웰: 세계를 구하지 못한 라플라스가 실종된 시점에서, 드레이크랑 내 모험은 끝났어."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": false,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 시뮬레이션 세계에서 맥스웰이 세계를 구하지 못한 라플라스가 실종된 시점에 드레이크와 자신의 모험이 끝났다고 말한다(maiden_icerose_03 L78-L80). 드레이크가 받아 확인하지 않은 맥스웰 한 사람의 진술이므로 맥스웰→드레이크 방향으로 둔다 / 선후·근거: L78의 '라플라스가 실종된 시점'을 script anchor로 둔 과거 회고이며, 같은 대사 L73-L76에서 두 바보를 지켜볼 수 없어 모험에 나섰다고 한 상태(D1__062__008)에서 동행이 끝난 상태로 바뀌므로 script 순서의 changes_from으로 잇는다"
+  },
+  {
+   "link_id": "D1__062__029",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "ice_dragon_saga_15",
+       "line_start": 117,
+       "line_end": 118,
+       "quote": "드레이크: 당연한 걸 묻는군.\n드레이크: 그야 난 용사의 동료가 아니라, 빌런이기 때문이다!"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": false,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "ice_dragon_saga_15",
+     "line_start": 115,
+     "line_end": 116,
+     "quote": "로산나: 용사 라플라스의 동료가 왜 아직도 살아있는 거지?\n로산나: 그때 전부 제거된 거 아니었나?"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__063__019",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__063__020",
+   "task": "rejudge",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [
+    {
+     "code": "ESTABLISHED_DOWNGRADED",
+     "line_refs": [
+      {
+       "scene_id": "gingerbreadhouse_09",
+       "line_start": 123,
+       "line_end": 126,
+       "quote": "헨젤: 그레텔을 살려야 해···.\n헨젤: 그레텔··· 죽지 마. 죽지 마···!\n헨젤: 제발···!\n헨젤은 그레텔을 품에 안은 채, 비틀비틀 걸어갔다."
+      }
+     ]
+    }
+   ],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__172__009",
+   "task": "rejudge",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_39_05",
+       "line_start": 6,
+       "line_end": 8,
+       "quote": "나유타: 소인은 선구자 부대의 네 번째 식객으로, 백설 소저, 금장발 소저, 홍련 소저와 같은 뜻을 품고 움직이고 있소.\n나유타: 그렇다고 하여 상시 행동을 같이하는 것은 아니외다. 정기 모임에도 참여하지 아니하고, 개인적으로 행동하오.\n나유타: 특별한 일이 있을 때만 함께 모여 논의하는 셈이라 할 수 있겠소."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": false,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "main_39_04",
+     "line_start": 106,
+     "line_end": 107,
+     "quote": "라피: ···설마 파이오니아 스쿼드를 말하는 거야?\n???: 오, 맞소이다 맞소이다."
+    },
+    {
+     "scene_id": "blabla_pioneer_001",
+     "line_start": 2,
+     "line_end": 2,
+     "quote": "[MESSENGER_START TITLE=\"파이오니아\" PARTICIPANTS=\"홍련,지휘관,스노우 화이트,라푼젤\"]"
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  }
+ ]
+}
