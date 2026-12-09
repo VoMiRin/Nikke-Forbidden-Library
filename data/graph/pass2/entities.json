@@ -1,11 +1,11 @@
 {
   "schema_version": "pass2-official-0.1.0",
-  "generated_at": "2026-12-06T14:59:38.537Z",
+  "generated_at": "2026-12-09T12:38:08.486Z",
   "source": {
     "run": "main",
     "merged_generated_at": "2026-12-06T05:15:52.204Z",
     "curation": "data/graph/pass2/a2/curation.json",
-    "curation_sha256": "1c69dc1e48b9747880e02de4998611df4b73b8ca1a4f16202c21e586517523a7"
+    "curation_sha256": "26eeafc25e4c39fe7c016881b07cc5087dd2bd41de84f411cccb33b7de4a8e61"
   },
   "note": "Pass 2 공식 엔티티 표(인물 char2_·스쿼드 squad_·조직 org_). id_map은 실행 결과 ID → 공식 ID, group_map은 실행 결과 무리 → 공식 ID/표기 묶음, link_overrides는 해소 항목에 덮어쓸 판정이다",
   "entities": [
@@ -5806,7 +5806,6 @@
       "surface_labels": [
         "T.T. STAR",
         "T.T.STAR",
-        "T.T.스타",
         "TTSTAR",
         "Twinkle Twin Star",
         "스마일 박스",
@@ -5819,7 +5818,27 @@
         "org_트윙클_트라이_스타__313f47",
         "org_트윙클_트라이_스타__9a55f8",
         "org_티티스타"
+      ],
+      "removed_surfaces": [
+        "T.T.스타"
       ]
+    },
+    {
+      "entity_id": "org_T.T.스타",
+      "entity_type": "organization",
+      "canonical_name": "T.T.스타",
+      "qualifier": "트윙클 트라이 스타 멤버 한 명이 차린 액세서리 브랜드",
+      "title_ids": [
+        "character_episodes__아니스"
+      ],
+      "item_count": 0,
+      "source_groups": [],
+      "note": "Pass 3 결정 40(2026-12-09 사용자): 그룹 T.T. STAR와 다른 대상. anis_02 L106 \"T.T.스타 신상\", L127-129 \"멤버 중 한 명이 액세서리 사업에 뛰어들었는데\"",
+      "manual": true,
+      "surface_labels": [
+        "T.T.스타"
+      ],
+      "source_ids": []
     },
     {
       "entity_id": "org_TV_특종_비리를_밝혀라!",
@@ -16776,6 +16795,19 @@
         "qualifier": "alice_02에서 사탕 장수를 따라간 아이 중 한 명"
       },
       "note": "alice_02의 소녀 넷 중 이것만 일반 낱말이었다. 분홍 원피스(A2__067__009)·빨간 구두(A2__071)·파란 머리띠(A2__147__019, 8회차 감사 지적)와 같이 특정 소녀의 판단 보류로 맞춘다(5회차 감사 도장 때문에 샤드는 고치지 않음)"
+    },
+    {
+      "link_id": "A2__012__026",
+      "link_type": "alias",
+      "verdict": "별칭",
+      "target": {
+        "ref": "entity",
+        "entity_id": "org_T.T.스타",
+        "name": "T.T.스타",
+        "entity_type": "organization"
+      },
+      "confidence": "유력한 해석",
+      "note": "Pass 3 결정 40: anis_02 L106·L124 T.T.스타 = 액세서리 브랜드(L127-129)"
     }
   ]
 }

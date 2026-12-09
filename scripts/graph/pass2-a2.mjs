@@ -52,6 +52,9 @@ export const A2_ENTITY_TYPES = new Set([...ENTITY_TYPE_ENUM, 'faction_or_species
 export const ID_PREFIX = { character: 'char2_', squad: 'squad_', organization: 'org_' };
 export const A2_LINK_TYPES = { alias: '별칭', new_entity: '새 엔티티', generic_term: '일반 낱말', unresolved: '판단 보류' };
 export const A2_VERDICTS = new Set(Object.values(A2_LINK_TYPES));
+export const A2_CONFIDENCES = new Set(['유력한 해석', '가능성', '판단 보류']);
+/** 손으로 등록하는 표기 묶음 키의 접두어(A-2 무리 키 A2__…#E…와 겹치지 않는다) */
+export const MANUAL_TERM_PREFIX = 'manual#';
 
 export const SAMPLE_MAX = 40; // 이보다 많이 나온 표기는 골라 보여 준다(초안 9절 8번)
 export const EXCERPT_RADIUS = 2;
@@ -1056,7 +1059,10 @@ export const PASS2_OFFICIAL_SCHEMA_VERSION = 'pass2-official-0.1.0';
  * - merges: [{ groups, canonical_name, qualifier?, entity_type?, note }] 묶음을 넘어 같은 대상인 무리를 합친다.
  * - separate: [{ groups, note }] 병합 후보였지만 따로 둔 무리(검토 기록).
  * - type_changes: [{ group, entity_type, note }] 표기 묶음의 유형을 바꾼다(ID 유형으로는 바꾸지 않는다).
- * - link_overrides: [{ link_id, link_type, target, note }] 판정을 바꿀 연결. 쓰는 쪽이 해소 항목에 덮어쓴다.
+ * - link_overrides: [{ link_id, link_type, target, confidence?, note }] 판정을 바꿀 연결. 쓰는 쪽이 해소 항목에 덮어쓴다. confidence가 없으면 판단 보류.
+ * - manual_entities: [{ entity_type, canonical_name, qualifier?, title_ids, surfaces?, entity_id | term_key, note }] A-2 무리 없이 손으로 등록하는 대상
+ *   (Pass 3 사용자 결정, 2026-12-09). ID 유형은 entity_id(유형 접두어), 나머지는 term_key(manual# 접두어)를 적는다.
+ * - surface_removals: [{ id, surface, note }] 공식 엔티티(entity_id)나 표기 묶음(term_key)에서 뺄 표기(대표 이름은 못 뺀다).
  * 병합 후보(findMergeCandidates)의 모든 무리는 merges나 separate 중 하나에 있어야 한다.
  * ID: 합치지 않은 무리는 실행 결과의 ID 그대로, 합친 무리는 대표 이름의 바탕 ID(겹치면 무리 키 해시를 붙인다).
  */
@@ -1070,6 +1076,8 @@ export const promoteA2 = ({ entities, terms, mergeCandidates = [], linkIds = new
   const separate = curation?.separate ?? [];
   const typeChanges = curation?.type_changes ?? [];
   const linkOverrides = curation?.link_overrides ?? [];
+  const manualEntities = curation?.manual_entities ?? [];
+  const surfaceRemovals = curation?.surface_removals ?? [];
 
   const placed = new Map(); // group_key → 'merges[i]' | 'separate[i]'
   const place = (gk, where) => {
@@ -1120,7 +1128,28 @@ export const promoteA2 = ({ entities, terms, mergeCandidates = [], linkIds = new
     if (!A2_LINK_TYPES[o.link_type]) err(`${where}: link_type은 ${Object.keys(A2_LINK_TYPES).join(' | ')} 중 하나다`);
     if (o.link_type === 'new_entity') err(`${where}: new_entity로 바꾸려면 무리가 있어야 한다. 실행에서 다시 판정한다`);
     if (o.target !== null && (typeof o.target !== 'object' || !A2_ENTITY_TYPES.has(o.target?.entity_type) || !isNonEmptyString(o.target?.name))) err(`${where}: target은 null이거나 name·entity_type을 가진 객체다`);
+    if (o.confidence !== undefined && !A2_CONFIDENCES.has(o.confidence)) err(`${where}: confidence는 ${[...A2_CONFIDENCES].join(' | ')} 중 하나다`);
     if (!isNonEmptyString(o.note)) err(`${where}: note를 적는다`);
+  });
+  const manualKeys = new Set();
+  manualEntities.forEach((m, i) => {
+    const where = `manual_entities[${i}]`;
+    if (!A2_ENTITY_TYPES.has(m.entity_type)) return err(`${where}: entity_type이 A-2 유형이 아니다`);
+    if (!isNonEmptyString(m.canonical_name)) err(`${where}: canonical_name을 적는다`);
+    if (!isNonEmptyString(m.note)) err(`${where}: note를 적는다`);
+    if (!Array.isArray(m.title_ids) || !m.title_ids.length || !m.title_ids.every(isNonEmptyString)) err(`${where}: title_ids를 적는다`);
+    if (m.surfaces !== undefined && (!Array.isArray(m.surfaces) || !m.surfaces.every(isNonEmptyString))) err(`${where}: surfaces는 문자열 배열이다`);
+    const prefix = ID_PREFIX[m.entity_type];
+    const key = prefix ? m.entity_id : m.term_key;
+    if (prefix && (!isNonEmptyString(m.entity_id) || !m.entity_id.startsWith(prefix) || m.term_key !== undefined)) return err(`${where}: ${m.entity_type}는 entity_id(${prefix}…)만 적는다`);
+    if (!prefix && (!isNonEmptyString(m.term_key) || !m.term_key.startsWith(MANUAL_TERM_PREFIX) || m.entity_id !== undefined)) return err(`${where}: ${m.entity_type}는 term_key(${MANUAL_TERM_PREFIX}…)만 적는다`);
+    if (manualKeys.has(key)) err(`${where}: ${key}가 겹친다`);
+    manualKeys.add(key);
+  });
+  surfaceRemovals.forEach((r, i) => {
+    const where = `surface_removals[${i}]`;
+    if (!isNonEmptyString(r.id) || !isNonEmptyString(r.surface)) err(`${where}: id·surface를 적는다`);
+    if (!isNonEmptyString(r.note)) err(`${where}: note를 적는다`);
   });
   if (errors.length) return { errors };
 
@@ -1216,6 +1245,41 @@ export const promoteA2 = ({ entities, terms, mergeCandidates = [], linkIds = new
       outTerms.push({ term_key: termKey, ...rec, surfaces: sortedUnion(u.groups.map((g) => g.surfaces ?? [])) });
     }
   }
+  const termKeys = new Set(outTerms.map((t) => t.term_key));
+  for (const m of manualEntities) {
+    const rec = {
+      entity_type: m.entity_type,
+      canonical_name: m.canonical_name,
+      qualifier: m.qualifier ?? null,
+      title_ids: [...new Set(m.title_ids)].sort(),
+      item_count: 0,
+      source_groups: [],
+      note: m.note,
+      manual: true,
+    };
+    if (ID_PREFIX[m.entity_type]) {
+      if (takenIds.has(m.entity_id)) { err(`manual_entities: ${m.entity_id}가 공식 표 ID와 겹친다`); continue; }
+      takenIds.add(m.entity_id);
+      outEntities.push({ entity_id: m.entity_id, ...rec, surface_labels: sortedUnion([[m.canonical_name], m.surfaces ?? []]), source_ids: [] });
+    } else {
+      if (termKeys.has(m.term_key)) { err(`manual_entities: ${m.term_key}가 표기 묶음 키와 겹친다`); continue; }
+      termKeys.add(m.term_key);
+      outTerms.push({ term_key: m.term_key, ...rec, surfaces: sortedUnion([[m.canonical_name], m.surfaces ?? []]) });
+    }
+  }
+  surfaceRemovals.forEach((r, i) => {
+    const where = `surface_removals[${i}]`;
+    const e = outEntities.find((x) => x.entity_id === r.id);
+    const t = e ? null : outTerms.find((x) => x.term_key === r.id);
+    const rec = e ?? t;
+    if (!rec) return err(`${where}: ${r.id}가 공식 표에 없다`);
+    const field = e ? 'surface_labels' : 'surfaces';
+    if (r.surface === rec.canonical_name) return err(`${where}: 대표 이름 ${r.surface}는 뺄 수 없다`);
+    if (!rec[field].includes(r.surface)) return err(`${where}: ${r.id}에 표기 ${r.surface}가 없다`);
+    rec[field] = rec[field].filter((x) => x !== r.surface);
+    rec.removed_surfaces = [...(rec.removed_surfaces ?? []), r.surface].sort();
+  });
+  if (errors.length) return { errors };
   outEntities.sort((a, b) => a.entity_id.localeCompare(b.entity_id));
   outTerms.sort((a, b) => a.canonical_name.localeCompare(b.canonical_name) || a.term_key.localeCompare(b.term_key));
   return {
@@ -1224,13 +1288,15 @@ export const promoteA2 = ({ entities, terms, mergeCandidates = [], linkIds = new
     terms: outTerms,
     idMap,
     groupMap,
-    linkOverrides: linkOverrides.map((o) => ({ link_id: o.link_id, link_type: o.link_type, verdict: A2_LINK_TYPES[o.link_type], target: o.target, note: o.note })),
+    linkOverrides: linkOverrides.map((o) => ({ link_id: o.link_id, link_type: o.link_type, verdict: A2_LINK_TYPES[o.link_type], target: o.target, ...(o.confidence ? { confidence: o.confidence } : {}), note: o.note })),
     stats: {
       merges: merges.length,
       merged_groups: merges.reduce((n, m) => n + m.groups.length, 0),
       separate: separate.length,
       type_changes: typeChanges.length,
       link_overrides: linkOverrides.length,
+      manual_entities: manualEntities.length,
+      surface_removals: surfaceRemovals.length,
       entities_before: entities.length,
       entities_after: outEntities.length,
       terms_before: terms.length,
@@ -1345,7 +1411,7 @@ export const officialResolutions = (resolutions, official) => {
     const o = r.decided_by !== 'user' ? overrides.get(r.link_id) : null;
     if (o) {
       const { assigned_entity_id: _a, group_key: _g, ...rest } = r;
-      return { ...rest, link_type: o.link_type, verdict: o.verdict, confidence: '판단 보류', target: o.target, decided_by: 'curation', note: o.note };
+      return { ...rest, link_type: o.link_type, verdict: o.verdict, confidence: o.confidence ?? '판단 보류', target: o.target, decided_by: 'curation', note: o.note };
     }
     if (r.assigned_entity_id) return { ...r, assigned_entity_id: idMap[r.assigned_entity_id] ?? r.assigned_entity_id };
     return r;
@@ -1801,7 +1867,7 @@ const main = async () => {
     await writeJsonAtomic(OFFICIAL_TERMS_PATH, { ...stamp, note: 'Pass 2 공식 표기 묶음(장소·아이템·개념·사건·종족, ID 없음). term_key는 대표 무리 키다', terms: out.terms });
     const s = out.stats;
     const byType = out.entities.reduce((acc, e) => ((acc[e.entity_type] = (acc[e.entity_type] ?? 0) + 1), acc), {});
-    console.log(`[promote] 합침 ${s.merges}건(무리 ${s.merged_groups}개), 따로 둠 ${s.separate}건, 유형 바꿈 ${s.type_changes}건, 판정 바꿈 ${s.link_overrides}건`);
+    console.log(`[promote] 합침 ${s.merges}건(무리 ${s.merged_groups}개), 따로 둠 ${s.separate}건, 유형 바꿈 ${s.type_changes}건, 판정 바꿈 ${s.link_overrides}건, 손 등록 ${s.manual_entities}건, 표기 빼기 ${s.surface_removals}건`);
     console.log(`[promote] 엔티티 ${s.entities_before} → ${s.entities_after} ${JSON.stringify(byType)}, 표기 묶음 ${s.terms_before} → ${s.terms_after}`);
     console.log(`[promote] → ${relPath(OFFICIAL_ENTITIES_PATH)}, ${relPath(OFFICIAL_TERMS_PATH)}`);
     return;

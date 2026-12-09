@@ -1497,6 +1497,47 @@
         "qualifier": "alice_02에서 사탕 장수를 따라간 아이 중 한 명"
       },
       "note": "alice_02의 소녀 넷 중 이것만 일반 낱말이었다. 분홍 원피스(A2__067__009)·빨간 구두(A2__071)·파란 머리띠(A2__147__019, 8회차 감사 지적)와 같이 특정 소녀의 판단 보류로 맞춘다(5회차 감사 도장 때문에 샤드는 고치지 않음)"
+    },
+    {
+      "link_id": "A2__012__026",
+      "link_type": "alias",
+      "target": {
+        "ref": "entity",
+        "entity_id": "org_T.T.스타",
+        "name": "T.T.스타",
+        "entity_type": "organization"
+      },
+      "confidence": "유력한 해석",
+      "note": "Pass 3 결정 40: anis_02 L106·L124 T.T.스타 = 액세서리 브랜드(L127-129)"
+    }
+  ],
+  "manual_entities": [
+    {
+      "entity_type": "organization",
+      "entity_id": "org_T.T.스타",
+      "canonical_name": "T.T.스타",
+      "qualifier": "트윙클 트라이 스타 멤버 한 명이 차린 액세서리 브랜드",
+      "title_ids": [
+        "character_episodes__아니스"
+      ],
+      "note": "Pass 3 결정 40(2026-12-09 사용자): 그룹 T.T. STAR와 다른 대상. anis_02 L106 \"T.T.스타 신상\", L127-129 \"멤버 중 한 명이 액세서리 사업에 뛰어들었는데\""
+    },
+    {
+      "entity_type": "faction_or_species",
+      "term_key": "manual#마리아-n_복제_몸체",
+      "canonical_name": "마리아-n(복제 몸체)",
+      "qualifier": "MARIA-n 필드 대화의 이름 없는 개별 복제 몸체(처분되는 몸체 등). 본편 주인공 마리아-n은 마리안",
+      "title_ids": [
+        "event_lost_relics__maria-n_dialog"
+      ],
+      "note": "Pass 3 결정 41(2026-12-09 사용자): 이름 없는 개별 몸체는 부류로, MARIA-n 본편 주인공만 char_마리안"
+    }
+  ],
+  "surface_removals": [
+    {
+      "id": "org_T.T._STAR",
+      "surface": "T.T.스타",
+      "note": "Pass 3 결정 40: anis_02의 T.T.스타는 액세서리 브랜드(org_T.T.스타). 이 표기는 그 한 연결(A2__012__026)에서만 나온다"
     }
   ]
 }

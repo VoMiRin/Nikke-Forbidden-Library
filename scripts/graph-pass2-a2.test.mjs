@@ -539,6 +539,37 @@ test('공식 표: 지난 공식 표의 ID·표기 묶음 키를 이어받아 증
   assert.deepEqual(promoteA2({ entities, terms, curation }).terms.map((t) => t.term_key), ['A2I1__001#E2']);
 });
 
+test('공식 표: 손 등록 대상·표기 빼기·판정 바꿈 확신도(Pass 3 결정, 2026-12-09)', () => {
+  const g = (gk, id, name, type, surfaces = [name]) => ({ group_key: gk, bundle_id: gk.split('#')[0], entity_key: gk.split('#')[1], entity_id: id, canonical_name: name, qualifier: null, entity_type: type, surfaces, units: [], title_ids: ['t'], item_count: 1 });
+  const entities = [g('A2__010#E1', 'org_T.T._STAR', 'T.T. STAR', 'organization', ['T.T. STAR', '스마일 박스'])];
+  const terms = [g('A2__020#E1', undefined, '스마일 박스 프로젝트', 'event')];
+  const base = { schema_version: A2_CURATION_SCHEMA_VERSION, type_changes: [], separate: [], merges: [] };
+  const cur = (extra) => ({ ...base, link_overrides: [], ...extra });
+  const brand = { entity_type: 'organization', entity_id: 'org_T.T.스타', canonical_name: 'T.T.스타', qualifier: '액세서리 브랜드', title_ids: ['character_episodes__아니스'], note: '결정 40' };
+  const cls = { entity_type: 'faction_or_species', term_key: 'manual#마리아-n_복제_몸체', canonical_name: '마리아-n(복제 몸체)', title_ids: ['event_lost_relics__maria-n_dialog'], note: '결정 41' };
+  const out = promoteA2({ entities, terms, linkIds: new Set(['A2__012__026']), curation: cur({
+    manual_entities: [brand, cls],
+    surface_removals: [{ id: 'org_T.T._STAR', surface: '스마일 박스', note: '결정 40' }],
+    link_overrides: [{ link_id: 'A2__012__026', link_type: 'alias', target: { ref: 'entity', entity_id: 'org_T.T.스타', name: 'T.T.스타', entity_type: 'organization' }, confidence: '유력한 해석', note: '결정 40' }],
+  }) });
+  assert.deepEqual(out.errors, []);
+  const byId = new Map(out.entities.map((e) => [e.entity_id, e]));
+  assert.deepEqual(byId.get('org_T.T.스타').surface_labels, ['T.T.스타']);
+  assert.equal(byId.get('org_T.T.스타').manual, true);
+  assert.deepEqual(byId.get('org_T.T._STAR').surface_labels, ['T.T. STAR']);
+  assert.deepEqual(byId.get('org_T.T._STAR').removed_surfaces, ['스마일 박스']);
+  assert.ok(out.terms.some((t) => t.term_key === 'manual#마리아-n_복제_몸체' && t.entity_type === 'faction_or_species'));
+  assert.equal(out.linkOverrides[0].confidence, '유력한 해석');
+  assert.equal(out.stats.manual_entities, 2);
+  assert.equal(officialResolutions([{ link_id: 'A2__012__026', decided_by: 'judge', confidence: '유력한 해석' }], { link_overrides: out.linkOverrides })[0].confidence, '유력한 해석');
+  const has = (o, re) => (o.errors ?? []).some((e) => re.test(e));
+  assert.ok(has(promoteA2({ entities, terms, curation: cur({ manual_entities: [{ ...brand, entity_id: 'org_T.T._STAR' }] }) }), /겹친다/));
+  assert.ok(has(promoteA2({ entities, terms, curation: cur({ manual_entities: [{ ...brand, entity_id: 'char2_x' }] }) }), /entity_id\(org_…\)/));
+  assert.ok(has(promoteA2({ entities, terms, curation: cur({ manual_entities: [{ ...cls, term_key: 'A2__999#E1' }] }) }), /manual#/));
+  assert.ok(has(promoteA2({ entities, terms, curation: cur({ surface_removals: [{ id: 'org_T.T._STAR', surface: 'T.T. STAR', note: 'n' }] }) }), /대표 이름/));
+  assert.ok(has(promoteA2({ entities, terms, curation: cur({ surface_removals: [{ id: 'org_T.T._STAR', surface: '없는 표기', note: 'n' }] }) }), /표기 없는 표기가 없다|없다/));
+});
+
 test('공식 표: 지난 표에서 다른 키였던 무리를 합치면 keep이 필요하고, 흡수된 키·ID는 남은 쪽으로 조회된다(D 8.1-2)', () => {
   const g = (gk, id, name, type) => ({ group_key: gk, bundle_id: gk.split('#')[0], entity_key: gk.split('#')[1], entity_id: id, canonical_name: name, qualifier: null, entity_type: type, surfaces: [name], units: [], title_ids: ['t'], item_count: 1 });
   const entities = [g('A2__010#E1', 'org_협회', '협회', 'organization'), g('A2__011#E1', 'org_메피', '메피스토주의 황금 십자회', 'organization')];
