@@ -102,6 +102,7 @@
   - `order_basis`: `script`(원문 시간 표현, 선형으로 이어지는 같은 이야기 안 장면 진행) / `official_timeline`(연표 번호가 다르고 앞 기록이 앞) / `unknown` / `not_applicable`(앞 기록 없음). `changes_from`은 `script`·`official_timeline`만이다.
   - 연표 번호가 없는 이야기는 기본 `unknown`이다. 원문만으로 앞뒤가 정해질 때만 `script`다(앞 기록이 원문상 처음 만난 순간·결성·배속·부임 시작 장면이거나, 원문이 앞 상태를 직접 언급해 이을 때)(2026-12-09).
   - 말로 한 다짐이 실행되면 `changes_from`, 같은 일을 이어 하면 `continues`다. `contradicts`는 주장과 주장이 부딪힐 때만이다(2026-12-09).
+  - 사슬 칸이 원문과 맞지 않는데 `FALSE_CHANGE`·`ORDER_BASIS_UNSUPPORTED`·`PREV_LINK_RETRACTED`가 아니면 `CHAIN_MISLINKED`로 지적한다. 바뀜을 `continues`로 둔 것, 이어야 할 앞 기록을 안 이은 것, 더 맞는 앞 기록이 있는 것이다(2026-12-10).
   - 순서를 모르는 여러 이야기의 근거가 한 기록에 묶여 있으면 그대로 둔다. 순서를 모른다는 이유로 근거를 빼지 않는다(2026-12-09).
   - 같은 장면 안에서 말로 주장 → 부정 → 재반박이 오가면, 다투는 내용이 과거 일이라도 부딪히는 것은 그 장면의 말이므로 `contradicts` 사슬은 줄 순서를 근거로 `script`다. 성립 시점(`anchor`)이 없는 과거 상태끼리 `continues`로 이으면 `unknown`이다.
   - 같은 상태의 되풀이를 사슬로 쪼개지 않는다. 사이에 변화가 끼면 한 기록에 묶지 않는다. 배타 갈래끼리, 배역 안과 정사를 잇지 않는다.
@@ -152,7 +153,7 @@
 | 끝점·방향 | `WRONG_SUBJECT` · `WRONG_TARGET` · `DIRECTION_REVERSED` · `BIDIRECTIONAL_WRONG` · `ROLES_REVERSED` |
 | 분류·성격 | `WRONG_RELATION_TYPE` · `NOT_A_REVEAL`(공개 쪽이 질문에 답하지 않음) · `CLUE_TO_CLUE_ONLY` · `FALSE_IDENTITY_REVEAL`(reveals_identity·정체가 원문과 다름) · `NON_RELATION_ONE_OFF_EVENT`(관계가 아닌 단발 행동) |
 | 사실·주장 | `CLAIM_AS_ESTABLISHED`(대사를 성립으로 봄) · `DECLARATION_AS_ESTABLISHED`(수락 없는 일방 선언을 성립으로 봄) · `WRONG_CLAIMANT` |
-| 맥락·시점·사슬 | `WRONG_CONTEXT_SCOPE` · `EXCLUSIVE_BRANCH_MIXED` · `ROLEPLAY_LINKED_TO_CANON` · `PAST_AS_PRESENT` · `PRESENT_AS_PAST`(지금 상태를 과거로 둠) · `ANCHOR_INVALID` · `FALSE_CHANGE`(변화가 없는데 전환으로 이음) · `SAME_STATE_SPLIT` · `ORDER_BASIS_UNSUPPORTED` · `RELEASE_DATE_USED_AS_ORDER` · `TIMELINE_CONFLICT_UNRECORDED` · `PREV_LINK_RETRACTED` |
+| 맥락·시점·사슬 | `WRONG_CONTEXT_SCOPE` · `EXCLUSIVE_BRANCH_MIXED` · `ROLEPLAY_LINKED_TO_CANON` · `PAST_AS_PRESENT` · `PRESENT_AS_PAST`(지금 상태를 과거로 둠) · `ANCHOR_INVALID` · `FALSE_CHANGE`(변화가 없는데 전환으로 이음) · `SAME_STATE_SPLIT` · `ORDER_BASIS_UNSUPPORTED` · `RELEASE_DATE_USED_AS_ORDER` · `TIMELINE_CONFLICT_UNRECORDED` · `PREV_LINK_RETRACTED` · `CHAIN_MISLINKED`(사슬 칸이 원문과 맞지 않음: 바뀜을 이어짐으로 둠, 이어야 할 앞 기록을 안 이음, 더 맞는 앞 기록이 있음) |
 | 확신도 | `CONFIDENCE_TOO_HIGH` |
 
 - `issues[].field`는 그 문제가 있는 칸이다. 기록 전체가 성립하지 않으면 `record_whole`이다.
