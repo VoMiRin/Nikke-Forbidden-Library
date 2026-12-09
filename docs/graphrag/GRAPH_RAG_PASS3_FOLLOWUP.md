@@ -1,0 +1,226 @@
+# GraphRAG Pass 3 뒤처리 판정 (P3F)
+
+이 문서는 Pass 3 뒤처리 판정자가 읽는다. 판정 기준은 `GRAPH_RAG_PASS3_RULES.md`이다. 이 문서는 세 가지를 정한다.
+- 뒤처리 묶음의 입력·출력과 일하는 순서
+- Pass 3 도중 사용자가 내린 결정(3절)
+
+## 1. 할 일
+
+Pass 3 판정(GPT 두 번 → 재판정 → 블라인드 감사 → 최종 판정)이 끝났다. 판정은 기록에 반영됐다. 사용자 결정 덮어쓰기와 기계 정리도 했다. 그래도 기계로 정할 수 없는 것이 남았다. 아래 세 가지다.
+- 판정 노트에 적힌 뒤처리
+- 사용자 결정에 어긋날 수 있는 후보(도구가 훑어 뽑음)
+- 기계 정리가 넘긴 것
+
+이 묶음에는 그런 **과제**들이 들어 있다. 과제마다 메모(`tasks[].items[].note`)가 무엇을 확인할지 말한다.
+
+- **판정 대상은 지금 상태(`items[].current.record`)다.** Pass 2 원 기록에 대한 판정이 아니다. 이 점이 최종 판정(ADJUDICATE)과 다르다.
+- 판정의 근거는 대본 원문뿐이다(규칙 3.1절). 메모는 의심 거리일 뿐이다. 먼저 원문을 읽고 스스로 판단한다. 메모와 반대 결론도 된다. 원문을 보니 지금 상태가 맞으면 `CONFIRMED`다.
+- 메모가 가리키는 결정은 3절에 있다. 결정이 규칙 문서와 부딪히면 결정을 따른다.
+- 이 판정은 그대로 반영되고 뒤에 다른 감사가 없다. 한 가지만 예외다. 결정 22로 철회 기록을 되살리면 감사를 한 번 더 받는다.
+
+## 2. 판정 값의 뜻 (지금 상태 기준)
+
+| `verdict` | 지금 살아 있는 기록 | 지금 철회된 기록(`current.verdict: RETRACT`) |
+|---|---|---|
+| `CONFIRMED` | 지금 상태가 맞다. 그대로 둔다 | 지금 칸 값 그대로 되살린다 |
+| `NEEDS_FIX` | `proposed`대로 고친다 | `proposed`대로 고쳐 되살린다 |
+| `RETRACT` | 철회한다 | 철회를 유지한다 |
+| `UNDECIDED` | 원문으로 정할 수 없다. 사용자가 정한다(규칙 3.2절) | 같음 |
+
+- `RETRACT`·`UNDECIDED`도 `issues`에 근거 줄을 적는다(규칙 4.1절 그대로).
+- `proposed`의 칸·순번은 **지금 기록** 기준이다. `drop_supporting_indices`는 `current.record.supporting_evidence[].i`다. `rationale_quote`는 `current.record.rationale`에서 복사한다.
+- **올리기**
+  - Pass 3가 낮춘 값을 Pass 2 원 값(`items[].pass2`)까지 되돌리는 것은 `proposed`로 한다. 대상은 확신도, `established`, C·B의 `link_verdict`다.
+  - Pass 2 원 값보다 높이 올려야 하면 `upgrade_flags`에 적는다. 사용자가 정한다.
+- 끝점·관계 종류·사슬을 바꾸는 제안도 그대로 반영된다. 규칙 4.2절 첫 줄(다른 판정자가 다시 판정)은 이 일에 맞지 않는다. 그래서 더 조심해서 원문으로 확인한다.
+- 한 과제의 `link_ids`는 함께 본다. 그중 메모가 참고로만 든 기록도 판정한다. 고칠 것이 없으면 `CONFIRMED`다.
+
+## 3. 사용자 결정 (2026-12-08~09)
+
+메모의 "결정 N"은 아래 번호다.
+
+**관계 종류·성립**
+- 1: 제안(claimed)과 수락(established)을 따로 적은 기록은 나눔을 유지한다. `SAME_STATE_SPLIT`이 아니다. 이 까닭으로 철회된 제안 기록은 되살린다.
+- 2: 장소 노드가 target인 기록
+  - 출신·고향·거주·체류·"내 집"은 `lore_or_management`다.
+  - 원문에 일원이라는 말이 있을 때만 `affiliation`이다. 가입, "우리 ○○", 소속, 다른 세력과 맞서 편을 가르는 말이 그렇다.
+  - 관계 종류만 틀린 철회라면 종류를 고쳐 되살린다.
+- 3: 감사 한마디
+  - 상대가 나에게 해 준 일(도움·응원·보호·희생)에 대해 그 사람을 향한 감사는 `affinity_or_trust` + `claimed`다.
+  - 거래·의례·인사치레·반사적 한마디로 관계 상태가 드러나지 않으면 단발이라 철회한다.
+- 4: 감시(경찰이 조직을 눈여겨봄)는 `conflict_or_hostility`다.
+- 5: 관계 종류의 경계
+  - 두려움은 `conflict`다.
+  - 애원하며 원망하는 것은 affinity가 줄어든 것이다.
+  - 초대 1회, 결정 유예를 요청하고 수락하는 것은 관계다.
+  - 우호 없이 거리를 두는 것, "날 귀찮아해"는 affinity다.
+- 6: 개조, 흉내·모방은 `origin_or_transformation`이다.
+- 22: GPT가 관계 종류만 틀렸다며 통째로 철회한 기록(`current.issues`가 `WRONG_RELATION_TYPE`뿐)은 관계 자체가 원문에 있으면 되살린다.
+  - 더 맞는 종류가 있으면 고쳐 되살린다(`NEEDS_FIX`, `relation_type` + `rationale_new`).
+  - 원문을 보니 지금 종류가 맞으면 그대로 되살린다(`CONFIRMED`).
+  - 9종 어디에도 맞지 않거나 관계가 아니면 철회를 유지한다(`RETRACT`).
+  - 사건·개념 끝점처럼 규칙이 종류를 정하지 않은 모양은 고른 종류와 함께 보고의 안건에 적는다.
+- 28: 업소 직원
+  - 장소 노드(코인 러시 등)라도 상시 직원·고용·인턴이면 `affiliation`이다.
+  - 일회성 일, 손님, 단골, 스쿼드가 업소를 운영하는 것은 `lore_or_management`다.
+  - 777 스쿼드(루주·누아르·블랑·쥰)는 코인 러시 직원이다.
+- 31: 같은 대상의 별칭 유래는 자기 고리 `identity_or_naming`을 허용한다. 붙인 쪽이 등록된 대상으로 원문에 나오면 그쪽을 subject로 둔다.
+
+**사실 지위·방향**
+- 7: 한 사람만 말한 혈연은 `bidirectional: false`다.
+- 8: 한쪽만 쓴 협력 끝남은 `false`다.
+- 9: 제3자가 "친구로서 ~해라"고 하면 `true`다.
+- 10: 1인칭 지휘관 독백 지문은 `established`다.
+- 11: 겉으로 수락하고 속을 숨기면 `claimed`다.
+- 30: 확인자
+  - 상대가 확인하는 줄이 **같은 기록 근거에** 있어 `bidirectional: true`면, 확인한 사람도 `claimants`에 넣는다. `claimants_refs`에는 전체 목록을 적는다.
+  - 확인이 별도 기록에만 있으면 claimed 쪽은 `false`다(규칙 3.4).
+  - 근거에서 말만 했을 뿐 확인하지 않은 사람은 넣지 않는다.
+
+**맥락·시점**
+- 16: 갈래 안의 정사 과거 회상은 `canon`이다. 모든 갈래가 같으면 `canon`이다.
+- 32: 망상 설정(길로틴 [협회]·[조직])은 `canon` + `claimed`다. 실제 상황극 대사만 `roleplay`다. canon은 정사 맥락이라는 뜻이고, 사실인지는 `epistemic_status`가 맡는다.
+- 35: 인물이 이야기를 들려주는 틀이라도 과거가 화면 장면으로 그대로 나오면 보여 주는 회상이다. `scene_present`로 두고, 표지 줄을 `script` anchor로 잡는다.
+- 36: 회상 표지 줄 없이 장면이 끊겨 과거로 넘어가면 과거가 시작되는 첫 줄을 anchor로 잡는다.
+- 43: 화면이 과거로 넘어가지 않는 회고는 `past_before_scene`이다.
+  - 회고하는 사람의 말 속 과거 대사가 화자명으로 나와도 그렇다.
+  - 소리만 나오는 녹음 재생도 그렇다.
+- 같은 회상 줄을 쓰는 기록끼리는 시점(`temporal_anchor`·`anchor`)을 맞춘다.
+
+**사슬·순서**
+- 14: 말 → 실행은 `changes_from`, 이어 하기는 `continues`다.
+- 15: `contradicts`는 주장끼리만 쓴다.
+- 17: 원문이 상태를 언급해 잇는 것은 `script`다. 배속·부임이 시작되는 장면도 포함한다.
+- 26: 연표 번호가 없는 이야기의 `order_basis`
+  - 기본은 `unknown`이다.
+  - 원문만으로 앞뒤가 정해질 때만 `script`다. 예: 앞 기록이 원문상 '처음 만난 순간'이거나 결성 장면일 때.
+- 27: 같은 쌍이 같은 감정을 다시 말하는 경우
+  - 새 계기(다른 사건·다른 상황)가 있을 때만 따로 둔다.
+  - 같은 사건을 두고 말만 바꿔 다시 말하면 합치고, 새 표현은 근거 줄로 붙인다.
+  - 되풀이는 같은 화자만 본다. 경계 사례는 지금 판정을 존중한다.
+- 42: 연표 없는 여러 이야기를 한 기록에 묶었다가 `ORDER_BASIS_UNSUPPORTED`로 근거를 뺀 경우
+  - 뺀 근거(`items[].pass2.dropped_evidence`)를 이야기별 새 기록으로 나눠 살린다(`split_parts`, 5절).
+  - 같은 이야기의 줄은 한 부분에 넣는다.
+  - 남는 기록이 이미 다루는 이야기의 줄은 남는 기록의 근거로 되돌린다(`evidence_additions` 또는 `add_supporting_evidence`).
+
+**C 단서↔공개**
+- 18·19: 조직까지만 답하거나 행동으로만 답하면 `가능성`이다.
+- 20: 유물 현상이 다시 나온 것은 `CLUE_TO_CLUE_ONLY`다.
+- 25: 공개 장면이 답을 일부만 주고 완전한 답은 다음 장면에 있으면 연결을 살린다. 확신도는 `가능성`으로 두고 근거를 보강한다. 끝점은 옮기지 않는다.
+- 44·47: 선택 갈래(`[CHOICE_START]~[CHOICE_END]`) 안에서만 성립하는 공개는 다음처럼 적는다.
+  - 확신도 `가능성`
+  - rationale에 갈래를 적는다
+  - `branch_only_reveal: true`
+  - 갈래 밖에서도 공개되면 해당하지 않는다.
+- 34: 장면 제목(예: 'To. O : 1')은 근거 줄로 인용하지 않는다. rationale에 '제목으로 보아 ~일 가능성'처럼 추론으로 적는 것만 허용한다.
+
+**대상(등록부)**
+- 37: FADING AFFECTION의 지휘관(7호)은 회차를 넘어 기억이 이어진다. 이는 `유력한 해석`이다.
+  - 그 전제로 Pass 3가 `가능성`으로 낮춘 기록은 Pass 2 값까지 되돌린다.
+  - Pass 2 값보다 위로 올려야 하면 `upgrade_flags`에 적는다.
+  - 모든 이야기의 7호는 지휘관이다.
+- 41: marian_dialog_00~11 필드 대화의 이름 없는 개별 몸체(처분되는 몸체 등)는 부류 `manual#마리아-n_복제_몸체`다. MARIA-n 본편 주인공(→ 마리안)만 `char_마리안`이다.
+  - 한 기록에 둘이 섞였으면 `split_parts`로 나눈다.
+  - 마리아-2·3…처럼 번호 붙은 몸체는 마리안과 별개다.
+- 39: `org_V.T.C.`는 교단 조직이다.
+- 40: 액세서리 브랜드 'T.T.스타'는 그룹 `org_T.T._STAR`와 따로 등록돼 있다.
+- 그 밖의 등록부 결정
+  - 인간에서 니케가 된 같은 개인은 같은 대상이다.
+  - 이름 없는 부류 개체('양산형 니케 1기')는 부류로 둔다. 화자명으로 이어 쓰일 때만 개인이다.
+  - 시뮬레이션 속 인물은 실제 대상에 잇는다.
+  - 방주는 끝점 하나다.
+
+## 4. 입력
+
+- 묶음 JSON: `data/graph/pass3/main/reflect/followup/bundles/P3F<n>__NNN.json`
+- 원문 발췌: 같은 이름의 `.excerpts.txt`
+- `tasks[]`: 과제
+  - `task_id`
+  - `link_ids`: 함께 볼 기록
+  - `items[]`: 메모. `kind`(종류), `note`(확인할 것), `source`(출처 노트·결정), `link_ids`
+- `items[]`: 판정할 기록
+  - `link_id`, `kind`(`D`·`C`·`B`), `task_id`, `base_sha`(손대지 않는다)
+  - `current`
+    - `verdict`: 지금 판정. `CONFIRMED`(Pass 2 그대로) · `NEEDS_FIX`(고쳐진 상태) · `RETRACT`
+    - `status`: 어느 단계에서 정해졌는지
+    - `evidence_tier`
+    - `upgrade_flags`: 앞 판정자들이 낸 상향 신호
+    - `issues`: 지금 판정(철회·수정)을 낸 층의 지적(`field`·`code`·줄 범위). 같은 지적이 두 판정에서 나오면 두 번 있다. 그 판정이 맞았는지도 원문으로 본다
+    - `record`: 지금 칸 값과 rationale. 철회된 기록은 철회 직전의 칸 값이다
+  - `pass2`
+    - Pass 2 원 값(올리기 기준선): `confidence`, D는 `epistemic_status`·`bidirectional`, C·B는 `link_verdict`
+    - `dropped_evidence`: Pass 2에 있었는데 지금 지지 근거에 없는 줄
+- `context_records[]`: 판정하지 않는다. 사슬·같은 상태 판단에만 본다.
+  - D: 같은 쌍의 다른 기록. 사슬 이웃, 근거 장면 겹침, 같은 종류·맥락
+  - C·B: 끝점이 같은 기록
+  - `verdict`는 지금 판정이다.
+- `retracted_outside`: 이 묶음 밖에서 지금 철회된 같은 쌍 기록이다. 맡은 기록이 이 기록을 prev로 가리키면 규칙 4.2절대로 사슬을 정리한다.
+- `allowed_refs`, `timeline`: 규칙 2.1절과 같다.
+  - 끝점·화자를 바꿀 때 `allowed_refs`에 없는 대상이 필요하면 `node scripts/graph/pass3.mjs entity <이름>`으로 공식 키를 찾아 쓴다.
+  - 등록된 키면 검사를 통과한다.
+- 원문은 `node scripts/graph/pass3.mjs show <scene_id> [시작 끝]`으로 본다. 발췌에 없는 앞뒤 문맥은 꼭 읽는다.
+
+## 5. 출력
+
+`data/graph/pass3/main/reflect/followup/shards/P3F<n>__NNN.json` 하나만 쓴다. 모양은 아래와 같다.
+
+```json
+{"schema_version": "pass3-followup-shard-0.1.0", "bundle_id": "P3F1__001", "items": [
+ {"link_id": "…", "task": "followup", "verdict": "NEEDS_FIX", "evidence_tier": "EXTRACTED",
+  "issues": [{"field": "…", "code": "…", "rationale_action": "REWRITE_REQUIRED", "rationale_quote": null, "line_refs": [{"scene_id": "…", "line_start": 1, "line_end": 1, "quote": "…"}]}],
+  "proposed": { /* 규칙 4.2절: 모든 칸, 고치지 않는 칸은 null·[]·false */ },
+  "evidence_additions": [], "added_contradicting_evidence": [], "alternative_candidates": [], "upgrade_flags": [],
+  "rationale_new": "상태: … / 선후·근거: …",
+  "split_parts": [],
+  "branch_only_reveal": false}
+]}
+```
+
+- 판정 칸(`verdict`~`upgrade_flags`)은 규칙 4.1·4.2절과 같다. 원 기록 자리에 지금 기록을 넣고 같은 기계 검사를 한다.
+- **`rationale_new`**
+  - 언제 쓰는가
+    - `NEEDS_FIX`이고 `REWRITE_REQUIRED` 지적이 있을 때만 쓴다. 그 밖에는 `null`이다.
+    - 끝점·관계 종류·`roles`를 고치면 반드시 다시 쓴다.
+    - 지금 rationale이 고친 칸이나 원문과 맞지 않으면 `field: "rationale"` 지적과 함께 다시 쓴다. 예: 철회된 기록 ID를 말하는 경우, 확신도와 어긋나게 단정하는 경우.
+  - 작성 기준은 `GRAPH_RAG_PASS3_REVIEW.md` 7절과 같다.
+    - `상태: … / 선후·근거: …` 형식(D)
+    - 사실 주장마다 근거 줄을 붙인다
+    - 원문에 없는 동기·감정·설정을 넣지 않는다
+    - 칸 값보다 강하게 단정하지 않는다
+    - 핵심 근거는 `<scene_id> L<줄>`로 적는다
+- **`split_parts`** (D만, 결정 42·41)
+  - 나눠 새 기록으로 살릴 근거 줄 묶음의 배열이다. 나눌 것이 없으면 `[]`다.
+  - 부분 하나는 `{"line_refs": [원문 인용…], "subject_ref": null, "target_ref": null}` 모양이다.
+  - 새 기록은 이 기록의 판정 뒤 칸 값을 복사한다. 근거는 `line_refs`만 들어가고 사슬은 끊긴다(`standalone`). 다음 회차에서 새 기록 하나씩 칸·사슬·rationale을 판정받는다.
+  - 끝점이 다르면(결정 41 부류 몸체 등) `subject_ref`·`target_ref`에 키를 적는다.
+  - `line_refs`는 남는 기록의 지지 근거와 겹치면 안 된다. 남는 기록에 있는 줄을 옮기려면 먼저 `drop_supporting_indices`로 뺀다. 부분끼리도 겹치면 안 된다.
+- **`context_additions`** (없어도 됨, 없으면 `[]`)
+  - 맡은 기록에서 뺀 줄이나 나누려던 줄이 같은 쌍의 다른 기록(`context_records`)이 이미 다루는 이야기·장면·상태에 속할 때 쓴다. 그 기록의 지지 근거로 더한다.
+  - 모양은 `[{"link_id": "<context 기록>", "line_refs": [원문 인용…]}]`이다. 살아 있는 주변 기록에만 쓰고, 그 기록에 이미 있는 줄은 적지 않는다.
+  - 새 기록으로 나누면 같은 상태가 겹치는 경우에 이렇게 한다(규칙 3.4 같은 상태 되풀이).
+  - 뺀 줄이 이 쌍의 관계와 상관없으면(대상이 다른 줄 등) 어디에도 더하지 않는다. 다른 쌍의 관계로 보이면 보고의 안건에 적는다.
+- **`branch_only_reveal`**: C 기록의 공개가 선택 갈래 안에서만 성립하면 `true`다(결정 44·47). 그 밖에는 `false`다.
+- 다 쓰면 `node scripts/graph/pass3-reflect.mjs followup-validate <bundle_id>`를 실행한다.
+  - 오류가 있으면 고쳐서 다시 실행한다(최대 3회).
+  - 경고는 원문으로 확인한다. 맞으면 그대로 둬도 된다.
+  - 통과하려고 근거를 지어내거나 판정을 바꾸지 않는다.
+
+## 6. 보고 (마지막 답 한 번)
+
+```text
+[P3F1__001] 12건(CONFIRMED 5, NEEDS_FIX 5, RETRACT 1, UNDECIDED 0, 되살림 1, 나눔 2), followup-validate PASS(경고 0)
+- <link_id>: 지금 RETRACT → NEEDS_FIX 되살림(relation_type lore) | 결정 22 | 핵심 줄 <scene_id> L<줄>
+- …(바꾼 기록만 한 줄씩. CONFIRMED는 묶어서 "그대로 n건: id, id…")
+- 메모와 반대 결론: <link_id> — 까닭 한 줄(있으면)
+- 규칙·결정 안건: <정하지 않은 모양, link_id>(있으면)
+- 경고를 남긴 이유(있으면)
+```
+
+## 7. 하지 않는 것
+
+- 다음은 읽지 않는다.
+  - Pass 3 설계·노트 문서와 `scripts/` 소스
+  - `data/graph/pass3/main/` 아래에서 맡은 묶음 JSON·발췌 밖의 모든 것. `reflect/followup/basis/`, 다른 묶음 출력, `state.json`, `overrides.json`도 포함한다
+  - Pass 2 산출물(`data/graph/pass2/`)
+- 출력 파일 하나 말고는 아무 파일도 만들거나 고치지 않는다.
+- `context_records`의 기록은 판정하지 않는다. 고쳐야 한다고 보이면 보고의 안건에 적는다.

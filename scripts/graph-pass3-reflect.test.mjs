@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { choiceMaskOf, mergeTasks } from './graph/pass3-reflect-followups.mjs';
+import { applyFollowups, packTasks, validateFollowupShard } from './graph/pass3-reflect-p3f.mjs';
 import {
   applyOverrides,
   chainCleanup,
@@ -278,4 +279,96 @@ test('반영 뒤처리: 선택지 블록 표시와 같은 기록을 건드리는
   ]);
   assert.equal(t.length, 2);
   assert.deepEqual(t[0].link_ids, ['X', 'Y', 'Z']);
+});
+
+// P3F: 지금 상태를 원 기록 자리에, 상향 기준선은 Pass 2 원 값
+const lref = (s, a, b = a) => ({ scene_id: s, line_start: a, line_end: b, quote: Array.from({ length: b - a + 1 }, (_, i) => `${s}:${a + i}`).join(' ') });
+const fuItem = (id, extra = {}) => ({ link_id: id, task: 'followup', verdict: 'CONFIRMED', evidence_tier: 'EXTRACTED', issues: [], proposed: null, evidence_additions: [], added_contradicting_evidence: [], alternative_candidates: [], upgrade_flags: [], rationale_new: null, split_parts: [], branch_only_reveal: false, ...extra });
+const fuSetup = () => {
+  const cur = D('D1__001__001', { confidence: '가능성', rationale: '상태: 가능성 / 선후·근거: s1 L1' });
+  const dead = D('D1__001__002', { supporting_evidence: [ev('s1', 5)], rationale: '상태: z / 선후·근거: s1 L5' });
+  const bundle = {
+    bundle_id: 'P3F1__001',
+    items: [
+      { link_id: cur.link_id, kind: 'D', base_sha: 'a', current: { verdict: 'NEEDS_FIX', record: {} }, pass2: { confidence: '유력한 해석', epistemic_status: 'claimed', bidirectional: false, dropped_evidence: [] } },
+      { link_id: dead.link_id, kind: 'D', base_sha: 'b', current: { verdict: 'RETRACT', record: {} }, pass2: { confidence: '가능성', epistemic_status: 'claimed', bidirectional: false, dropped_evidence: [] } },
+    ],
+    retracted_outside: [],
+  };
+  const basis = { items: { [cur.link_id]: { kind: 'D', verdict: 'NEEDS_FIX', record: cur }, [dead.link_id]: { kind: 'D', verdict: 'RETRACT', record: dead } }, pairs: { [cur.link_id]: { pair_key: cur.pair_key, verdict: 'NEEDS_FIX' }, [dead.link_id]: { pair_key: dead.pair_key, verdict: 'RETRACT' } } };
+  const ctx = { store: fakeStore(), origByKind: { D: new Map([[cur.link_id, cur], [dead.link_id, dead]]), C: new Map(), B: new Map() } };
+  const known = { 'entity:char_a': 'a', 'entity:char_b': 'b', 'entity:char_c': 'c' };
+  return { cur, dead, bundle, basis, ctx, known };
+};
+const confFix = (conf) => fuItem('D1__001__001', {
+  verdict: 'NEEDS_FIX',
+  issues: [{ field: 'confidence', code: 'CONFIDENCE_TOO_HIGH', rationale_action: 'NONE', rationale_quote: null, line_refs: [lref('s1', 1)] }],
+  proposed: { ...NULL_PROP, confidence: conf },
+  evidence_tier: 'INFERRED',
+});
+
+test('P3F 검사: Pass 2 값까지 되돌리기는 되고 넘으면 안 된다, 나눔은 남는 근거와 겹치면 안 된다', () => {
+  const { bundle, basis, ctx, known } = fuSetup();
+  const shard = (items) => ({ schema_version: 'pass3-followup-shard-0.1.0', bundle_id: 'P3F1__001', items });
+  // 가능성 → 유력한 해석(Pass 2 값) 되돌리기 + 철회 기록 그대로 되살림 + 나눔 하나
+  const ok = validateFollowupShard({ bundle, basis, ctx, known, shard: shard([confFix('유력한 해석'), fuItem('D1__001__002', { evidence_tier: 'INFERRED', split_parts: [{ line_refs: [lref('s2', 3, 4)], subject_ref: null, target_ref: 'entity:char_c' }] })]) });
+  assert.deepEqual(ok.errors, []);
+  assert.equal(ok.counts.revive, 1);
+  assert.equal(ok.counts.split_parts, 1);
+  // Pass 2 값(가능성)보다 올림 → 오류
+  const b2 = structuredClone(bundle);
+  b2.items[0].pass2.confidence = '가능성';
+  basis.items['D1__001__001'].record.confidence = '판단 보류';
+  const up = validateFollowupShard({ bundle: b2, basis, ctx, known, shard: shard([confFix('유력한 해석'), fuItem('D1__001__002', { evidence_tier: 'INFERRED' })]) });
+  assert.ok(up.errors.some((e) => e.code === 'UPGRADE_FORBIDDEN'));
+  basis.items['D1__001__001'].record.confidence = '가능성';
+  // 나눔이 남는 근거와 겹침, 모르는 키, C 아닌데 branch_only_reveal → 오류
+  const bad = validateFollowupShard({ bundle, basis, ctx, known, shard: shard([fuItem('D1__001__001', { evidence_tier: 'INFERRED', branch_only_reveal: true, split_parts: [{ line_refs: [lref('s1', 1)], subject_ref: null, target_ref: 'entity:char_zz' }] }), fuItem('D1__001__002', { evidence_tier: 'INFERRED' })]) });
+  const codes = new Set(bad.errors.map((e) => e.code));
+  assert.ok(codes.has('SPLIT_OVERLAP') && codes.has('FIX_REF_NOT_ALLOWED') && codes.has('SCHEMA'));
+});
+
+test('P3F 입히기: base_sha 검사, 되살림·고침·나눈 새 기록, 바뀐 칸 기록', () => {
+  const { cur, dead } = fuSetup();
+  const store = fakeStore();
+  const a = st(cur, { verdict: 'NEEDS_FIX', p3f1_sha: 'a' });
+  const b = st(dead, { verdict: 'RETRACT', p3f1_sha: 'b' });
+  const states = new Map([[a.link_id, a], [b.link_id, b]]);
+  const results = new Map([
+    [a.link_id, { bundle_id: 'P3F1__001', base_sha: 'a', item: confFix('유력한 해석') }],
+    [b.link_id, { bundle_id: 'P3F1__001', base_sha: 'b', item: fuItem(b.link_id, { split_parts: [{ line_refs: [lref('s2', 3, 4)], subject_ref: null, target_ref: 'entity:char_c' }] }) }],
+  ]);
+  const args = { store, names: new Map([['entity:char_c', 'c']]), recomputePairKey, replaceMergedKeys: () => false, merges: null };
+  const r = applyFollowups(states, results, 1, args);
+  assert.deepEqual(r.errors, []);
+  assert.equal(a.record.confidence, '유력한 해석');
+  assert.ok(r.fields.get(a.link_id).has('confidence'));
+  assert.equal(b.verdict, 'CONFIRMED');
+  assert.equal(b.revived, true);
+  const s = states.get('D1__001__002__s1');
+  assert.equal(s.status, 'split_pending');
+  assert.equal(s.record.target[0].entity_id, 'char_c');
+  assert.equal(s.record.pair_key, 'entity:char_a || entity:char_c');
+  assert.deepEqual(s.record.supporting_evidence.map((e) => [e.scene_id, e.line_start, e.line_end]), [['s2', 3, 4]]);
+  assert.equal(s.record.rationale, null);
+  // 주변 기록 근거 보강: 겹치지 않는 줄만 더하고 바뀐 칸으로 적는다
+  const c = st(D('D1__001__003', { supporting_evidence: [ev('s3', 1, 3)] }), { p3f1_sha: 'c' });
+  states.set(c.link_id, c);
+  const r3 = applyFollowups(states, new Map([[a.link_id, { bundle_id: 'P3F1__002', base_sha: stateSha(a), item: fuItem(a.link_id, { context_additions: [{ link_id: c.link_id, line_refs: [lref('s3', 2), lref('s3', 9)] }] }) }]]), 1, { ...args, store });
+  assert.deepEqual(r3.errors.length, 1); // a의 p3f1_sha는 그대로 'a'라 base_sha 어긋남
+  a.p3f1_sha = 'a';
+  const r4 = applyFollowups(states, new Map([[a.link_id, { bundle_id: 'P3F1__002', base_sha: 'a', item: fuItem(a.link_id, { context_additions: [{ link_id: c.link_id, line_refs: [lref('s3', 2), lref('s3', 9)] }] }) }]]), 1, args);
+  assert.deepEqual(r4.errors, []);
+  assert.deepEqual(c.record.supporting_evidence.map((e) => e.line_start), [1, 9]);
+  assert.ok(r4.fields.get(c.link_id).has('supporting_evidence'));
+  // base_sha가 다르면 오류
+  const a2 = st(cur, { verdict: 'NEEDS_FIX', p3f1_sha: 'x' });
+  const r2 = applyFollowups(new Map([[a2.link_id, a2]]), new Map([[a2.link_id, results.get(a.link_id)]]), 1, args);
+  assert.equal(r2.errors.length, 1);
+});
+
+test('P3F 묶음: 과제는 나누지 않고 같은 종류끼리 12건 안팎으로', () => {
+  const t = (id, n, kind) => ({ task_id: id, link_ids: Array.from({ length: n }, (_, i) => `${id}_${i}`), items: [{ kind }] });
+  const packs = packTasks([t('T1', 5, 'b'), t('T2', 8, 'a'), t('T3', 4, 'a'), t('T4', 3, 'b')], 12);
+  assert.deepEqual(packs.map((p) => p.map((x) => x.task_id)), [['T2', 'T3'], ['T1', 'T4']]);
 });

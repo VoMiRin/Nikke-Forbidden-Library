@@ -14,6 +14,7 @@ import { GRAPH_DATA_DIR, writeJsonAtomic } from './lib.mjs';
 import { readJsonIfExists, relPath } from './pass2-lib.mjs';
 import { makeCtx, pathsOf, refKey } from './pass3.mjs';
 import { applyFix, checkRationale, citesOf, gpaths, stampValid } from './pass3-review.mjs';
+import { applyFollowups, followupResults } from './pass3-reflect-p3f.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -510,7 +511,7 @@ const LINK_ID_RE = /\b(?:D|DR|DI|C|CI|B|BI)\d*__[A-Za-z0-9_.-]*?__\d{3}\b/g;
 // ---------------------------------------------------------------------------
 // build
 
-const namesOf = (run) => {
+export const namesOf = (run) => {
   const names = new Map();
   const dirs = [pathsOf(run).bundles, gpaths(run).reviewBundles, gpaths(run).adjBundles];
   for (const d of dirs) {
@@ -721,6 +722,7 @@ export const pipeline = (run, { until = null } = {}) => {
     const orig = ctx.origByKind[kind].get(id);
     if (!orig) throw new Error(`${id}: Pass 2 원 기록이 없다`);
     const st = selectState({ kind, orig, entry, env });
+    st.p3_bundle = entry.r.bundle_id;
     if (kind === 'D') {
       const pk = recomputePairKey(orig, st.record);
       if (pk.pair_key !== st.record.pair_key) { st.actions.push({ step: 'pair_key', from: st.record.pair_key, to: pk.pair_key }); st.record.pair_key = pk.pair_key; }
@@ -729,7 +731,8 @@ export const pipeline = (run, { until = null } = {}) => {
     st.layer_sha = stateSha(st);
     states.set(id, st);
   }
-  const origOf = (st) => ctx.origByKind[st.kind].get(st.link_id);
+  // 나눈 새 기록(<원 ID>__s<n>)은 원 ID의 Pass 2 기록을 쓴다
+  const origOf = (st) => ctx.origByKind[st.kind].get(st.link_id) ?? (st.split_from ? ctx.origByKind[st.kind].get(st.split_from) : undefined);
   const merges = loadMerges();
   const overrides = loadOverrides(run);
   const stages = {};
@@ -761,9 +764,13 @@ export const pipeline = (run, { until = null } = {}) => {
   for (const st of states.values()) st.p3f1_sha = stateSha(st);
   const result = { ctx, states, origOf, overrides, merges, warnings: [...warnings, ...stages.override1.warnings, ...round1.warnings], stages, mech: { merged_key: mergedKey, round1: round1.mech }, queue1 };
   if (until === 'p3f1') return result;
-  // ⑤ P3F 1회차 입히기(아직 없음: followup-input·validate를 만든 뒤 여기서 입힌다)
-  const p3fFields = new Map();
-  stages.p3f1 = { applied: 0 };
+  // ⑤ P3F 1회차 입히기(도장 맞는 출력만, base_sha = p3f1_sha)
+  const R = rpaths(run);
+  const p3fArgs = { store: ctx.store, names: env.names, recomputePairKey, replaceMergedKeys, merges };
+  const f1 = applyFollowups(states, followupResults(R.root, 1), 1, p3fArgs);
+  if (f1.errors.length) throw new Error(`P3F 1회차 입히기 오류 ${f1.errors.length}건:\n${f1.errors.join('\n')}`);
+  const p3fFields = f1.fields;
+  stages.p3f1 = { applied: f1.applied, split: f1.added.length };
   // ⑥ 덮어쓰기 2단계
   stages.override2 = applyOverrides(states, overrides, 2, { store: ctx.store, origOf, merges, p3fFields });
   if (stages.override2.errors.length) throw new Error(`덮어쓰기 2단계 오류 ${stages.override2.errors.length}건:\n${stages.override2.errors.join('\n')}`);
@@ -771,8 +778,23 @@ export const pipeline = (run, { until = null } = {}) => {
   const round2 = mechanicalRound(states, ctx, origOf, merges);
   const sent1 = new Set(queue1.map(queueKey));
   result.queue2 = round2.queue.filter((q) => !sent1.has(queueKey(q)));
+  // 2회차 대상: 나눈 새 기록의 1:1 판정 + 2회차 대기열
+  for (const st of states.values()) if (st.status === 'split_pending') result.queue2.push({ kind: 'split_pending', link_ids: [st.link_id], note: `${st.split_from}에서 나눈 새 기록: 1:1 판정(칸·사슬·rationale)` });
   result.mech.round2 = round2.mech;
   result.warnings.push(...stages.override2.warnings, ...round2.warnings);
+  for (const st of states.values()) st.p3f2_sha = stateSha(st);
+  if (until === 'p3f2') return result;
+  // ⑨ P3F 2회차 입히기 → 기계 정리 3회차(고정점 확인: 새 대기열이 없어야 한다)
+  const f2 = applyFollowups(states, followupResults(R.root, 2), 2, p3fArgs);
+  if (f2.errors.length) throw new Error(`P3F 2회차 입히기 오류 ${f2.errors.length}건:\n${f2.errors.join('\n')}`);
+  for (const st of states.values()) if (st.status === 'split_pending' && st.followups?.some((x) => x.round === 2)) { st.semantic_validated = true; st.status = 'followup'; }
+  stages.p3f2 = { applied: f2.applied, split: f2.added.length };
+  const round3 = mechanicalRound(states, ctx, origOf, merges);
+  const sent2 = new Set([...queue1, ...result.queue2].map(queueKey));
+  result.queue3 = round3.queue.filter((q) => !sent2.has(queueKey(q)));
+  for (const st of states.values()) if (st.status === 'split_pending' && !st.semantic_validated) result.queue3.push({ kind: 'split_pending', link_ids: [st.link_id], note: '나눈 새 기록이 아직 1:1 판정을 받지 않음' });
+  result.mech.round3 = round3.mech;
+  result.warnings.push(...round3.warnings);
   for (const st of states.values()) st.state_sha = stateSha(st);
   return result;
 };
@@ -780,8 +802,8 @@ export const pipeline = (run, { until = null } = {}) => {
 export const build = async (run) => {
   const R = rpaths(run);
   const res = pipeline(run);
-  const { states, stages, mech, queue1, queue2 } = res;
-  const queue = [...queue1, ...queue2.map((q) => ({ ...q, round: 2 }))];
+  const { states, stages, mech, queue1, queue2, queue3 } = res;
+  const queue = [...queue1, ...queue2.map((q) => ({ ...q, round: 2 })), ...queue3.map((q) => ({ ...q, round: 3 }))];
   const wseen = new Set();
   const warnings = res.warnings.filter((w) => { const k = JSON.stringify(w); return wseen.has(k) ? false : wseen.add(k); });
   // 집계
@@ -794,7 +816,8 @@ export const build = async (run) => {
     status: count((s) => (s.verdict === 'RETRACT' ? 'retracted' : s.verdict === 'UNDECIDED' ? 'undecided' : s.status)),
     revived: [...states.values()].filter((s) => s.revived).length,
     overrides: { stage1: stages.override1.applied, stage2: stages.override2.applied, conflicts: stages.override2.conflicts.length },
-    p3f: { round1: stages.p3f1.applied },
+    p3f: { round1: stages.p3f1.applied, split1: stages.p3f1.split, round2: stages.p3f2.applied, split2: stages.p3f2.split },
+    fixed_point: queue3.length === 0,
     mechanical: mech,
     queue: queue.reduce((m, q) => ((m[q.kind] = (m[q.kind] ?? 0) + 1), m), {}),
     warnings: warnings.reduce((m, w) => ((m[w.code] = (m[w.code] ?? 0) + 1), m), {}),
@@ -819,7 +842,7 @@ const reportMarkdown = (s, queue, warnings, at) => {
   const lines = [
     `# Pass 3 반영 보고서 (build, ${at})`,
     '',
-    `층 우선순위 → 덮어쓰기 1단계 ${s.overrides.stage1} → 기계 정리 1회차 → P3F 1회차 ${s.p3f.round1} → 덮어쓰기 2단계 ${s.overrides.stage2}(P3F와 충돌 ${s.overrides.conflicts}) → 기계 정리 2회차`,
+    `층 우선순위 → 덮어쓰기 1단계 ${s.overrides.stage1} → 기계 정리 1회차 → P3F 1회차 ${s.p3f.round1}(나눔 ${s.p3f.split1}) → 덮어쓰기 2단계 ${s.overrides.stage2}(P3F와 충돌 ${s.overrides.conflicts}) → 기계 정리 2회차 → P3F 2회차 ${s.p3f.round2}(나눔 ${s.p3f.split2}) → 기계 정리 3회차(고정점 ${s.fixed_point ? '도달' : '아님: 3회차 대기열 남음'})`,
     '',
     `기록 ${s.records} (${Object.entries(s.by_kind).map(([k, v]) => `${k} ${v}`).join(' · ')}), 되살린 기록 ${s.revived}`,
     '',
@@ -832,6 +855,8 @@ const reportMarkdown = (s, queue, warnings, at) => {
     ...mechLines(s.mechanical.round1).map((x) => `  ${x}`),
     '- 2회차',
     ...mechLines(s.mechanical.round2).map((x) => `  ${x}`),
+    '- 3회차',
+    ...mechLines(s.mechanical.round3).map((x) => `  ${x}`),
     '',
     '## 뒤처리 대기열', '', '| 종류 | 수 |', '|---|---|', tbl(s.queue), '',
     '## 경고', '', '| 코드 | 수 |', '|---|---|', tbl(s.warnings), '',
@@ -879,7 +904,48 @@ const main = async () => {
     console.log(`[followups] → ${relPath(R.followups)}`);
     return;
   }
-  console.log('명령: build | followups [--run=main]');
+  if (cmd === 'followup-input') {
+    const round = Number(argValue(args, 'round') ?? 1);
+    if (round !== 1) throw new Error('2회차 묶음은 아직 없다(1회차 반영 뒤 만든다)');
+    const { buildFollowupInput } = await import('./pass3-reflect-p3f.mjs');
+    const R = rpaths(run);
+    const fu = readJsonIfExists(R.followups);
+    if (!fu) throw new Error('followups.json이 없다(followups 명령 먼저)');
+    const res = pipeline(run, { until: 'p3f1' });
+    const plan = await buildFollowupInput({ root: R.root, run, round, res, tasks: fu.tasks, names: namesOf(run) });
+    const n = plan.bundles.reduce((m, b) => m + b.items, 0);
+    const big = Math.max(...plan.bundles.map((b) => b.input_chars + b.excerpt_chars));
+    console.log(`[followup-input] ${round}회차 묶음 ${plan.bundles.length}개, 기록 ${n}, 가장 큰 입력 ${Math.round(big / 1000)}k자`);
+    return;
+  }
+  if (cmd === 'followup-validate') {
+    const { runValidateFollowup } = await import('./pass3-reflect-p3f.mjs');
+    const ids = args.filter((x) => !x.startsWith('--'));
+    if (!ids.length) throw new Error('묶음 ID를 적는다');
+    const ctx = makeCtx();
+    let bad = 0;
+    for (const id of ids) {
+      const r = runValidateFollowup(rpaths(run).root, id, ctx);
+      if (r.status === 'missing') { console.log(`[${id}] 출력 없음`); bad += 1; continue; }
+      console.log(`[${id}] ${r.status.toUpperCase()} 오류 ${r.errors.length}, 경고 ${r.warnings.length}${r.counts ? ` ${JSON.stringify(r.counts)}` : ''}`);
+      for (const e of r.errors) console.log(`  오류 ${e.code} ${e.where}: ${e.msg}`);
+      for (const w of r.warnings) console.log(`  경고 ${w.code} ${w.where}: ${w.msg}`);
+      if (r.status !== 'pass') bad += 1;
+    }
+    if (bad) process.exitCode = 1;
+    return;
+  }
+  if (cmd === 'followup-status') {
+    const { followupStatus } = await import('./pass3-reflect-p3f.mjs');
+    const round = Number(argValue(args, 'round') ?? 1);
+    const rows = followupStatus(rpaths(run).root, round);
+    if (!rows) throw new Error(`${round}회차 계획이 없다`);
+    for (const r of rows) console.log(`[${r.state}] ${r.bundle_id} ${r.items}건 ${r.kinds.join('+')}${r.counts ? ` ${JSON.stringify(r.counts)}` : ''}`);
+    const c = rows.reduce((m, r) => ((m[r.state] = (m[r.state] ?? 0) + 1), m), {});
+    console.log(`[followup-status] ${round}회차 ${rows.length}묶음: ${JSON.stringify(c)}`);
+    return;
+  }
+  console.log('명령: build | followups | followup-input --round=1 | followup-validate <ID>… | followup-status --round=1 [--run=main]');
   process.exitCode = 1;
 };
 
