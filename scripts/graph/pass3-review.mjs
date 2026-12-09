@@ -62,7 +62,7 @@ export const gpaths = (run) => {
     groupsDir: path.join(root, 'groups'),
     reviewPlan: (g) => path.join(root, 'review', `plan_g${g2(g)}.json`),
     rewritePlan: (g) => path.join(root, 'review', `plan_g${g2(g)}_rewrite.json`),
-    recheckPlan: (g) => path.join(root, 'review', `plan_g${g2(g)}_recheck.json`),
+    recheckPlan: (g) => path.join(root, 'review', `plan_g${pad(g, 2)}_recheck.json`),
     recheckCandidates: (g) => path.join(root, 'review', `recheck_g${g2(g)}.json`),
     reviewBundles: path.join(root, 'review', 'bundles'),
     reviewShards: path.join(root, 'review', 'shards'),
@@ -1324,6 +1324,287 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false }
 };
 
 // ---------------------------------------------------------------------------
+// 3.4 재검토(P3RX) 층: 재검토로 지금 상태가 바뀐 기록만 Neon 블라인드 감사(P3AX) → 갈리면 최종 판정(P3JX)
+// (사용자 2026-12-09 안건 23: 추천안대로. 지금 상태 = 최종 판정 > 재판정 > 두 GPT, 재검토 결과가 그보다 앞선다)
+
+const rxPaths = (G, g) => ({
+  key: path.join(path.dirname(G.auditKey(g)), `key_g${pad(g, 2)}_recheck.json`),
+  dis: `${G.adjudication(g)}_recheck_disagreements.json`,
+  review: `${G.adjudication(g)}_recheck_review.md`,
+  plan: path.join(path.dirname(G.adjPlan(g)), `plan_g${pad(g, 2)}_recheck.json`),
+});
+
+const holdsClass = (v) => (v === 'CONFIRMED' || v === 'NEEDS_FIX' ? 'holds' : v);
+
+/** 회차군 g 기록마다 재검토 전 상태(prior)와 재검토 뒤 상태(now). 재검토하지 않은 기록은 prior = now */
+const rxStates = (run, g) => {
+  const grp = loadGroup(run, g);
+  const ctx = makeCtx();
+  const reviews = reviewResults(run, g);
+  const adjs = adjudicationResults(run, g);
+  const rx = recheckResults(run, g);
+  const p1 = new Map(grp.bundles.map((bid) => [bid, shardVerdicts(run, 1, bid)]));
+  const names = new Map();
+  for (const bid of grp.bundles) for (const a of sourceBundle(run, bid).allowed_refs) if (!names.has(a.key)) names.set(a.key, a.name);
+  const prior = new Map();
+  const now = new Map();
+  for (const r of grp.records) {
+    const orig = ctx.origByKind[r.kind].get(r.link_id);
+    let st;
+    const adj = adjs.get(r.link_id);
+    if (adj && adj.verdict !== 'UNDECIDED') {
+      const rec = adj.verdict === 'RETRACT' ? orig : applyFix(r.kind, orig, adj.verdict === 'NEEDS_FIX' ? adj.proposed : null, { store: ctx.store, names, additions: adj.evidence_additions ?? [] });
+      st = { verdict: adj.verdict, evidence_tier: adj.evidence_tier, record: rec, by: 'adjudication' };
+    } else {
+      st = finalStateOf({ r, orig, p1v: p1.get(r.bundle_id).get(r.link_id), review: reviews.get(r.link_id), store: ctx.store, names, deferRewrite: true });
+    }
+    if (!st) continue;
+    prior.set(r.link_id, st);
+    const it = rx.get(r.link_id);
+    if (!it) { now.set(r.link_id, st); continue; }
+    const rec = it.verdict === 'NEEDS_FIX' || it.verdict === 'CONFIRMED' ? applyFix(r.kind, orig, it.verdict === 'NEEDS_FIX' ? it.proposed : null, { store: ctx.store, names, additions: it.evidence_additions ?? [] }) : orig;
+    now.set(r.link_id, { verdict: it.verdict, evidence_tier: it.evidence_tier, record: rec, by: 'recheck' });
+  }
+  return { grp, ctx, reviews, adjs, rx, p1, names, prior, now };
+};
+
+/** 재검토로 바뀌었나: 판정 갈래(성립·철회·판단 불가)가 다르거나, 둘 다 성립인데 카드에 보이는 칸이 다르다(rationale만 바뀐 것은 감사하지 않는다) */
+const rxChanged = (kind, a, b) => {
+  if (holdsClass(a.verdict) !== holdsClass(b.verdict)) return true;
+  if (holdsClass(a.verdict) !== 'holds') return false;
+  return JSON.stringify(claimOf(kind, a.record)) !== JSON.stringify(claimOf(kind, b.record));
+};
+
+const buildRxAudit = async (run, g) => {
+  const G = gpaths(run);
+  const RX = rxPaths(G, g);
+  const S = rxStates(run, g);
+  const { grp, ctx, rx, prior, now } = S;
+  if (!rx.size) throw new Error(`회차군 ${g}: 끝난 3.4 재검토 결과가 없다`);
+  const key = readJsonIfExists(RX.key) ?? { schema_version: 'pass3-audit-key-0.1.0', layer: 'recheck', run, group: g, entries: [], batches: [] };
+  const done = new Set(key.entries.map((e) => e.link_id));
+  const recById = new Map(grp.records.map((r) => [r.link_id, r]));
+  const changed = [...rx.keys()].filter((id) => prior.has(id) && rxChanged(recById.get(id).kind, prior.get(id), now.get(id)));
+  const chosen = changed.filter((id) => !done.has(id)).sort((a, b) => hashUnit(`pass3-card|${a}`) - hashUnit(`pass3-card|${b}`));
+  const unchanged = rx.size - changed.length;
+  if (!chosen.length) return { key, added: [], changed: changed.length, unchanged };
+
+  const tl = new Map();
+  for (const bid of grp.bundles) for (const [sid, n] of Object.entries(sourceBundle(run, bid).timeline ?? {})) tl.set(sid, n);
+  const whenOf = (rec) => Math.min(...(rec.supporting_evidence ?? []).map((e) => tl.get(e.scene_id) ?? Infinity), Infinity);
+  const prevOf = (rec) => (rec.prev_link_ids ?? []).map((pid) => now.get(pid)?.record ?? ctx.origByKind[recById.get(pid)?.kind ?? 'D'].get(pid)).filter(Boolean);
+  const siblingsOf = (id, rec) => {
+    const pk = recById.get(id).pair_key;
+    const prev = new Set(rec.prev_link_ids ?? []);
+    const t = whenOf(rec);
+    const dist = (x) => { const w = whenOf(x); return Number.isFinite(w) && Number.isFinite(t) ? Math.abs(w - t) : Infinity; };
+    return grp.records
+      .filter((x) => x.link_id !== id && !prev.has(x.link_id) && x.pair_key === pk && now.has(x.link_id) && now.get(x.link_id).verdict !== 'RETRACT')
+      .map((x) => ({ id: x.link_id, rec: now.get(x.link_id).record }))
+      .filter((x) => x.rec.relation_type === rec.relation_type && x.rec.context_scope === rec.context_scope)
+      .sort((x, y) => dist(x.rec) - dist(y.rec) || cmpStr(x.id, y.id))
+      .slice(0, AUDIT_MAX_SIBLINGS)
+      .sort((x, y) => whenOf(x.rec) - whenOf(y.rec) || cmpStr(x.id, y.id))
+      .map((x) => x.rec);
+  };
+  const startN = key.entries.length;
+  const startB = new Set(key.entries.map((e) => e.audit_bundle)).size;
+  const cards = chosen.map((id, i) => {
+    const st = now.get(id);
+    const r = recById.get(id);
+    const audit_id = `AX${g}_${pad(startN + i + 1, 4)}`;
+    return { audit_id, link_id: id, kind: r.kind, st, card: { audit_id, kind: r.kind, claim: claimOf(r.kind, st.record, r.kind === 'D' ? prevOf(st.record) : [], r.kind === 'D' ? siblingsOf(id, st.record) : []) } };
+  });
+  fs.mkdirSync(G.auditBundles, { recursive: true });
+  const newBundles = [];
+  for (let i = 0; i < cards.length; i += AUDIT_MAX_CARDS) {
+    const part = cards.slice(i, i + AUDIT_MAX_CARDS);
+    const bundleId = `P3AX${g}__${pad(startB + newBundles.length + 1)}`;
+    const ranges = [];
+    const allowed = new Map();
+    const timeline = {};
+    for (const c of part) {
+      const cl = c.card.claim;
+      for (const e of [...(cl.cited ?? []), ...(cl.contradicting ?? []), ...(cl.anchor?.evidence ?? []), ...(cl.previous_states ?? []).flatMap((p) => p.cited), ...(cl.same_pair_states ?? []).flatMap((p) => p.cited)]) ranges.push([e.scene_id, e.line_start, e.line_end]);
+      const sb = sourceBundle(run, recById.get(c.link_id).bundle_id);
+      for (const a of sb.allowed_refs) if (!allowed.has(a.key)) allowed.set(a.key, a.name);
+      Object.assign(timeline, sb.timeline);
+    }
+    const bundle = { schema_version: AUDIT_BUNDLE_SCHEMA_VERSION, bundle_id: bundleId, run, group: g, cards: part.map((c) => c.card), allowed_refs: [...allowed].map(([k, name]) => ({ key: k, name })).sort((x, y) => cmpStr(x.key, y.key)), timeline };
+    const excerpt = excerptText(ctx.store, timelineMap(timeline), byScene(ranges, ctx.store), AUDIT_RADIUS, 0);
+    const jsonPath = path.join(G.auditBundles, `${bundleId}.json`);
+    const txtPath = path.join(G.auditBundles, `${bundleId}.excerpts.txt`);
+    fs.writeFileSync(jsonPath, stringifyAuditBundle(bundle));
+    fs.writeFileSync(txtPath, excerpt);
+    newBundles.push({ bundle_id: bundleId, cards: part.length, input: relPath(jsonPath), excerpts: relPath(txtPath), output: relPath(path.join(G.auditShards, `${bundleId}.json`)), input_chars: fs.statSync(jsonPath).size, excerpt_chars: excerpt.length });
+    for (const c of part) key.entries.push({ audit_id: c.audit_id, link_id: c.link_id, kind: c.kind, audit_bundle: bundleId, stratum: 'recheck', expected: { verdict: c.st.verdict, evidence_tier: c.st.evidence_tier, confidence: c.st.record.confidence ?? null, by: 'recheck' } });
+  }
+  key.batches.push({ at: new Date().toISOString(), bundles: newBundles, changed: changed.length, unchanged });
+  await writeJsonAtomic(RX.key, key);
+  return { key, added: newBundles, changed: changed.length, unchanged };
+};
+
+const rxAuditCheck = async (run, g) => {
+  const G = gpaths(run);
+  const RX = rxPaths(G, g);
+  const key = readJsonIfExists(RX.key);
+  if (!key) throw new Error(`회차군 ${g}의 재검토층 감사 입력이 없다(rx-audit-input)`);
+  const bundles = [...new Set(key.entries.map((e) => e.audit_bundle))];
+  const notDone = bundles.filter((b) => !stampValid(G.auditStamps, G.auditBundles, G.auditShards, b));
+  if (notDone.length) return { status: 'incomplete', notDone };
+  const neon = new Map();
+  for (const b of bundles) for (const it of readJson(path.join(G.auditShards, `${b}.json`)).items) neon.set(it.audit_id, it);
+  const S = rxStates(run, g);
+  const recById = new Map(S.grp.records.map((r) => [r.link_id, r]));
+  const p2 = new Map(S.grp.bundles.map((bid) => [bid, shardVerdicts(run, 2, bid)]));
+  const brief = (v) => v && ({ verdict: v.verdict, evidence_tier: v.evidence_tier, issues: (v.issues ?? []).map((is) => `${is.field}:${is.code}`) });
+  const rows = [];
+  const confStats = { same: 0, one: 0, two: 0 };
+  let tierDiff = 0;
+  for (const e of key.entries) {
+    const n = neon.get(e.audit_id);
+    const c = compareAudit(e.expected, n);
+    if (c.conf_gap !== null) confStats[Math.abs(c.conf_gap) === 0 ? 'same' : Math.abs(c.conf_gap) === 1 ? 'one' : 'two'] += 1;
+    if (c.tier_differs) tierDiff += 1;
+    if (!c.disagree) continue;
+    const r = recById.get(e.link_id);
+    const pr = S.prior.get(e.link_id);
+    rows.push({
+      audit_id: e.audit_id,
+      link_id: e.link_id,
+      kind: e.kind,
+      bundle_id: r.bundle_id,
+      stratum: 'recheck',
+      disagreement: c.disagree,
+      expected: e.expected,
+      neon: { verdict: n.verdict, evidence_tier: n.evidence_tier, independent_confidence: n.independent_confidence, issues: n.issues },
+      gpt: [brief(S.p1.get(r.bundle_id).get(e.link_id)), brief(p2.get(r.bundle_id).get(e.link_id))],
+      prior: { verdict: pr.verdict, by: pr.by },
+      recheck: brief(S.rx.get(e.link_id)),
+      carbon: S.reviews.get(e.link_id)?.task === 'rejudge' ? brief(S.reviews.get(e.link_id)) : null,
+      adjudication: brief(S.adjs.get(e.link_id)) ?? null,
+    });
+  }
+  const res = { schema_version: 'pass3-adjudication-0.1.0', layer: 'recheck', run, group: g, generated_at: new Date().toISOString(), audited: key.entries.length, strata: { recheck: { audited: key.entries.length, disagree: rows.length } }, confidence: confStats, evidence_tier_differs: tierDiff, disagreements: rows };
+  await writeJsonAtomic(RX.dis, res);
+  const lines = [`# Pass 3 회차군 ${g} 3.4 재검토층 감사 비교 (${res.generated_at.slice(0, 10)})`, '', `- 감사 카드 ${res.audited}장, 갈림 ${rows.length}건`, `- 확신도: 같음 ${confStats.same}, 한 단계 ${confStats.one}, 두 단계 ${confStats.two} | evidence_tier 다름 ${tierDiff}`, ''];
+  lines.push('| 카드 | 기록 | 갈림 | 재검토 | 재검토 전 | Neon | GPT 1 / 2 |', '|---|---|---|---|---|---|---|');
+  const fmt = (v) => (v ? `${v.verdict}${v.issues?.length ? ` ${v.issues.join(' ')}` : ''}` : '-');
+  for (const r of rows) {
+    const n = r.neon;
+    lines.push(`| ${r.audit_id} | ${r.link_id} | ${r.disagreement} | ${fmt(r.recheck)} | ${r.prior.verdict}(${r.prior.by}) | ${n.verdict}${n.independent_confidence ? `(${n.independent_confidence})` : ''}${n.issues.length ? ` ${n.issues.map((is) => `${is.field}:${is.code}`).join(' ')}` : ''} | ${fmt(r.gpt[0])} / ${fmt(r.gpt[1])} |`);
+  }
+  fs.writeFileSync(RX.review, `${lines.join('\n')}\n`);
+  return { status: 'done', res, out: RX };
+};
+
+/** 재검토층 갈림의 최종 판정 입력. 묶음 P3JX{g}__NN, 형식·검사는 최종 판정(adjudicate)과 같다.
+ *  current = 재검토 뒤 상태. 의견: GPT 1·2, 재검토 전 판정(재판정자 또는 최종 판정, 옛 규칙), 3.4 재검토 판정자, Neon */
+const buildRxAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false } = {}) => {
+  const G = gpaths(run);
+  const RX = rxPaths(G, g);
+  const dis = readJson(RX.dis);
+  const key = readJson(RX.key);
+  const S = rxStates(run, g);
+  const { grp, ctx, reviews, adjs, rx, p1, prior, now } = S;
+  const cards = new Map();
+  const neon = new Map();
+  for (const b of new Set(key.entries.map((e) => e.audit_bundle))) {
+    for (const c of readJson(path.join(G.auditBundles, `${b}.json`)).cards) cards.set(c.audit_id, c);
+    for (const it of readJson(path.join(G.auditShards, `${b}.json`)).items) neon.set(it.audit_id, it);
+  }
+  const src = new Map(grp.bundles.map((bid) => [bid, sourceBundle(run, bid)]));
+  const p2 = new Map(grp.bundles.map((bid) => [bid, shardVerdicts(run, 2, bid)]));
+  const recById = new Map(grp.records.map((r) => [r.link_id, r]));
+  // Neon만 철회(재검토·재검토 전·GPT 1·2 누구도 철회하지 않음)는 빼고 재검토 상태를 둔다(회차군 3부터 쓰는 규칙을 이 층에도)
+  const onlyNeon = (x) => x.disagreement === 'neon_retract' && x.expected?.verdict !== 'RETRACT' && x.prior?.verdict !== 'RETRACT' && !(x.gpt ?? []).some((v) => v?.verdict === 'RETRACT');
+  const skipped = all ? [] : dis.disagreements.filter(onlyNeon).map((x) => x.link_id);
+  const skippedSet = new Set(skipped);
+  const rows = new Map(dis.disagreements.filter((x) => !skippedSet.has(x.link_id)).map((x) => [x.link_id, x]));
+  const units = [];
+  for (const bid of grp.bundles) {
+    const byPair = new Map();
+    for (const r of grp.records.filter((x) => x.bundle_id === bid && rows.has(x.link_id))) {
+      const k = r.pair_key ?? r.link_id;
+      if (!byPair.has(k)) byPair.set(k, []);
+      byPair.get(k).push(r);
+    }
+    for (const [pk, rs] of byPair) units.push({ bid, pk, kind: rs[0].kind, records: rs });
+  }
+  const packs = [];
+  let cur = null;
+  for (const u of units) {
+    const n = cur ? cur.units.reduce((m, x) => m + x.records.length, 0) : 0;
+    if (!cur || cur.kind !== u.kind || (n + u.records.length > maxItems && n)) { cur = { kind: u.kind, units: [] }; packs.push(cur); }
+    cur.units.push(u);
+  }
+  fs.mkdirSync(G.adjBundles, { recursive: true });
+  const oldPlan = new Map((readJsonIfExists(RX.plan)?.bundles ?? []).map((b) => [b.bundle_id, b]));
+  const priorLabel = (st) => (st.by === 'adjudication' ? '앞선 최종 판정(옛 규칙)' : st.by === 'carbon' ? '앞선 재판정자(옛 규칙)' : 'GPT 1·2 합침(옛 규칙)');
+  const planBundles = [];
+  packs.forEach((pk, i) => {
+    const bundleId = `P3JX${g}__${pad(i + 1)}`;
+    const kind = pk.kind;
+    const ids = pk.units.flatMap((u) => u.records.map((r) => r.link_id));
+    const old = oldPlan.get(bundleId);
+    if (old && fs.existsSync(path.join(G.adjShards, `${bundleId}.json`))) {
+      if (JSON.stringify(old.link_ids) !== JSON.stringify(ids)) throw new Error(`${bundleId}: 출력이 있는데 맡은 기록이 바뀌었다`);
+      planBundles.push(old);
+      return;
+    }
+    const items = [];
+    const context = [];
+    const ranges = [];
+    const allowed = new Map();
+    const timeline = {};
+    const retractedOutside = new Set();
+    for (const u of pk.units) {
+      const sb = src.get(u.bid);
+      for (const a of sb.allowed_refs) if (!allowed.has(a.key)) allowed.set(a.key, a.name);
+      Object.assign(timeline, sb.timeline);
+      const inItems = new Set(u.records.map((r) => r.link_id));
+      for (const r of u.records) {
+        const row = rows.get(r.link_id);
+        const view = sb.records.find((x) => x.link_id === r.link_id);
+        const a = p1.get(u.bid).get(r.link_id);
+        const b = p2.get(u.bid).get(r.link_id);
+        const st = now.get(r.link_id);
+        const pr = prior.get(r.link_id);
+        const { rationale, ...stView } = viewRecord(kind, st.record, viewInputs(kind));
+        const { rationale: _r2, ...prView } = viewRecord(kind, pr.record, viewInputs(kind));
+        const entry = key.entries.find((e) => e.link_id === r.link_id);
+        const n = neon.get(entry.audit_id);
+        const it = rx.get(r.link_id);
+        const opinions = [{ by: 'GPT 1', ...stripVerdict(a) }, { by: 'GPT 2', ...stripVerdict(b) }];
+        const prSrc = pr.by === 'adjudication' ? adjs.get(r.link_id) : pr.by === 'carbon' ? reviews.get(r.link_id) : null;
+        opinions.push({ by: priorLabel(pr), verdict: pr.verdict, record_after: prView, ...(prSrc ? { issues: prSrc.issues ?? [], rationale_new: prSrc.rationale_new ?? null } : {}) });
+        opinions.push({ by: '3.4 재검토 판정자', ...stripVerdict(it), rationale_new: it.rationale_new ?? null });
+        opinions.push({ by: 'Neon', saw: cards.get(entry.audit_id).claim, verdict: n.verdict, evidence_tier: n.evidence_tier, independent_confidence: n.independent_confidence, issues: n.issues });
+        items.push({ link_id: r.link_id, task: 'adjudicate', disagreement: row.disagreement, record: view, current: { verdict: st.verdict, decided_by: '3.4 재검토 판정자', record: stView }, opinions });
+        ranges.push(...rangesOfView(view), ...rangesOfView(stView), ...rangesOfView(prView), ...rangesOfVerdict(a), ...rangesOfVerdict(b), ...rangesOfVerdict(it));
+        for (const is of n.issues) for (const e of is.line_refs) ranges.push([e.scene_id, e.line_start, e.line_end]);
+      }
+      for (const x of nearContext({ sb, unit: u, inItems, ctx, kind })) {
+        const pass3 = now.get(x.link_id)?.verdict ?? (recById.get(x.link_id)?.task === 'rejudge' ? 'REJUDGE' : recById.get(x.link_id)?.final_verdict);
+        if (pass3 === 'RETRACT') retractedOutside.add(x.link_id);
+        context.push({ ...x, pass3 });
+        ranges.push(...rangesOfView(x));
+      }
+    }
+    const bundle = { schema_version: 'pass3-adjudicate-bundle-0.1.0', bundle_id: bundleId, run, group: g, kind, items, context_records: context, retracted_outside: [...retractedOutside].sort(), allowed_refs: [...allowed].map(([k2, name]) => ({ key: k2, name })).sort((x, y) => cmpStr(x.key, y.key)), timeline };
+    const excerpt = excerptText(ctx.store, timelineMap(timeline), byScene(ranges, ctx.store), REVIEW_RADIUS, 0);
+    const jsonPath = path.join(G.adjBundles, `${bundleId}.json`);
+    const txtPath = path.join(G.adjBundles, `${bundleId}.excerpts.txt`);
+    fs.writeFileSync(jsonPath, stringifyReviewBundle(bundle));
+    fs.writeFileSync(txtPath, excerpt);
+    planBundles.push({ bundle_id: bundleId, kind, link_ids: items.map((x) => x.link_id), items: items.length, context: context.length, input: relPath(jsonPath), excerpts: relPath(txtPath), output: relPath(path.join(G.adjShards, `${bundleId}.json`)), input_chars: fs.statSync(jsonPath).size, excerpt_chars: excerpt.length });
+  });
+  const plan = { schema_version: 'pass3-adjudicate-plan-0.1.0', layer: 'recheck', run, group: g, generated_at: new Date().toISOString(), skipped_neon_only_retract: skipped.sort(), bundles: planBundles };
+  await writeJsonAtomic(RX.plan, plan);
+  return plan;
+};
+
+// ---------------------------------------------------------------------------
 
 const argValue = (args, name) => {
   const a = args.find((x) => x.startsWith(`--${name}=`));
@@ -1336,9 +1617,11 @@ const statusOf = (run, g, which) => {
     : which === 'recheck' ? (readJsonIfExists(G.recheckPlan(g))?.bundles ?? [])
     : which === 'rewrite' ? (readJsonIfExists(G.rewritePlan(g))?.bundles ?? [])
     : which === 'adjudicate' ? (readJsonIfExists(G.adjPlan(g))?.bundles ?? [])
-    : [...new Set((readJsonIfExists(G.auditKey(g))?.entries ?? []).map((e) => e.audit_bundle))].map((bundle_id) => ({ bundle_id }));
+    : which === 'rx-adjudicate' ? (readJsonIfExists(rxPaths(G, g).plan)?.bundles ?? [])
+    : which === 'rx-audit' ? [...new Set((readJsonIfExists(rxPaths(G, g).key)?.entries ?? []).map((e) => e.audit_bundle))].map((bundle_id) => ({ bundle_id }))
+    : [...new Set([...(readJsonIfExists(G.auditKey(g))?.entries ?? []), ...(readJsonIfExists(rxPaths(G, g).key)?.entries ?? [])].map((e) => e.audit_bundle))].map((bundle_id) => ({ bundle_id }));
   const dirs = which === 'review' || which === 'rewrite' || which === 'recheck' ? [G.reviewStamps, G.reviewBundles, G.reviewShards]
-    : which === 'adjudicate' ? [G.adjStamps, G.adjBundles, G.adjShards]
+    : which === 'adjudicate' || which === 'rx-adjudicate' ? [G.adjStamps, G.adjBundles, G.adjShards]
     : [G.auditStamps, G.auditBundles, G.auditShards];
   return list.map((b) => {
     const has = fs.existsSync(path.join(dirs[2], `${b.bundle_id}.json`));
@@ -1434,6 +1717,37 @@ const main = async () => {
     return;
   }
 
+  if (cmd === 'rx-audit-status' || cmd === 'rx-adjudicate-status') {
+    const rows = statusOf(run, needGroup(), cmd.replace(/-status$/, ''));
+    for (const b of rows) console.log(`[${b.tag}] ${b.bundle_id}`);
+    const n = (t) => rows.filter((b) => b.tag === t).length;
+    console.log(`[${cmd}] 회차군 ${g}: done ${n('done')}, fail ${n('fail')}, new ${n('new')}`);
+    return;
+  }
+
+  if (cmd === 'rx-audit-input') {
+    const r = await buildRxAudit(run, needGroup());
+    for (const b of r.added) console.log(`[rx-audit-input] ${b.bundle_id}: 카드 ${b.cards} | 입력 ${b.input_chars.toLocaleString()}자, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
+    console.log(`[rx-audit-input] 회차군 ${g}: 재검토로 바뀐 기록 ${r.changed}(안 바뀜 ${r.unchanged}), 이번에 ${r.added.reduce((n, b) => n + b.cards, 0)}장 추가, 누계 ${r.key.entries.length}장 → ${relPath(rxPaths(gpaths(run), g).key)}`);
+    return;
+  }
+
+  if (cmd === 'rx-audit-check') {
+    const r = await rxAuditCheck(run, needGroup());
+    if (r.status === 'incomplete') { console.log(`[rx-audit-check] 회차군 ${g}: 감사가 끝나지 않은 묶음 ${r.notDone.join(', ')}`); process.exitCode = 1; return; }
+    const by = {};
+    for (const x of r.res.disagreements) by[x.disagreement] = (by[x.disagreement] ?? 0) + 1;
+    console.log(`[rx-audit-check] 회차군 ${g}: 카드 ${r.res.audited}장, 갈림 ${r.res.disagreements.length}건 ${JSON.stringify(by)} → ${relPath(r.out.dis)}, ${relPath(r.out.review)}`);
+    return;
+  }
+
+  if (cmd === 'rx-adjudicate-input') {
+    const plan = await buildRxAdjudicate(run, needGroup(), { maxItems: Number(argValue(args, 'max-items') ?? ADJ_MAX_ITEMS), all: args.includes('--all') });
+    for (const b of plan.bundles) console.log(`[rx-adjudicate-input] ${b.bundle_id}: 판정 ${b.items}, 같은 쌍 다른 기록 ${b.context} | 입력 ${b.input_chars.toLocaleString()}바이트, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
+    console.log(`[rx-adjudicate-input] 회차군 ${plan.group}: ${plan.bundles.length}묶음, 갈린 기록 ${plan.bundles.reduce((n, b) => n + b.items, 0)}(Neon만 철회 ${plan.skipped_neon_only_retract.length}건은 빼고 재검토 상태 유지) → ${relPath(rxPaths(gpaths(run), plan.group).plan)}`);
+    return;
+  }
+
   if (cmd === 'audit-input') {
     const ef = argValue(args, 'expand-fixes');
     const r = await buildAudit(run, needGroup(), { expandFixes: ef ? ef.split(',').map((x) => x.trim()).filter(Boolean) : args.includes('--expand-fixes') });
@@ -1458,7 +1772,7 @@ const main = async () => {
     return;
   }
 
-  throw new Error('명령: group [--make --limit=40 --tier=1 --bundles=a,b] | review-input --group=N | recheck-candidates --group=N | recheck-input --group=N | recheck-status --group=N | review-validate <id>… | review-status --group=N | rewrite-input --group=N(최종 판정 뒤) | rewrite-validate <id>… | rewrite-status --group=N | audit-input --group=N [--expand-fixes] | audit-validate <id>… | audit-status --group=N | audit-check --group=N | adjudicate-input --group=N [--max-items] [--all] | adjudicate-validate <id>… | adjudicate-status --group=N (모두 --run=main 기본)');
+  throw new Error('명령: group [--make --limit=40 --tier=1 --bundles=a,b] | review-input --group=N | recheck-candidates --group=N | recheck-input --group=N | recheck-status --group=N | review-validate <id>… | review-status --group=N | rewrite-input --group=N(최종 판정 뒤) | rewrite-validate <id>… | rewrite-status --group=N | audit-input --group=N [--expand-fixes] | audit-validate <id>… | audit-status --group=N | audit-check --group=N | adjudicate-input --group=N [--max-items] [--all] | adjudicate-validate <id>… | adjudicate-status --group=N | rx-audit-input·rx-audit-status·rx-audit-check·rx-adjudicate-input·rx-adjudicate-status --group=N(3.4 재검토층) (모두 --run=main 기본)');
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
