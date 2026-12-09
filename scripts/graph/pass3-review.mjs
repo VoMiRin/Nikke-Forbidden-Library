@@ -1184,7 +1184,7 @@ export const SKIP_NEON_ONLY_RETRACT_FROM_GROUP = 3;
 export const neonOnlyRetract = (x) => x.disagreement === 'neon_retract' && x.expected?.verdict !== 'RETRACT'
   && !(x.gpt ?? []).some((v) => v?.verdict === 'RETRACT') && x.carbon?.verdict !== 'RETRACT';
 
-const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false } = {}) => {
+const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false, extra = [] } = {}) => {
   const G = gpaths(run);
   const grp = loadGroup(run, g);
   const dis = readJson(`${G.adjudication(g)}_disagreements.json`);
@@ -1215,6 +1215,14 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false }
   const keptIds = new Set(kept.flatMap((b) => b.link_ids));
   const offset = Math.max(0, ...kept.map((b) => Number(b.bundle_id.split('__')[1])));
   const rows = new Map(dis.disagreements.filter((x) => !skippedSet.has(x.link_id) && !keptIds.has(x.link_id)).map((x) => [x.link_id, x]));
+  // --extra: 감사에서 갈리지 않았지만 재작성자가 기계 수정을 의심(fix_doubtful)하고 Neon도 원래 기록을 지지한 기록을 사용자 결정으로 최종 판정에 더한다(2026-12-09 밤)
+  for (const id of extra) {
+    if (rows.has(id) || keptIds.has(id)) continue;
+    const entry = key.entries.find((e) => e.link_id === id);
+    if (!entry) throw new Error(`--extra ${id}: 회차군 ${g}의 감사 카드에 없다`);
+    const r = recById.get(id);
+    rows.set(id, { audit_id: entry.audit_id, link_id: id, kind: entry.kind, bundle_id: r.bundle_id, stratum: entry.stratum, disagreement: 'rewrite_doubt', expected: entry.expected, neon: neon.get(entry.audit_id) });
+  }
 
   const units = [];
   for (const bid of grp.bundles) {
@@ -1679,7 +1687,7 @@ const main = async () => {
   }
 
   if (cmd === 'adjudicate-input') {
-    const plan = await buildAdjudicate(run, needGroup(), { maxItems: Number(argValue(args, 'max-items') ?? ADJ_MAX_ITEMS), all: args.includes('--all') });
+    const plan = await buildAdjudicate(run, needGroup(), { maxItems: Number(argValue(args, 'max-items') ?? ADJ_MAX_ITEMS), all: args.includes('--all'), extra: (argValue(args, 'extra') ?? '').split(',').filter(Boolean) });
     for (const b of plan.bundles) console.log(`[adjudicate-input] ${b.bundle_id}: 판정 ${b.items}, 같은 쌍 다른 기록 ${b.context} | 입력 ${b.input_chars.toLocaleString()}바이트, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
     console.log(`[adjudicate-input] 회차군 ${plan.group}: ${plan.bundles.length}묶음, 갈린 기록 ${plan.bundles.reduce((n, b) => n + b.items, 0)}${plan.skipped_neon_only_retract ? `(Neon만 철회 ${plan.skipped_neon_only_retract.length}건은 빼고 지금 상태 유지)` : ''} → ${relPath(gpaths(run).adjPlan(plan.group))}`);
     return;
@@ -1768,7 +1776,7 @@ const main = async () => {
     return;
   }
 
-  throw new Error('명령: group [--make --limit=40 --tier=1 --bundles=a,b] | review-input --group=N | recheck-candidates --group=N | recheck-input --group=N | recheck-status --group=N | review-validate <id>… | review-status --group=N | rewrite-input --group=N(최종 판정 뒤) | rewrite-validate <id>… | rewrite-status --group=N | audit-input --group=N [--expand-fixes] | audit-validate <id>… | audit-status --group=N | audit-check --group=N | adjudicate-input --group=N [--max-items] [--all] | adjudicate-validate <id>… | adjudicate-status --group=N | rx-audit-input·rx-audit-status·rx-audit-check·rx-adjudicate-input·rx-adjudicate-status --group=N(3.4 재검토층) (모두 --run=main 기본)');
+  throw new Error('명령: group [--make --limit=40 --tier=1 --bundles=a,b] | review-input --group=N | recheck-candidates --group=N | recheck-input --group=N | recheck-status --group=N | review-validate <id>… | review-status --group=N | rewrite-input --group=N(최종 판정 뒤) | rewrite-validate <id>… | rewrite-status --group=N | audit-input --group=N [--expand-fixes] | audit-validate <id>… | audit-status --group=N | audit-check --group=N | adjudicate-input --group=N [--max-items] [--all] [--extra=id,…] | adjudicate-validate <id>… | adjudicate-status --group=N | rx-audit-input·rx-audit-status·rx-audit-check·rx-adjudicate-input·rx-adjudicate-status --group=N(3.4 재검토층) (모두 --run=main 기본)');
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
