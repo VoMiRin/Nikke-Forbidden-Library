@@ -14,6 +14,7 @@ import { subQuestScripts } from './new_scripts/subQuest';
 import { lostRelicsScripts } from './new_scripts/lostRelics';
 import { outpostStoryScripts } from './new_scripts/outpostStory';
 import { characterEpisodeScripts } from './new_scripts/characterEpisode';
+import { treasureStoryScripts } from './new_scripts/treasureStory';
 import { eventLostRelicsScripts } from './new_scripts/eventLostRelics';
 import { specialStoryScripts } from './new_scripts/specialStory';
 import { blablaScripts } from './new_scripts/blabla';
@@ -29,6 +30,7 @@ export const newScriptsData: ScriptData[] = [
     ...lostRelicsScripts,
     ...outpostStoryScripts,
     ...characterEpisodeScripts,
+    ...treasureStoryScripts,
     ...eventLostRelicsScripts,
     ...specialStoryScripts,
     ...blablaScripts,

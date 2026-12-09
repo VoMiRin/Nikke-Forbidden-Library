@@ -106,6 +106,7 @@ export const CATEGORY_NAMES = {
   sub_quests: '서브 퀘스트',
   outpost_stories: '돌발 스토리',
   character_episodes: '니케 에피소드',
+  treasure_story: '애장품 스토리',
   lost_relics: '유실물',
   event_lost_relics: '이벤트 유실물',
   special_stories: '특별 스토리',

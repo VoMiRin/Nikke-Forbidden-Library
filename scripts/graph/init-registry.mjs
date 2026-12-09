@@ -330,10 +330,10 @@ export const buildInitialRegistry = async (options = {}) => {
       ? options.descriptorReview
       : loadDescriptorReview(options.outDir ?? GRAPH_DATA_DIR);
 
-  // 니케 에피소드 및 블라블라 개인방 타이틀은 고유 캐릭터 이름으로 보장
+  // 니케 에피소드·애장품 스토리 및 블라블라 개인방 타이틀은 고유 캐릭터 이름으로 보장
   const knownNamedSet = new Set([
     ...newScriptsData
-      .filter((s) => s.categoryKey === 'character_episodes')
+      .filter((s) => s.categoryKey === 'character_episodes' || s.categoryKey === 'treasure_story')
       .map((s) => s.title.normalize('NFKC').trim()),
     ...newScriptsData
       .filter((s) => s.categoryKey === 'blabla' && !String(s.mainChapterFile).startsWith('group/'))
