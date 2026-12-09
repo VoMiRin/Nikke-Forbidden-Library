@@ -66,25 +66,47 @@
 - **방향·끝점**: 기록은 `subject`가 `target`에 대해 갖는 관계다. 두 사람이 서로 같은 관계를 확인했으면 `bidirectional: true`, 한쪽만의 감정·평가·선언이면 `false`다.
   - 한쪽 진술에 상대가 "나도"처럼 같은 관계를 확인한 문답은 쌍방 기록 하나로 적어도, 방향마다 `false` 기록 둘로 적어도 맞다. 둘 중 하나를 다른 모양으로 바꾸자고 지적하지 않는다. 같은 상태가 쌍방 기록과 방향 기록에 겹쳐 있을 때만 `SAME_STATE_SPLIT`이다.
   - 한 사람만 "B는 내 친구", "우리는 동료"처럼 말했으면 `false`다. 한 사람의 주장일 수 있기 때문이다. 상대가 원문에서 받아 확인하면 `true`다. Pass 2 D 규칙 3.3의 예시보다 이 문서가 앞선다(2026-12-08).
-  - 당사자가 아닌 제3자(서술자 포함)가 두 사람의 서로 간 관계를 말하면 `true`이고, 그 제3자의 `claimed`다.
+  - 당사자가 아닌 제3자(서술자 포함)가 두 사람의 서로 간 관계를 말하면 `true`이고, 그 제3자의 `claimed`다. 제3자가 "친구로서 ~해라"처럼 두 사람의 관계를 전제로 말해도 `true`다(2026-12-09).
+  - 한 사람만 말한 혈연, 한쪽만 말한 협력 끝남은 `false`다(2026-12-09).
+  - 상대가 확인한 줄이 같은 기록의 근거에 있어 `true`면, 확인한 사람도 `claimants`에 넣는다. 확인이 다른 기록에만 있으면 이 기록은 `false`다. `false`는 한 방향 기록이라는 뜻이고, 관계가 깨졌다는 뜻이 아니다(2026-12-09).
+  - 같은 대상의 별칭 유래(이름 붙이기)는 subject와 target이 같은 자기 고리 `identity_or_naming`으로 적어도 된다. 붙인 쪽이 등록된 다른 대상으로 원문에 나오면 그쪽이 `subject`다. 자기 고리는 `identity_or_naming`만 된다(2026-12-09).
   - `command_or_hierarchy`는 늘 지휘·관리하는 쪽 → 받는 쪽이다.
   - `affiliation`은 구성원 → 집단(스쿼드·조직·세력·종족)이다. 두 개인 사이에 쓰지 않는다.
 - **`relation_type`**: `affiliation`(소속·가입·탈퇴) / `command_or_hierarchy`(지휘·상관·관리) / `status_or_rank`(칭호·등급·직위) / `kinship_or_creation`(혈연·제작자·스승) / `origin_or_transformation`(융합·흡수·계승·변이 전후의 서로 다른 두 개체) / `identity_or_naming`(이름 지어 주기·개명·특별 호칭 합의) / `affinity_or_trust`(우호·신뢰·보호·협력) / `conflict_or_hostility`(적대·교전·불신·배신·처벌) / `lore_or_management`(장소·시설·아이템의 관할·소유·운용)
   - `conflict_or_hostility`는 적대가 원문에 드러날 때만이다. 이탈만으로, 오사·사고로, 자기를 탓하는 비유로, 경기 승패·전적만으로 적대를 만들지 않는다.
   - 도움 거절·협력 종료·거리 두기처럼 우호·협력이 끝나거나 줄어든 상태도 `affinity_or_trust`다(2026-12-08).
+  - 장소 관계(2026-12-09): 출신·고향·거주·체류·"내 집"은 `lore_or_management`다. 원문에 일원이라는 말(가입, "우리 ○○", 소속, 다른 세력과 맞서 편을 가름)이 있을 때만 `affiliation`이다. 업소·회사 같은 장소 대상이라도 상시 직원(고용·근무·인턴·공연자·안전 요원)이면 `affiliation`이다. 일회성 일(출장·납품·대관)·손님·단골, 스쿼드·회사가 업소를 운영하는 관계는 `lore_or_management`다.
+  - 감사 한마디(2026-12-09): 상대가 나에게 해 준 일(도움·응원·보호·희생)에 대해 그 사람을 향한 감사면 `affinity_or_trust`의 `claimed`다. 거래·의례·인사치레·반사적 한마디라 관계 상태가 드러나지 않으면 단발 행동(`NON_RELATION_ONE_OFF_EVENT`)이다. 무엇에 대한 감사인지 원문에 있고 그것이 상대가 해 준 일인지로 가린다.
+  - 종류 경계(2026-12-09):
+    - 두려움, 감시(경찰이 조직을 눈여겨봄)는 `conflict_or_hostility`다.
+    - 애원 속 원망, 우호 없는 거리 두기, "날 귀찮아해"는 `affinity_or_trust`(줄어든 상태)다.
+    - 상대의 방식이 싫다는 말만, 남 대신 속죄하겠다는 다짐, 기억 상실로 추억을 버림은 관계 기록이 아니다.
+    - 고용 관계의 "같이 일함"은 원래 기록 종류대로 둔다.
+    - 한 번의 초대, 결정을 미뤄 달라는 요청과 수락은 관계다.
+    - 개조, 흉내·모방은 `origin_or_transformation`이다. 새 종류를 만들지 않는다.
 - **`epistemic_status`·`claimants`**
   - `established`: 지문·연출·절차·상호 수락·그 자리에서 수행된 용서·허락·일방 결별 행위로 성립이 확인됐다. `claimants`는 빈다. 짧은 수락("그래", "좋아요", 선택지 한 줄)도 수락이다.
   - `claimed`: 대사로 말한 관계(진술·회고·소문·제3자 평가·상대가 받았는지 모르는 일방 선언·다짐)다. 말한 화자를 `claimants`에 적는다.
   - 제3자의 말은 그 제3자의 주장이다.
-- **`context_scope`**: `canon`(정사) / `branch`(선택지 한 갈래·병렬 루트 한쪽에서만 성립) / `roleplay_or_sim`(상황극·연극·시뮬레이션 배역) / `dream_or_hypothetical`(꿈·환상·가정). 겹치면 배역·꿈이 갈래보다 앞선다. 선택지의 모든 갈래가 같은 내용을 말하면 어느 쪽을 골라도 성립하므로 `canon`이다. 인물이 연극이라고 의식하지 않는 외전 평행 설정(학원물 등)은 배역이 아니다.
+  - 지휘관 1인칭 독백 지문은 `established`다. 겉으로 수락하고 속을 숨긴 것은 `claimed`다(2026-12-09).
+  - 제안(`claimed`)과 수락(`established`)을 따로 적은 두 기록은 나눔이 맞다. `SAME_STATE_SPLIT`이 아니다(2026-12-09).
+  - 망상 속 설정(예: 길로틴의 [협회]·[조직])은 `canon` + 그 인물의 `claimed`다. 실제로 하는 상황극 대사만 `roleplay_or_sim`이다. `canon`은 정사 맥락이라는 뜻이고 사실 여부는 `epistemic_status`가 맡는다(2026-12-09).
+- **`context_scope`**: `canon`(정사) / `branch`(선택지 한 갈래·병렬 루트 한쪽에서만 성립) / `roleplay_or_sim`(상황극·연극·시뮬레이션 배역) / `dream_or_hypothetical`(꿈·환상·가정). 겹치면 배역·꿈이 갈래보다 앞선다. 선택지의 모든 갈래가 같은 내용을 말하면 어느 쪽을 골라도 성립하므로 `canon`이다. 인물이 연극이라고 의식하지 않는 외전 평행 설정(학원물 등)은 배역이 아니다. 갈래 안에서 정사 과거를 회상하는 관계는 `canon`이다(2026-12-09).
 - **`temporal_anchor`·`anchor`**: `scene_present`(근거 장면 시점의 상태) / `past_before_scene`(그보다 앞선 과거를 말함). `anchor`는 과거 관계가 실제로 성립한 시점이다. `{kind: "timeline", scene_id}`는 그 일이 원문 장면으로 나올 때, `{kind: "script"}`는 원문이 상대적 시점("처음 부대에 왔을 때")을 직접 말할 때다. 말한 장면이나 통보 장면을 성립 시점으로 쓰지 않는다.
   - 회상을 장면으로 직접 보여 주는 구간(회상 표지 뒤 화면이 과거로 넘어감)의 관계는 `scene_present`이고, 회상 표지 줄을 `{kind: "script"}` anchor로 둔다. 인물이 대사로 들려주는 회고는 `past_before_scene`이다(2026-12-08).
+  - 인물이 이야기를 들려주는 틀이라도 과거가 화면 장면으로 그대로 나오면 보여 주는 회상이다. 회상 표지 줄 없이 장면이 끊겨 과거로 넘어가면 과거가 시작되는 첫 줄을 anchor로 둔다. 화면이 과거로 넘어가지 않는 회고는, 회고하는 사람 말 속 과거 대사가 화자명으로 나오거나 녹음을 재생해 소리만 나와도 `past_before_scene`이다(2026-12-09).
+  - 지금 상태를 과거로 적었으면 `PRESENT_AS_PAST`로 지적한다(2026-12-09).
+  - 장면 제목(예 'To. O : 1')은 근거 줄로 인용하지 않는다. rationale에 "제목으로 보아 ~일 가능성"처럼 추론으로 적는 것만 된다(2026-12-09).
 - **`progression`·`prev_link_ids`·`order_basis`**
   - `initial`(처음 확인, 앞 기록 없음) / `continues`(같은 상태 유지·심화) / `changes_from`(다른 상태로 실제로 바뀜) / `contradicts`(앞 주장·상태와 부딪힘) / `reinterprets`(정체·진상이 드러나 앞 관계가 다시 읽힘) / `standalone`(앞뒤 근거가 없거나 배타 갈래처럼 이어 갈 사슬이 없어 사슬 밖)
   - `order_basis`: `script`(원문 시간 표현, 선형으로 이어지는 같은 이야기 안 장면 진행) / `official_timeline`(연표 번호가 다르고 앞 기록이 앞) / `unknown` / `not_applicable`(앞 기록 없음). `changes_from`은 `script`·`official_timeline`만이다.
+  - 연표 번호가 없는 이야기는 기본 `unknown`이다. 원문만으로 앞뒤가 정해질 때만 `script`다(앞 기록이 원문상 처음 만난 순간·결성·배속·부임 시작 장면이거나, 원문이 앞 상태를 직접 언급해 이을 때)(2026-12-09).
+  - 말로 한 다짐이 실행되면 `changes_from`, 같은 일을 이어 하면 `continues`다. `contradicts`는 주장과 주장이 부딪힐 때만이다(2026-12-09).
+  - 순서를 모르는 여러 이야기의 근거가 한 기록에 묶여 있으면 그대로 둔다. 순서를 모른다는 이유로 근거를 빼지 않는다(2026-12-09).
   - 같은 장면 안에서 말로 주장 → 부정 → 재반박이 오가면, 다투는 내용이 과거 일이라도 부딪히는 것은 그 장면의 말이므로 `contradicts` 사슬은 줄 순서를 근거로 `script`다. 성립 시점(`anchor`)이 없는 과거 상태끼리 `continues`로 이으면 `unknown`이다.
   - 같은 상태의 되풀이를 사슬로 쪼개지 않는다. 사이에 변화가 끼면 한 기록에 묶지 않는다. 배타 갈래끼리, 배역 안과 정사를 잇지 않는다.
   - `continues`는 같은 상태가 더 깊어질 때(대가가 커지거나 범위가 넓어짐)만 따로 기록이다. 사이에 변화가 끼었거나 이유·범위·정도가 새로 나오면 따로 둔다. 같은 말·행동을 다른 장면에서 되풀이하기만 했으면 `SAME_STATE_SPLIT`이다. 순서를 알 수 없는 다른 이야기끼리는 되풀이로 합치지 않는다(2026-12-08). `claimed` 기록은 말한 사람이 같을 때만 되풀이다. 다른 사람이 같은 관계를 말했으면(제3자의 말은 그 제3자의 주장) 따로 둔 것이 맞다.
+  - 같은 쌍이 같은 감정을 다시 말할 때는 새 계기(다른 사건·다른 상황)가 있을 때만 따로 둔다. 같은 사건을 두고 말만 바꿔 다시 말했으면 합치고 새 표현은 근거 줄로 둔다. 예: 플로라→지휘관 D1__128__028·031은 따로(수목원 개방이라는 새 사건), 지휘관→카운터스 DR1__002__034·035도 따로(하극상이라는 새 상황). 경계에 있는 경우는 이미 내린 판정을 존중한다(2026-12-09).
   - `initial`과 `standalone`은 둘 다 앞 기록이 없다. 뒤 기록이 이 기록을 `prev_link_ids`로 가리키는데 `standalone`이면 틀렸다. 가리키는 뒤 기록이 없는 `initial`은 아직 뒤가 없는 사슬의 시작이라 틀리지 않았다. 그 밖에는 둘을 서로 바꾸자고 지적하지 않는다.
 - **확신도**: `유력한 해석`(원문이 직접 말하거나 보여 줌) / `가능성`(여러 장면 결합, 정체 후보 경유, 말투·행동 추론) / `판단 보류`(상충·근거 부족).
 
@@ -94,6 +116,12 @@
   - 같은 낱말·같은 설정·같은 말버릇이 다시 나오기만 하면 잇지 않는다(`CLUE_TO_CLUE_ONLY`). 답을 원문 밖에서 지어내면 안 된다.
   - `roles`: 감춰진 쪽이 `clue`, 밝히는 쪽이 `reveal`이다. 공개 날짜·장면 순서로 정하지 않는다.
   - `유력한 해석`은 공개 원문이 답을 말하고 단서의 소품·사건·이름을 직접 받는다. `가능성`은 답은 있으나 그 답이 이 단서에 대한 것이라는 연결이 간접적이다. `판단 보류`는 답하는지조차 정할 수 없다.
+  - `가능성`이 되는 모양(2026-12-09):
+    - 답이 조직까지만 좁혀짐
+    - 말이 아니라 행동으로만 답함
+    - 공개 장면이 답을 일부만 주고 완전한 답은 다음 장면에 있음. 이때는 연결을 살리고 다음 장면 줄을 근거 보강에 적는다(끝점을 옮기지 않는다).
+    - 공개가 선택 갈래 하나에서만 성립함. 이때는 rationale에 그 갈래를 적는다.
+  - 유물·현상이 다시 나오기만 하면 `CLUE_TO_CLUE_ONLY`다(2026-12-09).
 - **B**: `subject`는 이름 없는 화자 항목(`???`, 묘사형 화자, 작성자), `target`은 정체 후보다.
   - `유력한 해석`은 원문이 대상과 이름의 연결을 거의 직접 보여 준다. `가능성`은 간접 단서(말버릇·소품·호칭·장소·역할)가 여럿 맞는다.
   - 근거마다 붙은 `reveals_identity: true`는 그 인용 자체에 후보 이름이 나오고 그 이름이 판정 대상 화자를 가리키는 줄이다.
@@ -124,7 +152,7 @@
 | 끝점·방향 | `WRONG_SUBJECT` · `WRONG_TARGET` · `DIRECTION_REVERSED` · `BIDIRECTIONAL_WRONG` · `ROLES_REVERSED` |
 | 분류·성격 | `WRONG_RELATION_TYPE` · `NOT_A_REVEAL`(공개 쪽이 질문에 답하지 않음) · `CLUE_TO_CLUE_ONLY` · `FALSE_IDENTITY_REVEAL`(reveals_identity·정체가 원문과 다름) · `NON_RELATION_ONE_OFF_EVENT`(관계가 아닌 단발 행동) |
 | 사실·주장 | `CLAIM_AS_ESTABLISHED`(대사를 성립으로 봄) · `DECLARATION_AS_ESTABLISHED`(수락 없는 일방 선언을 성립으로 봄) · `WRONG_CLAIMANT` |
-| 맥락·시점·사슬 | `WRONG_CONTEXT_SCOPE` · `EXCLUSIVE_BRANCH_MIXED` · `ROLEPLAY_LINKED_TO_CANON` · `PAST_AS_PRESENT` · `ANCHOR_INVALID` · `FALSE_CHANGE`(변화가 없는데 전환으로 이음) · `SAME_STATE_SPLIT` · `ORDER_BASIS_UNSUPPORTED` · `RELEASE_DATE_USED_AS_ORDER` · `TIMELINE_CONFLICT_UNRECORDED` · `PREV_LINK_RETRACTED` |
+| 맥락·시점·사슬 | `WRONG_CONTEXT_SCOPE` · `EXCLUSIVE_BRANCH_MIXED` · `ROLEPLAY_LINKED_TO_CANON` · `PAST_AS_PRESENT` · `PRESENT_AS_PAST`(지금 상태를 과거로 둠) · `ANCHOR_INVALID` · `FALSE_CHANGE`(변화가 없는데 전환으로 이음) · `SAME_STATE_SPLIT` · `ORDER_BASIS_UNSUPPORTED` · `RELEASE_DATE_USED_AS_ORDER` · `TIMELINE_CONFLICT_UNRECORDED` · `PREV_LINK_RETRACTED` |
 | 확신도 | `CONFIDENCE_TOO_HIGH` |
 
 - `issues[].field`는 그 문제가 있는 칸이다. 기록 전체가 성립하지 않으면 `record_whole`이다.
