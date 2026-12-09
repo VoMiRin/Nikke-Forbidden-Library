@@ -1,0 +1,80 @@
+{
+  "schema_version": "pass3-review-shard-0.1.0",
+  "bundle_id": "P3JX2__002",
+  "items": [
+    {
+      "link_id": "D1__135__033",
+      "task": "adjudicate",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "issues": [],
+      "proposed": null,
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": null
+    },
+    {
+      "link_id": "D1__139__016",
+      "task": "adjudicate",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "issues": [
+        {
+          "field": "bidirectional",
+          "code": "BIDIRECTIONAL_WRONG",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {"scene_id": "eunhwa_tactical_04", "line_start": 244, "line_end": 245, "quote": "은화: 그래. 엠마하고 베스티랑 자주 가는 곳이 있는데, 너라면 알려줘도 괜찮겠어.\n은화: 아무한테나 알려주는 곳이 아니니까, 감사하도록 해."}
+          ]
+        },
+        {
+          "field": "subject",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {"scene_id": "eunhwa_tactical_04", "line_start": 244, "line_end": 244, "quote": "은화: 그래. 엠마하고 베스티랑 자주 가는 곳이 있는데, 너라면 알려줘도 괜찮겠어."}
+          ]
+        },
+        {
+          "field": "target",
+          "code": "DIRECTION_REVERSED",
+          "rationale_action": "REWRITE_REQUIRED",
+          "rationale_quote": null,
+          "line_refs": [
+            {"scene_id": "eunhwa_tactical_04", "line_start": 244, "line_end": 244, "quote": "은화: 그래. 엠마하고 베스티랑 자주 가는 곳이 있는데, 너라면 알려줘도 괜찮겠어."}
+          ]
+        }
+      ],
+      "proposed": {
+        "subject_ref": "entity:char_은화",
+        "target_ref": "entity:char_엠마",
+        "bidirectional": false,
+        "roles": null,
+        "relation_type": null,
+        "epistemic_status": null,
+        "claimants_refs": null,
+        "context_scope": null,
+        "temporal_anchor": null,
+        "clear_anchor": false,
+        "anchor": null,
+        "progression": null,
+        "prev_link_ids": null,
+        "order_basis": null,
+        "confidence": null,
+        "link_verdict": null,
+        "drop_supporting_indices": null,
+        "add_supporting_evidence": null,
+        "drop_reveal_indices": null
+      },
+      "evidence_additions": [],
+      "added_contradicting_evidence": [],
+      "alternative_candidates": [],
+      "upgrade_flags": [],
+      "rationale_new": "상태: 은화가 엠마·베스티와 자주 가는 곳이 있고 그곳은 아무에게나 알려주지 않는 곳이라고 말해, 엠마와 함께 어울려 다니는 사이임을 은화 쪽에서 드러낸다(은화의 말이고 엠마가 받아 확인한 줄은 없다) / 선후·근거: eunhwa_tactical_04 L244-L245. 처음 만나 같은 스쿼드가 된 앞 기록 D1__139__001 뒤의 관계로 잇는다"
+    }
+  ]
+}

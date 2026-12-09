@@ -1,0 +1,204 @@
+{
+ "schema_version": "pass3-review-shard-0.1.0",
+ "bundle_id": "P3JX3__001",
+ "items": [
+  {
+   "link_id": "D1__141__072",
+   "task": "adjudicate",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "blank_ticket_04",
+     "line_start": 26,
+     "line_end": 26,
+     "quote": "브리드: 열차를 잘 부탁드립니다."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [
+    {
+     "code": "ESTABLISHED_DOWNGRADED",
+     "line_refs": [
+      {
+       "scene_id": "blank_ticket_04",
+       "line_start": 7,
+       "line_end": 9,
+       "quote": "솔린: 디젤은 리더고.\n솔린: 브리드는 기관사잖아.\n솔린: 내가 남는 게 맞아."
+      },
+      {
+       "scene_id": "blank_ticket_04",
+       "line_start": 24,
+       "line_end": 26,
+       "quote": "솔린: 조심히 다녀와!\n디젤: 네, 다녀올게요~\n브리드: 열차를 잘 부탁드립니다."
+      }
+     ]
+    }
+   ],
+   "rationale_new": null
+  },
+  {
+   "link_id": "D1__147__031",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "claimants",
+     "code": "WRONG_CLAIMANT",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "good_world_06",
+       "line_start": 28,
+       "line_end": 28,
+       "quote": "백학: 제 계약자님이 운영하시는 [재단]과 계약하신 분이죠."
+      },
+      {
+       "scene_id": "good_world_06",
+       "line_start": 33,
+       "line_end": 33,
+       "quote": "사라: 네. 선생님이 말씀하신 대로···."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": [
+     "entity:char_사라",
+     "entity:char_백학"
+    ],
+    "context_scope": null,
+    "bidirectional": null,
+    "temporal_anchor": null,
+    "anchor": null,
+    "clear_anchor": false,
+    "order_basis": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": null,
+    "target_ref": null,
+    "relation_type": null,
+    "roles": null,
+    "progression": null,
+    "prev_link_ids": null
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "good_world_06",
+     "line_start": 28,
+     "line_end": 28,
+     "quote": "백학: 제 계약자님이 운영하시는 [재단]과 계약하신 분이죠."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 백학이 사라를 재단과 계약한 사람이라고 소개하고(good_world_06 L28), 사라가 그 말대로 방주 이주 당시 부모 없이 혼자 방주에 들어온 어린아이였던 자신이 재단의 이름으로 성인이 될 때까지 후원을 받는 대신, 재단을 관리하는 백학에게 매년 방주의 변화를 기록해 편지를 보내는 계약을 맺고 있었다고 밝힌다(good_world_06 L33-L37) / 선후·근거: 백학과 사라가 함께 말하는 과거 계약이며, 성립 시점은 사라가 직접 말한 방주 이주 당시(good_world_06 L34)다. 이 쌍의 첫 기록이고, 계약 종료는 뒤 기록 D1__147__032가 잇는다"
+  },
+  {
+   "link_id": "D1__049__001",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_27_06",
+       "line_start": 12,
+       "line_end": 12,
+       "quote": "해머링: 아, 제 동료인 드릴리는 지금 장기 아르바이트 중임다."
+      }
+     ]
+    },
+    {
+     "field": "subject",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_27_06",
+       "line_start": 12,
+       "line_end": 12,
+       "quote": "해머링: 아, 제 동료인 드릴리는 지금 장기 아르바이트 중임다."
+      }
+     ]
+    },
+    {
+     "field": "target",
+     "code": "DIRECTION_REVERSED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_27_06",
+       "line_start": 12,
+       "line_end": 12,
+       "quote": "해머링: 아, 제 동료인 드릴리는 지금 장기 아르바이트 중임다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "bidirectional": false,
+    "temporal_anchor": null,
+    "anchor": null,
+    "clear_anchor": false,
+    "order_basis": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": "entity:char_해머링",
+    "target_ref": "entity:char_드릴리",
+    "relation_type": null,
+    "roles": null,
+    "progression": null,
+    "prev_link_ids": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 해머링이 드릴리를 자신의 동료라고 소개한다(main_27_06 L12). 같은 자리에서 드릴리가 받아 확인하지 않은 해머링 혼자의 진술이라 해머링→드릴리 한 방향 claimed로 둔다 / 선후·근거: main_27_06 L12에서 처음 확인되는 동료 관계 진술이며, 같은 쌍의 뒤 기록 D1__049__002가 이 기록을 앞 기록으로 잇는다"
+  },
+  {
+   "link_id": "D1__064__019",
+   "task": "adjudicate",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [
+    {
+     "scene_id": "gingerbreadhouse_05",
+     "line_start": 25,
+     "line_end": 27,
+     "quote": "신데렐라: 헨젤과 그레텔에게 들었다고?\n베르누이아: 그래.\n베르누이아: 망아지들이 그러더구나."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  }
+ ]
+}
