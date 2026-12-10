@@ -220,18 +220,20 @@ export const collectRound1 = ({ res, manual }) => {
 };
 
 /**
- * P3F 2회차 대상(설계 4절 ⑧): 기계 정리 2회차 대기열(나눈 새 기록 포함) + 손 과제(사용자 결정·1회차 안건의 2회차 후보)
- * + 결정 훑기 중 1회차에 보내지 않은 기록에 새로 걸린 것. base_sha = p3f2_sha
+ * P3F n회차(n ≥ 2) 대상(설계 4절 ⑧·⑪): 앞 기계 정리의 새 대기열(나눈 새 기록 포함) + 손 과제(followups_manual_r<n>.json)
+ * + 결정 훑기 중 앞 회차에 보내지 않은 기록에 새로 걸린 것. base_sha = p3f<n>_sha
  */
-export const collectRound2 = ({ res, manual, round1 }) => {
-  const { states, origOf, overrides, queue2, ctx } = res;
-  const sentBefore = new Set((round1?.tasks ?? []).flatMap((t) => t.link_ids));
+export const collectRoundN = ({ res, round, manual, sent }) => {
+  const { states, origOf, overrides, ctx } = res;
+  const queue = res[`queue${round}`] ?? [];
+  const shaKey = `p3f${round}_sha`;
+  const sentBefore = new Set(sent.flatMap((f) => (f?.tasks ?? []).flatMap((t) => t.link_ids)));
   const items = [];
   let qn = 0;
-  for (const q of queue2 ?? []) items.push({ id: `Q${String(++qn).padStart(3, '0')}`, kind: `queue_${q.kind}`, link_ids: q.link_ids, note: q.note, source: '기계 정리 2회차 대기열' });
+  for (const q of queue) items.push({ id: `Q${String(++qn).padStart(3, '0')}`, kind: `queue_${q.kind}`, link_ids: q.link_ids, note: q.note, source: `기계 정리 ${round}회차 대기열` });
   for (const m of manual?.items ?? []) {
     const missing = m.link_ids.filter((id) => !states.has(id));
-    if (missing.length) throw new Error(`2회차 손 과제 ${m.id}: 없는 기록 ${missing.join(', ')}`);
+    if (missing.length) throw new Error(`${round}회차 손 과제 ${m.id}: 없는 기록 ${missing.join(', ')}`);
     items.push({ id: m.id, kind: `note_${m.kind}`, link_ids: m.link_ids, note: m.note, source: m.source });
   }
   const exclude = new Set([...overrides.map((e) => e.link_id), ...sentBefore]);
@@ -242,6 +244,6 @@ export const collectRound2 = ({ res, manual, round1 }) => {
   const withIds = items.filter((x) => x.link_ids.length);
   const lineOnly = items.filter((x) => !x.link_ids.length);
   const tasks = mergeTasks(withIds);
-  for (const t of tasks) t.base_sha = Object.fromEntries(t.link_ids.map((id) => [id, states.get(id).p3f2_sha]));
+  for (const t of tasks) t.base_sha = Object.fromEntries(t.link_ids.map((id) => [id, states.get(id)[shaKey]]));
   return { items, tasks, line_only: lineOnly };
 };

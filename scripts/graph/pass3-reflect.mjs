@@ -38,6 +38,8 @@ export const rpaths = (run) => {
     followups: path.join(root, 'followups.json'),
     manual2: path.join(root, 'followups_manual_r2.json'),
     followups2: path.join(root, 'followups_r2.json'),
+    manual3: path.join(root, 'followups_manual_r3.json'),
+    followups3: path.join(root, 'followups_r3.json'),
   };
 };
 
@@ -810,6 +812,23 @@ export const pipeline = (run, { until = null } = {}) => {
   for (const st of states.values()) if (st.status === 'split_pending' && !st.semantic_validated) result.queue3.push({ kind: 'split_pending', link_ids: [st.link_id], note: '나눈 새 기록이 아직 1:1 판정을 받지 않음' });
   result.mech.round3 = round3.mech;
   result.warnings.push(...round3.warnings);
+  for (const st of states.values()) st.p3f3_sha = stateSha(st);
+  if (until === 'p3f3') return result;
+  // ⑪ P3F 3회차(2회차 안건 결정·대기열 3 손질, 12-10 사용자) 입히기 → 기계 정리 4회차(고정점 확인)
+  const f3 = applyFollowups(states, followupResults(R.root, 3), 3, p3fArgs);
+  if (f3.errors.length) throw new Error(`P3F 3회차 입히기 오류 ${f3.errors.length}건:\n${f3.errors.join('\n')}`);
+  for (const st of states.values()) if (st.status === 'split_pending' && st.followups?.some((x) => x.round === 3)) { st.semantic_validated = true; st.status = 'followup'; }
+  stages.p3f3 = { applied: f3.applied, split: f3.added.length };
+  // 덮어쓰기 3단계(판정 출력 칸으로 못 하는 손질, 예: 반대 근거 빼기). P3F 3회차보다 뒤
+  stages.override3 = applyOverrides(states, overrides, 3, { store: ctx.store, origOf, merges, p3fFields: f3.fields });
+  if (stages.override3.errors.length) throw new Error(`덮어쓰기 3단계 오류 ${stages.override3.errors.length}건:\n${stages.override3.errors.join('\n')}`);
+  result.warnings.push(...stages.override3.warnings);
+  const round4 = mechanicalRound(states, ctx, origOf, merges, { final: true });
+  const sent3 = new Set([...queue1, ...result.queue2, ...result.queue3].map(queueKey));
+  result.queue4 = round4.queue.filter((q) => !sent3.has(queueKey(q)));
+  for (const st of states.values()) if (st.status === 'split_pending' && !st.semantic_validated) result.queue4.push({ kind: 'split_pending', link_ids: [st.link_id], note: '나눈 새 기록이 아직 1:1 판정을 받지 않음' });
+  result.mech.round4 = round4.mech;
+  result.warnings.push(...round4.warnings);
   for (const st of states.values()) st.state_sha = stateSha(st);
   return result;
 };
@@ -817,8 +836,8 @@ export const pipeline = (run, { until = null } = {}) => {
 export const build = async (run) => {
   const R = rpaths(run);
   const res = pipeline(run);
-  const { states, stages, mech, queue1, queue2, queue3 } = res;
-  const queue = [...queue1, ...queue2.map((q) => ({ ...q, round: 2 })), ...queue3.map((q) => ({ ...q, round: 3 }))];
+  const { states, stages, mech, queue1, queue2, queue3, queue4 } = res;
+  const queue = [...queue1, ...queue2.map((q) => ({ ...q, round: 2 })), ...queue3.map((q) => ({ ...q, round: 3 })), ...queue4.map((q) => ({ ...q, round: 4 }))];
   const wseen = new Set();
   const warnings = res.warnings.filter((w) => { const k = JSON.stringify(w); return wseen.has(k) ? false : wseen.add(k); });
   // 집계
@@ -830,9 +849,9 @@ export const build = async (run) => {
     layer: count((s) => s.layer),
     status: count((s) => (s.verdict === 'RETRACT' ? 'retracted' : s.verdict === 'UNDECIDED' ? 'undecided' : s.status)),
     revived: [...states.values()].filter((s) => s.revived).length,
-    overrides: { stage1: stages.override1.applied, stage2: stages.override2.applied, conflicts: stages.override2.conflicts.length },
-    p3f: { round1: stages.p3f1.applied, split1: stages.p3f1.split, round2: stages.p3f2.applied, split2: stages.p3f2.split },
-    fixed_point: queue3.length === 0,
+    overrides: { stage1: stages.override1.applied, stage2: stages.override2.applied, stage3: stages.override3.applied, conflicts: stages.override2.conflicts.length + stages.override3.conflicts.length },
+    p3f: { round1: stages.p3f1.applied, split1: stages.p3f1.split, round2: stages.p3f2.applied, split2: stages.p3f2.split, round3: stages.p3f3.applied, split3: stages.p3f3.split },
+    fixed_point: queue4.length === 0,
     mechanical: mech,
     queue: queue.reduce((m, q) => ((m[q.kind] = (m[q.kind] ?? 0) + 1), m), {}),
     warnings: warnings.reduce((m, w) => ((m[w.code] = (m[w.code] ?? 0) + 1), m), {}),
@@ -840,7 +859,7 @@ export const build = async (run) => {
   const generated_at = new Date().toISOString();
   const strip = ({ candidates, ...rest }) => rest;
   await writeJsonAtomic(R.state, { schema_version: REFLECT_STATE_SCHEMA_VERSION, run, generated_at, summary, records: [...states.values()].map(strip) });
-  await writeJsonAtomic(R.queue, { schema_version: REFLECT_STATE_SCHEMA_VERSION, run, generated_at, queue, warnings, conflicts: stages.override2.conflicts });
+  await writeJsonAtomic(R.queue, { schema_version: REFLECT_STATE_SCHEMA_VERSION, run, generated_at, queue, warnings, conflicts: [...stages.override2.conflicts, ...stages.override3.conflicts] });
   fs.writeFileSync(R.report, reportMarkdown(summary, queue, warnings, generated_at));
   return { summary, queue, warnings };
 };
@@ -858,7 +877,7 @@ const reportMarkdown = (s, queue, warnings, at) => {
   const lines = [
     `# Pass 3 반영 보고서 (build, ${at})`,
     '',
-    `층 우선순위 → 덮어쓰기 1단계 ${s.overrides.stage1} → 기계 정리 1회차 → P3F 1회차 ${s.p3f.round1}(나눔 ${s.p3f.split1}) → 덮어쓰기 2단계 ${s.overrides.stage2}(P3F와 충돌 ${s.overrides.conflicts}) → 기계 정리 2회차 → P3F 2회차 ${s.p3f.round2}(나눔 ${s.p3f.split2}) → 기계 정리 3회차(고정점 ${s.fixed_point ? '도달' : '아님: 3회차 대기열 남음'})`,
+    `층 우선순위 → 덮어쓰기 1단계 ${s.overrides.stage1} → 기계 정리 1회차 → P3F 1회차 ${s.p3f.round1}(나눔 ${s.p3f.split1}) → 덮어쓰기 2단계 ${s.overrides.stage2}(P3F와 충돌 ${s.overrides.conflicts}) → 기계 정리 2회차 → P3F 2회차 ${s.p3f.round2}(나눔 ${s.p3f.split2}) → 기계 정리 3회차 → P3F 3회차 ${s.p3f.round3}(나눔 ${s.p3f.split3}) → 덮어쓰기 3단계 ${s.overrides.stage3} → 기계 정리 4회차(고정점 ${s.fixed_point ? '도달' : '아님: 4회차 대기열 남음'})`,
     '',
     `기록 ${s.records} (${Object.entries(s.by_kind).map(([k, v]) => `${k} ${v}`).join(' · ')}), 되살린 기록 ${s.revived}`,
     '',
@@ -873,6 +892,8 @@ const reportMarkdown = (s, queue, warnings, at) => {
     ...mechLines(s.mechanical.round2).map((x) => `  ${x}`),
     '- 3회차',
     ...mechLines(s.mechanical.round3).map((x) => `  ${x}`),
+    '- 4회차',
+    ...mechLines(s.mechanical.round4).map((x) => `  ${x}`),
     '',
     '## 뒤처리 대기열', '', '| 종류 | 수 |', '|---|---|', tbl(s.queue), '',
     '## 경고', '', '| 코드 | 수 |', '|---|---|', tbl(s.warnings), '',
@@ -903,20 +924,24 @@ const main = async () => {
     console.log(`[build] → ${relPath(R.state)}, ${relPath(R.queue)}, ${relPath(R.report)} (${((Date.now() - t0) / 1000).toFixed(1)}초)`);
     return;
   }
-  if (cmd === 'followups' && Number(argValue(args, 'round') ?? 1) === 2) {
-    const { collectRound2 } = await import('./pass3-reflect-followups.mjs');
+  if (cmd === 'followups' && Number(argValue(args, 'round') ?? 1) >= 2) {
+    const { collectRoundN } = await import('./pass3-reflect-followups.mjs');
     const R = rpaths(run);
-    const res = pipeline(run, { until: 'p3f2' });
-    const out = collectRound2({ res, manual: readJsonIfExists(R.manual2), round1: readJsonIfExists(R.followups) });
+    const round = Number(argValue(args, 'round'));
+    if (round !== 2 && round !== 3) throw new Error(`${round}회차는 없다`);
+    const res = pipeline(run, { until: `p3f${round}` });
+    const sentFiles = round === 2 ? [R.followups] : [R.followups, R.followups2];
+    const out = collectRoundN({ res, round, manual: readJsonIfExists(round === 2 ? R.manual2 : R.manual3), sent: sentFiles.map(readJsonIfExists) });
+    const outPath = round === 2 ? R.followups2 : R.followups3;
     const byKind = out.items.reduce((m, x) => ((m[x.kind] = (m[x.kind] ?? 0) + 1), m), {});
-    await writeJsonAtomic(R.followups2, {
-      schema_version: 'pass3-reflect-followups-0.1.0', run, round: 2, generated_at: new Date().toISOString(),
-      note: 'P3F 1회차 입힘·덮어쓰기 2단계·기계 정리 2회차 뒤(⑦) 상태 기준. base_sha는 그 상태(p3f2_sha). 같은 기록을 건드리는 항목은 한 과제로 묶음',
+    await writeJsonAtomic(outPath, {
+      schema_version: 'pass3-reflect-followups-0.1.0', run, round, generated_at: new Date().toISOString(),
+      note: round === 2 ? 'P3F 1회차 입힘·덮어쓰기 2단계·기계 정리 2회차 뒤(⑦) 상태 기준. base_sha는 그 상태(p3f2_sha). 같은 기록을 건드리는 항목은 한 과제로 묶음' : 'P3F 2회차 입힘·기계 정리 3회차 뒤 상태 기준. base_sha는 그 상태(p3f3_sha). 같은 기록을 건드리는 항목은 한 과제로 묶음',
       counts: { items: out.items.length, tasks: out.tasks.length, records: new Set(out.tasks.flatMap((t) => t.link_ids)).size, by_kind: byKind },
       tasks: out.tasks, line_only: out.line_only,
     });
-    console.log(`[followups] 2회차 항목 ${out.items.length}, 과제 ${out.tasks.length}, 기록 ${new Set(out.tasks.flatMap((t) => t.link_ids)).size} ${JSON.stringify(byKind)}`);
-    console.log(`[followups] → ${relPath(R.followups2)}`);
+    console.log(`[followups] ${round}회차 항목 ${out.items.length}, 과제 ${out.tasks.length}, 기록 ${new Set(out.tasks.flatMap((t) => t.link_ids)).size} ${JSON.stringify(byKind)}`);
+    console.log(`[followups] → ${relPath(outPath)}`);
     return;
   }
   if (cmd === 'followups') {
@@ -938,12 +963,13 @@ const main = async () => {
   }
   if (cmd === 'followup-input') {
     const round = Number(argValue(args, 'round') ?? 1);
-    if (round !== 1 && round !== 2) throw new Error(`${round}회차는 없다`);
+    if (![1, 2, 3].includes(round)) throw new Error(`${round}회차는 없다`);
     const { buildFollowupInput } = await import('./pass3-reflect-p3f.mjs');
     const R = rpaths(run);
-    const fu = readJsonIfExists(round === 1 ? R.followups : R.followups2);
-    if (!fu) throw new Error(`${round === 1 ? 'followups.json' : 'followups_r2.json'}이 없다(followups --round=${round} 먼저)`);
-    const res = pipeline(run, { until: round === 1 ? 'p3f1' : 'p3f2' });
+    const fuPath = [R.followups, R.followups2, R.followups3][round - 1];
+    const fu = readJsonIfExists(fuPath);
+    if (!fu) throw new Error(`${path.basename(fuPath)}이 없다(followups --round=${round} 먼저)`);
+    const res = pipeline(run, { until: `p3f${round}` });
     const plan = await buildFollowupInput({ root: R.root, run, round, res, tasks: fu.tasks, names: namesOf(run) });
     const n = plan.bundles.reduce((m, b) => m + b.items, 0);
     const big = Math.max(...plan.bundles.map((b) => b.input_chars + b.excerpt_chars));
