@@ -357,6 +357,13 @@ test('P3F 입히기: base_sha 검사, 되살림·고침·나눈 새 기록, 바�
   assert.equal(s.record.pair_key, 'entity:char_a || entity:char_c');
   assert.deepEqual(s.record.supporting_evidence.map((e) => [e.scene_id, e.line_start, e.line_end]), [['s2', 3, 4]]);
   assert.equal(s.record.rationale, null);
+  assert.equal(s.semantic_validated, false);
+  // 다음 회차에 1:1 판정을 받으면 칸이 바뀌어도(status → followup) 검증 표시가 켜진다
+  s.p3f2_sha = 's';
+  const rs = applyFollowups(states, new Map([[s.link_id, { bundle_id: 'P3F2__001', base_sha: 's', item: fuItem(s.link_id, { rationale_new: '상태: c와의 관계 / 선후·근거: s2 L3-4' }) }]]), 2, args);
+  assert.deepEqual(rs.errors, []);
+  assert.equal(s.status, 'followup');
+  assert.equal(s.semantic_validated, true);
   // 주변 기록 근거 보강: 겹치지 않는 줄만 더하고 바뀐 칸으로 적는다
   const c = st(D('D1__001__003', { supporting_evidence: [ev('s3', 1, 3)] }), { p3f1_sha: 'c' });
   states.set(c.link_id, c);
@@ -377,4 +384,72 @@ test('P3F 묶음: 과제는 나누지 않고 같은 종류끼리 12건 안팎으
   const t = (id, n, kind) => ({ task_id: id, link_ids: Array.from({ length: n }, (_, i) => `${id}_${i}`), items: [{ kind }] });
   const packs = packTasks([t('T1', 5, 'b'), t('T2', 8, 'a'), t('T3', 4, 'a'), t('T4', 3, 'b')], 12);
   assert.deepEqual(packs.map((p) => p.map((x) => x.task_id)), [['T2', 'T3'], ['T1', 'T4']]);
+});
+
+test('확정본: Pass 2 순서, 나눈 기록은 원 기록 뒤, 철회는 따로, Pass 3 밖은 unvalidated, 입력이 바뀐 기록만 파생 칸 다시 계산', async () => {
+  const { buildMerged, makeDerivers, verifyDerivers } = await import('./graph/pass3-reflect-write.mjs');
+  const o1 = { ...D('D1__001__001'), memo_ids: ['s1__rln_001'], evidence_scenes: ['s1'], timeline_info: [], release_dates: {} };
+  const o2 = { ...D('D1__001__002'), memo_ids: ['s1__rln_002'], evidence_scenes: ['s1'], timeline_info: [], release_dates: {} };
+  const c1 = { link_id: 'C1__001__001', verdict: '다른 대상' };
+  const a = st(o1, { status: 'confirmed', source: 'P3_D__001', evidence_tier: 'EXTRACTED' });
+  const b = st({ ...o2, supporting_evidence: [ev('s2', 3)] }, { status: 'fixed', source: 'P3R1__001', evidence_tier: 'INFERRED', upgrade_flags: [{ code: 'X', by: 'P3_D__001' }] });
+  const bs = st({ ...o2, link_id: 'D1__001__002__s1', supporting_evidence: [ev('s3', 4)] }, { status: 'followup', source: 'P3F2__001', split_from: 'D1__001__002', semantic_validated: true });
+  const r = st(D('D1__001__003'), { verdict: 'RETRACT', layer: 'GPT', issues: [{ code: 'NO_SUPPORT' }, { code: 'NO_SUPPORT' }] });
+  const states = new Map([a, b, bs, r].map((x) => [x.link_id, x]));
+  const o3 = { ...D('D1__001__003'), memo_ids: [], evidence_scenes: [], timeline_info: [], release_dates: {} };
+  const store = { meta: (sid) => ({ title_id: `t_${sid}` }) };
+  const timeline = new Map([['s1', { history_order: 5 }]]);
+  const derive = makeDerivers({ store, timeline, releaseDates: new Map([['t_s1', { release_date: '2024-01-01' }]]), bundleOf: () => { throw new Error('B 없음'); } });
+  const pass2 = { D: [o1, o2, o3], C: [c1], B: [] };
+  // 원 기록에서 다시 계산하면 원 값이 나와야 한다(여기선 원 값을 계산값으로 맞춰 둔다)
+  for (const o of [o1, o2, o3]) Object.assign(o, derive.D(o));
+  assert.deepEqual(verifyDerivers({ D: [o1, o2, o3], C: [], B: [] }, derive), []);
+  assert.deepEqual(o1.timeline_info, [{ scene_id: 's1', history_order: 5 }]);
+  assert.deepEqual(o1.release_dates, { t_s1: '2024-01-01' });
+  a.record = structuredClone(o1);
+  b.record = { ...structuredClone(o2), supporting_evidence: [ev('s2', 3)] };
+  bs.record = { ...structuredClone(o2), link_id: 'D1__001__002__s1', supporting_evidence: [ev('s3', 4)] };
+  const m = buildMerged({ states, pass2, derive });
+  assert.deepEqual(m.out.D.map((x) => x.link_id), ['D1__001__001', 'D1__001__002', 'D1__001__002__s1']);
+  assert.deepEqual(m.out.D.map((x) => x.pass3_status), ['confirmed', 'fixed', 'followup']);
+  assert.deepEqual(m.out.D[1].evidence_scenes, ['s1', 's2']);
+  assert.deepEqual(m.out.D[2].evidence_scenes, ['s1', 's3']);
+  assert.equal(m.out.D[2].pass3_split_from, 'D1__001__002');
+  assert.equal(m.out.D[2].semantic_validated, true);
+  assert.equal(m.rederived, 2);
+  assert.deepEqual(m.retracted.map((x) => [x.link_id, x.codes]), [['D1__001__003', ['NO_SUPPORT']]]);
+  assert.deepEqual(m.out.C, [{ ...c1, pass3_status: 'unvalidated', pass3_source: 'U1', evidence_tier: null, semantic_validated: false }]);
+  assert.deepEqual(m.upgrades.map((x) => x.link_id), ['D1__001__002']);
+  // 반영 상태에 없는데 Pass 3 밖도 아니면 멈춘다
+  assert.throws(() => buildMerged({ states, pass2: { ...pass2, C: [{ link_id: 'C1__001__002', verdict: '같은 대상' }] }, derive }), /Pass 3 밖/);
+  // 판단 불가가 남으면 멈춘다
+  r.verdict = 'UNDECIDED';
+  assert.throws(() => buildMerged({ states, pass2, derive }), /판단 불가/);
+});
+
+test('확정본: 되살림 감사 관문과 폴더 통째로 바꿔 끼우기', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const { reviveAuditGate, writeMergedDir } = await import('./graph/pass3-reflect-write.mjs');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'p3w-'));
+  try {
+    assert.equal(reviveAuditGate({ run: 'x', reflectRoot: root, reviveAuditCheck: () => assert.fail() }).ok, false);
+    fs.writeFileSync(path.join(root, 'audit_key_revive.json'), '{}');
+    assert.match(reviveAuditGate({ run: 'x', reflectRoot: root, reviveAuditCheck: () => ({ status: 'incomplete', notDone: ['P3AF__001'] }) }).msg, /끝나지 않았다/);
+    const dis = { status: 'done', audited: 3, disagreements: [{ link_id: 'D1' }, { link_id: 'D2' }] };
+    const g1 = reviveAuditGate({ run: 'x', reflectRoot: root, reviveAuditCheck: () => dis });
+    assert.equal(g1.ok, false);
+    assert.match(g1.msg, /D1, D2/);
+    fs.writeFileSync(path.join(root, 'audit_revive_resolved.json'), JSON.stringify({ resolved: [{ link_id: 'D1' }, { link_id: 'D2' }] }));
+    assert.equal(reviveAuditGate({ run: 'x', reflectRoot: root, reviveAuditCheck: () => dis }).ok, true);
+    const dir = path.join(root, 'merged');
+    writeMergedDir({ dir, files: { 'a.json': '1\n', 'b.json': '2\n' } });
+    writeMergedDir({ dir, files: { 'a.json': '3\n' } });
+    assert.deepEqual(fs.readdirSync(dir), ['a.json']);
+    assert.equal(fs.readFileSync(path.join(dir, 'a.json'), 'utf8'), '3\n');
+    assert.deepEqual(fs.readdirSync(root).sort(), ['audit_key_revive.json', 'audit_revive_resolved.json', 'merged']);
+  } finally {
+    fs.rmSync(root, { recursive: true });
+  }
 });

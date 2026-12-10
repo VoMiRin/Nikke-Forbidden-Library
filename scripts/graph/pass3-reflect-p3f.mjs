@@ -579,6 +579,8 @@ export const applyFollowups = (states, results, round, { store, names, recompute
     if (it.branch_only_reveal) st.branch_only_reveal = true;
     const touched = changedFields(before, st.record);
     if (prevVerdict !== st.verdict) touched.push('verdict');
+    // 나눈 새 기록이 이 회차에 1:1 판정을 받았다(상태를 followup으로 바꾸기 전에 표시해야 pipeline의 split_pending 확인이 놓치지 않는다)
+    if (st.status === 'split_pending') st.semantic_validated = true;
     if (touched.length || it.split_parts?.length) {
       st.status = 'followup';
       st.source = bid;

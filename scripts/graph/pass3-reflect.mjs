@@ -14,7 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GRAPH_DATA_DIR, writeJsonAtomic } from './lib.mjs';
 import { readJsonIfExists, relPath } from './pass2-lib.mjs';
-import { makeCtx, pathsOf, refKey } from './pass3.mjs';
+import { loadInputs, makeCtx, pathsOf, refKey } from './pass3.mjs';
 import { applyFix, checkRationale, citesOf, gpaths, stampValid } from './pass3-review.mjs';
 import { applyFollowups, followupResults } from './pass3-reflect-p3f.mjs';
 
@@ -870,9 +870,8 @@ export const pipeline = (run, { until = null } = {}) => {
   return result;
 };
 
-export const build = async (run) => {
-  const R = rpaths(run);
-  const res = pipeline(run);
+/** 집계와 대기열(build·write가 같이 쓴다) */
+export const summarizeRun = (res) => {
   const { states, stages, mech, queue1 } = res;
   const queue = [...queue1, ...Array.from({ length: P3F_LAST_ROUND }, (_, i) => (res[`queue${i + 2}`] ?? []).map((q) => ({ ...q, round: i + 2 }))).flat()];
   const wseen = new Set();
@@ -893,6 +892,19 @@ export const build = async (run) => {
     queue: queue.reduce((m, q) => ((m[q.kind] = (m[q.kind] ?? 0) + 1), m), {}),
     warnings: warnings.reduce((m, w) => ((m[w.code] = (m[w.code] ?? 0) + 1), m), {}),
   };
+  return { summary, queue, warnings };
+};
+
+export const reportOf = (res, at) => {
+  const { summary, queue, warnings } = summarizeRun(res);
+  return reportMarkdown(summary, queue, warnings, at);
+};
+
+export const build = async (run) => {
+  const R = rpaths(run);
+  const res = pipeline(run);
+  const { states, stages } = res;
+  const { summary, queue, warnings } = summarizeRun(res);
   const generated_at = new Date().toISOString();
   const strip = ({ candidates, ...rest }) => rest;
   await writeJsonAtomic(R.state, { schema_version: REFLECT_STATE_SCHEMA_VERSION, run, generated_at, summary, records: [...states.values()].map(strip) });
@@ -965,6 +977,47 @@ const main = async () => {
     console.log(`[build] 기계 정리 ${JSON.stringify(summary.mechanical)}`);
     console.log(`[build] 대기열 ${JSON.stringify(summary.queue)}, 경고 ${JSON.stringify(summary.warnings)}`);
     console.log(`[build] → ${relPath(R.state)}, ${relPath(R.queue)}, ${relPath(R.report)} (${((Date.now() - t0) / 1000).toFixed(1)}초)`);
+    return;
+  }
+  if (cmd === 'write') {
+    const t0 = Date.now();
+    const W = await import('./pass3-reflect-write.mjs');
+    const A = await import('./pass3-reflect-audit.mjs');
+    const { checkStates } = await import('./pass3-reflect-check.mjs');
+    const dry = args.includes('--dry');
+    const R = rpaths(run);
+    const res = pipeline(run);
+    // 관문 1: 고정점·check 오류 0(설계 9절)
+    const gates = [];
+    gates.push({ ok: res.queueLast.length === 0, msg: `고정점 ${res.queueLast.length === 0 ? '도달' : `아님(대기열 ${res.queueLast.length})`}` });
+    const chk = checkStates(res, { exceptionsFile: R.checkExceptions, mechanicalRound: (states) => mechanicalRound(states, res.ctx, res.origOf, res.merges, { final: true, last: true }) });
+    gates.push({ ok: chk.errors.length === 0, msg: `check 오류 ${chk.errors.length}, 경고 ${chk.warnings.length}` });
+    // 관문 2: 되살림 감사(결정 22)
+    gates.push(W.reviveAuditGate({ run, reflectRoot: R.root, reviveAuditCheck: A.reviveAuditCheck }));
+    for (const g of gates) console.log(`[write] ${g.ok ? '통과' : '막힘'}: ${g.msg}`);
+    // 확정본 만들기(파생 칸 다시 계산은 먼저 Pass 2 원 기록 전수로 맞는지 본다)
+    const docs = W.loadPass2();
+    const pass2 = { D: docs.D.records, C: docs.C.records, B: docs.B.records };
+    const derive = W.makeDerivers({ store: res.ctx.store, timeline: loadInputs().timeline, releaseDates: W.loadReleaseDates(), bundleOf: W.bundleLoader() });
+    const bad = W.verifyDerivers(pass2, derive);
+    if (bad.length) throw new Error(`파생 칸 다시 계산이 Pass 2 원 값과 다르다 ${bad.length}건: ${JSON.stringify(bad.slice(0, 5))}`);
+    const merged = W.buildMerged({ states: res.states, pass2, derive });
+    for (const l of W.writeSummaryLines(merged)) console.log(`[write] ${l}`);
+    if (dry) { console.log(`[write] --dry: 쓰지 않음 (${((Date.now() - t0) / 1000).toFixed(1)}초)`); return; }
+    if (gates.some((g) => !g.ok)) { console.log('[write] 관문을 통과하지 못해 쓰지 않는다'); process.exitCode = 1; return; }
+    const at = new Date().toISOString();
+    const report = `${reportOf(res, at)}\n## 확정본 (write)\n\n${gates.map((g) => `- ${g.msg}`).join('\n')}\n${W.writeSummaryLines(merged).join('\n')}\n`;
+    const files = W.mergedFiles({ run, merged, pass2Docs: docs, report });
+    const inputSha = (p) => (fs.existsSync(p) ? createHash('sha256').update(fs.readFileSync(p)).digest('hex') : null);
+    files['manifest.json'] = W.jsonText({
+      schema_version: W.MERGED_SCHEMA_VERSION, kind: 'manifest', run, generated_at: at,
+      inputs: { ...Object.fromEntries(Object.entries(W.PASS2_FILES).map(([k, P]) => [relPath(P.path), docs[k].sha256])), [relPath(R.overrides)]: inputSha(R.overrides), [relPath(R.checkExceptions)]: inputSha(R.checkExceptions), [relPath(path.join(R.root, 'audit_key_revive.json'))]: inputSha(path.join(R.root, 'audit_key_revive.json')), [relPath(path.join(R.root, 'audit_revive_resolved.json'))]: inputSha(path.join(R.root, 'audit_revive_resolved.json')) },
+      gates: gates.map((g) => g.msg),
+      files: Object.fromEntries(Object.entries(files).map(([n, t]) => [n, createHash('sha256').update(t).digest('hex')])),
+    });
+    const dir = W.mergedDirOf(run);
+    W.writeMergedDir({ dir, files });
+    console.log(`[write] → ${relPath(dir)}/ (${Object.keys(files).length}개 파일, ${((Date.now() - t0) / 1000).toFixed(1)}초)`);
     return;
   }
   if (cmd === 'revive-audit-input' || cmd === 'revive-audit-status' || cmd === 'revive-audit-check') {
