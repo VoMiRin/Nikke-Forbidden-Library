@@ -26,11 +26,13 @@ import {
   relPath,
   scanTerms,
 } from './pass2-lib.mjs';
+import { loadScopes } from './increment-scope.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 
 // Pass 2 B. 정체 후보(명세 5절 Pass 2 B, 초안 5절 B-0·B-1, 6절, 7절).
 //   node scripts/graph/pass2-b.mjs build [--pilot | --titles=a,b | --all] [--max-units=20] [--wave-size=20] [--run=pilot|probe|probe-retest|main]   (rejudge 묶음은 pass2-a2.mjs b-rejudge-build)
+//   node scripts/graph/pass2-b.mjs build --increment=inc_NNN --run=main   (증분 회차: 새·바뀐 장면의 단위만 BI<n>__<title_id>로 계획 끝에 붙임)
 //   node scripts/graph/pass2-b.mjs status [--wave=N] [--run=...]
 //   node scripts/graph/pass2-b.mjs validate <bundle_id> [--run=...]
 //   node scripts/graph/pass2-b.mjs show <scene_id> [시작줄 끝줄]      (원문 보기)
@@ -404,9 +406,18 @@ const scriptFileText = (titleDoc, store) => {
   return parts.join('\n');
 };
 
-export const buildBundles = async ({ titleIds, run, skipEmpty = false, maxUnits = 20, waveSize = 20 }) => {
+/**
+ * increment: { incId, n, sceneIds } — 증분 회차(증분 설계 4.5). 범위의 새·바뀐 장면에 걸린 단위만 남기고,
+ * 묶음 ID는 BI<n>__<title_id>, 계획은 덮어쓰지 않고 끝에 새 회차로 붙인다. 판단 보류 거꾸로 찾기는 하지 않는다.
+ */
+export const buildBundles = async ({ titleIds, run, skipEmpty = false, maxUnits = 20, waveSize = 20, increment = null }) => {
   if (!isPositiveInt(maxUnits) || !isPositiveInt(waveSize)) throw new Error('max-units・wave-size는 1 이상의 정수다');
   const P = pathsOf(run);
+  const prevPlan = increment ? readJsonIfExists(P.plan) : null;
+  if (increment) {
+    if (!prevPlan) throw new Error(`계획 파일이 없다: ${relPath(P.plan)}`);
+    if (prevPlan.bundles.some((b) => b.increment === increment.incId)) throw new Error(`${increment.incId} 묶음이 이미 계획에 있다`);
+  }
   const byTitle = loadByTitle();
   const store = new SceneStore();
   const registry = loadRegistry();
@@ -417,8 +428,12 @@ export const buildBundles = async ({ titleIds, run, skipEmpty = false, maxUnits 
   for (const tid of titleIds) {
     const doc = byTitle.get(tid);
     if (!doc) throw new Error(`by_title에 없는 이야기: ${tid}`);
-    const { units, a2Authors } = buildUnitsForTitle(doc, store, { genericLabels, registry });
-    if (skipEmpty && units.length === 0) continue;
+    let { units, a2Authors } = buildUnitsForTitle(doc, store, { genericLabels, registry });
+    if (increment) {
+      units = units.filter((u) => u.scene_ids.some((s) => increment.sceneIds.has(s)));
+      a2Authors = a2Authors.filter((a) => increment.sceneIds.has(a.scene_id));
+    }
+    if (skipEmpty && units.length === 0 && !(increment && a2Authors.length)) continue;
     for (const u of units) for (const t of u._terms.keys()) allTerms.add(t);
     built.push({ doc, units, a2Authors });
   }
@@ -427,7 +442,7 @@ export const buildBundles = async ({ titleIds, run, skipEmpty = false, maxUnits 
   await fsp.mkdir(P.bundles, { recursive: true });
   const planBundles = [];
   for (const { doc, units, a2Authors } of built) {
-    const bundleId = bundleIdOf(doc.title_id);
+    const bundleId = increment ? `BI${increment.n}__${doc.title_id}` : bundleIdOf(doc.title_id);
     const hits = new Map(); // scene:line → hit (다른 이야기만)
     const terms = [];
     const dropped = [];
@@ -545,12 +560,39 @@ export const buildBundles = async ({ titleIds, run, skipEmpty = false, maxUnits 
         script: bundle.script_file,
         output: relPath(path.join(P.shards, `${partId}.json`)),
         validate: `node scripts/graph/pass2-b.mjs validate ${partId}${run === 'pilot' ? '' : ` --run=${run}`}`,
+        ...(increment ? { increment: increment.incId } : {}),
       });
     }
+  }
+  if (increment) {
+    const base = Math.max(0, ...prevPlan.bundles.map((b) => b.wave ?? 0));
+    const added = planWaves(planBundles, waveSize).map((b) => ({ ...b, wave: base + b.wave }));
+    const plan = {
+      ...prevPlan,
+      bundles: [...prevPlan.bundles, ...added],
+      increments: [
+        ...(prevPlan.increments ?? []),
+        { increment_id: increment.incId, waves: [...new Set(added.map((b) => b.wave))], generated_at: new Date().toISOString(), scenes: increment.sceneIds.size, bundles: added.map((b) => b.bundle_id) },
+      ],
+    };
+    if (added.length) await writeJsonAtomic(P.plan, plan);
+    return { ...plan, added };
   }
   const plan = { run, generated_at: new Date().toISOString(), max_units: maxUnits, wave_size: waveSize, bundles: planWaves(planBundles, waveSize) };
   await writeJsonAtomic(P.plan, plan);
   return plan;
+};
+
+/** 증분 범위 파일에서 B 증분 빌드 인자를 만든다 */
+export const incrementArgs = (incId) => {
+  const scope = loadScopes().find((x) => x.increment_id === incId);
+  if (!scope) throw new Error(`증분 범위 파일이 없다: ${incId}`);
+  if (!scope.pass1?.merged) throw new Error(`${incId}: Pass 1 병합 전이다(increment-scope refresh)`);
+  const scenes = [...scope.added_scenes, ...scope.changed_scenes];
+  return {
+    titleIds: [...new Set(scenes.map((x) => x.title_id))],
+    increment: { incId, n: Number(incId.slice(4)), sceneIds: new Set(scenes.map((x) => x.scene_id)) },
+  };
 };
 
 // ---------------------------------------------------------------------------
@@ -896,6 +938,22 @@ const main = async () => {
   const run = argValue(args, 'run') ?? 'pilot';
   if (!RUNS.has(run)) throw new Error(`--run은 ${[...RUNS].join(' | ')} 중 하나다`);
   const P = pathsOf(run);
+
+  if (cmd === 'build' && argValue(args, 'increment')) {
+    if (run !== 'main') throw new Error('build --increment는 본 실행(--run=main)으로만 한다');
+    const incId = argValue(args, 'increment');
+    const { titleIds, increment } = incrementArgs(incId);
+    const scope = loadScopes().find((x) => x.increment_id === incId);
+    if (scope.changed_scenes.length) console.log(`[build] 경고: 바뀐 장면 ${scope.changed_scenes.length}개 — 옛 B 연결 철회는 이 도구가 하지 않는다`);
+    const plan = await buildBundles({ titleIds, run, skipEmpty: true, maxUnits: Number(argValue(args, 'max-units') ?? 20), waveSize: Number(argValue(args, 'wave-size') ?? 20), increment });
+    for (const b of plan.added) {
+      const t = b.unit_types;
+      console.log(`${b.bundle_id} (${b.wave}회차): 단위 ${b.units}(???묶음 ${t.unknown_group}, ???한줄 ${t.unknown_line}, 묘사형 ${t.descriptor}, 작성자 ${t.author}, 목소리 ${t.voice}), 군중 힌트 ${b.crowd_hints}, 스캔 결과 ${b.scan_hits}줄, A-2로 보낸 작성자 ${b.routed_to_a2}`);
+      console.log(`  input: ${b.input}\n  script: ${b.script}\n  output: ${b.output}\n  validate: ${b.validate}`);
+    }
+    console.log(`[build] ${incId}: 대상 이야기 ${titleIds.length}개·장면 ${increment.sceneIds.size}개 → 새 묶음 ${plan.added.length}개, 판정 단위 ${plan.added.reduce((s, b) => s + b.units, 0)}개${plan.added.length ? ` → ${relPath(P.plan)}` : ' (계획 그대로)'}`);
+    return;
+  }
 
   if (cmd === 'build') {
     const titlesArg = argValue(args, 'titles');
