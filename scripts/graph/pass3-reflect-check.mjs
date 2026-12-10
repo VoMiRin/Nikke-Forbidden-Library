@@ -217,7 +217,11 @@ export const checkStates = (res, { exceptionsFile = null, mechanicalRound = null
       if (S === T && r.relation_type !== 'identity_or_naming') add('SELF_LOOP', [id], `자기 고리인데 ${r.relation_type}다`, { warn: true });
       if (r.epistemic_status === 'claimed' && r.bidirectional === true) {
         const cl = new Set((r.claimants ?? []).map(refKey));
-        if (!(cl.has(S) && cl.has(T))) add('BIDIR_CLAIMANTS', [id], '쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)', { warn: true });
+        // 결정 30: 끝점 한쪽만 말했으면 단방향. 인물 두 끝점을 제3자가 말한 쌍방은 정상(규칙 3.4).
+        // 끝점이 단체·장소면 일원의 말은 그 단체 한쪽 주장이라(12-10 사용자) 기계로 못 가려 경고로 남긴다
+        const chars = [r.subject?.[0], r.target?.[0]].every((x) => x?.entity_type === 'character');
+        const oneEnd = (cl.has(S) || cl.has(T)) && !(cl.has(S) && cl.has(T));
+        if (oneEnd || !chars) add('BIDIR_CLAIMANTS', [id], oneEnd ? '쌍방 claimed인데 claimants에 끝점 한쪽만 있다(결정 30: 상대 확인이 근거에 없으면 단방향)' : '쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)', { warn: true });
       }
     }
   }

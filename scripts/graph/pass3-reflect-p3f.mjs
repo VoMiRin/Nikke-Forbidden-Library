@@ -135,7 +135,16 @@ export const packTasks = (tasks, maxItems = FOLLOWUP_MAX_ITEMS) => {
  * 회차 n 묶음 만들기. res = pipeline(run, { until: 'p3f<n>' }), tasks = 그 회차 과제(base_sha 포함)
  * root = reflect 폴더. 이미 도장이 있는 묶음도 새로 만든다(입력이 바뀌면 도장이 깨져 다시 판정)
  */
-export const buildFollowupInput = async ({ root, run, round, res, tasks, names, maxItems = FOLLOWUP_MAX_ITEMS }) => {
+/** keep: 이미 띄운 앞 묶음 N개를 계획에 그대로 두고, 그 묶음에 든 기록의 과제는 빼고 나머지를 N+1번부터 묶는다(12-10, 4회차 다시 묶기) */
+export const buildFollowupInput = async ({ root, run, round, res, tasks: allTasks, names, maxItems = FOLLOWUP_MAX_ITEMS, keep = 0 }) => {
+  const keptBundles = keep ? (readJsonIfExists(fuPaths(root).plan(round))?.bundles ?? []).slice(0, keep) : [];
+  if (keptBundles.length !== keep) throw new Error(`유지할 앞 묶음 ${keep}개가 계획에 없다`);
+  const keptIds = new Set(keptBundles.flatMap((b) => b.link_ids));
+  const tasks = allTasks.filter((t) => {
+    const inKept = t.link_ids.filter((id) => keptIds.has(id)).length;
+    if (inKept && inKept < t.link_ids.length) throw new Error(`${t.task_id}가 유지 묶음과 일부만 겹친다`);
+    return !inKept;
+  });
   const F = fuPaths(root);
   const { states, origOf } = res;
   const shaKey = `p3f${round}_sha`;
@@ -165,7 +174,7 @@ export const buildFollowupInput = async ({ root, run, round, res, tasks, names, 
   const planBundles = [];
   const packs = packTasks(tasks, maxItems);
   for (const [i, pack] of packs.entries()) {
-    const bundleId = `P3F${round}__${pad3(i + 1)}`;
+    const bundleId = `P3F${round}__${pad3(i + 1 + keep)}`;
     const ids = pack.flatMap((t) => t.link_ids);
     const inItems = new Set(ids);
     const items = [];
@@ -263,7 +272,7 @@ export const buildFollowupInput = async ({ root, run, round, res, tasks, names, 
       excerpt_chars: excerpt.length,
     });
   }
-  const plan = { schema_version: 'pass3-followup-plan-0.1.0', run, round, generated_at: new Date().toISOString(), bundles: planBundles };
+  const plan = { schema_version: 'pass3-followup-plan-0.1.0', run, round, generated_at: new Date().toISOString(), bundles: [...keptBundles, ...planBundles] };
   await writeJsonAtomic(F.plan(round), plan);
   return plan;
 };

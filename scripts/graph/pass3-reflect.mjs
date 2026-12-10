@@ -1003,7 +1003,7 @@ const main = async () => {
     const fu = readJsonIfExists(fuPath);
     if (!fu) throw new Error(`${path.basename(fuPath)}이 없다(followups --round=${round} 먼저)`);
     const res = pipeline(run, { until: `p3f${round}` });
-    const plan = await buildFollowupInput({ root: R.root, run, round, res, tasks: fu.tasks, names: namesOf(run) });
+    const plan = await buildFollowupInput({ root: R.root, run, round, res, tasks: fu.tasks, names: namesOf(run), keep: Number(argValue(args, 'keep') ?? 0) });
     const n = plan.bundles.reduce((m, b) => m + b.items, 0);
     const big = Math.max(...plan.bundles.map((b) => b.input_chars + b.excerpt_chars));
     console.log(`[followup-input] ${round}회차 묶음 ${plan.bundles.length}개, 기록 ${n}, 가장 큰 입력 ${Math.round(big / 1000)}k자`);

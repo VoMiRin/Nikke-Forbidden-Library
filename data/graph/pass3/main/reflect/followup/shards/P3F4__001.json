@@ -1,0 +1,493 @@
+{
+ "schema_version": "pass3-followup-shard-0.1.0",
+ "bundle_id": "P3F4__001",
+ "items": [
+  {
+   "link_id": "D1__026__010",
+   "task": "followup",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "temporal_anchor",
+     "code": "PRESENT_AS_PAST",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_43_00",
+       "line_start": 32,
+       "line_end": 33,
+       "quote": "네온이 앞으로 걸어가 환락가 안으로 들어간다.\n네온의 몸이 투명해지며 사라진다."
+      },
+      {
+       "scene_id": "main_43_03",
+       "line_start": 56,
+       "line_end": 57,
+       "quote": "스톨 3세: 엔터 헤븐이 아우터 림에서 힘을 가지게 되면서 그 말에도 힘이 실렸어.\n스톨 3세: 언젠가부터 아우터 림의 사람들 대부분이 직업이라는 걸 가지게 됐지."
+      }
+     ]
+    },
+    {
+     "field": "anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "main_43_03",
+       "line_start": 2,
+       "line_end": 2,
+       "quote": "스톨 3세: 여기서 지내면 돼."
+      },
+      {
+       "scene_id": "main_43_14",
+       "line_start": 2,
+       "line_end": 5,
+       "quote": "네온은 기계 장치 위에서 눈을 뜬 채, 천장을 멍하니 바라보고 있다.\n눈물이 흐른다.\n네온: ··· ···.\n네온: 공주님은 살아있나요?"
+      }
+     ]
+    },
+    {
+     "field": "rationale",
+     "code": "PRESENT_AS_PAST",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "main_43_03 이전 언젠가부터 성립한 과거 일로",
+     "line_refs": [
+      {
+       "scene_id": "main_43_00",
+       "line_start": 32,
+       "line_end": 33,
+       "quote": "네온이 앞으로 걸어가 환락가 안으로 들어간다.\n네온의 몸이 투명해지며 사라진다."
+      },
+      {
+       "scene_id": "main_43_03",
+       "line_start": 56,
+       "line_end": 56,
+       "quote": "스톨 3세: 엔터 헤븐이 아우터 림에서 힘을 가지게 되면서 그 말에도 힘이 실렸어."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "bidirectional": null,
+    "temporal_anchor": "scene_present",
+    "anchor": {
+     "kind": "script",
+     "scene_id": null,
+     "evidence": [
+      {
+       "scene_id": "main_43_03",
+       "line_start": 2,
+       "line_end": 2,
+       "quote": "스톨 3세: 여기서 지내면 돼."
+      }
+     ]
+    },
+    "clear_anchor": false,
+    "order_basis": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": null,
+    "target_ref": null,
+    "relation_type": null,
+    "roles": null,
+    "progression": null,
+    "prev_link_ids": null
+   },
+   "evidence_additions": [
+    {
+     "scene_id": "main_43_12",
+     "line_start": 92,
+     "line_end": 93,
+     "quote": "안경을 벗는다.\n스톨 3세의 얼굴에 씌워준다."
+    },
+    {
+     "scene_id": "main_43_13",
+     "line_start": 15,
+     "line_end": 16,
+     "quote": "???: 안경··· 이 있네요.\n잉그리드: ···안경다리에 피 묻은 지문이 찍혀있더군."
+    },
+    {
+     "scene_id": "main_43_00",
+     "line_start": 32,
+     "line_end": 33,
+     "quote": "네온이 앞으로 걸어가 환락가 안으로 들어간다.\n네온의 몸이 투명해지며 사라진다."
+    }
+   ],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 스톨 3세가 프린세스에게, 아우터 림 사람들 대부분이 아무것도 하지 않는 것을 엔터 헤븐이 아우터 림을 좀먹는 가장 큰 이유로 보았고, 엔터 헤븐이 아우터 림에서 힘을 가지게 되면서 그 말에도 힘이 실려 언젠가부터 사람들 대부분이 직업을 가지게 되었다고 말한다(main_43_03 L53-L57) / 선후·근거: main_43_00 L32-L33에서 네온이 환락가 안으로 들어가 사라진 뒤 화면이 네온의 과거로 넘어가 보여 주는 회상 속 장면이라 그 장면 시점의 상태로 두고, 이 장면의 첫 줄(main_43_03 L2)을 anchor로 둔다. 말한 스톨 3세가 네온임은 프린세스가 스톨 3세에게 안경을 씌워 주고(main_43_12 L92-L93), 니케가 되어 깨어난 이름 없는 니케가 안경다리에 피 묻은 지문이 찍힌 안경을 쓰고 있다가(main_43_13 L15-L16) 네온이라는 이름을 고르는(main_43_13 L51-L53) 장면을 결합해 특정하므로 가능성으로 둔다. 같은 쌍의 다른 기록과 잇지 않고 독립 기록으로 둔다",
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__006__020",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "DR1__021__064",
+   "task": "followup",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "enter_heaven_10",
+       "line_start": 19,
+       "line_end": 20,
+       "quote": "E.H.: 내가 중앙 정부와 만나러 간다며 아우터 림을 비웠던 사이에,\nE.H.: 엔터 헤븐 안에 작은 세력을 만들 정도로··· 큰 영향력을."
+      },
+      {
+       "scene_id": "enter_heaven_10",
+       "line_start": 45,
+       "line_end": 46,
+       "quote": "엔터 헤븐 남성: 당신···!  리더를 방주 출신이라고 몰아가지 마시지 말임다!\n엔터 헤븐 남성: 리더가 아우터 림을 위해 무슨 일을 했는지 알고 말하는 검까!"
+      },
+      {
+       "scene_id": "enter_heaven_12",
+       "line_start": 190,
+       "line_end": 190,
+       "quote": "멜런: 우리를 이끌어줬던 당신이,  정부에 개가 되었다는 게 믿기지 않아서 말임다!"
+      }
+     ]
+    },
+    {
+     "field": "progression",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "enter_heaven_10",
+       "line_start": 45,
+       "line_end": 46,
+       "quote": "엔터 헤븐 남성: 당신···!  리더를 방주 출신이라고 몰아가지 마시지 말임다!\n엔터 헤븐 남성: 리더가 아우터 림을 위해 무슨 일을 했는지 알고 말하는 검까!"
+      },
+      {
+       "scene_id": "enter_heaven_12",
+       "line_start": 190,
+       "line_end": 190,
+       "quote": "멜런: 우리를 이끌어줬던 당신이,  정부에 개가 되었다는 게 믿기지 않아서 말임다!"
+      }
+     ]
+    },
+    {
+     "field": "prev_link_ids",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "enter_heaven_10",
+       "line_start": 45,
+       "line_end": 46,
+       "quote": "엔터 헤븐 남성: 당신···!  리더를 방주 출신이라고 몰아가지 마시지 말임다!\n엔터 헤븐 남성: 리더가 아우터 림을 위해 무슨 일을 했는지 알고 말하는 검까!"
+      },
+      {
+       "scene_id": "enter_heaven_12",
+       "line_start": 190,
+       "line_end": 190,
+       "quote": "멜런: 우리를 이끌어줬던 당신이,  정부에 개가 되었다는 게 믿기지 않아서 말임다!"
+      }
+     ]
+    },
+    {
+     "field": "order_basis",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "enter_heaven_10",
+       "line_start": 45,
+       "line_end": 46,
+       "quote": "엔터 헤븐 남성: 당신···!  리더를 방주 출신이라고 몰아가지 마시지 말임다!\n엔터 헤븐 남성: 리더가 아우터 림을 위해 무슨 일을 했는지 알고 말하는 검까!"
+      },
+      {
+       "scene_id": "enter_heaven_12",
+       "line_start": 190,
+       "line_end": 190,
+       "quote": "멜런: 우리를 이끌어줬던 당신이,  정부에 개가 되었다는 게 믿기지 않아서 말임다!"
+      }
+     ]
+    },
+    {
+     "field": "rationale",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "나누어 standalone으로 둔다",
+     "line_refs": [
+      {
+       "scene_id": "enter_heaven_12",
+       "line_start": 188,
+       "line_end": 190,
+       "quote": "E.H.: 왜 이런 짓을 저지른 거지?\n멜런: 당신이 원망스러워서 그랬슴다.\n멜런: 우리를 이끌어줬던 당신이,  정부에 개가 되었다는 게 믿기지 않아서 말임다!"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "bidirectional": null,
+    "temporal_anchor": null,
+    "anchor": {
+     "kind": "script",
+     "scene_id": null,
+     "evidence": [
+      {
+       "scene_id": "enter_heaven_10",
+       "line_start": 19,
+       "line_end": 20,
+       "quote": "E.H.: 내가 중앙 정부와 만나러 간다며 아우터 림을 비웠던 사이에,\nE.H.: 엔터 헤븐 안에 작은 세력을 만들 정도로··· 큰 영향력을."
+      }
+     ]
+    },
+    "clear_anchor": false,
+    "order_basis": "script",
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": null,
+    "target_ref": null,
+    "relation_type": null,
+    "roles": null,
+    "progression": "continues",
+    "prev_link_ids": [
+     "DR1__021__061"
+    ]
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 멜런이 왜 이런 짓을 저질렀느냐는 E.H.에게 우리를 이끌어 줬던 당신이 정부에 개가 되었다는 게 믿기지 않아 원망스러웠다고 말하며, 과거 E.H.가 자신들을 이끈 리더였음을 직접 언급한다(enter_heaven_12 L188-L190) / 선후·근거: enter_heaven_12에서 멜런이 지난 리더 관계를 돌아보는 회고라 과거로 두고, anchor는 그 과거가 화면으로 나오는 enter_heaven_10의 보여 주는 회상(E.H.의 말 L19-L20)에 맞춘다. 그 회상에서 드러난 같은 리더 관계 기록 DR1__021__061에서 continues로 잇는다(script, 한 이야기 안 장면 순서). 이 기록은 멜런이 직접 대면해 말하므로 유력한 해석이며, 장면 결합이 필요한 가능성 기록 DR1__021__061과 확신도가 달라 따로 둔다",
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "DR1__021__061",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__008__040",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__008__039",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__110__053",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__110__055",
+   "task": "followup",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "prev_link_ids",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "mica_snowbuddy_02",
+       "line_start": 120,
+       "line_end": 121,
+       "quote": "미카: 벨로타와 저는 제일 친한 친구니까요!\n미카: 그리고 하루의 절반 이상을 같이 붙어있는걸요!"
+      },
+      {
+       "scene_id": "mica_snowbuddy_03",
+       "line_start": 83,
+       "line_end": 85,
+       "quote": "미카: 벨로타라면 숙소에 있을 줄 알았어!\n미카: 하루에 절반 이상은 숙소에 있기도 하고.\n미카: 고민이 있을 땐, 항상 나랑 같이 침대에 누워서 고민하잖아."
+      },
+      {
+       "scene_id": "mica_snowbuddy_03",
+       "line_start": 126,
+       "line_end": 126,
+       "quote": "미카: 예나 지금이나 내 옆에는 벨로타가 있어야 해."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "bidirectional": null,
+    "temporal_anchor": null,
+    "anchor": null,
+    "clear_anchor": false,
+    "order_basis": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": null,
+    "target_ref": null,
+    "relation_type": null,
+    "roles": null,
+    "progression": null,
+    "prev_link_ids": [
+     "D1__110__042",
+     "D1__110__051"
+    ]
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 미카가 설온장을 다녀온 뒤 소중한 벨로타는 앞으로 자신이 지키면 된다고 마음가짐이 변했으며, 예나 지금이나 자기 옆에는 벨로타가 있어야 한다고 말하며 손을 내밀고 사과한다 / 선후·근거: 앞 기록 D1__110__042의 설온장 보호 다짐에 이어 설온장을 다녀온 뒤인 mica_snowbuddy_03 L99, L101-111, L117-128에서 그 마음가짐을 벨로타에게 직접 말한다. 같은 이야기 앞 장면(mica_snowbuddy_02)부터 같은 장면 L83-L85까지 벨로타를 제일 친한 친구라고 한 미카의 진술 D1__110__051에서도 continues로 잇는다(script, 한 이야기 안 장면 순서)",
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__110__051",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__122__044",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__122__043",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__122__042",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  }
+ ]
+}
