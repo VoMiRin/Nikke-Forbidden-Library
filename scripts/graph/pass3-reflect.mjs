@@ -604,6 +604,7 @@ export const applyOverrides = (states, entries, stage, { store, origOf, merges, 
         }
         case 'retract':
           st.verdict = 'RETRACT';
+          if (e.issues) st.issues = e.issues;
           break;
         case 'decide': {
           if (st.verdict !== 'UNDECIDED') throw new Error('판단 불가 기록이 아니다');
@@ -857,6 +858,12 @@ export const pipeline = (run, { until = null } = {}) => {
       if (stages.override3.errors.length) throw new Error(`덮어쓰기 3단계 오류 ${stages.override3.errors.length}건:\n${stages.override3.errors.join('\n')}`);
       result.warnings.push(...stages.override3.warnings);
     }
+    // 덮어쓰기 4단계: 마지막 P3F 뒤의 감사 판정(결정 22 되살림 Neon 감사에서 갈린 기록의 Opus 최종 판정 등, 12-10)
+    if (n === P3F_LAST_ROUND) {
+      stages.override4 = applyOverrides(states, overrides, 4, { store: ctx.store, origOf, merges, p3fFields: fn.fields });
+      if (stages.override4.errors.length) throw new Error(`덮어쓰기 4단계 오류 ${stages.override4.errors.length}건:\n${stages.override4.errors.join('\n')}`);
+      result.warnings.push(...stages.override4.warnings);
+    }
     const rn = mechanicalRound(states, ctx, origOf, merges, { final: true, last: n === P3F_LAST_ROUND });
     const sent = new Set([queue1, ...Array.from({ length: n - 1 }, (_, i) => result[`queue${i + 2}`])].flat().map(queueKey));
     const q = rn.queue.filter((x) => !sent.has(queueKey(x)));
@@ -885,7 +892,7 @@ export const summarizeRun = (res) => {
     layer: count((s) => s.layer),
     status: count((s) => (s.verdict === 'RETRACT' ? 'retracted' : s.verdict === 'UNDECIDED' ? 'undecided' : s.status)),
     revived: [...states.values()].filter((s) => s.revived).length,
-    overrides: { stage1: stages.override1.applied, stage2: stages.override2.applied, stage3: stages.override3.applied, conflicts: stages.override2.conflicts.length + stages.override3.conflicts.length },
+    overrides: { stage1: stages.override1.applied, stage2: stages.override2.applied, stage3: stages.override3.applied, stage4: stages.override4?.applied ?? 0, conflicts: stages.override2.conflicts.length + stages.override3.conflicts.length + (stages.override4?.conflicts.length ?? 0) },
     p3f: { round1: stages.p3f1.applied, split1: stages.p3f1.split, round2: stages.p3f2.applied, split2: stages.p3f2.split, ...Object.fromEntries(Array.from({ length: P3F_LAST_ROUND - 2 }, (_, i) => i + 3).flatMap((n) => [[`round${n}`, stages[`p3f${n}`].applied], [`split${n}`, stages[`p3f${n}`].split]])) },
     fixed_point: res.queueLast.length === 0,
     mechanical: mech,
@@ -908,7 +915,7 @@ export const build = async (run) => {
   const generated_at = new Date().toISOString();
   const strip = ({ candidates, ...rest }) => rest;
   await writeJsonAtomic(R.state, { schema_version: REFLECT_STATE_SCHEMA_VERSION, run, generated_at, summary, records: [...states.values()].map(strip) });
-  await writeJsonAtomic(R.queue, { schema_version: REFLECT_STATE_SCHEMA_VERSION, run, generated_at, queue, warnings, conflicts: [...stages.override2.conflicts, ...stages.override3.conflicts] });
+  await writeJsonAtomic(R.queue, { schema_version: REFLECT_STATE_SCHEMA_VERSION, run, generated_at, queue, warnings, conflicts: [...stages.override2.conflicts, ...stages.override3.conflicts, ...(stages.override4?.conflicts ?? [])] });
   fs.writeFileSync(R.report, reportMarkdown(summary, queue, warnings, generated_at));
   return { summary, queue, warnings };
 };
@@ -926,7 +933,7 @@ const reportMarkdown = (s, queue, warnings, at) => {
   const lines = [
     `# Pass 3 반영 보고서 (build, ${at})`,
     '',
-    `층 우선순위 → 덮어쓰기 1단계 ${s.overrides.stage1} → 기계 정리 1회차 → P3F 1회차 ${s.p3f.round1}(나눔 ${s.p3f.split1}) → 덮어쓰기 2단계 ${s.overrides.stage2}(P3F와 충돌 ${s.overrides.conflicts}) → 기계 정리 2회차 → P3F 2회차 ${s.p3f.round2}(나눔 ${s.p3f.split2}) → 기계 정리 3회차 → P3F 3회차 ${s.p3f.round3}(나눔 ${s.p3f.split3}) → 덮어쓰기 3단계 ${s.overrides.stage3} → 기계 정리 4회차 → P3F 4회차 ${s.p3f.round4}(나눔 ${s.p3f.split4}) → 기계 정리 5회차 → P3F 5회차 ${s.p3f.round5}(나눔 ${s.p3f.split5}) → 기계 정리 6회차 → P3F 6회차 ${s.p3f.round6}(나눔 ${s.p3f.split6}) → 기계 정리 7회차(고정점 ${s.fixed_point ? '도달' : '아님: 마지막 대기열 남음'})`,
+    `층 우선순위 → 덮어쓰기 1단계 ${s.overrides.stage1} → 기계 정리 1회차 → P3F 1회차 ${s.p3f.round1}(나눔 ${s.p3f.split1}) → 덮어쓰기 2단계 ${s.overrides.stage2}(P3F와 충돌 ${s.overrides.conflicts}) → 기계 정리 2회차 → P3F 2회차 ${s.p3f.round2}(나눔 ${s.p3f.split2}) → 기계 정리 3회차 → P3F 3회차 ${s.p3f.round3}(나눔 ${s.p3f.split3}) → 덮어쓰기 3단계 ${s.overrides.stage3} → 기계 정리 4회차 → P3F 4회차 ${s.p3f.round4}(나눔 ${s.p3f.split4}) → 기계 정리 5회차 → P3F 5회차 ${s.p3f.round5}(나눔 ${s.p3f.split5}) → 기계 정리 6회차 → P3F 6회차 ${s.p3f.round6}(나눔 ${s.p3f.split6}) → 덮어쓰기 4단계(감사 판정) ${s.overrides.stage4} → 기계 정리 7회차(고정점 ${s.fixed_point ? '도달' : '아님: 마지막 대기열 남음'})`,
     '',
     `기록 ${s.records} (${Object.entries(s.by_kind).map(([k, v]) => `${k} ${v}`).join(' · ')}), 되살린 기록 ${s.revived}`,
     '',
