@@ -751,8 +751,8 @@ const mechanicalRound = (states, ctx, origOf, merges, { final = false, last = fa
 };
 
 /** 4절 ①~⑦을 메모리에서. until: 'p3f1'이면 ④ 뒤(P3F 1회차 입력 상태)에서 멈춘다 */
-/** P3F 마지막 회차(4회차 = check 손질·결정 30 맞추기, 5회차 = 4회차 안건 결정·주변 손질, 12-10 사용자) */
-export const P3F_LAST_ROUND = 5;
+/** P3F 마지막 회차(4회차 = check 손질·결정 30 맞추기, 5회차 = 4회차 안건 결정·주변 손질, 6회차 = 마지막(새 주변 안건은 보류 목록), 12-10 사용자) */
+export const P3F_LAST_ROUND = 6;
 
 export const pipeline = (run, { until = null } = {}) => {
   const ctx = makeCtx();
@@ -914,7 +914,7 @@ const reportMarkdown = (s, queue, warnings, at) => {
   const lines = [
     `# Pass 3 반영 보고서 (build, ${at})`,
     '',
-    `층 우선순위 → 덮어쓰기 1단계 ${s.overrides.stage1} → 기계 정리 1회차 → P3F 1회차 ${s.p3f.round1}(나눔 ${s.p3f.split1}) → 덮어쓰기 2단계 ${s.overrides.stage2}(P3F와 충돌 ${s.overrides.conflicts}) → 기계 정리 2회차 → P3F 2회차 ${s.p3f.round2}(나눔 ${s.p3f.split2}) → 기계 정리 3회차 → P3F 3회차 ${s.p3f.round3}(나눔 ${s.p3f.split3}) → 덮어쓰기 3단계 ${s.overrides.stage3} → 기계 정리 4회차 → P3F 4회차 ${s.p3f.round4}(나눔 ${s.p3f.split4}) → 기계 정리 5회차 → P3F 5회차 ${s.p3f.round5}(나눔 ${s.p3f.split5}) → 기계 정리 6회차(고정점 ${s.fixed_point ? '도달' : '아님: 마지막 대기열 남음'})`,
+    `층 우선순위 → 덮어쓰기 1단계 ${s.overrides.stage1} → 기계 정리 1회차 → P3F 1회차 ${s.p3f.round1}(나눔 ${s.p3f.split1}) → 덮어쓰기 2단계 ${s.overrides.stage2}(P3F와 충돌 ${s.overrides.conflicts}) → 기계 정리 2회차 → P3F 2회차 ${s.p3f.round2}(나눔 ${s.p3f.split2}) → 기계 정리 3회차 → P3F 3회차 ${s.p3f.round3}(나눔 ${s.p3f.split3}) → 덮어쓰기 3단계 ${s.overrides.stage3} → 기계 정리 4회차 → P3F 4회차 ${s.p3f.round4}(나눔 ${s.p3f.split4}) → 기계 정리 5회차 → P3F 5회차 ${s.p3f.round5}(나눔 ${s.p3f.split5}) → 기계 정리 6회차 → P3F 6회차 ${s.p3f.round6}(나눔 ${s.p3f.split6}) → 기계 정리 7회차(고정점 ${s.fixed_point ? '도달' : '아님: 마지막 대기열 남음'})`,
     '',
     `기록 ${s.records} (${Object.entries(s.by_kind).map(([k, v]) => `${k} ${v}`).join(' · ')}), 되살린 기록 ${s.revived}`,
     '',
@@ -935,6 +935,8 @@ const reportMarkdown = (s, queue, warnings, at) => {
     ...mechLines(s.mechanical.round5).map((x) => `  ${x}`),
     '- 6회차',
     ...mechLines(s.mechanical.round6).map((x) => `  ${x}`),
+    '- 7회차',
+    ...mechLines(s.mechanical.round7).map((x) => `  ${x}`),
     '',
     '## 뒤처리 대기열', '', '| 종류 | 수 |', '|---|---|', tbl(s.queue), '',
     '## 경고', '', '| 코드 | 수 |', '|---|---|', tbl(s.warnings), '',
