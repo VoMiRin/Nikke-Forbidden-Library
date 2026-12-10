@@ -674,7 +674,7 @@ export const loadOverrides = (run) => readJsonIfExists(rpaths(run).overrides)?.e
 const queueKey = (q) => `${q.kind}|${[...q.link_ids].sort().join(',')}`;
 
 /** 기계 정리 한 회차(5절 0~8). 대기열은 회차마다 새로 */
-const mechanicalRound = (states, ctx, origOf, merges) => {
+const mechanicalRound = (states, ctx, origOf, merges, { final = false } = {}) => {
   const queue = [];
   const warnings = [];
   const stale = new Set();
@@ -690,6 +690,18 @@ const mechanicalRound = (states, ctx, origOf, merges) => {
   }
   mech.revive = reviveAftermath(states, origOf, byPair, queue);
   mech.chain = chainCleanup(states, origOf, ctx.store, queue, stale);
+  // 규칙 3.4: 뒤 기록이 가리키는 standalone은 initial(앞 회차 도장을 흔들지 않게 마지막 회차에서만)
+  if (final) {
+    mech.pointed_standalone = 0;
+    const pointed = new Set();
+    for (const s of states.values()) if (live(s)) for (const p of s.record.prev_link_ids ?? []) pointed.add(p);
+    for (const st of states.values()) {
+      if (!live(st) || st.kind !== 'D' || st.record.progression !== 'standalone' || !pointed.has(st.link_id)) continue;
+      st.actions.push({ step: 'pointed_standalone', from: 'standalone', to: 'initial' });
+      st.record.progression = 'initial';
+      mech.pointed_standalone += 1;
+    }
+  }
   mech.split = splitEvidence(states, origOf, byPair, ctx.store, queue, warnings, byEnds);
   mech.dedupe = 0;
   mech.cited = 0;
@@ -792,7 +804,7 @@ export const pipeline = (run, { until = null } = {}) => {
   if (f2.errors.length) throw new Error(`P3F 2회차 입히기 오류 ${f2.errors.length}건:\n${f2.errors.join('\n')}`);
   for (const st of states.values()) if (st.status === 'split_pending' && st.followups?.some((x) => x.round === 2)) { st.semantic_validated = true; st.status = 'followup'; }
   stages.p3f2 = { applied: f2.applied, split: f2.added.length };
-  const round3 = mechanicalRound(states, ctx, origOf, merges);
+  const round3 = mechanicalRound(states, ctx, origOf, merges, { final: true });
   const sent2 = new Set([...queue1, ...result.queue2].map(queueKey));
   result.queue3 = round3.queue.filter((q) => !sent2.has(queueKey(q)));
   for (const st of states.values()) if (st.status === 'split_pending' && !st.semantic_validated) result.queue3.push({ kind: 'split_pending', link_ids: [st.link_id], note: '나눈 새 기록이 아직 1:1 판정을 받지 않음' });
@@ -838,6 +850,7 @@ const mechLines = (m) => [
   `- 철회 사슬: 일부 prev만 뺌 ${m.chain.pruned} · initial ${m.chain.to_initial} · standalone ${m.chain.to_standalone} · 조상으로 이음 ${m.chain.bridged} · 대기열 ${m.chain.queued}`,
   `- 분할 철회 근거: 이미 있음 ${m.split.covered} · 옮김 ${m.split.moved} · 대기열 ${m.split.queued}`,
   `- 같은 줄 지움 ${m.dedupe} · 인용된 보강 후보 올림 ${m.cited}줄 · tier 고침 ${m.tier}`,
+  ...(m.pointed_standalone != null ? [`- 뒤 기록이 가리키는 standalone → initial ${m.pointed_standalone}`] : []),
 ];
 
 const reportMarkdown = (s, queue, warnings, at) => {

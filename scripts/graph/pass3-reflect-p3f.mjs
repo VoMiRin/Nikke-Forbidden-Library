@@ -73,6 +73,8 @@ const contextOf = (st, states, idx, inItems) => {
   const r = st.record;
   const picked = [];
   const add = (o) => { if (o && o !== st && !inItems.has(o.link_id) && !picked.includes(o)) picked.push(o); };
+  // 나눈 새 기록은 원 기록을 먼저(쌍이 달라도 원 기록의 지금 상태를 보게)
+  if (st.split_from) add(states.get(st.split_from));
   if (st.kind === 'D') {
     const same = idx.byPair.get(r.pair_key) ?? [];
     for (const id of r.prev_link_ids ?? []) add(states.get(id));
