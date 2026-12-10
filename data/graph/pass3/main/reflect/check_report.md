@@ -1,18 +1,19 @@
-# Pass 3 반영 마지막 검사 (2026-12-10T01:47:04.753Z)
+# Pass 3 반영 마지막 검사 (2026-12-10T02:14:53.146Z)
 
-결과: **실패** — 오류 16 · 경고 1419 · 쓰지 않은 예외 0
+결과: **실패** — 오류 18 · 경고 1417 · 쓰지 않은 예외 0
 
 ## 오류
 
 | 코드 | 수 |
 |---|---|
 | SAME_STATE_DUP | 12 |
-| SPLIT_PENDING | 1 |
+| SPLIT_PENDING | 2 |
+| RATIONALE_EMPTY | 2 |
 | CHAIN_ORDER | 1 |
 | RATIONALE_RETRACTED_ID | 1 |
-| RATIONALE_EMPTY | 1 |
 
-- [SPLIT_PENDING] DR1__008__049__s1 — 나눈 새 기록이 1:1 판정을 받지 않았다
+- [SPLIT_PENDING] D1__008__038__s1 — 나눈 새 기록이 1:1 판정을 받지 않았다
+- [SPLIT_PENDING] DR1__008__045__s1 — 나눈 새 기록이 1:1 판정을 받지 않았다
 - [CHAIN_ORDER] D1__008__040, D1__008__039 — 앞 기록 연표 160가 이 기록 130보다 뒤다
 - [SAME_STATE_DUP] D1__014__029, D1__014__035 — 같은 쌍·종류가 같은 지지 줄 absolute_14:56-59을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
 - [SAME_STATE_DUP] D1__030__022, D1__030__025 — 같은 쌍·종류가 같은 지지 줄 red_ash_09:85-97을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
@@ -26,16 +27,17 @@
 - [SAME_STATE_DUP] D1__118__010, D1__118__009 — 같은 쌍·종류가 같은 지지 줄 goddess_fall_14:68-68을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
 - [SAME_STATE_DUP] D1__205__014, D1__205__015 — 같은 쌍·종류가 같은 지지 줄 volume_02:80-82을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
 - [SAME_STATE_DUP] D1__029__045, D1__029__071 — 같은 쌍·종류가 같은 지지 줄 goddess_fall_14:68-68을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [RATIONALE_RETRACTED_ID] DR1__011__021, DR1__011__020 — rationale이 철회 기록 DR1__011__020를 말한다
-- [RATIONALE_EMPTY] DR1__008__049__s1 — rationale이 없다
+- [RATIONALE_RETRACTED_ID] DR1__006__039, DR1__006__037 — rationale이 철회 기록 DR1__006__037를 말한다
+- [RATIONALE_EMPTY] D1__008__038__s1 — rationale이 없다
+- [RATIONALE_EMPTY] DR1__008__045__s1 — rationale이 없다
 
 ## 경고
 
 | 코드 | 수 |
 |---|---|
-| SHARED_EVIDENCE | 996 |
-| CHAIN_ORDER | 261 |
-| RATIONALE_RANGE | 84 |
+| SHARED_EVIDENCE | 994 |
+| CHAIN_ORDER | 262 |
+| RATIONALE_RANGE | 83 |
 | BIDIR_CLAIMANTS | 58 |
 | REF_UNREGISTERED | 19 |
 | SPLIT_LINES_LOST | 1 |
@@ -290,6 +292,7 @@
 - [CHAIN_ORDER] D1__030__064, D1__030__042 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] D1__031__033, D1__031__032 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] D1__036__005, D1__036__004 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__040__003, D1__040__059 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] D1__050__049, D1__050__048 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] D1__060__025, D1__060__024 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] D1__069__010, D1__069__009 — script로 이었는데 같은 이야기 근거가 없다
@@ -719,7 +722,7 @@
 - [SHARED_EVIDENCE] D1__028__005, D1__028__006 — 같은 쌍·종류가 같은 지지 줄 jackal_00:93-107을 함께 갖는다
 - [SHARED_EVIDENCE] D1__028__007, D1__028__008 — 같은 쌍·종류가 같은 지지 줄 jackal_04:171-178을 함께 갖는다
 - [SHARED_EVIDENCE] D1__028__008, D1__028__009 — 같은 쌍·종류가 같은 지지 줄 jackal_04:206-212을 함께 갖는다
-- [SHARED_EVIDENCE] DR1__006__036, DR1__006__038 — 같은 쌍·종류가 같은 지지 줄 blabla_crow_001:157-165을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__006__036, DR1__006__038 — 같은 쌍·종류가 같은 지지 줄 blabla_crow_001:157-165을 함께 갖는다
 - [SHARED_EVIDENCE] D1__029__005, D1__029__049 — 같은 쌍·종류가 같은 지지 줄 main_24_10:115-120을 함께 갖는다
 - [SHARED_EVIDENCE] D1__029__008, D1__029__053 — 같은 쌍·종류가 같은 지지 줄 d-outsiders_06:68-68을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__029__008, D1__029__055 — 같은 쌍·종류가 같은 지지 줄 d-outsiders_06:94-95을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
@@ -1140,7 +1143,6 @@
 - [SHARED_EVIDENCE] DR1__022__039, DR1__022__042 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
 - [SHARED_EVIDENCE] DR1__022__039, DR1__022__071 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
 - [SHARED_EVIDENCE] DR1__022__042, DR1__022__071 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
-- [SHARED_EVIDENCE] D1__191__017, D1__191__018 — 같은 쌍·종류가 같은 지지 줄 star_anis_23:151-151을 함께 갖는다
 - [SHARED_EVIDENCE] DR1__022__059, DR1__022__060 — 같은 쌍·종류가 같은 지지 줄 flower_park_04:2-4을 함께 갖는다
 - [SHARED_EVIDENCE] DR1__022__059, DR1__022__061 — 같은 쌍·종류가 같은 지지 줄 flower_park_04:2-4을 함께 갖는다
 - [SHARED_EVIDENCE] DR1__022__060, DR1__022__061 — 같은 쌍·종류가 같은 지지 줄 flower_park_04:2-4을 함께 갖는다
@@ -1208,7 +1210,6 @@
 - [SHARED_EVIDENCE] D1__166__095, D1__166__094 — 같은 쌍·종류가 같은 지지 줄 fool_metal_panic_13:64-64, fool_metal_panic_13:89-91을 함께 갖는다
 - [SHARED_EVIDENCE] D1__211__037, D1__211__038 — 같은 쌍·종류가 같은 지지 줄 blabla_talentum_003:56-61을 함께 갖는다
 - [SHARED_EVIDENCE] D1__212__023, D1__212__024 — 같은 쌍·종류가 같은 지지 줄 blabla_bunnyx777_004:87-95을 함께 갖는다
-- [SHARED_EVIDENCE] D1__007__024, D1__007__027 — 같은 쌍·종류가 같은 지지 줄 blabla_scouting_004:142-142을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__008__052, D1__008__053 — 같은 쌍·종류가 같은 지지 줄 wordless_12:12-18을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__168__025, D1__168__026 — 같은 쌍·종류가 같은 지지 줄 main_09_13:38-38, main_09_13:456-461, main_09_13:480-483을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__017__016, D1__017__018 — 같은 쌍·종류가 같은 지지 줄 main_05_07:20-20을 함께 갖는다
@@ -1392,7 +1393,6 @@
 - [RATIONALE_RANGE] D1__024__023 — main_13_14 L40~L40는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__030__046 — blabla_laplace_001 L16~L16는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] DR1__008__042 — main_27_00 L203~L203는 이 기록의 근거 줄 범위 밖이다
-- [RATIONALE_RANGE] DR1__008__045 — chapter_50_21 L21~L28는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__049__007 — main_27_06 L12~L12는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__089__049 — n102_03 L44~L45는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__093__012 — cherry_blossom_13 L111~L111는 이 기록의 근거 줄 범위 밖이다
