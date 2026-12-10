@@ -6,6 +6,7 @@
 //
 //   node scripts/graph/pass3-reflect.mjs build [--run=main]      → reflect/state.json, reflect/queue.json, reflect/reflect_report.md
 //   node scripts/graph/pass3-reflect.mjs followups [--run=main]  → reflect/followups.json(P3F 1회차 대상)
+//   node scripts/graph/pass3-reflect.mjs check [--run=main]      → reflect/check_report.md(설계 9절 마지막 검사, 오류 있으면 종료 코드 1)
 //   node scripts/graph/pass3-reflect.mjs followups --round=2      → reflect/followups_r2.json(P3F 2회차 대상: 대기열 2 + 손 과제 followups_manual_r2.json)
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -39,6 +40,8 @@ export const rpaths = (run) => {
     manual2: path.join(root, 'followups_manual_r2.json'),
     followups2: path.join(root, 'followups_r2.json'),
     manual3: path.join(root, 'followups_manual_r3.json'),
+    checkReport: path.join(root, 'check_report.md'),
+    checkExceptions: path.join(root, 'check_exceptions.json'),
     followups3: path.join(root, 'followups_r3.json'),
   };
 };
@@ -922,6 +925,18 @@ const main = async () => {
     console.log(`[build] 기계 정리 ${JSON.stringify(summary.mechanical)}`);
     console.log(`[build] 대기열 ${JSON.stringify(summary.queue)}, 경고 ${JSON.stringify(summary.warnings)}`);
     console.log(`[build] → ${relPath(R.state)}, ${relPath(R.queue)}, ${relPath(R.report)} (${((Date.now() - t0) / 1000).toFixed(1)}초)`);
+    return;
+  }
+  if (cmd === 'check') {
+    const { checkStates, checkReportMarkdown } = await import('./pass3-reflect-check.mjs');
+    const R = rpaths(run);
+    const res = pipeline(run);
+    const out = checkStates(res, { exceptionsFile: R.checkExceptions, mechanicalRound: (states) => mechanicalRound(states, res.ctx, res.origOf, res.merges, { final: true }) });
+    fs.writeFileSync(R.checkReport, checkReportMarkdown(out, new Date().toISOString()));
+    const tallyOf = (l) => JSON.stringify(l.reduce((m, x) => ((m[x.code] = (m[x.code] ?? 0) + 1), m), {}));
+    console.log(`[check] ${out.errors.length ? '실패' : '통과'}: 오류 ${out.errors.length} ${tallyOf(out.errors)}, 경고 ${out.warnings.length} ${tallyOf(out.warnings)}, 쓰지 않은 예외 ${out.unusedExceptions.length}`);
+    console.log(`[check] → ${relPath(R.checkReport)}`);
+    if (out.errors.length) process.exitCode = 1;
     return;
   }
   if (cmd === 'followups' && Number(argValue(args, 'round') ?? 1) >= 2) {
