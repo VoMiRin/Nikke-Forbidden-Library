@@ -967,6 +967,29 @@ const main = async () => {
     console.log(`[build] → ${relPath(R.state)}, ${relPath(R.queue)}, ${relPath(R.report)} (${((Date.now() - t0) / 1000).toFixed(1)}초)`);
     return;
   }
+  if (cmd === 'revive-audit-input' || cmd === 'revive-audit-status' || cmd === 'revive-audit-check') {
+    const A = await import('./pass3-reflect-audit.mjs');
+    const R = rpaths(run);
+    if (cmd === 'revive-audit-input') {
+      const key = await A.buildReviveAudit({ run, res: pipeline(run), reflectRoot: R.root });
+      for (const b of key.bundles) console.log(`[revive-audit-input] ${b.bundle_id}: 카드 ${b.cards} | 입력 ${b.input_chars.toLocaleString()}자, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
+      console.log(`[revive-audit-input] 되살린 기록 ${key.entries.length}장 → ${relPath(path.join(R.root, 'audit_key_revive.json'))}`);
+      return;
+    }
+    if (cmd === 'revive-audit-status') {
+      const rows = A.reviveAuditStatus({ run, reflectRoot: R.root });
+      for (const b of rows) console.log(`[${b.tag}] ${b.bundle_id}`);
+      console.log(`[revive-audit-status] done ${rows.filter((b) => b.tag === 'done').length}/${rows.length}`);
+      return;
+    }
+    const r = A.reviveAuditCheck({ run, reflectRoot: R.root });
+    if (r.status === 'incomplete') { console.log(`[revive-audit-check] 감사가 끝나지 않은 묶음 ${r.notDone.join(', ')}`); process.exitCode = 1; return; }
+    const by = {};
+    for (const x of r.disagreements) by[x.cmp.disagree] = (by[x.cmp.disagree] ?? 0) + 1;
+    console.log(`[revive-audit-check] 카드 ${r.audited}장, 갈림 ${r.disagreements.length}건 ${JSON.stringify(by)} → ${relPath(r.out)}`);
+    return;
+  }
+
   if (cmd === 'check') {
     const { checkStates, checkReportMarkdown } = await import('./pass3-reflect-check.mjs');
     const R = rpaths(run);

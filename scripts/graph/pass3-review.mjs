@@ -219,7 +219,7 @@ const rangesOfVerdict = (v) => {
   for (const f of v.upgrade_flags ?? []) (f.line_refs ?? []).forEach(ev);
   return out;
 };
-const byScene = (ranges, store) => {
+export const byScene = (ranges, store) => {
   const m = new Map();
   for (const [sid, a, b] of ranges) {
     if (!store.has(sid)) continue;
@@ -228,7 +228,7 @@ const byScene = (ranges, store) => {
   }
   return m;
 };
-const timelineMap = (obj) => new Map(Object.entries(obj ?? {}).map(([sid, n]) => [sid, { history_order: n }]));
+export const timelineMap = (obj) => new Map(Object.entries(obj ?? {}).map(([sid, n]) => [sid, { history_order: n }]));
 
 // ---------------------------------------------------------------------------
 // 회차군
@@ -972,7 +972,7 @@ const buildAudit = async (run, g, { expandFixes = false, rates = AUDIT_RATES } =
   return { key, added: newBundles, pending, population: Object.fromEntries([...byStratum].map(([s, ids]) => [s, ids.length])) };
 };
 
-const stringifyAuditBundle = (b) => {
+export const stringifyAuditBundle = (b) => {
   const lines = ['{'];
   const entries = Object.entries(b);
   entries.forEach(([k, v], i) => {
