@@ -1,20 +1,13 @@
-# Pass 3 반영 마지막 검사 (2026-12-10T02:16:47.326Z)
+# Pass 3 반영 마지막 검사 (2026-12-10T02:29:32.961Z)
 
-결과: **실패** — 오류 5 · 경고 1424 · 쓰지 않은 예외 0
+결과: **통과** · 경고 1424 · 쓰지 않은 예외 0
 
 ## 오류
 
 | 코드 | 수 |
 |---|---|
-| SPLIT_PENDING | 2 |
-| RATIONALE_EMPTY | 2 |
-| RATIONALE_RETRACTED_ID | 1 |
 
-- [SPLIT_PENDING] D1__008__038__s1 — 나눈 새 기록이 1:1 판정을 받지 않았다
-- [SPLIT_PENDING] DR1__008__045__s1 — 나눈 새 기록이 1:1 판정을 받지 않았다
-- [RATIONALE_RETRACTED_ID] DR1__006__039, DR1__006__037 — rationale이 철회 기록 DR1__006__037를 말한다
-- [RATIONALE_EMPTY] D1__008__038__s1 — rationale이 없다
-- [RATIONALE_EMPTY] DR1__008__045__s1 — rationale이 없다
+
 
 ## 경고
 
