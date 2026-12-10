@@ -1,75 +1,44 @@
-# Pass 3 반영 마지막 검사 (2026-12-10T01:19:38.900Z)
+# Pass 3 반영 마지막 검사 (2026-12-10T01:47:04.753Z)
 
-결과: **실패** — 오류 48 · 경고 1620 · 쓰지 않은 예외 0
+결과: **실패** — 오류 16 · 경고 1419 · 쓰지 않은 예외 0
 
 ## 오류
 
 | 코드 | 수 |
 |---|---|
-| SAME_STATE_DUP | 46 |
+| SAME_STATE_DUP | 12 |
+| SPLIT_PENDING | 1 |
 | CHAIN_ORDER | 1 |
-| RATIONALE | 1 |
+| RATIONALE_RETRACTED_ID | 1 |
+| RATIONALE_EMPTY | 1 |
 
+- [SPLIT_PENDING] DR1__008__049__s1 — 나눈 새 기록이 1:1 판정을 받지 않았다
 - [CHAIN_ORDER] D1__008__040, D1__008__039 — 앞 기록 연표 160가 이 기록 130보다 뒤다
-- [SAME_STATE_DUP] DR1__001__119, DR1__001__131 — 같은 쌍·종류가 같은 지지 줄 fading_affection_3103:2-9을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__011__009, D1__011__011 — 같은 쌍·종류가 같은 지지 줄 yuni_01:47-52을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__011__006, D1__011__007 — 같은 쌍·종류가 같은 지지 줄 main_24_05:55-63을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
 - [SAME_STATE_DUP] D1__014__029, D1__014__035 — 같은 쌍·종류가 같은 지지 줄 absolute_14:56-59을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__021__031, D1__021__032 — 같은 쌍·종류가 같은 지지 줄 project_matis_25:177-180을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__021__039, D1__021__040 — 같은 쌍·종류가 같은 지지 줄 main_35_14:95-100을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
 - [SAME_STATE_DUP] D1__030__022, D1__030__025 — 같은 쌍·종류가 같은 지지 줄 red_ash_09:85-97을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__037__003, D1__037__036 — 같은 쌍·종류가 같은 지지 줄 mica_02:65-67을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
 - [SAME_STATE_DUP] D1__043__003, D1__043__004 — 같은 쌍·종류가 같은 지지 줄 blabla_guillotine_002:3-8을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
 - [SAME_STATE_DUP] D1__046__041, D1__046__042 — 같은 쌍·종류가 같은 지지 줄 main_26_08:74-77을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] DR1__009__045, DR1__009__046 — 같은 쌍·종류가 같은 지지 줄 old_tales_mini_memory_17:2-5, old_tales_05:32-35을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
 - [SAME_STATE_DUP] D1__054__031, D1__054__033 — 같은 쌍·종류가 같은 지지 줄 blabla_cinderella_003:33-47을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
 - [SAME_STATE_DUP] D1__055__008, D1__055__009 — 같은 쌍·종류가 같은 지지 줄 old_tales_13:57-60을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] DR1__011__022, DR1__011__020 — 같은 쌍·종류가 같은 지지 줄 mudfish_10:32-33을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__064__016, D1__064__038 — 같은 쌍·종류가 같은 지지 줄 main_46_08:142-144을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__075__019, D1__075__020 — 같은 쌍·종류가 같은 지지 줄 dirty_backyard_11:45-46을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
 - [SAME_STATE_DUP] D1__080__028, D1__080__029 — 같은 쌍·종류가 같은 지지 줄 chapter_49_08:186-193을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__100__026, D1__100__027 — 같은 쌍·종류가 같은 지지 줄 helm_02:3-3, helm_02:10-10을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__100__039, D1__100__083 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:48-48을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
 - [SAME_STATE_DUP] D1__101__011, D1__101__012 — 같은 쌍·종류가 같은 지지 줄 helm_02:2-4을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__103__041, D1__103__042 — 같은 쌍·종류가 같은 지지 줄 colorless_12:136-138을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__108__014, D1__108__013 — 같은 쌍·종류가 같은 지지 줄 alone_survivor_12:161-164, alone_survivor_12:174-180을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__110__004, D1__110__006 — 같은 쌍·종류가 같은 지지 줄 mica_03:121-121을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__110__008, D1__110__009 — 같은 쌍·종류가 같은 지지 줄 mica_01:90-92, mica_01:119-120을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__110__022, D1__110__021 — 같은 쌍·종류가 같은 지지 줄 neverland_04:199-200을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
 - [SAME_STATE_DUP] D1__110__061, D1__110__062 — 같은 쌍·종류가 같은 지지 줄 anchor_02:106-107을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__112__063, D1__112__062 — 같은 쌍·종류가 같은 지지 줄 lion_heart_09:84-87을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__113__003, D1__113__004 — 같은 쌍·종류가 같은 지지 줄 biscuit_04:24-24을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
 - [SAME_STATE_DUP] D1__118__010, D1__118__009 — 같은 쌍·종류가 같은 지지 줄 goddess_fall_14:68-68을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__130__074, D1__130__075 — 같은 쌍·종류가 같은 지지 줄 coin_rush_show_down_12:92-93을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__134__040, D1__134__042 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_22:142-154을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] DR1__022__044, DR1__022__043 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:140-141을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__192__024, D1__192__026 — 같은 쌍·종류가 같은 지지 줄 project_matis_11:91-92, project_matis_11:101-102을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__161__010, D1__161__011 — 같은 쌍·종류가 같은 지지 줄 theater_00:41-45을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__205__014, D1__205__015 — 같은 쌍·종류가 같은 지지 줄 volume_02:63-63, volume_02:80-82을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__205__024, D1__205__023 — 같은 쌍·종류가 같은 지지 줄 sin_04:159-162을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__205__031, D1__205__030 — 같은 쌍·종류가 같은 지지 줄 sin_04:161-162을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__007__023, D1__007__024 — 같은 쌍·종류가 같은 지지 줄 main_02_09:19-20을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__205__014, D1__205__015 — 같은 쌍·종류가 같은 지지 줄 volume_02:80-82을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
 - [SAME_STATE_DUP] D1__029__045, D1__029__071 — 같은 쌍·종류가 같은 지지 줄 goddess_fall_14:68-68을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__176__021, D1__176__022 — 같은 쌍·종류가 같은 지지 줄 chapter_50_01:283-283, chapter_50_01:291-291, chapter_50_01:294-294을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__118__012, D1__118__013 — 같은 쌍·종류가 같은 지지 줄 second_affection_06:48-51을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__134__026, D1__134__027 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_10:21-27을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__138__056, D1__138__057 — 같은 쌍·종류가 같은 지지 줄 over_the_horizon_13:250-252을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__205__027, D1__205__026 — 같은 쌍·종류가 같은 지지 줄 sin_04:159-162, sin_04:177-178을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__100__037, D1__100__079 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:54-60을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [SAME_STATE_DUP] D1__202__042, D1__202__043 — 같은 쌍·종류가 같은 지지 줄 brid_02:205-208을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
-- [RATIONALE] C1__273__020 — 등록 장면이 아니다: memory_1225
+- [RATIONALE_RETRACTED_ID] DR1__011__021, DR1__011__020 — rationale이 철회 기록 DR1__011__020를 말한다
+- [RATIONALE_EMPTY] DR1__008__049__s1 — rationale이 없다
 
 ## 경고
 
 | 코드 | 수 |
 |---|---|
-| SHARED_EVIDENCE | 1004 |
-| CHAIN_ORDER | 260 |
-| BIDIR_CLAIMANTS | 250 |
+| SHARED_EVIDENCE | 996 |
+| CHAIN_ORDER | 261 |
 | RATIONALE_RANGE | 84 |
+| BIDIR_CLAIMANTS | 58 |
 | REF_UNREGISTERED | 19 |
-| SPLIT_LINES_LOST | 2 |
-| SELF_LOOP | 1 |
+| SPLIT_LINES_LOST | 1 |
 
 - [REF_UNREGISTERED] B1__character_episodes__디젤__001 — target[0]: 미등록 대상 '디젤의 동생'(entity_id 없음, Pass 4에서 만들 후보)
 - [REF_UNREGISTERED] B1__character_episodes__로산나__rj__001 — target[0]: 미등록 대상 '안토니의 잔당'(entity_id 없음, Pass 4에서 만들 후보)
@@ -308,6 +277,7 @@
 - [CHAIN_ORDER] DR1__002__020, DR1__002__019 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] D1__006__009, D1__006__008 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] D1__006__010, D1__006__008 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__007__024, D1__007__023 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] D1__008__055, D1__008__054 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] D1__016__051, D1__016__050 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] D1__016__056, D1__016__055 — script로 이었는데 같은 이야기 근거가 없다
@@ -841,7 +811,6 @@
 - [SHARED_EVIDENCE] DR1__009__033, DR1__009__029 — 같은 쌍·종류가 같은 지지 줄 grave_02:130-132을 함께 갖는다
 - [SHARED_EVIDENCE] DR1__009__037, DR1__009__028 — 같은 쌍·종류가 같은 지지 줄 cinderella_00:19-21을 함께 갖는다
 - [SHARED_EVIDENCE] DR1__009__051, DR1__009__052 — 같은 쌍·종류가 같은 지지 줄 old_tales_02:24-27을 함께 갖는다
-- [SHARED_EVIDENCE] DR1__009__045, DR1__009__050 — 같은 쌍·종류가 같은 지지 줄 old_tales_05:32-35을 함께 갖는다
 - [SHARED_EVIDENCE] DR1__009__046, DR1__009__050 — 같은 쌍·종류가 같은 지지 줄 old_tales_05:32-35을 함께 갖는다
 - [SHARED_EVIDENCE] D1__054__009, D1__054__010 — 같은 쌍·종류가 같은 지지 줄 main_32_12:329-329을 함께 갖는다
 - [SHARED_EVIDENCE] D1__054__053, D1__054__054 — 같은 쌍·종류가 같은 지지 줄 blabla_cinderella_001:71-79, blabla_cinderella_001:80-81을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
@@ -992,14 +961,13 @@
 - [SHARED_EVIDENCE] D1__099__009, D1__099__010 — 같은 쌍·종류가 같은 지지 줄 blabla_xxx_001:36-41을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
 - [SHARED_EVIDENCE] D1__099__026, D1__099__019 — 같은 쌍·종류가 같은 지지 줄 blabla_mary_004:9-17을 함께 갖는다
 - [SHARED_EVIDENCE] D1__099__050, D1__099__066 — 같은 쌍·종류가 같은 지지 줄 leona_02:104-108을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__100__026, D1__100__027 — 같은 쌍·종류가 같은 지지 줄 helm_02:3-3, helm_02:10-10을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
 - [SHARED_EVIDENCE] D1__100__058, D1__100__059 — 같은 쌍·종류가 같은 지지 줄 blabla_mast_005:51-51을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
 - [SHARED_EVIDENCE] D1__100__062, D1__100__096 — 같은 쌍·종류가 같은 지지 줄 blabla_romanticvalentine_004:81-83을 함께 갖는다
 - [SHARED_EVIDENCE] D1__100__053, D1__100__095 — 같은 쌍·종류가 같은 지지 줄 blabla_mast_001:142-150을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__100__039, D1__100__086 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:48-48을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
 - [SHARED_EVIDENCE] D1__100__039, D1__100__084 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:48-48을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
-- [SHARED_EVIDENCE] D1__100__086, D1__100__083 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:48-48을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
 - [SHARED_EVIDENCE] D1__100__086, D1__100__084 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:48-48을 함께 갖는다
-- [SHARED_EVIDENCE] D1__100__083, D1__100__084 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:34-35, golden_ship_12:48-48을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__101__003, D1__101__004 — 같은 쌍·종류가 같은 지지 줄 sea_you_again_25:34-36을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__101__051, D1__101__052 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_49:13-13을 함께 갖는다
 - [SHARED_EVIDENCE] D1__101__055, D1__101__056 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_49:13-13을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
@@ -1011,9 +979,7 @@
 - [SHARED_EVIDENCE] D1__109__008, D1__109__009 — 같은 쌍·종류가 같은 지지 줄 vesti_tactical_01:248-248을 함께 갖는다
 - [SHARED_EVIDENCE] D1__109__041, D1__109__044 — 같은 쌍·종류가 같은 지지 줄 vesti_tactical_00:91-91을 함께 갖는다
 - [SHARED_EVIDENCE] D1__110__014, D1__110__009 — 같은 쌍·종류가 같은 지지 줄 mica_03:105-113을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
-- [SHARED_EVIDENCE] D1__110__004, D1__110__005 — 같은 쌍·종류가 같은 지지 줄 mica_03:121-121을 함께 갖는다
 - [SHARED_EVIDENCE] D1__110__005, D1__110__006 — 같은 쌍·종류가 같은 지지 줄 mica_03:121-121을 함께 갖는다
-- [SHARED_EVIDENCE] D1__110__008, D1__110__010 — 같은 쌍·종류가 같은 지지 줄 mica_01:119-120을 함께 갖는다
 - [SHARED_EVIDENCE] D1__110__009, D1__110__010 — 같은 쌍·종류가 같은 지지 줄 mica_01:119-120을 함께 갖는다
 - [SHARED_EVIDENCE] D1__110__019, D1__110__020 — 같은 쌍·종류가 같은 지지 줄 neverland_15:94-95을 함께 갖는다
 - [SHARED_EVIDENCE] D1__110__060, D1__110__059 — 같은 쌍·종류가 같은 지지 줄 mica_snowbuddy_04:2-2을 함께 갖는다
@@ -1062,8 +1028,6 @@
 - [SHARED_EVIDENCE] D1__130__024, D1__130__025 — 같은 쌍·종류가 같은 지지 줄 footstep_walk_run_12:183-185을 함께 갖는다
 - [SHARED_EVIDENCE] D1__130__035, D1__130__036 — 같은 쌍·종류가 같은 지지 줄 mana_03:91-103을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__130__050, D1__130__051 — 같은 쌍·종류가 같은 지지 줄 wisdom_spring_12:37-37을 함께 갖는다
-- [SHARED_EVIDENCE] D1__130__074, D1__130__076 — 같은 쌍·종류가 같은 지지 줄 coin_rush_show_down_12:92-93을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
-- [SHARED_EVIDENCE] D1__130__075, D1__130__076 — 같은 쌍·종류가 같은 지지 줄 coin_rush_show_down_12:92-93을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__130__082, D1__130__083 — 같은 쌍·종류가 같은 지지 줄 sin_swiftbunny_04:72-74을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__130__061, D1__130__062 — 같은 쌍·종류가 같은 지지 줄 blabla_sin_002:77-82을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__131__030, D1__131__031 — 같은 쌍·종류가 같은 지지 줄 blabla_anchor_005:122-127을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
@@ -1072,7 +1036,6 @@
 - [SHARED_EVIDENCE] D1__133__060, D1__133__061 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_22:142-153을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__134__007, D1__134__008 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_10:108-109을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__134__040, D1__134__041 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_22:142-154을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
-- [SHARED_EVIDENCE] D1__134__042, D1__134__041 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_22:142-154을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__134__057, D1__134__058 — 같은 쌍·종류가 같은 지지 줄 wave_to_you_22:106-114을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] DR4__001__005, DR4__001__006 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23, sin_editor_02:53-54, sin_editor_02:113-127을 함께 갖는다
 - [SHARED_EVIDENCE] DR1__021__046, DR1__021__047 — 같은 쌍·종류가 같은 지지 줄 phantom_00:28-29, arcane_archive_02:22-23을 함께 갖는다
@@ -1177,6 +1140,7 @@
 - [SHARED_EVIDENCE] DR1__022__039, DR1__022__042 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
 - [SHARED_EVIDENCE] DR1__022__039, DR1__022__071 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
 - [SHARED_EVIDENCE] DR1__022__042, DR1__022__071 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] D1__191__017, D1__191__018 — 같은 쌍·종류가 같은 지지 줄 star_anis_23:151-151을 함께 갖는다
 - [SHARED_EVIDENCE] DR1__022__059, DR1__022__060 — 같은 쌍·종류가 같은 지지 줄 flower_park_04:2-4을 함께 갖는다
 - [SHARED_EVIDENCE] DR1__022__059, DR1__022__061 — 같은 쌍·종류가 같은 지지 줄 flower_park_04:2-4을 함께 갖는다
 - [SHARED_EVIDENCE] DR1__022__060, DR1__022__061 — 같은 쌍·종류가 같은 지지 줄 flower_park_04:2-4을 함께 갖는다
@@ -1322,13 +1286,11 @@
 - [SHARED_EVIDENCE] D1__157__057, D1__157__059 — 같은 쌍·종류가 같은 지지 줄 할아범_00:108-116을 함께 갖는다
 - [SHARED_EVIDENCE] D1__204__030, D1__204__029 — 같은 쌍·종류가 같은 지지 줄 yan_04:8-8을 함께 갖는다
 - [SHARED_EVIDENCE] D1__205__027, D1__205__028 — 같은 쌍·종류가 같은 지지 줄 sin_04:159-162을 함께 갖는다
-- [SHARED_EVIDENCE] D1__205__028, D1__205__026 — 같은 쌍·종류가 같은 지지 줄 sin_04:159-162을 함께 갖는다
 - [SHARED_EVIDENCE] D1__164__068, D1__164__069 — 같은 쌍·종류가 같은 지지 줄 nero_04:187-188을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__208__029, D1__208__028 — 같은 쌍·종류가 같은 지지 줄 arcana_fortunemate_01:49-53을 함께 갖는다
 - [SHARED_EVIDENCE] D1__022__030, D1__022__044 — 같은 쌍·종류가 같은 지지 줄 blabla_absolut_003:3-8을 함께 갖는다
 - [SHARED_EVIDENCE] D1__178__050, D1__178__051 — 같은 쌍·종류가 같은 지지 줄 queen's_order_11:2-6을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__100__037, D1__100__080 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:54-60을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
-- [SHARED_EVIDENCE] D1__100__079, D1__100__080 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:34-35, golden_ship_12:54-60을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__182__031, D1__182__032 — 같은 쌍·종류가 같은 지지 줄 jinx_player_13:87-96을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__125__064, D1__125__065 — 같은 쌍·종류가 같은 지지 줄 miranda_04:168-170을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__131__042, D1__131__043 — 같은 쌍·종류가 같은 지지 줄 romantic_valentine_11:48-58을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
@@ -1354,259 +1316,65 @@
 - [SHARED_EVIDENCE] D1__208__017, D1__208__018 — 같은 쌍·종류가 같은 지지 줄 eunhwa_tactical_02:105-106을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__166__089, D1__166__090 — 같은 쌍·종류가 같은 지지 줄 fool_metal_panic_12:68-69을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
 - [SHARED_EVIDENCE] D1__166__097, D1__166__098 — 같은 쌍·종류가 같은 지지 줄 blabla_mast_003:182-196을 함께 갖는다
-- [SPLIT_LINES_LOST] D1__006__002 — 같은 상태 분할 철회인데 살아 있는 같은 쌍 기록에 없는 줄: main_02_10:4-5
 - [SPLIT_LINES_LOST] D1__184__034 — 같은 상태 분할 철회인데 살아 있는 같은 쌍 기록에 없는 줄: romantic_valentine_14:100-103
-- [BIDIR_CLAIMANTS] D1__009__016 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__010__017 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__013__019 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__018__009 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__018__020 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__019__005 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__026__048 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__030__036 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__031__043 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__032__010 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__033__014 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__033__016 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__034__004 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__056__012 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__036__015 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__036__016 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__040__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__040__046 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__040__047 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__007__067 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__056__046 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__044__045 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__045__042 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__170__012 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__055__010 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__055__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__055__033 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__056__003 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__056__005 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__060__019 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__060__033 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__062__006 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__062__023 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__062__027 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__062__028 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__062__043 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__063__035 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__063__039 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__064__012 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__064__045 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__067__063 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__068__050 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__069__023 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__069__054 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__069__055 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__072__016 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__073__041 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__073__042 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__076__050 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__175__029 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__175__033 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__079__046 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__084__008 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__084__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__085__083 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__085__070 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__085__108 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__085__133 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__084__036 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__177__003 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__087__024 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__087__025 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__087__044 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__091__029 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__094__010 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__094__066 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__096__009 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__098__025 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__098__026 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__107__002 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__109__036 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__109__037 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__110__038 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__110__078 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DI2__005__021 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__115__040 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__127__027 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__183__028 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__136__088 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__136__090 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__136__114 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__143__003 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__146__003 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__146__046 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__147__031 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__147__039 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__147__047 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__149__057 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__191__018 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__193__006 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__194__049 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__194__050 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__165__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__209__045 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__001__094 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__001__095 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__010__012 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__010__018 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__018__068 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__019__041 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__019__042 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__019__053 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__019__054 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__026__042 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__006__036 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__030__041 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__032__027 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__033__015 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__034__033 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__034__037 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__040__003 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__040__028 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__045__009 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__045__030 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__046__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__046__029 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__047__009 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__008__046 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__049__002 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__049__009 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__049__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__049__012 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__050__036 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__051__037 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__053__014 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__056__043 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__059__004 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__011__007 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__060__018 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__061__034 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__063__004 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__063__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__063__014 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__063__015 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__063__016 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__064__026 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__011__038 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__073__037 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__174__005 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__073__040 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__073__043 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__073__045 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__074__004 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__174__010 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__076__010 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__174__027 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__076__012 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__076__013 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__076__039 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__077__016 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__077__017 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__175__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__013__032 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__079__045 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__080__048 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__176__021 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__176__022 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__176__056 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__084__041 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__177__001 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__177__017 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__087__039 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__094__018 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__094__019 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__094__022 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__094__063 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DI2__005__006 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__180__001 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [SELF_LOOP] D1__180__025 — 자기 고리인데 affinity_or_trust다
-- [BIDIR_CLAIMANTS] DI2__006__061 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__137__057 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__187__021 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__148__062 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__191__009 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__191__029 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__152__079 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__196__030 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__001__078 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__002__028 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__004__023 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__010__034 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__019__043 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__020__030 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__020__042 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__020__053 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__025__035 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__025__038 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__032__024 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__034__042 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__037__019 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__037__020 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__037__033 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__040__048 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__008__013 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__059__032 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__011__005 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__066__026 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__066__027 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__069__017 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__069__035 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__074__041 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__076__015 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__090__020 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__093__003 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__098__024 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__100__019 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__100__045 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__103__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__103__031 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__017__022 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__017__028 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__110__030 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__112__042 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__180__035 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__180__036 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__114__028 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__117__031 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__181__016 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__182__008 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__182__009 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__122__052 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DI2__006__029 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__125__022 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__126__047 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DI2__007__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DI2__007__014 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__019__018 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__020__037 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__020__052 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] DR1__020__054 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__140__038 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__145__034 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__145__035 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__145__036 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__149__061 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__193__028 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__155__085 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__197__014 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__197__029 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__198__034 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__199__007 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__199__031 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__200__006 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__161__050 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__162__021 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__202__045 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__202__046 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__162__054 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__205__061 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__206__002 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
-- [BIDIR_CLAIMANTS] D1__206__022 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__007__067 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__170__012 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__055__010 — 쌍방 claimed인데 claimants에 끝점 한쪽만 있다(결정 30: 상대 확인이 근거에 없으면 단방향)
+- [BIDIR_CLAIMANTS] D1__055__011 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__062__027 — 쌍방 claimed인데 claimants에 끝점 한쪽만 있다(결정 30: 상대 확인이 근거에 없으면 단방향)
+- [BIDIR_CLAIMANTS] D1__067__063 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__073__041 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__073__042 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__079__046 — 쌍방 claimed인데 claimants에 끝점 한쪽만 있다(결정 30: 상대 확인이 근거에 없으면 단방향)
+- [BIDIR_CLAIMANTS] D1__087__024 — 쌍방 claimed인데 claimants에 끝점 한쪽만 있다(결정 30: 상대 확인이 근거에 없으면 단방향)
+- [BIDIR_CLAIMANTS] D1__087__044 — 쌍방 claimed인데 claimants에 끝점 한쪽만 있다(결정 30: 상대 확인이 근거에 없으면 단방향)
+- [BIDIR_CLAIMANTS] D1__098__025 — 쌍방 claimed인데 claimants에 끝점 한쪽만 있다(결정 30: 상대 확인이 근거에 없으면 단방향)
+- [BIDIR_CLAIMANTS] D1__098__026 — 쌍방 claimed인데 claimants에 끝점 한쪽만 있다(결정 30: 상대 확인이 근거에 없으면 단방향)
+- [BIDIR_CLAIMANTS] D1__146__003 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__147__031 — 쌍방 claimed인데 claimants에 끝점 한쪽만 있다(결정 30: 상대 확인이 근거에 없으면 단방향)
+- [BIDIR_CLAIMANTS] D1__147__047 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__149__057 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__191__018 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__193__006 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__165__011 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__019__053 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__019__054 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__026__042 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__033__015 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__040__003 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__049__012 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__056__043 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__063__011 — 쌍방 claimed인데 claimants에 끝점 한쪽만 있다(결정 30: 상대 확인이 근거에 없으면 단방향)
+- [BIDIR_CLAIMANTS] D1__064__026 — 쌍방 claimed인데 claimants에 끝점 한쪽만 있다(결정 30: 상대 확인이 근거에 없으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__011__038 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__073__037 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__073__040 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__073__043 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__073__045 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__076__010 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__077__016 — 쌍방 claimed인데 claimants에 끝점 한쪽만 있다(결정 30: 상대 확인이 근거에 없으면 단방향)
+- [BIDIR_CLAIMANTS] D1__175__011 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__176__022 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__180__001 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] DI2__006__061 — 쌍방 claimed인데 claimants에 끝점 한쪽만 있다(결정 30: 상대 확인이 근거에 없으면 단방향)
+- [BIDIR_CLAIMANTS] D1__187__021 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__191__009 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__191__029 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__196__030 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] DR1__002__028 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] DR1__004__023 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__019__043 — 쌍방 claimed인데 claimants에 끝점 한쪽만 있다(결정 30: 상대 확인이 근거에 없으면 단방향)
+- [BIDIR_CLAIMANTS] D1__059__032 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__076__015 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] DR1__020__052 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__149__061 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__197__014 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__197__029 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__198__034 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__199__007 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__200__006 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__202__045 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
+- [BIDIR_CLAIMANTS] D1__202__046 — 쌍방 claimed인데 끝점이 인물이 아니다(단체 일원의 말은 그 단체 한쪽 주장, 12-10)
 - [RATIONALE_RANGE] DR1__002__034 — main_02_13 L163~L163는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] DR1__002__034 — main_11_04 L26~L26는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__012__010 — footstep_walk_run_19 L70~L70는 이 기록의 근거 줄 범위 밖이다

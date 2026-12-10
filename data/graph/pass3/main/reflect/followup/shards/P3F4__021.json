@@ -1,0 +1,407 @@
+{
+ "schema_version": "pass3-followup-shard-0.1.0",
+ "bundle_id": "P3F4__021",
+ "items": [
+  {
+   "link_id": "D1__184__034",
+   "task": "followup",
+   "verdict": "RETRACT",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "record_whole",
+     "code": "SAME_STATE_SPLIT",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "romantic_valentine_05",
+       "line_start": 24,
+       "line_end": 26,
+       "quote": "스윗 조니 Ver.2.14: ···나는 업그레이드되었다.\n스윗 조니 Ver.2.14: 그래··· 지금의 나는 스윗 조니 Ver.2.14!\n스윗 조니 Ver.2.14: 부르기 어려우니 그냥 조니라고 불러도 좋다!"
+      },
+      {
+       "scene_id": "romantic_valentine_14",
+       "line_start": 100,
+       "line_end": 103,
+       "quote": "스윗 조니 Ver.2.14: 기억하고 있나 보군. 난 업그레이드 됐다.\n프리바티: 업그레이드라고요···?\n스윗 조니 Ver.2.14: 지금의 나는 스윗 조니 Ver.2.14.\n스윗 조니 Ver.2.14: 편하게 조니라고 불러도 된다."
+      }
+     ]
+    }
+   ],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__192__024",
+   "task": "followup",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "supporting_evidence",
+     "code": "EVIDENCE_NOT_SUPPORT",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "project_matis_11",
+       "line_start": 92,
+       "line_end": 92,
+       "quote": "지엔: 섭섭하게~"
+      },
+      {
+       "scene_id": "project_matis_11",
+       "line_start": 102,
+       "line_end": 102,
+       "quote": "지엔: 아쉽네요~"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "bidirectional": null,
+    "temporal_anchor": null,
+    "anchor": null,
+    "clear_anchor": false,
+    "order_basis": null,
+    "drop_supporting_indices": [
+     0,
+     1
+    ],
+    "add_supporting_evidence": [
+     {
+      "scene_id": "project_matis_11",
+      "line_start": 91,
+      "line_end": 91,
+      "quote": "지엔: 스카웃 제의는 왜 거절했어요?"
+     },
+     {
+      "scene_id": "project_matis_11",
+      "line_start": 101,
+      "line_end": 101,
+      "quote": "지엔: 당신 같은 니케 무장의 권위자가 들어오면, M.M.R.도 좀 더 성과를 낼 수 있을 것 같았는데."
+     }
+    ],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": null,
+    "target_ref": null,
+    "relation_type": null,
+    "roles": null,
+    "progression": null,
+    "prev_link_ids": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 지엔이 맥스웰에게 스카웃 제의를 왜 거절했느냐고 묻고(L91), 니케 무장의 권위자인 맥스웰이 들어오면 M.M.R.도 성과를 낼 수 있을 것 같았다고 말해(L101), 장면 이전에 맥스웰을 높이 사 M.M.R.로 스카웃 제의를 했음을 언급한다 / 선후·근거: project_matis_11 L91, L101에서 과거 스카웃 제의를 말하나 성립 시점을 특정할 수 없다. 거절 뒤 지금의 섭섭함·아쉬움(L92, L102)은 D1__192__026이 잇는다",
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__192__026",
+   "task": "followup",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "progression",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "project_matis_11",
+       "line_start": 91,
+       "line_end": 92,
+       "quote": "지엔: 스카웃 제의는 왜 거절했어요?\n지엔: 섭섭하게~"
+      }
+     ]
+    },
+    {
+     "field": "prev_link_ids",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "project_matis_11",
+       "line_start": 91,
+       "line_end": 92,
+       "quote": "지엔: 스카웃 제의는 왜 거절했어요?\n지엔: 섭섭하게~"
+      }
+     ]
+    },
+    {
+     "field": "order_basis",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "project_matis_11",
+       "line_start": 91,
+       "line_end": 92,
+       "quote": "지엔: 스카웃 제의는 왜 거절했어요?\n지엔: 섭섭하게~"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "bidirectional": null,
+    "temporal_anchor": null,
+    "anchor": null,
+    "clear_anchor": false,
+    "order_basis": "script",
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": null,
+    "target_ref": null,
+    "relation_type": null,
+    "roles": null,
+    "progression": "continues",
+    "prev_link_ids": [
+     "D1__192__024"
+    ]
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 지엔이 맥스웰을 니케 무장의 권위자라 높이 치켜세우며 M.M.R. 스카웃을 거절한 것에 섭섭함(L92)과 아쉬움(L102)을 표한다 / 선후·근거: project_matis_11 L91-L92와 L101-L102에서 지엔이 현재의 평가와 아쉬움을 직접 말한다. L91의 '왜 거절했어요?'로 스카웃 제의가 이 장면보다 앞임이 드러나므로, 과거 스카웃 제의 기록 D1__192__024를 잇는다(script)",
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__202__042",
+   "task": "followup",
+   "verdict": "RETRACT",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "record_whole",
+     "code": "SAME_STATE_SPLIT",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "brid_02",
+       "line_start": 206,
+       "line_end": 207,
+       "quote": "브리드: 저희는 워낙 엔터 헤븐의 테러 위협을 많이 받고.\n브리드: 기록에 남을 만큼 큰 사고도 있었던 지라."
+      }
+     ]
+    }
+   ],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__202__043",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__205__014",
+   "task": "followup",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "supporting_evidence",
+     "code": "EVIDENCE_NOT_SUPPORT",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "volume_02",
+       "line_start": 63,
+       "line_end": 63,
+       "quote": "아나운서: 오늘 래퍼 볼륨씨가 생방송 토크쇼에서 돌발행동을 취해 논란이 있었습니다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "confidence": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "bidirectional": null,
+    "temporal_anchor": null,
+    "anchor": null,
+    "clear_anchor": false,
+    "order_basis": null,
+    "drop_supporting_indices": [
+     0
+    ],
+    "add_supporting_evidence": [],
+    "link_verdict": null,
+    "drop_reveal_indices": [],
+    "subject_ref": null,
+    "target_ref": null,
+    "relation_type": null,
+    "roles": null,
+    "progression": null,
+    "prev_link_ids": null
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: lovelove가 실시간 채팅창에서 지금까지 대충 만든 노래를 좋아한 자신이 바보 같다며 탈덕을 말해, 그동안 볼륨의 노래를 좋아하는 팬으로 지냈음을 밝힌다 / 선후·근거: volume_02 L80-L82의 채팅으로 밝힌 장면 이전의 과거 상태이며, '지금까지'는 좋아하기 시작한 시점을 말하지 않아 anchor를 두지 않는다. 같은 줄의 탈덕 선언으로 바뀌는 지금 상태는 D1__205__015가 잇는다",
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__205__015",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__205__024",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__205__023",
+   "task": "followup",
+   "verdict": "RETRACT",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "record_whole",
+     "code": "SAME_STATE_SPLIT",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "sin_04",
+       "line_start": 177,
+       "line_end": 178,
+       "quote": "신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···."
+      }
+     ]
+    }
+   ],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__205__027",
+   "task": "followup",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  },
+  {
+   "link_id": "D1__205__026",
+   "task": "followup",
+   "verdict": "RETRACT",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "record_whole",
+     "code": "SAME_STATE_SPLIT",
+     "rationale_action": "NONE",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "sin_04",
+       "line_start": 177,
+       "line_end": 178,
+       "quote": "신: ※※자▣, 이※거 줄게.\n신: □▣※나, 새 친구드□□랑 어색□▣※지□는 건 싫으니까···."
+      }
+     ]
+    }
+   ],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null,
+   "split_parts": [],
+   "context_additions": [],
+   "branch_only_reveal": false
+  }
+ ]
+}
