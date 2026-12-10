@@ -190,7 +190,10 @@ export const checkStates = (res, { exceptionsFile = null, mechanicalRound = null
     // 한 기록의 지지 근거가 모두 다른 기록 안에 들면 같은 상태를 둘로 둔 것일 수 있다(되살림 잔재 등) → 오류. 그 밖의 공유(장면 표지·대상 확인 줄)는 경고
     const inside = (x, y) => (x.supporting_evidence ?? []).every((e) => (y.supporting_evidence ?? []).some((f) => contains(f, e)));
     const subset = inside(ra, rb) || inside(rb, ra);
-    add(sameShape && subset ? 'SAME_STATE_DUP' : 'SHARED_EVIDENCE', [a.link_id, b.link_id], `같은 쌍·종류가 같은 지지 줄 ${same.join(', ')}을 함께 갖는다${sameShape ? '(방향·사실 여부·주장자·맥락까지 같음)' : ''}${subset ? ', 한쪽 근거가 다른 쪽 안에 다 든다' : ''}`, { warn: !(sameShape && subset) });
+    // 서로 사슬로 바로 이어진 두 기록은 판정자가 다른 상태(바뀜·회고 → 지금)로 정한 것이다. 한 줄에 두 시점이 함께 든 경우라 경고(12-10)
+    const chained = (ra.prev_link_ids ?? []).includes(b.link_id) || (rb.prev_link_ids ?? []).includes(a.link_id);
+    const dup = sameShape && subset && !chained;
+    add(dup ? 'SAME_STATE_DUP' : 'SHARED_EVIDENCE', [a.link_id, b.link_id], `같은 쌍·종류가 같은 지지 줄 ${same.join(', ')}을 함께 갖는다${sameShape ? '(방향·사실 여부·주장자·맥락까지 같음)' : ''}${subset ? ', 한쪽 근거가 다른 쪽 안에 다 든다' : ''}${chained && sameShape && subset ? ', 사슬로 이어진 두 상태' : ''}`, { warn: !dup });
   }
   for (const st of states.values()) {
     if (st.kind !== 'D' || st.verdict !== 'RETRACT' || !(st.issues ?? []).some((is) => is.code === 'SAME_STATE_SPLIT')) continue;

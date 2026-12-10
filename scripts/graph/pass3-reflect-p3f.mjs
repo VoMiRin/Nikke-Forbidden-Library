@@ -556,6 +556,12 @@ export const applyFollowups = (states, results, round, { store, names, recompute
         if (!pk.ok) { errors.push(`${id} [${bid}] 바뀐 끝점의 쌍 키를 만들 수 없다`); continue; }
         if (pk.pair_key !== rec.pair_key) { st.actions.push({ step: 'pair_key', from: rec.pair_key, to: pk.pair_key }); rec.pair_key = pk.pair_key; }
       }
+      // P3F가 지지 근거에서 뺀 줄·넣은 줄(마지막 기계 정리에서 인용 보강 올림이 빼기를 되돌리지 않게)
+      const bk = new Set((before.supporting_evidence ?? []).map(rangeKey));
+      const ak = new Set((rec.supporting_evidence ?? []).map(rangeKey));
+      st.p3f_lines ??= new Map();
+      for (const k of bk) if (!ak.has(k)) st.p3f_lines.set(k, 'drop');
+      for (const k of ak) if (!bk.has(k)) st.p3f_lines.set(k, 'add');
       st.record = rec;
       // verdict는 Pass 2 원 기록과의 관계: 고쳐진 기록이면 NEEDS_FIX, 되살리면 P3F 판정 그대로
       if (wasDead) { st.revived = true; st.verdict = it.verdict; }

@@ -442,15 +442,31 @@ export const dedupeEvidence = (st, warnings) => {
   return n;
 };
 
+/** P3F 판정이 지지 근거에서 뺀 줄 중, 그 뒤 P3F가 다시 넣지 않은 줄(12-10: 인용 보강 올림이 판정자의 빼기를 되돌리지 않게) */
+export const p3fDroppedKeys = (st) => new Set([...(st.p3f_lines ?? new Map())].filter(([, v]) => v === 'drop').map(([k]) => k));
+
+/** 마지막 기계 정리 회차: 인용 보강 올림이 되살린, P3F가 뺀 줄을 다시 뺀다(지지 근거가 비면 두지 않음) */
+const reapplyP3fDrops = (st) => {
+  const dropped = p3fDroppedKeys(st);
+  if (!dropped.size) return 0;
+  const sup = st.record.supporting_evidence ?? [];
+  const keep = sup.filter((e) => !dropped.has(rangeKey(e)));
+  if (keep.length === sup.length || !keep.length) return 0;
+  st.record.supporting_evidence = keep;
+  st.actions.push({ step: 'reapply_p3f_drop', lines: sup.filter((e) => dropped.has(rangeKey(e))).map(rangeKey) });
+  return sup.length - keep.length;
+};
+
 /** 5절 4: 모든 층의 보강 후보 중 최종 rationale이 인용한 줄 */
-export const promoteCitedCandidates = (st, origOf, store) => {
+export const promoteCitedCandidates = (st, origOf, store, { respectDrops = false } = {}) => {
   const r = st.record;
+  const dropped = respectDrops ? p3fDroppedKeys(st) : new Set();
   const have = new Set((r.supporting_evidence ?? []).map(rangeKey));
   const cites = citesOf(r.rationale, soleSceneOf(origOf(st)), store.scenes);
   const add = [];
   for (const e of st.candidates) {
     const k = rangeKey(e);
-    if (have.has(k) || add.some((x) => rangeKey(x) === k) || !store.has(e.scene_id)) continue;
+    if (have.has(k) || dropped.has(k) || add.some((x) => rangeKey(x) === k) || !store.has(e.scene_id)) continue;
     if (cites.some(([s, a, b]) => s === e.scene_id && a <= e.line_end && b >= e.line_start)) add.push(e);
   }
   if (!add.length) return 0;
@@ -682,7 +698,7 @@ export const loadOverrides = (run) => readJsonIfExists(rpaths(run).overrides)?.e
 const queueKey = (q) => `${q.kind}|${[...q.link_ids].sort().join(',')}`;
 
 /** 기계 정리 한 회차(5절 0~8). 대기열은 회차마다 새로 */
-const mechanicalRound = (states, ctx, origOf, merges, { final = false } = {}) => {
+const mechanicalRound = (states, ctx, origOf, merges, { final = false, last = false } = {}) => {
   const queue = [];
   const warnings = [];
   const stale = new Set();
@@ -714,10 +730,12 @@ const mechanicalRound = (states, ctx, origOf, merges, { final = false } = {}) =>
   mech.dedupe = 0;
   mech.cited = 0;
   mech.tier = 0;
+  if (last) mech.p3f_drop = 0;
   for (const st of states.values()) {
     if (!live(st)) continue;
     mech.dedupe += dedupeEvidence(st, warnings);
-    mech.cited += promoteCitedCandidates(st, origOf, ctx.store);
+    if (last) mech.p3f_drop += reapplyP3fDrops(st);
+    mech.cited += promoteCitedCandidates(st, origOf, ctx.store, { respectDrops: last });
     if (normalizeTier(st)) mech.tier += 1;
   }
   // 5절 8: 낡은 rationale
@@ -839,7 +857,7 @@ export const pipeline = (run, { until = null } = {}) => {
       if (stages.override3.errors.length) throw new Error(`덮어쓰기 3단계 오류 ${stages.override3.errors.length}건:\n${stages.override3.errors.join('\n')}`);
       result.warnings.push(...stages.override3.warnings);
     }
-    const rn = mechanicalRound(states, ctx, origOf, merges, { final: true });
+    const rn = mechanicalRound(states, ctx, origOf, merges, { final: true, last: n === P3F_LAST_ROUND });
     const sent = new Set([queue1, ...Array.from({ length: n - 1 }, (_, i) => result[`queue${i + 2}`])].flat().map(queueKey));
     const q = rn.queue.filter((x) => !sent.has(queueKey(x)));
     for (const st of states.values()) if (st.status === 'split_pending' && !st.semantic_validated) q.push({ kind: 'split_pending', link_ids: [st.link_id], note: '나눈 새 기록이 아직 1:1 판정을 받지 않음' });
@@ -887,7 +905,7 @@ const mechLines = (m) => [
   `- 되살림 뒤처리: 근거 되돌림 ${m.revive.evidence} · 사슬 되돌림 ${m.revive.chain}`,
   `- 철회 사슬: 일부 prev만 뺌 ${m.chain.pruned} · initial ${m.chain.to_initial} · standalone ${m.chain.to_standalone} · 조상으로 이음 ${m.chain.bridged} · 대기열 ${m.chain.queued}`,
   `- 분할 철회 근거: 이미 있음 ${m.split.covered} · 옮김 ${m.split.moved} · 대기열 ${m.split.queued}`,
-  `- 같은 줄 지움 ${m.dedupe} · 인용된 보강 후보 올림 ${m.cited}줄 · tier 고침 ${m.tier}`,
+  `- 같은 줄 지움 ${m.dedupe} · 인용된 보강 후보 올림 ${m.cited}줄 · tier 고침 ${m.tier}${m.p3f_drop != null ? ` · P3F가 뺀 줄 다시 뺌 ${m.p3f_drop}` : ''}`,
   ...(m.pointed_standalone != null ? [`- 뒤 기록이 가리키는 standalone → initial ${m.pointed_standalone}`] : []),
 ];
 
@@ -951,7 +969,7 @@ const main = async () => {
     const { checkStates, checkReportMarkdown } = await import('./pass3-reflect-check.mjs');
     const R = rpaths(run);
     const res = pipeline(run);
-    const out = checkStates(res, { exceptionsFile: R.checkExceptions, mechanicalRound: (states) => mechanicalRound(states, res.ctx, res.origOf, res.merges, { final: true }) });
+    const out = checkStates(res, { exceptionsFile: R.checkExceptions, mechanicalRound: (states) => mechanicalRound(states, res.ctx, res.origOf, res.merges, { final: true, last: true }) });
     fs.writeFileSync(R.checkReport, checkReportMarkdown(out, new Date().toISOString()));
     const tallyOf = (l) => JSON.stringify(l.reduce((m, x) => ((m[x.code] = (m[x.code] ?? 0) + 1), m), {}));
     console.log(`[check] ${out.errors.length ? '실패' : '통과'}: 오류 ${out.errors.length} ${tallyOf(out.errors)}, 경고 ${out.warnings.length} ${tallyOf(out.warnings)}, 쓰지 않은 예외 ${out.unusedExceptions.length}`);
