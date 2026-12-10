@@ -27,6 +27,9 @@ const cmpStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 export const REFLECT_STATE_SCHEMA_VERSION = 'pass3-reflect-state-0.1.0';
 const MERGES_PATH = path.join(GRAPH_DATA_DIR, 'pass2', 'user_entity_merges.json');
 
+const fuFile = (root, n) => path.join(root, `followups_r${n}.json`);
+const manualFile = (root, n) => path.join(root, `followups_manual_r${n}.json`);
+
 export const rpaths = (run) => {
   const root = path.join(pathsOf(run).root, 'reflect');
   return {
@@ -730,6 +733,9 @@ const mechanicalRound = (states, ctx, origOf, merges, { final = false } = {}) =>
 };
 
 /** 4절 ①~⑦을 메모리에서. until: 'p3f1'이면 ④ 뒤(P3F 1회차 입력 상태)에서 멈춘다 */
+/** P3F 마지막 회차(4회차 = check 손질·결정 30 맞추기, 12-10 사용자) */
+export const P3F_LAST_ROUND = 4;
+
 export const pipeline = (run, { until = null } = {}) => {
   const ctx = makeCtx();
   const env = { store: ctx.store, names: namesOf(run) };
@@ -817,21 +823,31 @@ export const pipeline = (run, { until = null } = {}) => {
   result.warnings.push(...round3.warnings);
   for (const st of states.values()) st.p3f3_sha = stateSha(st);
   if (until === 'p3f3') return result;
-  // ⑪ P3F 3회차(2회차 안건 결정·대기열 3 손질, 12-10 사용자) 입히기 → 기계 정리 4회차(고정점 확인)
-  const f3 = applyFollowups(states, followupResults(R.root, 3), 3, p3fArgs);
-  if (f3.errors.length) throw new Error(`P3F 3회차 입히기 오류 ${f3.errors.length}건:\n${f3.errors.join('\n')}`);
-  for (const st of states.values()) if (st.status === 'split_pending' && st.followups?.some((x) => x.round === 3)) { st.semantic_validated = true; st.status = 'followup'; }
-  stages.p3f3 = { applied: f3.applied, split: f3.added.length };
-  // 덮어쓰기 3단계(판정 출력 칸으로 못 하는 손질, 예: 반대 근거 빼기). P3F 3회차보다 뒤
-  stages.override3 = applyOverrides(states, overrides, 3, { store: ctx.store, origOf, merges, p3fFields: f3.fields });
-  if (stages.override3.errors.length) throw new Error(`덮어쓰기 3단계 오류 ${stages.override3.errors.length}건:\n${stages.override3.errors.join('\n')}`);
-  result.warnings.push(...stages.override3.warnings);
-  const round4 = mechanicalRound(states, ctx, origOf, merges, { final: true });
-  const sent3 = new Set([...queue1, ...result.queue2, ...result.queue3].map(queueKey));
-  result.queue4 = round4.queue.filter((q) => !sent3.has(queueKey(q)));
-  for (const st of states.values()) if (st.status === 'split_pending' && !st.semantic_validated) result.queue4.push({ kind: 'split_pending', link_ids: [st.link_id], note: '나눈 새 기록이 아직 1:1 판정을 받지 않음' });
-  result.mech.round4 = round4.mech;
-  result.warnings.push(...round4.warnings);
+  // ⑪ P3F n회차(3회차부터: 앞 회차 안건 결정·대기열·check 손질, 12-10 사용자) 입히기 → 기계 정리 n+1회차(고정점 확인)
+  // 덮어쓰기 3단계(판정 출력 칸으로 못 하는 손질, 예: 반대 근거 빼기)는 P3F 3회차 뒤
+  for (let n = 3; n <= P3F_LAST_ROUND; n += 1) {
+    if (n > 3) {
+      for (const st of states.values()) st[`p3f${n}_sha`] = stateSha(st);
+      if (until === `p3f${n}`) return result;
+    }
+    const fn = applyFollowups(states, followupResults(R.root, n), n, p3fArgs);
+    if (fn.errors.length) throw new Error(`P3F ${n}회차 입히기 오류 ${fn.errors.length}건:\n${fn.errors.join('\n')}`);
+    for (const st of states.values()) if (st.status === 'split_pending' && st.followups?.some((x) => x.round === n)) { st.semantic_validated = true; st.status = 'followup'; }
+    stages[`p3f${n}`] = { applied: fn.applied, split: fn.added.length };
+    if (n === 3) {
+      stages.override3 = applyOverrides(states, overrides, 3, { store: ctx.store, origOf, merges, p3fFields: fn.fields });
+      if (stages.override3.errors.length) throw new Error(`덮어쓰기 3단계 오류 ${stages.override3.errors.length}건:\n${stages.override3.errors.join('\n')}`);
+      result.warnings.push(...stages.override3.warnings);
+    }
+    const rn = mechanicalRound(states, ctx, origOf, merges, { final: true });
+    const sent = new Set([queue1, ...Array.from({ length: n - 1 }, (_, i) => result[`queue${i + 2}`])].flat().map(queueKey));
+    const q = rn.queue.filter((x) => !sent.has(queueKey(x)));
+    for (const st of states.values()) if (st.status === 'split_pending' && !st.semantic_validated) q.push({ kind: 'split_pending', link_ids: [st.link_id], note: '나눈 새 기록이 아직 1:1 판정을 받지 않음' });
+    result[`queue${n + 1}`] = q;
+    result.mech[`round${n + 1}`] = rn.mech;
+    result.warnings.push(...rn.warnings);
+  }
+  result.queueLast = result[`queue${P3F_LAST_ROUND + 1}`];
   for (const st of states.values()) st.state_sha = stateSha(st);
   return result;
 };
@@ -839,8 +855,8 @@ export const pipeline = (run, { until = null } = {}) => {
 export const build = async (run) => {
   const R = rpaths(run);
   const res = pipeline(run);
-  const { states, stages, mech, queue1, queue2, queue3, queue4 } = res;
-  const queue = [...queue1, ...queue2.map((q) => ({ ...q, round: 2 })), ...queue3.map((q) => ({ ...q, round: 3 })), ...queue4.map((q) => ({ ...q, round: 4 }))];
+  const { states, stages, mech, queue1 } = res;
+  const queue = [...queue1, ...Array.from({ length: P3F_LAST_ROUND }, (_, i) => (res[`queue${i + 2}`] ?? []).map((q) => ({ ...q, round: i + 2 }))).flat()];
   const wseen = new Set();
   const warnings = res.warnings.filter((w) => { const k = JSON.stringify(w); return wseen.has(k) ? false : wseen.add(k); });
   // 집계
@@ -853,8 +869,8 @@ export const build = async (run) => {
     status: count((s) => (s.verdict === 'RETRACT' ? 'retracted' : s.verdict === 'UNDECIDED' ? 'undecided' : s.status)),
     revived: [...states.values()].filter((s) => s.revived).length,
     overrides: { stage1: stages.override1.applied, stage2: stages.override2.applied, stage3: stages.override3.applied, conflicts: stages.override2.conflicts.length + stages.override3.conflicts.length },
-    p3f: { round1: stages.p3f1.applied, split1: stages.p3f1.split, round2: stages.p3f2.applied, split2: stages.p3f2.split, round3: stages.p3f3.applied, split3: stages.p3f3.split },
-    fixed_point: queue4.length === 0,
+    p3f: { round1: stages.p3f1.applied, split1: stages.p3f1.split, round2: stages.p3f2.applied, split2: stages.p3f2.split, ...Object.fromEntries(Array.from({ length: P3F_LAST_ROUND - 2 }, (_, i) => i + 3).flatMap((n) => [[`round${n}`, stages[`p3f${n}`].applied], [`split${n}`, stages[`p3f${n}`].split]])) },
+    fixed_point: res.queueLast.length === 0,
     mechanical: mech,
     queue: queue.reduce((m, q) => ((m[q.kind] = (m[q.kind] ?? 0) + 1), m), {}),
     warnings: warnings.reduce((m, w) => ((m[w.code] = (m[w.code] ?? 0) + 1), m), {}),
@@ -880,7 +896,7 @@ const reportMarkdown = (s, queue, warnings, at) => {
   const lines = [
     `# Pass 3 반영 보고서 (build, ${at})`,
     '',
-    `층 우선순위 → 덮어쓰기 1단계 ${s.overrides.stage1} → 기계 정리 1회차 → P3F 1회차 ${s.p3f.round1}(나눔 ${s.p3f.split1}) → 덮어쓰기 2단계 ${s.overrides.stage2}(P3F와 충돌 ${s.overrides.conflicts}) → 기계 정리 2회차 → P3F 2회차 ${s.p3f.round2}(나눔 ${s.p3f.split2}) → 기계 정리 3회차 → P3F 3회차 ${s.p3f.round3}(나눔 ${s.p3f.split3}) → 덮어쓰기 3단계 ${s.overrides.stage3} → 기계 정리 4회차(고정점 ${s.fixed_point ? '도달' : '아님: 4회차 대기열 남음'})`,
+    `층 우선순위 → 덮어쓰기 1단계 ${s.overrides.stage1} → 기계 정리 1회차 → P3F 1회차 ${s.p3f.round1}(나눔 ${s.p3f.split1}) → 덮어쓰기 2단계 ${s.overrides.stage2}(P3F와 충돌 ${s.overrides.conflicts}) → 기계 정리 2회차 → P3F 2회차 ${s.p3f.round2}(나눔 ${s.p3f.split2}) → 기계 정리 3회차 → P3F 3회차 ${s.p3f.round3}(나눔 ${s.p3f.split3}) → 덮어쓰기 3단계 ${s.overrides.stage3} → 기계 정리 4회차 → P3F 4회차 ${s.p3f.round4}(나눔 ${s.p3f.split4}) → 기계 정리 5회차(고정점 ${s.fixed_point ? '도달' : '아님: 마지막 대기열 남음'})`,
     '',
     `기록 ${s.records} (${Object.entries(s.by_kind).map(([k, v]) => `${k} ${v}`).join(' · ')}), 되살린 기록 ${s.revived}`,
     '',
@@ -897,6 +913,8 @@ const reportMarkdown = (s, queue, warnings, at) => {
     ...mechLines(s.mechanical.round3).map((x) => `  ${x}`),
     '- 4회차',
     ...mechLines(s.mechanical.round4).map((x) => `  ${x}`),
+    '- 5회차',
+    ...mechLines(s.mechanical.round5).map((x) => `  ${x}`),
     '',
     '## 뒤처리 대기열', '', '| 종류 | 수 |', '|---|---|', tbl(s.queue), '',
     '## 경고', '', '| 코드 | 수 |', '|---|---|', tbl(s.warnings), '',
@@ -943,15 +961,15 @@ const main = async () => {
     const { collectRoundN } = await import('./pass3-reflect-followups.mjs');
     const R = rpaths(run);
     const round = Number(argValue(args, 'round'));
-    if (round !== 2 && round !== 3) throw new Error(`${round}회차는 없다`);
+    if (round < 2 || round > P3F_LAST_ROUND) throw new Error(`${round}회차는 없다`);
     const res = pipeline(run, { until: `p3f${round}` });
-    const sentFiles = round === 2 ? [R.followups] : [R.followups, R.followups2];
-    const out = collectRoundN({ res, round, manual: readJsonIfExists(round === 2 ? R.manual2 : R.manual3), sent: sentFiles.map(readJsonIfExists) });
-    const outPath = round === 2 ? R.followups2 : R.followups3;
+    const sentFiles = [R.followups, ...Array.from({ length: round - 2 }, (_, i) => fuFile(R.root, i + 2))];
+    const out = collectRoundN({ res, round, manual: readJsonIfExists(manualFile(R.root, round)), sent: sentFiles.map(readJsonIfExists) });
+    const outPath = fuFile(R.root, round);
     const byKind = out.items.reduce((m, x) => ((m[x.kind] = (m[x.kind] ?? 0) + 1), m), {});
     await writeJsonAtomic(outPath, {
       schema_version: 'pass3-reflect-followups-0.1.0', run, round, generated_at: new Date().toISOString(),
-      note: round === 2 ? 'P3F 1회차 입힘·덮어쓰기 2단계·기계 정리 2회차 뒤(⑦) 상태 기준. base_sha는 그 상태(p3f2_sha). 같은 기록을 건드리는 항목은 한 과제로 묶음' : 'P3F 2회차 입힘·기계 정리 3회차 뒤 상태 기준. base_sha는 그 상태(p3f3_sha). 같은 기록을 건드리는 항목은 한 과제로 묶음',
+      note: round === 2 ? 'P3F 1회차 입힘·덮어쓰기 2단계·기계 정리 2회차 뒤(⑦) 상태 기준. base_sha는 그 상태(p3f2_sha). 같은 기록을 건드리는 항목은 한 과제로 묶음' : `P3F ${round - 1}회차 입힘·기계 정리 ${round}회차 뒤 상태 기준. base_sha는 그 상태(p3f${round}_sha). 같은 기록을 건드리는 항목은 한 과제로 묶음`,
       counts: { items: out.items.length, tasks: out.tasks.length, records: new Set(out.tasks.flatMap((t) => t.link_ids)).size, by_kind: byKind },
       tasks: out.tasks, line_only: out.line_only,
     });
@@ -978,10 +996,10 @@ const main = async () => {
   }
   if (cmd === 'followup-input') {
     const round = Number(argValue(args, 'round') ?? 1);
-    if (![1, 2, 3].includes(round)) throw new Error(`${round}회차는 없다`);
+    if (round < 1 || round > P3F_LAST_ROUND) throw new Error(`${round}회차는 없다`);
     const { buildFollowupInput } = await import('./pass3-reflect-p3f.mjs');
     const R = rpaths(run);
-    const fuPath = [R.followups, R.followups2, R.followups3][round - 1];
+    const fuPath = round === 1 ? R.followups : fuFile(R.root, round);
     const fu = readJsonIfExists(fuPath);
     if (!fu) throw new Error(`${path.basename(fuPath)}이 없다(followups --round=${round} 먼저)`);
     const res = pipeline(run, { until: `p3f${round}` });

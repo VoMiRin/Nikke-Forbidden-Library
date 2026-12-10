@@ -1,0 +1,1693 @@
+# Pass 3 반영 마지막 검사 (2026-12-10T01:19:38.900Z)
+
+결과: **실패** — 오류 48 · 경고 1620 · 쓰지 않은 예외 0
+
+## 오류
+
+| 코드 | 수 |
+|---|---|
+| SAME_STATE_DUP | 46 |
+| CHAIN_ORDER | 1 |
+| RATIONALE | 1 |
+
+- [CHAIN_ORDER] D1__008__040, D1__008__039 — 앞 기록 연표 160가 이 기록 130보다 뒤다
+- [SAME_STATE_DUP] DR1__001__119, DR1__001__131 — 같은 쌍·종류가 같은 지지 줄 fading_affection_3103:2-9을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__011__009, D1__011__011 — 같은 쌍·종류가 같은 지지 줄 yuni_01:47-52을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__011__006, D1__011__007 — 같은 쌍·종류가 같은 지지 줄 main_24_05:55-63을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__014__029, D1__014__035 — 같은 쌍·종류가 같은 지지 줄 absolute_14:56-59을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__021__031, D1__021__032 — 같은 쌍·종류가 같은 지지 줄 project_matis_25:177-180을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__021__039, D1__021__040 — 같은 쌍·종류가 같은 지지 줄 main_35_14:95-100을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__030__022, D1__030__025 — 같은 쌍·종류가 같은 지지 줄 red_ash_09:85-97을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__037__003, D1__037__036 — 같은 쌍·종류가 같은 지지 줄 mica_02:65-67을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__043__003, D1__043__004 — 같은 쌍·종류가 같은 지지 줄 blabla_guillotine_002:3-8을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__046__041, D1__046__042 — 같은 쌍·종류가 같은 지지 줄 main_26_08:74-77을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] DR1__009__045, DR1__009__046 — 같은 쌍·종류가 같은 지지 줄 old_tales_mini_memory_17:2-5, old_tales_05:32-35을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__054__031, D1__054__033 — 같은 쌍·종류가 같은 지지 줄 blabla_cinderella_003:33-47을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__055__008, D1__055__009 — 같은 쌍·종류가 같은 지지 줄 old_tales_13:57-60을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] DR1__011__022, DR1__011__020 — 같은 쌍·종류가 같은 지지 줄 mudfish_10:32-33을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__064__016, D1__064__038 — 같은 쌍·종류가 같은 지지 줄 main_46_08:142-144을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__075__019, D1__075__020 — 같은 쌍·종류가 같은 지지 줄 dirty_backyard_11:45-46을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__080__028, D1__080__029 — 같은 쌍·종류가 같은 지지 줄 chapter_49_08:186-193을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__100__026, D1__100__027 — 같은 쌍·종류가 같은 지지 줄 helm_02:3-3, helm_02:10-10을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__100__039, D1__100__083 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:48-48을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__101__011, D1__101__012 — 같은 쌍·종류가 같은 지지 줄 helm_02:2-4을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__103__041, D1__103__042 — 같은 쌍·종류가 같은 지지 줄 colorless_12:136-138을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__108__014, D1__108__013 — 같은 쌍·종류가 같은 지지 줄 alone_survivor_12:161-164, alone_survivor_12:174-180을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__110__004, D1__110__006 — 같은 쌍·종류가 같은 지지 줄 mica_03:121-121을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__110__008, D1__110__009 — 같은 쌍·종류가 같은 지지 줄 mica_01:90-92, mica_01:119-120을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__110__022, D1__110__021 — 같은 쌍·종류가 같은 지지 줄 neverland_04:199-200을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__110__061, D1__110__062 — 같은 쌍·종류가 같은 지지 줄 anchor_02:106-107을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__112__063, D1__112__062 — 같은 쌍·종류가 같은 지지 줄 lion_heart_09:84-87을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__113__003, D1__113__004 — 같은 쌍·종류가 같은 지지 줄 biscuit_04:24-24을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__118__010, D1__118__009 — 같은 쌍·종류가 같은 지지 줄 goddess_fall_14:68-68을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__130__074, D1__130__075 — 같은 쌍·종류가 같은 지지 줄 coin_rush_show_down_12:92-93을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__134__040, D1__134__042 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_22:142-154을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] DR1__022__044, DR1__022__043 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:140-141을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__192__024, D1__192__026 — 같은 쌍·종류가 같은 지지 줄 project_matis_11:91-92, project_matis_11:101-102을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__161__010, D1__161__011 — 같은 쌍·종류가 같은 지지 줄 theater_00:41-45을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__205__014, D1__205__015 — 같은 쌍·종류가 같은 지지 줄 volume_02:63-63, volume_02:80-82을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__205__024, D1__205__023 — 같은 쌍·종류가 같은 지지 줄 sin_04:159-162을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__205__031, D1__205__030 — 같은 쌍·종류가 같은 지지 줄 sin_04:161-162을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__007__023, D1__007__024 — 같은 쌍·종류가 같은 지지 줄 main_02_09:19-20을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__029__045, D1__029__071 — 같은 쌍·종류가 같은 지지 줄 goddess_fall_14:68-68을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__176__021, D1__176__022 — 같은 쌍·종류가 같은 지지 줄 chapter_50_01:283-283, chapter_50_01:291-291, chapter_50_01:294-294을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__118__012, D1__118__013 — 같은 쌍·종류가 같은 지지 줄 second_affection_06:48-51을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__134__026, D1__134__027 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_10:21-27을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__138__056, D1__138__057 — 같은 쌍·종류가 같은 지지 줄 over_the_horizon_13:250-252을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__205__027, D1__205__026 — 같은 쌍·종류가 같은 지지 줄 sin_04:159-162, sin_04:177-178을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__100__037, D1__100__079 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:54-60을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [SAME_STATE_DUP] D1__202__042, D1__202__043 — 같은 쌍·종류가 같은 지지 줄 brid_02:205-208을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음), 한쪽 근거가 다른 쪽 안에 다 든다
+- [RATIONALE] C1__273__020 — 등록 장면이 아니다: memory_1225
+
+## 경고
+
+| 코드 | 수 |
+|---|---|
+| SHARED_EVIDENCE | 1004 |
+| CHAIN_ORDER | 260 |
+| BIDIR_CLAIMANTS | 250 |
+| RATIONALE_RANGE | 84 |
+| REF_UNREGISTERED | 19 |
+| SPLIT_LINES_LOST | 2 |
+| SELF_LOOP | 1 |
+
+- [REF_UNREGISTERED] B1__character_episodes__디젤__001 — target[0]: 미등록 대상 '디젤의 동생'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__character_episodes__로산나__rj__001 — target[0]: 미등록 대상 '안토니의 잔당'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__character_episodes__메어리__001 — target[0]: 미등록 대상 '블랙박스'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__character_episodes__앵커__rj__001 — target[0]: 미등록 대상 '엄마'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__event_stories__a_c_p_u__freeze__001 — target[0]: 미등록 대상 '분장을 한 여자'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__event_stories__a_c_p_u__freeze__002 — target[0]: 미등록 대상 '분장을 한 여자'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__event_stories__boom_the_ghost__rj__001 — target[0]: 미등록 대상 '하위 홀로그램들'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__event_stories__boom_the_ghost__rj__002 — target[0]: 미등록 대상 '하위 홀로그램들'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__event_stories__boom_the_ghost__rj__003 — target[0]: 미등록 대상 '하위 홀로그램들'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__event_stories__boom_the_ghost__rj__004 — target[0]: 미등록 대상 '하위 홀로그램들'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__event_stories__boom_the_ghost__rj__005 — target[0]: 미등록 대상 '하위 홀로그램들'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__event_stories__cherry_blossom__001 — target[0]: 미등록 대상 '세이메이카이 조직원들'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__event_stories__cherry_blossom__002 — target[0]: 미등록 대상 '가벼워 보이는 남자'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__event_stories__fatal_maid__001 — target[0]: 미등록 대상 '수상한 남자'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__event_stories__miracle_snow__rj__001 — target[0]: 미등록 대상 '리콜&릴리즈 관계자들'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__lost_relics__니케실험대상자모집__001 — target[0]: 미등록 대상 '3대 기업 연구센터'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__outpost_stories__엘리베이터__rj__001 — target[0]: 미등록 대상 '200명의 니케'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__character_episodes__메어리__003 — target[0]: 미등록 대상 '블랙박스'(entity_id 없음, Pass 4에서 만들 후보)
+- [REF_UNREGISTERED] B1__event_stories__sea_you_again__001 — target[0]: 미등록 대상 '어드마이어 호'(entity_id 없음, Pass 4에서 만들 후보)
+- [CHAIN_ORDER] DR1__001__093, DR1__001__091 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__001__060, DR1__001__048 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__003__032, D1__003__025 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__003__035, D1__003__025 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__005__015, D1__005__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__005__016, D1__005__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__005__017, D1__005__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__005__018, D1__005__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__005__019, D1__005__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__005__020, D1__005__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__005__021, D1__005__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__005__022, D1__005__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__006__021, D1__006__020 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__008__029, D1__008__028 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__009__010, D1__009__009 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__009__016, D1__009__015 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__009__017, D1__009__015 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__009__018, D1__009__015 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__009__022, D1__009__015 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__009__024, D1__009__023 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__010__025, D1__010__021 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__010__015, D1__010__011 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__012__028, D1__012__024 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__012__027, D1__012__026 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__012__032, D1__012__031 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__014__007, D1__014__001 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__014__008, D1__014__004 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__015__010, D1__015__008 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__016__003, D1__016__002 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__016__004, D1__016__002 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__016__046, D1__016__045 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__018__014, D1__018__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__021__008, D1__021__002 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__021__048, D1__021__002 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__022__006, D1__022__005 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__022__037, D1__022__036 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__024__015, D1__024__014 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__030__018, D1__030__056 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__030__019, D1__030__017 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__030__045, D1__030__044 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__031__012, D1__031__006 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__031__026, D1__031__022 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__031__027, D1__031__024 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__031__028, D1__031__021 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__031__029, D1__031__020 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__032__034, D1__032__033 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__032__036, D1__032__021 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__032__036, D1__032__022 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__006__064, DR1__006__055 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__006__070, DR1__006__069 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] DR1__006__065, DR1__006__061 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__013, D1__056__012 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__013, D1__056__053 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__056__054, D1__056__012 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__022, D1__056__019 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__025, D1__056__022 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__026, D1__056__019 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__028, D1__056__022 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__031, D1__056__023 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__033, D1__056__022 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__033, D1__056__032 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__035, D1__056__029 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__035, D1__056__032 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__057, D1__056__056 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__060, D1__056__022 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__036__011, D1__036__010 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__036__014, D1__036__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__037__010, D1__037__009 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__039__006, D1__039__005 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__039__007, D1__039__006 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__039__008, D1__039__006 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__039__015, D1__039__014 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__039__040, D1__039__039 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__039__065, D1__039__039 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__039__052, D1__039__051 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__039__062, D1__039__051 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__040__004, D1__040__002 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__040__061, D1__040__059 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__040__010, D1__040__007 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__008__004, DR1__008__002 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__008__005, DR1__008__003 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__045__018, D1__045__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__046__005, D1__046__004 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__047__002, D1__047__001 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__047__013, D1__047__041 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__047__018, D1__047__017 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__047__019, D1__047__017 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__047__039, D1__047__037 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__048__017, D1__048__016 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__048__044, D1__048__029 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__050__015, D1__050__008 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__050__016, D1__050__008 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__050__017, D1__050__008 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__050__018, D1__050__008 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__050__014, D1__050__005 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__051__003, D1__051__001 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__051__004, D1__051__001 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__051__035, D1__051__034 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__009__038, DR1__009__018 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__009__026, DR1__009__021 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__054__012, D1__054__010 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__055__026, D1__055__054 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__011, D1__056__050 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__011, D1__056__051 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__011, D1__056__009 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__056__011, D1__056__010 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__059__017, D1__059__003 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__059__017, D1__059__014 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__060__028, D1__060__027 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__060__031, D1__060__030 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__060__032, D1__060__031 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__060__033, D1__060__029 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__061__018, D1__061__016 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__061__018, D1__061__017 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__061__019, D1__061__018 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__061__021, D1__061__016 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__061__022, D1__061__015 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__062__014, D1__062__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__062__038, D1__062__036 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__062__038, D1__062__059 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__066__038, D1__066__019 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__069__019, D1__069__015 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__069__047, D1__069__046 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__070__039, D1__070__037 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__070__039, D1__070__038 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__073__015, D1__073__011 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__073__017, D1__073__011 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__073__014, D1__073__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__074__008, D1__074__006 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__075__016, D1__075__015 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__075__022, D1__075__015 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__075__050, D1__075__015 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__077__025, D1__077__024 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__077__030, D1__077__029 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__077__031, D1__077__030 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__079__003, D1__079__001 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__079__041, D1__079__040 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__080__041, D1__080__040 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__080__043, D1__080__042 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__080__046, D1__080__045 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__083__022, D1__083__010 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__085__007, D1__085__006 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__085__062, D1__085__055 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__085__058, D1__085__057 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__085__059, D1__085__056 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__085__099, D1__085__097 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__086__026, D1__086__025 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__086__043, D1__086__040 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__087__024, D1__087__021 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__087__032, D1__087__021 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__087__037, D1__087__036 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__090__025, D1__090__022 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__090__034, D1__090__032 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__090__043, D1__090__032 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__091__006, D1__091__004 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__091__027, D1__091__026 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__014__026, DR1__014__025 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__093__051, D1__093__035 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__094__034, D1__094__033 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__094__069, D1__094__049 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__095__022, D1__095__019 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__099__007, D1__099__006 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__099__009, D1__099__006 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__099__009, D1__099__008 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__099__010, D1__099__008 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__099__013, D1__099__006 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__015__027, DR1__015__016 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__015__019, DR1__015__018 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__105__016, D1__105__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__107__025, D1__107__024 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__110__053, D1__110__005 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__110__055, D1__110__042 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__110__052, D1__110__024 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__110__057, D1__110__048 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__111__026, D1__111__025 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__115__042, D1__115__039 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__119__003, D1__119__001 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__122__023, D1__122__020 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__122__060, D1__122__053 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__123__043, D1__123__042 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__127__063, D1__127__062 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__128__028, D1__128__025 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__128__030, D1__128__029 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__128__031, D1__128__025 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__128__032, D1__128__025 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__128__033, D1__128__025 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__129__056, D1__129__055 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__129__060, D1__129__057 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__130__052, D1__130__051 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__133__007, D1__133__005 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] DI2__007__033, DI2__007__028 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DI2__007__048, DI2__007__028 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DI2__007__057, DI2__007__055 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DI2__007__060, DI2__007__057 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] DI2__007__060, DI2__007__059 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__135__031, D1__135__027 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__135__033, D1__135__028 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__138__011, D1__138__001 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__138__006, D1__138__003 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__139__016, D1__139__001 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__139__007, D1__139__005 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] DR1__020__008, DR1__020__005 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__020__010, DR1__020__006 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__139__067, D1__140__012 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__139__068, D1__139__065 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__140__013, D1__140__012 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__021__012, DR1__021__010 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__142__033, D1__142__030 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__142__034, D1__142__031 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DI2__008__026, DI2__008__024 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__145__009, D1__145__004 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__147__048, D1__147__047 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__147__050, D1__147__049 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__156__055, D1__156__054 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__157__013, D1__157__012 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] DR1__002__020, DR1__002__019 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__006__009, D1__006__008 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__006__010, D1__006__008 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__008__055, D1__008__054 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__016__051, D1__016__050 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__016__056, D1__016__055 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__017__017, D1__017__016 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__030__021, D1__030__056 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__030__035, D1__030__058 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__030__035, D1__030__033 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__030__047, D1__030__040 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__030__048, D1__030__040 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__030__064, D1__030__042 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__031__033, D1__031__032 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__036__005, D1__036__004 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__050__049, D1__050__048 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__060__025, D1__060__024 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__069__010, D1__069__009 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__012__036, DR1__012__029 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__073__047, D1__073__046 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__080__033, D1__080__032 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__089__010, D1__089__009 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__089__015, D1__089__013 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__089__015, D1__089__014 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__093__021, D1__093__047 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__093__027, D1__093__026 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__093__029, D1__093__026 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__095__009, D1__095__008 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__094__015, D1__094__014 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__094__063, D1__094__019 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__094__003, D1__094__002 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__095__029, D1__095__063 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__095__062, D1__095__061 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__095__063, D1__095__059 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__115__017, D1__115__015 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DI2__006__035, DI2__006__033 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__136__021, D1__136__008 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__021__017, DR1__021__011 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__022__051, DR1__022__050 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
+- [CHAIN_ORDER] D1__154__042, D1__154__022 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DR1__003__029, DR1__003__028 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__017__036, D1__017__035 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__100__043, D1__100__041 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__105__047, D1__105__043 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] DI2__006__036, DI2__006__033 — script로 이었는데 같은 이야기 근거가 없다
+- [SHARED_EVIDENCE] DR1__001__063, DR1__001__064 — 같은 쌍·종류가 같은 지지 줄 main_14_17:28-28, main_14_17:29-29을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__081, DR1__001__082 — 같은 쌍·종류가 같은 지지 줄 chime_04:34-34을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__118, DR1__001__125 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__118, DR1__001__126 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__118, DR1__001__127 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__118, DR1__001__128 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__118, DR1__001__129 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__118, DR1__001__130 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__118, DR1__001__132 — 같은 쌍·종류가 같은 지지 줄 fading_affection_3139:12-14을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__125, DR1__001__126 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__125, DR1__001__127 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__125, DR1__001__128 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__125, DR1__001__129 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__125, DR1__001__130 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__126, DR1__001__127 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__126, DR1__001__128 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__126, DR1__001__129 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__126, DR1__001__130 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__127, DR1__001__128 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__001__127, DR1__001__129 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__127, DR1__001__130 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__128, DR1__001__129 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__128, DR1__001__130 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__129, DR1__001__130 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3, fading_affection_3121:8-12을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__186, DR1__001__187 — 같은 쌍·종류가 같은 지지 줄 fading_affection_3146:4-8을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__189 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__190 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__191 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__192 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__193 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__194 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__195 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__196 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__197 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__198 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__199 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__200 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__201 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__202 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__188, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__190 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__191 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__192 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__193 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__194 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__195 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__196 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__197 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__198 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__199 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__200 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__201 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__202 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__189, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__191 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5, fading_affection_6204:23-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__192 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__193 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__194 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__195 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__196 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__197 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__198 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__199 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__200 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__201 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__202 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__190, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__192 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__193 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__194 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__195 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__196 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__197 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__198 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__199 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__200 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__201 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__202 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__191, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__193 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__194 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__195 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__196 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__197 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__198 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__199 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__200 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__201 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__202 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__192, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__194 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__195 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__196 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__197 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__198 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__199 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__200 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__201 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__202 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__193, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__195 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__196 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__197 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__198 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__199 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__200 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__201 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__202 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__194, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__196 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5, fading_affection_8201:39-39을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__197 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__198 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__199 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__200 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__201 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__202 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__195, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__197 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__198 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__199 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__200 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__201 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__202 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__196, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__198 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__199 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__200 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__201 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__202 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__197, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__199 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5, fading_affection_2122:19-19을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__200 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__201 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__202 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__198, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__199, DR1__001__200 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__199, DR1__001__201 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__199, DR1__001__202 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__199, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__199, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__199, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__199, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__199, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__199, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__199, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__199, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__199, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__199, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__199, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__200, DR1__001__201 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__200, DR1__001__202 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__200, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__200, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__200, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__200, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__200, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__200, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__200, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__200, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__200, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__200, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__200, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__201, DR1__001__202 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5, fading_affection_2228:9-12, fading_affection_memory_1216:10-11을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__001__201, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__201, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__201, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__201, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__201, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__201, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__201, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__201, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__201, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__201, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__201, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__202, DR1__001__203 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__202, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__202, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__202, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__202, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__202, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__202, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__202, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__202, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__202, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__202, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__203, DR1__001__204 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5, fading_affection_2235:14-14을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__203, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__203, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__203, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__203, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__203, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__203, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__203, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__203, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__203, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__204, DR1__001__205 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__204, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__204, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__204, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__204, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__204, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__204, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__204, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__204, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__205, DR1__001__206 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5, fading_affection_2257:25-25을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__205, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__205, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__205, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__205, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__205, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__205, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__205, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__206, DR1__001__207 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__206, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__206, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__206, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__206, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__206, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__206, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__207, DR1__001__208 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5, fading_affection_2262:25-25을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__207, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__207, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__207, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__207, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__207, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__208, DR1__001__209 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__208, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__208, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__208, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__208, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__209, DR1__001__210 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__209, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__209, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__209, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__210, DR1__001__211 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5, fading_affection_2269:20-20을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__210, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__210, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__211, DR1__001__212 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__211, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__001__212, DR1__001__213 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1201:5-5, fading_affection_2316:20-20을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__001__057, DR1__001__058 — 같은 쌍·종류가 같은 지지 줄 main_14_07:87-88을 함께 갖는다
+- [SHARED_EVIDENCE] D1__003__021, D1__003__073 — 같은 쌍·종류가 같은 지지 줄 main_34_02:46-47을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__003__037, D1__003__038 — 같은 쌍·종류가 같은 지지 줄 rapi_04:81-90을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__003__045, D1__003__060 — 같은 쌍·종류가 같은 지지 줄 데이파라_00:130-131을 함께 갖는다
+- [SHARED_EVIDENCE] D1__003__060, D1__003__065 — 같은 쌍·종류가 같은 지지 줄 데이파라_00:129-129을 함께 갖는다
+- [SHARED_EVIDENCE] D1__003__065, D1__003__071 — 같은 쌍·종류가 같은 지지 줄 데이파라_00:127-128을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__003__051, D1__003__052 — 같은 쌍·종류가 같은 지지 줄 main_02_12:68-68을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__003__053, D1__003__066 — 같은 쌍·종류가 같은 지지 줄 main_04_14:4-5을 함께 갖는다
+- [SHARED_EVIDENCE] D1__003__054, D1__003__055 — 같은 쌍·종류가 같은 지지 줄 rapi_04:91-91을 함께 갖는다
+- [SHARED_EVIDENCE] D1__003__057, D1__003__058 — 같은 쌍·종류가 같은 지지 줄 main_36_00:145-145을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__003__018, D1__003__019 — 같은 쌍·종류가 같은 지지 줄 main_25_10:70-78을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__002__023, DR1__002__030 — 같은 쌍·종류가 같은 지지 줄 main_11_04:53-53을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__002__023, DR1__002__031 — 같은 쌍·종류가 같은 지지 줄 fool_metal_panic_03:65-66을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__004__008, DR1__004__010 — 같은 쌍·종류가 같은 지지 줄 chapter_50_02:203-203을 함께 갖는다
+- [SHARED_EVIDENCE] D1__007__008, D1__007__002 — 같은 쌍·종류가 같은 지지 줄 main_18_15:169-169을 함께 갖는다
+- [SHARED_EVIDENCE] D1__008__001, D1__008__057 — 같은 쌍·종류가 같은 지지 줄 project_matis_01:59-60을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__008__021, D1__008__022 — 같은 쌍·종류가 같은 지지 줄 main_25_02:204-209을 함께 갖는다
+- [SHARED_EVIDENCE] D1__008__028, D1__008__029 — 같은 쌍·종류가 같은 지지 줄 secret_garden_08:66-66을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__004__021, DR1__004__022 — 같은 쌍·종류가 같은 지지 줄 main_41_12:6-7을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__008__040, D1__008__041 — 같은 쌍·종류가 같은 지지 줄 main_02_13:102-104, main_04_08:12-12을 함께 갖는다
+- [SHARED_EVIDENCE] D1__009__024, D1__009__025 — 같은 쌍·종류가 같은 지지 줄 footstep_walk_run_26:131-131을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__010__032, D1__010__033 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_dialog_18:2-3, unbreakable_sphere_dialog_18:9-9을 함께 갖는다
+- [SHARED_EVIDENCE] D1__012__021, D1__012__022 — 같은 쌍·종류가 같은 지지 줄 footstep_walk_run_24:48-52, footstep_walk_run_24:59-60을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__012__033, D1__012__034 — 같은 쌍·종류가 같은 지지 줄 main_33_00:144-144을 함께 갖는다
+- [SHARED_EVIDENCE] D1__012__033, D1__012__035 — 같은 쌍·종류가 같은 지지 줄 main_33_00:144-144을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__012__034, D1__012__035 — 같은 쌍·종류가 같은 지지 줄 main_33_00:144-144을 함께 갖는다
+- [SHARED_EVIDENCE] D1__014__001, D1__014__003 — 같은 쌍·종류가 같은 지지 줄 main_31_07:57-57을 함께 갖는다
+- [SHARED_EVIDENCE] D1__014__003, D1__014__013 — 같은 쌍·종류가 같은 지지 줄 main_31_07:72-74을 함께 갖는다
+- [SHARED_EVIDENCE] D1__014__008, D1__014__013 — 같은 쌍·종류가 같은 지지 줄 main_32_14:45-48을 함께 갖는다
+- [SHARED_EVIDENCE] D1__015__002, D1__015__039 — 같은 쌍·종류가 같은 지지 줄 main_31_08:80-82을 함께 갖는다
+- [SHARED_EVIDENCE] DI2__001__007, DI2__001__008 — 같은 쌍·종류가 같은 지지 줄 main_45_02:221-222을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__004__034, DR1__004__035 — 같은 쌍·종류가 같은 지지 줄 alice_04:85-92, alice_04:100-100을 함께 갖는다
+- [SHARED_EVIDENCE] D1__018__069, D1__018__065 — 같은 쌍·종류가 같은 지지 줄 main_06_08:33-34을 함께 갖는다
+- [SHARED_EVIDENCE] D1__021__008, D1__021__048 — 같은 쌍·종류가 같은 지지 줄 main_34_14:5-7을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__021__026, D1__021__027 — 같은 쌍·종류가 같은 지지 줄 project_matis_25:115-118을 함께 갖는다
+- [SHARED_EVIDENCE] D1__021__027, D1__021__028 — 같은 쌍·종류가 같은 지지 줄 project_matis_25:119-125을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__005__029, DR1__005__030 — 같은 쌍·종류가 같은 지지 줄 maria-n_20:111-117, maria-n_20:135-138을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__005__029, DR1__005__031 — 같은 쌍·종류가 같은 지지 줄 maria-n_20:111-117, maria-n_20:135-138을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__005__030, DR1__005__031 — 같은 쌍·종류가 같은 지지 줄 maria-n_20:111-117, maria-n_20:135-138을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__005__033, DR1__005__032 — 같은 쌍·종류가 같은 지지 줄 maria-n_20:118-120을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__025__021, D1__025__035 — 같은 쌍·종류가 같은 지지 줄 admi_01:120-129을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__025__024, D1__025__037 — 같은 쌍·종류가 같은 지지 줄 admi_04:68-71을 함께 갖는다
+- [SHARED_EVIDENCE] D1__025__027, D1__025__030 — 같은 쌍·종류가 같은 지지 줄 blabla_admi_002:163-174을 함께 갖는다
+- [SHARED_EVIDENCE] D1__025__030, D1__025__038 — 같은 쌍·종류가 같은 지지 줄 blabla_admi_005:77-82을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__026__002, D1__026__050 — 같은 쌍·종류가 같은 지지 줄 main_14_09:17-18을 함께 갖는다
+- [SHARED_EVIDENCE] D1__028__002, D1__028__003 — 같은 쌍·종류가 같은 지지 줄 beauty_full_shot_03:41-41을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__028__005, D1__028__006 — 같은 쌍·종류가 같은 지지 줄 jackal_00:93-107을 함께 갖는다
+- [SHARED_EVIDENCE] D1__028__007, D1__028__008 — 같은 쌍·종류가 같은 지지 줄 jackal_04:171-178을 함께 갖는다
+- [SHARED_EVIDENCE] D1__028__008, D1__028__009 — 같은 쌍·종류가 같은 지지 줄 jackal_04:206-212을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__006__036, DR1__006__038 — 같은 쌍·종류가 같은 지지 줄 blabla_crow_001:157-165을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__029__005, D1__029__049 — 같은 쌍·종류가 같은 지지 줄 main_24_10:115-120을 함께 갖는다
+- [SHARED_EVIDENCE] D1__029__008, D1__029__053 — 같은 쌍·종류가 같은 지지 줄 d-outsiders_06:68-68을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__029__008, D1__029__055 — 같은 쌍·종류가 같은 지지 줄 d-outsiders_06:94-95을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__029__012, D1__029__013 — 같은 쌍·종류가 같은 지지 줄 viper_01:86-87을 함께 갖는다
+- [SHARED_EVIDENCE] D1__029__012, D1__029__058 — 같은 쌍·종류가 같은 지지 줄 viper_01:86-87을 함께 갖는다
+- [SHARED_EVIDENCE] D1__029__012, D1__029__057 — 같은 쌍·종류가 같은 지지 줄 viper_01:86-87을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__029__013, D1__029__058 — 같은 쌍·종류가 같은 지지 줄 viper_01:86-87, viper_01:108-108을 함께 갖는다
+- [SHARED_EVIDENCE] D1__029__013, D1__029__057 — 같은 쌍·종류가 같은 지지 줄 viper_01:86-87을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__029__018, D1__029__061 — 같은 쌍·종류가 같은 지지 줄 viper_03:232-235을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__029__058, D1__029__057 — 같은 쌍·종류가 같은 지지 줄 viper_01:86-87을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR3__001__013, DR3__001__014 — 같은 쌍·종류가 같은 지지 줄 main_17_09:94-94을 함께 갖는다
+- [SHARED_EVIDENCE] D1__030__017, D1__030__056 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__030__058, D1__030__059 — 같은 쌍·종류가 같은 지지 줄 red_ash_26:195-203을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__030__041, D1__030__042 — 같은 쌍·종류가 같은 지지 줄 blabla_laplace_001:60-68을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__031__013, D1__031__014 — 같은 쌍·종류가 같은 지지 줄 main_18_15:51-53, main_18_15:64-74을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__031__018, D1__031__019 — 같은 쌍·종류가 같은 지지 줄 maxwell_00:167-168을 함께 갖는다
+- [SHARED_EVIDENCE] D1__031__027, D1__031__047 — 같은 쌍·종류가 같은 지지 줄 maxwell_mechanic_04:55-62을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__169__011, D1__169__012 — 같은 쌍·종류가 같은 지지 줄 main_18_14:32-36을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__032__002, D1__032__004 — 같은 쌍·종류가 같은 지지 줄 main_19_00:23-24을 함께 갖는다
+- [SHARED_EVIDENCE] D1__032__015, D1__032__051 — 같은 쌍·종류가 같은 지지 줄 yulha_02:29-31을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__007__006, DR1__007__007 — 같은 쌍·종류가 같은 지지 줄 eden_spear_00:13-18을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__007__017, DR1__007__018 — 같은 쌍·종류가 같은 지지 줄 command_center_02:210-219을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__007__036, DR1__007__040 — 같은 쌍·종류가 같은 지지 줄 isabel_01:99-99을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__033__025, D1__033__026 — 같은 쌍·종류가 같은 지지 줄 main_46_15:131-131을 함께 갖는다
+- [SHARED_EVIDENCE] D1__033__061, D1__033__062 — 같은 쌍·종류가 같은 지지 줄 main_20_10:51-55을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__034__002, D1__034__054 — 같은 쌍·종류가 같은 지지 줄 main_24_21:27-31을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__056__015, D1__056__055 — 같은 쌍·종류가 같은 지지 줄 nihilister_03:127-140을 함께 갖는다
+- [SHARED_EVIDENCE] D1__056__025, D1__056__060 — 같은 쌍·종류가 같은 지지 줄 liberalio_00:2-2을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__056__031, D1__056__032 — 같은 쌍·종류가 같은 지지 줄 liberalio_04:97-102을 함께 갖는다
+- [SHARED_EVIDENCE] D1__034__052, D1__034__053 — 같은 쌍·종류가 같은 지지 줄 goddess_fall_mini_09:77-79을 함께 갖는다
+- [SHARED_EVIDENCE] D1__035__034, D1__035__035 — 같은 쌍·종류가 같은 지지 줄 harran_03:204-206을 함께 갖는다
+- [SHARED_EVIDENCE] D1__035__035, D1__035__036 — 같은 쌍·종류가 같은 지지 줄 harran_04:33-35을 함께 갖는다
+- [SHARED_EVIDENCE] D1__035__042, D1__035__055 — 같은 쌍·종류가 같은 지지 줄 blabla_harran_001:94-104을 함께 갖는다
+- [SHARED_EVIDENCE] D1__037__010, D1__037__011 — 같은 쌍·종류가 같은 지지 줄 reborn_evil_05:52-53을 함께 갖는다
+- [SHARED_EVIDENCE] D1__169__021, D1__169__022 — 같은 쌍·종류가 같은 지지 줄 main_22_05:2-3을 함께 갖는다
+- [SHARED_EVIDENCE] D1__169__023, D1__169__024 — 같은 쌍·종류가 같은 지지 줄 main_22_06:2-2을 함께 갖는다
+- [SHARED_EVIDENCE] D1__039__030, D1__039__059 — 같은 쌍·종류가 같은 지지 줄 beauty_full_shot_22:66-69을 함께 갖는다
+- [SHARED_EVIDENCE] D1__039__024, D1__039__025 — 같은 쌍·종류가 같은 지지 줄 beauty_full_shot_18:75-79을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__169__029, D1__169__030 — 같은 쌍·종류가 같은 지지 줄 main_22_10:2-2을 함께 갖는다
+- [SHARED_EVIDENCE] D1__039__040, D1__039__065 — 같은 쌍·종류가 같은 지지 줄 enter_heaven_03:105-105을 함께 갖는다
+- [SHARED_EVIDENCE] D1__039__052, D1__039__062 — 같은 쌍·종류가 같은 지지 줄 main_44_15:4-4을 함께 갖는다
+- [SHARED_EVIDENCE] D1__039__052, D1__039__064 — 같은 쌍·종류가 같은 지지 줄 main_44_15:83-83을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__039__053, D1__039__063 — 같은 쌍·종류가 같은 지지 줄 main_44_15:46-52을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__040__002, D1__040__059 — 같은 쌍·종류가 같은 지지 줄 main_22_13:13-13을 함께 갖는다
+- [SHARED_EVIDENCE] D1__040__004, D1__040__061 — 같은 쌍·종류가 같은 지지 줄 main_23_12:8-8을 함께 갖는다
+- [SHARED_EVIDENCE] D1__040__014, D1__040__064 — 같은 쌍·종류가 같은 지지 줄 eden_spear_07:46-48을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__040__084, D1__040__087 — 같은 쌍·종류가 같은 지지 줄 chapter_50_00:176-177을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__041__040, D1__041__042 — 같은 쌍·종류가 같은 지지 줄 main_46_12:182-185을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__008__004, DR1__008__005 — 같은 쌍·종류가 같은 지지 줄 blabla_blackrose_s_001:9-20을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__008__033, DR1__008__034 — 같은 쌍·종류가 같은 지지 줄 blabla_external_004:60-60을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__043__017, D1__043__050 — 같은 쌍·종류가 같은 지지 줄 blabla_guillotine_005:64-64, blabla_guillotine_005:52-52을 함께 갖는다
+- [SHARED_EVIDENCE] D1__044__038, D1__044__039 — 같은 쌍·종류가 같은 지지 줄 main_25_05:60-60, main_25_10:48-50을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__046__003, D1__046__032 — 같은 쌍·종류가 같은 지지 줄 main_25_13:31-33을 함께 갖는다
+- [SHARED_EVIDENCE] D1__046__016, D1__046__034 — 같은 쌍·종류가 같은 지지 줄 main_46_12:52-53을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__046__017, D1__046__036 — 같은 쌍·종류가 같은 지지 줄 main_46_19:34-36을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__046__023, D1__046__039 — 같은 쌍·종류가 같은 지지 줄 red_ash_26:180-182을 함께 갖는다
+- [SHARED_EVIDENCE] D1__047__013, D1__047__042 — 같은 쌍·종류가 같은 지지 줄 last_kingdom_43:135-136을 함께 갖는다
+- [SHARED_EVIDENCE] D1__170__008, D1__170__009 — 같은 쌍·종류가 같은 지지 줄 main_26_04:91-93을 함께 갖는다
+- [SHARED_EVIDENCE] D1__170__008, D1__170__010 — 같은 쌍·종류가 같은 지지 줄 main_26_04:91-93을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__170__009, D1__170__010 — 같은 쌍·종류가 같은 지지 줄 main_26_04:91-93을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__008__041, DR1__008__043 — 같은 쌍·종류가 같은 지지 줄 main_27_00:203-203을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__008__041, DR1__008__050 — 같은 쌍·종류가 같은 지지 줄 main_27_00:203-203을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__008__041, DR1__008__051 — 같은 쌍·종류가 같은 지지 줄 main_27_00:203-203을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__008__043, DR1__008__050 — 같은 쌍·종류가 같은 지지 줄 main_27_00:203-203을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__008__043, DR1__008__051 — 같은 쌍·종류가 같은 지지 줄 main_27_00:203-203을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__008__050, DR1__008__051 — 같은 쌍·종류가 같은 지지 줄 main_27_00:214-216, main_27_00:185-186, 랩칠리언_06:122-124, 랩칠리언_06:139-147, main_27_00:203-203을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__048__030, D1__048__044 — 같은 쌍·종류가 같은 지지 줄 main_30_02:189-193을 함께 갖는다
+- [SHARED_EVIDENCE] D1__048__031, D1__048__045 — 같은 쌍·종류가 같은 지지 줄 main_44_14:291-298을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__049__014, D1__049__016 — 같은 쌍·종류가 같은 지지 줄 main_30_02:58-60, main_41_13:128-130을 함께 갖는다
+- [SHARED_EVIDENCE] D1__049__014, D1__049__022 — 같은 쌍·종류가 같은 지지 줄 main_41_13:128-130을 함께 갖는다
+- [SHARED_EVIDENCE] D1__049__016, D1__049__022 — 같은 쌍·종류가 같은 지지 줄 main_41_13:128-130을 함께 갖는다
+- [SHARED_EVIDENCE] D1__049__018, D1__049__056 — 같은 쌍·종류가 같은 지지 줄 main_30_01:56-56을 함께 갖는다
+- [SHARED_EVIDENCE] D1__049__018, D1__049__058 — 같은 쌍·종류가 같은 지지 줄 main_30_02:58-61을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__049__027, D1__049__028 — 같은 쌍·종류가 같은 지지 줄 main_44_14:40-43을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__049__015, D1__049__017 — 같은 쌍·종류가 같은 지지 줄 main_28_12:29-37을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__049__030, D1__049__059 — 같은 쌍·종류가 같은 지지 줄 main_44_14:111-112을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__049__031, D1__049__032 — 같은 쌍·종류가 같은 지지 줄 main_44_16:169-169을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__050__003, D1__050__048 — 같은 쌍·종류가 같은 지지 줄 main_29_15:217-220을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__050__011, D1__050__012 — 같은 쌍·종류가 같은 지지 줄 main_36_08:26-34을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__050__037, D1__050__039 — 같은 쌍·종류가 같은 지지 줄 main_44_14:40-43을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__050__042, D1__050__059 — 같은 쌍·종류가 같은 지지 줄 main_44_14:249-249을 함께 갖는다
+- [SHARED_EVIDENCE] D1__050__055, D1__050__058 — 같은 쌍·종류가 같은 지지 줄 main_44_14:245-247을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__050__058, D1__050__059 — 같은 쌍·종류가 같은 지지 줄 main_44_14:248-248을 함께 갖는다
+- [SHARED_EVIDENCE] D1__050__030, D1__050__053 — 같은 쌍·종류가 같은 지지 줄 main_30_01:56-67을 함께 갖는다
+- [SHARED_EVIDENCE] D1__051__008, D1__051__051 — 같은 쌍·종류가 같은 지지 줄 d.ark_hero_05:144-145을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__051__011, D1__051__050 — 같은 쌍·종류가 같은 지지 줄 d.ark_hero_12:108-113을 함께 갖는다
+- [SHARED_EVIDENCE] D1__051__013, D1__051__016 — 같은 쌍·종류가 같은 지지 줄 main_29_10:12-14을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__009__038, DR1__009__028 — 같은 쌍·종류가 같은 지지 줄 cinderella_04:123-124을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__009__033, DR1__009__029 — 같은 쌍·종류가 같은 지지 줄 grave_02:130-132을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__009__037, DR1__009__028 — 같은 쌍·종류가 같은 지지 줄 cinderella_00:19-21을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__009__051, DR1__009__052 — 같은 쌍·종류가 같은 지지 줄 old_tales_02:24-27을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__009__045, DR1__009__050 — 같은 쌍·종류가 같은 지지 줄 old_tales_05:32-35을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__009__046, DR1__009__050 — 같은 쌍·종류가 같은 지지 줄 old_tales_05:32-35을 함께 갖는다
+- [SHARED_EVIDENCE] D1__054__009, D1__054__010 — 같은 쌍·종류가 같은 지지 줄 main_32_12:329-329을 함께 갖는다
+- [SHARED_EVIDENCE] D1__054__053, D1__054__054 — 같은 쌍·종류가 같은 지지 줄 blabla_cinderella_001:71-79, blabla_cinderella_001:80-81을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__055__001, D1__055__046 — 같은 쌍·종류가 같은 지지 줄 old_tales_22:145-147을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__055__014, D1__055__047 — 같은 쌍·종류가 같은 지지 줄 old_tales_mini_memory_36:5-6을 함께 갖는다
+- [SHARED_EVIDENCE] D1__171__023, D1__171__024 — 같은 쌍·종류가 같은 지지 줄 main_34_04:129-131을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__056__002, D1__056__050 — 같은 쌍·종류가 같은 지지 줄 main_33_05:106-107을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__171__020, D1__171__021 — 같은 쌍·종류가 같은 지지 줄 main_34_04:229-229을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__062__045, D1__062__047 — 같은 쌍·종류가 같은 지지 줄 main_36_01:65-67을 함께 갖는다
+- [SHARED_EVIDENCE] D1__062__046, D1__062__047 — 같은 쌍·종류가 같은 지지 줄 main_36_01:63-64을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__062__069, D1__062__070 — 같은 쌍·종류가 같은 지지 줄 main_41_06:77-79을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__062__070, D1__062__071 — 같은 쌍·종류가 같은 지지 줄 main_41_06:80-80을 함께 갖는다
+- [SHARED_EVIDENCE] D1__059__014, D1__059__045 — 같은 쌍·종류가 같은 지지 줄 red_ash_26:159-167을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__059__019, D1__059__038 — 같은 쌍·종류가 같은 지지 줄 white_memory_page_1001122:32-34을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__011__003, DR1__011__032 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_26:85-87을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__011__018, DR1__011__019 — 같은 쌍·종류가 같은 지지 줄 gingerbreadhouse_12:83-83, mudfish_00:16-16을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__011__018, DR1__011__026 — 같은 쌍·종류가 같은 지지 줄 gingerbreadhouse_12:83-83을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__011__019, DR1__011__026 — 같은 쌍·종류가 같은 지지 줄 gingerbreadhouse_12:83-83을 함께 갖는다
+- [SHARED_EVIDENCE] D1__060__030, D1__060__040 — 같은 쌍·종류가 같은 지지 줄 old_tales_25:82-84을 함께 갖는다
+- [SHARED_EVIDENCE] D1__061__009, D1__061__046 — 같은 쌍·종류가 같은 지지 줄 main_45_01:31-32, main_45_01:51-52, main_45_01:62-64을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__061__007, D1__061__045 — 같은 쌍·종류가 같은 지지 줄 main_42_13:120-123을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__062__032, D1__062__057 — 같은 쌍·종류가 같은 지지 줄 main_36_00:116-123을 함께 갖는다
+- [SHARED_EVIDENCE] D1__062__041, D1__062__042 — 같은 쌍·종류가 같은 지지 줄 main_42_15:303-306을 함께 갖는다
+- [SHARED_EVIDENCE] D1__062__041, D1__062__043 — 같은 쌍·종류가 같은 지지 줄 chapter_49_03:10-15을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__062__042, D1__062__064 — 같은 쌍·종류가 같은 지지 줄 chapter_49_05:57-59을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__062__033, D1__062__034 — 같은 쌍·종류가 같은 지지 줄 main_36_08:136-142을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__063__007, D1__063__040 — 같은 쌍·종류가 같은 지지 줄 old_tales_18:70-72을 함께 갖는다
+- [SHARED_EVIDENCE] D1__063__021, D1__063__022 — 같은 쌍·종류가 같은 지지 줄 gingerbreadhouse_01:50-52을 함께 갖는다
+- [SHARED_EVIDENCE] D1__063__021, D1__063__037 — 같은 쌍·종류가 같은 지지 줄 gingerbreadhouse_01:50-52을 함께 갖는다
+- [SHARED_EVIDENCE] D1__063__022, D1__063__037 — 같은 쌍·종류가 같은 지지 줄 gingerbreadhouse_01:50-52을 함께 갖는다
+- [SHARED_EVIDENCE] D1__064__035, D1__064__051 — 같은 쌍·종류가 같은 지지 줄 main_42_03:108-110을 함께 갖는다
+- [SHARED_EVIDENCE] D1__064__008, D1__064__029 — 같은 쌍·종류가 같은 지지 줄 mudfish_11:58-59을 함께 갖는다
+- [SHARED_EVIDENCE] D1__065__003, D1__065__004 — 같은 쌍·종류가 같은 지지 줄 main_39_18:125-126을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__171__044, D1__171__045 — 같은 쌍·종류가 같은 지지 줄 main_36_11:97-97, main_36_11:106-106을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__066__019, D1__066__022 — 같은 쌍·종류가 같은 지지 줄 main_38_08:2-3을 함께 갖는다
+- [SHARED_EVIDENCE] D1__067__039, D1__067__042 — 같은 쌍·종류가 같은 지지 줄 main_39_07:37-40을 함께 갖는다
+- [SHARED_EVIDENCE] D1__172__026, D1__172__027 — 같은 쌍·종류가 같은 지지 줄 main_40_02:12-25, main_39_06:64-64, main_39_06:69-69을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__172__034, D1__172__035 — 같은 쌍·종류가 같은 지지 줄 main_40_10:69-71을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__172__044, D1__172__045 — 같은 쌍·종류가 같은 지지 줄 main_40_12:152-157을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__011__079, DR1__011__050 — 같은 쌍·종류가 같은 지지 줄 main_41_03:141-142을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__011__059, DR1__011__060 — 같은 쌍·종류가 같은 지지 줄 main_42_15:122-122, main_42_15:135-138을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__011__059, DR1__011__062 — 같은 쌍·종류가 같은 지지 줄 main_42_15:122-122, main_42_15:135-138을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__011__059, DR1__011__061 — 같은 쌍·종류가 같은 지지 줄 main_42_15:122-122, main_42_15:135-138을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__011__060, DR1__011__062 — 같은 쌍·종류가 같은 지지 줄 main_42_15:122-122, main_42_15:135-138을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__011__060, DR1__011__061 — 같은 쌍·종류가 같은 지지 줄 main_42_15:122-122, main_42_15:135-138을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__011__062, DR1__011__061 — 같은 쌍·종류가 같은 지지 줄 main_42_15:122-122, main_42_15:135-138을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__069__020, D1__069__021 — 같은 쌍·종류가 같은 지지 줄 bitter_spice_04:60-61을 함께 갖는다
+- [SHARED_EVIDENCE] D1__070__016, D1__070__017 — 같은 쌍·종류가 같은 지지 줄 project_matis_27:8-10을 함께 갖는다
+- [SHARED_EVIDENCE] D1__070__018, D1__070__055 — 같은 쌍·종류가 같은 지지 줄 main_41_14:15-17을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__070__055, D1__070__056 — 같은 쌍·종류가 같은 지지 줄 main_41_14:18-18을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__011__070, DR1__011__071 — 같은 쌍·종류가 같은 지지 줄 main_45_06:111-112을 함께 갖는다
+- [SHARED_EVIDENCE] D1__070__041, D1__070__042 — 같은 쌍·종류가 같은 지지 줄 main_42_01:170-173, main_42_01:177-180을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__070__045, D1__070__059 — 같은 쌍·종류가 같은 지지 줄 main_42_01:168-173을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__070__046, D1__070__060 — 같은 쌍·종류가 같은 지지 줄 main_42_01:177-180을 함께 갖는다
+- [SHARED_EVIDENCE] D1__070__059, D1__070__060 — 같은 쌍·종류가 같은 지지 줄 main_42_01:174-175을 함께 갖는다
+- [SHARED_EVIDENCE] D1__070__053, D1__070__062 — 같은 쌍·종류가 같은 지지 줄 mori_04:135-139을 함께 갖는다
+- [SHARED_EVIDENCE] D1__070__054, D1__070__062 — 같은 쌍·종류가 같은 지지 줄 mori_04:204-209, mori_04:216-221을 함께 갖는다
+- [SHARED_EVIDENCE] D1__070__062, D1__070__063 — 같은 쌍·종류가 같은 지지 줄 gingerbreadhouse_07:43-45을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__071__034, D1__071__051 — 같은 쌍·종류가 같은 지지 줄 chapter_47_01:121-121을 함께 갖는다
+- [SHARED_EVIDENCE] D1__071__051, D1__071__052 — 같은 쌍·종류가 같은 지지 줄 chapter_47_01:122-122을 함께 갖는다
+- [SHARED_EVIDENCE] D1__175__036, D1__175__038 — 같은 쌍·종류가 같은 지지 줄 chapter_47_04:79-83을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__071__046, D1__071__047 — 같은 쌍·종류가 같은 지지 줄 main_42_15:52-53을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__072__019, D1__072__020 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_27:148-150을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__073__015, D1__073__073 — 같은 쌍·종류가 같은 지지 줄 main_43_10:63-66을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__012__044, DR1__012__042 — 같은 쌍·종류가 같은 지지 줄 maria-n_17:155-155을 함께 갖는다
+- [SHARED_EVIDENCE] D1__074__010, D1__074__049 — 같은 쌍·종류가 같은 지지 줄 goddess_fall_27:138-140을 함께 갖는다
+- [SHARED_EVIDENCE] D1__074__035, D1__074__051 — 같은 쌍·종류가 같은 지지 줄 세르반_02:85-90을 함께 갖는다
+- [SHARED_EVIDENCE] D1__074__035, D1__074__052 — 같은 쌍·종류가 같은 지지 줄 세르반_02:85-90을 함께 갖는다
+- [SHARED_EVIDENCE] D1__074__051, D1__074__052 — 같은 쌍·종류가 같은 지지 줄 세르반_02:85-90을 함께 갖는다
+- [SHARED_EVIDENCE] D1__074__052, D1__074__053 — 같은 쌍·종류가 같은 지지 줄 세르반_02:101-101을 함께 갖는다
+- [SHARED_EVIDENCE] D1__076__007, D1__076__008 — 같은 쌍·종류가 같은 지지 줄 eh_04:112-115을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__077__021, D1__077__061 — 같은 쌍·종류가 같은 지지 줄 new_year_new_sword_13:49-50을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__077__036, D1__077__063 — 같은 쌍·종류가 같은 지지 줄 hongryeon_goddeath_01:18-20을 함께 갖는다
+- [SHARED_EVIDENCE] D1__077__040, D1__077__065 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_00:8-12을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__175__015, D1__175__016 — 같은 쌍·종류가 같은 지지 줄 main_46_11:151-153을 함께 갖는다
+- [SHARED_EVIDENCE] D1__175__020, D1__175__021 — 같은 쌍·종류가 같은 지지 줄 main_46_11:98-102을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__013__014, DR1__013__015 — 같은 쌍·종류가 같은 지지 줄 over_zone_04:74-76을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__013__032, DR1__013__033 — 같은 쌍·종류가 같은 지지 줄 over_zone_21:22-24을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__079__005, D1__079__060 — 같은 쌍·종류가 같은 지지 줄 pretty_star_08:119-120, star_anis_23:44-45을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__079__009, D1__079__010 — 같은 쌍·종류가 같은 지지 줄 main_46_17:22-24을 함께 갖는다
+- [SHARED_EVIDENCE] D1__175__033, D1__175__034 — 같은 쌍·종류가 같은 지지 줄 chapter_47_00:75-76을 함께 갖는다
+- [SHARED_EVIDENCE] D1__175__049, D1__175__048 — 같은 쌍·종류가 같은 지지 줄 chapter_49_02:99-99을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__013__058, DR1__013__059 — 같은 쌍·종류가 같은 지지 줄 great_villain_union_11:134-136을 함께 갖는다
+- [SHARED_EVIDENCE] D1__080__030, D1__080__057 — 같은 쌍·종류가 같은 지지 줄 chapter_49_08:240-243을 함께 갖는다
+- [SHARED_EVIDENCE] D1__080__040, D1__080__042 — 같은 쌍·종류가 같은 지지 줄 red_ash_lost_04:3-5을 함께 갖는다
+- [SHARED_EVIDENCE] D1__080__041, D1__080__043 — 같은 쌍·종류가 같은 지지 줄 over_zone_02:31-31을 함께 갖는다
+- [SHARED_EVIDENCE] D1__080__044, D1__080__058 — 같은 쌍·종류가 같은 지지 줄 chapter_49_08:194-196을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__013__062, DR1__013__064 — 같은 쌍·종류가 같은 지지 줄 last_kingdom_01:20-20, last_kingdom_01:24-24을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__013__066, DR1__013__067 — 같은 쌍·종류가 같은 지지 줄 last_kingdom_01:24-25을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__013__066, DR1__013__069 — 같은 쌍·종류가 같은 지지 줄 goddess_fall_14:54-56, goddess_fall_14:76-76을 함께 갖는다
+- [SHARED_EVIDENCE] D1__082__001, D1__082__051 — 같은 쌍·종류가 같은 지지 줄 chapter_50_05:159-159, chapter_50_05:158-158을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__082__036, D1__082__057 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_13:48-50, unbreakable_sphere_13:57-57을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__082__044, D1__082__061 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_13:48-49, unbreakable_sphere_13:57-57을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__085__037, D1__085__038 — 같은 쌍·종류가 같은 지지 줄 2x2_love_1ch_05:32-32을 함께 갖는다
+- [SHARED_EVIDENCE] D1__085__069, D1__085__137 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_07:44-45을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DI2__003__045, DI2__003__042 — 같은 쌍·종류가 같은 지지 줄 helm_aquamarine_04:218-221을 함께 갖는다
+- [SHARED_EVIDENCE] DI2__003__042, DI2__003__041 — 같은 쌍·종류가 같은 지지 줄 helm_aquamarine_00:205-209을 함께 갖는다
+- [SHARED_EVIDENCE] D1__086__039, D1__086__040 — 같은 쌍·종류가 같은 지지 줄 maria-n_17:2-4을 함께 갖는다
+- [SHARED_EVIDENCE] D1__087__006, D1__087__047 — 같은 쌍·종류가 같은 지지 줄 hightech_toy_14:27-29을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__087__022, D1__087__044 — 같은 쌍·종류가 같은 지지 줄 rupee_04:94-94을 함께 갖는다
+- [SHARED_EVIDENCE] D1__087__028, D1__087__046 — 같은 쌍·종류가 같은 지지 줄 rupee_wintershopper_03:78-79을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__087__037, D1__087__039 — 같은 쌍·종류가 같은 지지 줄 miracle_snow_07:63-66을 함께 갖는다
+- [SHARED_EVIDENCE] D1__087__038, D1__087__035__s2 — 같은 쌍·종류가 같은 지지 줄 rupee_wintershopper_03:3-3을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__089__033, D1__089__034 — 같은 쌍·종류가 같은 지지 줄 d-outsiders_08:28-40을 함께 갖는다
+- [SHARED_EVIDENCE] D1__090__052, D1__090__053 — 같은 쌍·종류가 같은 지지 줄 blabla_ade_006:132-143을 함께 갖는다
+- [SHARED_EVIDENCE] D1__091__013, D1__091__012 — 같은 쌍·종류가 같은 지지 줄 soda_04:124-125을 함께 갖는다
+- [SHARED_EVIDENCE] D1__091__038, D1__091__039 — 같은 쌍·종류가 같은 지지 줄 bow_wow_paradise_12:9-9, bow_wow_paradise_12:13-15을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__092__015, D1__092__012 — 같은 쌍·종류가 같은 지지 줄 for_rest_02:41-42을 함께 갖는다
+- [SHARED_EVIDENCE] D1__092__015, D1__092__016 — 같은 쌍·종류가 같은 지지 줄 for_rest_02:41-42을 함께 갖는다
+- [SHARED_EVIDENCE] D1__092__012, D1__092__016 — 같은 쌍·종류가 같은 지지 줄 for_rest_02:41-42을 함께 갖는다
+- [SHARED_EVIDENCE] D1__093__043, D1__093__003 — 같은 쌍·종류가 같은 지지 줄 sakura_00:9-14을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__014__022, DR1__014__023 — 같은 쌍·종류가 같은 지지 줄 dirty_backyard_14:142-149을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__014__023, DR1__014__035 — 같은 쌍·종류가 같은 지지 줄 dirty_backyard_14:158-160을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__014__026, DR1__014__033 — 같은 쌍·종류가 같은 지지 줄 blabla_dirtybackyard_02_001:9-14을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__014__031, DR1__014__032 — 같은 쌍·종류가 같은 지지 줄 blabla_moran_003:6-17을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__014__017, DR1__014__018 — 같은 쌍·종류가 같은 지지 줄 cherry_blossom_03:67-76을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__178__003, D1__178__004 — 같은 쌍·종류가 같은 지지 줄 cherry_blossom_08:3-9을 함께 갖는다
+- [SHARED_EVIDENCE] D1__094__024, D1__094__065 — 같은 쌍·종류가 같은 지지 줄 kill_the_lord_04:82-84을 함께 갖는다
+- [SHARED_EVIDENCE] D1__094__021, D1__094__064 — 같은 쌍·종류가 같은 지지 줄 k_01:139-143을 함께 갖는다
+- [SHARED_EVIDENCE] D1__094__053, D1__094__070 — 같은 쌍·종류가 같은 지지 줄 license_to_kill_07:64-64, license_to_kill_07:74-76을 함께 갖는다
+- [SHARED_EVIDENCE] D1__095__015, D1__095__016 — 같은 쌍·종류가 같은 지지 줄 red_ash_lost_10:97-97, hongryeon_blackshadow_04:11-12을 함께 갖는다
+- [SHARED_EVIDENCE] D1__095__015, D1__095__017 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__095__015, D1__095__018 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다
+- [SHARED_EVIDENCE] D1__095__015, D1__095__020 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__095__015, D1__095__054 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다
+- [SHARED_EVIDENCE] D1__095__016, D1__095__017 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다
+- [SHARED_EVIDENCE] D1__095__016, D1__095__018 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__095__016, D1__095__020 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다
+- [SHARED_EVIDENCE] D1__095__016, D1__095__054 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__095__017, D1__095__018 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다
+- [SHARED_EVIDENCE] D1__095__017, D1__095__020 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__095__017, D1__095__054 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다
+- [SHARED_EVIDENCE] D1__095__018, D1__095__020 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다
+- [SHARED_EVIDENCE] D1__095__018, D1__095__054 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__095__019, D1__095__054 — 같은 쌍·종류가 같은 지지 줄 red_ash_26:173-176을 함께 갖는다
+- [SHARED_EVIDENCE] D1__095__020, D1__095__054 — 같은 쌍·종류가 같은 지지 줄 hongryeon_blackshadow_04:11-12을 함께 갖는다
+- [SHARED_EVIDENCE] D1__095__037, D1__095__038 — 같은 쌍·종류가 같은 지지 줄 noir_00:41-41을 함께 갖는다
+- [SHARED_EVIDENCE] D1__095__038, D1__095__066 — 같은 쌍·종류가 같은 지지 줄 noir_00:56-56을 함께 갖는다
+- [SHARED_EVIDENCE] D1__095__062, D1__095__063 — 같은 쌍·종류가 같은 지지 줄 blabla_bunnyx777_002:9-14, blabla_bunnyx777_002:48-56을 함께 갖는다
+- [SHARED_EVIDENCE] D1__096__012, D1__096__042 — 같은 쌍·종류가 같은 지지 줄 bunny_x_777_05:61-63을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__096__014, D1__096__017 — 같은 쌍·종류가 같은 지지 줄 jinx_player_04:145-152을 함께 갖는다
+- [SHARED_EVIDENCE] D1__096__034, D1__096__044 — 같은 쌍·종류가 같은 지지 줄 blanc_03:224-225을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DI2__004__012, DI2__004__047 — 같은 쌍·종류가 같은 지지 줄 queen's_order_08:11-11을 함께 갖는다
+- [SHARED_EVIDENCE] DI2__004__013, DI2__004__048 — 같은 쌍·종류가 같은 지지 줄 queen's_order_08:199-200을 함께 갖는다
+- [SHARED_EVIDENCE] D1__098__008, D1__098__009 — 같은 쌍·종류가 같은 지지 줄 queen's_order_07:100-103을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__178__054, D1__178__055 — 같은 쌍·종류가 같은 지지 줄 queen's_order_12:23-26, queen's_order_12:84-86을 함께 갖는다
+- [SHARED_EVIDENCE] D1__178__054, D1__178__053 — 같은 쌍·종류가 같은 지지 줄 queen's_order_12:82-83을 함께 갖는다
+- [SHARED_EVIDENCE] D1__099__009, D1__099__010 — 같은 쌍·종류가 같은 지지 줄 blabla_xxx_001:36-41을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__099__026, D1__099__019 — 같은 쌍·종류가 같은 지지 줄 blabla_mary_004:9-17을 함께 갖는다
+- [SHARED_EVIDENCE] D1__099__050, D1__099__066 — 같은 쌍·종류가 같은 지지 줄 leona_02:104-108을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__100__058, D1__100__059 — 같은 쌍·종류가 같은 지지 줄 blabla_mast_005:51-51을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__100__062, D1__100__096 — 같은 쌍·종류가 같은 지지 줄 blabla_romanticvalentine_004:81-83을 함께 갖는다
+- [SHARED_EVIDENCE] D1__100__053, D1__100__095 — 같은 쌍·종류가 같은 지지 줄 blabla_mast_001:142-150을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__100__039, D1__100__086 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:48-48을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__100__039, D1__100__084 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:48-48을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__100__086, D1__100__083 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:48-48을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__100__086, D1__100__084 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:48-48을 함께 갖는다
+- [SHARED_EVIDENCE] D1__100__083, D1__100__084 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:34-35, golden_ship_12:48-48을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__101__003, D1__101__004 — 같은 쌍·종류가 같은 지지 줄 sea_you_again_25:34-36을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__101__051, D1__101__052 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_49:13-13을 함께 갖는다
+- [SHARED_EVIDENCE] D1__101__055, D1__101__056 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_49:13-13을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__105__020, D1__105__021 — 같은 쌍·종류가 같은 지지 줄 colorless_10:73-75을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__105__045, D1__105__046 — 같은 쌍·종류가 같은 지지 줄 colorless_14:60-65을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__107__008, D1__107__009 — 같은 쌍·종류가 같은 지지 줄 novel_04:164-171, novel_04:179-181, novel_04:173-173을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__107__068, D1__107__069 — 같은 쌍·종류가 같은 지지 줄 tove_03:93-96을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__107__073, D1__107__074 — 같은 쌍·종류가 같은 지지 줄 blabla_survivor_001:9-14을 함께 갖는다
+- [SHARED_EVIDENCE] D1__109__008, D1__109__009 — 같은 쌍·종류가 같은 지지 줄 vesti_tactical_01:248-248을 함께 갖는다
+- [SHARED_EVIDENCE] D1__109__041, D1__109__044 — 같은 쌍·종류가 같은 지지 줄 vesti_tactical_00:91-91을 함께 갖는다
+- [SHARED_EVIDENCE] D1__110__014, D1__110__009 — 같은 쌍·종류가 같은 지지 줄 mica_03:105-113을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__110__004, D1__110__005 — 같은 쌍·종류가 같은 지지 줄 mica_03:121-121을 함께 갖는다
+- [SHARED_EVIDENCE] D1__110__005, D1__110__006 — 같은 쌍·종류가 같은 지지 줄 mica_03:121-121을 함께 갖는다
+- [SHARED_EVIDENCE] D1__110__008, D1__110__010 — 같은 쌍·종류가 같은 지지 줄 mica_01:119-120을 함께 갖는다
+- [SHARED_EVIDENCE] D1__110__009, D1__110__010 — 같은 쌍·종류가 같은 지지 줄 mica_01:119-120을 함께 갖는다
+- [SHARED_EVIDENCE] D1__110__019, D1__110__020 — 같은 쌍·종류가 같은 지지 줄 neverland_15:94-95을 함께 갖는다
+- [SHARED_EVIDENCE] D1__110__060, D1__110__059 — 같은 쌍·종류가 같은 지지 줄 mica_snowbuddy_04:2-2을 함께 갖는다
+- [SHARED_EVIDENCE] D1__110__067, D1__110__070 — 같은 쌍·종류가 같은 지지 줄 blabla_mica_001:99-104을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__111__016, D1__111__018 — 같은 쌍·종류가 같은 지지 줄 blabla_mica_006:19-19을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__111__017, D1__111__018 — 같은 쌍·종류가 같은 지지 줄 blabla_mica_006:28-28, blabla_mica_006:18-19을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__111__054, D1__111__055 — 같은 쌍·종류가 같은 지지 줄 belorta_pumpkinwitch_04:51-53을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__112__014, D1__112__015 — 같은 쌍·종류가 같은 지지 줄 new_year_new_sword_00:24-26, new_year_new_sword_00:32-32을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__112__014, D1__112__020 — 같은 쌍·종류가 같은 지지 줄 new_year_new_sword_00:32-32을 함께 갖는다
+- [SHARED_EVIDENCE] D1__112__015, D1__112__020 — 같은 쌍·종류가 같은 지지 줄 new_year_new_sword_00:32-32을 함께 갖는다
+- [SHARED_EVIDENCE] D1__112__053, D1__112__052 — 같은 쌍·종류가 같은 지지 줄 nero_01:69-70을 함께 갖는다
+- [SHARED_EVIDENCE] DI2__005__042, DI2__005__043 — 같은 쌍·종류가 같은 지지 줄 colorless_03:78-84을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__115__015, D1__115__019 — 같은 쌍·종류가 같은 지지 줄 lord_for_justice_13:211-215을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__115__017, D1__115__020 — 같은 쌍·종류가 같은 지지 줄 k_01:89-96을 함께 갖는다
+- [SHARED_EVIDENCE] D1__115__040, D1__115__041 — 같은 쌍·종류가 같은 지지 줄 kill_the_lord_07:2-4을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__116__036, D1__116__037 — 같은 쌍·종류가 같은 지지 줄 clay_00:35-35을 함께 갖는다
+- [SHARED_EVIDENCE] D1__116__054, D1__116__055 — 같은 쌍·종류가 같은 지지 줄 bay_04:29-34을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__116__072, D1__116__073 — 같은 쌍·종류가 같은 지지 줄 one_more_time_01:83-85을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__116__074, D1__116__075 — 같은 쌍·종류가 같은 지지 줄 blabla_onemoretime_001:30-41을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__118__002, D1__118__003 — 같은 쌍·종류가 같은 지지 줄 last_kingdom_02:9-10을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__118__023, D1__118__022 — 같은 쌍·종류가 같은 지지 줄 last_kingdom_31:2-3을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__018__020, DR1__018__021 — 같은 쌍·종류가 같은 지지 줄 golden_coin_rush_05:332-337을 함께 갖는다
+- [SHARED_EVIDENCE] DI2__006__008, DI2__006__009 — 같은 쌍·종류가 같은 지지 줄 golden_coin_rush_05:332-337을 함께 갖는다
+- [SHARED_EVIDENCE] D1__124__059, D1__124__060 — 같은 쌍·종류가 같은 지지 줄 jinx_player_10:100-105을 함께 갖는다
+- [SHARED_EVIDENCE] D1__124__059, D1__124__058 — 같은 쌍·종류가 같은 지지 줄 jinx_player_10:96-98을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__124__056, D1__124__057 — 같은 쌍·종류가 같은 지지 줄 blabla_jinxplayer_001:114-119을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__124__070, D1__124__071 — 같은 쌍·종류가 같은 지지 줄 blabla_jinxplayer_002:6-8을 함께 갖는다
+- [SHARED_EVIDENCE] DI2__006__039, DI2__006__040 — 같은 쌍·종류가 같은 지지 줄 acpuhohoholdit_02:3-3을 함께 갖는다
+- [SHARED_EVIDENCE] D1__126__007, D1__126__008 — 같은 쌍·종류가 같은 지지 줄 blabla_phantomthiefvsdetective_002:2-2을 함께 갖는다
+- [SHARED_EVIDENCE] D1__126__007, D1__126__011 — 같은 쌍·종류가 같은 지지 줄 blabla_phantomthiefvsdetective_002:2-2을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__126__008, D1__126__011 — 같은 쌍·종류가 같은 지지 줄 blabla_phantomthiefvsdetective_002:2-2을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__126__065, D1__126__066 — 같은 쌍·종류가 같은 지지 줄 blabla_rumani_001:2-2을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__126__065, D1__126__067 — 같은 쌍·종류가 같은 지지 줄 blabla_rumani_001:2-2을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__126__066, D1__126__067 — 같은 쌍·종류가 같은 지지 줄 blabla_rumani_001:2-2을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__127__004, D1__127__005 — 같은 쌍·종류가 같은 지지 줄 blabla_lifeagain_004:2-2을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__023__065, DR1__023__066 — 같은 쌍·종류가 같은 지지 줄 old_tales_01:52-54, old_tales_09:53-59을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__023__068, DR1__023__069 — 같은 쌍·종류가 같은 지지 줄 old_tales_mini_memory_16:2-4, old_tales_09:22-26을 함께 갖는다
+- [SHARED_EVIDENCE] D1__127__027, D1__127__019 — 같은 쌍·종류가 같은 지지 줄 old_tales_24:105-108을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__127__063, D1__127__064 — 같은 쌍·종류가 같은 지지 줄 for_rest_03:91-94을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__128__026, D1__128__027 — 같은 쌍·종류가 같은 지지 줄 secret_garden_03:35-36을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__128__045, D1__128__044__s2 — 같은 쌍·종류가 같은 지지 줄 rupee_wintershopper_03:151-154을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DI2__007__014, DI2__007__015 — 같은 쌍·종류가 같은 지지 줄 reborn_evil_24:68-69을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__128__061, D1__128__062 — 같은 쌍·종류가 같은 지지 줄 ice_dragon_saga_01:108-112, guillotine_winterslayer_01:92-96을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__019__022, DR1__019__023 — 같은 쌍·종류가 같은 지지 줄 guillotine_winterslayer_04:28-33, ice_dragon_saga_23:28-29, ice_dragon_saga_23:42-44을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__129__060, D1__129__061 — 같은 쌍·종류가 같은 지지 줄 ice_dragon_saga_14:3-3을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__130__024, D1__130__025 — 같은 쌍·종류가 같은 지지 줄 footstep_walk_run_12:183-185을 함께 갖는다
+- [SHARED_EVIDENCE] D1__130__035, D1__130__036 — 같은 쌍·종류가 같은 지지 줄 mana_03:91-103을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__130__050, D1__130__051 — 같은 쌍·종류가 같은 지지 줄 wisdom_spring_12:37-37을 함께 갖는다
+- [SHARED_EVIDENCE] D1__130__074, D1__130__076 — 같은 쌍·종류가 같은 지지 줄 coin_rush_show_down_12:92-93을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__130__075, D1__130__076 — 같은 쌍·종류가 같은 지지 줄 coin_rush_show_down_12:92-93을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__130__082, D1__130__083 — 같은 쌍·종류가 같은 지지 줄 sin_swiftbunny_04:72-74을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__130__061, D1__130__062 — 같은 쌍·종류가 같은 지지 줄 blabla_sin_002:77-82을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__131__030, D1__131__031 — 같은 쌍·종류가 같은 지지 줄 blabla_anchor_005:122-127을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__019__026, DR1__019__064 — 같은 쌍·종류가 같은 지지 줄 coins_in_rush_27:68-77을 함께 갖는다
+- [SHARED_EVIDENCE] D1__132__034, D1__132__035 — 같은 쌍·종류가 같은 지지 줄 crust_01:40-41을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__133__060, D1__133__061 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_22:142-153을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__134__007, D1__134__008 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_10:108-109을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__134__040, D1__134__041 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_22:142-154을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__134__042, D1__134__041 — 같은 쌍·종류가 같은 지지 줄 unbreakable_sphere_22:142-154을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__134__057, D1__134__058 — 같은 쌍·종류가 같은 지지 줄 wave_to_you_22:106-114을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR4__001__005, DR4__001__006 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23, sin_editor_02:53-54, sin_editor_02:113-127을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__046, DR1__021__047 — 같은 쌍·종류가 같은 지지 줄 phantom_00:28-29, arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__046, DR1__021__048 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__046, DR1__021__049 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__046, DR1__021__050 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__046, DR1__021__051 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__046, DR1__021__069 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__021__047, DR1__021__048 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__021__047, DR1__021__049 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__047, DR1__021__050 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__047, DR1__021__051 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__047, DR1__021__069 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__048, DR1__021__049 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__048, DR1__021__050 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__048, DR1__021__051 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__048, DR1__021__069 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__049, DR1__021__050 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__049, DR1__021__051 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__049, DR1__021__069 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__050, DR1__021__051 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__050, DR1__021__069 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__051, DR1__021__069 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_02:22-23을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__019__045, DR1__019__046 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_09:115-122을 함께 갖는다
+- [SHARED_EVIDENCE] D1__136__035, D1__136__036 — 같은 쌍·종류가 같은 지지 줄 2x2_love_1ch_01:534-535을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__136__060, D1__136__061 — 같은 쌍·종류가 같은 지지 줄 2x2_love_1ch_25:93-96을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__136__064, D1__136__065 — 같은 쌍·종류가 같은 지지 줄 2x2_love_1ch_26:110-111을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__136__098, D1__136__099 — 같은 쌍·종류가 같은 지지 줄 2x2_love_1ch_44:184-186을 함께 갖는다
+- [SHARED_EVIDENCE] D1__136__162, D1__136__099 — 같은 쌍·종류가 같은 지지 줄 2x2_love_1ch_53:147-148을 함께 갖는다
+- [SHARED_EVIDENCE] D1__136__121, D1__136__122 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_47:225-228을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__136__145, D1__136__146 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_57:102-111을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__136__155, D1__136__156 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_02:207-207을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__136__155, D1__136__164 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_02:207-207을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__136__156, D1__136__164 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_02:207-207을 함께 갖는다
+- [SHARED_EVIDENCE] D1__136__023, D1__136__027 — 같은 쌍·종류가 같은 지지 줄 arcana_fortunemate_02:124-125을 함께 갖는다
+- [SHARED_EVIDENCE] DI2__007__055, DI2__007__056 — 같은 쌍·종류가 같은 지지 줄 arcane_archive_14:147-148을 함께 갖는다
+- [SHARED_EVIDENCE] D1__137__031, D1__137__033 — 같은 쌍·종류가 같은 지지 줄 memories_teller_12:53-55을 함께 갖는다
+- [SHARED_EVIDENCE] D1__137__069, D1__137__068 — 같은 쌍·종류가 같은 지지 줄 memories_teller_29:148-148을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__019__053, DR1__019__054 — 같은 쌍·종류가 같은 지지 줄 memories_teller_27:114-117, memories_teller_27:127-128, memories_teller_27:152-152, memories_teller_29:6-12, memories_teller_30:4-6을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__019__053, DR1__019__055 — 같은 쌍·종류가 같은 지지 줄 memories_teller_30:4-6을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__019__053, DR1__019__056 — 같은 쌍·종류가 같은 지지 줄 memories_teller_30:4-6을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__019__054, DR1__019__055 — 같은 쌍·종류가 같은 지지 줄 memories_teller_30:4-6을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__019__054, DR1__019__056 — 같은 쌍·종류가 같은 지지 줄 memories_teller_30:4-6을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__019__055, DR1__019__056 — 같은 쌍·종류가 같은 지지 줄 memories_teller_30:4-6, memories_teller_29:23-24을 함께 갖는다
+- [SHARED_EVIDENCE] D1__186__013, D1__186__014 — 같은 쌍·종류가 같은 지지 줄 memories_teller_30:86-94을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__186__019, D1__186__018 — 같은 쌍·종류가 같은 지지 줄 memories_teller_31:144-156을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__138__069, D1__138__070 — 같은 쌍·종류가 같은 지지 줄 blabla_emma_008:18-20을 함께 갖는다
+- [SHARED_EVIDENCE] D1__138__069, D1__138__064 — 같은 쌍·종류가 같은 지지 줄 blabla_emma_008:18-20을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__138__070, D1__138__064 — 같은 쌍·종류가 같은 지지 줄 blabla_emma_008:18-20을 함께 갖는다
+- [SHARED_EVIDENCE] D1__138__063, D1__138__064 — 같은 쌍·종류가 같은 지지 줄 absolute_15:68-70을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__139__001, D1__139__002 — 같은 쌍·종류가 같은 지지 줄 absolute_14:2-3을 함께 갖는다
+- [SHARED_EVIDENCE] D1__139__004, D1__139__005 — 같은 쌍·종류가 같은 지지 줄 absolute_14:79-80을 함께 갖는다
+- [SHARED_EVIDENCE] D1__139__004, D1__139__003 — 같은 쌍·종류가 같은 지지 줄 absolute_14:79-80을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__139__005, D1__139__003 — 같은 쌍·종류가 같은 지지 줄 absolute_14:79-80을 함께 갖는다
+- [SHARED_EVIDENCE] D1__139__019, D1__139__020 — 같은 쌍·종류가 같은 지지 줄 shopping_mall_10:18-24, shopping_mall_10:39-42을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__187__005, D1__187__007 — 같은 쌍·종류가 같은 지지 줄 absolute_15:67-71을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__187__010, D1__187__011 — 같은 쌍·종류가 같은 지지 줄 coins_in_rush_09:60-65을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__020__001, DR1__020__002 — 같은 쌍·종류가 같은 지지 줄 coins_in_rush_17:11-15, coins_in_rush_17:64-65을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__020__003, DR1__020__004 — 같은 쌍·종류가 같은 지지 줄 coins_in_rush_17:2-3을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__020__011, DR1__020__012 — 같은 쌍·종류가 같은 지지 줄 fatal_maid_05:150-158을 함께 갖는다
+- [SHARED_EVIDENCE] D1__140__001, D1__140__002 — 같은 쌍·종류가 같은 지지 줄 coins_in_rush_20:43-45을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__020__039, DR1__020__040 — 같은 쌍·종류가 같은 지지 줄 reborn_evil_14:8-13, reborn_evil_17:6-11을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__020__043, DR1__020__042 — 같은 쌍·종류가 같은 지지 줄 reborn_evil_17:6-7을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__020__044, DR1__020__045 — 같은 쌍·종류가 같은 지지 줄 reborn_evil_00:39-40, reborn_evil_00:48-48을 함께 갖는다
+- [SHARED_EVIDENCE] DI2__008__006, DI2__008__007 — 같은 쌍·종류가 같은 지지 줄 acpuhohoholdit_26:179-181을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__141__073, D1__141__074 — 같은 쌍·종류가 같은 지지 줄 toy_shop_11:14-14을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__021__009, DR1__021__010 — 같은 쌍·종류가 같은 지지 줄 blank_ticket_13:94-98을 함께 갖는다
+- [SHARED_EVIDENCE] D1__142__055, D1__142__056 — 같은 쌍·종류가 같은 지지 줄 음악 애호가_00:157-162을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__021__036, DR1__021__039 — 같은 쌍·종류가 같은 지지 줄 pretty_star_08:79-80을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__145__077, D1__145__075 — 같은 쌍·종류가 같은 지지 줄 enter_heaven_07:7-8을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__146__059, D1__146__060 — 같은 쌍·종류가 같은 지지 줄 2x2_love_1ch_15:209-218을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__146__067, D1__146__068 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_41:19-19, 2x2_love_2ch_41:122-125을 함께 갖는다
+- [SHARED_EVIDENCE] D1__146__077, D1__146__078 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_41:14-19, 2x2_love_2ch_41:65-75을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__146__077, D1__146__079 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_41:14-19을 함께 갖는다
+- [SHARED_EVIDENCE] D1__146__077, D1__146__080 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_41:14-19을 함께 갖는다
+- [SHARED_EVIDENCE] D1__146__077, D1__146__081 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_41:14-19을 함께 갖는다
+- [SHARED_EVIDENCE] D1__146__078, D1__146__079 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_41:14-19을 함께 갖는다
+- [SHARED_EVIDENCE] D1__146__078, D1__146__080 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_41:14-19을 함께 갖는다
+- [SHARED_EVIDENCE] D1__146__078, D1__146__081 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_41:14-19을 함께 갖는다
+- [SHARED_EVIDENCE] D1__146__079, D1__146__080 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_41:14-19을 함께 갖는다
+- [SHARED_EVIDENCE] D1__146__079, D1__146__081 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_41:14-19을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__146__080, D1__146__081 — 같은 쌍·종류가 같은 지지 줄 2x2_love_2ch_41:14-19을 함께 갖는다
+- [SHARED_EVIDENCE] D1__147__014, D1__147__013 — 같은 쌍·종류가 같은 지지 줄 good_world_13:232-246을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__022__037, DR1__022__038 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__022__037, DR1__022__040 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__037, DR1__022__041 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__022__037, DR1__022__039 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__037, DR1__022__042 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__037, DR1__022__071 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__038, DR1__022__040 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__038, DR1__022__041 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__022__038, DR1__022__039 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__022__038, DR1__022__042 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__038, DR1__022__071 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__040, DR1__022__041 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__040, DR1__022__039 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__040, DR1__022__042 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__040, DR1__022__071 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__041, DR1__022__039 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__041, DR1__022__042 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__041, DR1__022__071 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__039, DR1__022__042 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__022__039, DR1__022__071 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__042, DR1__022__071 — 같은 쌍·종류가 같은 지지 줄 star_anis_08:129-139을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__059, DR1__022__060 — 같은 쌍·종류가 같은 지지 줄 flower_park_04:2-4을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__059, DR1__022__061 — 같은 쌍·종류가 같은 지지 줄 flower_park_04:2-4을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__022__060, DR1__022__061 — 같은 쌍·종류가 같은 지지 줄 flower_park_04:2-4을 함께 갖는다
+- [SHARED_EVIDENCE] D1__150__054, D1__150__055 — 같은 쌍·종류가 같은 지지 줄 ark_ranger_01:90-91을 함께 갖는다
+- [SHARED_EVIDENCE] D1__151__047, D1__151__060 — 같은 쌍·종류가 같은 지지 줄 wave_to_you_22:20-22을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__151__065, D1__151__066 — 같은 쌍·종류가 같은 지지 줄 shopping_mall_06:108-110을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__152__030, D1__152__031 — 같은 쌍·종류가 같은 지지 줄 wave_to_you_24:86-88을 함께 갖는다
+- [SHARED_EVIDENCE] D1__153__007, D1__153__006 — 같은 쌍·종류가 같은 지지 줄 project_matis_07:32-33을 함께 갖는다
+- [SHARED_EVIDENCE] D1__153__035, D1__153__037 — 같은 쌍·종류가 같은 지지 줄 persona_on_frontline_11:218-225을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__192__049, D1__192__050 — 같은 쌍·종류가 같은 지지 줄 persona_on_frontline_09:55-56을 함께 갖는다
+- [SHARED_EVIDENCE] D1__192__049, D1__192__051 — 같은 쌍·종류가 같은 지지 줄 persona_on_frontline_09:55-56을 함께 갖는다
+- [SHARED_EVIDENCE] D1__192__050, D1__192__051 — 같은 쌍·종류가 같은 지지 줄 persona_on_frontline_09:55-56을 함께 갖는다
+- [SHARED_EVIDENCE] D1__153__055, D1__153__056 — 같은 쌍·종류가 같은 지지 줄 persona_on_frontline_11:215-216을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__080__011, D1__080__012 — 같은 쌍·종류가 같은 지지 줄 great_villain_union_00:177-177을 함께 갖는다
+- [SHARED_EVIDENCE] D1__154__002, D1__154__004 — 같은 쌍·종류가 같은 지지 줄 coin_rush_show_down_12:92-93을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR4__001__001, DR4__001__002 — 같은 쌍·종류가 같은 지지 줄 cafe_00:2-3을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__023__001, DR1__023__002 — 같은 쌍·종류가 같은 지지 줄 maria-n_09:173-178을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__023__029, DR1__023__032 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__023__029, DR1__023__039 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__023__029, DR1__023__038 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__023__029, DR1__023__040 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__023__029, DR1__023__042 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__023__032, DR1__023__039 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__023__032, DR1__023__038 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__023__032, DR1__023__040 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__023__032, DR1__023__042 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__023__039, DR1__023__038 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] DR1__023__039, DR1__023__040 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__023__039, DR1__023__042 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7, fading_affection_8101:4-5을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__023__038, DR1__023__040 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__023__038, DR1__023__042 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__023__040, DR1__023__042 — 같은 쌍·종류가 같은 지지 줄 fading_affection_1211:5-7을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__194__049, D1__194__050 — 같은 쌍·종류가 같은 지지 줄 maria-n_12:114-114을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__155__072, D1__155__075 — 같은 쌍·종류가 같은 지지 줄 skyontherock_03:147-150을 함께 갖는다
+- [SHARED_EVIDENCE] D1__196__010, D1__196__009 — 같은 쌍·종류가 같은 지지 줄 gingerbreadhouse_07:43-45을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__158__062, D1__158__064 — 같은 쌍·종류가 같은 지지 줄 main_26_10:13-16을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__200__010, D1__200__008 — 같은 쌍·종류가 같은 지지 줄 train_station_06:101-101을 함께 갖는다
+- [SHARED_EVIDENCE] D1__200__013, D1__200__011 — 같은 쌍·종류가 같은 지지 줄 train_station_06:104-106을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DI2__009__039, DI2__009__040 — 같은 쌍·종류가 같은 지지 줄 admi_00:90-92을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DI2__010__013, DI2__010__014 — 같은 쌍·종류가 같은 지지 줄 cafe_00:2-2을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__161__031, D1__161__032 — 같은 쌍·종류가 같은 지지 줄 clothing_store_08:40-44을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__162__028, D1__162__029 — 같은 쌍·종류가 같은 지지 줄 signal_04:29-29을 함께 갖는다
+- [SHARED_EVIDENCE] D1__162__038, D1__162__036 — 같은 쌍·종류가 같은 지지 줄 poli_04:55-58을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__162__038, D1__162__037 — 같은 쌍·종류가 같은 지지 줄 poli_04:55-58을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__162__036, D1__162__037 — 같은 쌍·종류가 같은 지지 줄 poli_04:55-58을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__023__054, DR1__023__055 — 같은 쌍·종류가 같은 지지 줄 crow_02:56-58을 함께 갖는다
+- [SHARED_EVIDENCE] D1__162__076, D1__162__077 — 같은 쌍·종류가 같은 지지 줄 pepper_00:62-65, pepper_01:249-260, pepper_04:86-94을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__204__005, D1__204__006 — 같은 쌍·종류가 같은 지지 줄 admi_04:119-119을 함께 갖는다
+- [SHARED_EVIDENCE] D1__163__071, D1__163__072 — 같은 쌍·종류가 같은 지지 줄 epinel_04:188-190을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__164__008, D1__164__010 — 같은 쌍·종류가 같은 지지 줄 folkwang_04:110-110을 함께 갖는다
+- [SHARED_EVIDENCE] D1__164__013, D1__164__014 — 같은 쌍·종류가 같은 지지 줄 noah_04:86-87을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__164__047, D1__164__048 — 같은 쌍·종류가 같은 지지 줄 d_04:22-26을 함께 갖는다
+- [SHARED_EVIDENCE] D1__165__007, D1__165__008 — 같은 쌍·종류가 같은 지지 줄 white_memory_page_1001407:13-13, white_memory_19:11-11을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__165__007, D1__165__009 — 같은 쌍·종류가 같은 지지 줄 white_memory_19:11-11을 함께 갖는다
+- [SHARED_EVIDENCE] D1__165__007, D1__165__010 — 같은 쌍·종류가 같은 지지 줄 white_memory_19:11-11을 함께 갖는다
+- [SHARED_EVIDENCE] D1__165__008, D1__165__009 — 같은 쌍·종류가 같은 지지 줄 white_memory_page_1001407:2-6, white_memory_19:11-11, white_memory_19:11-13을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__165__008, D1__165__010 — 같은 쌍·종류가 같은 지지 줄 white_memory_19:11-11을 함께 갖는다
+- [SHARED_EVIDENCE] D1__165__009, D1__165__010 — 같은 쌍·종류가 같은 지지 줄 white_memory_19:11-11을 함께 갖는다
+- [SHARED_EVIDENCE] D1__165__038, D1__165__039 — 같은 쌍·종류가 같은 지지 줄 vesti_tactical_02:151-153을 함께 갖는다
+- [SHARED_EVIDENCE] D1__165__038, D1__165__040 — 같은 쌍·종류가 같은 지지 줄 vesti_tactical_02:151-153을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__165__039, D1__165__040 — 같은 쌍·종류가 같은 지지 줄 vesti_tactical_02:151-153을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__166__016, D1__166__017 — 같은 쌍·종류가 같은 지지 줄 goddess_fall_mini_03:70-78을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__166__023, D1__166__024 — 같은 쌍·종류가 같은 지지 줄 fading_affection_2267:12-12을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__166__025, D1__166__026 — 같은 쌍·종류가 같은 지지 줄 fading_affection_memory_1222:5-7, fading_affection_2267:14-14을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__166__095, D1__166__094 — 같은 쌍·종류가 같은 지지 줄 fool_metal_panic_13:64-64, fool_metal_panic_13:89-91을 함께 갖는다
+- [SHARED_EVIDENCE] D1__211__037, D1__211__038 — 같은 쌍·종류가 같은 지지 줄 blabla_talentum_003:56-61을 함께 갖는다
+- [SHARED_EVIDENCE] D1__212__023, D1__212__024 — 같은 쌍·종류가 같은 지지 줄 blabla_bunnyx777_004:87-95을 함께 갖는다
+- [SHARED_EVIDENCE] D1__007__024, D1__007__027 — 같은 쌍·종류가 같은 지지 줄 blabla_scouting_004:142-142을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__008__052, D1__008__053 — 같은 쌍·종류가 같은 지지 줄 wordless_12:12-18을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__168__025, D1__168__026 — 같은 쌍·종류가 같은 지지 줄 main_09_13:38-38, main_09_13:456-461, main_09_13:480-483을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__017__016, D1__017__018 — 같은 쌍·종류가 같은 지지 줄 main_05_07:20-20을 함께 갖는다
+- [SHARED_EVIDENCE] D1__020__022, D1__020__055 — 같은 쌍·종류가 같은 지지 줄 enter_heaven_01:98-101을 함께 갖는다
+- [SHARED_EVIDENCE] DR1__005__015, DR1__005__020 — 같은 쌍·종류가 같은 지지 줄 main_40_14:100-102을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__027__026, D1__027__053 — 같은 쌍·종류가 같은 지지 줄 main_39_12:58-60을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__027__032, D1__027__054 — 같은 쌍·종류가 같은 지지 줄 main_39_12:58-60을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__030__002, D1__030__054 — 같은 쌍·종류가 같은 지지 줄 main_26_04:2-4을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__030__006, D1__030__010 — 같은 쌍·종류가 같은 지지 줄 chapter_49_07:118-122을 함께 갖는다
+- [SHARED_EVIDENCE] D1__030__007, D1__030__009 — 같은 쌍·종류가 같은 지지 줄 chapter_49_07:118-122을 함께 갖는다
+- [SHARED_EVIDENCE] D1__030__008, D1__030__009 — 같은 쌍·종류가 같은 지지 줄 chapter_49_07:100-101을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__034__036, D1__034__061 — 같은 쌍·종류가 같은 지지 줄 eden_spear_05:235-240을 함께 갖는다
+- [SHARED_EVIDENCE] D1__034__037, D1__034__038 — 같은 쌍·종류가 같은 지지 줄 eden_spear_09:34-39을 함께 갖는다
+- [SHARED_EVIDENCE] D1__034__046, D1__034__065 — 같은 쌍·종류가 같은 지지 줄 noah_04:124-126을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__035__030, D1__035__053 — 같은 쌍·종류가 같은 지지 줄 harran_00:99-110, harran_00:179-185을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__038__018, D1__038__022 — 같은 쌍·종류가 같은 지지 줄 sakura_00:143-143을 함께 갖는다
+- [SHARED_EVIDENCE] D1__039__043, D1__039__044 — 같은 쌍·종류가 같은 지지 줄 main_42_09:28-28을 함께 갖는다
+- [SHARED_EVIDENCE] D1__043__030, D1__043__052 — 같은 쌍·종류가 같은 지지 줄 chapter_50_28:36-38을 함께 갖는다
+- [SHARED_EVIDENCE] D1__043__031, D1__043__051 — 같은 쌍·종류가 같은 지지 줄 main_44_10:181-184을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__169__040, D1__169__042 — 같은 쌍·종류가 같은 지지 줄 main_24_01:36-38을 함께 갖는다
+- [SHARED_EVIDENCE] D1__044__054, D1__044__055 — 같은 쌍·종류가 같은 지지 줄 wordless_02:28-32을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__048__001, D1__048__002 — 같은 쌍·종류가 같은 지지 줄 second_affection_12:17-19을 함께 갖는다
+- [SHARED_EVIDENCE] D1__054__042, D1__054__043 — 같은 쌍·종류가 같은 지지 줄 most_beautiful_maid_02:48-55을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__171__009, D1__171__010 — 같은 쌍·종류가 같은 지지 줄 main_33_09:50-52을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__171__013, D1__171__014 — 같은 쌍·종류가 같은 지지 줄 main_33_09:50-52을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__061__002, D1__061__003 — 같은 쌍·종류가 같은 지지 줄 main_35_10:21-24을 함께 갖는다
+- [SHARED_EVIDENCE] D1__062__019, D1__062__056 — 같은 쌍·종류가 같은 지지 줄 maxwell_mechanic_02:62-67을 함께 갖는다
+- [SHARED_EVIDENCE] D1__067__034, D1__067__062 — 같은 쌍·종류가 같은 지지 줄 nayuta_04:43-44을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__067__036, D1__067__062 — 같은 쌍·종류가 같은 지지 줄 nayuta_04:70-78을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__039__048, D1__039__061 — 같은 쌍·종류가 같은 지지 줄 enter_heaven_03:64-65을 함께 갖는다
+- [SHARED_EVIDENCE] D1__172__017, D1__172__018 — 같은 쌍·종류가 같은 지지 줄 main_39_12:58-60을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__011__064, DR1__011__067 — 같은 쌍·종류가 같은 지지 줄 main_46_08:87-87, main_46_08:159-163을 함께 갖는다
+- [SHARED_EVIDENCE] D1__069__009, D1__069__051 — 같은 쌍·종류가 같은 지지 줄 main_41_09:2-8을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__073__046, D1__073__076 — 같은 쌍·종류가 같은 지지 줄 main_44_01:4-4, main_44_01:62-67을 함께 갖는다
+- [SHARED_EVIDENCE] D1__176__030, D1__176__031 — 같은 쌍·종류가 같은 지지 줄 chapter_50_03:162-162을 함께 갖는다
+- [SHARED_EVIDENCE] D1__176__030, D1__176__033 — 같은 쌍·종류가 같은 지지 줄 chapter_50_03:162-162을 함께 갖는다
+- [SHARED_EVIDENCE] D1__176__031, D1__176__033 — 같은 쌍·종류가 같은 지지 줄 chapter_50_03:162-162을 함께 갖는다
+- [SHARED_EVIDENCE] D1__069__001, D1__176__038 — 같은 쌍·종류가 같은 지지 줄 chapter_50_05:151-153을 함께 갖는다
+- [SHARED_EVIDENCE] D1__176__041, D1__176__042 — 같은 쌍·종류가 같은 지지 줄 chapter_50_05:150-151을 함께 갖는다
+- [SHARED_EVIDENCE] D1__086__036, D1__086__035 — 같은 쌍·종류가 같은 지지 줄 goddess_fall_mini_11:49-51을 함께 갖는다
+- [SHARED_EVIDENCE] D1__089__009, D1__089__012 — 같은 쌍·종류가 같은 지지 줄 n102_03:308-314을 함께 갖는다
+- [SHARED_EVIDENCE] D1__089__009, D1__089__013 — 같은 쌍·종류가 같은 지지 줄 n102_04:108-114을 함께 갖는다
+- [SHARED_EVIDENCE] D1__089__010, D1__089__015 — 같은 쌍·종류가 같은 지지 줄 anne_miraclefairy_03:97-99을 함께 갖는다
+- [SHARED_EVIDENCE] D1__089__010, D1__089__016 — 같은 쌍·종류가 같은 지지 줄 anne_miraclefairy_03:97-99을 함께 갖는다
+- [SHARED_EVIDENCE] D1__089__015, D1__089__016 — 같은 쌍·종류가 같은 지지 줄 anne_miraclefairy_03:97-99을 함께 갖는다
+- [SHARED_EVIDENCE] D1__089__045, D1__089__054 — 같은 쌍·종류가 같은 지지 줄 perfect_maid_13:90-91을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__093__053, D1__093__054 — 같은 쌍·종류가 같은 지지 줄 license_to_kill_01:48-48을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__094__001, D1__094__058 — 같은 쌍·종류가 같은 지지 줄 church_07:24-25을 함께 갖는다
+- [SHARED_EVIDENCE] D1__094__006, D1__094__059 — 같은 쌍·종류가 같은 지지 줄 church_07:24-25을 함께 갖는다
+- [SHARED_EVIDENCE] D1__100__016, D1__100__017 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:49-51을 함께 갖는다
+- [SHARED_EVIDENCE] D1__100__016, D1__100__073 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:49-51을 함께 갖는다
+- [SHARED_EVIDENCE] D1__100__016, D1__100__072 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:34-35, golden_ship_12:49-51을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__100__017, D1__100__073 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:49-51을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__100__017, D1__100__072 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:49-51을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__100__073, D1__100__072 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:49-51을 함께 갖는다
+- [SHARED_EVIDENCE] D1__107__027, D1__107__028 — 같은 쌍·종류가 같은 지지 줄 red_ash_lost_07:3-4을 함께 갖는다
+- [SHARED_EVIDENCE] D1__107__027, D1__107__029 — 같은 쌍·종류가 같은 지지 줄 ark_guardian_13:28-30을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__112__001, D1__112__002 — 같은 쌍·종류가 같은 지지 줄 toy_shop_04:99-100을 함께 갖는다
+- [SHARED_EVIDENCE] D1__180__028, D1__180__029 — 같은 쌍·종류가 같은 지지 줄 new_year_new_sword_08:2-5을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__112__036, D1__112__037 — 같은 쌍·종류가 같은 지지 줄 new_year_new_sword_11:5-6을 함께 갖는다
+- [SHARED_EVIDENCE] D1__180__040, D1__180__041 — 같은 쌍·종류가 같은 지지 줄 dirty_backyard_12:16-17을 함께 갖는다
+- [SHARED_EVIDENCE] D1__115__001, D1__115__003 — 같은 쌍·종류가 같은 지지 줄 elevator_06:121-123을 함께 갖는다
+- [SHARED_EVIDENCE] D1__181__026, D1__181__027 — 같은 쌍·종류가 같은 지지 줄 last_kingdom_44:26-30을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__124__044, D1__124__045 — 같은 쌍·종류가 같은 지지 줄 rouge_02:58-58, rouge_02:163-163을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__124__049, D1__124__050 — 같은 쌍·종류가 같은 지지 줄 blabla_jinxplayer_002:6-8을 함께 갖는다
+- [SHARED_EVIDENCE] DI2__006__063, DI2__006__064 — 같은 쌍·종류가 같은 지지 줄 acpuhohoholdit_20:35-38을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__019__042, DR1__019__043 — 같은 쌍·종류가 같은 지지 줄 sin_editor_02:53-54을 함께 갖는다
+- [SHARED_EVIDENCE] D1__138__024, D1__138__026 — 같은 쌍·종류가 같은 지지 줄 over_the_horizon_01:87-88을 함께 갖는다
+- [SHARED_EVIDENCE] D1__139__024, D1__139__025 — 같은 쌍·종류가 같은 지지 줄 absolute_26:131-133을 함께 갖는다
+- [SHARED_EVIDENCE] D1__187__021, D1__187__022 — 같은 쌍·종류가 같은 지지 줄 coins_in_rush_21:68-68, coins_in_rush_21:81-82을 함께 갖는다
+- [SHARED_EVIDENCE] D1__189__012, D1__189__013 — 같은 쌍·종류가 같은 지지 줄 fatal_maid_01:7-7을 함께 갖는다
+- [SHARED_EVIDENCE] D1__194__040, D1__194__041 — 같은 쌍·종류가 같은 지지 줄 maria-n_12:64-68을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DI2__009__017, DI2__009__020 — 같은 쌍·종류가 같은 지지 줄 acpuhohoholdit_20:59-59을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__195__035, D1__195__036 — 같은 쌍·종류가 같은 지지 줄 pretty_star_00:33-34을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__157__057, D1__157__059 — 같은 쌍·종류가 같은 지지 줄 할아범_00:108-116을 함께 갖는다
+- [SHARED_EVIDENCE] D1__204__030, D1__204__029 — 같은 쌍·종류가 같은 지지 줄 yan_04:8-8을 함께 갖는다
+- [SHARED_EVIDENCE] D1__205__027, D1__205__028 — 같은 쌍·종류가 같은 지지 줄 sin_04:159-162을 함께 갖는다
+- [SHARED_EVIDENCE] D1__205__028, D1__205__026 — 같은 쌍·종류가 같은 지지 줄 sin_04:159-162을 함께 갖는다
+- [SHARED_EVIDENCE] D1__164__068, D1__164__069 — 같은 쌍·종류가 같은 지지 줄 nero_04:187-188을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__208__029, D1__208__028 — 같은 쌍·종류가 같은 지지 줄 arcana_fortunemate_01:49-53을 함께 갖는다
+- [SHARED_EVIDENCE] D1__022__030, D1__022__044 — 같은 쌍·종류가 같은 지지 줄 blabla_absolut_003:3-8을 함께 갖는다
+- [SHARED_EVIDENCE] D1__178__050, D1__178__051 — 같은 쌍·종류가 같은 지지 줄 queen's_order_11:2-6을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__100__037, D1__100__080 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:54-60을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__100__079, D1__100__080 — 같은 쌍·종류가 같은 지지 줄 golden_ship_12:34-35, golden_ship_12:54-60을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__182__031, D1__182__032 — 같은 쌍·종류가 같은 지지 줄 jinx_player_13:87-96을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__125__064, D1__125__065 — 같은 쌍·종류가 같은 지지 줄 miranda_04:168-170을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__131__042, D1__131__043 — 같은 쌍·종류가 같은 지지 줄 romantic_valentine_11:48-58을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] DR1__020__055, DR1__020__056 — 같은 쌍·종류가 같은 지지 줄 go_ninja_thief_02:2-2을 함께 갖는다
+- [SHARED_EVIDENCE] D1__196__016, D1__196__017 — 같은 쌍·종류가 같은 지지 줄 중앙_정부_공식_01:39-44을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__091__053, D1__091__054__s1 — 같은 쌍·종류가 같은 지지 줄 helm_aquamarine_00:140-141을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__199__020, D1__199__021 — 같은 쌍·종류가 같은 지지 줄 command_center_09:15-15을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__201__049, D1__201__050 — 같은 쌍·종류가 같은 지지 줄 clothing_store_03:24-26을 함께 갖는다
+- [SHARED_EVIDENCE] D1__161__062, D1__161__064 — 같은 쌍·종류가 같은 지지 줄 radio_tower_09:122-125을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__203__022, D1__203__023 — 같은 쌍·종류가 같은 지지 줄 crow_00:18-20을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__162__074, D1__162__078 — 같은 쌍·종류가 같은 지지 줄 mary_03:114-119을 함께 갖는다
+- [SHARED_EVIDENCE] D1__163__016, D1__163__018 — 같은 쌍·종류가 같은 지지 줄 privaty_03:230-230을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__163__016, D1__163__017 — 같은 쌍·종류가 같은 지지 줄 privaty_02:39-39을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__205__011, D1__205__012 — 같은 쌍·종류가 같은 지지 줄 volume_01:13-15을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__205__011, D1__205__013 — 같은 쌍·종류가 같은 지지 줄 volume_01:13-15을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__205__012, D1__205__013 — 같은 쌍·종류가 같은 지지 줄 volume_01:13-15을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__206__019, D1__206__020 — 같은 쌍·종류가 같은 지지 줄 d_02:155-156을 함께 갖는다
+- [SHARED_EVIDENCE] D1__165__032, D1__165__033 — 같은 쌍·종류가 같은 지지 줄 dorothy_serendipity_00:20-21을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__165__032, D1__165__034 — 같은 쌍·종류가 같은 지지 줄 dorothy_serendipity_04:56-56을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
+- [SHARED_EVIDENCE] D1__165__032, D1__165__035 — 같은 쌍·종류가 같은 지지 줄 dorothy_serendipity_00:20-21, dorothy_serendipity_04:56-56을 함께 갖는다
+- [SHARED_EVIDENCE] D1__165__033, D1__165__035 — 같은 쌍·종류가 같은 지지 줄 dorothy_serendipity_00:20-21을 함께 갖는다
+- [SHARED_EVIDENCE] D1__165__034, D1__165__035 — 같은 쌍·종류가 같은 지지 줄 dorothy_serendipity_04:56-56을 함께 갖는다
+- [SHARED_EVIDENCE] D1__208__017, D1__208__018 — 같은 쌍·종류가 같은 지지 줄 eunhwa_tactical_02:105-106을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__166__089, D1__166__090 — 같은 쌍·종류가 같은 지지 줄 fool_metal_panic_12:68-69을 함께 갖는다, 한쪽 근거가 다른 쪽 안에 다 든다
+- [SHARED_EVIDENCE] D1__166__097, D1__166__098 — 같은 쌍·종류가 같은 지지 줄 blabla_mast_003:182-196을 함께 갖는다
+- [SPLIT_LINES_LOST] D1__006__002 — 같은 상태 분할 철회인데 살아 있는 같은 쌍 기록에 없는 줄: main_02_10:4-5
+- [SPLIT_LINES_LOST] D1__184__034 — 같은 상태 분할 철회인데 살아 있는 같은 쌍 기록에 없는 줄: romantic_valentine_14:100-103
+- [BIDIR_CLAIMANTS] D1__009__016 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__010__017 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__013__019 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__018__009 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__018__020 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__019__005 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__026__048 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__030__036 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__031__043 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__032__010 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__033__014 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__033__016 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__034__004 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__056__012 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__036__015 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__036__016 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__040__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__040__046 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__040__047 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__007__067 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__056__046 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__044__045 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__045__042 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__170__012 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__055__010 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__055__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__055__033 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__056__003 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__056__005 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__060__019 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__060__033 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__062__006 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__062__023 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__062__027 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__062__028 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__062__043 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__063__035 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__063__039 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__064__012 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__064__045 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__067__063 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__068__050 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__069__023 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__069__054 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__069__055 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__072__016 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__073__041 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__073__042 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__076__050 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__175__029 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__175__033 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__079__046 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__084__008 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__084__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__085__083 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__085__070 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__085__108 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__085__133 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__084__036 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__177__003 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__087__024 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__087__025 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__087__044 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__091__029 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__094__010 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__094__066 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__096__009 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__098__025 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__098__026 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__107__002 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__109__036 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__109__037 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__110__038 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__110__078 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DI2__005__021 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__115__040 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__127__027 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__183__028 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__136__088 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__136__090 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__136__114 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__143__003 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__146__003 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__146__046 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__147__031 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__147__039 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__147__047 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__149__057 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__191__018 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__193__006 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__194__049 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__194__050 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__165__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__209__045 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__001__094 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__001__095 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__010__012 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__010__018 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__018__068 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__019__041 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__019__042 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__019__053 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__019__054 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__026__042 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__006__036 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__030__041 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__032__027 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__033__015 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__034__033 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__034__037 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__040__003 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__040__028 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__045__009 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__045__030 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__046__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__046__029 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__047__009 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__008__046 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__049__002 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__049__009 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__049__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__049__012 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__050__036 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__051__037 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__053__014 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__056__043 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__059__004 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__011__007 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__060__018 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__061__034 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__063__004 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__063__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__063__014 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__063__015 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__063__016 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__064__026 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__011__038 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__073__037 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__174__005 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__073__040 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__073__043 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__073__045 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__074__004 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__174__010 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__076__010 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__174__027 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__076__012 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__076__013 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__076__039 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__077__016 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__077__017 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__175__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__013__032 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__079__045 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__080__048 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__176__021 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__176__022 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__176__056 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__084__041 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__177__001 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__177__017 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__087__039 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__094__018 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__094__019 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__094__022 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__094__063 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DI2__005__006 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__180__001 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [SELF_LOOP] D1__180__025 — 자기 고리인데 affinity_or_trust다
+- [BIDIR_CLAIMANTS] DI2__006__061 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__137__057 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__187__021 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__148__062 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__191__009 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__191__029 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__152__079 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__196__030 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__001__078 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__002__028 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__004__023 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__010__034 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__019__043 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__020__030 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__020__042 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__020__053 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__025__035 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__025__038 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__032__024 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__034__042 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__037__019 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__037__020 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__037__033 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__040__048 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__008__013 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__059__032 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__011__005 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__066__026 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__066__027 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__069__017 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__069__035 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__074__041 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__076__015 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__090__020 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__093__003 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__098__024 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__100__019 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__100__045 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__103__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__103__031 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__017__022 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__017__028 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__110__030 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__112__042 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__180__035 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__180__036 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__114__028 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__117__031 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__181__016 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__182__008 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__182__009 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__122__052 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DI2__006__029 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__125__022 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__126__047 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DI2__007__011 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DI2__007__014 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__019__018 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__020__037 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__020__052 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] DR1__020__054 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__140__038 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__145__034 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__145__035 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__145__036 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__149__061 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__193__028 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__155__085 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__197__014 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__197__029 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__198__034 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__199__007 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__199__031 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__200__006 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__161__050 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__162__021 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__202__045 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__202__046 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__162__054 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__205__061 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__206__002 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [BIDIR_CLAIMANTS] D1__206__022 — 쌍방 claimed인데 claimants에 두 끝점이 다 있지 않다(결정 30: 한쪽만 말했으면 단방향)
+- [RATIONALE_RANGE] DR1__002__034 — main_02_13 L163~L163는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] DR1__002__034 — main_11_04 L26~L26는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__012__010 — footstep_walk_run_19 L70~L70는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__030__038 — white_memory_16 L18~L19는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__085__102 — 2x2_love_2ch_17 L239~L241는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__103__027 — juvenile_days_02 L128~L130는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__117__079 — last_kingdom_38 L115~L116는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__122__043 — ice_dragon_saga_05 L61~L61는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__129__048 — blabla_volume_005 L196~L204는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__151__058 — wave_to_you_17 L75~L83는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__151__058 — wave_to_you_16 L109~L109는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__159__056 — toy_shop_00 L12~L12는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__007__018 — maria-n_14 L147~L147는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__019__016 — main_09_07 L24~L24는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__024__023 — main_13_14 L40~L40는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__030__046 — blabla_laplace_001 L16~L16는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] DR1__008__042 — main_27_00 L203~L203는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] DR1__008__045 — chapter_50_21 L21~L28는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__049__007 — main_27_06 L12~L12는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__089__049 — n102_03 L44~L45는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__093__012 — cherry_blossom_13 L111~L111는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__100__087 — mast_romanticmaid_04 L68~L68는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__115__025 — k_02 L30~L30는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__048__024 — maria-n_17 L155~L156는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__187__012 — main_12_00 L46~L46는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__054__002 — main_20_14 L5~L5는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__054__011 — 데일리아크기사스크랩_04 L6~L6는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__058__009 — main_39_13 L11~L11는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__067__006 — main_41_00 L16~L16는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__208__001 — main_42_12 L27~L27는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__009__007 — red_ash_08 L30~L30는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__115__001 — bluewater_wisland_01 L100~L100는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__115__001 — bluewater_wisland_06 L79~L79는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__234__013 — new_year_new_sword_12 L50~L51는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__234__013 — new_year_new_sword_14 L45~L47는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__123__004 — eden_spear_01 L109~L109는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__123__004 — last_kingdom_27 L2~L2는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__006__021 — old_tales_17 L35~L36는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__154__010 — over_the_horizon_13 L200~L222는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__170__006 — star_anis_23 L40~L41는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__222__004 — goddess_of_victory_02 L114~L114는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__222__005 — goddess_of_victory_02 L114~L114는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__229__016 — frima_01 L145~L146는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__229__016 — frima_03 L236~L236는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__257__004 — maxwell_mechanic_00 L2~L2는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__268__018 — fading_affection_6106 L24~L25는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__268__018 — fading_affection_1143 L16~L17는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__268__018 — fading_affection_6105 L4~L6는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__038__013 — fading_affection_route_12 L16~L16는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__136__004 — arcane_archive_11 L121~L121는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__140__028 — reborn_evil_13 L53~L57는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__189__009 — sin_editor_14 L22~L22는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__153__002 — project_matis_03 L15~L18는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] DR1__023__014 — maria-n_10 L168~L168는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__026__035 — goddess_of_victory_03 L55~L55는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__067__005 — persona_on_frontline_14 L63~L64는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__178__050 — queen's_order_12 L40~L41는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__098__028 — pepper_00 L85~L88는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__073__008 — star_anis_24 L127~L132는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__028__018 — boom_the_ghost_27 L45~L47는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__124__068 — rouge_02 L163~L163는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__124__069 — rouge_03 L37~L39는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__204__008 — admi_04 L111~L111는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__050__006 — main_12_07 L86~L86는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__053__025 — main_18_05 L2~L2는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__139__018 — main_26_01 L164~L164는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__020__001 — main_29_15 L110~L110는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__105__019 — bluewater_wisland_19 L99~L101는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__107__011 — golden_ship_13 L54~L54는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__117__009 — dirty_backyard_06 L27~L28는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__120__019 — kill_the_lord_13 L27~L27는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__120__024 — kill_the_lord_13 L27~L27는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__120__026 — kill_the_lord_13 L27~L27는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__120__027 — kill_the_lord_13 L27~L27는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__135__010 — old_tales_22 L17~L19는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__213__014 — footstep_walk_run_20 L70~L71는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__139__017 — footstep_walk_run_26 L35~L35는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__140__022 — maria-n_17 L152~L152는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__146__004 — unbreakable_sphere_02 L51~L51는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__148__006 — arcane_archive_05 L37~L37는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__034__013 — reborn_evil_25 L74~L77는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__159__024 — reborn_evil_27 L216~L216는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__182__015 — ark_ranger_20 L158~L158는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] C1__185__003 — gingerbreadhouse_00 L160~L161는 이 기록의 근거 줄 범위 밖이다
