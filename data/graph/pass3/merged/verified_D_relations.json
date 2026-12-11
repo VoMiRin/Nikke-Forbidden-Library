@@ -8,12 +8,12 @@
     "pass2_sha256": "d254eb86b7586aa6851bbfe81b7a14bc02f3ff28fc58edd1f124ed7751b1766a"
   },
   "counts": {
-    "confirmed": 7960,
+    "confirmed": 7953,
     "fixed": 1336,
-    "adjudicated": 446,
+    "adjudicated": 445,
     "rejudged": 1218,
     "retracted": 583,
-    "followup": 521,
+    "followup": 529,
     "rechecked": 217,
     "overridden": 31
   },
@@ -40521,8 +40521,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -40568,7 +40568,7 @@
       "search_hints": [],
       "bundle_id": "D1__016",
       "wave": 1,
-      "pair_key": "entity:char_머스탱 || entity:org_테트라_라인",
+      "pair_key": "entity:char2_구머스탱 || entity:org_테트라_라인",
       "evidence_scenes": [
         "footstep_walk_run_11"
       ],
@@ -40595,8 +40595,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -40664,7 +40664,7 @@
       "search_hints": [],
       "bundle_id": "D1__016",
       "wave": 1,
-      "pair_key": "entity:char_머스탱 || entity:org_테트라_라인",
+      "pair_key": "entity:char2_구머스탱 || entity:org_테트라_라인",
       "evidence_scenes": [
         "star_anis_18"
       ],
@@ -40712,26 +40712,19 @@
           "ref": "surface",
           "name": "여자 아나운서",
           "entity_type": null
-        },
-        {
-          "ref": "entity",
-          "entity_id": "char_잉그리드",
-          "name": "잉그리드"
         }
       ],
       "context_scope": "canon",
       "temporal_anchor": "scene_present",
       "anchor": null,
-      "progression": "continues",
-      "prev_link_ids": [
-        "D1__016__031"
-      ],
-      "order_basis": "script",
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
       "memo_ids": [
         "star_anis_25__rln_001"
       ],
       "confidence": "유력한 해석",
-      "rationale": "상태: 여자 아나운서가 한슨 이사의 일 이후 머스탱 CEO가 기업 자체를 뜯어고치겠다고 선언하고 거친 내부 청소를 거쳐 테트라 라인을 좋은 기업이라는 압도적 여론을 얻는 기업으로 바꾸어 놓았다고 전한다 / 선후·근거: 같은 이야기 star_anis의 뒤 장면(star_anis_25)이자 '한슨 이사의 일이 있고 난 후'라는 원문 표현으로 star_anis_18 뒤임이 확인된다",
+      "rationale": "상태: 여자 아나운서가 한슨 이사의 일이 있고 난 후 머스탱 CEO가 기업 자체를 뜯어고치겠다고 선언했고(star_anis_25 L5), 지금은 여론 조사에서 테트라는 좋은 기업이다 쪽이 압도적이며(L6-L7) 내부 청소가 꽤나 거칠게 진행되었다고(L11) 전해, 머스탱이 테트라 라인의 CEO로서 회사를 바꿔 놓았다고 말한다 / 선후·근거: star_anis_25 L5-L7, L11. 이 쌍(머스탱→테트라 라인)의 같은 종류 기록 가운데 앞 기록이 없는 첫 기록이고, 뒤 기록 D1__016__035가 이 기록을 잇는다",
       "supporting_evidence": [
         {
           "scene_id": "star_anis_25",
@@ -40765,8 +40758,8 @@
       "release_dates": {
         "event_stories__star_anis": "2026-04-23"
       },
-      "pass3_status": "adjudicated",
-      "pass3_source": "P3J1__005",
+      "pass3_status": "followup",
+      "pass3_source": "P3F7__001",
       "evidence_tier": "EXTRACTED",
       "semantic_validated": true
     },
@@ -41394,14 +41387,16 @@
       "context_scope": "canon",
       "temporal_anchor": "scene_present",
       "anchor": null,
-      "progression": "standalone",
-      "prev_link_ids": [],
-      "order_basis": "not_applicable",
+      "progression": "changes_from",
+      "prev_link_ids": [
+        "D1__148__023"
+      ],
+      "order_basis": "script",
       "memo_ids": [
         "dolla_00__rln_001"
       ],
       "confidence": "유력한 해석",
-      "rationale": "상태: 머스탱이 메시지에서 방주의 엔터테인먼트를 위해 힘쓰고 있는 테트라 라인의 머스탱이라고 자신을 소개한다 / 선후·근거: dolla_00에는 직책명 언급 없이 소속만 드러나며 연표·선후 근거가 없어 독립 기록으로 둔다",
+      "rationale": "상태: 머스탱이 지휘관에게 보낸 메시지에서 자신을 방주의 Entertainment를 위해 힘쓰고 있는 테트라 라인의 머스탱이라고 소개한다(dolla_00 L7-L12). 한슨 시절에 테트라 이사직을 내놓고 나왔다고 한 상태(D1__148__023)와 달리 다시 테트라 라인 쪽 사람으로 자신을 밝힌다 / 선후·근거: dolla_00은 연표 번호가 없지만 지금 머스탱이 나오는 이야기라 작중으로 한슨의 머스탱 신분 승계(star_anis_23 L146-L157) 뒤다. 이 승계를 순서 근거로 D1__148__023에서 바뀐 상태로 잇는다(script)",
       "supporting_evidence": [
         {
           "scene_id": "dolla_00",
@@ -41422,8 +41417,8 @@
       "release_dates": {
         "character_episodes__도라": "2022-11-04"
       },
-      "pass3_status": "confirmed",
-      "pass3_source": "P3_D__344",
+      "pass3_status": "followup",
+      "pass3_source": "P3F8__001",
       "evidence_tier": "EXTRACTED",
       "semantic_validated": true
     },
@@ -41453,7 +41448,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -184167,14 +184162,16 @@
       "context_scope": "canon",
       "temporal_anchor": "scene_present",
       "anchor": null,
-      "progression": "initial",
-      "prev_link_ids": [],
-      "order_basis": "not_applicable",
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__148__003"
+      ],
+      "order_basis": "script",
       "memo_ids": [
         "star_anis_24__rln_004"
       ],
       "confidence": "유력한 해석",
-      "rationale": "상태: 아이돌을 그만두고 지상의 전투 부대 소속으로 보내 달라는 아니스의 요청을 사장 머스탱이 받아들여 승인한다 / 선후·근거: star_anis_24(연표 92)에서 지상으로 보내 달라는 아니스의 요청을 머스탱이 수락한다",
+      "rationale": "상태: 아이돌을 그만두고 지상의 전투 부대 소속으로 보내 달라는 아니스의 요청(star_anis_24 L139-L140)을 사장 머스탱이 받아들여 승인한다(star_anis_24 L162-L167) / 선후·근거: 같은 이야기 앞 장면까지 아니스가 한슨 시절의 그를 사장으로 대하던 상하 관계(D1__148__003)가 머스탱 신분을 넘겨받은 뒤에도 이어져, star_anis_24(연표 92)에서 아니스가 그에게 거취를 요청하고 그가 수락한다",
       "supporting_evidence": [
         {
           "scene_id": "star_anis_24",
@@ -184208,8 +184205,8 @@
       "release_dates": {
         "event_stories__star_anis": "2026-04-23"
       },
-      "pass3_status": "confirmed",
-      "pass3_source": "P3_D__256",
+      "pass3_status": "followup",
+      "pass3_source": "P3F7__003",
       "evidence_tier": "EXTRACTED",
       "semantic_validated": true
     },
@@ -184411,16 +184408,18 @@
       "context_scope": "canon",
       "temporal_anchor": "scene_present",
       "anchor": null,
-      "progression": "initial",
-      "prev_link_ids": [],
-      "order_basis": "not_applicable",
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__148__008"
+      ],
+      "order_basis": "script",
       "memo_ids": [
         "star_anis_24__rln_004",
         "main_35_10__rln_002",
         "main_36_10__rln_001"
       ],
       "confidence": "유력한 해석",
-      "rationale": "상태: 아니스가 머스탱을 원망하지 않고 테트라의 변화를 좋게 생각하며, 자신을 휴식 상태로 놔둬 준 것에 고마워하고 사장님이 청렴결백하다는 점에 우쭐해한다 / 선후·근거: star_anis_24(연표 92), main_35_10(연표 730), main_36_10(연표 750)에 걸쳐 머스탱에 대한 호의와 긍정적 평가를 일관되게 드러낸다",
+      "rationale": "상태: 아니스가 머스탱을 원망하지 않는다며 테트라의 변화를 좋게 생각하고(star_anis_24 L158-L160), 자신을 은퇴가 아니라 휴식 상태로 놔둬 준 것에 고마워하며(main_35_10 L21), 우리 사장님이 청렴결백하다는 점에 우쭐해한다(main_36_10 L7-L9) / 선후·근거: 같은 이야기 앞 장면 star_anis_13에서 우리 사장님이 행복했으면 좋겠다던 앞 기록 D1__148__008(한슨 시절)에 이어, star_anis_24(연표 92)에서 같은 '사장님'을 원망하지 않는다고 하므로 script로 잇는다. 이후 main_35_10(연표 730)과 main_36_10(연표 750)에서도 같은 호의를 드러낸다",
       "supporting_evidence": [
         {
           "scene_id": "star_anis_24",
@@ -184476,8 +184475,8 @@
         "main_story__chapter_35": "2025-02-20",
         "main_story__chapter_36": "2025-02-20"
       },
-      "pass3_status": "confirmed",
-      "pass3_source": "P3_D__256",
+      "pass3_status": "followup",
+      "pass3_source": "P3F7__002",
       "evidence_tier": "EXTRACTED",
       "semantic_validated": true
     },
@@ -184515,15 +184514,17 @@
       "context_scope": "canon",
       "temporal_anchor": "scene_present",
       "anchor": null,
-      "progression": "initial",
-      "prev_link_ids": [],
-      "order_basis": "not_applicable",
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__148__006"
+      ],
+      "order_basis": "script",
       "memo_ids": [
         "star_anis_25__rln_004",
         "main_39_17__rln_003"
       ],
       "confidence": "유력한 해석",
-      "rationale": "상태: 머스탱이 아니스를 신뢰하고 프리티를 잇는 소녀로 여기며, 아니스가 아이돌을 그만두고 프리티가 지키려 했던 방주를 지키기로 마음먹으면 확장 무장 Star를 주겠다고 약속하고 이를 재확인한다 / 선후·근거: star_anis_25(연표 92)에서 신뢰와 확장 무장 Star 수여 약속을 처음 밝히고 main_39_17(연표 790)에서 당시 약속을 되짚으며 조건이 변함없다고 확인한다",
+      "rationale": "상태: 머스탱이 아니스를 신뢰하고(star_anis_25 L81) 프리티를 잇는 소녀로 여기며, 아니스가 아이돌을 그만두고 프리티가 지키려 했던 방주를 지키기로 마음먹으면 확장 무장 Star를 주겠다고 약속하고 변함없이 기다리겠다고 한다(L86-L93, L96-L98). main_39_17에서 그 약속을 되짚으며 조건이 변함없다고 확인한다(L39-L41, L60-L61) / 선후·근거: 한슨 시절 아니스는 이미 특별하다며 빛나게 해 주겠다던 앞 기록 D1__148__006(star_anis_11 L284-L291)에 이어, 같은 이야기 star_anis_25(연표 92)에서 '이번에는, 늦지 않도Lock'(L98)이라며 같은 호의를 이어 가므로 script로 잇는다. main_39_17(연표 790)은 그 약속의 재확인이다",
       "supporting_evidence": [
         {
           "scene_id": "star_anis_25",
@@ -184548,6 +184549,12 @@
           "line_start": 60,
           "line_end": 61,
           "quote": "머스탱: 확장 무장 Star를 건네주는 조건은 Change 없습니Da.\n머스탱: 은퇴 공연을 끝내주세Yo."
+        },
+        {
+          "scene_id": "star_anis_25",
+          "line_start": 96,
+          "line_end": 98,
+          "quote": "머스탱: Me는 기다립니Da.\n머스탱: Me는 계속 이곳에서 Change없이 아니스를 기다리겠습니Da. 어디에도 Go하지 않겠습니Da.\n머스탱: ···이번에는, 늦지 않도Lock."
         }
       ],
       "contradicting_evidence": [],
@@ -184577,8 +184584,8 @@
         "event_stories__star_anis": "2026-04-23",
         "main_story__chapter_39": "2025-08-07"
       },
-      "pass3_status": "confirmed",
-      "pass3_source": "P3_D__064",
+      "pass3_status": "followup",
+      "pass3_source": "P3F7__002",
       "evidence_tier": "EXTRACTED",
       "semantic_validated": true
     },
@@ -185781,8 +185788,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -212779,9 +212786,10 @@
       "link_type": "relation",
       "subject": [
         {
-          "ref": "surface",
-          "name": "전대 머스탱",
-          "entity_type": null
+          "ref": "entity",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
+          "entity_type": "character"
         }
       ],
       "target": [
@@ -212825,7 +212833,7 @@
       "search_hints": [],
       "bundle_id": "D1__068",
       "wave": 4,
-      "pair_key": "entity:char_머스탱 || entity:char_미세스_미스",
+      "pair_key": "entity:char2_구머스탱 || entity:char_미세스_미스",
       "evidence_scenes": [
         "pretty_star_13"
       ],
@@ -212859,9 +212867,10 @@
       ],
       "target": [
         {
-          "ref": "surface",
-          "name": "전대 머스탱",
-          "entity_type": null
+          "ref": "entity",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
+          "entity_type": "character"
         }
       ],
       "bidirectional": false,
@@ -212904,7 +212913,7 @@
       "search_hints": [],
       "bundle_id": "D1__068",
       "wave": 4,
-      "pair_key": "entity:char_머스탱 || entity:char_미세스_미스",
+      "pair_key": "entity:char2_구머스탱 || entity:char_미세스_미스",
       "evidence_scenes": [
         "pretty_star_13"
       ],
@@ -212930,9 +212939,10 @@
       "link_type": "relation",
       "subject": [
         {
-          "ref": "surface",
-          "name": "전대 머스탱",
-          "entity_type": null
+          "ref": "entity",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
+          "entity_type": "character"
         }
       ],
       "target": [
@@ -212948,9 +212958,10 @@
       "epistemic_status": "claimed",
       "claimants": [
         {
-          "ref": "surface",
-          "name": "전대 머스탱",
-          "entity_type": null
+          "ref": "entity",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
+          "entity_type": "character"
         }
       ],
       "context_scope": "canon",
@@ -212976,7 +212987,7 @@
       "search_hints": [],
       "bundle_id": "D1__068",
       "wave": 4,
-      "pair_key": "entity:char_머스탱 || entity:char_미세스_미스",
+      "pair_key": "entity:char2_구머스탱 || entity:char_미세스_미스",
       "evidence_scenes": [
         "star_anis_05"
       ],
@@ -213002,9 +213013,10 @@
       "link_type": "relation",
       "subject": [
         {
-          "ref": "surface",
-          "name": "전대 머스탱",
-          "entity_type": null
+          "ref": "entity",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
+          "entity_type": "character"
         }
       ],
       "target": [
@@ -213021,7 +213033,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -213056,7 +213068,7 @@
       "search_hints": [],
       "bundle_id": "D1__068",
       "wave": 4,
-      "pair_key": "entity:char_머스탱 || entity:char_미세스_미스",
+      "pair_key": "entity:char2_구머스탱 || entity:char_미세스_미스",
       "evidence_scenes": [
         "star_anis_10"
       ],
@@ -251678,9 +251690,10 @@
       "epistemic_status": "claimed",
       "claimants": [
         {
-          "ref": "surface",
-          "name": "선대 머스탱",
-          "entity_type": null
+          "ref": "entity",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
+          "entity_type": "character"
         }
       ],
       "context_scope": "canon",
@@ -252115,9 +252128,10 @@
       "epistemic_status": "claimed",
       "claimants": [
         {
-          "ref": "surface",
-          "name": "선대 머스탱",
-          "entity_type": null
+          "ref": "entity",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
+          "entity_type": "character"
         }
       ],
       "context_scope": "canon",
@@ -253051,9 +253065,10 @@
       "link_type": "relation",
       "subject": [
         {
-          "ref": "surface",
-          "name": "선대 머스탱",
-          "entity_type": null
+          "ref": "entity",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
+          "entity_type": "character"
         }
       ],
       "target": [
@@ -253098,7 +253113,7 @@
       "search_hints": [],
       "bundle_id": "D1__079",
       "wave": 4,
-      "pair_key": "entity:char_머스탱 || entity:org_중앙_정부",
+      "pair_key": "entity:char2_구머스탱 || entity:org_중앙_정부",
       "evidence_scenes": [
         "star_anis_12"
       ],
@@ -497571,8 +497586,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -497618,7 +497633,7 @@
       "search_hints": [],
       "bundle_id": "D1__140",
       "wave": 7,
-      "pair_key": "entity:char_머스탱 || entity:char_벨벳",
+      "pair_key": "entity:char2_구머스탱 || entity:char_벨벳",
       "evidence_scenes": [
         "coins_in_rush_20"
       ],
@@ -497645,8 +497660,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -497693,7 +497708,7 @@
       "search_hints": [],
       "bundle_id": "D1__140",
       "wave": 7,
-      "pair_key": "entity:char_머스탱 || entity:char_벨벳",
+      "pair_key": "entity:char2_구머스탱 || entity:char_벨벳",
       "evidence_scenes": [
         "coins_in_rush_20"
       ],
@@ -526868,8 +526883,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -527107,8 +527122,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -527736,7 +527751,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -527755,7 +527770,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -527783,7 +527798,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_아니스 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_아니스",
       "evidence_scenes": [
         "pretty_star_13"
       ],
@@ -527810,7 +527825,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -527852,7 +527867,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_아니스 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_아니스",
       "evidence_scenes": [
         "pretty_star_13"
       ],
@@ -527879,7 +527894,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -527947,7 +527962,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_아니스 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_아니스",
       "evidence_scenes": [
         "star_anis_01",
         "star_anis_11",
@@ -527995,7 +528010,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528014,7 +528029,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528042,7 +528057,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_아니스 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_아니스",
       "evidence_scenes": [
         "star_anis_02"
       ],
@@ -528069,7 +528084,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528116,7 +528131,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_아니스 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_아니스",
       "evidence_scenes": [
         "star_anis_11"
       ],
@@ -528143,7 +528158,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528162,7 +528177,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528198,7 +528213,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_아니스 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_아니스",
       "evidence_scenes": [
         "star_anis_11"
       ],
@@ -528233,7 +528248,7 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528278,7 +528293,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_아니스 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_아니스",
       "evidence_scenes": [
         "star_anis_11"
       ],
@@ -528313,7 +528328,7 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528354,7 +528369,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_아니스 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_아니스",
       "evidence_scenes": [
         "star_anis_13"
       ],
@@ -528381,7 +528396,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528428,7 +528443,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_프리시아 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "pretty_star_03"
       ],
@@ -528455,7 +528470,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528517,7 +528532,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_프리시아 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "pretty_star_03",
         "pretty_star_05",
@@ -528559,7 +528574,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528578,7 +528593,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528606,7 +528621,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_프리시아 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "pretty_star_05"
       ],
@@ -528641,7 +528656,7 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528680,7 +528695,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_프리시아 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "pretty_star_05"
       ],
@@ -528707,7 +528722,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528726,7 +528741,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528756,7 +528771,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_프리시아 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "pretty_star_09"
       ],
@@ -528791,7 +528806,7 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528832,7 +528847,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_프리시아 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "pretty_star_09"
       ],
@@ -528859,7 +528874,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528878,7 +528893,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -528915,7 +528930,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_프리시아 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "pretty_star_09"
       ],
@@ -528950,7 +528965,7 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -529004,7 +529019,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_프리시아 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "pretty_star_09"
       ],
@@ -529031,7 +529046,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -529050,8 +529065,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -529078,7 +529093,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_프리시아 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "star_anis_15"
       ],
@@ -529105,7 +529120,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -529152,7 +529167,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_한슨 || entity:org_테트라_라인",
+      "pair_key": "entity:char_머스탱 || entity:org_테트라_라인",
       "evidence_scenes": [
         "pretty_star_03"
       ],
@@ -529179,7 +529194,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -529233,7 +529248,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_한슨 || entity:org_테트라_라인",
+      "pair_key": "entity:char_머스탱 || entity:org_테트라_라인",
       "evidence_scenes": [
         "star_anis_02",
         "star_anis_10"
@@ -529267,7 +529282,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -529313,7 +529328,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_한슨 || entity:org_테트라_라인",
+      "pair_key": "entity:char_머스탱 || entity:org_테트라_라인",
       "evidence_scenes": [
         "star_anis_04"
       ],
@@ -529340,7 +529355,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -529359,7 +529374,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -529367,7 +529382,7 @@
       "context_scope": "canon",
       "temporal_anchor": "past_before_scene",
       "anchor": null,
-      "progression": "standalone",
+      "progression": "initial",
       "prev_link_ids": [],
       "order_basis": "not_applicable",
       "memo_ids": [
@@ -529394,7 +529409,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_한슨 || entity:org_테트라_라인",
+      "pair_key": "entity:char_머스탱 || entity:org_테트라_라인",
       "evidence_scenes": [
         "star_anis_04",
         "star_anis_06"
@@ -529428,7 +529443,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -529475,7 +529490,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_한슨 || entity:org_테트라_라인",
+      "pair_key": "entity:char_머스탱 || entity:org_테트라_라인",
       "evidence_scenes": [
         "star_anis_12"
       ],
@@ -529502,7 +529517,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -529521,8 +529536,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -529549,7 +529564,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_한슨 || entity:org_테트라_라인",
+      "pair_key": "entity:char_머스탱 || entity:org_테트라_라인",
       "evidence_scenes": [
         "star_anis_13"
       ],
@@ -529576,7 +529591,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -529595,8 +529610,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -529623,7 +529638,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_한슨 || entity:org_테트라_라인",
+      "pair_key": "entity:char_머스탱 || entity:org_테트라_라인",
       "evidence_scenes": [
         "star_anis_13"
       ],
@@ -529650,7 +529665,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -529669,7 +529684,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -529697,7 +529712,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_한슨 || entity:org_테트라_라인",
+      "pair_key": "entity:char_머스탱 || entity:org_테트라_라인",
       "evidence_scenes": [
         "star_anis_14"
       ],
@@ -529953,8 +529968,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -529972,8 +529987,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -530000,7 +530015,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_요요",
+      "pair_key": "entity:char2_구머스탱 || entity:char_요요",
       "evidence_scenes": [
         "star_anis_05"
       ],
@@ -530027,8 +530042,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -530074,7 +530089,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_요요",
+      "pair_key": "entity:char2_구머스탱 || entity:char_요요",
       "evidence_scenes": [
         "star_anis_05",
         "star_anis_07"
@@ -530116,8 +530131,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -530155,7 +530170,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_요요",
+      "pair_key": "entity:char2_구머스탱 || entity:char_요요",
       "evidence_scenes": [
         "star_anis_07"
       ],
@@ -530182,8 +530197,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -530229,7 +530244,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_요요",
+      "pair_key": "entity:char2_구머스탱 || entity:char_요요",
       "evidence_scenes": [
         "star_anis_07"
       ],
@@ -530256,8 +530271,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -530298,7 +530313,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_요요",
+      "pair_key": "entity:char2_구머스탱 || entity:char_요요",
       "evidence_scenes": [
         "star_anis_12"
       ],
@@ -530325,8 +530340,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -530365,7 +530380,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
+      "pair_key": "entity:char2_구머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "pretty_star_09"
       ],
@@ -530392,8 +530407,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -530439,7 +530454,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
+      "pair_key": "entity:char2_구머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "pretty_star_11"
       ],
@@ -530466,8 +530481,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -530513,7 +530528,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
+      "pair_key": "entity:char2_구머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "pretty_star_11"
       ],
@@ -530540,8 +530555,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -530559,8 +530574,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -530587,7 +530602,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
+      "pair_key": "entity:char2_구머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "pretty_star_12"
       ],
@@ -530614,8 +530629,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -530633,8 +530648,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -530663,7 +530678,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
+      "pair_key": "entity:char2_구머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "star_anis_05"
       ],
@@ -530690,15 +530705,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -530709,8 +530724,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -530737,7 +530752,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "pretty_star_04"
       ],
@@ -530764,15 +530779,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -530811,7 +530826,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "pretty_star_09"
       ],
@@ -530838,15 +530853,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -530857,7 +530872,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -530900,7 +530915,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "pretty_star_09"
       ],
@@ -530927,7 +530942,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -530935,8 +530950,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -530946,7 +530961,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -530974,7 +530989,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_05"
       ],
@@ -531001,7 +531016,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531009,8 +531024,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -531043,7 +531058,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_05"
       ],
@@ -531070,15 +531085,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531137,7 +531152,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_05",
         "star_anis_18",
@@ -531185,15 +531200,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531232,7 +531247,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_07"
       ],
@@ -531259,15 +531274,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531329,7 +531344,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_10"
       ],
@@ -531356,15 +531371,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531375,7 +531390,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531410,7 +531425,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_10"
       ],
@@ -531437,7 +531452,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531445,8 +531460,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -531456,7 +531471,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531490,7 +531505,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_10"
       ],
@@ -531517,15 +531532,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531536,7 +531551,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531583,7 +531598,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_10"
       ],
@@ -531610,15 +531625,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531629,8 +531644,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -531665,7 +531680,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_10"
       ],
@@ -531692,7 +531707,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531700,8 +531715,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -531711,7 +531726,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531739,7 +531754,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_10"
       ],
@@ -531766,15 +531781,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531785,8 +531800,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -531815,7 +531830,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_10"
       ],
@@ -531842,15 +531857,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531861,8 +531876,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -531903,7 +531918,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_10",
         "star_anis_12",
@@ -531944,15 +531959,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -531963,8 +531978,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -531991,7 +532006,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_13"
       ],
@@ -532018,7 +532033,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532026,8 +532041,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -532037,8 +532052,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -532065,7 +532080,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_13"
       ],
@@ -532092,15 +532107,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532111,8 +532126,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -532139,7 +532154,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_13"
       ],
@@ -532166,15 +532181,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532185,8 +532200,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -532213,7 +532228,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_13"
       ],
@@ -532240,15 +532255,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532287,7 +532302,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_14"
       ],
@@ -532314,15 +532329,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532361,7 +532376,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_14"
       ],
@@ -532388,15 +532403,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532446,7 +532461,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_13",
         "star_anis_14"
@@ -532480,7 +532495,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532488,8 +532503,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -532499,7 +532514,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532527,7 +532542,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_14"
       ],
@@ -532554,7 +532569,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532562,8 +532577,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -532573,7 +532588,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532603,7 +532618,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_15"
       ],
@@ -532630,15 +532645,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532649,8 +532664,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -532677,7 +532692,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_15"
       ],
@@ -532704,15 +532719,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532746,7 +532761,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_15"
       ],
@@ -532773,7 +532788,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532781,8 +532796,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -532815,7 +532830,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_16"
       ],
@@ -532842,15 +532857,15 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532861,8 +532876,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -532891,7 +532906,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_18"
       ],
@@ -532918,7 +532933,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532926,8 +532941,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -532937,7 +532952,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -532967,7 +532982,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_22"
       ],
@@ -532994,7 +533009,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -533002,8 +533017,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -533013,7 +533028,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -533069,7 +533084,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_22",
         "star_anis_23"
@@ -533097,7 +533112,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -533105,8 +533120,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -533116,8 +533131,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -533168,7 +533183,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_22",
         "star_anis_23"
@@ -533196,7 +533211,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -533204,8 +533219,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -533261,7 +533276,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_22",
         "star_anis_23"
@@ -533289,7 +533304,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -533297,8 +533312,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -533308,7 +533323,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -533360,7 +533375,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_22",
         "star_anis_23"
@@ -533388,7 +533403,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -533396,8 +533411,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -533436,7 +533451,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_한슨",
+      "pair_key": "entity:char2_구머스탱 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_23"
       ],
@@ -533463,7 +533478,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -533510,7 +533525,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_한슨 || entity:org_T.T._STAR",
+      "pair_key": "entity:char_머스탱 || entity:org_T.T._STAR",
       "evidence_scenes": [
         "star_anis_05"
       ],
@@ -533537,7 +533552,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -533556,7 +533571,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -533590,7 +533605,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_한슨 || entity:org_T.T._STAR",
+      "pair_key": "entity:char_머스탱 || entity:org_T.T._STAR",
       "evidence_scenes": [
         "star_anis_14"
       ],
@@ -533617,7 +533632,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -533664,7 +533679,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_한슨 || entity:org_T.T._STAR",
+      "pair_key": "entity:char_머스탱 || entity:org_T.T._STAR",
       "evidence_scenes": [
         "star_anis_14",
         "star_anis_15"
@@ -533692,7 +533707,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -533734,7 +533749,7 @@
       "search_hints": [],
       "bundle_id": "D1__148",
       "wave": 8,
-      "pair_key": "entity:char_한슨 || entity:org_T.T._STAR",
+      "pair_key": "entity:char_머스탱 || entity:org_T.T._STAR",
       "evidence_scenes": [
         "star_anis_15"
       ],
@@ -533761,8 +533776,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -533780,8 +533795,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -533822,7 +533837,7 @@
       "search_hints": [],
       "bundle_id": "D1__149",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:org_T.T._STAR",
+      "pair_key": "entity:char2_구머스탱 || entity:org_T.T._STAR",
       "evidence_scenes": [
         "star_anis_08",
         "star_anis_10",
@@ -533863,8 +533878,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -533905,7 +533920,7 @@
       "search_hints": [],
       "bundle_id": "D1__149",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:org_T.T._STAR",
+      "pair_key": "entity:char2_구머스탱 || entity:org_T.T._STAR",
       "evidence_scenes": [
         "star_anis_15"
       ],
@@ -534783,8 +534798,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -534830,7 +534845,7 @@
       "search_hints": [],
       "bundle_id": "D1__149",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:org_V.T.C.",
+      "pair_key": "entity:char2_구머스탱 || entity:org_V.T.C.",
       "evidence_scenes": [
         "star_anis_12"
       ],
@@ -534857,8 +534872,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -534876,8 +534891,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -534904,7 +534919,7 @@
       "search_hints": [],
       "bundle_id": "D1__149",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:org_V.T.C.",
+      "pair_key": "entity:char2_구머스탱 || entity:org_V.T.C.",
       "evidence_scenes": [
         "star_anis_18"
       ],
@@ -535024,8 +535039,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -535444,8 +535459,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -535483,7 +535498,7 @@
       "search_hints": [],
       "bundle_id": "D1__149",
       "wave": 8,
-      "pair_key": "entity:char_머스탱 || entity:char_에닉",
+      "pair_key": "entity:char2_구머스탱 || entity:char_에닉",
       "evidence_scenes": [
         "star_anis_23"
       ],
@@ -535596,7 +535611,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨"
         },
         {
@@ -535975,15 +535990,17 @@
       "context_scope": "canon",
       "temporal_anchor": "scene_present",
       "anchor": null,
-      "progression": "initial",
-      "prev_link_ids": [],
-      "order_basis": "not_applicable",
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__191__002"
+      ],
+      "order_basis": "script",
       "memo_ids": [
         "b-side_idol_00__rln_001",
         "b-side_idol_12__rln_001"
       ],
       "confidence": "유력한 해석",
-      "rationale": "상태: 머스탱이 민트를 My Precious Idol이라 부르며 지휘관과의 금단의 사랑에 절대 동의·허락할 수 없다고 말한다 / 선후·근거: b-side_idol_00의 도입 장면을 b-side_idol_12에서 그대로 재현하므로 한 기록에 묶는다",
+      "rationale": "상태: 머스탱이 민트를 My Precious Idol이라 부르며 지휘관과의 금단의 사랑에 절대 동의·허락할 수 없다고 말한다(b-side_idol_00 L45-L48) / 선후·근거: b-side_idol_00의 도입 장면을 b-side_idol_12 L6-L9에서 그대로 재현하므로 한 기록에 묶는다. 같은 사람이 한슨이던 시절 민트 일행을 아낀다고 한 D1__191__002(star_anis_02 L24)의 우호를 새 계기에서 이어 간다. 한슨은 star_anis_23 L156-L157에서 머스탱 신분을 이어받으므로 한슨 시절이 앞이다",
       "supporting_evidence": [
         {
           "scene_id": "b-side_idol_00",
@@ -536011,8 +536028,8 @@
       "release_dates": {
         "event_stories__b-side_idol": "2026-05-14"
       },
-      "pass3_status": "confirmed",
-      "pass3_source": "P3_D__402",
+      "pass3_status": "followup",
+      "pass3_source": "P3F7__004",
       "evidence_tier": "EXTRACTED",
       "semantic_validated": true
     },
@@ -536117,14 +536134,16 @@
       "context_scope": "canon",
       "temporal_anchor": "scene_present",
       "anchor": null,
-      "progression": "standalone",
-      "prev_link_ids": [],
-      "order_basis": "not_applicable",
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__191__002"
+      ],
+      "order_basis": "script",
       "memo_ids": [
         "bitter_spice_08__rln_005"
       ],
       "confidence": "유력한 해석",
-      "rationale": "상태: 민트와 프리카의 불화설에 대해 머스탱이 말도 안 되는 루머에는 대응할 이유가 없으며 강하기에 자신의 스타들을 믿는다고 말한다 / 선후·근거: b-side_idol과 작중 선후를 정할 원문·연표 근거가 없어 독립 기록으로 둔다",
+      "rationale": "상태: 민트와 프리카의 불화설에 대해 머스탱이 말도 안 되는 루머에는 대응할 이유가 없으며 강하기에 자신의 스타들을 믿는다고 말한다(bitter_spice_08 L88-L89, L124-L129) / 선후·근거: 같은 사람이 한슨이던 시절 민트 일행을 아낀다고 한 D1__191__002(star_anis_02 L24)의 우호를 새 계기에서 이어 간다. 한슨은 star_anis_23 L156-L157에서 머스탱 신분을 이어받으므로 한슨 시절이 앞이다. b-side_idol 기록 D1__149__062와는 작중 선후를 정할 원문·연표 근거가 없어 잇지 않는다",
       "supporting_evidence": [
         {
           "scene_id": "bitter_spice_08",
@@ -536151,8 +536170,8 @@
       "release_dates": {
         "event_stories__bitter_spice": "2026-05-28"
       },
-      "pass3_status": "confirmed",
-      "pass3_source": "P3_D__402",
+      "pass3_status": "followup",
+      "pass3_source": "P3F7__004",
       "evidence_tier": "EXTRACTED",
       "semantic_validated": true
     },
@@ -539699,14 +539718,16 @@
       "context_scope": "canon",
       "temporal_anchor": "scene_present",
       "anchor": null,
-      "progression": "standalone",
-      "prev_link_ids": [],
-      "order_basis": "not_applicable",
+      "progression": "continues",
+      "prev_link_ids": [
+        "D1__191__003"
+      ],
+      "order_basis": "script",
       "memo_ids": [
         "bitter_spice_08__rln_004"
       ],
       "confidence": "유력한 해석",
-      "rationale": "상태: 머스탱이 불화설은 대응할 이유도 없는 루머라며 자신의 스타들인 프리카 일행은 강하기에 믿는다고 말한다 / 선후·근거: bitter_spice_08에서 머스탱이 프리카에게 직접 밝힌 신뢰 진술이다",
+      "rationale": "상태: 머스탱이 불화설은 대응할 이유도 없는 루머라며 자신의 스타들인 프리카 일행은 강하기에 믿는다고 말한다(bitter_spice_08 L124-L129) / 선후·근거: bitter_spice_08에서 머스탱이 프리카에게 직접 밝힌 신뢰 진술이다. 같은 사람이 한슨이던 시절 프리카 일행을 아낀다고 한 D1__191__003(star_anis_02 L24)의 우호를 새 계기에서 이어 간다. 한슨은 star_anis_23 L156-L157에서 머스탱 신분을 이어받으므로 한슨 시절이 앞이다",
       "supporting_evidence": [
         {
           "scene_id": "bitter_spice_08",
@@ -539727,8 +539748,8 @@
       "release_dates": {
         "event_stories__bitter_spice": "2026-05-28"
       },
-      "pass3_status": "confirmed",
-      "pass3_source": "P3_D__403",
+      "pass3_status": "followup",
+      "pass3_source": "P3F7__004",
       "evidence_tier": "EXTRACTED",
       "semantic_validated": true
     },
@@ -568200,7 +568221,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -692537,7 +692558,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -692556,7 +692577,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -692584,7 +692605,7 @@
       "search_hints": [],
       "bundle_id": "D1__191",
       "wave": 10,
-      "pair_key": "entity:char_민트 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_민트",
       "evidence_scenes": [
         "star_anis_02"
       ],
@@ -692611,7 +692632,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -692630,7 +692651,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -692658,7 +692679,7 @@
       "search_hints": [],
       "bundle_id": "D1__191",
       "wave": 10,
-      "pair_key": "entity:char_프리카 || entity:char_한슨",
+      "pair_key": "entity:char_머스탱 || entity:char_프리카",
       "evidence_scenes": [
         "star_anis_02"
       ],
@@ -692777,7 +692798,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -692805,7 +692826,7 @@
       "search_hints": [],
       "bundle_id": "D1__191",
       "wave": 10,
-      "pair_key": "entity:char_한슨 || entity:org_테트라_라인_엔터테인먼트_기획부",
+      "pair_key": "entity:char_머스탱 || entity:org_테트라_라인_엔터테인먼트_기획부",
       "evidence_scenes": [
         "star_anis_07"
       ],
@@ -692840,8 +692861,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -692851,7 +692872,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -692879,7 +692900,7 @@
       "search_hints": [],
       "bundle_id": "D1__191",
       "wave": 10,
-      "pair_key": "entity:char_ELYSION_Line_0 || entity:char_머스탱",
+      "pair_key": "entity:char2_구머스탱 || entity:char_ELYSION_Line_0",
       "evidence_scenes": [
         "star_anis_12"
       ],
@@ -692914,8 +692935,8 @@
       "target": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -692953,7 +692974,7 @@
       "search_hints": [],
       "bundle_id": "D1__191",
       "wave": 10,
-      "pair_key": "entity:char_MISSILIS_Line_0 || entity:char_머스탱",
+      "pair_key": "entity:char2_구머스탱 || entity:char_MISSILIS_Line_0",
       "evidence_scenes": [
         "star_anis_12"
       ],
@@ -692980,7 +693001,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -692999,8 +693020,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -693033,7 +693054,7 @@
       "search_hints": [],
       "bundle_id": "D1__191",
       "wave": 10,
-      "pair_key": "entity:char2_주치의 || entity:char_한슨",
+      "pair_key": "entity:char2_주치의 || entity:char_머스탱",
       "evidence_scenes": [
         "star_anis_18"
       ],
@@ -693546,7 +693567,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨"
         },
         {
@@ -707254,8 +707275,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -707273,7 +707294,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -707301,7 +707322,7 @@
       "search_hints": [],
       "bundle_id": "D1__195",
       "wave": 10,
-      "pair_key": "entity:char2_리차드 || entity:char_머스탱",
+      "pair_key": "entity:char2_구머스탱 || entity:char2_리차드",
       "evidence_scenes": [
         "pretty_star_01"
       ],
@@ -707328,8 +707349,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -707347,8 +707368,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -707375,7 +707396,7 @@
       "search_hints": [],
       "bundle_id": "D1__195",
       "wave": 10,
-      "pair_key": "entity:char2_리차드 || entity:char_머스탱",
+      "pair_key": "entity:char2_구머스탱 || entity:char2_리차드",
       "evidence_scenes": [
         "pretty_star_01"
       ],
@@ -707402,8 +707423,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -707442,7 +707463,7 @@
       "search_hints": [],
       "bundle_id": "D1__195",
       "wave": 10,
-      "pair_key": "entity:char2_리차드 || entity:char_머스탱",
+      "pair_key": "entity:char2_구머스탱 || entity:char2_리차드",
       "evidence_scenes": [
         "pretty_star_01"
       ],
@@ -707622,7 +707643,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -707641,7 +707662,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -707679,7 +707700,7 @@
       "search_hints": [],
       "bundle_id": "D1__195",
       "wave": 10,
-      "pair_key": "entity:char_한슨 || term:A2__011#E2",
+      "pair_key": "entity:char_머스탱 || term:A2__011#E2",
       "evidence_scenes": [
         "pretty_star_03"
       ],
@@ -707706,7 +707727,7 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -707725,7 +707746,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -707759,7 +707780,7 @@
       "search_hints": [],
       "bundle_id": "D1__195",
       "wave": 10,
-      "pair_key": "entity:char_한슨 || term:A2__011#E2",
+      "pair_key": "entity:char_머스탱 || term:A2__011#E2",
       "evidence_scenes": [
         "pretty_star_03"
       ],
@@ -707786,8 +707807,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -707804,8 +707825,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -707832,7 +707853,7 @@
       "search_hints": [],
       "bundle_id": "D1__195",
       "wave": 10,
-      "pair_key": "entity:char_머스탱 || entity:char_프리시아",
+      "pair_key": "entity:char2_구머스탱 || entity:char_프리시아",
       "evidence_scenes": [
         "pretty_star_04"
       ],
@@ -708000,8 +708021,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -708019,8 +708040,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -708053,7 +708074,7 @@
       "search_hints": [],
       "bundle_id": "D1__195",
       "wave": 10,
-      "pair_key": "entity:char_머스탱 || entity:char_오스왈드",
+      "pair_key": "entity:char2_구머스탱 || entity:char_오스왈드",
       "evidence_scenes": [
         "pretty_star_07"
       ],
@@ -708080,8 +708101,8 @@
       "subject": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],
@@ -708120,7 +708141,7 @@
       "search_hints": [],
       "bundle_id": "D1__195",
       "wave": 10,
-      "pair_key": "entity:char_머스탱 || entity:char_오스왈드",
+      "pair_key": "entity:char2_구머스탱 || entity:char_오스왈드",
       "evidence_scenes": [
         "pretty_star_07"
       ],
@@ -849196,7 +849217,7 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_한슨",
+          "entity_id": "char_머스탱",
           "name": "한슨",
           "entity_type": "character"
         }
@@ -899216,8 +899237,8 @@
       "claimants": [
         {
           "ref": "entity",
-          "entity_id": "char_머스탱",
-          "name": "머스탱",
+          "entity_id": "char2_구머스탱",
+          "name": "(구)머스탱",
           "entity_type": "character"
         }
       ],

@@ -1,6 +1,6 @@
-# Pass 3 반영 보고서 (build, 2026-12-10T03:23:13.508Z)
+# Pass 3 반영 보고서 (build, 2026-12-11T00:25:25.102Z)
 
-층 우선순위 → 덮어쓰기 1단계 21 → 기계 정리 1회차 → P3F 1회차 793(나눔 42) → 덮어쓰기 2단계 23(P3F와 충돌 4) → 기계 정리 2회차 → P3F 2회차 198(나눔 0) → 기계 정리 3회차 → P3F 3회차 48(나눔 0) → 덮어쓰기 3단계 1 → 기계 정리 4회차 → P3F 4회차 260(나눔 1) → 기계 정리 5회차 → P3F 5회차 85(나눔 2) → 기계 정리 6회차 → P3F 6회차 27(나눔 0) → 덮어쓰기 4단계(감사 판정) 0 → 기계 정리 7회차(고정점 도달)
+층 우선순위 → 덮어쓰기 1단계 21 → 기계 정리 1회차 → P3F 1회차 793(나눔 42) → 덮어쓰기 2단계 23(P3F와 충돌 4) → 기계 정리 2회차 → P3F 2회차 198(나눔 0) → 기계 정리 3회차 → P3F 3회차 48(나눔 0) → 덮어쓰기 3단계 1 → 기계 정리 4회차 → P3F 4회차 260(나눔 1) → 기계 정리 5회차 → P3F 5회차 85(나눔 2) → 기계 정리 6회차 → P3F 6회차 27(나눔 0) → 덮어쓰기 4단계(감사 판정) 0 → 덮어쓰기 5단계(등록부 분리) 77 → 늦은 합침 키 치환 81 → 기계 정리 7회차 → P3F 7회차 34(나눔 0) → 기계 정리 8회차 → P3F 8회차 8(나눔 0) → 기계 정리 9회차(고정점 도달)
 
 기록 17005 (D 12312 · C 4330 · B 363), 되살린 기록 192
 
@@ -8,8 +8,8 @@
 
 | 판정 | 수 |
 |---|---|
-| CONFIRMED | 12112 |
-| NEEDS_FIX | 4241 |
+| CONFIRMED | 12105 |
+| NEEDS_FIX | 4248 |
 | RETRACT | 652 |
 
 ## 맨 위 층
@@ -27,12 +27,12 @@
 
 | pass3_status | 수 |
 |---|---|
-| confirmed | 11174 |
+| confirmed | 11167 |
 | fixed | 2279 |
 | rejudged | 1612 |
 | retracted | 652 |
-| followup | 558 |
-| adjudicated | 477 |
+| followup | 566 |
+| adjudicated | 476 |
 | rechecked | 217 |
 | overridden | 36 |
 
@@ -79,6 +79,18 @@
   - 분할 철회 근거: 이미 있음 147 · 옮김 0 · 대기열 3
   - 같은 줄 지움 0 · 인용된 보강 후보 올림 0줄 · tier 고침 0 · P3F가 뺀 줄 다시 뺌 11
   - 뒤 기록이 가리키는 standalone → initial 0
+- 8회차
+  - 되살림 뒤처리: 근거 되돌림 0 · 사슬 되돌림 0
+  - 철회 사슬: 일부 prev만 뺌 0 · initial 0 · standalone 0 · 조상으로 이음 0 · 대기열 0
+  - 분할 철회 근거: 이미 있음 147 · 옮김 0 · 대기열 3
+  - 같은 줄 지움 0 · 인용된 보강 후보 올림 0줄 · tier 고침 0 · P3F가 뺀 줄 다시 뺌 0
+  - 뒤 기록이 가리키는 standalone → initial 0
+- 9회차
+  - 되살림 뒤처리: 근거 되돌림 0 · 사슬 되돌림 0
+  - 철회 사슬: 일부 prev만 뺌 0 · initial 0 · standalone 0 · 조상으로 이음 0 · 대기열 0
+  - 분할 철회 근거: 이미 있음 147 · 옮김 0 · 대기열 3
+  - 같은 줄 지움 0 · 인용된 보강 후보 올림 0줄 · tier 고침 0 · P3F가 뺀 줄 다시 뺌 0
+  - 뒤 기록이 가리키는 standalone → initial 1
 
 ## 뒤처리 대기열
 
@@ -86,9 +98,9 @@
 |---|---|
 | split_pending | 45 |
 | rationale_stale | 26 |
+| merged_pair_overlap | 23 |
 | revive_evidence | 18 |
 | split_evidence | 8 |
-| merged_pair_overlap | 6 |
 | revive_chain | 5 |
 | undecided_user | 3 |
 | chain_transition | 2 |
@@ -216,13 +228,30 @@
 - [rationale_stale · 6회차] DR1__006__039 — 철회 기록 언급 DR1__006__037
 - [split_pending · 6회차] D1__008__038__s1 — 나눈 새 기록이 아직 1:1 판정을 받지 않음
 - [split_pending · 6회차] DR1__008__045__s1 — 나눈 새 기록이 아직 1:1 판정을 받지 않음
+- [merged_pair_overlap · 7회차] D1__148__001, D1__061__005, D1__061__006, D1__061__008, D1__061__009, D1__061__004, D1__061__007, D1__061__045, D1__061__046 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:char_아니스)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__148__002, D1__061__005, D1__061__006, D1__061__008, D1__061__009, D1__061__004, D1__061__007, D1__061__045, D1__061__046 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:char_아니스)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__148__007, D1__061__005, D1__061__006, D1__061__008, D1__061__009, D1__061__004, D1__061__007, D1__061__045, D1__061__046 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:char_아니스)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__148__008, D1__061__005, D1__061__006, D1__061__008, D1__061__009, D1__061__004, D1__061__007, D1__061__045, D1__061__046 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:char_아니스)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__148__003, D1__061__001, D1__061__002, D1__061__003 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:char_아니스)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__148__004, D1__061__005, D1__061__006, D1__061__008, D1__061__009, D1__061__004, D1__061__007, D1__061__045, D1__061__046 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:char_아니스)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__148__006, D1__061__005, D1__061__006, D1__061__008, D1__061__009, D1__061__004, D1__061__007, D1__061__045, D1__061__046 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:char_아니스)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__148__005, D1__061__005, D1__061__006, D1__061__008, D1__061__009, D1__061__004, D1__061__007, D1__061__045, D1__061__046 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:char_아니스)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__191__002, D1__149__062, D1__149__064 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:char_민트)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__191__003, D1__150__052 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:char_프리카)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__148__020, D1__016__040 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:org_테트라_라인)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__148__021, D1__016__040 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:org_테트라_라인)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__148__022, D1__016__040 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:org_테트라_라인)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__148__023, D1__016__040 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:org_테트라_라인)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__148__024, D1__016__040 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:org_테트라_라인)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__148__025, D1__016__040 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:org_테트라_라인)·같은 종류가 됨
+- [merged_pair_overlap · 7회차] D1__148__026, D1__016__040 — 키를 바꿔 같은 쌍(entity:char_머스탱 || entity:org_테트라_라인)·같은 종류가 됨
 
 ## 확정본 (write)
 
 - 고정점 도달
-- check 오류 0, 경고 1424
+- check 오류 0, 경고 1436
 - 되살림 감사 30장, 갈림 3건 모두 판정됨
-- D 11729건: adjudicated 446 · confirmed 7960 · fixed 1336 · followup 521 · overridden 31 · rechecked 217 · rejudged 1218 · retracted 583
+- D 11729건: adjudicated 445 · confirmed 7953 · fixed 1336 · followup 529 · overridden 31 · rechecked 217 · rejudged 1218 · retracted 583
 - C 4449건: adjudicated 30 · confirmed 2952 · fixed 875 · followup 35 · overridden 2 · rejudged 369 · retracted 67 · unvalidated 186
-- B 403건: adjudicated 1 · confirmed 262 · fixed 68 · followup 2 · overridden 3 · rejudged 25 · retracted 2 · unvalidated 42
-- 철회 652 · 상향 후보 1227 · 대안 후보 53 · 파생 칸 다시 계산 7004
+- B 404건: adjudicated 1 · confirmed 262 · fixed 68 · followup 2 · overridden 3 · rejudged 25 · retracted 2 · unvalidated 42 · unvalidated_increment 1
+- 철회 652 · 상향 후보 1227 · 대안 후보 53 · 파생 칸 다시 계산 7097
