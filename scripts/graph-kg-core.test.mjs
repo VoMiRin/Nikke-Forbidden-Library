@@ -1,0 +1,685 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { DB_NAME, bakeGraph } from './graph/kg-lib.mjs';
+import { LIMITS, TOOL_DEFS, callTool, firstPack, matchNames, openGraph, similarNames, trimChains } from './graph/kg-core.mjs';
+import { runGateQuestions } from './graph/kg-query.mjs';
+import { scoreRun } from './graph/gate-score.mjs';
+
+// 가짜 입력: P4-1 시험(graph-kg.test.mjs)의 꼴을 넓혔다. 이야기 3(이벤트·메인 4장·유실물), 장면 5. 원문 줄은 "화자: 내용" 꼴
+const FILL = Array.from({ length: 116 }, (_, i) => `나레이션 ${i + 5}`);
+const LINES = {
+  a_00: ['가나다: 소속을 말해주세요 지금 당장', '라마바: 중앙 정부 소속이다', '가나다: 경비원이 문을 지킨다', '나레이션 줄입니다', '레비: 레비아탄은 바다에 산다'],
+  a_01: ['가나다: 블랙박스를 찾아야 한다', '???: 누군가 엿듣고 있다', '라마바: 단서를 찾았다', '가나다: 끝까지 간다', '???: 꺼져라. 이단.'],
+  m_00: ['가나다: 붉은 열쇠를 찾았다', '라마바: 붉은 열쇠는 어디에', '가나다: 붉은 열쇠가 여기 있다', '수상한 남자: 정체를 밝히지', '가나다: 붉은 열쇠 이야기', '라마바: 가나다와 함께 간다'],
+  m_01: ['가나다: 붉은 열쇠 또 있다', '라마바: 붉은 열쇠 많다', '수상한 남자: 나는 라마바다', '???: 나는 누구일까', ...FILL],
+  r_00: ['기록자: 붉은 열쇠는 금고에 있다', '기록자: 경비원에게 맡겼다', '기록자: 오래된 기억이다'],
+};
+const TA = 'event_stories__alpha';
+const TM = 'main_story__chapter_04';
+const TR = 'lost_relics__기록';
+const q = (sid, a, b = a) => ({ scene_id: sid, line_start: a, line_end: b, quote: LINES[sid].slice(a - 1, b).join('\n') });
+const ent = (id, name = id) => ({ ref: 'entity', entity_id: id, name, entity_type: 'character' });
+const surf = (name) => ({ ref: 'surface', name, entity_type: null });
+
+const p1Scene = (sid, extra = {}) => ({
+  scene_id: sid, chronology_type: 'present', chronology_segments: [], is_plot_critical: true, summary: `${sid} 장면 요약`, route: null,
+  participants: { present_in_scene: [], present_silent: [], remote_or_voice_only: [], mentioned_only: [] },
+  events_and_claims: [], relationship_and_lore_notes: [], clues_and_hooks: [], forms_of_address: [], unknown_speakers: [], descriptor_speakers: [],
+  ...extra,
+});
+const pis = (sid, n, label, id) => ({ item_id: `${sid}__pis_00${n}`, speaker_label: label, entity_id: id, is_generic_role: false });
+const mnt = (sid, n, label, id, line) => ({ item_id: `${sid}__mnt_00${n}`, surface_text: label, entity_id: id, entity_type: 'character', line_start: line, line_end: line, quote: LINES[sid][line - 1], chronology_type: 'present', in_branch_option: null });
+const clh = (sid, n, line, keyword, subject = null) => ({ item_id: `${sid}__clh_00${n}`, keyword, category: 'foreshadowing', subject, detail: `${keyword} 설명`, line_start: line, line_end: line, quote: LINES[sid][line - 1], chronology_type: 'present', in_branch_option: null });
+const rln = (sid, n, line, subject, target) => ({ item_id: `${sid}__rln_00${n}`, subject, target, relation_or_change: `${subject}와 ${target}의 관계`, epistemic_type: 'character_claim', claimant: subject, line_start: line, line_end: line, claim_line: null, quote: LINES[sid][line - 1], refers_to_past: false, chronology_type: 'present', in_branch_option: null });
+const foa = (sid, n, line, from, to, term) => ({ item_id: `${sid}__foa_00${n}`, from_speaker: from, to_target: to, address_term: term, line_start: line, line_end: line, quote: LINES[sid][line - 1], chronology_type: 'present', in_branch_option: null });
+const unk = (sid, n, line, resolved = null) => ({ item_id: `${sid}__unk_00${n}`, unknown_id: `unk_${sid}_L${String(line).padStart(4, '0')}`, quote: LINES[sid][line - 1].replace(/^\?\?\?: /, ''), speaking_style: '반말', target_addressed: null, contextual_clues: [], resolved_in_same_scene_to: resolved, line, chronology_type: 'present', in_branch_option: null });
+
+const PAIR = 'entity:char_가 || entity:char_나';
+const D = (id, extra = {}) => ({
+  link_id: id, subject: [ent('char_가', '가나다')], target: [ent('char_나', '라마바')], bidirectional: false, relation_type: 'affiliation', epistemic_status: 'established',
+  claimants: [ent('char_가', '가나다')], context_scope: 'canon', temporal_anchor: 'scene_present', anchor: null, progression: 'initial', prev_link_ids: [], order_basis: 'not_applicable',
+  memo_ids: ['a_00__rln_001'], confidence: '유력한 해석', rationale: `${id} 설명: 가나다가 라마바의 소속을 확인한다`, supporting_evidence: [q('a_00', 1)], contradicting_evidence: [], search_hints: [],
+  pair_key: PAIR, evidence_scenes: ['a_00'], timeline_info: [], pass3_status: 'confirmed', pass3_source: 'P3_D__001', evidence_tier: 'EXTRACTED', semantic_validated: true,
+  ...extra,
+});
+const chain = (n, progression, prev, ev, extra = {}) => D(`D1__001__00${n}`, { progression, prev_link_ids: prev ? [prev] : [], order_basis: prev ? 'script' : 'not_applicable', supporting_evidence: [ev], evidence_scenes: [ev.scene_id], ...extra });
+const C = (id, s, t, verdict = '같은 대상') => {
+  const end = (x) => (x.startsWith('lines:') ? (() => { const [, sid, r] = x.split(':'); const [a, b] = r.split('-').map(Number); return { ref: 'lines', scene_id: sid, line_start: a, line_end: b }; })() : { ref: 'item', item_id: x });
+  const nz = (x) => ({ key: x.startsWith('lines:') ? x : `item:${x}`, item_id: x.startsWith('lines:') ? null : x, partial: [] });
+  return {
+    link_id: id, link_type: 'hook', subject: [end(s)], target: [end(t)], roles: verdict === '같은 대상' ? { clue: 'subject', reveal: 'target' } : null, verdict, confidence: verdict === '판단 보류' ? '판단 보류' : '유력한 해석',
+    rationale: `질문: 단서 ${id} / 답: 공개 / 근거: 원문`, supporting_evidence: [q('a_00', 3)], contradicting_evidence: [], search_hints: [],
+    normalized: { subject: nz(s), target: nz(t) }, release_order: { result: '같은 이야기', basis: 'same_title' }, overlapping_items: {},
+    pass3_status: verdict === '다른 대상' ? 'unvalidated' : 'confirmed', pass3_source: verdict === '다른 대상' ? 'U1' : 'P3_C__001', evidence_tier: 'EXTRACTED', semantic_validated: verdict !== '다른 대상',
+  };
+};
+const B = (title, n, subject, target, verdict, ev, extra = {}) => ({
+  bundle_id: `B1__${title}`, title_id: title, link_id: `B1__${title}__00${n}`, link_type: 'identity', subject, target, verdict, confidence: verdict === '판단 보류' ? '판단 보류' : '가능성',
+  rationale: `B1__${title}__00${n} 설명`, supporting_evidence: ev, contradicting_evidence: [], alternatives: [], search_hints: [], evidence_scenes: [], release_order: null,
+  pass3_status: 'confirmed', pass3_source: 'P3_B__001', evidence_tier: 'INFERRED', semantic_validated: true, ...extra,
+});
+
+const fakeInputs = () => {
+  const titles = [
+    { title_id: TM, category: 'main_story', title: 'Chapter.04: 시험', scene_ids: ['m_00', 'm_01'] },
+    { title_id: TA, category: 'event_stories', title: 'ALPHA STORY', scene_ids: ['a_00', 'a_01'] },
+    { title_id: TR, category: 'lost_relics', title: '잃어버린 기록', scene_ids: ['r_00'] },
+  ];
+  const mgtOf = (sid) => ({ line_speaker: Object.fromEntries(LINES[sid].map((l, i) => [String(i + 1), l.includes(':') ? l.split(':')[0] : null]).filter(([, v]) => v)), choices: { choice_blocks: [] } });
+  const scenes = new Map();
+  for (const t of titles) for (const sid of t.scene_ids) scenes.set(sid, { scene_id: sid, title_id: t.title_id, sub_title: `${sid} 부제`, source_sha256: `sha-${sid}`, route: null, mgt: mgtOf(sid), lines: ['', ...LINES[sid]] });
+  const byTitle = new Map([
+    [TM, { title_id: TM, scenes: [
+      p1Scene('m_00', {
+        participants: { present_in_scene: [pis('m_00', 1, '가나다', 'char_가'), pis('m_00', 2, '라마바', 'char_나')], present_silent: [], remote_or_voice_only: [], mentioned_only: [] },
+        relationship_and_lore_notes: [rln('m_00', 1, 6, '라마바', '가나다')],
+        clues_and_hooks: [clh('m_00', 1, 1, '붉은 열쇠', '가나다')],
+        forms_of_address: [foa('m_00', 1, 6, '라마바', '가나다', '가나다')],
+        descriptor_speakers: [{ item_id: 'm_00__dsp_001', speaker_label: '수상한 남자', line_start: 4, line_end: 4, quote: LINES.m_00[3], speaking_style: '낮은 말투', target_addressed: null, contextual_clues: [], resolved_in_same_scene_to: null }],
+      }),
+      p1Scene('m_01', {
+        participants: { present_in_scene: [pis('m_01', 1, '가나다', 'char_가'), pis('m_01', 2, '라마바', 'char_나')], present_silent: [], remote_or_voice_only: [], mentioned_only: [] },
+        clues_and_hooks: [clh('m_01', 1, 2, '붉은 열쇠의 주인')],
+        unknown_speakers: [unk('m_01', 1, 4, { entity_id: 'char_가', surface_text: '가나다', line_start: 1, line_end: 1, quote: LINES.m_01[0], in_branch_option: null })],
+      }),
+    ] }],
+    [TA, { title_id: TA, scenes: [
+      p1Scene('a_00', {
+        participants: { present_in_scene: [pis('a_00', 1, '가나다', 'char_가'), pis('a_00', 2, '라마바', 'char_나'), pis('a_00', 3, '지휘관', 'char_지휘관'), pis('a_00', 4, '레비', 'char_레비')], present_silent: [], remote_or_voice_only: [], mentioned_only: [mnt('a_00', 1, '레비아탄', 'char_레비아탄', 5)] },
+        relationship_and_lore_notes: [rln('a_00', 1, 1, '가나다', '라마바'), rln('a_00', 2, 3, '경비원', '가나다')],
+        clues_and_hooks: [clh('a_00', 1, 3, '경비원', '가나다')],
+        forms_of_address: [foa('a_00', 1, 1, '가나다', '라마바', '라마바 씨')],
+      }),
+      p1Scene('a_01', {
+        participants: { present_in_scene: [pis('a_01', 1, '가나다', 'char_가')], present_silent: [], remote_or_voice_only: [], mentioned_only: [] },
+        clues_and_hooks: [clh('a_01', 1, 3, '단서')],
+        unknown_speakers: [unk('a_01', 1, 2), unk('a_01', 2, 5)],
+      }),
+    ] }],
+    [TR, { title_id: TR, scenes: [
+      p1Scene('r_00', {
+        participants: { present_in_scene: [], present_silent: [], remote_or_voice_only: [], mentioned_only: [mnt('r_00', 1, '라마바', 'char_나', 2)], document_author: { item_id: 'r_00__dca_001', name: '기록자', entity_id: null, voices: [] } },
+        relationship_and_lore_notes: [rln('r_00', 1, 2, '경비원', '기록자')],
+        clues_and_hooks: [clh('r_00', 1, 1, '금고'), clh('r_00', 2, 3, '오래된 기억')],
+      }),
+    ] }],
+  ]);
+  const reg = (id, name) => [id, { entity_id: id, canonical_name: name, entity_type: 'character', surface_labels: [name], is_generic_role: false, is_voice_or_handle_variant: false, is_episode_or_blabla_hero: false }];
+  return {
+    corpus: { titles, scenes },
+    byTitle,
+    registry: new Map([reg('char_가', '가나다'), reg('char_나', '라마바'), reg('char_레비', '레비'), reg('char_레비아탄', '레비아탄'), reg('char_지휘관', '지휘관'), reg('char_합침', '옛가나다')]),
+    official: { entities: [{ entity_id: 'char2_지휘관__x', entity_type: 'character', canonical_name: '지휘관', qualifier: '옛 지휘관', title_ids: [TM], surface_labels: ['지휘관'] }], id_map: {}, group_map: {} },
+    terms: [],
+    userMerges: { id_merges: [], kind_redirects: [], late_id_merges: [{ from: 'char_합침', to: 'char_가', approval_id: '늦은 합침' }], scoped_aliases: [] },
+    a2: [],
+    verified: {
+      D: [
+        chain(1, 'initial', null, q('a_00', 1)),
+        chain(2, 'continues', 'D1__001__001', q('a_01', 3), { epistemic_status: 'claimed' }),
+        chain(3, 'continues', 'D1__001__002', q('m_00', 6)),
+        chain(4, 'changes_from', 'D1__001__003', q('m_01', 1)),
+        chain(5, 'continues', 'D1__001__004', q('m_01', 2), { order_basis: 'unknown' }),
+        chain(6, 'continues', 'D1__001__005', q('r_00', 1)),
+        D('D1__002__001', { subject: [surf('경비원')], pair_key: `entity:char_가 || unres:${TA}:경비원`, memo_ids: ['a_00__rln_002'], supporting_evidence: [q('a_00', 3)], progression: 'standalone' }),
+        D('D1__002__002', { subject: [surf('경비원')], pair_key: `entity:char_나 || unres:${TR}:경비원`, memo_ids: ['r_00__rln_001'], claimants: [], supporting_evidence: [q('r_00', 2)], progression: 'standalone' }),
+        D('D1__003__001', { subject: [ent('char_나', '라마바')], target: [ent('char_가', '가나다')], context_scope: 'branch', epistemic_status: 'claimed', claimants: [], progression: 'standalone', supporting_evidence: [q('m_00', 6)] }),
+        D('D1__003__002', { subject: [ent('char_가', '옛가나다')], progression: 'standalone', pass3_status: 'unvalidated', pass3_source: 'increment_pending', semantic_validated: false, supporting_evidence: [q('a_00', 2)] }),
+        D('D1__004__001', { subject: [ent('char_레비아탄', '레비아탄')], target: [ent('char_가', '가나다')], pair_key: 'entity:char_가 || entity:char_레비아탄', progression: 'standalone', supporting_evidence: [q('a_00', 5)] }),
+      ],
+      C: [
+        C('C1__001__001', 'a_00__clh_001', 'a_01__clh_001'),
+        C('C1__001__002', 'a_01__clh_001', 'm_00__clh_001'),
+        C('C1__001__003', 'm_00__clh_001', 'm_01__clh_001'),
+        C('C1__001__004', 'a_00__clh_001', 'r_00__clh_002', '다른 대상'),
+        C('C1__001__005', 'a_01__clh_001', 'lines:m_00:2-3', '판단 보류'),
+      ],
+      B: [
+        B(TA, 1, [{ ref: 'item', item_id: 'a_01__unk_001', unknown_id: 'unk_a_01_L0002' }], [{ ref: 'entity', entity_id: null, name: '블랙박스', entity_type: 'character' }], '정체 후보 있음', [{ ...q('a_01', 1, 2), reveals_identity: true }]),
+        B(TA, 2, [{ ref: 'item', item_id: 'a_01__unk_002', unknown_id: 'unk_a_01_L0005' }], [ent('char_나', '라마바')], '판단 보류', [{ ...q('a_01', 5), reveals_identity: false }], { search_hints: ['이단'] }),
+        B(TM, 1, [{ ref: 'item', item_id: 'm_00__dsp_001' }], [ent('char_나', '라마바')], '정체 후보 있음', [{ ...q('m_00', 4), reveals_identity: false }, { ...q('m_01', 3), reveals_identity: true }],
+          { alternatives: [{ entity_id: 'char_가', name: '가나다', why: '같은 자리에 있었다', supporting_evidence: [q('m_00', 1)] }] }),
+        B(TR, 1, [{ ref: 'item', item_id: 'r_00__dca_001' }], [], '군중·엑스트라', [{ ...q('r_00', 1), reveals_identity: false }], { link_type: 'crowd', confidence: '유력한 해석', semantic_validated: false, pass3_status: 'unvalidated' }),
+      ],
+      alternatives: [],
+      retracted: [],
+    },
+    pass3Manifest: { files: { 'verified_D_relations.json': 'h1' } },
+    pass3ManifestSha256: 'm1',
+    pass3FileHashes: { 'verified_D_relations.json': 'h1' },
+    unresolvedHooks: [{ item_id: 'r_00__clh_001', scene_id: 'r_00', title_id: TR, clue_category: 'foreshadowing', keyword: '금고', status: '짝 없음', note: '금고 안에 무엇이 있는지', budget_exhausted: false, clue_links: [] }],
+    pass2DMemoIds: ['a_00__rln_001', 'a_00__rln_002', 'm_00__rln_001', 'r_00__rln_001'],
+    dExcludedMemos: [],
+    cUnitStatusIds: ['a_00__clh_001', 'a_01__clh_001', 'm_00__clh_001', 'm_01__clh_001', 'r_00__clh_001', 'r_00__clh_002'],
+    releaseDates: new Map([[TM, { category: 'main_story', order: 1, release_date: '2022-11-04' }], [TA, { category: 'event_stories', order: 2, release_date: '2023-01-05' }], [TR, { category: 'lost_relics', order: 3, release_date: '2023-06' }]]),
+    historyRows: [],
+    scopes: [],
+    pass3BaseIncrement: 2,
+    checkWarnings: {},
+    overrides: { schema_version: 'kg-overrides-0.1.0', global_surfaces: [], hook_cluster_mode: 'strict', cautions: [{ node_key: 'entity:char_나', text: '시험용 주의 글' }], scene_entity_rules: [] },
+    inputHashes: { 'data/graph/manifest.json': 'x' },
+    publicDiff: null,
+  };
+};
+
+const made = [];
+test.after(() => { for (const d of made) fs.rmSync(d, { recursive: true, force: true }); });
+const bakeTo = (inputs) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kg-core-test-'));
+  made.push(dir);
+  const p = path.join(dir, DB_NAME);
+  const res = bakeGraph(inputs, p);
+  assert.deepEqual(res.errors, [], '가짜 입력이 오류 없이 구워져야 한다');
+  return p;
+};
+let DB = null;
+const graph = () => { if (!DB) DB = bakeTo(fakeInputs()); return openGraph(DB); };
+/** LIMITS를 잠깐 바꿔 부른다 */
+const withLimits = (over, f) => {
+  const old = Object.fromEntries(Object.keys(over).map((k) => [k, LIMITS[k]]));
+  Object.assign(LIMITS, over);
+  try { return f(); } finally { Object.assign(LIMITS, old); }
+};
+const keys = (t) => t.candidates.map((c) => c.node_key);
+
+test('kg-core 이름 맞추기: 낱말 경계·긴 이름 먼저·레비/레비아탄', () => {
+  const g = graph();
+  const a = matchNames(g, '레비아탄을 만난 레비야, 가나다는 어디?');
+  assert.deepEqual(a.terms.map((t) => [t.term, keys(t)]), [['레비아탄', ['entity:char_레비아탄']], ['레비', ['entity:char_레비']], ['가나다', ['entity:char_가']]]);
+  assert.deepEqual(matchNames(g, '레비아탄이 왔다').terms.map((t) => t.term), ['레비아탄']);
+  assert.deepEqual(matchNames(g, '가나다라 마바').terms.map((t) => t.term), []); // 뒤에 한글이 이어지면 이름이 아니다
+  g.close();
+});
+
+test('kg-core 이름 맞추기: 같은 이름 여러 대상은 모두·표시, 범위 이름은 이야기를 알 때만, 이야기가 맞으면 앞', () => {
+  const g = graph();
+  const a = matchNames(g, '지휘관은 누구인가');
+  assert.equal(a.terms[0].ambiguous, true);
+  assert.deepEqual(keys(a.terms[0]), ['entity:char_지휘관', 'entity:char2_지휘관__x']); // 기록 많은 쪽 먼저
+  const b = matchNames(g, 'Chapter.04의 지휘관');
+  assert.deepEqual(b.titles, [TM]);
+  assert.deepEqual(keys(b.terms[0]), ['entity:char2_지휘관__x', 'entity:char_지휘관']); // 범위가 맞는 것이 앞
+  const c = matchNames(g, '경비원은 누구');
+  assert.deepEqual(keys(c.terms[0]), []);
+  assert.equal(c.terms[0].scoped_skipped, 2);
+  const d = matchNames(g, 'ALPHA STORY의 경비원');
+  assert.deepEqual(keys(d.terms[0]), [`surface:경비원@${TA}`]);
+  assert.deepEqual(matchNames(g, '4챕터 이야기').titles, [TM]);
+  g.close();
+});
+
+test('kg-core 없는 이름: 비슷한 이름 후보만, 그 대상의 결과는 내지 않는다', () => {
+  const g = graph();
+  assert.equal(similarNames(g, '라마다')[0].node_key, 'entity:char_나');
+  const r = callTool(g, 'get_entity_overview', { name_or_id: '라마다' });
+  assert.equal(r.ok, true);
+  assert.equal(r.data.not_found, true);
+  assert.match(r.text, /이름 "라마다"을 찾지 못함\. 비슷한 이름: 라마바\(entity:char_나\)/);
+  assert.match(r.text, /search_lore로 원문을 찾아볼 것/);
+  assert.doesNotMatch(r.text, /\[대상 entity:char_나\]/);
+  const p = callTool(g, 'get_pair_interactions', { a: '가나다', b: '라마다' });
+  assert.match(p.text, /^b: 이름 "라마다"을 찾지 못함/);
+  assert.doesNotMatch(p.text, /\[관계/);
+  const h = callTool(g, 'get_hooks', { entity: '없는이름' });
+  assert.match(h.text, /entity: 이름 "없는이름"을 찾지 못함/);
+  g.close();
+});
+
+test('kg-core 글 형식: 주장한 사람·갈래와 미검증은 맨 앞·순서 모름·기록 표기 덧붙임', () => {
+  const g = graph();
+  const r = callTool(g, 'get_pair_interactions', { a: '가나다', b: '라마바' });
+  assert.equal(r.ok, true);
+  const t = r.text;
+  assert.match(t, /\[관계 D1__001__002\] 가나다 → 라마바 · 소속 · 주장\(가나다\) · 정사 · 장면 현재 · 이어짐/);
+  assert.match(t, /\[관계 D1__001__001\] 가나다 → 라마바 · 소속 · 성립 · /);
+  assert.match(t, /^ {2}\[갈래\] \[관계 D1__003__001\] 라마바 → 가나다 · 소속 · 주장\(화자 미상\) · \[갈래\]/m);
+  assert.match(t, /^ {2}\[미검증\] \[관계 D1__003__002\] 가나다\(기록 표기: 옛가나다\) → 라마바/m);
+  assert.match(t, /앞 기록 D1__001__004 · 순서 모름/);
+  assert.match(t, /앞 기록 D1__001__001 · 순서 근거 원문/);
+  assert.match(t, /아래 순서는 작중 순서가 아님/);
+  // 사슬 순서: 001 → 002 → … → 006
+  const order = [...t.matchAll(/\[관계 (D1__001__00\d)\]/g)].map((m) => m[1]);
+  assert.deepEqual(order, ['D1__001__001', 'D1__001__002', 'D1__001__003', 'D1__001__004', 'D1__001__005', 'D1__001__006']);
+  // 정사가 갈래보다 먼저
+  assert.ok(t.indexOf('[관계 D1__001__006]') < t.indexOf('[갈래] [관계 D1__003__001]'));
+  // 호칭·함께 나온 장면
+  assert.match(t, /\[Pass 1 추출\] 호칭 가나다 → 라마바: "라마바 씨" 1회\(처음 a_00, 마지막 a_00\)/);
+  assert.match(t, /함께 나온 장면: 둘 다 직접 등장 3 · 한쪽 원격 0 · 한쪽은 언급만 0/);
+  assert.match(t, /주의: 라마바 — 시험용 주의 글/);
+  g.close();
+});
+
+test('kg-core get_pair_interactions: 상한을 넘으면 첫 기록·전환·마지막이 남고 continues가 먼저 빠진다', () => {
+  const g = graph();
+  const r = withLimits({ pairRecords: 5 }, () => callTool(g, 'get_pair_interactions', { a: 'entity:char_가', b: 'entity:char_나' }));
+  assert.equal(r.truncated.records, 3);
+  assert.deepEqual([...r.data.records].sort(), ['D1__001__001', 'D1__001__004', 'D1__001__006', 'D1__003__001', 'D1__003__002']);
+  assert.match(r.text, /1쪽은 사슬을 끊지 않게 고른 5건\(사슬마다 첫 기록·전환·마지막\), 나머지 3건은 page=2부터 사슬 순서로/);
+  assert.match(r.text, /…\(3건 남음\. page=2\)/);
+  // 2쪽: 빠진 continues를 사슬 순서로
+  const r2 = withLimits({ pairRecords: 5 }, () => callTool(g, 'get_pair_interactions', { a: 'entity:char_가', b: 'entity:char_나', page: 2 }));
+  assert.deepEqual(r2.data.records, ['D1__001__002', 'D1__001__003', 'D1__001__005']);
+  assert.match(r2.text, /정사 · 사슬 사이 기록 3건/);
+  assert.equal(callTool(g, 'get_pair_interactions', { a: '가나다', b: '라마바', page: 9 }).ok, false);
+  // standalone은 continues 다음에 빠진다
+  const recs = [
+    { link_id: 'x1', chain_id: 'x1', chain_seq: 0, progression: 'initial', confidence: '유력한 해석', evidence_tier: 'EXTRACTED' },
+    { link_id: 'x2', chain_id: 'x1', chain_seq: 1, progression: 'continues', confidence: '유력한 해석', evidence_tier: 'EXTRACTED' },
+    { link_id: 'x3', chain_id: 'x1', chain_seq: 2, progression: 'contradicts', confidence: '유력한 해석', evidence_tier: 'EXTRACTED' },
+    { link_id: 'x4', chain_id: 'x1', chain_seq: 3, progression: 'continues', confidence: '유력한 해석', evidence_tier: 'EXTRACTED' },
+    { link_id: 's1', chain_id: null, chain_seq: null, progression: 'standalone', confidence: '가능성', evidence_tier: 'INFERRED' },
+    { link_id: 's2', chain_id: null, chain_seq: null, progression: 'standalone', confidence: '유력한 해석', evidence_tier: 'EXTRACTED' },
+  ];
+  assert.deepEqual(trimChains(recs, 4).kept.map((x) => x.link_id), ['x1', 'x3', 'x4', 's2']);
+  g.close();
+});
+
+test('kg-core search_lore: 세 글자 이상 글귀, ??? 줄 → 정체 기록, 유실물 자리 보장, 뺀 수', () => {
+  const g = graph();
+  const a = callTool(g, 'search_lore', { query: '"꺼져라. 이단."' });
+  assert.equal(a.ok, true);
+  assert.match(a.text, /a_01 L5 \?\?\?: 꺼져라\. 이단\./);
+  assert.ok(a.data.records.includes(`B:B1__${TA}__002`));
+  assert.match(a.text, /\[정체 B1__event_stories__alpha__002\] "꺼져라\. 이단\." \(a_01 L5, \?\?\?\) → 정체 미정\(거론된 후보: 라마바\)/);
+  assert.deepEqual(a.lines.filter((l) => l.scene_id === 'a_01'), [{ scene_id: 'a_01', from: 5, to: 5 }]);
+  const b = callTool(g, 'search_lore', { query: '"누군가 엿듣고"' });
+  assert.ok(b.data.records.includes(`B:B1__${TA}__001`));
+  assert.match(b.text, /블랙박스\(미등록 대상\) · 정체 후보 있음/);
+  // 메인 줄 6개 + 유실물 줄 1개, limit 3이면 유실물 몫 1자리가 남는다
+  const c = callTool(g, 'search_lore', { query: '"붉은 열쇠"', limit: 3 });
+  assert.equal(c.data.line_count, 7);
+  assert.equal(c.truncated.lines, 4);
+  assert.match(c.text, /줄 7줄\(3줄만, 4줄 뺌\)/);
+  assert.match(c.text, /r_00 L1 기록자: 붉은 열쇠는 금고에 있다/);
+  assert.match(c.text, /m_00 L1 가나다: 붉은 열쇠를 찾았다/);
+  // 분류로 좁히기
+  const d = callTool(g, 'search_lore', { query: '"붉은 열쇠"', category: 'lost_relics' });
+  assert.equal(d.data.line_count, 1);
+  // 두 글자 낱말은 이야기를 알 때만
+  const e = callTool(g, 'search_lore', { query: '이단', title: TA });
+  assert.match(e.text, /a_01 L5/);
+  assert.match(callTool(g, 'search_lore', { query: '이단' }).text, /범위 없음\(세 글자 미만\)/);
+  g.close();
+});
+
+test('kg-core get_entity_overview: 여러 대상이면 후보만, 하나면 개요, 출연 자리 나누기, 판단 보류는 밝혀진 정체가 아님', () => {
+  const g = graph();
+  const a = callTool(g, 'get_entity_overview', { name_or_id: '지휘관' });
+  assert.equal(a.data.ambiguous, true);
+  assert.deepEqual(a.data.candidates, ['entity:char_지휘관', 'entity:char2_지휘관__x']);
+  assert.match(a.text, /같은 이름 여러 대상\(2\)\. node_key로 다시 부른다/);
+  assert.doesNotMatch(a.text, /소속·지휘/);
+  const t = callTool(g, 'get_entity_overview', { name_or_id: '지휘관', title: TM });
+  assert.equal(t.data.node_key, 'entity:char2_지휘관__x');
+  const b = withLimits({ overviewTitles: 2, overviewTitleQuota: 1 }, () => callTool(g, 'get_entity_overview', { name_or_id: '라마바' }));
+  assert.equal(b.data.node_key, 'entity:char_나');
+  assert.match(b.text, /출연 이야기 3\(2개만, 1개 뺌\)/);
+  assert.match(b.text, /유실물 "잃어버린 기록" \(lost_relics__기록\) · 장면 1: 언급만 1/); // 장면 수가 적어도 유실물 몫으로 남는다
+  assert.match(b.text, /메인 스토리 "Chapter\.04: 시험" \(main_story__chapter_04\) · 장면 2: 직접 등장 2/);
+  assert.doesNotMatch(b.text, /ALPHA STORY" \(event_stories__alpha\) · 장면/);
+  // 정체: 밝혀진 것 1(메인), 판단 보류 후보 1(알파)
+  assert.deepEqual(b.data.revealed, [`B1__${TM}__001`]);
+  assert.deepEqual(b.data.pending, [`B1__${TA}__002`]);
+  assert.match(b.text, /정체: 이 대상으로 밝혀진 기록 1 · 후보로 거론됨\(판단 보류\) 1/);
+  assert.match(b.text, /후보로 거론됨\(판단 보류\): \[정체 B1__event_stories__alpha__002\] .* → 정체 미정\(거론된 후보: 라마바\)/);
+  assert.match(b.text, /\[Pass 1 추출\] 이 대상을 부르는 말: "라마바 씨" 1/);
+  assert.match(b.text, /주의: 라마바 — 시험용 주의 글/);
+  g.close();
+});
+
+test('kg-core get_mystery_dossier: 정체 있음·미정·군중·기록 없음(Pass 1 해소)', () => {
+  const g = graph();
+  const a = callTool(g, 'get_mystery_dossier', { query: '수상한 남자' });
+  assert.match(a.text, /\[정체 B1__main_story__chapter_04__001\] "수상한 남자: 정체를 밝히지" \(m_00 L4, 수상한 남자\) → 라마바 · 정체 후보 있음/);
+  assert.match(a.text, /공개 근거: m_01 L3 \(Chapter\.04: 시험 · 공개 2022-11-04\) "수상한 남자: 나는 라마바다" {3}\(정체가 드러나는 줄\)/);
+  assert.match(a.text, /대안: 가나다 — 까닭 같은 자리에 있었다 \(기록에 적힌 대안\)/);
+  const b = callTool(g, 'get_mystery_dossier', { query: '"꺼져라. 이단."' });
+  assert.match(b.text, /→ 정체 미정\(거론된 후보: 라마바\)/);
+  assert.doesNotMatch(b.text, /→ 라마바 · 정체 후보 있음/);
+  assert.match(b.text, /찾을 낱말: 이단/);
+  const c = callTool(g, 'get_mystery_dossier', { query: '기록자' });
+  assert.match(c.text, /\[정체 B1__lost_relics__기록__001\] 문서 작성자 "기록자" \(r_00\) → 군중으로 분류\(정체를 찾지 않음\) \[미검증\]/);
+  const d = callTool(g, 'get_mystery_dossier', { query: '4', scene_id: 'm_01' });
+  assert.match(d.text, /\[Pass 1 추출\] 미상 화자 \?\?\? "나는 누구일까" · m_01 L4/);
+  assert.match(d.text, /\[Pass 1 추출\] 같은 장면에서 풀림: 가나다 · m_01 L1 \(정체 기록 없음, Pass 1 판단\)/);
+  assert.equal(callTool(g, 'get_mystery_dossier', { query: 'x', scene_id: 'm_99' }).ok, false);
+  g.close();
+});
+
+test('kg-core get_hooks: 가까운 것부터, 두 번 넘게 건넌 것은 수만, 쪽 나눔, 다른 대상은 안 따라감, 안 풀린 단서', () => {
+  const g = graph();
+  const a = callTool(g, 'get_hooks', { keyword: '경비원' });
+  assert.equal(a.ok, true);
+  assert.deepEqual(a.data.links, ['C1__001__001', 'C1__001__002', 'C1__001__005']);
+  assert.match(a.text, /두 번 넘게 건너야 닿는 연결 1건\(내지 않음\)/);
+  assert.doesNotMatch(a.text, /C1__001__003|C1__001__004/);
+  assert.match(a.text, /\[단서 C1__001__001\] 단서 「경비원」 a_00 L3 "가나다: 경비원이 문을 지킨다" ↔ 공개 「단서」 a_01 L3 · 같은 대상 · 공개 앞뒤: 같은 이야기 · 건넌 수 1/);
+  assert.match(a.text, /약한 연결\(판단 보류\)/);
+  assert.match(a.text, /단서 묶음 #\d+ · 끝점 4 · 걸린 이야기 2/);
+  const p1 = withLimits({ hookPage: 2 }, () => callTool(g, 'get_hooks', { keyword: '경비원' }));
+  assert.deepEqual(p1.data.links, ['C1__001__001', 'C1__001__002']);
+  assert.match(p1.text, /…\(1건 남음\. page=2\)/);
+  const p2 = withLimits({ hookPage: 2 }, () => callTool(g, 'get_hooks', { keyword: '경비원', page: 2 }));
+  assert.deepEqual(p2.data.links, ['C1__001__005']);
+  const o = callTool(g, 'get_hooks', { keyword: '금고', status: 'open' });
+  assert.match(o.text, /\[안 풀린 단서 r_00__clh_001\] 금고 — 짝 없음 · r_00 L1 {2}\(Pass 2 판정\)/);
+  assert.match(o.text, /금고 안에 무엇이 있는지/);
+  assert.equal(callTool(g, 'get_hooks', { status: 'open' }).ok, false);
+  assert.equal(callTool(g, 'get_hooks', {}).ok, false);
+  // 같은 거리면 같은 대상 연결이 먼저, 판단 보류 연결은 뒤(2차 검토 12-11): C1__001__005(판단 보류)는 cluster_seq가 앞서도 C1__001__001 뒤
+  assert.deepEqual(callTool(g, 'get_hooks', { keyword: '단서' }).data.links, ['C1__001__002', 'C1__001__001', 'C1__001__005', 'C1__001__003']);
+  g.close();
+});
+
+test('kg-core get_scene_lines: 앞뒤 4줄, 100줄 상한, 없는 장면, 여러 범위', () => {
+  const g = graph();
+  const a = callTool(g, 'get_scene_lines', { scene_id: 'm_01', from: 10, to: 12 });
+  assert.deepEqual(a.lines, [{ scene_id: 'm_01', from: 6, to: 16 }]);
+  assert.match(a.text, /^\[원문 m_01 L0006-L0016 \/ 전체 120줄\] 메인 스토리 "Chapter\.04: 시험" · 장면 "m_01 부제" · 공개 2022-11-04 · 장면 현재/);
+  const b = callTool(g, 'get_scene_lines', { scene_id: 'm_01', from: 1, to: 120 });
+  assert.deepEqual(b.lines, [{ scene_id: 'm_01', from: 1, to: 100 }]);
+  assert.match(b.text, /이어 읽기: from=101/);
+  const c = callTool(g, 'get_scene_lines', { scene_id: 'm_99' });
+  assert.equal(c.ok, false);
+  assert.deepEqual(c.data.suggestions, ['m_00', 'm_01']);
+  // 여러 범위: 겹침은 합치고, 틀린 칸만 오류 줄
+  const d = callTool(g, 'get_scene_lines', { ranges: ['m_00:1-2', 'm_00:2-3', 'zz:1-2', 'a_00:2', 'bad range'] });
+  assert.equal(d.ok, true);
+  assert.deepEqual(d.lines, [{ scene_id: 'a_00', from: 1, to: 5 }, { scene_id: 'm_00', from: 1, to: 6 }]);
+  assert.match(d.text, /오류: ranges\[2\] "zz:1-2": 없는 장면/);
+  assert.match(d.text, /오류: ranges\[4\] "bad range": 꼴이 틀렸다/);
+  assert.equal((d.text.match(/\[원문 m_00/g) ?? []).length, 1);
+  // 합쳐 150줄 상한(여기서는 10줄로 줄여 본다): 뒤 범위부터 자르고 이어 읽을 자리를 적는다
+  const e = withLimits({ sceneRangesTotal: 10 }, () => callTool(g, 'get_scene_lines', { ranges: ['m_00:1-3', 'm_01:10-20'] }));
+  assert.deepEqual(e.lines, [{ scene_id: 'm_00', from: 1, to: 6 }, { scene_id: 'm_01', from: 6, to: 9 }]);
+  assert.match(e.text, /m_01 L10-24을 뺐다\(이어 읽기: m_01:10-24\)/);
+  // scene_id와 함께, 6칸, 형이 틀림
+  assert.equal(callTool(g, 'get_scene_lines', { scene_id: 'm_00', ranges: ['m_00:1-2'] }).ok, false);
+  assert.equal(callTool(g, 'get_scene_lines', { ranges: ['a_00', 'a_01', 'm_00', 'm_01', 'r_00', 'a_00:1'] }).ok, false);
+  assert.equal(callTool(g, 'get_scene_lines', { ranges: [1, 2] }).ok, false);
+  assert.equal(callTool(g, 'get_scene_lines', {}).ok, false);
+  g.close();
+});
+
+test('kg-core 미반영 이야기 줄', () => {
+  const inp = fakeInputs();
+  inp.pass2DMemoIds = inp.pass2DMemoIds.filter((x) => x !== 'r_00__rln_001'); // 유실물: D에 없는 메모 → pass1
+  const g = openGraph(bakeTo(inp));
+  const a = callTool(g, 'search_lore', { query: '"금고에 있다"' });
+  assert.match(a.text, /그래프 미반영: 유실물 "잃어버린 기록"\(Pass 1까지만\) — 이 이야기의 관계·단서 기록이 없다는 것은 작중에 없다는 뜻이 아니다\./);
+  assert.deepEqual(a.data.unreflected, [TR]);
+  const s = callTool(g, 'get_scene_lines', { scene_id: 'r_00' });
+  assert.match(s.text, /그래프 반영 pass1\(Pass 1까지만\)/);
+  // 빈 묶음 이유: 그래프 미반영 이야기
+  const p = firstPack(g, '잃어버린 기록에서 무슨 일이');
+  assert.equal(p.data.empty_reason, '그래프 미반영 이야기');
+  assert.match(p.text, /그래프 미반영: 유실물 "잃어버린 기록"/);
+  g.close();
+});
+
+const PACK_Q = "ALPHA STORY에서 '누군가 엿듣고 있다'라고 말한 ???는 누구이며 가나다와 라마바는 어떤 관계인가?";
+
+test('kg-core firstPack: 같은 질문은 같은 결과, 예산, lines가 실린 원문을 덮음, 빈 묶음 이유', () => {
+  const g = graph();
+  const a = firstPack(g, PACK_Q);
+  const g2 = graph();
+  const b = firstPack(g2, PACK_Q);
+  assert.equal(a.text, b.text);
+  assert.deepEqual(a.scenes, b.scenes);
+  assert.deepEqual(a.lines, b.lines);
+  assert.deepEqual(a.pack_scenes, b.pack_scenes);
+  assert.ok(a.data.records.length > 0);
+  assert.ok(a.data.records.includes(`B:B1__${TA}__001`));
+  assert.ok(a.candidate_count > 0);
+  assert.equal(a.scenes[0].score >= a.scenes[a.scenes.length - 1].score, true);
+  assert.ok(a.data.tools.includes('get_pair_interactions') && a.data.tools.includes('get_mystery_dossier'));
+  // lines가 글에 실린 원문(원문 덩어리 줄과 인용 근거)을 모두 덮는다
+  const covered = (sid, n) => a.lines.some((l) => l.scene_id === sid && l.from <= n && n <= l.to);
+  let cur = null;
+  for (const line of a.text.split('\n')) {
+    const h = /^\[원문 (\S+) /.exec(line);
+    if (h) { cur = h[1]; continue; }
+    const m = /^L(\d{4}) /.exec(line);
+    if (m && cur) assert.ok(covered(cur, Number(m[1])), `${cur} L${m[1]}`);
+    const ev = /(?:근거|공개 근거): (\S+) L(\d+)(?:-(\d+))? .*"/.exec(line);
+    if (ev) for (let n = Number(ev[2]); n <= Number(ev[3] ?? ev[2]); n += 1) assert.ok(covered(ev[1], n), `${ev[1]} L${n}`);
+  }
+  assert.ok(a.data.raw_scenes.length > 0);
+  // 예산
+  const small = firstPack(g, PACK_Q, { chars: 1500 });
+  assert.ok(small.text.length <= 1500, `${small.text.length}`);
+  assert.ok(small.data.cut.records_budget + small.data.cut.scenes_budget + small.data.cut.head > 0);
+  assert.match(small.text, /줄인 수\(자리별\):/);
+  const few = firstPack(g, PACK_Q, { records: 2, recordQuota: 1 });
+  assert.equal(few.data.records.length, 2);
+  // 빈 묶음 이유
+  assert.equal(firstPack(g, '아무것도 없는 질문').data.empty_reason, '이름 못 찾음');
+  assert.equal(firstPack(g, '레비는 어떤 니케?').data.empty_reason, '기록 없음');
+  assert.match(firstPack(g, '아무것도 없는 질문').text, /근거 묶음 비어 있음: 이름 못 찾음/);
+  g.close();
+  g2.close();
+});
+
+/** 쪽을 다 넘겨 모은다 */
+const allPages = (g, name, args) => {
+  const out = [];
+  for (let page = 1; page <= 50; page += 1) {
+    const r = callTool(g, name, { ...args, page });
+    assert.equal(r.ok, true, `${name} page ${page}: ${r.error}`);
+    out.push(r);
+    if (page >= r.data.pages) break;
+  }
+  return out;
+};
+
+test('kg-core 도구 결과 글 상한: 넘지 않고 page로 이어지며, 쪽을 다 넘기면 처음 수와 맞는다(2차 검토 12-11)', () => {
+  const g = graph();
+  withLimits({ toolChars: 900 }, () => {
+    // 쌍: 모든 쪽의 기록을 합치면 처음 기록 수(8)와 같고 겹치지 않는다
+    const pr = allPages(g, 'get_pair_interactions', { a: '가나다', b: '라마바' });
+    assert.ok(pr.length > 1);
+    const recs = pr.flatMap((r) => r.data.records);
+    assert.equal(recs.length, pr[0].data.total);
+    assert.equal(new Set(recs).size, recs.length);
+    for (const r of pr) assert.ok(r.text.length <= 900, `${r.text.length}`);
+    assert.match(pr[0].text, /…\(\d+건 남음\. page=2\)/);
+    // 대상 개요: 덩어리 수를 합치면 처음 수와 같다
+    const ov = allPages(g, 'get_entity_overview', { name_or_id: '라마바' });
+    assert.ok(ov.length > 1);
+    assert.equal(ov.reduce((n, r) => n + r.data.items, 0), ov[0].data.items_total);
+    for (const r of ov) assert.ok(r.text.length <= 900, `${r.text.length}`);
+    assert.match(ov[1].text, /^\[대상 entity:char_나\] 라마바 · page 2\(앞 쪽에 이어서\)/);
+    // 단서: 연결을 합치면 처음 수와 같다
+    const hk = allPages(g, 'get_hooks', { keyword: '단서' });
+    assert.ok(hk.length > 1);
+    assert.deepEqual(hk.flatMap((r) => r.data.links), ['C1__001__002', 'C1__001__001', 'C1__001__005', 'C1__001__003']);
+    for (const r of hk) assert.ok(r.text.length <= 900, `${r.text.length}`);
+    // 찾기·정체 찾기
+    const sl = allPages(g, 'search_lore', { query: '"붉은 열쇠"' });
+    for (const r of sl) assert.ok(r.text.length <= 900, `${r.text.length}`);
+    assert.equal(sl.flatMap((r) => r.data.records).length, Math.min(LIMITS.loreRecords, new Set(sl.flatMap((r) => r.data.records)).size));
+    const ds = allPages(g, 'get_mystery_dossier', { query: '라마바' });
+    for (const r of ds) assert.ok(r.text.length <= 900, `${r.text.length}`);
+    assert.equal(ds.flatMap((r) => r.data.records).length, ds[0].data.records_total);
+    // 원문: 줄 상한보다 글자 상한이 먼저 닿으면 거기서 끊고 이어 읽을 자리를 적는다
+    const sc = callTool(g, 'get_scene_lines', { scene_id: 'm_01', from: 1, to: 120 });
+    assert.ok(sc.text.length <= 900, `${sc.text.length}`);
+    assert.ok(sc.data.next_from > 1 && sc.data.next_from < 101);
+    assert.match(sc.text, new RegExp(`900자에서 잘랐다\\. 이어 읽기: from=${sc.data.next_from}`));
+    const rg = callTool(g, 'get_scene_lines', { ranges: ['m_01:1-60', 'm_00'] });
+    assert.ok(rg.text.length <= 900, `${rg.text.length}`);
+    assert.match(rg.text, /900자 상한으로 잘랐다/);
+  });
+  assert.equal(callTool(g, 'get_entity_overview', { name_or_id: '라마바', page: 2 }).ok, false); // 상한 안이면 1쪽뿐
+  g.close();
+});
+
+test('kg-core 대상 개요: 표기는 이름별로 묶어 한글로(안쪽 값 이름·title_id를 내지 않음), 목록 기록은 줄인 꼴', () => {
+  const g = graph();
+  const a = callTool(g, 'get_entity_overview', { name_or_id: '가나다' });
+  assert.match(a.text, /^ {2}표기: 옛가나다\(합쳐진 이름\)$/m);
+  const b = callTool(g, 'get_entity_overview', { name_or_id: '라마바' });
+  assert.match(b.text, /수상한 남자\(정체 기록 · Chapter\.04: 시험\)/);
+  for (const t of [a.text, b.text]) {
+    assert.doesNotMatch(t, /(alias_a2|alias_user|identity_b|merged_label|canonical)/);
+    assert.doesNotMatch(t, /표기:.*@/);
+  }
+  // 줄인 꼴: 머리줄 + 설명 + 근거 위치(인용 없음)
+  assert.match(a.text, /\[관계 D1__001__001\] 가나다 → 라마바 .*\n {4}설명: .*\n {4}근거 위치: a_00 L1\n/);
+  assert.doesNotMatch(a.text, /근거: a_00 L1 \(/);
+  // 첫 묶음의 대상 줄도 같은 꼴
+  assert.match(firstPack(g, '가나다와 라마바').text, /표기: 옛가나다\(합쳐진 이름\)/);
+  g.close();
+});
+
+test('kg-core refs: 위치만 적은 근거는 refs, 글로 실은 줄은 lines, 둘은 겹치지 않는다', () => {
+  const g = graph();
+  const overlap = (r) => r.refs.some((x) => r.lines.some((y) => y.scene_id === x.scene_id && !(x.to < y.from || x.from > y.to)));
+  const calls = [
+    ['search_lore', { query: '"붉은 열쇠"' }], ['get_entity_overview', { name_or_id: '라마바' }], ['get_pair_interactions', { a: '가나다', b: '라마바' }],
+    ['get_mystery_dossier', { query: '수상한 남자' }], ['get_hooks', { keyword: '경비원' }], ['get_scene_lines', { scene_id: 'a_00' }], ['first_pack', { question: PACK_Q }],
+  ];
+  for (const [n, a] of calls) {
+    const r = callTool(g, n, a);
+    assert.ok(Array.isArray(r.refs), n);
+    assert.equal(overlap(r), false, n);
+  }
+  // 개요의 근거 위치(줄인 꼴)는 refs
+  const ov = callTool(g, 'get_entity_overview', { name_or_id: '가나다' });
+  assert.deepEqual(ov.refs, [{ scene_id: 'a_00', from: 1, to: 1 }, { scene_id: 'a_00', from: 5, to: 5 }, { scene_id: 'r_00', from: 1, to: 1 }]);
+  assert.deepEqual(ov.lines, []);
+  // 정체 찾기: 그 밖 근거(위치만)는 refs, 공개 근거 인용은 lines
+  const ds = callTool(g, 'get_mystery_dossier', { query: '수상한 남자' });
+  assert.ok(ds.lines.some((l) => l.scene_id === 'm_01' && l.from <= 3 && 3 <= l.to));
+  assert.ok(ds.refs.length === 0 || ds.refs.every((x) => x.scene_id !== 'm_01' || x.from > 3 || x.to < 3));
+  // 단서: 인용 없이 위치만 적은 공개 쪽 끝점은 refs
+  const hk = callTool(g, 'get_hooks', { keyword: '경비원' });
+  assert.ok(hk.refs.some((x) => x.scene_id === 'm_00' && x.from <= 2 && x.to >= 3), JSON.stringify(hk.refs)); // 공개 쪽 m_00 L1(항목)·L2-3(줄 범위)
+  g.close();
+});
+
+test('kg-core firstPack 자리: 원문 자리가 비지 않음·이미 근거로 실린 줄을 다시 싣지 않음·예산을 반으로 주면 자리도 같은 비율', () => {
+  const g = graph();
+  const a = firstPack(g, PACK_Q);
+  assert.ok(a.data.raw_scenes.length > 0);
+  assert.ok(a.data.slots.raw > 0);
+  assert.equal(a.data.slots.head_cap, 4000);
+  assert.equal(a.data.slots.raw_min, 8000);
+  // 근거 인용으로 실린 줄(장면·줄)과 원문 자리의 줄이 겹치지 않는다
+  const quoted = new Set();
+  const raw = new Set();
+  let cur = null;
+  let inRaw = false;
+  for (const line of a.text.split('\n')) {
+    if (line.startsWith('== 원문')) { inRaw = true; continue; }
+    const h = /^\[원문 (\S+) /.exec(line);
+    if (h) { cur = h[1]; continue; }
+    const m = /^L(\d{4}) /.exec(line);
+    if (m && inRaw) { const k = `${cur}:${Number(m[1])}`; assert.ok(!raw.has(k), k); raw.add(k); }
+    const ev = /(?:근거|공개 근거): (\S+) L(\d+)(?:-(\d+))? .*"/.exec(line);
+    if (ev && !inRaw) for (let n = Number(ev[2]); n <= Number(ev[3] ?? ev[2]); n += 1) quoted.add(`${ev[1]}:${n}`);
+  }
+  assert.ok(raw.size > 0);
+  for (const k of raw) assert.ok(!quoted.has(k), `원문 자리에 다시 실림: ${k}`);
+  assert.match(a.text, /이미 기록 근거로 실린 \d+줄은 다시 싣지 않았다/);
+  // 예산이 작아도 원문 자리는 기록에 밀려 비지 않는다(1차 구현은 원문부터 줄였다)
+  const small = firstPack(g, PACK_Q, { chars: 3000 });
+  assert.ok(small.text.length <= 3000);
+  assert.ok(small.data.raw_scenes.length > 0);
+  assert.ok(small.data.slots.raw >= Math.min(small.data.slots.raw_min, a.data.slots.raw) || small.data.slots.raw > 0);
+  // 반으로 주면 자리도 같은 비율
+  const half = firstPack(g, PACK_Q, { chars: 15000 });
+  assert.equal(half.data.slots.head_cap, 2000);
+  assert.equal(half.data.slots.raw_min, 4000);
+  assert.ok(half.text.length <= 15000);
+  g.close();
+});
+
+test('kg-core callTool: 틀린 인자·없는 도구, 일곱 도구가 모두 불림, 좁은 꼴, first_pack text = firstPack text', () => {
+  const g = graph();
+  assert.equal(callTool(g, 'no_such_tool', {}).ok, false);
+  assert.match(callTool(g, 'search_lore', { query: 'x', extra: 1 }).error, /정의에 없는 인자: extra/);
+  assert.match(callTool(g, 'search_lore', { query: 3 }).error, /query는 문자열/);
+  assert.match(callTool(g, 'search_lore', {}).error, /빠진 인자: query/);
+  assert.match(callTool(g, 'search_lore', { query: 'x', limit: 1.5 }).error, /limit는 정수/);
+  assert.match(callTool(g, 'search_lore', { query: 'x', category: 'nope' }).error, /category는/);
+  assert.equal(callTool(g, 'search_lore', 'x').ok, false);
+  const args = {
+    search_lore: { query: '"붉은 열쇠"' }, get_entity_overview: { name_or_id: '가나다' }, get_pair_interactions: { a: '가나다', b: '라마바' },
+    get_mystery_dossier: { query: '수상한 남자' }, get_hooks: { keyword: '경비원' }, get_scene_lines: { scene_id: 'a_00' }, first_pack: { question: PACK_Q },
+  };
+  assert.equal(TOOL_DEFS.length, 7);
+  assert.equal(TOOL_DEFS[6].name, 'first_pack');
+  assert.equal(TOOL_DEFS[6].chat, false);
+  for (const d of TOOL_DEFS) {
+    const r = callTool(g, d.name, args[d.name]);
+    assert.equal(r.ok, true, d.name);
+    assert.equal(typeof r.text, 'string');
+    assert.ok(Array.isArray(r.lines));
+    // 좁은 꼴: object·properties·required·additionalProperties false, 값은 string·integer·boolean(+enum), 배열은 ranges(문자열)만
+    const p = d.parameters;
+    assert.deepEqual(Object.keys(p).sort(), ['additionalProperties', 'properties', 'required', 'type']);
+    assert.equal(p.type, 'object');
+    assert.equal(p.additionalProperties, false);
+    for (const [k, v] of Object.entries(p.properties)) {
+      assert.equal(typeof v.description, 'string');
+      if (v.type === 'array') {
+        assert.equal(k, 'ranges');
+        assert.deepEqual(v.items, { type: 'string' });
+        assert.ok(Number.isInteger(v.maxItems));
+        assert.deepEqual(Object.keys(v).sort(), ['description', 'items', 'maxItems', 'type']);
+      } else {
+        assert.ok(['string', 'integer', 'boolean'].includes(v.type), `${d.name}.${k}`);
+        for (const x of Object.keys(v)) assert.ok(['type', 'description', 'enum'].includes(x), `${d.name}.${k}.${x}`);
+      }
+    }
+    for (const r2 of p.required) assert.ok(r2 in p.properties);
+    // 설명: 언제 쓰는지 + 쓰지 말아야 할 때(한 문장짜리 없음)
+    assert.ok(d.description.split(/[.!?]\s|다\.\s?/).filter((x) => x.trim()).length >= 2, d.name);
+    assert.match(d.description, /(쓰지|보지|부르지) 않/, d.name);
+  }
+  assert.equal(callTool(g, 'first_pack', { question: PACK_Q }).text, firstPack(g, PACK_Q).text);
+  // 같은 인자면 text가 같다
+  assert.equal(callTool(g, 'get_entity_overview', { name_or_id: '가나다' }).text, callTool(g, 'get_entity_overview', { name_or_id: '가나다' }).text);
+  g.close();
+});
+
+test('kg-core: 도구 일곱 개를 부르는 동안 표준 출력 0글자(자식 프로세스)', () => {
+  const db = DB ?? (graph().close(), DB);
+  const core = path.join(path.dirname(fileURLToPath(import.meta.url)), 'graph', 'kg-core.mjs');
+  const code = `
+    const { openGraph, callTool, TOOL_DEFS } = await import(${JSON.stringify(core)});
+    const g = openGraph(${JSON.stringify(db)});
+    const args = { search_lore: { query: '"붉은 열쇠"' }, get_entity_overview: { name_or_id: '라마다' }, get_pair_interactions: { a: '가나다', b: '라마바' },
+      get_mystery_dossier: { query: '수상한 남자' }, get_hooks: { keyword: '경비원' }, get_scene_lines: { ranges: ['a_00', 'zz:1-2'] }, first_pack: { question: '가나다와 라마바' } };
+    let n = 0;
+    for (const d of TOOL_DEFS) { const r = callTool(g, d.name, args[d.name]); if (r.ok) n += 1; }
+    callTool(g, 'no_such', {});
+    g.close();
+    if (n !== 7) process.exitCode = 3;
+  `;
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(r.stdout, '');
+});
+
+test('kg-core gate: 출력이 scoreRun에 그대로 들어간다(가짜 정답)', () => {
+  const g = graph();
+  const run = runGateQuestions(g, [{ question_id: 'Q1', type: 'relationship', question: PACK_Q }, { question_id: 'Q2', type: 'other', question: '아무것도 없는 질문' }], { contentHash: 'h', dbLabel: 'x.db', now: new Date('2026-12-11T00:00:00Z') });
+  assert.equal(run.pack_version, 'kg-pack-1.0');
+  assert.equal(run.graph.meta.schema_version, 'kg-0.1.0');
+  assert.equal(run.results[0].question_id, 'Q1');
+  assert.ok(run.results[0].top.length > 0 && run.results[0].top.length <= 50);
+  assert.deepEqual(Object.keys(run.results[0].top[0]).sort(), ['scene_id', 'score']);
+  const top1 = run.results[0].top[0].scene_id;
+  const score = scoreRun(run, [{ question_id: 'Q1', evidence: [{ scene_id: top1, required: true }, { scene_id: 'zz', required: false }] }]);
+  assert.equal(score.rows[0]['hit@10'], 1);
+  assert.equal(score.overall.questions, 1);
+  assert.deepEqual(score.missing_answers, ['Q2']);
+  g.close();
+});

@@ -1,0 +1,18 @@
+{
+  "schema_version": "kg-overrides-0.1.0",
+  "note": "병합기가 읽는 손 규칙. 고치면 build를 다시 한다",
+  "global_surfaces": [],
+  "hook_cluster_mode": "strict",
+  "cautions": [],
+  "scene_entity_rules": [
+    {
+      "id": "mustang_father",
+      "from": "entity:char_머스탱",
+      "to": "entity:char2_구머스탱",
+      "titles": ["side_stories__pretty_star", "event_stories__footstep_walk_run"],
+      "scene_range": [{ "title_id": "event_stories__star_anis", "from": "star_anis_00", "to": "star_anis_22" }],
+      "split_scenes": [{ "scene_id": "star_anis_23", "line": 146 }],
+      "note": "star_anis_23 L146부터 화자 머스탱은 한슨(신분 승계). 그 앞과 옛 이야기의 머스탱은 아버지(12-10 사용자 결정, 12-11 원문 확인)"
+    }
+  ]
+}

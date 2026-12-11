@@ -1,0 +1,533 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { DB_NAME, bakeGraph, checkGraph, contentHashOf, openDb, parseCheckWarnings, writeGraph } from './graph/kg-lib.mjs';
+
+// 가짜 입력: 이야기 3개(title_a 장면 2, title_b·title_c 장면 1). 원문 줄은 "화자: 내용" 꼴
+const LINES = {
+  a_00: ['가나다: 소속을 말해주세요 지금 당장', '라마바: 중앙 정부 소속이다', '가나다: 경비원이 문을 지킨다', '나레이션 줄입니다'],
+  a_01: ['가나다: 블랙박스를 찾아야 한다', '???: 누군가 엿듣고 있다', '라마바: 단서를 찾았다', '가나다: 끝까지 간다'],
+  b_00: ['가나다: 경비원들이 몰려온다', '수상한 남자: 정체를 밝히지', '가나다: 여기서 갈린다', '가나다: 뒤의 가나다는 다른 사람', '라마바: 바다를 건넌다'],
+  c_00: ['라마바: 경비원과 싸운다', '가나다: 오래된 기억이다', '라마바: 수수께끼가 남았다'],
+};
+const q = (sid, a, b = a) => ({ scene_id: sid, line_start: a, line_end: b, quote: LINES[sid].slice(a - 1, b).join('\n') });
+const ent = (id, name = id) => ({ ref: 'entity', entity_id: id, name, entity_type: 'character' });
+const surf = (name) => ({ ref: 'surface', name, entity_type: null });
+
+const p1Scene = (sid, extra = {}) => ({
+  scene_id: sid,
+  chronology_type: 'present',
+  chronology_segments: [],
+  is_plot_critical: true,
+  summary: `${sid} 장면 요약: 가나다와 라마바의 이야기`,
+  route: null,
+  participants: { present_in_scene: [], present_silent: [], remote_or_voice_only: [], mentioned_only: [] },
+  events_and_claims: [],
+  relationship_and_lore_notes: [],
+  clues_and_hooks: [],
+  forms_of_address: [],
+  unknown_speakers: [],
+  descriptor_speakers: [],
+  ...extra,
+});
+const pis = (sid, n, label, id) => ({ item_id: `${sid}__pis_00${n}`, speaker_label: label, entity_id: id, is_generic_role: false });
+const clh = (sid, n, line, keyword, subject = null) => ({ item_id: `${sid}__clh_00${n}`, keyword, category: 'foreshadowing', subject, detail: `${keyword} 설명`, line_start: line, line_end: line, quote: LINES[sid][line - 1], chronology_type: 'present', in_branch_option: null });
+const eac = (sid, n, line, actor) => ({ item_id: `${sid}__eac_00${n}`, epistemic_type: 'established_event', confidence: null, actor_or_speaker: actor, summary: `${actor}이 무언가를 한다`, line_start: line, line_end: line, claim_line: null, quote: LINES[sid][line - 1], refers_to_past: false, chronology_type: 'present', in_branch_option: null });
+const rln = (sid, n, line, subject, target) => ({ item_id: `${sid}__rln_00${n}`, subject, target, relation_or_change: `${subject}와 ${target}의 관계`, epistemic_type: 'established_event', claimant: null, line_start: line, line_end: line, claim_line: null, quote: LINES[sid][line - 1], refers_to_past: false, chronology_type: 'present', in_branch_option: null });
+
+const D = (id, extra = {}) => ({
+  link_id: id,
+  subject: [ent('char_가', '가나다')],
+  target: [ent('char_나', '라마바')],
+  bidirectional: false,
+  relation_type: 'affiliation',
+  epistemic_status: 'established',
+  claimants: [ent('char_가', '가나다')],
+  context_scope: 'canon',
+  temporal_anchor: 'scene_present',
+  anchor: null,
+  progression: 'initial',
+  prev_link_ids: [],
+  order_basis: 'not_applicable',
+  memo_ids: ['a_00__rln_001'],
+  confidence: '유력한 해석',
+  rationale: '가나다가 라마바의 소속을 확인한다',
+  supporting_evidence: [q('a_00', 1)],
+  contradicting_evidence: [],
+  search_hints: [],
+  pair_key: 'entity:char_가 || entity:char_나',
+  evidence_scenes: ['a_00'],
+  timeline_info: [],
+  pass3_status: 'confirmed',
+  pass3_source: 'P3_D__001',
+  evidence_tier: 'EXTRACTED',
+  semantic_validated: true,
+  ...extra,
+});
+const C = (id, s, t, verdict = '같은 대상', extra = {}) => {
+  const end = (x) => (x.startsWith('lines:') ? (() => { const [, sid, r] = x.split(':'); const [a, b] = r.split('-').map(Number); return { ref: 'lines', scene_id: sid, line_start: a, line_end: b }; })() : { ref: 'item', item_id: x });
+  const nz = (x, partial = []) => ({ key: x.startsWith('lines:') ? x : `item:${x}`, item_id: x.startsWith('lines:') ? null : x, partial });
+  return {
+    link_id: id, link_type: 'hook', subject: [end(s)], target: [end(t)], roles: verdict === '다른 대상' ? null : { clue: 'subject', reveal: 'target' }, verdict, confidence: '유력한 해석',
+    rationale: `질문: 단서 ${id} / 답: 공개 / 근거: 원문`, supporting_evidence: extra.ev ?? [q('a_00', 3)], contradicting_evidence: [], search_hints: [],
+    normalized: { subject: nz(s, extra.partialS ?? []), target: nz(t, extra.partialT ?? []) }, release_order: { result: '같은 이야기', basis: 'same_title' }, overlapping_items: extra.overlap ?? {},
+    pass3_status: verdict === '다른 대상' ? 'unvalidated' : 'confirmed', pass3_source: verdict === '다른 대상' ? 'U1' : 'P3_C__001', evidence_tier: 'EXTRACTED', semantic_validated: verdict !== '다른 대상',
+  };
+};
+
+const fakeInputs = () => {
+  const titles = [
+    { title_id: 'title_a', category: 'event_stories', title: '이야기 A', scene_ids: ['a_00', 'a_01'] },
+    { title_id: 'title_b', category: 'event_stories', title: '이야기 B', scene_ids: ['b_00'] },
+    { title_id: 'title_c', category: 'side_stories', title: '이야기 C', scene_ids: ['c_00'] },
+  ];
+  const mgtOf = (sid) => ({
+    line_speaker: Object.fromEntries(LINES[sid].map((l, i) => [String(i + 1), l.includes(':') ? l.split(':')[0] : null]).filter(([, v]) => v)),
+    choices: { choice_blocks: sid === 'a_01' ? [{ choice_line: 3, end_line: 4, is_branching: true, options: [{ line: 3, end_line: 3, option_text: '단서' }, { line: 4, end_line: 4, option_text: '끝' }] }] : [] },
+  });
+  const scenes = new Map();
+  for (const t of titles) for (const sid of t.scene_ids) scenes.set(sid, { scene_id: sid, title_id: t.title_id, sub_title: `${sid} 부제`, source_sha256: `sha-${sid}`, route: null, mgt: mgtOf(sid), lines: ['', ...LINES[sid]] });
+  const byTitle = new Map([
+    ['title_a', { title_id: 'title_a', scenes: [
+      p1Scene('a_00', {
+        participants: { present_in_scene: [pis('a_00', 1, '가나다', 'char_가'), pis('a_00', 2, '라마바', 'char_나')], present_silent: [], remote_or_voice_only: [], mentioned_only: [{ item_id: 'a_00__mnt_001', surface_text: '별명', entity_id: null, entity_type: 'character', line_start: 3, line_end: 3, quote: LINES.a_00[2], chronology_type: 'present', in_branch_option: null }] },
+        events_and_claims: [eac('a_00', 1, 1, '가나다')],
+        relationship_and_lore_notes: [rln('a_00', 1, 1, '가나다', '라마바'), rln('a_00', 2, 3, '경비원', '가나다')],
+        clues_and_hooks: [clh('a_00', 1, 3, '경비원', '가나다')],
+      }),
+      p1Scene('a_01', {
+        participants: { present_in_scene: [pis('a_01', 1, '가나다', 'char_가')], present_silent: [], remote_or_voice_only: [], mentioned_only: [] },
+        clues_and_hooks: [clh('a_01', 1, 3, '단서')],
+        unknown_speakers: [{ item_id: 'a_01__unk_001', unknown_id: 'unk_a_01_L0002', quote: '누군가 엿듣고 있다', speaking_style: '반말', target_addressed: '가나다', contextual_clues: [], resolved_in_same_scene_to: null, line: 2, chronology_type: 'present', in_branch_option: null }],
+      }),
+    ] }],
+    ['title_b', { title_id: 'title_b', scenes: [
+      p1Scene('b_00', {
+        participants: { present_in_scene: [pis('b_00', 1, '가나다', 'char_가')], present_silent: [], remote_or_voice_only: [], mentioned_only: [] },
+        events_and_claims: [eac('b_00', 1, 1, '가나다'), eac('b_00', 2, 4, '가나다')],
+        relationship_and_lore_notes: [rln('b_00', 1, 1, '경비원', '라마바')],
+        clues_and_hooks: [clh('b_00', 1, 5, '바다')],
+        descriptor_speakers: [{ item_id: 'b_00__dsp_001', speaker_label: '수상한 남자', line_start: 2, line_end: 2, quote: LINES.b_00[1], speaking_style: '낮은 말투', target_addressed: '가나다', contextual_clues: [], resolved_in_same_scene_to: null }],
+      }),
+    ] }],
+    ['title_c', { title_id: 'title_c', scenes: [
+      p1Scene('c_00', {
+        participants: { present_in_scene: [pis('c_00', 1, '가나다', 'char_가'), pis('c_00', 2, '라마바', 'char_나')], present_silent: [], remote_or_voice_only: [], mentioned_only: [] },
+        relationship_and_lore_notes: [rln('c_00', 1, 1, '경비원', '라마바')],
+        clues_and_hooks: [clh('c_00', 1, 2, '기억'), clh('c_00', 2, 3, '수수께끼'), clh('c_00', 3, 3, '남은 수수께끼')],
+      }),
+    ] }],
+  ]);
+  const reg = (id, name, extra = {}) => [id, { entity_id: id, canonical_name: name, entity_type: 'character', surface_labels: [name], is_generic_role: false, is_voice_or_handle_variant: false, is_episode_or_blabla_hero: false, ...extra }];
+  return {
+    corpus: { titles, scenes },
+    byTitle,
+    registry: new Map([reg('char_가', '가나다'), reg('char_나', '라마바'), reg('char_합침', '옛가나다'), reg('char_사라짐', '사라진이름')]),
+    official: { entities: [{ entity_id: 'char2_구가', entity_type: 'character', canonical_name: '(구)가나다', qualifier: '아버지', title_ids: ['title_c'], surface_labels: ['(구)가나다'] }], id_map: {}, group_map: {} },
+    terms: [{ term_key: 'A2__001#E1', entity_type: 'location', canonical_name: '바다', qualifier: null, title_ids: ['title_b'], surfaces: ['바다'] }],
+    userMerges: {
+      id_merges: [{ from: 'char_사라짐', to: 'char_나', approval_id: '#1' }],
+      kind_redirects: [],
+      late_id_merges: [{ from: 'char_합침', to: 'char_가', approval_id: '늦은 합침' }],
+      scoped_aliases: [{ surface: '별명', to: { ref: 'entity', entity_id: 'char_가', name: '가나다', entity_type: 'character' }, title_ids: ['title_a'], approval_id: '#9' }],
+    },
+    a2: [],
+    verified: {
+      D: [
+        D('D1__001__001', { search_hints: ['소속'] }),
+        D('D1__001__002', { progression: 'continues', prev_link_ids: ['D1__001__001'], order_basis: 'script', supporting_evidence: [q('a_01', 3), q('b_00', 5), q('c_00', 1)], evidence_scenes: ['a_01', 'b_00', 'c_00'] }),
+        D('D1__001__003', { progression: 'changes_from', prev_link_ids: ['D1__001__002'], order_basis: 'script', supporting_evidence: [q('a_01', 4)], evidence_scenes: ['a_01'] }),
+        D('D1__002__001', { subject: [surf('경비원')], pair_key: 'entity:char_가 || unres:title_a:경비원', memo_ids: ['a_00__rln_002'], claimants: [surf('TV 소리')], supporting_evidence: [q('a_00', 3)], rationale: '경비원이 가나다의 문을 지킨다' }),
+        D('D1__002__002', { subject: [surf('경비원')], target: [ent('char_나', '라마바')], pair_key: 'entity:char_나 || gen:경비원', memo_ids: ['b_00__rln_001', 'c_00__rln_001'], claimants: [], supporting_evidence: [q('b_00', 1), q('c_00', 1)] }),
+      ],
+      C: [
+        C('C1__001__001', 'a_00__clh_001', 'a_01__clh_001'),
+        C('C1__001__002', 'a_01__clh_001', 'lines:b_00:1-3', '판단 보류', { ev: [q('b_00', 1, 3)] }),
+        C('C1__001__003', 'c_00__clh_001', 'lines:b_00:4-5', '같은 대상', { ev: [q('b_00', 4, 5)], partialT: ['b_00__clh_001'], overlap: { target: ['b_00__eac_002'] } }),
+        C('C1__001__004', 'b_00__clh_001', 'c_00__clh_002'),
+        C('C1__001__005', 'a_00__clh_001', 'c_00__clh_002', '다른 대상'),
+      ],
+      B: [
+        { bundle_id: 'B1__title_b', title_id: 'title_b', link_id: 'B1__title_b__001', link_type: 'identity', subject: [{ ref: 'item', item_id: 'b_00__dsp_001' }], target: [ent('char_가', '가나다')], verdict: '정체 후보 있음', confidence: '가능성', rationale: '수상한 남자는 가나다로 추론된다',
+          supporting_evidence: [{ ...q('b_00', 2), reveals_identity: true }, { ...q('a_00', 1), reveals_identity: false }], contradicting_evidence: [],
+          alternatives: [{ entity_id: 'char_나', name: '라마바', why: '같은 자리에 있었다', supporting_evidence: [q('c_00', 3)] }], search_hints: [], evidence_scenes: [], release_order: '공개 미확인', pass3_status: 'fixed', pass3_source: 'P3_B__001', evidence_tier: 'INFERRED', semantic_validated: true },
+        { bundle_id: 'B1__title_a', title_id: 'title_a', link_id: 'B1__title_a__001', link_type: 'identity', subject: [{ ref: 'item', item_id: 'a_01__unk_001', unknown_id: 'unk_a_01_L0002' }], target: [{ ref: 'entity', entity_id: null, name: '블랙박스', entity_type: 'character' }], verdict: '정체 후보 있음', confidence: '가능성', rationale: '블랙박스가 엿듣는다',
+          supporting_evidence: [{ ...q('a_01', 1, 2), reveals_identity: true }], contradicting_evidence: [], alternatives: [], search_hints: [], evidence_scenes: [], release_order: null, pass3_status: 'confirmed', pass3_source: 'P3_B__002', evidence_tier: 'INFERRED', semantic_validated: true },
+      ],
+      alternatives: [{ link_id: 'D1__001__001', kind: 'D', layer: 'R', source: 'P3R__001', candidates: [{ candidate_ref: 'entity:char_없음', line_refs: [q('a_00', 2)] }, { candidate_ref: 'lines:a_00:2-2', line_refs: [] }] }],
+      retracted: ['D1__009__001'],
+    },
+    pass3Manifest: { files: { 'verified_D_relations.json': 'h1' } },
+    pass3ManifestSha256: 'm1',
+    pass3FileHashes: { 'verified_D_relations.json': 'h1' },
+    unresolvedHooks: [{ item_id: 'c_00__clh_003', scene_id: 'c_00', title_id: 'title_c', clue_category: 'foreshadowing', keyword: '남은 수수께끼', status: '짝 없음', note: '수수께끼의 답이 무엇인지', budget_exhausted: false, clue_links: [] }],
+    pass2DMemoIds: ['a_00__rln_001', 'a_00__rln_002', 'b_00__rln_001', 'c_00__rln_001'],
+    dExcludedMemos: [],
+    cUnitStatusIds: ['a_00__clh_001', 'a_01__clh_001', 'b_00__clh_001', 'c_00__clh_001', 'c_00__clh_002', 'c_00__clh_003'],
+    releaseDates: new Map([['title_a', { category: 'event_stories', order: 1, release_date: '2023-01-05' }], ['title_b', { category: 'event_stories', order: 2, release_date: '2024-02' }]]),
+    historyRows: [],
+    scopes: [],
+    pass3BaseIncrement: 2,
+    checkWarnings: { SHARED_EVIDENCE: 3 },
+    overrides: { schema_version: 'kg-overrides-0.1.0', global_surfaces: [], hook_cluster_mode: 'strict', cautions: [], scene_entity_rules: [] },
+    inputHashes: { 'data/graph/manifest.json': 'x' },
+    publicDiff: null,
+  };
+};
+
+const made = [];
+const tmpDir = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'kg-test-')); made.push(d); return d; };
+test.after(() => { for (const d of made) fs.rmSync(d, { recursive: true, force: true }); });
+const bake = (inputs) => {
+  const dir = tmpDir();
+  const p = path.join(dir, DB_NAME);
+  const res = bakeGraph(inputs, p);
+  const db = openDb(p, { readOnly: true });
+  return { ...res, dir, p, db, all: (sql, ...a) => db.all(sql, ...a).map((r) => ({ ...r })), one: (sql, ...a) => ({ ...db.get(sql, ...a) }) };
+};
+const codes = (res) => res.errors.map((e) => e.code);
+
+test('kg: 표별 행 수와 관계 기록 칸·주장한 사람·근거가 그대로 들어간다', () => {
+  const r = bake(fakeInputs());
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.counts.titles, 3);
+  assert.equal(r.counts.scenes, 4);
+  assert.equal(r.counts.scene_lines, 16);
+  assert.equal(r.counts.relations, 5);
+  assert.equal(r.counts.hooks, 5);
+  assert.equal(r.counts.identities, 2);
+  assert.equal(r.counts.open_hooks, 1);
+  assert.equal(r.counts.excluded, 0);
+  const rel = r.one("SELECT * FROM relations WHERE link_id = 'D1__001__001'");
+  assert.equal(rel.subject_key, 'entity:char_가');
+  assert.equal(rel.target_key, 'entity:char_나');
+  assert.equal(rel.subject_name, '가나다');
+  assert.equal(rel.relation_type, 'affiliation');
+  assert.equal(rel.epistemic_status, 'established');
+  assert.equal(rel.evidence_tier, 'EXTRACTED');
+  assert.equal(rel.semantic_validated, 1);
+  assert.equal(rel.search_hints, '["소속"]');
+  assert.deepEqual(r.all("SELECT node_key, name FROM relation_claimants WHERE link_id = 'D1__001__001'"), [{ node_key: 'entity:char_가', name: '가나다' }]);
+  assert.deepEqual(r.all("SELECT role, seq, scene_id, line_start, quote FROM evidence WHERE link_id = 'D1__001__001' AND role = 'supporting'"), [{ role: 'supporting', seq: 0, scene_id: 'a_00', line_start: 1, quote: LINES.a_00[0] }]);
+  // 대안: alternative_candidates(없는 대상은 경고만), 근거는 evidence에 alternative로
+  assert.deepEqual(r.all("SELECT alt_index, source, candidate_key, candidate_known FROM alternatives WHERE link_id = 'D1__001__001' ORDER BY alt_index"), [
+    { alt_index: 1, source: 'pass3', candidate_key: 'entity:char_없음', candidate_known: 0 },
+    { alt_index: 2, source: 'pass3', candidate_key: 'lines:a_00:2-2', candidate_known: 1 },
+  ]);
+  assert.ok(r.warnings.some((w) => w.code === 'ALT_UNKNOWN'));
+  assert.equal(r.one("SELECT count(*) AS n FROM evidence WHERE link_id = 'D1__001__001' AND role = 'alternative'").n, 1);
+  // B 기록 대안·근거·정체 이름
+  assert.deepEqual(r.all("SELECT alt_index, source, candidate_key, candidate_known, name FROM alternatives WHERE link_id = 'B1__title_b__001'"), [{ alt_index: 1, source: 'record', candidate_key: 'entity:char_나', candidate_known: 1, name: '라마바' }]);
+  assert.deepEqual(r.all("SELECT name, node_key, scope_title, first_release FROM names WHERE name_kind = 'identity_b'"), [{ name: '수상한 남자', node_key: 'entity:char_가', scope_title: 'title_b', first_release: '2024-02' }]);
+  assert.equal(r.one("SELECT first_reveal_release AS f FROM identities WHERE link_id = 'B1__title_b__001'").f, '2024-02');
+  // 원문 줄: 화자·갈래 선택지
+  assert.deepEqual(r.one("SELECT speaker, branch_option FROM scene_lines WHERE scene_id = 'a_01' AND line_no = 3"), { speaker: '라마바', branch_option: '{"choice_line":3,"option_text":"단서"}' });
+  assert.equal(r.one("SELECT branch_option FROM scene_lines WHERE scene_id = 'a_00' AND line_no = 4").branch_option, null);
+  // meta
+  assert.equal(r.one("SELECT value FROM meta WHERE key = 'schema_version'").value, 'kg-0.1.0');
+  assert.equal(r.one("SELECT value FROM meta WHERE key = 'check_warnings'").value, '{"SHARED_EVIDENCE":3}');
+  // Pass 1 이름 풀기: 출연 → participants, 이야기 범위 별칭
+  const it = r.one("SELECT actor_key, resolved_by FROM p1_items WHERE item_id = 'a_00__eac_001'");
+  assert.equal(it.actor_key, 'entity:char_가');
+  assert.equal(it.resolved_by, '{"actor":"participants"}');
+  assert.deepEqual(r.one("SELECT node_key, resolved_by FROM appearances WHERE item_id = 'a_00__mnt_001'"), { node_key: 'entity:char_가', resolved_by: 'scoped_alias' });
+  assert.equal(r.one("SELECT extra FROM p1_items WHERE item_id = 'a_00__clh_001'").extra, '{"keyword":"경비원"}');
+  assert.equal(r.one("SELECT text FROM p1_items WHERE item_id = 'a_00__clh_001'").text, '경비원 — 경비원 설명');
+  r.db.close();
+});
+
+test('kg: 이름만 있는 끝점 — unres는 그 이야기, 여러 이야기 메모는 한 범위, global_surfaces는 전체', () => {
+  const r = bake(fakeInputs());
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.one("SELECT subject_key AS k FROM relations WHERE link_id = 'D1__002__001'").k, 'surface:경비원@title_a');
+  assert.equal(r.one("SELECT subject_key AS k FROM relations WHERE link_id = 'D1__002__002'").k, 'surface:경비원@title_b');
+  assert.equal(r.one("SELECT scope_titles AS s FROM nodes WHERE node_key = 'surface:경비원@title_b'").s, '["title_b","title_c"]');
+  assert.deepEqual(r.all("SELECT scope_title FROM names WHERE node_key = 'surface:경비원@title_b' ORDER BY scope_title").map((x) => x.scope_title), ['title_b', 'title_c']);
+  // 주장한 사람 이름은 gen처럼(메모 장면의 이야기)
+  assert.equal(r.one("SELECT node_key AS k FROM relation_claimants WHERE link_id = 'D1__002__001'").k, 'surface:tv소리@title_a');
+  assert.equal(r.report.surfaces.unions.length, 1);
+  assert.deepEqual(r.report.surfaces.unions[0].link_ids, ['D1__002__002']);
+  assert.equal(r.report.surfaces.multi_title.find((x) => x.vk === '경비원').title_count, 3);
+  r.db.close();
+  const inp = fakeInputs();
+  inp.overrides.global_surfaces = ['경비원'];
+  const g = bake(inp);
+  assert.deepEqual(g.errors, []);
+  assert.deepEqual(g.all("SELECT DISTINCT subject_key AS k FROM relations WHERE link_id LIKE 'D1__002__%'"), [{ k: 'surface:경비원' }]);
+  assert.deepEqual(g.one("SELECT scope, scope_titles FROM nodes WHERE node_key = 'surface:경비원'"), { scope: 'global', scope_titles: null });
+  assert.equal(g.one("SELECT scope_title AS t FROM names WHERE node_key = 'surface:경비원'").t, '');
+  g.db.close();
+});
+
+test('kg: 임시 대상, 늦은 합침 이름(merged_label), 사라진 ID가 기록에 남으면 오류', () => {
+  const r = bake(fakeInputs());
+  assert.equal(r.one("SELECT target_key AS k FROM identities WHERE link_id = 'B1__title_a__001'").k, 'prov:블랙박스@title_a');
+  assert.deepEqual(r.one("SELECT kind, scope, scope_titles FROM nodes WHERE node_key = 'prov:블랙박스@title_a'"), { kind: 'provisional', scope: 'title', scope_titles: '["title_a"]' });
+  assert.deepEqual(r.one("SELECT name_kind, scope_title FROM names WHERE node_key = 'prov:블랙박스@title_a'"), { name_kind: 'provisional', scope_title: 'title_a' });
+  // 합쳐져 사라진 ID는 nodes에 없고 이름은 살아남은 대상으로
+  assert.equal(r.one("SELECT count(*) AS n FROM nodes WHERE node_key IN ('entity:char_합침', 'entity:char_사라짐')").n, 0);
+  assert.deepEqual(r.all("SELECT name, node_key, source FROM names WHERE name_kind = 'merged_label' ORDER BY name"), [
+    { name: '사라진이름', node_key: 'entity:char_나', source: 'merge:char_사라짐' },
+    { name: '옛가나다', node_key: 'entity:char_가', source: 'merge:char_합침' },
+  ]);
+  r.db.close();
+  const inp = fakeInputs();
+  inp.verified.D[0].target = [ent('char_합침', '옛가나다')];
+  const bad = bake(inp);
+  assert.ok(codes(bad).includes('MERGED_ID'));
+  bad.db.close();
+});
+
+test('kg: 사슬 순번과 앞 기록 없음·다른 쌍·고리 오류', () => {
+  const r = bake(fakeInputs());
+  assert.deepEqual(r.all("SELECT link_id, chain_id, chain_seq FROM relations WHERE link_id LIKE 'D1__001__%' ORDER BY link_id"), [
+    { link_id: 'D1__001__001', chain_id: 'D1__001__001', chain_seq: 0 },
+    { link_id: 'D1__001__002', chain_id: 'D1__001__001', chain_seq: 1 },
+    { link_id: 'D1__001__003', chain_id: 'D1__001__001', chain_seq: 2 },
+  ]);
+  assert.equal(r.one("SELECT chain_id FROM relations WHERE link_id = 'D1__002__001'").chain_id, null);
+  assert.deepEqual(r.all('SELECT link_id, prev_link_id FROM relation_prev ORDER BY link_id'), [{ link_id: 'D1__001__002', prev_link_id: 'D1__001__001' }, { link_id: 'D1__001__003', prev_link_id: 'D1__001__002' }]);
+  r.db.close();
+  const missing = fakeInputs();
+  missing.verified.D[2].prev_link_ids = ['D1__001__099'];
+  const a = bake(missing);
+  assert.ok(a.errors.some((e) => e.code === 'CHAIN' && e.msg.includes('살아 있는 기록이 아니다')));
+  const otherPair = fakeInputs();
+  otherPair.verified.D[3].prev_link_ids = ['D1__001__001'];
+  const b = bake(otherPair);
+  assert.ok(b.errors.some((e) => e.code === 'CHAIN' && e.msg.includes('pair_key가 다르다')));
+  const cycle = fakeInputs();
+  cycle.verified.D[0].prev_link_ids = ['D1__001__003'];
+  const c = bake(cycle);
+  assert.ok(c.errors.some((e) => e.code === 'CHAIN' && e.msg.includes('고리')));
+  for (const x of [a, b, c]) x.db.close();
+});
+
+test('kg: 철회 ID·split_pending·수 불일치·확정본 해시 불일치는 오류', () => {
+  const ret = fakeInputs();
+  ret.verified.retracted.push('D1__001__003');
+  const a = bake(ret);
+  assert.ok(codes(a).includes('RETRACTED'));
+  const sp = fakeInputs();
+  sp.verified.C[0].pass3_status = 'split_pending';
+  const b = bake(sp);
+  assert.ok(codes(b).includes('SPLIT_PENDING'));
+  const dup = fakeInputs();
+  dup.verified.B.push(structuredClone(dup.verified.B[0]));
+  const c = bake(dup);
+  assert.ok(codes(c).includes('COUNT'));
+  const hash = fakeInputs();
+  hash.pass3FileHashes['verified_D_relations.json'] = 'h2';
+  const d = bake(hash);
+  assert.ok(codes(d).includes('PASS3_HASH'));
+  for (const x of [a, b, c, d]) x.db.close();
+});
+
+test('kg: 인용이 원문과 다르면 quote_mismatch, 안 다룬 증분의 바뀐 장면 근거는 needs_revalidation', () => {
+  const inp = fakeInputs();
+  inp.verified.D[3].supporting_evidence = [{ ...q('a_00', 3), quote: '원문에 없는 글귀입니다' }];
+  inp.scopes = [
+    { increment_id: 'inc_002', new_titles: [], changed_scenes: [{ scene_id: 'a_00' }], deleted_scenes: [] },
+    { increment_id: 'inc_003', new_titles: [], changed_scenes: [{ scene_id: 'c_00' }], deleted_scenes: [] },
+  ];
+  const r = bake(inp);
+  // inc_002(Pass 3이 다룬 증분)의 바뀐 장면 a_00은 빼지 않는다. inc_003의 c_00을 근거로 쓴 기록만 뺀다
+  assert.deepEqual(r.all('SELECT kind, link_id, reason FROM excluded ORDER BY kind, link_id'), [
+    { kind: 'D', link_id: 'D1__001__002', reason: 'needs_revalidation' },
+    { kind: 'D', link_id: 'D1__002__001', reason: 'quote_mismatch' },
+    { kind: 'D', link_id: 'D1__002__002', reason: 'needs_revalidation' },
+  ]);
+  assert.equal(r.counts.relations, 2);
+  assert.equal(r.report.excluded.length, 3);
+  // 뺀 기록을 앞 기록으로 가리키는 기록은 사슬 오류(수 검사는 맞는다)
+  assert.deepEqual(codes(r), ['CHAIN']);
+  assert.match(r.errors[0].msg, /D1__001__003.*제외된 기록/);
+  r.db.close();
+});
+
+test('kg: 장면 범위 규칙 — 이야기 통째, 장면 범위, 나눔 장면 줄 앞뒤, 줄 없는 출연은 두 대상', () => {
+  const inp = fakeInputs();
+  inp.overrides.scene_entity_rules = [{ id: 'father', from: 'entity:char_가', to: 'entity:char2_구가', titles: ['title_c'], scene_range: [{ title_id: 'title_a', from: 'a_00', to: 'a_00' }], split_scenes: [{ scene_id: 'b_00', line: 3 }] }];
+  const r = bake(inp);
+  assert.deepEqual(r.errors, []);
+  const app = (item) => r.all('SELECT node_key, resolved_by FROM appearances WHERE item_id = ? ORDER BY node_key', item);
+  assert.deepEqual(app('c_00__pis_001'), [{ node_key: 'entity:char2_구가', resolved_by: 'entity_id+scene_rule' }]);
+  assert.deepEqual(app('a_00__pis_001'), [{ node_key: 'entity:char2_구가', resolved_by: 'entity_id+scene_rule' }]);
+  assert.deepEqual(app('a_01__pis_001'), [{ node_key: 'entity:char_가', resolved_by: 'entity_id' }]);
+  assert.deepEqual(app('b_00__pis_001'), [{ node_key: 'entity:char2_구가', resolved_by: 'scene_rule_both' }, { node_key: 'entity:char_가', resolved_by: 'scene_rule_both' }]);
+  assert.equal(r.one("SELECT actor_key AS k FROM p1_items WHERE item_id = 'b_00__eac_001'").k, 'entity:char2_구가'); // L1 < L3
+  assert.equal(r.one("SELECT actor_key AS k FROM p1_items WHERE item_id = 'b_00__eac_002'").k, 'entity:char_가'); // L4 ≥ L3
+  // 규칙은 확정본 기록에는 입히지 않는다
+  assert.equal(r.one("SELECT subject_key AS k FROM relations WHERE link_id = 'D1__001__001'").k, 'entity:char_가');
+  assert.deepEqual(r.all("SELECT name, scope_title FROM names WHERE name_kind = 'scene_rule' ORDER BY scope_title"), [
+    { name: '가나다', scope_title: 'title_a' }, { name: '가나다', scope_title: 'title_b' }, { name: '가나다', scope_title: 'title_c' },
+  ]);
+  assert.equal(r.report.scene_rules.stats.appearances_both, 2);
+  r.db.close();
+  const bad = fakeInputs();
+  bad.overrides.scene_entity_rules = [{ id: 'x', from: 'entity:char_없음', to: 'entity:char2_구가', titles: ['title_z'] }];
+  bad.overrides.cautions = [{ node_key: 'entity:char_없음', text: '주의' }];
+  const b = bake(bad);
+  assert.equal(b.errors.filter((e) => e.code === 'OVERRIDES').length, 3);
+  b.db.close();
+});
+
+test('kg: 장면 범위 규칙은 늦은 합침보다 먼저 — 합쳐질 ID 표기·A-2 별칭·b_identity는 규칙에 안 걸린다', () => {
+  const inp = fakeInputs();
+  inp.overrides.scene_entity_rules = [{ id: 'father', from: 'entity:char_가', to: 'entity:char2_구가', scene_range: [{ title_id: 'title_a', from: 'a_00', to: 'a_00' }], split_scenes: [{ scene_id: 'b_00', line: 3 }] }];
+  const a00 = inp.byTitle.get('title_a').scenes[0];
+  a00.participants.present_in_scene.push(pis('a_00', 3, '옛가나다', 'char_합침'));
+  a00.events_and_claims.push(eac('a_00', 2, 2, '옛가나다'));
+  const b00 = inp.byTitle.get('title_b').scenes[0];
+  b00.participants.present_in_scene.push(pis('b_00', 2, '옛가나다', 'char_합침'));
+  b00.events_and_claims.push(eac('b_00', 3, 2, '수상한 남자'));
+  inp.a2 = [{ item_id: 'a_00__mnt_001', surface: '옛이름', scene_id: 'a_00', title_id: 'title_a', link_id: 'A2__001__001', link_type: 'alias', verdict: '별칭', confidence: '유력한 해석', target: { ref: 'entity', entity_id: 'char_합침', name: '옛가나다', entity_type: 'character' }, decided_by: 'judge' }];
+  const r = bake(inp);
+  assert.deepEqual(r.errors, []);
+  const app = (item) => r.all('SELECT node_key, resolved_by FROM appearances WHERE item_id = ? ORDER BY node_key', item);
+  // 범위 장면: 합쳐질 ID(한슨 꼴)로 적힌 표기는 살아남는 대상, from ID 표기는 to
+  assert.deepEqual(app('a_00__pis_003'), [{ node_key: 'entity:char_가', resolved_by: 'entity_id' }]);
+  assert.deepEqual(app('a_00__pis_001'), [{ node_key: 'entity:char2_구가', resolved_by: 'entity_id+scene_rule' }]);
+  assert.equal(r.one("SELECT actor_key AS k FROM p1_items WHERE item_id = 'a_00__eac_002'").k, 'entity:char_가');
+  // 나눔 장면: 줄 없는 출연이 합쳐질 ID면 한 행
+  assert.deepEqual(app('b_00__pis_002'), [{ node_key: 'entity:char_가', resolved_by: 'entity_id' }]);
+  assert.equal(app('b_00__pis_001').length, 2);
+  // b_identity로 푼 키는 규칙에 안 걸린다(L2 < L3이어도)
+  assert.deepEqual(r.one("SELECT actor_key, resolved_by FROM p1_items WHERE item_id = 'b_00__eac_003'"), { actor_key: 'entity:char_가', resolved_by: '{"actor":"b_identity"}' });
+  // A-2 별칭 대상이 합쳐질 ID면 규칙에 안 걸린다
+  assert.deepEqual(r.all("SELECT node_key, scope_title FROM names WHERE name = '옛이름'"), [{ node_key: 'entity:char_가', scope_title: 'title_a' }]);
+  assert.equal(r.report.scene_rules.stats.alias_a2_changed, 0);
+  r.db.close();
+});
+
+test('kg: 공개일 범위는 대안 근거를 빼고, 대안 대상 키는 합침까지 푼다', () => {
+  const inp = fakeInputs();
+  inp.verified.alternatives.push({ link_id: 'C1__001__001', kind: 'C', layer: 'GPT', source: 'P3_C__009', candidates: [{ candidate_ref: 'entity:char_사라짐', line_refs: [q('c_00', 2)] }] });
+  const r = bake(inp);
+  // B1__title_b__001: 대안 근거(c_00, 공개일 없음)는 셈에서 빠진다
+  assert.deepEqual(r.one("SELECT release_min, release_max, release_missing FROM identities WHERE link_id = 'B1__title_b__001'"), { release_min: '2023-01-05', release_max: '2024-02', release_missing: 0 });
+  assert.equal(r.one("SELECT release_missing AS n FROM hooks WHERE link_id = 'C1__001__001'").n, 0);
+  assert.deepEqual(r.one("SELECT candidate_key, candidate_known, name FROM alternatives WHERE link_id = 'C1__001__001'"), { candidate_key: 'entity:char_나', candidate_known: 1, name: '라마바' });
+  assert.equal(r.warnings.filter((w) => w.code === 'ALT_UNKNOWN').length, 1); // char_없음만
+  r.db.close();
+});
+
+test('kg: knownKeys()와 차이는 가리키는 기록이 있을 때만 경고, 없으면 알림', () => {
+  const base = bake(fakeInputs());
+  const keys = base.all('SELECT node_key FROM nodes').map((x) => x.node_key).filter((k) => /^(entity|term):/.test(k));
+  base.db.close();
+  const quiet = fakeInputs();
+  quiet.externalKnownKeys = [...keys, 'entity:char_딴것'];
+  const a = bake(quiet);
+  assert.ok(!a.warnings.some((w) => w.code === 'KNOWN_KEYS_DIFF'));
+  assert.equal(a.report.notes.length, 1);
+  const loud = fakeInputs();
+  loud.externalKnownKeys = [...keys, 'entity:char_없음'];
+  const b = bake(loud);
+  assert.ok(b.warnings.some((w) => w.code === 'KNOWN_KEYS_DIFF' && w.msg.includes('entity:char_없음')));
+  for (const x of [a, b]) x.db.close();
+});
+
+test('kg: 이야기별 반영 단계 네 값', () => {
+  const inp = fakeInputs();
+  inp.corpus.titles.push({ title_id: 'title_d', category: 'treasure_story', title: '이야기 D', scene_ids: ['d_00'] });
+  inp.corpus.scenes.set('d_00', { scene_id: 'd_00', title_id: 'title_d', sub_title: null, source_sha256: 'sha-d', route: null, mgt: {}, lines: ['', '가나다: 아직 없는 이야기'] });
+  inp.pass2DMemoIds = inp.pass2DMemoIds.filter((x) => x !== 'c_00__rln_001'); // title_c: D에 없는 메모 → pass1
+  inp.scopes = [{ increment_id: 'inc_003', new_titles: ['title_b'], changed_scenes: [], deleted_scenes: [] }]; // title_b: pass2
+  const r = bake(inp);
+  assert.deepEqual(r.all('SELECT title_id, graph_level FROM titles ORDER BY title_order'), [
+    { title_id: 'title_a', graph_level: 'pass3' }, { title_id: 'title_b', graph_level: 'pass2' }, { title_id: 'title_c', graph_level: 'pass1' }, { title_id: 'title_d', graph_level: 'none' },
+  ]);
+  r.db.close();
+});
+
+test('kg: 단서 묶음 네 방식이 서로 다르게 나온다', () => {
+  const r = bake(fakeInputs());
+  const m = r.report.hook_clusters.modes;
+  assert.deepEqual(Object.fromEntries(Object.entries(m).map(([k, v]) => [k, [v.clusters, v.largest]])), { strict: [4, 2], with_pending: [3, 3], with_overlap: [3, 4], loose: [2, 4] });
+  assert.equal(m.strict.ends, 7);
+  // 표에는 strict: 다른 대상 연결은 잇지 않는다
+  const id = (k) => r.one('SELECT cluster_id AS c FROM hook_ends WHERE end_key = ?', k).c;
+  assert.equal(id('item:a_00__clh_001'), id('item:a_01__clh_001'));
+  assert.notEqual(id('item:a_00__clh_001'), id('item:c_00__clh_002'));
+  assert.deepEqual(r.all("SELECT item_id, how FROM hook_end_items WHERE end_key = 'lines:b_00:4-5' ORDER BY how"), [{ item_id: 'b_00__eac_002', how: 'overlap' }, { item_id: 'b_00__clh_001', how: 'partial' }]);
+  // 공개 순서: 공개일 있는 것 먼저(title_a 2023 → title_b 2024-02), 없는 것(title_c) 뒤
+  assert.deepEqual(r.all("SELECT end_key, cluster_seq FROM hook_ends WHERE cluster_id = (SELECT cluster_id FROM hook_ends WHERE end_key = 'item:b_00__clh_001') ORDER BY cluster_seq"), [
+    { end_key: 'item:b_00__clh_001', cluster_seq: 0 }, { end_key: 'item:c_00__clh_002', cluster_seq: 1 },
+  ]);
+  assert.equal(r.one("SELECT count(*) AS n FROM hook_clusters").n, 4);
+  r.db.close();
+  const inp = fakeInputs();
+  inp.overrides.hook_cluster_mode = 'loose';
+  const l = bake(inp);
+  assert.equal(l.one('SELECT count(*) AS n FROM hook_clusters').n, 2);
+  assert.equal(l.one("SELECT value FROM meta WHERE key = 'hook_cluster_mode'").value, 'loose');
+  l.db.close();
+});
+
+test('kg: 공개일 칸 — 가장 이른·늦은, 없는 것 셈, YYYY-MM', () => {
+  const r = bake(fakeInputs());
+  assert.deepEqual(r.one("SELECT release_min, release_max, release_missing FROM relations WHERE link_id = 'D1__001__002'"), { release_min: '2023-01-05', release_max: '2024-02', release_missing: 1 });
+  assert.deepEqual(r.one("SELECT release_min, release_max, release_missing FROM relations WHERE link_id = 'D1__001__001'"), { release_min: '2023-01-05', release_max: '2023-01-05', release_missing: 0 });
+  assert.equal(r.one("SELECT release_date FROM scenes WHERE scene_id = 'b_00'").release_date, '2024-02');
+  assert.equal(r.one("SELECT release_date FROM scenes WHERE scene_id = 'c_00'").release_date, null);
+  r.db.close();
+});
+
+test('kg: FTS — 세 글자 이상 한글 글귀가 fts_lines·fts_items에서 찾아진다', () => {
+  const r = bake(fakeInputs());
+  const hit = r.all("SELECT l.scene_id, l.line_no FROM fts_lines f JOIN scene_lines l ON l.line_id = f.rowid WHERE fts_lines MATCH '\"소속을\"'");
+  assert.deepEqual(hit, [{ scene_id: 'a_00', line_no: 1 }]);
+  assert.ok(r.all("SELECT kind, ref_id FROM fts_items WHERE fts_items MATCH '\"소속을 확인\"'").some((x) => x.kind === 'relation' && x.ref_id === 'D1__001__001'));
+  assert.deepEqual(r.all("SELECT kind, ref_id FROM fts_items WHERE fts_items MATCH '\"수수께끼의 답\"'"), [{ kind: 'open_hook', ref_id: 'c_00__clh_003' }]);
+  assert.ok(r.all("SELECT kind FROM fts_items WHERE fts_items MATCH '\"장면 요약\"'").every((x) => x.kind === 'scene_summary'));
+  r.db.close();
+});
+
+test('kg: 같은 입력이면 같은 내용 해시, 입력 한 글자가 바뀌면 다르다', () => {
+  const a = bake(fakeInputs());
+  const b = bake(fakeInputs());
+  assert.equal(a.contentHash, b.contentHash);
+  assert.equal(contentHashOf(a.p), a.contentHash);
+  const inp = fakeInputs();
+  inp.corpus.scenes.get('a_00').lines[4] = '나레이션 줄입니까';
+  const c = bake(inp);
+  assert.notEqual(c.contentHash, a.contentHash);
+  for (const x of [a, b, c]) x.db.close();
+});
+
+test('kg: write는 오류 있는 보고서면 거절하고, 통과하면 갈아 끼우고 manifest.json을 쓴다', () => {
+  const kgDir = tmpDir();
+  const buildDir = path.join(kgDir, 'build');
+  fs.mkdirSync(buildDir);
+  const built = path.join(buildDir, DB_NAME);
+  const res = bakeGraph(fakeInputs(), built);
+  const report = { content_hash: res.contentHash, errors: [{ code: 'X', msg: '오류' }], gates: [], inputs: { a: 'b' } };
+  fs.writeFileSync(path.join(buildDir, 'report.json'), JSON.stringify(report));
+  assert.throws(() => writeGraph({ kgDir }), /오류 1건/);
+  fs.writeFileSync(path.join(buildDir, 'report.json'), JSON.stringify({ ...report, content_hash: 'other', errors: [] }));
+  assert.throws(() => writeGraph({ kgDir }), /내용 해시/);
+  fs.writeFileSync(path.join(buildDir, 'report.json'), JSON.stringify({ ...report, errors: [], gates: ['build 오류 0'] }));
+  const man = writeGraph({ kgDir, now: new Date('2026-12-11T00:00:00Z') });
+  assert.ok(fs.existsSync(path.join(kgDir, DB_NAME)));
+  assert.ok(!fs.existsSync(built));
+  const saved = JSON.parse(fs.readFileSync(path.join(kgDir, 'manifest.json'), 'utf8'));
+  assert.deepEqual(saved, man);
+  assert.equal(saved.content_hash, res.contentHash);
+  assert.equal(saved.generated_at, '2026-12-11T00:00:00.000Z');
+  assert.equal(saved.counts.relations, 5);
+  assert.deepEqual(saved.gates, ['build 오류 0']);
+  // check: 맞으면 오류 0, 입력이 바뀌면 경고
+  const ok = checkGraph({ kgDir, currentInputs: { 'data/graph/manifest.json': 'x' } });
+  assert.deepEqual(ok.errors, []);
+  assert.deepEqual(ok.warnings, []);
+  const stale = checkGraph({ kgDir, currentInputs: { 'data/graph/manifest.json': 'y' } });
+  assert.equal(stale.warnings[0].code, 'STALE');
+});
+
+test('kg: 반영 검사 보고서의 경고 표를 옮긴다', () => {
+  const md = '# 검사\n\n## 오류\n\n| 코드 | 수 |\n|---|---|\n\n## 경고\n\n| 코드 | 수 |\n|---|---|\n| SHARED_EVIDENCE | 999 |\n| CHAIN_ORDER | 267 |\n\n- [CHAIN_ORDER] x\n';
+  assert.deepEqual(parseCheckWarnings(md), { SHARED_EVIDENCE: 999, CHAIN_ORDER: 267 });
+});
