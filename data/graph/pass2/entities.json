@@ -1,11 +1,11 @@
 {
   "schema_version": "pass2-official-0.1.0",
-  "generated_at": "2026-12-10T15:18:19.258Z",
+  "generated_at": "2026-12-11T00:07:08.798Z",
   "source": {
     "run": "main",
     "merged_generated_at": "2026-12-10T14:54:36.466Z",
     "curation": "data/graph/pass2/a2/curation.json",
-    "curation_sha256": "5aaf3bc6e1401c35299d02b8c21fbaa14b37431cfe012884bca0c15d932b6b08"
+    "curation_sha256": "8092c5721dcaea426458b1e11335f9ee0ac7cc6aa723887bfc347d11c13572a6"
   },
   "note": "Pass 2 공식 엔티티 표(인물 char2_·스쿼드 squad_·조직 org_). id_map은 실행 결과 ID → 공식 ID, group_map은 실행 결과 무리 → 공식 ID/표기 묶음, link_overrides는 해소 항목에 덮어쓸 판정이다",
   "entities": [
@@ -508,6 +508,27 @@
       "source_ids": [
         "char2_괴도_P군"
       ]
+    },
+    {
+      "entity_id": "char2_구머스탱",
+      "entity_type": "character",
+      "canonical_name": "(구)머스탱",
+      "qualifier": "한슨의 아버지, 테트라 라인 전대 CEO",
+      "title_ids": [
+        "event_stories__footstep_walk_run",
+        "event_stories__star_anis",
+        "side_stories__pretty_star"
+      ],
+      "item_count": 0,
+      "source_groups": [],
+      "note": "머스탱 분리(2026-12-10 사용자): star_anis_23에서 한슨이 아버지 머스탱의 신분을 넘겨받는다. 한슨이 연기하는 쪽이 머스탱(char_머스탱), 아버지가 (구)머스탱. 옛 이야기 안 표기 머스탱은 star_anis에 두 사람이 다 나와 이야기 단위 별칭으로 걸지 않는다(장면 범위는 Pass 4 병합기)",
+      "manual": true,
+      "surface_labels": [
+        "(구)머스탱",
+        "선대 머스탱",
+        "전대 머스탱"
+      ],
+      "source_ids": []
     },
     {
       "entity_id": "char2_구조된_양산형_니케",
