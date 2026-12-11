@@ -1,6 +1,6 @@
-# Pass 3 반영 마지막 검사 (2026-12-11T00:17:32.192Z)
+# Pass 3 반영 마지막 검사 (2026-12-11T00:22:46.903Z)
 
-결과: **통과** · 경고 1434 · 쓰지 않은 예외 0
+결과: **통과** · 경고 1436 · 쓰지 않은 예외 0
 
 ## 오류
 
@@ -14,8 +14,8 @@
 | 코드 | 수 |
 |---|---|
 | SHARED_EVIDENCE | 999 |
-| CHAIN_ORDER | 266 |
-| RATIONALE_RANGE | 91 |
+| CHAIN_ORDER | 267 |
+| RATIONALE_RANGE | 92 |
 | BIDIR_CLAIMANTS | 58 |
 | REF_UNREGISTERED | 19 |
 | SPLIT_LINES_LOST | 1 |
@@ -298,6 +298,7 @@
 - [CHAIN_ORDER] DR1__022__051, DR1__022__050 — 앞 기록의 장면이 이 기록 장면보다 뒤다(같은 시점 칸)
 - [CHAIN_ORDER] D1__154__042, D1__154__022 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] DR1__003__029, DR1__003__028 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__016__040, D1__148__023 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] D1__017__036, D1__017__035 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] D1__100__043, D1__100__041 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] D1__105__047, D1__105__043 — script로 이었는데 같은 이야기 근거가 없다
@@ -1418,6 +1419,7 @@
 - [RATIONALE_RANGE] D1__189__009 — sin_editor_14 L22~L22는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__153__002 — project_matis_03 L15~L18는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] DR1__023__014 — maria-n_10 L168~L168는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__016__040 — star_anis_23 L146~L157는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__026__035 — goddess_of_victory_03 L55~L55는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__067__005 — persona_on_frontline_14 L63~L64는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__178__050 — queen's_order_12 L40~L41는 이 기록의 근거 줄 범위 밖이다

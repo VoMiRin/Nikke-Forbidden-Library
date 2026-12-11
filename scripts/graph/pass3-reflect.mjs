@@ -805,8 +805,8 @@ const mergedKeyQueue = (states, step) => {
 
 /** 4절 ①~⑦을 메모리에서. until: 'p3f1'이면 ④ 뒤(P3F 1회차 입력 상태)에서 멈춘다 */
 /** P3F 마지막 회차(4회차 = check 손질·결정 30 맞추기, 5회차 = 4회차 안건 결정·주변 손질, 6회차 = 확정본 db5b760f의 마지막(새 주변 안건은 보류 목록), 12-10 사용자;
- *  7회차 = 등록부 분리 뒤처리(머스탱 분리 12-10: 덮어쓰기 5단계·늦은 합침 뒤, 12-11 사용자)) */
-export const P3F_LAST_ROUND = 7;
+ *  7회차 = 등록부 분리 뒤처리(머스탱 분리 12-10: 덮어쓰기 5단계·늦은 합침 뒤, 12-11 사용자), 8회차 = 7회차 안건(연표 없는 지금 이야기도 신분 승계 뒤로 잇기, 12-11 사용자)) */
+export const P3F_LAST_ROUND = 8;
 /** 덮어쓰기 4단계(감사 판정)와 5단계(등록부 분리)·늦은 합침이 붙는 P3F 회차. 이 회차 뒤 기계 정리부터 P3F가 뺀 줄을 다시 뺀다 */
 export const P3F_AUDIT_ROUND = 6;
 
@@ -988,7 +988,7 @@ const reportMarkdown = (s, queue, warnings, at) => {
   const lines = [
     `# Pass 3 반영 보고서 (build, ${at})`,
     '',
-    `층 우선순위 → 덮어쓰기 1단계 ${s.overrides.stage1} → 기계 정리 1회차 → P3F 1회차 ${s.p3f.round1}(나눔 ${s.p3f.split1}) → 덮어쓰기 2단계 ${s.overrides.stage2}(P3F와 충돌 ${s.overrides.conflicts}) → 기계 정리 2회차 → P3F 2회차 ${s.p3f.round2}(나눔 ${s.p3f.split2}) → 기계 정리 3회차 → P3F 3회차 ${s.p3f.round3}(나눔 ${s.p3f.split3}) → 덮어쓰기 3단계 ${s.overrides.stage3} → 기계 정리 4회차 → P3F 4회차 ${s.p3f.round4}(나눔 ${s.p3f.split4}) → 기계 정리 5회차 → P3F 5회차 ${s.p3f.round5}(나눔 ${s.p3f.split5}) → 기계 정리 6회차 → P3F 6회차 ${s.p3f.round6}(나눔 ${s.p3f.split6}) → 덮어쓰기 4단계(감사 판정) ${s.overrides.stage4} → 덮어쓰기 5단계(등록부 분리) ${s.overrides.stage5} → 늦은 합침 키 치환 ${s.mechanical.merged_key_late ?? 0} → 기계 정리 7회차 → P3F 7회차 ${s.p3f.round7}(나눔 ${s.p3f.split7}) → 기계 정리 8회차(고정점 ${s.fixed_point ? '도달' : '아님: 마지막 대기열 남음'})`,
+    `층 우선순위 → 덮어쓰기 1단계 ${s.overrides.stage1} → 기계 정리 1회차 → P3F 1회차 ${s.p3f.round1}(나눔 ${s.p3f.split1}) → 덮어쓰기 2단계 ${s.overrides.stage2}(P3F와 충돌 ${s.overrides.conflicts}) → 기계 정리 2회차 → P3F 2회차 ${s.p3f.round2}(나눔 ${s.p3f.split2}) → 기계 정리 3회차 → P3F 3회차 ${s.p3f.round3}(나눔 ${s.p3f.split3}) → 덮어쓰기 3단계 ${s.overrides.stage3} → 기계 정리 4회차 → P3F 4회차 ${s.p3f.round4}(나눔 ${s.p3f.split4}) → 기계 정리 5회차 → P3F 5회차 ${s.p3f.round5}(나눔 ${s.p3f.split5}) → 기계 정리 6회차 → P3F 6회차 ${s.p3f.round6}(나눔 ${s.p3f.split6}) → 덮어쓰기 4단계(감사 판정) ${s.overrides.stage4} → 덮어쓰기 5단계(등록부 분리) ${s.overrides.stage5} → 늦은 합침 키 치환 ${s.mechanical.merged_key_late ?? 0} → 기계 정리 7회차 → P3F 7회차 ${s.p3f.round7}(나눔 ${s.p3f.split7}) → 기계 정리 8회차 → P3F 8회차 ${s.p3f.round8}(나눔 ${s.p3f.split8}) → 기계 정리 9회차(고정점 ${s.fixed_point ? '도달' : '아님: 마지막 대기열 남음'})`,
     '',
     `기록 ${s.records} (${Object.entries(s.by_kind).map(([k, v]) => `${k} ${v}`).join(' · ')}), 되살린 기록 ${s.revived}`,
     '',
@@ -1013,6 +1013,8 @@ const reportMarkdown = (s, queue, warnings, at) => {
     ...mechLines(s.mechanical.round7).map((x) => `  ${x}`),
     '- 8회차',
     ...mechLines(s.mechanical.round8).map((x) => `  ${x}`),
+    '- 9회차',
+    ...mechLines(s.mechanical.round9).map((x) => `  ${x}`),
     '',
     '## 뒤처리 대기열', '', '| 종류 | 수 |', '|---|---|', tbl(s.queue), '',
     '## 경고', '', '| 코드 | 수 |', '|---|---|', tbl(s.warnings), '',
