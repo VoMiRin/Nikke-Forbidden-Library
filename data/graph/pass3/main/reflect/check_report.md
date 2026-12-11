@@ -1,6 +1,6 @@
-# Pass 3 반영 마지막 검사 (2026-12-10T02:41:27.258Z)
+# Pass 3 반영 마지막 검사 (2026-12-11T00:17:32.192Z)
 
-결과: **통과** · 경고 1424 · 쓰지 않은 예외 0
+결과: **통과** · 경고 1434 · 쓰지 않은 예외 0
 
 ## 오류
 
@@ -14,8 +14,8 @@
 | 코드 | 수 |
 |---|---|
 | SHARED_EVIDENCE | 999 |
-| CHAIN_ORDER | 263 |
-| RATIONALE_RANGE | 84 |
+| CHAIN_ORDER | 266 |
+| RATIONALE_RANGE | 91 |
 | BIDIR_CLAIMANTS | 58 |
 | REF_UNREGISTERED | 19 |
 | SPLIT_LINES_LOST | 1 |
@@ -302,6 +302,9 @@
 - [CHAIN_ORDER] D1__100__043, D1__100__041 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] D1__105__047, D1__105__043 — script로 이었는데 같은 이야기 근거가 없다
 - [CHAIN_ORDER] DI2__006__036, DI2__006__033 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__149__062, D1__191__002 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__149__064, D1__191__002 — script로 이었는데 같은 이야기 근거가 없다
+- [CHAIN_ORDER] D1__150__052, D1__191__003 — script로 이었는데 같은 이야기 근거가 없다
 - [SHARED_EVIDENCE] DR1__001__063, DR1__001__064 — 같은 쌍·종류가 같은 지지 줄 main_14_17:28-28, main_14_17:29-29을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
 - [SHARED_EVIDENCE] DR1__001__081, DR1__001__082 — 같은 쌍·종류가 같은 지지 줄 chime_04:34-34을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
 - [SHARED_EVIDENCE] DR1__001__118, DR1__001__125 — 같은 쌍·종류가 같은 지지 줄 fading_affection_route_13:3-3을 함께 갖는다(방향·사실 여부·주장자·맥락까지 같음)
@@ -1364,6 +1367,7 @@
 - [RATIONALE_RANGE] DR1__002__034 — main_11_04 L26~L26는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__012__010 — footstep_walk_run_19 L70~L70는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__030__038 — white_memory_16 L18~L19는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__061__005 — star_anis_11 L284~L291는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__085__102 — 2x2_love_2ch_17 L239~L241는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__103__027 — juvenile_days_02 L128~L130는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__117__079 — last_kingdom_38 L115~L116는 이 기록의 근거 줄 범위 밖이다
@@ -1422,6 +1426,12 @@
 - [RATIONALE_RANGE] C1__028__018 — boom_the_ghost_27 L45~L47는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__124__068 — rouge_02 L163~L163는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__124__069 — rouge_03 L37~L39는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__149__062 — star_anis_02 L24~L24는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__149__062 — star_anis_23 L156~L157는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__149__064 — star_anis_02 L24~L24는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__149__064 — star_anis_23 L156~L157는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__150__052 — star_anis_02 L24~L24는 이 기록의 근거 줄 범위 밖이다
+- [RATIONALE_RANGE] D1__150__052 — star_anis_23 L156~L157는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] D1__204__008 — admi_04 L111~L111는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] C1__050__006 — main_12_07 L86~L86는 이 기록의 근거 줄 범위 밖이다
 - [RATIONALE_RANGE] C1__053__025 — main_18_05 L2~L2는 이 기록의 근거 줄 범위 밖이다

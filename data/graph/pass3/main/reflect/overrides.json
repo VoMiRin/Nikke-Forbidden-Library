@@ -1,6 +1,6 @@
 {
   "schema_version": "pass3-reflect-overrides-0.1.0",
-  "note": "Pass 3 반영 덮어쓰기(설계 4절). stage 1은 P3F 앞(되살림·끝점·종류 등 P3F가 보고 판정해야 하는 것), stage 2는 P3F 뒤 최종 고정. base_sha = 층 우선순위 직후 layer_sha(move_subject_lines는 받는 기록의 to_base_sha도). 한 기록에 여러 항목이면 적힌 순서대로 입힌다. evidence의 quote는 build가 원문에서 채운다. op: revive·set·add_evidence·drop_evidence·move_subject_lines·rationale·decide(판단 불가 결정)",
+  "note": "Pass 3 반영 덮어쓰기(설계 4절). stage 1은 P3F 앞(되살림·끝점·종류 등 P3F가 보고 판정해야 하는 것), stage 2는 P3F 뒤 최종 고정. base_sha = 층 우선순위 직후 layer_sha(move_subject_lines는 받는 기록의 to_base_sha도). 한 기록에 여러 항목이면 적힌 순서대로 입힌다. evidence의 quote는 build가 원문에서 채운다. op: revive·set·add_evidence·drop_evidence·move_subject_lines·rationale·decide(판단 불가 결정) / 5단계(12-11): 머스탱 분리 swap_ref, 지금 고정점 뒤(P3F 6회차·4단계 다음). base_sha는 층 직후(layer_sha)",
   "entries": [
     {
       "stage": 1,
@@ -588,6 +588,1751 @@
       "decision": "12-10 2회차 안건",
       "note": "clothing_store_03 L106-107(갈래 1 \"볼륨: You.\")은 두 갈래 모두 지휘관을 지목하는 줄이라 지지 근거가 맞고, 반대 근거에 남은 것은 찌꺼기(P3F2__005 판정자, 판정 출력에 반대 근거 빼는 칸 없음)",
       "base_sha": "d10636a4230c015e841b3146730599e0aeacb1a6593dd986014c98a1081cb5dd"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__016__030",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "c57ad7aac4f44efc67dde9989ae9bec2488d3007f0af84227a050ca712bf750e"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__016__031",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "ec026ef00e0b31b9078c44e87d136edba331cb0283962979dd58a9b6f695cf3b"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__061__018",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "13e6c17c6d1c6b78f443ee8b03390fd24b250da457726a647bf776800bd25baf"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__068__031",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "surface:전대 머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          },
+          "pair_from": "entity:char_머스탱"
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "ed65850354bb4f30cff5f08c36bc4b0b9da6d1c60b7f1b48b5445ffe60e33d8d"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__068__032",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "surface:전대 머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          },
+          "pair_from": "entity:char_머스탱"
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "0e603d12ae5f45699464add16176a7a286b125cf07b105baa735e6a0ad61d468"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__068__033",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "surface:전대 머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          },
+          "pair_from": "entity:char_머스탱"
+        },
+        {
+          "field": "claimants",
+          "from": "surface:전대 머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "68a5715f72fc3915107e9c3cac65362302878d82c88f29830cd9f0685c88f204"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__068__034",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "surface:전대 머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          },
+          "pair_from": "entity:char_머스탱"
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "07ef79d7ffba310844b30691c2f7c3891ab9b79205ebf72df0f8a0a7451b314b"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__079__017",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "surface:선대 머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          },
+          "pair_from": "entity:char_머스탱"
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "29bb75920435a1e4ef536d54befb90972790999717d04c7453d76a1fc680e0ee"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__147__048",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "cebfdfeffe8476b3fcda99adabcc5b18e60491611358ea8eff8a53eadb3bd6af"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__147__051",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "d3e2abb4876f8cab4054bb05dcbf2c61aad2562396df0a53ad3102839b6c22da"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__019",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "839d1d300ab1516c10ef4c7490c24b91bb0c1e6c102e45991cad88438f5d3597"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__025",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "ae7d56bfee41d0f9b306af0aef7e09f536ba59e5b7d16ffa5dbea5fc11bad150"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__026",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "656e5bf2e69756a9ceb95c9a03a9684dbe94dd8562ea710213e19ba0db693f3f"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__031",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "9d90839beaaef3e970b3343033387d1cb8a08ddfceaddd9b07343348c8b80832"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__032",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "3830b00a98b59b8d9369833d3e0be8fe70656c4797ce65aec5bd55fe8e115ccd"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__033",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "b257be27de2a9f55946bff50f57422bbefeb3ac803fc9c6d3765c56d198604b3"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__034",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "10dc760bda9fd9e3a85b601c9c1741622e24813b5a77959b4c3c83a9d631b216"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__035",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "2f785b937b76763332416499b290951aa43e8239ea0c7b117261ff8ca54735a1"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__036",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "9b4bfe43f0010b4871fcfff1d5c1fab2ec9509608d623a34916c69cbc53440e2"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__037",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "6d9d4ca7df9188647b23b4e2bf87f7f325971800859a09513541662f4ad2028d"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__038",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "147860bdb6fbdb5a216cc15823d8a9422891e17158654fc65e53604218fada52"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__039",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "667d7dbf22a106ed5cdaa62a2bcde64f48f5977bc3f5ad803455507e67ff99ca"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__040",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "ed4b2403eeb99b2bba6efeea4400d62728448609cbfd9a824b9e1e4941605f1f"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__041",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "f802d89a5ea2b680ac3fbf480fa0dd1d3b106df82acd76e8f5c12f6cf6a85d51"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__042",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "d83b5a8fe3f62629f37ec2a24be2dd93dd520340e4a1d5e9c3b3686349e41c56"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__043",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "d25e8ebd7108f687f007ed9001fa4cbecfcdd9b7de76b7c7c277e5ca21b4ad6c"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__044",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "7871096d9b457a2d5b40eda2bde11abd17079348fba1eedf1366e7c46dde6f89"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__045",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "a05ca34229848bbaf4c5ca968b3a6bfc68fa4c2cdefb597b94764b371e1f91f1"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__047",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "33ebe83b4ac9772dd2154498fd3ec2155b7f8852670b809f4cd23365ff5513ad"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__049",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "4a15a40e3b2661f410653014a8bd67a68c5ec88abbb52908c83ed4d53bffb945"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__050",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "408552ab5839649a3449ba7fb74571bbda822ad2e1ce45baa899acdcab8a3f5a"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__051",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "9c45e84becae0ec3f43c6bd5738e7771fadc1be4c2fe52c549a7065f2b131214"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__052",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "fbfa81368c04cfa1ef5577bdd536c9630cefccbed15aaa7453e8bb1af995b2ce"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__053",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "e1120008ad3480d63f002ef0a655b3ae600ff2d420e2e79fda99287fcc8f208a"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__054",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "db84ec06e415b30a4d3a41a9dc8b3827de4b93f44458400fb858e9f140c8abfe"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__055",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "5184711a85fc08a0c99909de7b4711fa45b66e17d570d1ffe457537174b3282e"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__056",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "2b13b4354cbd0fc870aa951d1ef6ed69f39a2103133438f613671ec4072b4796"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__057",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "86a400ee5c5eac81f1f8ff9714fafd955209d366da025d9cce786ef7434ef17e"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__058",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "82e10e55d24e9b5884705f7a8bdbe7239931418e998fe0a889f35a8177735330"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__059",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "fea78d8699032eaa7c7e43b286ce4334ddfa94b8760862169cd4300ec48450e8"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__060",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "8804bf5149075a1be559c7092500bd4a4e1d4473ea3b446c9dc38fd8f92393c4"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__061",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "2fd1f6d258140f56a90d04999c6dceb0c0b1f561c8cee2ebe4f7498b30735346"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__062",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "291b9bc980c7bf6d9110ecd54bfaf05c0bb0a09324ec62a74552c708eaa1a73f"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__063",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "4d2929f69cd5f91a214c5140742d618ce1fcd59065cf8c6c1405d24232a49ac8"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__064",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "6d869fab5f65a51c955cbef3ada8aacab76fb11fdff42267fa35d236a6076bbd"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__065",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "517d2dce7fbc75524e27c00d04e1cb5fed3f55aa19e4eaf496b29f96405a453d"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__066",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "544e7ca0f1a46208cc1e50c74e6a73595d5fddc39ec4e315ee9c3f7c2c129fec"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__067",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "a33a43cf1bcfa7697cbe30dd2852e7c0c58711af058ef94d5d1b701e1dc48217"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__068",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "d15260a932de95f7de8d07a8d42165bea7bd63066bfb66b54c2f79592c42a9eb"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__069",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "e257461624612636a2b12dc5a75f6b1ab2ca34b210e28ad2f0c4421ee7bbb67d"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__070",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "5687d2730eeb2f38e4e9234c4f58f5d6f51f2762b7e9ddfc2975b530969a082d"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__149__034",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "05a812c0ee55dbc4eda13535c8583609b0227a0e85c00c039a750b4cc4cd15af"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__149__035",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "55ec5ba4dcc7d460d34ea128dcf37fb507a27a9cc2a684b173d16e125c811133"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__149__046",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "7dc830b93068f15a4306a515cf6007d73e6d288fa645f23a16b40cde865f415e"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__149__047",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "f598cb2e079772b2ebf01694447c1fca45e81f590523c3bb5e25f436b9a115d5"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__149__049",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "cca3b352df5f0d9cbaecbedde3591cc6db1ac36d1e414a955a37cbf34e710100"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__191__006",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "08cc93cd13e546ab41bab27b42608aa9ff29242590d5363e7edb2a51547c27f2"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__191__007",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "bd211cf085638ee47bc6350619a41051c35e5f4678137ffc1afab612e687b91d"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__191__008",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "4f37cb5ee484b7975023d59ada1f81cee805e74b5dd23ce664ed4c1587c919eb"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__195__039",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "d9299e8e9d36cd86e54dadee14b64399c5e60794a46b39b2da1eca13b4e8d1ac"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__195__040",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "5e359e0dc4b292ec5c49d2f3d5c9960abd0a912737742c482c82252ff3d3e0b0"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__195__041",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "9f118555e12f4ba20a68bf4c93872ae861c127efa745f49a92cac925c1f48a3b"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__195__047",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "0eb882e090823de08429cd680df24f3eb0818b886dba6a2e600129707082959d"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__195__050",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "e0fca311c86c5bdede775adec60f1fbb535564fa63cf3fc1fdf5c47b69e556d2"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__195__051",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "9b5f3cfb92d9f6c4f5b79e8af6d39d636e0926c6e23643441e75ad6014543b25"
+    },
+    {
+      "stage": 5,
+      "link_id": "DI2__009__001",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "A: 근거가 모두 pretty_star·footstep_walk_run·star_anis_00~22 = 아버지",
+      "base_sha": "1af49325e31fe624dd4ca36f691ac43cde752c3d5644a39de477ac99ad8c775f"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__079__005",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "claimants",
+          "from": "surface:선대 머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "J: pretty_star_08 L63-65 아버지 머스탱의 추궁. star_anis_23 L44-45는 '선대'임을 보이는 보조 근거",
+      "base_sha": "890d01cabbe490c5ce53e73bc9bd85a328c633a78d0815c8103f038a27311425"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__079__060",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "claimants",
+          "from": "surface:선대 머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "J: pretty_star_08 L67-80 같은 장면 재반박",
+      "base_sha": "4d6f1a5954fb4991903a2aad05e7ee45e2e144d47a209c06b3f285f645c89f23"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__046",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "J: star_anis_05·18·22, 23 L106·L120-121 모두 아버지와 아들 대화",
+      "base_sha": "cac038d81e2c46f799ec201a5c0cdb11f0d1c2584a859762e2652e2ed3051dde"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__071",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "J: star_anis_23 L61-75: 아버지의 신분을 넘겨받겠다는 제안. 자기 고리가 아니라 아버지와의 기록으로 둠",
+      "base_sha": "ae68e58ece484a2651da3b68c03edd52e172ee094fc73f1bec46cfd6140e54a6"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__072",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        },
+        {
+          "field": "claimants",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "J: L96-98 거절하는 쪽이 아버지",
+      "base_sha": "24e892d2468368d1ab8514ddbe5691234c9854437a561a0d9d0b5f6b4c5c561c"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__073",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "J: L106-116 아버지가 장치를 부수고 승낙",
+      "base_sha": "8c4924c76824fa945bcd3e9b9a37482b900ddb173851fdea02f8460091854f89"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__074",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "J: L116-118 '당신의 무덤에 침을'. 앞 기록 D1__148__070도 A 갈래라 사슬 쌍이 같음",
+      "base_sha": "379c099a7f5cac3002da1939e315177eb16909c6d94609ec3911e72186961582"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__148__075",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "J: L151-181: 경계(L146) 뒤 한슨이 머스탱으로 인정받음. 071~074와 사슬이 이어지도록 같은 쌍으로 둠",
+      "base_sha": "7020beb3828d7cff9a195eea33f7dd0d759988b732811f0cdcb20268209f9700"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__149__055",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "target",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "J: L44-45 에닉: '현존하는 머스탱을 죽이고' = 아버지",
+      "base_sha": "35a46ebdd0db935aee394b27165b86d6130b4880eb4d27909027cb981be5f912"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__140__003",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "J: coins_in_rush_20 L55 '예전에 내 신세'. fatal_maid_04 L78-80·L97: 벨벳과 함께 나쁜 짓 하던 때 = 쉐이드 해체(승계) 전",
+      "base_sha": "545bec339111ff38f6ee629ac8cea979a2daf257af1cb39f96933f114aa23ae9"
+    },
+    {
+      "stage": 5,
+      "link_id": "D1__140__004",
+      "op": "swap_ref",
+      "swaps": [
+        {
+          "field": "subject",
+          "from": "entity:char_머스탱",
+          "to": {
+            "ref": "entity",
+            "entity_id": "char2_구머스탱",
+            "name": "(구)머스탱",
+            "entity_type": "character"
+          }
+        }
+      ],
+      "decision": "머스탱 분리 12-10",
+      "note": "J: L56 수긍하는 화자는 지금 머스탱(한슨), 빚진 일은 아버지 때",
+      "base_sha": "f6c5cb9c5dea7cb2c79a97c9f61f4206a0492f4d64e27cbb022fb260f6046985"
     }
   ]
 }

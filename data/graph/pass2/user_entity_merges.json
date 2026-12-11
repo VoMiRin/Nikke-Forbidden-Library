@@ -1,6 +1,6 @@
 {
   "schema_version": "pass2-user-entity-merges-0.1.0",
-  "note": "D-pre: C 병합 제안 승인(2026-11-25 사용자, docs/graphrag/GRAPH_RAG_PASS2_D_PRE_MERGES.md). scoped_aliases는 title_ids 안에서만, id_merges·kind_redirects는 전역. 등록부 파일은 고치지 않는다 / DR 앞 D 병합 제안 승인(2026-12-02 사용자, docs/graphrag/GRAPH_RAG_PASS2_D_DR_MERGES.md): approval_id DR#n",
+  "note": "D-pre: C 병합 제안 승인(2026-11-25 사용자, docs/graphrag/GRAPH_RAG_PASS2_D_PRE_MERGES.md). scoped_aliases는 title_ids 안에서만, id_merges·kind_redirects는 전역. 등록부 파일은 고치지 않는다 / DR 앞 D 병합 제안 승인(2026-12-02 사용자, docs/graphrag/GRAPH_RAG_PASS2_D_DR_MERGES.md): approval_id DR#n / late_id_merges(2026-12-11): Pass 3 반영 도구·Pass 4만 읽는 전역 ID 합침(pass2-d는 읽지 않음)",
   "scoped_aliases": [
     {
       "surface": "Ark Zero Express",
@@ -2084,6 +2084,14 @@
         "entity_type": "item"
       },
       "approval_id": "#100"
+    }
+  ],
+  "late_id_merges": [
+    {
+      "from": "char_한슨",
+      "to": "char_머스탱",
+      "approval_id": "머스탱 분리 12-10",
+      "note": "한슨이 아버지 머스탱의 신분을 이어받아 머스탱으로 산다(star_anis_23). 같은 사람은 한 대상. 아버지는 char2_구머스탱. Pass 3 반영 도구(덮어쓰기 5단계 뒤)와 Pass 4만 읽는다: pass2-d가 읽으면 다음 D finish 때 Pass 2 병합본이 바뀌어 Pass 3 층 도장이 깨진다"
     }
   ]
 }
