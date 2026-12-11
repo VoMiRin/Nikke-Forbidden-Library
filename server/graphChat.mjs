@@ -122,13 +122,14 @@ function precedingQuotes(prefix) {
   return quotes.flatMap(q => q.split(/…|\(중략\)/u)).filter(q => q.length >= 6);
 }
 
+export const CITATION_BRACKETS = /\[([^\s\]]+)\s+(L\d+(?:\s*[-~–]\s*L?\d+)?(?:\s*,\s*L\d+(?:\s*[-~–]\s*L?\d+)?)*)\]/g;
+
 export function checkCitations(g, rawAnswer, lines, refs, scripts = new Map()) {
   const citations = [];
   const sources = new Map();
   const citationSummary = { status: 'none', shown: 0, refOnly: 0, outside: 0, quoteMiss: 0 };
   const range = /L(\d+)(?:\s*[-~–]\s*L?(\d+))?/g;
-  const brackets = /\[([^\s\]]+)\s+(L\d+(?:\s*[-~–]\s*L?\d+)?(?:\s*,\s*L\d+(?:\s*[-~–]\s*L?\d+)?)*)\]/g;
-  const answer = rawAnswer.replace(brackets, (text, sceneId, ranges, index) => {
+  const answer = rawAnswer.replace(CITATION_BRACKETS, (text, sceneId, ranges, index) => {
     const scene = g.get('SELECT t.title, s.sub_title FROM scenes s JOIN titles t USING(title_id) WHERE s.scene_id = ?', sceneId);
     const pieces = precedingQuotes(rawAnswer.slice(0, index));
     let unconfirmed = false;
