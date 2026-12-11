@@ -28,6 +28,7 @@ type AskResponse = {
   groundingSupportCount: number;
   tokenUsage?: TokenUsage | null;
   askLogId?: string | null;
+  graphSummary?: string;
 };
 
 const ASK_RECOVERY_POLL_INTERVAL_MS = 2_000;
@@ -54,6 +55,16 @@ const readResponsePayload = async (result: Response): Promise<Record<string, unk
   }
 };
 
+const graphSummary = (payload: Record<string, unknown>): string | undefined => {
+  const { graph, citationSummary } = payload;
+  if (!isRecord(graph) || !isRecord(citationSummary)) return undefined;
+  if (citationSummary.status === 'none') return '인용 없는 답변입니다.';
+  const { shown, refOnly, outside } = citationSummary;
+  if (typeof shown !== 'number' || typeof refOnly !== 'number' || typeof outside !== 'number'
+    || typeof graph.rounds !== 'number' || !Array.isArray(graph.toolCalls)) return undefined;
+  return `조회 바퀴 ${graph.rounds} · 도구 ${graph.toolCalls.length}번 · 인용 ${shown + refOnly}곳 확인, ${outside}곳 확인 안 됨`;
+};
+
 const normalizeAskResponse = (payload: Record<string, unknown>): AskResponse | null => {
   if (typeof payload.answer !== 'string' || typeof payload.model !== 'string') {
     return null;
@@ -69,6 +80,7 @@ const normalizeAskResponse = (payload: Record<string, unknown>): AskResponse | n
     : null;
 
   return {
+    ...(import.meta.env.DEV && { graphSummary: graphSummary(payload) }),
     answer: payload.answer,
     model: payload.model,
     grounded: payload.grounded === true,
@@ -140,8 +152,7 @@ const fetchRecoveryResult = async (requestId: string, signal: AbortSignal) => {
 };
 
 const requestInitialAnswer = async (
-  prompt: string,
-  requestId: string,
+  body: { prompt: string; requestId: string; mode?: FormDataEntryValue | null },
   signal: AbortSignal
 ): Promise<AskResponse | null> => {
   let result: Response;
@@ -154,7 +165,7 @@ const requestInitialAnswer = async (
         accept: 'application/json',
         'content-type': 'application/json',
       },
-      body: JSON.stringify({ prompt, requestId }),
+      body: JSON.stringify(body),
       signal,
     });
   } catch (requestError) {
@@ -488,8 +499,7 @@ export const AiAskPanel: React.FC = () => {
 
     let initialDeadlineId = 0;
     const initialRequestPromise = requestInitialAnswer(
-      prompt.trim(),
-      requestId,
+      { prompt: prompt.trim(), requestId, ...(import.meta.env.DEV && { mode: new FormData(event.currentTarget).get('mode') }) },
       postController.signal
     );
     const initialDeadlinePromise = new Promise<null>((resolve) => {
@@ -641,6 +651,14 @@ export const AiAskPanel: React.FC = () => {
           <p className="text-xs leading-[1.6] text-nikke-text-muted">
             질문과 답변은 위키 품질 개선을 위해 저장될 수 있습니다. · {prompt.length} / 1200
           </p>
+          {import.meta.env.DEV && (
+            <select name="mode" aria-label="방식 고르기" defaultValue="file_search" disabled={isSubmitting}
+              className="min-h-11 rounded-lg border border-nikke-border bg-nikke-surface px-2 text-sm text-nikke-text-primary">
+              <option value="file_search">지금 방식 (File Search)</option>
+              <option value="graph_pack">그래프: 첫 묶음만</option>
+              <option value="graph_tools">그래프: 첫 묶음 + 도구</option>
+            </select>
+          )}
           <button
             type="submit"
             disabled={!canSubmit}
@@ -691,6 +709,9 @@ export const AiAskPanel: React.FC = () => {
           <div className="pt-6">
             <AnswerBlock answer={response.answer} />
           </div>
+          {import.meta.env.DEV && response.graphSummary && (
+            <p className="mt-2 text-xs text-nikke-text-muted">{response.graphSummary}</p>
+          )}
           {(response.sources.length > 0 || response.groundingChunkCount > 0) && (
             <div className="mt-7">
               <p className="mb-2.5 text-xs text-nikke-text-muted">근거 {response.groundingChunkCount}개</p>

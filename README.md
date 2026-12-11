@@ -41,7 +41,7 @@ npm run dev
 별도로 `npm run search-api`를 실행할 필요가 없습니다. 포트가 사용 중이면 Vite가 표시하는 주소를 사용하세요.
 개발용 API는 빈 로컬 포트를 자동으로 선택하고 해당 개발 화면에서만 연결합니다.
 
-AI Chat은 **`gemini-4-argon` + Flex**로 고정됩니다. 개발용 키가 없으면 실행을 중단하고,
+AI Chat은 **`gemini-4-hydrogen` + Flex**로 고정됩니다. 개발용 키가 없으면 실행을 중단하고,
 할당량 초과나 Flex 오류가 나도 운영 키·다른 모델·Standard 요금으로 전환하지 않습니다.
 개발 모드에서는 SDK·Node 통신·프록시의 응답 대기 제한과 화면의 전체 결과 조회 시간 제한을 해제합니다.
 Google에는 `X-Server-Timeout: 3600`으로 1시간의 처리 시간을 요청하지만, 이는 보장되는 제한이 아닙니다.
@@ -53,12 +53,19 @@ Google이 먼저 504 등의 오류를 반환하거나 연결이 끊어지면 실
 `npm run search-api`와 배포는 기존 `.env.local`/운영 환경변수의 키·모델 설정을 사용합니다.
 개발 전용 파일의 `DEV_*` 값은 배포 설정이나 브라우저 코드에 포함되지 않습니다.
 
-공식 문서: [Gemini 4 Argon](https://ai.google.dev/gemini-api/docs/models/gemini-4-argon),
+공식 문서: [Gemini 4 Hydrogen](https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen),
 [Flex 요청 설정](https://ai.google.dev/gemini-api/docs/generate-content/flex-inference).
 
 `npm run dev`는 실행 전에 아래 생성 자산을 자동으로 만듭니다.
 - `public/script-manifest.json`
 - `public/search-index.json`
+
+### 지식 그래프 조회 (로컬)
+
+`npm run kg:mcp`는 지식 그래프 파일(`data/graph/kg/nikke_graph.db`)을 읽기 전용으로 여는 로컬 MCP 서버(표준 입출력)를 실행합니다.
+MCP를 지원하는 클라이언트에 명령 `node scripts/graph/kg-mcp.mjs`를 등록하면 조회 도구 일곱 개를 쓸 수 있습니다.
+모델을 부르지 않으므로 여는 데 드는 요금은 없습니다. 그래프 파일은 저장소에 들어 있지 않으며 `node scripts/graph/kg-build.mjs build`로 만듭니다.
+명령줄에서 바로 볼 때는 `node scripts/graph/kg-query.mjs ask "<질문>"`을 씁니다.
 
 ## 깃허브에 푸시할때
 ```bash

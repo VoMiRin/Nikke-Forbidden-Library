@@ -7,7 +7,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 
-test('development API uses only Argon Flex and recovers answers locally without Firestore', async t => {
+test('development API uses only Hydrogen Flex and recovers answers locally without Firestore', async t => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'nikke-dev-api-'));
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
   const hookPath = path.join(dir, 'mock-provider.mjs');
@@ -22,7 +22,7 @@ test('development API uses only Argon Flex and recovers answers locally without 
       }
       const body = JSON.parse(options.body);
       await fs.appendFile(${JSON.stringify(requestsPath)}, JSON.stringify({
-        url: String(url), body, key: new Headers(options.headers).get('x-goog-api-key')
+        url: String(url), body, usesDevKey: new Headers(options.headers).get('x-goog-api-key') === 'dev-integration-key'
       }) + '\\n');
       await new Promise(resolve => setTimeout(resolve, 200));
       const failure = body.contents[0].parts[0].text === 'fail';
@@ -45,7 +45,7 @@ test('development API uses only Argon Flex and recovers answers locally without 
       GEMINI_RETRY_COUNT: '0', GEMINI_COUNT_TOKENS_BEFORE_REQUEST: '0',
       ASK_LOG_STORAGE: 'firestore', ASK_LOG_INCLUDE_ANSWER: '0',
       ASK_RATE_LIMIT_MAX_REQUESTS: '100', ASK_GLOBAL_RATE_LIMIT_MAX_REQUESTS: '100',
-      SCRIPT_MANIFEST_PATH: manifestPath,
+      SCRIPT_MANIFEST_PATH: manifestPath, DEV_GRAPH_DB: path.join(dir, 'missing.db'),
     },
     stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
   });
@@ -80,7 +80,7 @@ test('development API uses only Argon Flex and recovers answers locally without 
   assert.equal(pending.status, 202);
   const answer = await post;
   assert.equal(answer.status, 200);
-  assert.equal((await answer.json()).model, 'gemini-4-argon');
+  assert.equal((await answer.json()).model, 'gemini-4-hydrogen');
   const recovery = await fetch(`${base}/api/ask/result?requestId=${requestId}`);
   assert.equal(recovery.status, 200);
   assert.equal((await recovery.json()).answer, '개발용 답변');
@@ -96,8 +96,8 @@ test('development API uses only Argon Flex and recovers answers locally without 
   const requests = (await fs.readFile(requestsPath, 'utf8')).trim().split('\n').map(JSON.parse);
   assert.equal(requests.length, 2, 'daily quota errors must not use another model or key');
   for (const request of requests) {
-    assert.match(request.url, /models\/gemini-4-argon:generateContent/);
-    assert.equal(request.key, 'dev-integration-key');
+    assert.match(request.url, /models\/gemini-4-hydrogen:generateContent/);
+    assert.ok(request.usesDevKey);
     assert.equal(request.body.serviceTier, 'flex');
     assert.deepEqual(request.body.tools, [{ fileSearch: { fileSearchStoreNames: ['fileSearchStores/test-existing'] } }]);
   }

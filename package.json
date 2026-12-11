@@ -21,7 +21,8 @@
     "test:deploy-flow": "node --test scripts/deploy.test.mjs",
     "test": "node --test scripts/*.test.mjs",
     "deploy": "bash scripts/deploy.sh",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "kg:mcp": "node scripts/graph/kg-mcp.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.1.0",
@@ -29,6 +30,7 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

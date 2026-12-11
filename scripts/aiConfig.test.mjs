@@ -14,7 +14,7 @@ const fixture = async t => {
   return rootDir;
 };
 
-test('development fixes Argon/Flex, reuses the store, and never mutates operational settings', async t => {
+test('development fixes Hydrogen/Flex, reuses the store, and never mutates operational settings', async t => {
   const rootDir = await fixture(t);
   const env = {
     GEMINI_API_KEY: 'operational-test-key', GEMINI_MODEL: 'operational-model',
@@ -23,7 +23,7 @@ test('development fixes Argon/Flex, reuses the store, and never mutates operatio
   const original = { ...env };
   const config = await loadAiConfig({ rootDir, env, development: true });
   assert.equal(config.apiKey, 'dev-test-key');
-  assert.equal(config.model, 'gemini-4-argon');
+  assert.equal(config.model, 'gemini-4-hydrogen');
   assert.equal(config.fallbackModel, '');
   assert.equal(config.fileSearchStore, 'fileSearchStores/existing');
   assert.equal(config.requestConfig.serviceTier, 'flex');
@@ -35,7 +35,7 @@ test('development fixes Argon/Flex, reuses the store, and never mutates operatio
   let attempts = 0;
   await assert.rejects(router.generate({ config: config.requestConfig }, async request => {
     attempts += 1;
-    assert.equal(request.model, 'gemini-4-argon');
+    assert.equal(request.model, 'gemini-4-hydrogen');
     assert.equal(request.config.serviceTier, 'flex');
     throw new Error('429 daily request quota exceeded');
   }), /daily request quota/);
@@ -98,7 +98,7 @@ test('installed SDK sends Flex at the API request level alongside File Search', 
     model: config.model, contents: 'test',
     config: { ...config.requestConfig, tools: [{ fileSearch: { fileSearchStoreNames: [config.fileSearchStore] } }] },
   });
-  assert.match(captured.url, /generativelanguage\.googleapis\.com\/.*models\/gemini-4-argon:generateContent/);
+  assert.match(captured.url, /generativelanguage\.googleapis\.com\/.*models\/gemini-4-hydrogen:generateContent/);
   assert.equal(captured.headers.get('x-goog-api-key'), 'dev-test-key');
   assert.equal(captured.headers.get('x-server-timeout'), '3600');
   assert.equal(captured.signal, undefined, 'the SDK must not install a local timeout signal');

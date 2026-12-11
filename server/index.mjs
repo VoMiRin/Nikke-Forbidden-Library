@@ -49,6 +49,8 @@ await loadEnvFile(path.join(rootDir, '.env'));
 
 const development = process.argv.includes('--dev');
 const aiConfig = await loadAiConfig({ rootDir, development });
+const graphChat = development ? await import('./graphChat.mjs') : null;
+const chatGraph = graphChat?.openChatGraph(aiConfig.graphSettings);
 if (development) {
   const { configureDevelopmentTransport } = await import('./devTransport.mjs');
   await configureDevelopmentTransport();
@@ -437,7 +439,7 @@ const generateContentWithRetry = async (
   throw lastError;
 };
 
-const countTokensIfEnabled = async (client, request) => {
+const countTokensIfEnabled = async (client, request, logError = true) => {
   if (!geminiCountTokensBeforeRequest) return null;
 
   try {
@@ -447,7 +449,7 @@ const countTokensIfEnabled = async (client, request) => {
       config: request.config,
     });
   } catch (error) {
-    console.warn('Gemini countTokens failed:', error);
+    if (logError) console.warn('Gemini countTokens failed:', error);
     return null;
   }
 };
@@ -640,6 +642,8 @@ const saveAskLog = async ({
   model,
   tokenUsage = null,
   grounding = null,
+  rawAnswer,
+  graphMode,
   generationStatus = 'completed',
   failureCode = null,
   failureMessage = null,
@@ -673,7 +677,7 @@ const saveAskLog = async ({
     groundingChunkCount: grounding?.groundingChunkCount ?? 0,
     groundingSupportCount: grounding?.groundingSupportCount ?? 0,
     tokenUsage,
-    origin: request.headers.origin?.toString() ?? null,
+    ...(graphMode ? { mode: graphMode, ...grounding, rawAnswer } : { origin: request.headers.origin?.toString() ?? null }),
   };
 
   if (failureCode) {
@@ -707,16 +711,21 @@ const saveAskLog = async ({
 };
 
 let sourceLookupPromise;
+let graphScripts;
 const getSourceLookup = () => {
   if (!sourceLookupPromise) {
     const manifestPath = process.env.SCRIPT_MANIFEST_PATH ?? path.join(rootDir, 'public', 'script-manifest.json');
     sourceLookupPromise = fs.readFile(manifestPath, 'utf8')
-      .then(raw => createGroundingResolver(JSON.parse(raw), script => {
-        const scriptsRoot = path.resolve(process.env.SCRIPT_SOURCE_ROOT ?? path.join(rootDir, 'public/scripts'));
-        const sourcePath = path.resolve(scriptsRoot, script.categoryKey, script.mainChapterFile);
-        if (!sourcePath.startsWith(scriptsRoot + path.sep)) throw new Error('Invalid script source path');
-        return fs.readFile(sourcePath, 'utf8');
-      }, error => console.warn('Scene source link unavailable:', error.message)))
+      .then(raw => {
+        const manifest = JSON.parse(raw);
+        if (chatGraph) graphScripts = new Map(manifest.map(script => [script.id, script]));
+        return createGroundingResolver(manifest, script => {
+          const scriptsRoot = path.resolve(process.env.SCRIPT_SOURCE_ROOT ?? path.join(rootDir, 'public/scripts'));
+          const sourcePath = path.resolve(scriptsRoot, script.categoryKey, script.mainChapterFile);
+          if (!sourcePath.startsWith(scriptsRoot + path.sep)) throw new Error('Invalid script source path');
+          return fs.readFile(sourcePath, 'utf8');
+        }, error => console.warn('Scene source link unavailable:', error.message));
+      })
       .catch(error => {
         sourceLookupPromise = null;
         console.warn('Source links unavailable: could not read script manifest.', error.message);
@@ -724,6 +733,67 @@ const getSourceLookup = () => {
       });
   }
   return sourceLookupPromise;
+};
+
+const generateFileSearchAnswer = async (client, prompt, model, setModel) => {
+  const geminiRequest = {
+    model,
+    contents: prompt,
+    config: {
+      ...aiConfig.requestConfig,
+      systemInstruction: development ? DEVELOPMENT_SYSTEM_INSTRUCTION : SYSTEM_INSTRUCTION,
+      tools: [
+        {
+          fileSearch: {
+            fileSearchStoreNames: [geminiFileSearchStore],
+          },
+        },
+      ],
+    },
+  };
+  let countedTokens = null;
+  const generated = await geminiFallbackRouter.generate(
+    geminiRequest,
+    async (routedRequest) => {
+      setModel(routedRequest.model);
+      countedTokens = await countTokensIfEnabled(client, routedRequest);
+      return generateContentWithRetry(client, routedRequest);
+    }
+  );
+  const geminiResponse = generated.response;
+  setModel(generated.model);
+
+  if (generated.fallbackReason === 'primary_daily_quota') {
+    console.warn('Gemini primary daily quota exhausted; switched to fallback model:', {
+      primaryModel: geminiModel,
+      fallbackModel: generated.model,
+    });
+  }
+
+  const tokenUsage = buildTokenUsage(geminiResponse, countedTokens);
+
+  const groundingMetadata = geminiResponse.candidates?.[0]?.groundingMetadata;
+  const grounding = await (await getSourceLookup())(groundingMetadata);
+
+  const answer = geminiResponse.text ?? '';
+  const failure = !grounding.grounded ? { code: 'UNGROUNDED_RESPONSE',
+    message: '검색 근거가 충분한 답변을 생성하지 못했습니다. 질문을 조금 더 구체적으로 바꿔 주세요.' } : null;
+
+  if (tokenUsage && !failure) {
+    console.info('Ask token usage:', {
+      model: generated.model,
+      promptTokens: tokenUsage.promptTokenCount,
+      outputTokens: tokenUsage.candidatesTokenCount,
+      toolTokens: tokenUsage.toolUsePromptTokenCount,
+      totalTokens: tokenUsage.totalTokenCount,
+      estimatedInputTokens: tokenUsage.estimatedInputTokenCount,
+      // Count queries reported in this response, not guaranteed internal search executions.
+      searchCount: groundingMetadata?.retrievalQueries?.length ?? 0,
+      searchQueries: groundingMetadata?.retrievalQueries ?? [],
+    });
+  }
+
+  return { answer, tokenUsage, grounding, failure };
 };
 
 const handleAskRequest = async (request, response) => {
@@ -768,7 +838,7 @@ const handleAskRequest = async (request, response) => {
     return;
   }
 
-  if (!geminiFileSearchStore) {
+  if (!development && !geminiFileSearchStore) {
     writeJson(request, response, 503, {
       error: 'Gemini File Search store is not configured.',
     });
@@ -782,6 +852,16 @@ const handleAskRequest = async (request, response) => {
     writeJson(request, response, 400, {
       error: error instanceof Error ? error.message : 'Invalid request body.',
     });
+    return;
+  }
+
+  const graphMode = development && (body.mode === 'graph_pack' || body.mode === 'graph_tools') ? body.mode : null;
+  if (graphMode && !chatGraph) {
+    writeJson(request, response, 503, { error: graphChat.MISSING_GRAPH });
+    return;
+  }
+  if (development && !graphMode && !geminiFileSearchStore) {
+    writeJson(request, response, 503, { error: 'Gemini File Search store is not configured.' });
     return;
   }
 
@@ -807,7 +887,7 @@ const handleAskRequest = async (request, response) => {
     ?? `ask_${Date.now().toString(36)}_${randomUUID().replaceAll('-', '').slice(0, 12)}`;
   const askCreatedAt = new Date().toISOString();
   let activeGeminiModel = geminiFallbackRouter.getPreferredModel();
-  const saveAskFailure = async (failureCode, failureMessage) => {
+  const saveAskFailure = async (failureCode, failureMessage, result) => {
     await saveAskLog({
       documentId: askLogId,
       request,
@@ -816,6 +896,8 @@ const handleAskRequest = async (request, response) => {
       generationStatus: 'failed',
       failureCode,
       failureMessage,
+      graphMode,
+      ...result,
       createdAt: askCreatedAt,
     }).catch((logError) => {
       console.warn('Could not save failed ask state:', logError);
@@ -829,6 +911,7 @@ const handleAskRequest = async (request, response) => {
       prompt,
       model: activeGeminiModel,
       generationStatus: 'processing',
+      graphMode,
       createdAt: askCreatedAt,
     });
   } catch (logError) {
@@ -844,72 +927,27 @@ const handleAskRequest = async (request, response) => {
 
   try {
     const client = getGeminiClient();
-    const geminiRequest = {
-      model: activeGeminiModel,
-      contents: prompt,
-      config: {
-        ...aiConfig.requestConfig,
-        systemInstruction: development ? DEVELOPMENT_SYSTEM_INSTRUCTION : SYSTEM_INSTRUCTION,
-        tools: [
-          {
-            fileSearch: {
-              fileSearchStoreNames: [geminiFileSearchStore],
-            },
-          },
-        ],
-      },
-    };
-    let countedTokens = null;
-    const generated = await geminiFallbackRouter.generate(
-      geminiRequest,
-      async (routedRequest) => {
-        activeGeminiModel = routedRequest.model;
-        countedTokens = await countTokensIfEnabled(client, routedRequest);
-        return generateContentWithRetry(client, routedRequest);
-      }
-    );
-    const geminiResponse = generated.response;
-    activeGeminiModel = generated.model;
-
-    if (generated.fallbackReason === 'primary_daily_quota') {
-      console.warn('Gemini primary daily quota exhausted; switched to fallback model:', {
-        primaryModel: geminiModel,
-        fallbackModel: activeGeminiModel,
+    let result;
+    if (graphMode) {
+      await getSourceLookup();
+      result = await graphChat.runGraphChat({
+        context: chatGraph, mode: graphMode, prompt, aiConfig, scripts: graphScripts,
+        generate: req => generateContentWithRetry(client, req),
+        countTokens: req => countTokensIfEnabled(client, req, false),
       });
+      graphChat.logGraphUsage(result);
+    } else {
+      result = await generateFileSearchAnswer(client, prompt, activeGeminiModel, model => { activeGeminiModel = model; });
     }
-
-    const tokenUsage = buildTokenUsage(geminiResponse, countedTokens);
-
-    const groundingMetadata = geminiResponse.candidates?.[0]?.groundingMetadata;
-    const grounding = await (await getSourceLookup())(groundingMetadata);
-
-    if (!grounding.grounded) {
-      const failureMessage = '검색 근거가 충분한 답변을 생성하지 못했습니다. 질문을 조금 더 구체적으로 바꿔 주세요.';
-      await saveAskFailure('UNGROUNDED_RESPONSE', failureMessage);
+    const { answer, tokenUsage, grounding, rawAnswer, failure } = result;
+    if (failure) {
+      await saveAskFailure(failure.code, failure.message, graphMode ? { answer, tokenUsage, grounding, rawAnswer } : {});
       generationPhase = 'failed';
       writeJson(request, response, 502, {
-        error: failureMessage,
-        answer: geminiResponse.text ?? '',
-        model: activeGeminiModel,
-        tokenUsage,
+        error: failure.message, answer, model: activeGeminiModel, tokenUsage,
+        ...(graphMode && { status: 'failed', failureCode: failure.code, ...grounding }),
       });
       return;
-    }
-
-    const answer = geminiResponse.text ?? '';
-
-    if (tokenUsage) {
-      console.info('Ask token usage:', {
-        model: activeGeminiModel,
-        promptTokens: tokenUsage.promptTokenCount,
-        outputTokens: tokenUsage.candidatesTokenCount,
-        toolTokens: tokenUsage.toolUsePromptTokenCount,
-        totalTokens: tokenUsage.totalTokenCount,
-        estimatedInputTokens: tokenUsage.estimatedInputTokenCount,
-        // Count queries reported in this response, not guaranteed internal search executions.
-        searchCount: groundingMetadata?.retrievalQueries?.length ?? 0,
-        searchQueries: groundingMetadata?.retrievalQueries ?? [],
-      });
     }
 
     let savedAskLogId;
@@ -921,7 +959,7 @@ const handleAskRequest = async (request, response) => {
         answer,
         model: activeGeminiModel,
         tokenUsage,
-        grounding,
+        grounding, rawAnswer, graphMode,
         generationStatus: 'completed',
         createdAt: askCreatedAt,
       });
@@ -929,7 +967,7 @@ const handleAskRequest = async (request, response) => {
       console.warn('Could not confirm completed ask log write:', logError);
 
       const persistedRecoveryResult = await readAskLogFromFirestore(askLogId)
-        .then((logEntry) => buildAskRecoveryResult(askLogId, logEntry))
+        .then((logEntry) => buildAskRecoveryResult(askLogId, logEntry, development))
         .catch((readError) => {
           console.warn('Could not verify completed ask log after write failure:', readError);
           return null;
@@ -960,6 +998,7 @@ const handleAskRequest = async (request, response) => {
       model: activeGeminiModel,
       tokenUsage,
       askLogId: savedAskLogId,
+      ...(graphMode && { status: 'completed' }),
       ...grounding,
     }, {
       'cache-control': 'no-store',
@@ -970,8 +1009,12 @@ const handleAskRequest = async (request, response) => {
       return;
     }
 
-    console.error('Ask request failed:', error);
     const { payload, code, status, message } = getGeminiErrorDetails(error);
+    if (graphMode) {
+      console.error('Graph ask request failed: %j', { code, status, message: graphChat.providerMessage(message, aiConfig.apiKey) });
+    } else {
+      console.error('Ask request failed:', error);
+    }
 
     if (isGeminiRateLimitError(error)) {
       const retryAfterSeconds = setGeminiProviderCooldown(error);
@@ -989,7 +1032,7 @@ const handleAskRequest = async (request, response) => {
     const failureMessage = 'AI 답변 생성을 완료하지 못했습니다. 잠시 후 다시 질문해 주세요.';
     await saveAskFailure(status ?? 'PROVIDER_ERROR', failureMessage);
     writeJson(request, response, Number(code) === 503 ? 503 : 500, {
-      error: payload?.error?.message ?? message ?? failureMessage,
+      error: graphMode ? failureMessage : payload?.error?.message ?? message ?? failureMessage,
       status,
     });
   }
@@ -1016,7 +1059,7 @@ const handleAskResultRequest = async (request, response, url) => {
     const logEntry = development
       ? developmentAskLogs.get(requestId)
       : await readAskLogFromFirestore(requestId);
-    const recoveryResult = buildAskRecoveryResult(requestId, logEntry);
+    const recoveryResult = buildAskRecoveryResult(requestId, logEntry, development);
 
     if (recoveryResult.state === 'not_found') {
       writeJson(request, response, 404, {
@@ -1030,6 +1073,10 @@ const handleAskResultRequest = async (request, response, url) => {
       return;
     }
 
+    if (development && recoveryResult.graphFailure) {
+      writeJson(request, response, 502, recoveryResult.graphFailure, { 'cache-control': 'no-store' });
+      return;
+    }
     if (recoveryResult.state === 'failed') {
       writeJson(request, response, 422, {
         status: 'failed',

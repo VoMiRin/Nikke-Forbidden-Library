@@ -53,20 +53,24 @@ const normalizeSources = (sources) => {
     }));
 };
 
-export const buildRecoveredAskResponse = (documentId, logEntry) => {
+export const buildRecoveredAskResponse = (documentId, logEntry, development = false) => {
   if (!logEntry || typeof logEntry !== 'object' || typeof logEntry.answer !== 'string') {
     return null;
   }
 
   const groundingChunkCount = Number(logEntry.groundingChunkCount ?? 0);
   const groundingSupportCount = Number(logEntry.groundingSupportCount ?? 0);
-  const sources = normalizeSources(logEntry.sources);
+  const graph = development && logEntry.graph;
+  const sources = graph ? logEntry.sources : normalizeSources(logEntry.sources);
 
   return {
     status: 'completed',
     answer: logEntry.answer,
     model: typeof logEntry.model === 'string' ? logEntry.model : '',
-    grounded: true,
+    grounded: graph ? logEntry.grounded : true,
+    ...(graph && {
+      mode: logEntry.mode, graph: logEntry.graph, citations: logEntry.citations, citationSummary: logEntry.citationSummary,
+    }),
     sources,
     groundingChunkCount: Number.isFinite(groundingChunkCount) ? groundingChunkCount : 0,
     groundingSupportCount: Number.isFinite(groundingSupportCount) ? groundingSupportCount : 0,
@@ -77,11 +81,15 @@ export const buildRecoveredAskResponse = (documentId, logEntry) => {
   };
 };
 
-export const buildAskRecoveryResult = (documentId, logEntry) => {
+export const buildAskRecoveryResult = (documentId, logEntry, development = false) => {
   if (!logEntry || typeof logEntry !== 'object') {
     return { state: 'not_found' };
   }
 
+  if (development && logEntry.generationStatus === 'failed' && logEntry.graph && typeof logEntry.answer === 'string') {
+    const { askLogId, ...response } = buildRecoveredAskResponse(documentId, logEntry, development);
+    return { state: 'failed', graphFailure: { ...response, status: 'failed', error: logEntry.failureMessage, failureCode: logEntry.failureCode } };
+  }
   if (logEntry.generationStatus === 'failed') {
     return {
       state: 'failed',
@@ -92,7 +100,7 @@ export const buildAskRecoveryResult = (documentId, logEntry) => {
     };
   }
 
-  const response = buildRecoveredAskResponse(documentId, logEntry);
+  const response = buildRecoveredAskResponse(documentId, logEntry, development);
   if (response) {
     return { state: 'completed', response };
   }

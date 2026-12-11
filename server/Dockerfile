@@ -14,7 +14,8 @@ WORKDIR /app
 
 COPY package.json package-lock.json ./
 # Fail if the base image does not meet package.json's patched Node.js requirement.
-RUN node --version && npm ci --omit=dev --engine-strict
+# 개발 SDK가 선택적 peer로 설치되는 것도 막는다.
+RUN node --version && npm ci --omit=dev --engine-strict --omit=optional
 
 COPY lib/search.mjs lib/sourceLinks.mjs lib/pageRoutes.mjs lib/scriptBlocks.mjs ./lib/
 COPY server/groundingSources.mjs ./server/groundingSources.mjs
