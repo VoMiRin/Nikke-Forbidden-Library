@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { DB_NAME, bakeGraph } from './graph/kg-lib.mjs';
-import { LIMITS, TOOL_DEFS, callTool, firstPack, matchNames, openGraph, similarNames, trimChains } from './graph/kg-core.mjs';
+import { LIMITS, PACK, PACK_VERSION, TOOL_DEFS, callTool, firstPack, matchNames, openGraph, similarNames, trimChains } from './graph/kg-core.mjs';
 import { runGateQuestions } from './graph/kg-query.mjs';
 import { scoreRun } from './graph/gate-score.mjs';
 
@@ -671,7 +671,7 @@ test('kg-core: 도구 일곱 개를 부르는 동안 표준 출력 0글자(자�
 test('kg-core gate: 출력이 scoreRun에 그대로 들어간다(가짜 정답)', () => {
   const g = graph();
   const run = runGateQuestions(g, [{ question_id: 'Q1', type: 'relationship', question: PACK_Q }, { question_id: 'Q2', type: 'other', question: '아무것도 없는 질문' }], { contentHash: 'h', dbLabel: 'x.db', now: new Date('2026-12-11T00:00:00Z') });
-  assert.equal(run.pack_version, 'kg-pack-1.0');
+  assert.equal(run.pack_version, 'kg-pack-1.2');
   assert.equal(run.graph.meta.schema_version, 'kg-0.1.0');
   assert.equal(run.results[0].question_id, 'Q1');
   assert.ok(run.results[0].top.length > 0 && run.results[0].top.length <= 50);
@@ -682,4 +682,202 @@ test('kg-core gate: 출력이 scoreRun에 그대로 들어간다(가짜 정답)'
   assert.equal(score.overall.questions, 1);
   assert.deepEqual(score.missing_answers, ['Q2']);
   g.close();
+});
+
+// kg-pack-1.1(지시서 GRAPH_RAG_PASS4_P42_PACK11.md): 장면 순위와 원문 자리 고르기
+let DB11 = null;
+/**
+ * 1.1 시험용 그래프: m_01에 합쳐진 이름 '옛가나다'로 언급된 줄, a_01에 이름 아닌 묘사형 화자 '검은 그림자',
+ * 라마바의 다른 표기 '라선배'(a_00에서만 그 표기로 언급), 대상으로 등록되지 않은 출연 표기 '은색 금고'(m_00)를 더했다
+ */
+const graph11 = () => {
+  if (!DB11) {
+    const inputs = fakeInputs();
+    inputs.byTitle.get(TM).scenes[1].participants.mentioned_only.push(mnt('m_01', 3, '옛가나다', 'char_합침', 1));
+    inputs.byTitle.get(TM).scenes[0].participants.mentioned_only.push(mnt('m_00', 1, '은색 금고', null, 1));
+    inputs.byTitle.get(TA).scenes[0].participants.mentioned_only.push(mnt('a_00', 2, '라선배', 'char_나', 2));
+    inputs.registry.get('char_나').surface_labels = ['라마바', '라선배'];
+    inputs.byTitle.get(TA).scenes[1].descriptor_speakers.push({ item_id: 'a_01__dsp_001', speaker_label: '검은 그림자', line_start: 2, line_end: 2, quote: LINES.a_01[1], speaking_style: '낮은 말투', target_addressed: null, contextual_clues: [], resolved_in_same_scene_to: null });
+    DB11 = bakeTo(inputs);
+  }
+  return openGraph(DB11);
+};
+/** 1.1의 글귀·기록 가중치(1.2 기본값은 모두 0. budget으로 켠다) */
+const V11 = { recordWeight: 0.5, revealWeight: 1, phraseWeight: 1.5, wordWeight: 1 };
+const termOf = (p, term) => p.data.terms.find((t) => t.term === term);
+const partsOf = (p, sid) => p.scenes.find((s) => s.scene_id === sid)?.parts ?? null;
+
+test('kg-pack-1.1 R1: 별칭류(합쳐진 이름)는 그 표기가 적힌 장면만, 대표 이름·표기는 출연 장면 전체', () => {
+  const g = graph11();
+  const alias = firstPack(g, '옛가나다는 누구');
+  assert.equal(alias.data.pack_version, 'kg-pack-1.2');
+  assert.equal(PACK_VERSION, 'kg-pack-1.2');
+  assert.match(alias.text, /^\[첫 묶음 kg-pack-1\.2\] /);
+  const t = termOf(alias, '옛가나다');
+  assert.deepEqual(t.candidates, ['entity:char_가']); // 대상 고르기는 그대로
+  assert.equal(t.scenes, 1); // 표기가 적힌 m_01뿐(1.0은 가나다의 출연 장면 전체)
+  assert.deepEqual(alias.scenes.filter((s) => s.parts.term > 0).map((s) => s.scene_id), ['m_01']);
+  const canon = firstPack(g, '가나다는 누구');
+  assert.equal(termOf(canon, '가나다').scenes, 4); // 대표 이름은 출연 장면 전체(a_00·a_01·m_00·m_01)
+  assert.deepEqual(canon.scenes.filter((s) => s.parts.term > 0).map((s) => s.scene_id).sort(), ['a_00', 'a_01', 'm_00', 'm_01']);
+  // 2차 고침: 종류가 label이어도 대표 이름과 글자가 다르면 표기가 적힌 장면만
+  const lb = firstPack(g, '라선배는 누구');
+  const tl = termOf(lb, '라선배');
+  assert.deepEqual(tl.candidates, ['entity:char_나']);
+  assert.equal(matchNames(g, '라선배는 누구').terms[0].candidates[0].name_kind, 'label');
+  assert.equal(tl.scenes, 1);
+  assert.deepEqual(lb.scenes.filter((s) => s.parts.term > 0).map((s) => s.scene_id), ['a_00']);
+  assert.ok(termOf(firstPack(g, '라마바는 누구'), '라마바').scenes >= 4); // 대표 이름은 그대로 출연 전체
+  g.close();
+});
+
+test('kg-pack-1.1 R8: 이름 색인에 없는 출연 표기가 열쇠로 점수를 준다', () => {
+  const g = graph11();
+  assert.deepEqual(matchNames(g, '은색 금고는 어디에').terms, []); // 이름이 아니다
+  const p = firstPack(g, '은색 금고는 어디에');
+  assert.deepEqual(p.data.terms.map((x) => [x.term, x.source, x.scenes]), [['은색 금고', 'surface', 1]]);
+  assert.equal(p.scenes[0].scene_id, 'm_00');
+  assert.ok(p.scenes[0].parts.term > 0);
+  assert.match(p.text, /^그 밖에 잡힌 낱말: 표기 '은색 금고' 1장면$/m);
+  assert.deepEqual(p.data.phrases, []); // 잡힌 자리는 드문 낱말로 다시 세지 않는다
+  g.close();
+});
+
+test('kg-pack-1.1 R2: 후보를 못 고른 이름도 표기가 적힌 장면에 점수를 주고, 대상은 고르지 않는다', () => {
+  const g = graph11();
+  const p = firstPack(g, '경비원은 누구');
+  const t = termOf(p, '경비원');
+  assert.deepEqual(t.candidates, []);
+  assert.equal(t.scenes, 2); // 이야기마다 다른 경비원이 적힌 a_00·r_00
+  assert.ok(partsOf(p, 'a_00').term > 0 && partsOf(p, 'r_00').term > 0);
+  assert.deepEqual(p.data.nodes, []);
+  assert.deepEqual(p.data.pairs, []);
+  assert.deepEqual(p.data.scoped_skipped, [{ term: '경비원', count: 2 }]);
+  assert.match(p.text, /"경비원" → 이야기마다 다른 대상\(2\)\. 질문에서 이야기를 찾지 못해 고르지 않았다 · 표기가 적힌 장면 2/);
+  g.close();
+});
+
+test('kg-pack-1.1 R3: 호칭·단서 낱말·묘사형 화자·??? 열쇠가 점수를 주고, 이름과 같은 글자열은 두 번 세지 않는다', () => {
+  const g = graph11();
+  // 호칭: 이름 '라마바'와 자리가 겹치는 더 긴 열쇠 '라마바 씨'는 따로 센다
+  const a = firstPack(g, '라마바 씨는 어디에');
+  assert.deepEqual([termOf(a, '라마바 씨').source, termOf(a, '라마바 씨').scenes], ['address', 1]);
+  assert.equal(termOf(a, '라마바').source, 'name');
+  assert.equal(a.scenes[0].scene_id, 'a_00');
+  assert.match(a.text, /^그 밖에 잡힌 낱말: 호칭 '라마바 씨' 1장면$/m);
+  // 단서 낱말: 긴 것 먼저, 열쇠끼리 겹치지 않는다. 잡힌 자리는 '드문 낱말'로 다시 세지 않는다
+  const c = firstPack(g, '붉은 열쇠의 주인은');
+  assert.deepEqual(c.data.terms.map((x) => [x.term, x.source, x.scenes]), [['붉은 열쇠의 주인', 'clue', 1]]);
+  assert.deepEqual(c.data.phrases, []);
+  assert.equal(c.scenes[0].scene_id, 'm_01');
+  assert.deepEqual(c.data.clue_terms.sort(), ['붉은 열쇠', '붉은 열쇠의 주인']); // 단서 재료 모으기는 그대로
+  // 묘사형 화자(이름 아님)
+  const d = firstPack(g, '검은 그림자의 정체');
+  assert.deepEqual([termOf(d, '검은 그림자').source, termOf(d, '검은 그림자').scenes], ['descriptor', 1]);
+  assert.ok(partsOf(d, 'a_01').term > 0);
+  // ???: 질문에 미상·???·정체불명이 있을 때만
+  const u = firstPack(g, '미상의 화자는 누구');
+  assert.deepEqual([termOf(u, '???').source, termOf(u, '???').scenes], ['unknown', 2]);
+  assert.ok(partsOf(u, 'a_01').term > 0 && partsOf(u, 'm_01').term > 0);
+  assert.equal(termOf(firstPack(g, '정체 불명의 목소리'), '???').scenes, 2);
+  assert.equal(termOf(firstPack(g, '화자는 누구'), '???'), undefined);
+  // 이름과 같은 글자열(호칭 '가나다', 묘사형 화자 '수상한 남자', 단서 낱말 '경비원'): 이름 낱말 하나로 합치고 두 번 세지 않는다
+  const n = firstPack(g, '가나다는 누구');
+  assert.deepEqual(n.data.terms.map((x) => [x.term, x.source, x.sources]), [['가나다', 'name', ['name', 'address']]]);
+  assert.equal(partsOf(n, 'm_00').term, termOf(n, '가나다').weight); // m_00은 출연 장면이자 호칭 장면: 한 번만
+  assert.deepEqual(termOf(firstPack(g, '수상한 남자'), '수상한 남자').sources, ['name', 'descriptor']);
+  assert.deepEqual(termOf(firstPack(g, '경비원'), '경비원').sources, ['name', 'clue']);
+  g.close();
+});
+
+test('kg-pack-1.1 R3 3차: 더 긴 열쇠에 통째로 덮인 이름은 장면 점수가 없고 대상 고르기에는 남는다', () => {
+  const g = graph11();
+  const a = firstPack(g, '라마바 씨는 어디에', V11);
+  const t = termOf(a, '라마바');
+  assert.deepEqual(t.covered_by, ['라마바 씨']);
+  assert.deepEqual(t.candidates, ['entity:char_나']);
+  assert.deepEqual(a.data.nodes, ['entity:char_나']); // 대상 고르기는 그대로
+  assert.deepEqual(a.scenes.filter((s) => s.parts.term > 0).map((s) => s.scene_id), ['a_00']); // 열쇠 '라마바 씨'의 장면만
+  assert.ok(a.scenes.some((s) => s.parts.record > 0)); // 기록 무게에는 그대로 쓴다
+  // 덮이지 않은 자리가 하나라도 있으면 점수를 준다
+  const b = firstPack(g, '라마바 씨와 라마바');
+  assert.equal(termOf(b, '라마바').covered_by, undefined);
+  assert.ok(partsOf(b, 'm_00').term > 0 && partsOf(b, 'r_00').term > 0);
+  g.close();
+});
+
+test('kg-pack-1.1 R4:장면의 기록 점수는 걸린 기록의 합이 아니라 가장 큰 값 하나, 상한 ×1', () => {
+  const g = graph11();
+  assert.equal(PACK.recordCapRatio, 1);
+  // 가나다↔라마바 기록이 m_01에는 둘 이상(사슬 4·5), a_01에는 하나(사슬 2) 걸린다. 무게가 같으면 기록 점수도 같다
+  const p = firstPack(g, '가나다와 라마바', { ...V11, recordCapRatio: 100 });
+  const w = 0.5 * (termOf(p, '가나다').weight + termOf(p, '라마바').weight);
+  assert.equal(partsOf(p, 'm_01').record, Number(w.toFixed(3)));
+  assert.equal(partsOf(p, 'a_01').record, partsOf(p, 'm_01').record);
+  // 상한: 기록 점수 ≤ 낱말 점수 최댓값 × recordCapRatio
+  const q1 = firstPack(g, '가나다와 라마바', V11);
+  const maxTerm = Math.max(...q1.scenes.map((s) => s.parts.term));
+  for (const s of q1.scenes) assert.ok(s.parts.record <= maxTerm + 1e-9, `${s.scene_id} ${s.parts.record} > ${maxTerm}`);
+  g.close();
+});
+
+test('kg-pack-1.1 R5: 따옴표 없는 드문 낱말 ×1.0, 따옴표 어구 ×1.5', () => {
+  const g = graph11();
+  assert.equal(PACK.wordWeight, 0); // 1.2 기본값은 0, 1.1 값은 budget으로
+  assert.equal(PACK.phraseWeight, 0);
+  const plain = firstPack(g, '나레이션 이야기', V11);
+  const quoted = firstPack(g, "'나레이션' 이야기", V11);
+  const wp = plain.data.phrases.find((x) => x.unit === '나레이션');
+  assert.equal(wp.quoted, false);
+  assert.equal(partsOf(plain, 'm_01').phrase, wp.weight); // ×1.0
+  const near = (x, y) => assert.ok(Math.abs(x - y) < 0.002, `${x} ≠ ${y}`); // 소수 셋째 자리 반올림
+  near(partsOf(quoted, 'm_01').phrase, 1.5 * wp.weight); // ×1.5
+  // budget으로 덮어쓸 수 있다
+  near(partsOf(firstPack(g, '나레이션 이야기', { ...V11, wordWeight: 2 }), 'm_01').phrase, 2 * wp.weight);
+  g.close();
+});
+
+test('kg-pack-1.1 R6: 원문 몫은 순위 안에 든 유실물 장면에만, 원문 장면은 12개까지', () => {
+  const g = graph11();
+  assert.equal(PACK.scenes, 12);
+  assert.equal(PACK.sceneQuotaRank, 50);
+  const Q = '라마바';
+  const base = firstPack(g, Q);
+  const k = base.scenes.findIndex((s) => s.scene_id === 'r_00'); // 유실물 장면의 순위(0부터)
+  assert.ok(k >= 2, `r_00 순위 ${k}`);
+  // 몫을 받으면(순위 상한 안) 원문 2자리 후보에 든다
+  const inRank = firstPack(g, Q, { scenes: 2, sceneQuotaRank: k + 1 });
+  assert.ok(inRank.data.raw_scenes.includes('r_00'), JSON.stringify(inRank.data.raw_scenes));
+  // 순위 상한 밖이면 몫 없이 순위대로
+  const outRank = firstPack(g, Q, { scenes: 2, sceneQuotaRank: k });
+  assert.ok(!outRank.data.raw_scenes.includes('r_00'), JSON.stringify(outRank.data.raw_scenes));
+  for (const sid of outRank.data.raw_scenes) assert.ok(base.scenes.findIndex((s) => s.scene_id === sid) < 2, sid);
+  // 원문 장면 수 상한
+  assert.ok(firstPack(g, '가나다와 라마바', { scenes: 3 }).data.raw_scenes.length <= 3);
+  assert.ok(firstPack(g, '가나다와 라마바').data.raw_scenes.length <= PACK.scenes);
+  g.close();
+});
+
+test('kg-pack-1.2: 기본값에서는 장면 점수가 낱말·이야기만(기록·글귀 0), budget으로 1.1 값을 주면 켜진다', () => {
+  const g = graph11();
+  assert.deepEqual([PACK.recordWeight, PACK.revealWeight, PACK.phraseWeight, PACK.wordWeight], [0, 0, 0, 0]);
+  for (const q0 of [PACK_Q, '가나다와 라마바', "'나레이션' 이야기의 라마바", '붉은 열쇠의 주인은']) {
+    const p = firstPack(g, q0);
+    assert.ok(p.scenes.length > 0, q0);
+    for (const s of p.scenes) { assert.equal(s.parts.record, 0, `${q0} ${s.scene_id}`); assert.equal(s.parts.phrase, 0, `${q0} ${s.scene_id}`); }
+  }
+  assert.ok(firstPack(g, PACK_Q).data.records.length > 0); // 기록은 묶음에 그대로 싣는다
+  const on = firstPack(g, PACK_Q, V11);
+  assert.ok(on.scenes.some((s) => s.parts.record > 0) && on.scenes.some((s) => s.parts.phrase > 0));
+  g.close();
+});
+
+test('kg-pack-1.1: 견주기용 설정(기록·글귀 끔)은 낱말·이야기 점수만 남는다, 같은 입력은 같은 글', () => {
+  const g = graph11();
+  const z = firstPack(g, "ALPHA STORY에서 '누군가 엿듣고 있다'라고 말한 ???는 누구이며 가나다와 라마바는 어떤 관계인가?", { recordWeight: 0, revealWeight: 0, phraseWeight: 0, wordWeight: 0 });
+  for (const s of z.scenes) { assert.equal(s.parts.record, 0); assert.equal(s.parts.phrase, 0); }
+  const g2 = graph11();
+  assert.equal(firstPack(g, PACK_Q).text, firstPack(g2, PACK_Q).text);
+  g.close();
+  g2.close();
 });

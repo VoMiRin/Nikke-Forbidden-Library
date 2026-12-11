@@ -47,7 +47,7 @@ export const runGateQuestions = (g, questions, { contentHash = null, dbLabel = n
   return {
     generated_at: now.toISOString(),
     pack_version: PACK_VERSION,
-    method: `kg-core.mjs firstPack ${PACK_VERSION} (질문 문장만으로 이름·이야기·글귀 찾기 → 쌍·개요·정체·단서·글귀 재료 → 장면 점수(낱말 희소도 + 이야기 + 글귀 ×${PACK.phraseWeight} + 기록 ×${PACK.recordWeight}·공개 근거 ×${PACK.revealWeight}, 기록 점수 상한 낱말 점수 최댓값 ×${PACK.recordCapRatio}) → 자리 나누기(머리 ${Math.floor(PACK.chars * PACK.headShare)}자까지 · 원문 ${Math.floor(PACK.chars * PACK.rawShare)}자 보장 · 기록 나머지))`,
+    method: `kg-core.mjs firstPack ${PACK_VERSION} (질문 문장만으로 이름·이야기·글귀·열쇠 찾기 → 쌍·개요·정체·단서·글귀 재료 → 장면 점수(낱말 희소도[대표 이름과 같은 이름만 출연 장면 전체, 그 밖의 이름은 그 표기가 적힌 장면만, 후보를 못 고른 이름은 표기가 적힌 장면, 호칭·단서 낱말·묘사형 화자·색인에 없는 출연 표기·??? 열쇠, 더 긴 열쇠에 통째로 덮인 이름은 빼기] + 이야기. 글귀 ×${PACK.phraseWeight}·따옴표 없는 낱말 ×${PACK.wordWeight}·기록 ×${PACK.recordWeight}·공개 근거 ×${PACK.revealWeight}[1.2: 장면 점수는 낱말·이야기만, 그래프는 기록으로 싣는다]) → 원문 후보 상위 ${PACK.scenes}장면(유실물·블라블라 몫 ${PACK.sceneQuota}은 순위 ${PACK.sceneQuotaRank}위 안에서만) → 자리 나누기(머리 ${Math.floor(PACK.chars * PACK.headShare)}자까지 · 원문 ${Math.floor(PACK.chars * PACK.rawShare)}자 보장 · 기록 나머지))`,
     top_k: PACK.topScenes,
     budget: { ...PACK },
     graph: {
