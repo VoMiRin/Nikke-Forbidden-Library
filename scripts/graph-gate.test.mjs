@@ -122,3 +122,21 @@ test('측정 게이트 검색 v1.2: 별칭은 그 표기가 나온 장면만, �
   assert.deepEqual([...p.get('지휘관').scenes].sort(), ['d', 'f']); // 엔더슨에 연결된 "지휘관" 장면도 표기로 잡힌다
   assert.deepEqual([...p.get('엔더슨').scenes].sort(), ['d', 'e']);
 });
+
+test('측정 게이트 채점: pack_scenes가 있으면 묶음에 든 필수 장면도 센다(없으면 예전 칸 그대로)', () => {
+  const answers = [{ question_id: 'G001', evidence: [{ scene_id: 's1', required: true }, { scene_id: 's2', required: true }, { scene_id: 's9', required: false }] }];
+  const top = [{ scene_id: 's1', score: 2 }, { scene_id: 's3', score: 1 }];
+  const old = scoreRun({ results: [{ question_id: 'G001', type: 'x', candidate_count: 2, top }] }, answers);
+  assert.equal('scene_recall@pack' in old.overall, false);
+  assert.equal('hit@pack' in old.rows[0], false);
+  assert.deepEqual(old.rows[0].ranks, [{ scene_id: 's1', rank: 1 }, { scene_id: 's2', rank: null }]);
+  const kg = scoreRun({ results: [{ question_id: 'G001', type: 'x', candidate_count: 2, top, pack_scenes: ['s2', 's3'], pack_chars: 1200 }] }, answers);
+  assert.equal(kg.rows[0]['hit@pack'], 1);
+  assert.equal(kg.rows[0]['all@pack'], false);
+  assert.deepEqual(kg.rows[0].ranks, [{ scene_id: 's1', rank: 1, in_pack: false }, { scene_id: 's2', rank: null, in_pack: true }]);
+  assert.equal(kg.overall['scene_recall@pack'], 0.5);
+  assert.equal(kg.overall['question_all@pack'], 0);
+  assert.equal(kg.overall.median_pack_scenes, 2);
+  assert.equal(kg.overall.median_pack_chars, 1200);
+  assert.equal(kg.overall['scene_recall@10'], 0.5);
+});

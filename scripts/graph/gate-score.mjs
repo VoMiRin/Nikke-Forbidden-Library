@@ -8,6 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 // 검색 결과를 고정한 뒤에만 실행한다(GRAPH_RAG_PASS1_GATE.md 2절).
 // 질문마다 필수 근거 장면(required: true)이 상위 10·20·50위와 전체 후보에 몇 개 들었는지 센다.
 // 출력에는 장면 ID와 순위만 쓰고 answer 문장은 쓰지 않는다.
+// 결과에 pack_scenes(첫 묶음에 든 장면)가 있으면 필수 근거 장면이 묶음에 들었는지도 센다(kg-query.mjs gate).
 
 export const CUTOFFS = [10, 20, 50];
 
@@ -22,8 +23,15 @@ export const scoreRun = (run, answers) => {
     }
     const required = [...new Set(a.evidence.filter((e) => e.required).map((e) => e.scene_id))];
     const rank = new Map(r.top.map((t, i) => [t.scene_id, i + 1]));
-    const ranks = required.map((s) => ({ scene_id: s, rank: rank.get(s) ?? null }));
+    const pack = Array.isArray(r.pack_scenes) ? new Set(r.pack_scenes) : null;
+    const ranks = required.map((s) => ({ scene_id: s, rank: rank.get(s) ?? null, ...(pack ? { in_pack: pack.has(s) } : {}) }));
     const row = { question_id: r.question_id, type: r.type, required: required.length, candidate_count: r.candidate_count, ranks };
+    if (pack) {
+      row['hit@pack'] = ranks.filter((x) => x.in_pack).length;
+      row['all@pack'] = row['hit@pack'] === required.length;
+      row.pack_scenes = pack.size;
+      if (typeof r.pack_chars === 'number') row.pack_chars = r.pack_chars;
+    }
     for (const k of CUTOFFS) {
       const hit = ranks.filter((x) => x.rank !== null && x.rank <= k).length;
       row[`hit@${k}`] = hit;
@@ -40,6 +48,15 @@ export const scoreRun = (run, answers) => {
       s[`question_all@${k}`] = list.filter((r) => r[`all@${k}`]).length;
     }
     s.median_candidates = list.length ? [...list.map((r) => r.candidate_count)].sort((x, y) => x - y)[Math.floor(list.length / 2)] : null;
+    const packed = list.filter((r) => 'hit@pack' in r);
+    if (packed.length) {
+      const preq = packed.reduce((n, r) => n + r.required, 0);
+      const median = (key) => [...packed.map((r) => r[key] ?? 0)].sort((x, y) => x - y)[Math.floor(packed.length / 2)];
+      s['scene_recall@pack'] = preq ? Number((packed.reduce((n, r) => n + r['hit@pack'], 0) / preq).toFixed(3)) : null;
+      s['question_all@pack'] = packed.filter((r) => r['all@pack']).length;
+      s.median_pack_scenes = median('pack_scenes');
+      s.median_pack_chars = median('pack_chars');
+    }
     return s;
   };
   const byType = {};
