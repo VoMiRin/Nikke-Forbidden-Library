@@ -161,7 +161,8 @@ export const buildFollowupInput = async ({ root, run, round, res, tasks: allTask
   const known = {};
   for (const [k, v] of names) known[k] = v;
   // 등록된 키(레지스트리·공식 표·표기 묶음, 합쳐져 사라진 ID는 빼고): `entity <이름>`으로 찾은 키를 쓸 수 있게
-  const gone = new Set((readJsonIfExists(path.join(GRAPH_DATA_DIR, 'pass2', 'user_entity_merges.json'))?.id_merges ?? []).map((x) => x.from));
+  const um = readJsonIfExists(path.join(GRAPH_DATA_DIR, 'pass2', 'user_entity_merges.json')) ?? {};
+  const gone = new Set([...(um.id_merges ?? []), ...(um.late_id_merges ?? [])].map((x) => x.from));
   for (const e of loadRegistry().values()) if (!gone.has(e.entity_id) && !(`entity:${e.entity_id}` in known)) known[`entity:${e.entity_id}`] = e.canonical_name ?? null;
   for (const e of readJsonIfExists(path.join(GRAPH_DATA_DIR, 'pass2', 'entities.json'))?.entities ?? []) if (!gone.has(e.entity_id) && !(`entity:${e.entity_id}` in known)) known[`entity:${e.entity_id}`] = e.canonical_name ?? null;
   for (const x of readJsonIfExists(path.join(GRAPH_DATA_DIR, 'pass2', 'terms.json'))?.terms ?? []) if (!(`term:${x.term_key}` in known)) known[`term:${x.term_key}`] = x.canonical_name ?? null;

@@ -9,6 +9,7 @@ import { C_VERDICTS } from './pass2-c.mjs';
 import { B_LINK_TYPES, B_VERDICTS } from './pass2-b.mjs';
 import { loadInputs, refKey } from './pass3.mjs';
 import { checkRationale } from './pass3-review.mjs';
+import { incrementPending } from './pass3-reflect-write.mjs';
 
 const CONF_RANK = { '유력한 해석': 0, '가능성': 1, '판단 보류': 2 };
 const LINK_ID_RE = /\b[A-Z][A-Z0-9]*__[A-Za-z0-9_-]+?__\d{3}(?:__s\d+)?\b/g;
@@ -18,7 +19,8 @@ const contains = (outer, inner) => outer.scene_id === inner.scene_id && outer.li
 
 /** 끝점·claimants로 쓸 수 있는 키(레지스트리·공식 표·용어, 합쳐져 사라진 ID는 뺌) */
 export const knownKeys = () => {
-  const gone = new Set((readJsonIfExists(path.join(GRAPH_DATA_DIR, 'pass2', 'user_entity_merges.json'))?.id_merges ?? []).map((x) => x.from));
+  const um = readJsonIfExists(path.join(GRAPH_DATA_DIR, 'pass2', 'user_entity_merges.json')) ?? {};
+  const gone = new Set([...(um.id_merges ?? []), ...(um.late_id_merges ?? [])].map((x) => x.from));
   const keys = new Set();
   for (const e of loadRegistry().values()) if (!gone.has(e.entity_id)) keys.add(`entity:${e.entity_id}`);
   for (const e of readJsonIfExists(path.join(GRAPH_DATA_DIR, 'pass2', 'entities.json'))?.entities ?? []) if (!gone.has(e.entity_id)) keys.add(`entity:${e.entity_id}`);
@@ -103,7 +105,7 @@ export const checkStates = (res, { exceptionsFile = null, mechanicalRound = null
   const outOfScope = (kind, r) => (kind === 'C' && r.verdict === '다른 대상') || (kind === 'B' && r.verdict === '군중·엑스트라');
   for (const kind of ['D', 'C', 'B']) for (const [id, orig] of ctx.origByKind[kind]) {
     const st = states.get(id);
-    if (!st && outOfScope(kind, orig)) continue;
+    if (!st && (outOfScope(kind, orig) || incrementPending(orig))) continue;
     if (!st) add('MISSING', [id], `Pass 2 ${kind} 기록이 반영 상태에 없다`);
     else if (st.kind !== kind) add('MISSING', [id], `종류가 ${kind}가 아니라 ${st.kind}다`);
   }

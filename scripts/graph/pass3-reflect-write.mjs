@@ -27,6 +27,9 @@ const rangeOf = (e) => ({ scene_id: e.scene_id, line_start: e.line_start, line_e
 
 /** 설계 U1: Pass 3 밖(그대로 넘기고 unvalidated로 표시) */
 export const outOfScope = (kind, r) => (kind === 'C' && r.verdict === '다른 대상') || (kind === 'B' && r.verdict === '군중·엑스트라');
+/** Pass 3이 다룬 마지막 증분(확정본 db5b760f = inc_002까지). 그 뒤 증분 묶음(BI·CI·DI n>이 값)에서 새로 생긴 기록은 Pass 3 증분 전까지 unvalidated(12-11 사용자) */
+export const PASS3_BASE_INCREMENT_NO = 2;
+export const incrementPending = (r) => { const m = /^(?:BI|CI|DI)(\d+)__/.exec(r.link_id ?? ''); return Boolean(m) && Number(m[1]) > PASS3_BASE_INCREMENT_NO; };
 
 // ---------------------------------------------------------------------------
 // 파생 칸 다시 계산(Pass 2 병합기와 같은 식)
@@ -107,9 +110,10 @@ export const buildMerged = ({ states, pass2, derive }) => {
   for (const kind of ['D', 'C', 'B']) for (const orig of pass2[kind]) {
     const st = states.get(orig.link_id);
     if (!st) {
-      if (!outOfScope(kind, orig)) throw new Error(`${orig.link_id}: 반영 상태에 없는데 Pass 3 밖 기록도 아니다`);
-      out[kind].push({ ...orig, pass3_status: 'unvalidated', pass3_source: 'U1', evidence_tier: null, semantic_validated: false });
-      inc(kind, 'unvalidated');
+      const pending = incrementPending(orig);
+      if (!outOfScope(kind, orig) && !pending) throw new Error(`${orig.link_id}: 반영 상태에 없는데 Pass 3 밖 기록도, Pass 3 뒤 증분 기록도 아니다`);
+      out[kind].push({ ...orig, pass3_status: 'unvalidated', pass3_source: pending ? 'increment_pending' : 'U1', evidence_tier: null, semantic_validated: false });
+      inc(kind, pending ? 'unvalidated_increment' : 'unvalidated');
       continue;
     }
     if (st.kind !== kind) throw new Error(`${orig.link_id}: 종류가 다르다(${st.kind})`);

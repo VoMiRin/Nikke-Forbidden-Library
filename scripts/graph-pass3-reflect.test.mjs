@@ -247,6 +247,39 @@ test('반영: 덮어쓰기 — op별 적용, base_sha 어긋남·철회 기록 �
   assert.match(bad.errors[1], /base_sha/);
 });
 
+test('반영: 덮어쓰기 swap_ref — 참조 하나만 바꾸고 쌍 키도, 판정·상태는 그대로(머스탱 분리)', () => {
+  const store = fakeStore();
+  const mk = (rec, extra) => { const s = st(rec, extra); s.layer_sha = stateSha(s); return s; };
+  const old = ent('char2_old');
+  const A = mk(D('A1', { claimants: [ent('char_a'), ent('char_c')] }), { status: 'confirmed', source: 'P3_D__001' });
+  const B = mk(D('B1', { subject: [{ ref: 'surface', name: '전대 a', entity_type: null }] }), { status: 'fixed', source: 'P3R1__001' });
+  const C = mk(D('C1'));
+  const states = new Map([A, B, C].map((s) => [s.link_id, s]));
+  const merges = { id: new Map(), kind: new Map(), term: new Map() };
+  const r = applyOverrides(states, [
+    { stage: 5, link_id: 'A1', op: 'swap_ref', swaps: [{ field: 'subject', from: 'entity:char_a', to: old }, { field: 'claimants', from: 'entity:char_a', to: old }], decision: '머스탱 분리', base_sha: A.layer_sha },
+    { stage: 5, link_id: 'B1', op: 'swap_ref', swaps: [{ field: 'subject', from: 'surface:전대 a', to: old, pair_from: 'entity:char_a' }], decision: '머스탱 분리', base_sha: B.layer_sha },
+    { stage: 5, link_id: 'C1', op: 'swap_ref', swaps: [{ field: 'target', from: 'entity:char_zz', to: old }], decision: '머스탱 분리', base_sha: C.layer_sha },
+  ], 5, { store, merges });
+  assert.equal(r.applied, 2);
+  assert.equal(r.errors.length, 1);
+  assert.match(r.errors[0], /char_zz가 없다/);
+  assert.deepEqual(A.record.subject, [old]);
+  assert.deepEqual(A.record.claimants.map((x) => x.entity_id), ['char2_old', 'char_c']);
+  assert.equal(A.record.pair_key, 'entity:char2_old || entity:char_b');
+  assert.equal(A.verdict, 'CONFIRMED');
+  assert.equal(A.status, 'confirmed');
+  assert.equal(A.source, 'P3_D__001');
+  assert.deepEqual(A.overrides, [{ stage: 5, op: 'swap_ref', decision: '머스탱 분리' }]);
+  assert.equal(B.record.pair_key, 'entity:char2_old || entity:char_b');
+  assert.equal(B.status, 'fixed');
+  // 늦은 합침: 분리 뒤 키를 바꾸면 옛 쌍(old→a)은 자기 고리가 되지 않는다
+  const late = { id: new Map([['char_b', 'char_a']]), kind: new Map(), term: new Map() };
+  assert.equal(replaceMergedKeys(A, late, 'merged_key_late'), true);
+  assert.equal(A.record.pair_key, 'entity:char2_old || entity:char_a');
+  assert.equal(A.actions.at(-1).step, 'merged_key_late');
+});
+
 test('반영: 덮어쓰기 — B subject 항목 옮기기와 대안 빼기', () => {
   const store = fakeStore();
   const it = (n) => ({ ref: 'item', item_id: `s1__unk_${n}` });
@@ -420,6 +453,11 @@ test('확정본: Pass 2 순서, 나눈 기록은 원 기록 뒤, 철회는 따�
   assert.deepEqual(m.retracted.map((x) => [x.link_id, x.codes]), [['D1__001__003', ['NO_SUPPORT']]]);
   assert.deepEqual(m.out.C, [{ ...c1, pass3_status: 'unvalidated', pass3_source: 'U1', evidence_tier: null, semantic_validated: false }]);
   assert.deepEqual(m.upgrades.map((x) => x.link_id), ['D1__001__002']);
+  // Pass 3 뒤 증분 기록(BI·CI·DI 3 이상)은 unvalidated(increment_pending), 2까지는 Pass 3 안이라 멈춘다
+  const inc = buildMerged({ states, pass2: { ...pass2, B: [{ link_id: 'BI3__t__001', verdict: '같은 대상' }] }, derive });
+  assert.deepEqual(inc.out.B.map((x) => [x.pass3_status, x.pass3_source]), [['unvalidated', 'increment_pending']]);
+  assert.equal(inc.counts.B.unvalidated_increment, 1);
+  assert.throws(() => buildMerged({ states, pass2: { ...pass2, D: [...pass2.D, { ...o3, link_id: 'DI2__001__001' }] }, derive }), /Pass 3 밖/);
   // 반영 상태에 없는데 Pass 3 밖도 아니면 멈춘다
   assert.throws(() => buildMerged({ states, pass2: { ...pass2, C: [{ link_id: 'C1__001__002', verdict: '같은 대상' }] }, derive }), /Pass 3 밖/);
   // 판단 불가가 남으면 멈춘다

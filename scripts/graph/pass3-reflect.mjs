@@ -489,7 +489,7 @@ export const normalizeTier = (st) => {
 };
 
 /** 5절 7: 합쳐진 별칭 키 풀기(키만 바꾼다). 대상 병합(user_entity_merges)과 A-2 용어 병합(entities.json group_map) */
-export const replaceMergedKeys = (st, merges) => {
+export const replaceMergedKeys = (st, merges, step = 'merged_key') => {
   const r = st.record;
   let changed = false;
   const fix = (arr) => (arr ?? []).map((x) => {
@@ -515,7 +515,7 @@ export const replaceMergedKeys = (st, merges) => {
     if (merges.kind.has(m[1])) return refKey(merges.kind.get(m[1]));
     return seg;
   }).sort(cmpStr).join(' || ');
-  st.actions.push({ step: 'merged_key', pair_key_from: before, pair_key_to: r.pair_key ?? null });
+  st.actions.push({ step, pair_key_from: before, pair_key_to: r.pair_key ?? null });
   return true;
 };
 
@@ -530,8 +530,13 @@ export const loadMerges = () => {
   const term = new Map();
   for (const [k, v] of Object.entries(readJsonIfExists(ENTITIES_PATH)?.group_map ?? {})) if (v?.term_key && v.term_key !== k) term.set(k, v.term_key);
   const termName = new Map((readJsonIfExists(TERMS_PATH)?.terms ?? []).map((x) => [x.term_key, x.canonical_name]));
-  return { id, kind: new Map((m.kind_redirects ?? []).map((x) => [x.from, x.to])), term, termName };
+  // 늦은 합침(late_id_merges): Pass 3 반영 도구·Pass 4만 읽는다(pass2-d는 읽지 않아 Pass 2 병합본·층 도장이 그대로). 덮어쓰기 5단계 뒤에 키를 바꾼다
+  const lateId = new Map((m.late_id_merges ?? []).map((x) => [x.from, x.to]));
+  return { id, kind: new Map((m.kind_redirects ?? []).map((x) => [x.from, x.to])), term, termName, lateId };
 };
+
+/** 늦은 합침까지 넣은 merges(5단계 뒤 P3F·기계 정리용) */
+export const withLateMerges = (merges) => ({ ...merges, id: new Map([...merges.id, ...(merges.lateId ?? [])]) });
 
 const LINK_ID_RE = /\b(?:D|DR|DI|C|CI|B|BI)\d*__[A-Za-z0-9_.-]*?__\d{3}\b/g;
 
@@ -555,7 +560,8 @@ export const namesOf = (run) => {
 // 덮어쓰기(4절)
 
 const SETTABLE = new Set(['subject', 'target', 'claimants', 'bidirectional', 'relation_type', 'epistemic_status', 'context_scope', 'temporal_anchor', 'anchor', 'progression', 'prev_link_ids', 'order_basis', 'confidence', 'roles', 'verdict_label']);
-const OVERRIDE_OPS = new Set(['revive', 'set', 'add_evidence', 'drop_evidence', 'move_subject_lines', 'rationale', 'decide', 'retract']);
+const OVERRIDE_OPS = new Set(['revive', 'set', 'add_evidence', 'drop_evidence', 'move_subject_lines', 'rationale', 'decide', 'retract', 'swap_ref']);
+const SWAP_FIELDS = new Set(['subject', 'target', 'claimants']);
 
 const fillAnchor = (store, anchor) => (anchor?.evidence ? { ...anchor, evidence: anchor.evidence.map((e) => evOf(store, e)) } : anchor);
 
@@ -658,6 +664,31 @@ export const applyOverrides = (states, entries, stage, { store, origOf, merges, 
         case 'rationale':
           if (!e.rationale_new) throw new Error('rationale_new가 없다');
           break;
+        case 'swap_ref': {
+          // 등록부 분리(머스탱 분리 12-10): 참조 하나를 다른 대상으로 바꾼다. 키만 바꾸므로 판정·상태는 그대로(merged_key와 같음)
+          if (!Array.isArray(e.swaps) || !e.swaps.length) throw new Error('swaps가 없다');
+          for (const w of e.swaps) {
+            if (!SWAP_FIELDS.has(w.field)) throw new Error(`swap_ref 칸 ${w.field}`);
+            const arr = st.record[w.field] ?? [];
+            const i = arr.findIndex((x) => refKey(x) === w.from);
+            if (i < 0) throw new Error(`${w.field}에 ${w.from}가 없다`);
+            const toKey = refKey(w.to);
+            if (!toKey) throw new Error('to 참조가 이상하다');
+            arr[i] = structuredClone(w.to);
+            st.record[w.field] = arr;
+            touched.add(w.field);
+            if (st.kind === 'D' && w.field !== 'claimants') {
+              const segs = String(st.record.pair_key ?? '').split(' || ');
+              const j = segs.indexOf(w.pair_from ?? w.from);
+              if (j < 0) throw new Error(`pair_key에 ${w.pair_from ?? w.from}가 없다`);
+              const before = st.record.pair_key;
+              segs[j] = toKey;
+              st.record.pair_key = [...segs].sort(cmpStr).join(' || ');
+              st.actions.push({ step: 'pair_key', from: before, to: st.record.pair_key });
+            }
+          }
+          break;
+        }
         default:
           break;
       }
@@ -667,10 +698,13 @@ export const applyOverrides = (states, entries, stage, { store, origOf, merges, 
         if (Array.isArray(st.record.alternatives)) st.record.alternatives = st.record.alternatives.filter((a) => !drop.has(a.entity_id ? `entity:${a.entity_id}` : a.ref));
       }
       if (e.rationale_new) { st.record.rationale = e.rationale_new; st.rationale_from = `결정 ${e.decision}`; touched.add('rationale'); }
-      if (st.verdict === 'CONFIRMED' && !['revive', 'decide'].includes(e.op) && (touched.size || e.drop_alternatives?.length)) st.verdict = 'NEEDS_FIX';
-      if (p3fFields?.has(st.link_id)) for (const k of touched) if (p3fFields.get(st.link_id).has(k)) conflicts.push({ link_id: st.link_id, field: k, decision: e.decision });
-      st.status = 'overridden';
-      st.source = `결정 ${e.decision}`;
+      const keyOnly = e.op === 'swap_ref' && !e.rationale_new;
+      if (!keyOnly) {
+        if (st.verdict === 'CONFIRMED' && !['revive', 'decide'].includes(e.op) && (touched.size || e.drop_alternatives?.length)) st.verdict = 'NEEDS_FIX';
+        if (p3fFields?.has(st.link_id)) for (const k of touched) if (p3fFields.get(st.link_id).has(k)) conflicts.push({ link_id: st.link_id, field: k, decision: e.decision });
+        st.status = 'overridden';
+        st.source = `결정 ${e.decision}`;
+      }
       st.overrides = [...(st.overrides ?? []), { stage, op: e.op, decision: e.decision }];
       st.actions.push({ step: 'override', stage, op: e.op, decision: e.decision });
       applied.push(e);
@@ -751,9 +785,30 @@ const mechanicalRound = (states, ctx, origOf, merges, { final = false, last = fa
   return { queue: queue.filter((q) => (seen.has(queueKey(q)) ? false : seen.add(queueKey(q)))), warnings, mech };
 };
 
+/** 키를 바꿔 생긴 자기 고리·같은 쌍 같은 종류(step: merged_key | merged_key_late) */
+const mergedKeyQueue = (states, step) => {
+  const out = [];
+  const byPair = new Map();
+  for (const st of states.values()) if (st.kind === 'D') { if (!byPair.has(st.record.pair_key)) byPair.set(st.record.pair_key, []); byPair.get(st.record.pair_key).push(st); }
+  for (const st of states.values()) {
+    const mk = st.actions.find((a) => a.step === step);
+    if (!mk || !live(st)) continue;
+    const S = (st.record.subject ?? []).map(refKey);
+    const T = (st.record.target ?? []).map(refKey);
+    if (S.some((k) => T.includes(k)) && st.record.relation_type !== 'identity_or_naming') out.push({ kind: 'merged_self_loop', link_ids: [st.link_id], note: '키를 바꾸니 naming이 아닌 자기 고리' });
+    const pairMoved = mk.pair_key_from !== mk.pair_key_to;
+    const same = !pairMoved ? [] : (byPair.get(st.record.pair_key) ?? []).filter((o) => o !== st && live(o) && o.record.relation_type === st.record.relation_type && !o.actions.some((a) => a.step === step && a.pair_key_from !== a.pair_key_to));
+    if (same.length) out.push({ kind: 'merged_pair_overlap', link_ids: [st.link_id, ...same.map((o) => o.link_id)], note: `키를 바꿔 같은 쌍(${st.record.pair_key})·같은 종류가 됨` });
+  }
+  return out;
+};
+
 /** 4절 ①~⑦을 메모리에서. until: 'p3f1'이면 ④ 뒤(P3F 1회차 입력 상태)에서 멈춘다 */
-/** P3F 마지막 회차(4회차 = check 손질·결정 30 맞추기, 5회차 = 4회차 안건 결정·주변 손질, 6회차 = 마지막(새 주변 안건은 보류 목록), 12-10 사용자) */
-export const P3F_LAST_ROUND = 6;
+/** P3F 마지막 회차(4회차 = check 손질·결정 30 맞추기, 5회차 = 4회차 안건 결정·주변 손질, 6회차 = 확정본 db5b760f의 마지막(새 주변 안건은 보류 목록), 12-10 사용자;
+ *  7회차 = 등록부 분리 뒤처리(머스탱 분리 12-10: 덮어쓰기 5단계·늦은 합침 뒤, 12-11 사용자)) */
+export const P3F_LAST_ROUND = 7;
+/** 덮어쓰기 4단계(감사 판정)와 5단계(등록부 분리)·늦은 합침이 붙는 P3F 회차. 이 회차 뒤 기계 정리부터 P3F가 뺀 줄을 다시 뺀다 */
+export const P3F_AUDIT_ROUND = 6;
 
 export const pipeline = (run, { until = null } = {}) => {
   const ctx = makeCtx();
@@ -778,27 +833,14 @@ export const pipeline = (run, { until = null } = {}) => {
   }
   // 나눈 새 기록(<원 ID>__s<n>)은 원 ID의 Pass 2 기록을 쓴다
   const origOf = (st) => ctx.origByKind[st.kind].get(st.link_id) ?? (st.split_from ? ctx.origByKind[st.kind].get(st.split_from) : undefined);
-  const merges = loadMerges();
+  let merges = loadMerges();
   const overrides = loadOverrides(run);
   const stages = {};
   const queue1 = [];
   // ⑦ 키 치환(층 상태 위에서, 쌍 묶음이 맞도록 가장 먼저)
   let mergedKey = 0;
   for (const st of states.values()) if (replaceMergedKeys(st, merges)) mergedKey += 1;
-  {
-    const byPair = new Map();
-    for (const st of states.values()) if (st.kind === 'D') { if (!byPair.has(st.record.pair_key)) byPair.set(st.record.pair_key, []); byPair.get(st.record.pair_key).push(st); }
-    for (const st of states.values()) {
-      const mk = st.actions.find((a) => a.step === 'merged_key');
-      if (!mk || !live(st)) continue;
-      const S = (st.record.subject ?? []).map(refKey);
-      const T = (st.record.target ?? []).map(refKey);
-      if (S.some((k) => T.includes(k)) && st.record.relation_type !== 'identity_or_naming') queue1.push({ kind: 'merged_self_loop', link_ids: [st.link_id], note: '키를 바꾸니 naming이 아닌 자기 고리' });
-      const pairMoved = mk.pair_key_from !== mk.pair_key_to;
-      const same = !pairMoved ? [] : (byPair.get(st.record.pair_key) ?? []).filter((o) => o !== st && live(o) && o.record.relation_type === st.record.relation_type && !o.actions.some((a) => a.step === 'merged_key' && a.pair_key_from !== a.pair_key_to));
-      if (same.length) queue1.push({ kind: 'merged_pair_overlap', link_ids: [st.link_id, ...same.map((o) => o.link_id)], note: `키를 바꿔 같은 쌍(${st.record.pair_key})·같은 종류가 됨` });
-    }
-  }
+  queue1.push(...mergedKeyQueue(states, 'merged_key'));
   // ② 덮어쓰기 1단계
   stages.override1 = applyOverrides(states, overrides, 1, { store: ctx.store, origOf, merges });
   if (stages.override1.errors.length) throw new Error(`덮어쓰기 1단계 오류 ${stages.override1.errors.length}건:\n${stages.override1.errors.join('\n')}`);
@@ -859,14 +901,27 @@ export const pipeline = (run, { until = null } = {}) => {
       result.warnings.push(...stages.override3.warnings);
     }
     // 덮어쓰기 4단계: 마지막 P3F 뒤의 감사 판정(결정 22 되살림 Neon 감사에서 갈린 기록의 Opus 최종 판정 등, 12-10)
-    if (n === P3F_LAST_ROUND) {
+    const lateQueue = [];
+    if (n === P3F_AUDIT_ROUND) {
       stages.override4 = applyOverrides(states, overrides, 4, { store: ctx.store, origOf, merges, p3fFields: fn.fields });
       if (stages.override4.errors.length) throw new Error(`덮어쓰기 4단계 오류 ${stages.override4.errors.length}건:\n${stages.override4.errors.join('\n')}`);
       result.warnings.push(...stages.override4.warnings);
+      // 덮어쓰기 5단계(등록부 분리: swap_ref) → 늦은 합침 키 치환(분리 먼저라 옛 '아버지 → 한슨'이 자기 고리로 잡히지 않는다)
+      stages.override5 = applyOverrides(states, overrides, 5, { store: ctx.store, origOf, merges, p3fFields: fn.fields });
+      if (stages.override5.errors.length) throw new Error(`덮어쓰기 5단계 오류 ${stages.override5.errors.length}건:\n${stages.override5.errors.join('\n')}`);
+      result.warnings.push(...stages.override5.warnings);
+      const lateOnly = { id: merges.lateId ?? new Map(), kind: new Map(), term: new Map(), termName: merges.termName };
+      let lateKey = 0;
+      for (const st of states.values()) if (replaceMergedKeys(st, lateOnly, 'merged_key_late')) lateKey += 1;
+      result.mech.merged_key_late = lateKey;
+      lateQueue.push(...mergedKeyQueue(states, 'merged_key_late'));
+      merges = withLateMerges(merges);
+      p3fArgs.merges = merges;
+      result.merges = merges;
     }
-    const rn = mechanicalRound(states, ctx, origOf, merges, { final: true, last: n === P3F_LAST_ROUND });
+    const rn = mechanicalRound(states, ctx, origOf, merges, { final: true, last: n >= P3F_AUDIT_ROUND });
     const sent = new Set([queue1, ...Array.from({ length: n - 1 }, (_, i) => result[`queue${i + 2}`])].flat().map(queueKey));
-    const q = rn.queue.filter((x) => !sent.has(queueKey(x)));
+    const q = [...lateQueue, ...rn.queue].filter((x) => !sent.has(queueKey(x)));
     for (const st of states.values()) if (st.status === 'split_pending' && !st.semantic_validated) q.push({ kind: 'split_pending', link_ids: [st.link_id], note: '나눈 새 기록이 아직 1:1 판정을 받지 않음' });
     result[`queue${n + 1}`] = q;
     result.mech[`round${n + 1}`] = rn.mech;
@@ -892,7 +947,7 @@ export const summarizeRun = (res) => {
     layer: count((s) => s.layer),
     status: count((s) => (s.verdict === 'RETRACT' ? 'retracted' : s.verdict === 'UNDECIDED' ? 'undecided' : s.status)),
     revived: [...states.values()].filter((s) => s.revived).length,
-    overrides: { stage1: stages.override1.applied, stage2: stages.override2.applied, stage3: stages.override3.applied, stage4: stages.override4?.applied ?? 0, conflicts: stages.override2.conflicts.length + stages.override3.conflicts.length + (stages.override4?.conflicts.length ?? 0) },
+    overrides: { stage1: stages.override1.applied, stage2: stages.override2.applied, stage3: stages.override3.applied, stage4: stages.override4?.applied ?? 0, stage5: stages.override5?.applied ?? 0, conflicts: stages.override2.conflicts.length + stages.override3.conflicts.length + (stages.override4?.conflicts.length ?? 0) + (stages.override5?.conflicts.length ?? 0) },
     p3f: { round1: stages.p3f1.applied, split1: stages.p3f1.split, round2: stages.p3f2.applied, split2: stages.p3f2.split, ...Object.fromEntries(Array.from({ length: P3F_LAST_ROUND - 2 }, (_, i) => i + 3).flatMap((n) => [[`round${n}`, stages[`p3f${n}`].applied], [`split${n}`, stages[`p3f${n}`].split]])) },
     fixed_point: res.queueLast.length === 0,
     mechanical: mech,
@@ -915,7 +970,7 @@ export const build = async (run) => {
   const generated_at = new Date().toISOString();
   const strip = ({ candidates, ...rest }) => rest;
   await writeJsonAtomic(R.state, { schema_version: REFLECT_STATE_SCHEMA_VERSION, run, generated_at, summary, records: [...states.values()].map(strip) });
-  await writeJsonAtomic(R.queue, { schema_version: REFLECT_STATE_SCHEMA_VERSION, run, generated_at, queue, warnings, conflicts: [...stages.override2.conflicts, ...stages.override3.conflicts, ...(stages.override4?.conflicts ?? [])] });
+  await writeJsonAtomic(R.queue, { schema_version: REFLECT_STATE_SCHEMA_VERSION, run, generated_at, queue, warnings, conflicts: [...stages.override2.conflicts, ...stages.override3.conflicts, ...(stages.override4?.conflicts ?? []), ...(stages.override5?.conflicts ?? [])] });
   fs.writeFileSync(R.report, reportMarkdown(summary, queue, warnings, generated_at));
   return { summary, queue, warnings };
 };
@@ -933,7 +988,7 @@ const reportMarkdown = (s, queue, warnings, at) => {
   const lines = [
     `# Pass 3 반영 보고서 (build, ${at})`,
     '',
-    `층 우선순위 → 덮어쓰기 1단계 ${s.overrides.stage1} → 기계 정리 1회차 → P3F 1회차 ${s.p3f.round1}(나눔 ${s.p3f.split1}) → 덮어쓰기 2단계 ${s.overrides.stage2}(P3F와 충돌 ${s.overrides.conflicts}) → 기계 정리 2회차 → P3F 2회차 ${s.p3f.round2}(나눔 ${s.p3f.split2}) → 기계 정리 3회차 → P3F 3회차 ${s.p3f.round3}(나눔 ${s.p3f.split3}) → 덮어쓰기 3단계 ${s.overrides.stage3} → 기계 정리 4회차 → P3F 4회차 ${s.p3f.round4}(나눔 ${s.p3f.split4}) → 기계 정리 5회차 → P3F 5회차 ${s.p3f.round5}(나눔 ${s.p3f.split5}) → 기계 정리 6회차 → P3F 6회차 ${s.p3f.round6}(나눔 ${s.p3f.split6}) → 덮어쓰기 4단계(감사 판정) ${s.overrides.stage4} → 기계 정리 7회차(고정점 ${s.fixed_point ? '도달' : '아님: 마지막 대기열 남음'})`,
+    `층 우선순위 → 덮어쓰기 1단계 ${s.overrides.stage1} → 기계 정리 1회차 → P3F 1회차 ${s.p3f.round1}(나눔 ${s.p3f.split1}) → 덮어쓰기 2단계 ${s.overrides.stage2}(P3F와 충돌 ${s.overrides.conflicts}) → 기계 정리 2회차 → P3F 2회차 ${s.p3f.round2}(나눔 ${s.p3f.split2}) → 기계 정리 3회차 → P3F 3회차 ${s.p3f.round3}(나눔 ${s.p3f.split3}) → 덮어쓰기 3단계 ${s.overrides.stage3} → 기계 정리 4회차 → P3F 4회차 ${s.p3f.round4}(나눔 ${s.p3f.split4}) → 기계 정리 5회차 → P3F 5회차 ${s.p3f.round5}(나눔 ${s.p3f.split5}) → 기계 정리 6회차 → P3F 6회차 ${s.p3f.round6}(나눔 ${s.p3f.split6}) → 덮어쓰기 4단계(감사 판정) ${s.overrides.stage4} → 덮어쓰기 5단계(등록부 분리) ${s.overrides.stage5} → 늦은 합침 키 치환 ${s.mechanical.merged_key_late ?? 0} → 기계 정리 7회차 → P3F 7회차 ${s.p3f.round7}(나눔 ${s.p3f.split7}) → 기계 정리 8회차(고정점 ${s.fixed_point ? '도달' : '아님: 마지막 대기열 남음'})`,
     '',
     `기록 ${s.records} (${Object.entries(s.by_kind).map(([k, v]) => `${k} ${v}`).join(' · ')}), 되살린 기록 ${s.revived}`,
     '',
@@ -956,6 +1011,8 @@ const reportMarkdown = (s, queue, warnings, at) => {
     ...mechLines(s.mechanical.round6).map((x) => `  ${x}`),
     '- 7회차',
     ...mechLines(s.mechanical.round7).map((x) => `  ${x}`),
+    '- 8회차',
+    ...mechLines(s.mechanical.round8).map((x) => `  ${x}`),
     '',
     '## 뒤처리 대기열', '', '| 종류 | 수 |', '|---|---|', tbl(s.queue), '',
     '## 경고', '', '| 코드 | 수 |', '|---|---|', tbl(s.warnings), '',
