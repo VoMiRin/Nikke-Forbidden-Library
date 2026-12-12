@@ -111,15 +111,21 @@ function covers(ranges, sceneId, from, to) {
 const normalizeQuote = text => text.normalize('NFKC').replace(/\s+/gu, '')
   .replace(/\.{3}|···/gu, '…').replace(/["“”'‘’「」\[\]]/gu, '');
 
-function precedingQuotes(prefix) {
+function precedingQuotes(prefix, scene) {
   const sentence = prefix.trimEnd().replace(/[.!?。！？]+$/u, '');
   const quotes = [];
   for (const match of sentence.matchAll(/"([^"\n]+)"|“([^”\n]+)”|'([^'\n]+)'|「([^」\n]+)」|[.!?。！？\n]/gu)) {
     const quote = match.slice(1).find(q => q !== undefined);
     if (quote === undefined) quotes.length = 0;
-    else if (quote.length >= 8) quotes.push(normalizeQuote(quote));
+    else if (quote.length >= 8) {
+      if (/^['「]/u.test(match[0]) && (quote === scene?.title || quote === scene?.sub_title)) continue;
+      const lines = quote.replace(/\*\*|`/gu, '').split(/\s+\/\s+/u);
+      const pieces = lines.flatMap(line => normalizeQuote(line).split(/…|\(중략\)/u))
+        .filter(p => lines.length > 1 ? /[\p{L}\p{N}]/u.test(p) : p.length >= 6);
+      if (pieces.length) quotes.push(pieces);
+    }
   }
-  return quotes.flatMap(q => q.split(/…|\(중략\)/u)).filter(q => q.length >= 6);
+  return quotes;
 }
 
 export const CITATION_BRACKETS = /\[([^\s\]]+)\s+(L\d+(?:\s*[-~–]\s*L?\d+)?(?:\s*,\s*L\d+(?:\s*[-~–]\s*L?\d+)?)*)\]/g;
@@ -129,9 +135,16 @@ export function checkCitations(g, rawAnswer, lines, refs, scripts = new Map()) {
   const sources = new Map();
   const citationSummary = { status: 'none', shown: 0, refOnly: 0, outside: 0, quoteMiss: 0 };
   const range = /L(\d+)(?:\s*[-~–]\s*L?(\d+))?/g;
+  let end = 0;
+  const groups = [];
   const answer = rawAnswer.replace(CITATION_BRACKETS, (text, sceneId, ranges, index) => {
     const scene = g.get('SELECT t.title, s.sub_title FROM scenes s JOIN titles t USING(title_id) WHERE s.scene_id = ?', sceneId);
-    const pieces = precedingQuotes(rawAnswer.slice(0, index));
+    const lead = rawAnswer.slice(end, index);
+    end = index + text.length;
+    if (!groups.length || !/^[\s`*,，]*$/u.test(lead)) {
+      groups.push({ quotes: precedingQuotes(lead, scene), windows: [] });
+    }
+    const group = groups.at(-1);
     let unconfirmed = false;
     for (const match of ranges.matchAll(range)) {
       const from = Number(match[1]);
@@ -140,13 +153,15 @@ export function checkCitations(g, rawAnswer, lines, refs, scripts = new Map()) {
       if (scene && covers(lines, sceneId, from, to)) status = 'shown';
       else if (scene && covers([...lines, ...refs], sceneId, from, to)) status = 'ref_only';
       const citation = { text, sceneId, from, to, status };
-      if (pieces.length) {
-        const excerpt = scene && Number.isSafeInteger(to) && Number.isSafeInteger(from)
-          ? g.all('SELECT text FROM scene_lines WHERE scene_id = ? AND line_no BETWEEN ? AND ? ORDER BY line_no',
-            sceneId, from - 2, to + 2).map(row => row.text).join('\n') : '';
-        const sourceText = normalizeQuote(excerpt);
-        citation.quote = pieces.every(piece => sourceText.includes(piece)) ? 'ok' : 'miss';
-        if (citation.quote === 'miss') citationSummary.quoteMiss++;
+      if (group.quotes.length) {
+        const rows = scene && Number.isSafeInteger(to) && Number.isSafeInteger(from)
+          ? g.all('SELECT text, speaker FROM scene_lines WHERE scene_id = ? AND line_no BETWEEN ? AND ? ORDER BY line_no',
+            sceneId, from - 2, to + 2) : [];
+        const raw = normalizeQuote(rows.map(r => r.text).join('\n'));
+        const speech = normalizeQuote(rows.map(({ text, speaker }) =>
+          speaker && text.startsWith(speaker) && /^\s*:/u.test(text.slice(speaker.length))
+            ? text.slice(text.indexOf(':', speaker.length) + 1) : text).join('\n'));
+        group.windows.push({ citation, raw, speech });
       }
       citations.push(citation);
       if (status === 'shown' || status === 'ref_only') {
@@ -165,6 +180,16 @@ export function checkCitations(g, rawAnswer, lines, refs, scripts = new Map()) {
     }
     return unconfirmed ? text + ' (확인 안 됨)' : text;
   });
+  for (const { quotes, windows } of groups) {
+    for (const pieces of quotes) {
+      const hits = windows.filter(({ raw, speech }) =>
+        pieces.every(p => raw.includes(p) || speech.includes(p)));
+      for (const { citation } of hits) citation.quote ??= 'ok';
+      // 연달아 붙은 범위 어디에도 없으면 첫 범위에만 기록한다.
+      if (!hits.length) windows[0].citation.quote = 'miss';
+    }
+  }
+  citationSummary.quoteMiss = citations.filter(c => c.quote === 'miss').length;
   const confirmed = citationSummary.shown + citationSummary.refOnly;
   if (citations.length) citationSummary.status = confirmed ? (citationSummary.outside ? 'partial' : 'confirmed') : 'outside';
   return { answer, grounded: confirmed > 0, sources: [...sources.values()], groundingChunkCount: confirmed,

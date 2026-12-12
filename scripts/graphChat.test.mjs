@@ -138,6 +138,56 @@ test('인용문 대조는 바로 앞 문장의 8자 이상 글귀를 정규화�
   assert.equal(checked.citationSummary.quoteMiss, 1);
 });
 
+for (const [name, answerText, expected] of [
+  ['한 문장의 두 인용문을 각자 뒤따르는 범위와 대조한다',
+    '"붉은 열쇠를 찾았다" [a_00 L1], "파란 열쇠를 찾았다" [a_00 L5]', ['ok', 'ok']],
+  ['두 번째 인용문만 원문에 없으면 두 번째 범위만 실패한다',
+    '"붉은 열쇠를 찾았다" [a_00 L1], "하얀 열쇠를 찾았다" [a_00 L5]', ['ok', 'miss']],
+  ['인용문 둘 뒤에 붙은 두 범위에서 각각의 근거를 찾는다',
+    '"붉은 열쇠를 찾았다"와 "파란 열쇠를 찾았다" [a_00 L1] [a_00 L5]', ['ok', 'ok']],
+  ['연달아 붙은 두 범위 어디에도 없는 인용문은 첫 범위에만 기록한다',
+    '"붉은 열쇠를 찾았다"와 "하얀 열쇠를 찾았다" [a_00 L1] [a_00 L5]', ['miss', undefined]],
+  ['화자를 생략하고 빗금으로 이은 두 줄을 대조한다',
+    '"낡은 상자를 열었다. / 파란 열쇠를 찾았다." [a_00 L4-5]', ['ok']],
+  ['빗금으로 이은 두 줄 중 한 줄이 원문에 없으면 실패한다',
+    '"낡은 상자를 열었다. / 하얀 열쇠를 찾았다." [a_00 L4-5]', ['miss']],
+  ['화자를 포함한 인용문도 원문과 대조한다',
+    '"가나다: 낡은 상자를 열었다. / 라마바: 파란 열쇠를 찾았다." [a_00 L4-5]', ['ok']],
+  ['작은따옴표 뒤에 조사가 붙어도 원문에 없는 글을 잡는다',
+    "'하얀 열쇠를 찾는 이야기'를 들었다 [a_00 L5]", ['miss']],
+]) {
+  test(name, t => {
+    const { g } = setup(t, ['가나다: 낡은 상자를 열었다.', '라마바: 파란 열쇠를 찾았다.']);
+    const { citations, citationSummary } = checkCitations(g, answerText, [], []);
+    assert.deepEqual(citations.map(c => c.quote), expected);
+    assert.equal(citationSummary.quoteMiss, expected.filter(q => q === 'miss').length);
+  });
+}
+
+test('작은따옴표와 낫표 안의 제목·부제는 정확히 일치할 때만 제외한다', () => {
+  const g = {
+    get: () => ({ title: '열쇠를 찾아 떠나는 여행', sub_title: '오래된 상자의 비밀' }),
+    all: () => [],
+  };
+  const quoteOf = text => checkCitations(g, text + ' [a_00 L1]', [], []).citations[0].quote;
+  assert.equal(quoteOf("'열쇠를 찾아 떠나는 여행'"), undefined);
+  assert.equal(quoteOf('「오래된 상자의 비밀」'), undefined);
+  assert.equal(quoteOf('「오래된 상자의 비밀들」'), 'miss');
+  assert.equal(quoteOf('"열쇠를 찾아 떠나는 여행"'), 'miss');
+});
+
+test('빗금 없이 이어 인용한 대사에서는 각 줄의 화자를 떼고 대조한다', () => {
+  const g = {
+    get: () => ({ title: '시험 이야기' }),
+    all: () => [
+      { speaker: '가나다', text: '가나다: 낡은 상자를 열었다.' },
+      { speaker: '라마바', text: '라마바: 파란 열쇠를 찾았다.' },
+    ],
+  };
+  const result = checkCitations(g, '"낡은 상자를 열었다. 파란 열쇠를 찾았다." [a_00 L4-5]', [], []);
+  assert.equal(result.citations[0].quote, 'ok');
+});
+
 async function serve(t, db, { dev = true, missing = false, routerUrl } = {}) {
   const dir = path.dirname(db);
   const manifest = path.join(dir, 'manifest.json');
