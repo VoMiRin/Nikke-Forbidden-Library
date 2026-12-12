@@ -652,7 +652,7 @@ export const AiAskPanel: React.FC = () => {
             질문과 답변은 위키 품질 개선을 위해 저장될 수 있습니다. · {prompt.length} / 1200
           </p>
           {import.meta.env.DEV && (
-            <select name="mode" aria-label="방식 고르기" defaultValue="file_search" disabled={isSubmitting}
+            <select name="mode" aria-label="방식 고르기" defaultValue="graph_tools" disabled={isSubmitting}
               className="min-h-11 rounded-lg border border-nikke-border bg-nikke-surface px-2 text-sm text-nikke-text-primary">
               <option value="file_search">지금 방식 (File Search)</option>
               <option value="graph_pack">그래프: 첫 묶음만</option>
