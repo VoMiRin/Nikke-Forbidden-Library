@@ -1245,7 +1245,10 @@ export const carryOverAudit = ({ audited, current, snapshots, shardsNow, regener
       const drop = touchesChanged(o) || touchesChanged(x);
       return stable(o, drop) !== stable(x, drop);
     });
-    const uncovered = moved.filter((x) => !ids.has(x.item_id ?? x.audit_id)).map((x) => x.audit_id);
+    // 철회·이관된 단위가 표본에 남아 옛 주인 쪽 모습(연결이 빠진 상태)으로 달라진 경우도 gone과 같게 본다. 새 주인 묶음으로
+    // 그 단위를 감사한 뒤 회차 PASS 감사가 있으면 덮인 것이고, 그 감사가 이 회차의 다른 shard 변경을 봤는지는 따지지 않는다
+    // (증분 3: 18회차 수정이 C1__171을 바꿔 17회차 감사가 seenAll에서 빠지자 9회차 C1__169:sin_editor_03__clh_001·08__clh_002가 걸림)
+    const uncovered = moved.filter((x) => !ids.has(x.item_id ?? x.audit_id) && !(withdrawn.has(x.item_id) && withdrawnIds.has(x.item_id))).map((x) => x.audit_id);
     if (uncovered.length) errors.push(`다시 만든 감사 항목이 달라졌는데 뒤 회차 PASS 감사가 덮지 않았다: ${uncovered.join(', ')}`);
   }
   for (const c of changes) {
