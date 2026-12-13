@@ -1167,32 +1167,199 @@ export const planIncrement = ({ entries, effPairs, scope, newMemos }) => {
   return { targets, withdrawn: withdrawn.sort((a, b) => cmpStr(`${a.bundle_id}|${a.unit_id}`, `${b.bundle_id}|${b.unit_id}`)) };
 };
 
-/** 옛 주인 단위들의 지난 판정(참고, 근거 아님): 이 쌍의 옛 메모를 담은 기록과 제외 */
-const priorJudgmentsOf = (target) => {
+// 지난 판정 요약의 출처(DI_RULES 2절·6절): pass3 = Pass 3 확정본(검증을 거친 상태), pass2 = 옛 D 샤드 그대로
+export const PASS3_VERIFIED_D_PATH = path.join(GRAPH_DATA_DIR, 'pass3', 'merged', 'verified_D_relations.json');
+export const PASS3_RETRACTED_PATH = path.join(GRAPH_DATA_DIR, 'pass3', 'merged', 'retracted_links.json');
+/** 확정본 기록을 옛 D 기록과 견줄 칸(이 순서로 pass3_changed에 적는다) */
+export const PASS3_COMPARE_FIELDS = ['subject', 'target', 'bidirectional', 'relation_type', 'epistemic_status', 'claimants', 'context_scope', 'temporal_anchor', 'anchor', 'progression', 'prev_link_ids', 'order_basis', 'memo_ids', 'confidence'];
+const PASS3_SET_FIELDS = new Set(['prev_link_ids', 'memo_ids', 'claimants']);
+
+/**
+ * Pass 3 확정본 색인. verified: verified_D_relations.json, retracted: retracted_links.json,
+ * pass2Relations: 확정본이 출발한 D_relations.json의 relations(같은 link_id의 옛 기록, 3.2절 비교 기준),
+ * ctx: { canon, scoped, titleOf } (끝의 대상 키: 공식 ID 정규화·사용자 병합·이야기별 별칭)
+ */
+export const makePass3Prior = ({ verified, retracted, pass2Relations, ctx }) => {
+  const unitKey = (r) => `${r?.bundle_id}|${r?.unit_id}`;
+  const relByUnit = new Map();
+  for (const r of verified?.relations ?? []) {
+    if (!relByUnit.has(unitKey(r))) relByUnit.set(unitKey(r), []);
+    relByUnit.get(unitKey(r)).push(r);
+  }
+  const retByUnit = new Map();
+  for (const x of retracted?.links ?? []) {
+    if (x.kind !== 'D') continue;
+    if (!retByUnit.has(unitKey(x.record))) retByUnit.set(unitKey(x.record), []);
+    retByUnit.get(unitKey(x.record)).push(x);
+  }
+  return {
+    ctx,
+    relations: verified?.relations ?? [],
+    relByUnit,
+    retByUnit,
+    verifiedIds: new Set((verified?.relations ?? []).map((r) => r.link_id)),
+    retractedIds: new Set((retracted?.links ?? []).filter((x) => x.kind === 'D').map((x) => x.link_id)),
+    pass2ById: new Map((pass2Relations ?? []).map((r) => [r.link_id, r])),
+  };
+};
+
+/** 메모 ID에서 장면 ID(`<scene>__rln_NNN`) */
+const sceneOfMemoId = (id) => String(id).replace(/__rln_\d+$/, '');
+
+/** 끝(참조)의 대상 키: entity·term은 공식 표·사용자 병합으로 정규화, 표기는 기록 메모 이야기의 별칭이 있으면 그 대상 */
+const endKeyOf = (ref, titles, ctx) => {
+  if (!ref || typeof ref !== 'object') return null;
+  const k = ctx.canon.keyOfRef(ref);
+  if (ref.ref === 'surface' && k) {
+    for (const t of titles) {
+      const hit = ctx.scoped?.get(t)?.get(k.slice('surface:'.length));
+      if (hit) return hit.key;
+    }
+  }
+  return k ?? `${ref.ref}:${ref.entity_id ?? ref.term_key ?? variantKey(ref.name ?? '')}`;
+};
+
+/** 쌍 열쇠를 지금 공식 표·사용자 병합으로 정규화(쌍이 달라졌는지·옮겨 왔는지 볼 때) */
+const canonPairKey = (pk, ctx) => (typeof pk === 'string' ? pairKeyOf(...pk.split(' || ').map((k) => canonStoredKey(k, null, ctx))) : pk);
+
+/** 확정본 기록 → pass3 상태와 달라진 칸(3.2절). base: 같은 link_id의 옛 기록(없으면 new_record) */
+export const pass3StatusOf = (rec, base, ctx) => {
+  if (!base) return { pass3: 'new_record', pass3_changed: [] };
+  const titlesOf = (r) => [...new Set((r.memo_ids ?? []).map((id) => ctx.titleOf?.(sceneOfMemoId(id))).filter(Boolean))];
+  const titles = [...new Set([...titlesOf(rec), ...titlesOf(base)])];
+  const norm = (r, k) => {
+    if (k === 'subject' || k === 'target') return (r[k] ?? []).map((x) => endKeyOf(x, titles, ctx));
+    if (k === 'claimants') return [...new Set((r[k] ?? []).map((x) => endKeyOf(x, titles, ctx)))].sort(cmpStr);
+    if (PASS3_SET_FIELDS.has(k)) return [...new Set(r[k] ?? [])].sort(cmpStr);
+    return r[k] ?? null;
+  };
+  const changed = PASS3_COMPARE_FIELDS.filter((k) => canonJson(norm(rec, k)) !== canonJson(norm(base, k)));
+  return { pass3: changed.length ? 'changed' : 'confirmed', pass3_changed: changed };
+};
+
+/** 요약에 넣는 anchor: 종류·장면·줄 위치만(인용문 없음). 없으면 null */
+export const priorAnchorOf = (a) => (a && typeof a === 'object'
+  ? { kind: a.kind, ...(a.scene_id !== undefined ? { scene_id: a.scene_id } : {}), evidence: (a.evidence ?? []).map((e) => ({ scene_id: e.scene_id, line_start: e.line_start, line_end: e.line_end })) }
+  : null);
+
+const priorLinkOf = (l, memoIds, extra = null) => ({
+  link_id: l.link_id,
+  subject: l.subject?.[0]?.name ?? null,
+  target: l.target?.[0]?.name ?? null,
+  bidirectional: l.bidirectional,
+  relation_type: l.relation_type,
+  epistemic_status: l.epistemic_status,
+  context_scope: l.context_scope,
+  temporal_anchor: l.temporal_anchor,
+  progression: l.progression,
+  prev_link_ids: l.prev_link_ids,
+  order_basis: l.order_basis,
+  confidence: l.confidence,
+  memo_ids: memoIds,
+  ...(extra ? { claimants: (l.claimants ?? []).map((c) => c?.name ?? null), anchor: priorAnchorOf(l.anchor), ...extra } : {}),
+  rationale: l.rationale,
+});
+
+/**
+ * 옛 주인 단위들의 지난 판정(참고, 근거 아님): 이 쌍의 옛 메모를 담은 기록과 제외.
+ * prior(makePass3Prior 결과)가 있으면 기록 요약은 Pass 3 확정본에서 만들고(3.2절) 철회 기록을 prior_retracted에 넣는다(3.3절).
+ * 반환의 notes는 묶음에 넣지 않는다(build 출력용): 끝이 고쳐져 쌍이 달라진 기록
+ */
+export const priorJudgmentsOf = (target, prior = null) => {
   const ids = new Set(target.old.map((x) => x.memo.item_id));
   const links = [];
   const excluded = [];
+  const retracted = [];
+  const pairChanged = [];
   const seen = new Set();
   for (const x of target.old) {
     const e = x.entry;
-    if (seen.has(`${e.bundle.bundle_id}|${x.eff.unit_id}`)) continue;
-    seen.add(`${e.bundle.bundle_id}|${x.eff.unit_id}`);
-    for (const l of e.shard.candidate_links ?? []) {
-      if (l.unit_id !== x.eff.unit_id) continue;
-      const memoIds = l.memo_ids.filter((id) => ids.has(id));
-      if (!memoIds.length) continue;
-      links.push({ link_id: l.link_id, subject: l.subject?.[0]?.name ?? null, target: l.target?.[0]?.name ?? null, bidirectional: l.bidirectional, relation_type: l.relation_type, epistemic_status: l.epistemic_status, context_scope: l.context_scope, temporal_anchor: l.temporal_anchor, progression: l.progression, prev_link_ids: l.prev_link_ids, order_basis: l.order_basis, confidence: l.confidence, memo_ids: memoIds, rationale: l.rationale });
+    const key = `${e.bundle.bundle_id}|${x.eff.unit_id}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (!prior) {
+      for (const l of e.shard.candidate_links ?? []) {
+        if (l.unit_id !== x.eff.unit_id) continue;
+        const memoIds = l.memo_ids.filter((id) => ids.has(id));
+        if (!memoIds.length) continue;
+        links.push(priorLinkOf(l, memoIds));
+      }
+    } else {
+      const unitPair = e.bundle.units.find((u) => u.unit_id === x.eff.unit_id)?.pair_key ?? null;
+      for (const r of prior.relByUnit.get(key) ?? []) {
+        const memoIds = (r.memo_ids ?? []).filter((id) => ids.has(id));
+        if (!memoIds.length) continue;
+        links.push(priorLinkOf(r, memoIds, pass3StatusOf(r, prior.pass2ById.get(r.link_id) ?? null, prior.ctx)));
+        if (unitPair && r.pair_key && canonPairKey(r.pair_key, prior.ctx) !== canonPairKey(unitPair, prior.ctx)) pairChanged.push({ link_id: r.link_id, unit_pair_key: unitPair, pair_key: r.pair_key });
+      }
+      // 확정본에도 철회 목록에도 없는 옛 기록(Pass 3 범위 밖)은 샤드 그대로
+      for (const l of e.shard.candidate_links ?? []) {
+        if (l.unit_id !== x.eff.unit_id || prior.verifiedIds.has(l.link_id) || prior.retractedIds.has(l.link_id)) continue;
+        const memoIds = l.memo_ids.filter((id) => ids.has(id));
+        if (!memoIds.length) continue;
+        links.push(priorLinkOf(l, memoIds, { pass3: 'unvalidated', pass3_changed: [] }));
+      }
+      for (const t of prior.retByUnit.get(key) ?? []) {
+        const r = t.record;
+        const memoIds = (r.memo_ids ?? []).filter((id) => ids.has(id));
+        if (!memoIds.length) continue;
+        retracted.push({ link_id: t.link_id, subject: r.subject?.[0]?.name ?? null, target: r.target?.[0]?.name ?? null, bidirectional: r.bidirectional, relation_type: r.relation_type, epistemic_status: r.epistemic_status, context_scope: r.context_scope, progression: r.progression, memo_ids: memoIds, codes: [...new Set(t.codes ?? [])], rationale: r.rationale });
+      }
     }
     for (const ex of e.shard.excluded_memos ?? []) if (ex.unit_id === x.eff.unit_id && ids.has(ex.item_id)) excluded.push({ bundle_id: e.bundle.bundle_id, item_id: ex.item_id, reason: ex.reason, note: ex.note });
   }
-  return { prior_links: links, prior_excluded: excluded };
+  if (!prior) return { prior_links: links, prior_excluded: excluded };
+  return { prior_links: links, prior_excluded: excluded, prior_retracted: retracted, notes: { pair_changed: pairChanged } };
 };
+
+/** 확정본 기록 가운데 쌍이 이 대상 쌍과 같은데 옛 주인 단위의 것이 아닌 기록(다른 단위에서 옮겨 온 기록, 묶음에 넣지 않는다) */
+export const movedInPass3Records = (targets, prior) => {
+  const byPair = new Map(targets.map((t) => [t.pair_key, new Set(t.owners.map((o) => `${o.bundle_id}|${o.unit_id}`))]));
+  const out = [];
+  for (const r of prior.relations) {
+    const owners = byPair.get(canonPairKey(r.pair_key, prior.ctx));
+    if (owners && !owners.has(`${r.bundle_id}|${r.unit_id}`)) out.push({ link_id: r.link_id, pair_key: r.pair_key, bundle_id: r.bundle_id, unit_id: r.unit_id });
+  }
+  return out;
+};
+
+/** 묶음들의 지난 판정 요약 합계(plan.increments의 prior_counts) */
+export const priorCountsOf = (bundles) => {
+  const units = bundles.flatMap((b) => b.units);
+  const links = units.flatMap((u) => u.prior_links ?? []);
+  const n = (v) => links.filter((l) => l.pass3 === v).length;
+  return { links: links.length, confirmed: n('confirmed'), changed: n('changed'), new_record: n('new_record'), unvalidated: n('unvalidated'), retracted: units.reduce((s, u) => s + (u.prior_retracted?.length ?? 0), 0) };
+};
+
+/** plan.increments 항목에 더할 지난 판정 출처 칸(pass3일 때만. pass2는 지금 계획 모양 그대로) */
+export const incrementPriorFields = ({ source, verifiedSha = null, retractedSha = null, bundles = [] }) => (source === 'pass3' ? { prior_source: 'pass3', pass3_verified_sha256: verifiedSha, pass3_retracted_sha256: retractedSha, prior_counts: priorCountsOf(bundles) } : {});
+
+/**
+ * --prior 옵션을 풀고 pass3이면 가드를 본다(2절). 반환: { source, verifiedText, retractedText, verifiedSha, retractedSha }
+ * paths: { verified, retracted, pass2 }(시험에서 바꿔 넣는다)
+ */
+export const resolvePriorSource = (opt, paths = { verified: PASS3_VERIFIED_D_PATH, retracted: PASS3_RETRACTED_PATH, pass2: path.join(pathsOf('main').merged, 'D_relations.json') }) => {
+  if (opt != null && opt !== 'pass3' && opt !== 'pass2') throw new Error(`--prior는 pass3 또는 pass2다(받은 값 ${opt})`);
+  const have = fs.existsSync(paths.verified) && fs.existsSync(paths.retracted);
+  const source = opt ?? (have ? 'pass3' : 'pass2');
+  if (source === 'pass2') return { source };
+  if (!have) throw new Error(`--prior=pass3인데 Pass 3 확정본 파일이 없다(${[paths.verified, paths.retracted].filter((f) => !fs.existsSync(f)).map(relPath).join(', ')})`);
+  const verifiedText = fs.readFileSync(paths.verified, 'utf8');
+  const retractedText = fs.readFileSync(paths.retracted, 'utf8');
+  const want = JSON.parse(verifiedText).source?.pass2_sha256 ?? null;
+  const got = sha256(fs.readFileSync(paths.pass2));
+  if (want !== got) throw new Error(`확정본이 지금 D 병합과 맞지 않는다. Pass 3 반영(write)을 다시 하거나 --prior=pass2를 명시한다(D_relations.json SHA-256 ${got}, 확정본 source.pass2_sha256 ${want})`);
+  return { source, verifiedText, retractedText, verifiedSha: sha256(verifiedText), retractedSha: sha256(retractedText) };
+};
+
+/** 계획 묶음 항목의 prior_json_chars: 지난 판정 요약(기록·제외·철회)의 JSON 글자 수 */
+export const priorJsonCharsOf = (units) => units.reduce((n, u) => n + JSON.stringify(u.prior_links).length + JSON.stringify(u.prior_excluded).length + (u.prior_retracted ? JSON.stringify(u.prior_retracted).length : 0), 0);
 
 /**
  * 증분 회차 묶음을 만든다. 옛 메모는 정리 회차와 같이 보정·정규화 뒤 끝과 옛 판정 위치를, 새 메모는 새 판 D-0 해소 그대로 적는다.
  * 묶음 base_increment = 이 증분(이 증분에서 바뀐 장면의 새 판은 철회되지 않는다). 옛 묶음·샤드·도장·감사 파일은 고치지 않는다
  */
-export const buildIncrementBundles = ({ run, plan, incId, targets, canon, inputs, limits = {}, waveSize = WAVE_SIZE, write = true }) => {
+export const buildIncrementBundles = ({ run, plan, incId, targets, canon, inputs, limits = {}, waveSize = WAVE_SIZE, write = true, prior = null }) => {
   const P = pathsOf(run);
   const { store } = inputs;
   const known = new Map();
@@ -1208,6 +1375,7 @@ export const buildIncrementBundles = ({ run, plan, incId, targets, canon, inputs
   const hist = (sid) => inputs.timeline.get(sid)?.history_order ?? null;
   const byPair = new Map();
   const ambiguousOf = new Map();
+  const pairChanged = [];
   const unitsRaw = targets.map((t) => {
     const [a, b] = t.pair_key.split(' || ');
     const ms = [
@@ -1219,7 +1387,9 @@ export const buildIncrementBundles = ({ run, plan, incId, targets, canon, inputs
     ];
     ms.sort((x, y) => store.sceneOrder.get(x.scene_id) - store.sceneOrder.get(y.scene_id) || x.line_start - y.line_start || cmpStr(x.item_id, y.item_id));
     byPair.set(t.pair_key, ms);
-    const u = { pair_key: t.pair_key, node_a: { key: a, ref: refOfKey(a, canon, known) }, node_b: { key: b, ref: refOfKey(b, canon, known) }, memo_count: ms.length, order: store.sceneOrder.get(ms[0].scene_id), kind: t.kind, prior_owners: t.owners, ...priorJudgmentsOf(t) };
+    const { notes, ...pj } = priorJudgmentsOf(t, prior);
+    if (notes) pairChanged.push(...notes.pair_changed);
+    const u = { pair_key: t.pair_key, node_a: { key: a, ref: refOfKey(a, canon, known) }, node_b: { key: b, ref: refOfKey(b, canon, known) }, memo_count: ms.length, order: store.sceneOrder.get(ms[0].scene_id), kind: t.kind, prior_owners: t.owners, ...pj };
     if (!u.node_a.ref || !u.node_b.ref) throw new Error(`증분 회차: 노드 참조를 찾지 못했다 ${t.pair_key}`);
     u.excerpt = excerptOfUnit({ ...u, unit_id: 'U000' }, ms, store);
     u.chars = u.excerpt.length;
@@ -1233,7 +1403,7 @@ export const buildIncrementBundles = ({ run, plan, incId, targets, canon, inputs
   packed.forEach((pb, bi) => {
     const bundleId = `${prefix}__${pad(bi + 1)}`;
     const wave = firstWave + Math.floor(bi / waveSize);
-    const units = pb.units.map((u, ui) => ({ unit_id: `U${pad(ui + 1)}`, pair_key: u.pair_key, node_a: u.node_a, node_b: u.node_b, memo_ids: byPair.get(u.pair_key).map((m) => m.item_id), increment_kind: u.kind, prior_owners: u.prior_owners, prior_links: u.prior_links, prior_excluded: u.prior_excluded }));
+    const units = pb.units.map((u, ui) => ({ unit_id: `U${pad(ui + 1)}`, pair_key: u.pair_key, node_a: u.node_a, node_b: u.node_b, memo_ids: byPair.get(u.pair_key).map((m) => m.item_id), increment_kind: u.kind, prior_owners: u.prior_owners, prior_links: u.prior_links, prior_excluded: u.prior_excluded, ...(prior ? { prior_retracted: u.prior_retracted } : {}) }));
     const bundleMemos = units.flatMap((u) => byPair.get(u.pair_key).map((m) => ({ ...m, unit_id: u.unit_id })));
     for (const u of units) {
       const ms = bundleMemos.filter((m) => m.unit_id === u.unit_id);
@@ -1246,7 +1416,7 @@ export const buildIncrementBundles = ({ run, plan, incId, targets, canon, inputs
     }
     const scriptText = units.map((u) => excerptOfUnit(u, bundleMemos.filter((m) => m.unit_id === u.unit_id), store)).join('\n\n');
     const scriptFile = path.join(P.bundles, `${bundleId}.excerpts.txt`);
-    const bundle = { schema_version: PASS2_BUNDLE_SCHEMA_VERSION, kind: 'D', bundle_id: bundleId, run, wave, base_increment: incId, increment: incId, solo: pb.solo, script_file: relPath(scriptFile), units, memos: bundleMemos };
+    const bundle = { schema_version: PASS2_BUNDLE_SCHEMA_VERSION, kind: 'D', bundle_id: bundleId, run, wave, base_increment: incId, increment: incId, ...(prior ? { prior_source: 'pass3' } : {}), solo: pb.solo, script_file: relPath(scriptFile), units, memos: bundleMemos };
     const bundleText = stringifyBundle(bundle);
     if (write) {
       fs.mkdirSync(P.bundles, { recursive: true });
@@ -1254,9 +1424,9 @@ export const buildIncrementBundles = ({ run, plan, incId, targets, canon, inputs
       fs.writeFileSync(path.join(P.bundles, `${bundleId}.json`), bundleText);
     }
     bundles.push(bundle);
-    planBundles.push({ bundle_id: bundleId, wave, units: units.length, memos: bundleMemos.length, solo: pb.solo, increment: incId, prior_json_chars: units.reduce((n, u) => n + JSON.stringify(u.prior_links).length + JSON.stringify(u.prior_excluded).length, 0), excerpt_chars: scriptText.length, bundle_json_chars: bundleText.length, total_input_chars: scriptText.length + bundleText.length, input: relPath(path.join(P.bundles, `${bundleId}.json`)), script: relPath(scriptFile), output: relPath(path.join(P.shards, `${bundleId}.json`)), validate: `node scripts/graph/pass2-d.mjs validate ${bundleId} --run=${run}` });
+    planBundles.push({ bundle_id: bundleId, wave, units: units.length, memos: bundleMemos.length, solo: pb.solo, increment: incId, prior_json_chars: priorJsonCharsOf(units), excerpt_chars: scriptText.length, bundle_json_chars: bundleText.length, total_input_chars: scriptText.length + bundleText.length, input: relPath(path.join(P.bundles, `${bundleId}.json`)), script: relPath(scriptFile), output: relPath(path.join(P.shards, `${bundleId}.json`)), validate: `node scripts/graph/pass2-d.mjs validate ${bundleId} --run=${run}` });
   });
-  return { bundles, planBundles, firstWave };
+  return { bundles, planBundles, firstWave, pairChanged };
 };
 
 // ---------------------------------------------------------------------------
@@ -1675,6 +1845,8 @@ const main = async () => {
     if (run !== 'main') throw new Error('증분 회차는 --run=main에서만 만든다');
     const incId = argValue(args, 'increment');
     const dry = args.includes('--dry');
+    // 지난 판정 요약 출처(2절): 주지 않으면 Pass 3 확정본 두 파일이 있을 때 pass3. pass3이면 D 병합 해시 가드
+    const ps = resolvePriorSource(argValue(args, 'prior'), { verified: PASS3_VERIFIED_D_PATH, retracted: PASS3_RETRACTED_PATH, pass2: path.join(P.merged, 'D_relations.json') });
     const plan = JSON.parse(fs.readFileSync(P.plan, 'utf8'));
     const scopes = loadScopes();
     const scope = scopes.find((x) => x.increment_id === incId);
@@ -1710,13 +1882,21 @@ const main = async () => {
     for (const w of withdrawn) console.log(`  철회 ${w.bundle_id}:${w.unit_id} ${w.pair_key}`);
     if (dry) for (const t of targets) console.log(`  ${t.kind === 'new_pair' ? '새' : '옛'} ${t.pair_key} (옛 ${t.old.length} + 새 ${t.fresh.length})${t.owners.length ? ` ← ${t.owners.map((o) => `${o.bundle_id}:${o.unit_id}`).join(', ')}` : ''}`);
     if (!targets.length) { console.log('[build] 다시 판정할 쌍이 없다'); return; }
-    const r = buildIncrementBundles({ run, plan, incId, targets, canon: ctx.canon, inputs, write: !dry });
+    const prior = ps.source === 'pass3' ? makePass3Prior({ verified: JSON.parse(ps.verifiedText), retracted: JSON.parse(ps.retractedText), pass2Relations: JSON.parse(fs.readFileSync(path.join(P.merged, 'D_relations.json'), 'utf8')).relations, ctx }) : null;
+    const r = buildIncrementBundles({ run, plan, incId, targets, canon: ctx.canon, inputs, write: !dry, prior });
     const tot = r.planBundles.reduce((n, b) => n + b.total_input_chars, 0);
     console.log(`[build] → 묶음 ${r.planBundles.length}개(${r.planBundles.map((b) => b.bundle_id).join(', ')}), 회차 ${r.firstWave}~${Math.max(...r.planBundles.map((b) => b.wave))}, 입력 합계 ${tot.toLocaleString()}자, 묶음 최대 ${Math.max(...r.planBundles.map((b) => b.total_input_chars)).toLocaleString()}자`);
     for (const b of r.planBundles) console.log(`  ${b.bundle_id} 회차 ${b.wave}: 단위 ${b.units}, 메모 ${b.memos}${b.solo ? ', 단독' : ''}, 발췌 ${b.excerpt_chars.toLocaleString()}자 + 묶음 JSON ${b.bundle_json_chars.toLocaleString()}자(그중 지난 판정 ${b.prior_json_chars.toLocaleString()}자)`);
+    if (prior) {
+      const c = priorCountsOf(r.bundles);
+      console.log(`[build] 지난 판정 요약: pass3 확정본(기록 ${c.links}: 그대로 ${c.confirmed} · 고쳐짐 ${c.changed} · 새로 생김 ${c.new_record} · 검증 밖 ${c.unvalidated}, 철회 ${c.retracted})`);
+      const moved = movedInPass3Records(targets, prior);
+      console.log(`[build] 다른 단위에서 옮겨 온 확정본 기록 ${moved.length}건(묶음에 넣지 않음)${moved.length ? `: ${moved.map((x) => `${x.link_id} ${x.pair_key}`).join(', ')}` : ''}`);
+      console.log(`[build] 끝이 고쳐져 쌍이 달라진 확정본 기록 ${r.pairChanged.length}건${r.pairChanged.length ? `: ${r.pairChanged.map((x) => `${x.link_id} ${x.unit_pair_key} → ${x.pair_key}`).join('; ')}` : ''}`);
+    } else console.log('[build] 지난 판정 요약: pass2 샤드');
     if (dry) { console.log('[build] --dry: 파일을 쓰지 않았다'); return; }
     plan.bundles.push(...r.planBundles);
-    plan.increments = [...(plan.increments ?? []), { increment_id: incId, previous_base_increment: plan.base_increment ?? null, generated_at: new Date().toISOString(), pairs: targets.length, new_pairs: count('new_pair'), revisit_pairs: count('revisit_pair'), withdrawn_units: withdrawn, memos_old: oldMemos, memos_new: freshMemos, retracted_old_rln: oldRln, bundles: r.planBundles.map((b) => b.bundle_id), waves: [...new Set(r.planBundles.map((b) => b.wave))], user_entity_merges_sha256: sha256(fs.readFileSync(USER_MERGES_PATH, 'utf8')), official_entities_sha256: sha256(fs.readFileSync(OFFICIAL_ENTITIES_PATH, 'utf8')), official_terms_sha256: sha256(fs.readFileSync(OFFICIAL_TERMS_PATH, 'utf8')) }];
+    plan.increments = [...(plan.increments ?? []), { increment_id: incId, previous_base_increment: plan.base_increment ?? null, generated_at: new Date().toISOString(), pairs: targets.length, new_pairs: count('new_pair'), revisit_pairs: count('revisit_pair'), withdrawn_units: withdrawn, memos_old: oldMemos, memos_new: freshMemos, retracted_old_rln: oldRln, bundles: r.planBundles.map((b) => b.bundle_id), waves: [...new Set(r.planBundles.map((b) => b.wave))], user_entity_merges_sha256: sha256(fs.readFileSync(USER_MERGES_PATH, 'utf8')), official_entities_sha256: sha256(fs.readFileSync(OFFICIAL_ENTITIES_PATH, 'utf8')), official_terms_sha256: sha256(fs.readFileSync(OFFICIAL_TERMS_PATH, 'utf8')), ...incrementPriorFields({ source: ps.source, verifiedSha: ps.verifiedSha, retractedSha: ps.retractedSha, bundles: r.bundles }) }];
     // 이후 정리 회차 묶음은 지금 장면(이 증분 반영) 기준으로 만든다
     plan.base_increment = incId;
     writeJsonAtomic(P.plan, plan);
@@ -1803,8 +1983,11 @@ const main = async () => {
       if (u.address_summary?.length) console.log(`  호칭(근거 아님): ${u.address_summary.map((a) => `${a.direction} ${a.address_term}×${a.count}`).join(', ')}`);
       for (const c of u.prior_pass2_context ?? []) console.log(`  앞 단계(근거 아님): ${c.kind} ${c.link_id} ${c.target ?? c.rationale ?? ''} (${c.confidence})`);
       if (u.increment_kind) console.log(`  증분: ${u.increment_kind === 'new_pair' ? '새 쌍' : '다시 보는 옛 쌍'}${u.prior_owners?.length ? `, 옛 주인 ${u.prior_owners.map((o) => `${o.bundle_id}:${o.unit_id}`).join(', ')}` : ''}`);
-      for (const l of u.prior_links ?? []) console.log(`  지난 판정(참고, 근거 아님): ${l.link_id} ${l.subject}→${l.target} ${l.relation_type}/${l.epistemic_status}/${l.context_scope}/${l.progression}${l.prev_link_ids?.length ? `←${l.prev_link_ids.join(',')}` : ''} (${l.confidence}) 메모 ${l.memo_ids.join(', ')}`);
+      // prior_source: pass3 묶음(DI_RULES 6절)은 검증 상태를 붙이고 철회 기록을 보인다. 칸이 없는 묶음(DI2)은 예전 출력 그대로
+      const p3 = b.prior_source === 'pass3';
+      for (const l of u.prior_links ?? []) console.log(`  ${p3 ? '지난 판정(검증 거침, 참고·근거 아님)' : '지난 판정(참고, 근거 아님)'}: ${l.link_id} ${l.subject}→${l.target} ${l.relation_type}/${l.epistemic_status}/${l.context_scope}/${l.progression}${l.prev_link_ids?.length ? `←${l.prev_link_ids.join(',')}` : ''} (${l.confidence}) 메모 ${l.memo_ids.join(', ')}${p3 && l.anchor ? ` 시점 ${l.anchor.kind} ${(l.anchor.evidence ?? []).map((e) => `${e.scene_id} L${e.line_start}-L${e.line_end}`).join(', ')}` : ''}${p3 ? ` [pass3: ${l.pass3}${l.pass3_changed?.length ? ` — ${l.pass3_changed.join(', ')}` : ''}]` : ''}`);
       for (const x of u.prior_excluded ?? []) console.log(`  지난 제외(참고): ${x.item_id} ${x.reason} — ${x.note}`);
+      if (p3) for (const x of u.prior_retracted ?? []) console.log(`  검증에서 철회(참고): ${x.link_id} ${x.subject}→${x.target} ${x.relation_type}/${x.epistemic_status}/${x.context_scope} — ${x.codes.join(', ')} — 메모 ${x.memo_ids.join(', ')}`);
       for (const a of u.ambiguous_endpoints ?? []) console.log(`  끝점 확인: ${a.item_id} subject "${a.subject.surface}" ${a.subject.resolved_by}${a.subject.candidates.length ? ` 후보 ${a.subject.candidates.join(', ')}` : ''} / target "${a.target.surface}" ${a.target.resolved_by}${a.target.candidates.length ? ` 후보 ${a.target.candidates.join(', ')}` : ''}`);
     }
     return;
@@ -2043,7 +2226,7 @@ const main = async () => {
     return;
   }
 
-  console.log('사용법: build --all --run=main | build --cleanup [--dry] --run=main | build --increment=inc_NNN [--dry] --run=main | build --select="D1__001,…;D1__010,…" --run=pilot | status [--wave=N] | validate <bundle_id> | append-shard <bundle_id> --from=<part.json> | cand <bundle_id> [<unit_id>] | show <scene_id> [시작 끝] | grep <낱말> --bundle= --unit= [--title=a,b] | entity <이름> | finish | check-diff [--wave=N] | audit-input --wave=N [--rate=0.1, 정리·증분 회차는 1 고정] | audit-check --wave=N | pair-diff [--base=HEAD]  [--run=pilot|retest|main]');
+  console.log('사용법: build --all --run=main | build --cleanup [--dry] --run=main | build --increment=inc_NNN [--dry] [--prior=pass3|pass2] --run=main | build --select="D1__001,…;D1__010,…" --run=pilot | status [--wave=N] | validate <bundle_id> | append-shard <bundle_id> --from=<part.json> | cand <bundle_id> [<unit_id>] | show <scene_id> [시작 끝] | grep <낱말> --bundle= --unit= [--title=a,b] | entity <이름> | finish | check-diff [--wave=N] | audit-input --wave=N [--rate=0.1, 정리·증분 회차는 1 고정] | audit-check --wave=N | pair-diff [--base=HEAD]  [--run=pilot|retest|main]');
   process.exitCode = 1;
 };
 

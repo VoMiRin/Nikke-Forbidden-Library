@@ -68,7 +68,7 @@ DR_LINE = """
 # 증분 회차(DI<k>__) 묶음은 정리 회차 보충 규칙과 증분 보충 규칙을 함께 읽는다(2026-12-07). 지난 판정 요약은 묶음 안에 있다
 DI_LINE = """
    이 묶음은 증분 회차 묶음이다. docs/graphrag/GRAPH_RAG_PASS2_D_DR_RULES.md와 docs/graphrag/GRAPH_RAG_PASS2_D_DI_RULES.md도 읽고 그대로 따르라.
-   지난 판정은 묶음의 prior_links·prior_excluded에만 있다. 예전 판정 묶음(prior_owner·prior_owners)의 출력·도장·감사 파일은 찾아 읽지 마라."""
+   지난 판정은 묶음의 prior_links·prior_excluded·prior_retracted에만 있다. 예전 판정 묶음(prior_owner·prior_owners)의 출력·도장·감사 파일과 data/graph/pass3/ 아래 파일은 찾아 읽지 마라."""
 
 
 def extra_line(b):
