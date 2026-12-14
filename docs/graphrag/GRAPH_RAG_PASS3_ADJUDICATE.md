@@ -12,7 +12,7 @@ Pass 3에서 기록 하나는 이렇게 판정됐다.
 
 이 묶음에는 3의 감사 결과가 지금 상태와 갈린 기록만 들어 있다. 기록마다 원문으로 **최종 판정**을 내린다. 이 판정이 마지막이다. 뒤에 다른 감사가 없다.
 
-- 판정의 근거는 대본 원문뿐이다(규칙 3.1절). 네 의견(GPT 1·2, 재판정자, Neon)은 **참고 자료**다. 다수결로 정하지 않는다.
+- 판정의 근거는 대본 원문뿐이다(규칙 3.1절). 네 의견(GPT 1·2, 재판정자, Neon)과 증분 실행의 `지난 검증`은 **참고 자료**다. 다수결로 정하지 않는다.
 - **먼저 원문을 읽고 스스로 판단한 다음** 의견들과 비교한다. 모든 의견과 다른 결론도 된다.
 - 의견이 갈린 칸마다 원문으로 확인해 맞는 지적은 받고 틀린 지적은 버린다.
 
@@ -31,16 +31,20 @@ Pass 3에서 기록 하나는 이렇게 판정됐다.
   - Neon이 본 것은 `saw`(rationale·확신도·기록 ID를 뺀 칸 값), 앞 기록들의 상태, 근거 줄 주변 원문뿐이다. 같은 쌍의 다른 기록(`context_records`)은 보지 못했다. 그래서 같은 상태 되풀이(`SAME_STATE_SPLIT`)나 사슬 판단은 놓칠 수 있다.
   - Neon의 `independent_confidence`는 Neon이 스스로 본 확신도다. 기록의 확신도와 한 단계 차이는 문제가 아니다.
   - Neon의 `evidence_tier`는 참고만 한다.
+- **`지난 검증`**은 증분 실행에서만 나온다. 이 기록과 메모가 같은 옛 기록을 지난 Pass 3 검증이 어떻게 처리했는지다.
+  - `reverted_fix`: 지난 검증이 고친 칸이다(`field`, `before` 고치기 전 값, `after` 고친 값). 지금 상태는 그 칸이 `after`와 다르다.
+  - `revived_retract`: 지난 검증이 철회한 기록이다(`codes`는 그때의 문제 코드). 지금 상태는 철회가 아니다.
+  - 지난 검증도 의견 하나일 뿐이다. 그때 없던 근거(새 장면)가 지금 기록에 있을 수 있다. 그 칸을 원문으로 다시 확인해 정한다.
 - **`current`**는 지금 Pass 3가 정한 상태다(`decided_by`가 정한 판정, 그 판정을 반영한 기록). 바꿀 이유가 원문에 없으면 그 판정을 그대로 다시 낸다.
 
 ## 4. 입력
 
 - 묶음 JSON(`data/graph/pass3/<run>/adjudication/bundles/P3J<g>__NNN.json`)과 원문 발췌(같은 이름의 `.excerpts.txt`)
 - `items[]`: 맡은 기록
-  - `link_id`, `task`(늘 `adjudicate`), `disagreement`(갈린 모양. `neon_fix`·`neon_retract`·`neon_holds`·`neon_undecided`·`confidence_gap`)
+  - `link_id`, `task`(늘 `adjudicate`), `disagreement`(갈린 모양. `neon_fix`·`neon_retract`·`neon_holds`·`neon_undecided`·`confidence_gap`. 증분 실행에서는 `base_conflict`도 있다: 감사에서는 갈리지 않았지만 지금 상태가 지난 검증과 다른 기록)
   - `record`: Pass 2 원 기록(규칙 2.1절과 같은 모양)
   - `current`: `verdict`, `decided_by`, `record`(지금 판정을 반영한 기록. rationale은 빠져 있다)
-  - `opinions[]`: `by`가 `GPT 1`·`GPT 2`·재판정자(회차군 1·2는 `Carbon`, 3부터 `재판정자`)·`Neon`인 의견. GPT·재판정자 판정 칸은 규칙 4.1절과 같다. 재판정자가 rationale만 다시 쓴 기록은 `rationale_new`·`fix_doubtful`만 있다.
+  - `opinions[]`: `by`가 `GPT 1`·`GPT 2`·재판정자(회차군 1·2는 `Carbon`, 3부터 `재판정자`)·`Neon`인 의견. GPT·재판정자 판정 칸은 규칙 4.1절과 같다. 재판정자가 rationale만 다시 쓴 기록은 `rationale_new`·`fix_doubtful`만 있다. 증분 실행에서는 `by`가 `지난 검증`인 의견이 더 있을 수 있다(3절). `base_conflict` 기록에는 Neon 의견이 없을 수 있다.
 - `context_records[]`: 같은 쌍의 다른 기록 중 사슬로 가깝거나 근거 장면이 겹치는 기록, 그리고 맡은 기록마다 관계 종류·맥락이 같은 기록(연표로 가까운 순 최대 8개). `pass3`는 지금 정해진 처리(`CONFIRMED`·`NEEDS_FIX`·`RETRACT`·`UNDECIDED`)다. 판정하지 않는다. 사슬·같은 상태 분할을 판단할 때만 본다.
 - `retracted_outside`: 철회가 정해진 같은 쌍 기록. 맡은 기록의 `prev_link_ids`가 이 기록을 가리키면 규칙 4.2절 사슬 정리(`PREV_LINK_RETRACTED`)를 한다.
 - `allowed_refs`, `timeline`: 규칙 2.1절과 같다.
@@ -91,7 +95,7 @@ Pass 3에서 기록 하나는 이렇게 판정됐다.
 
 ## 8. 하지 않는 것
 
-- 다음은 읽지 않는다: Pass 3 설계·지시서, `scripts/` 소스, `data/graph/pass3/<run>/` 아래의 `shards*`·`stamps*`·`raw*`·`groups/`·`compare.json`·`review/`·`audit/`, `adjudication/` 아래의 다른 묶음 출력과 감사 대조 파일, Pass 2 산출물(`data/graph/pass2/`).
+- 다음은 읽지 않는다: Pass 3 설계·지시서, `scripts/` 소스, `data/graph/pass3/<run>/` 아래의 `shards*`·`stamps*`·`raw*`·`groups/`·`compare.json`·`review/`·`audit/`, `adjudication/` 아래의 다른 묶음 출력과 감사 대조 파일, `carry.json`·`base.json`, 지난 확정본과 그 사본(`data/graph/pass3/merged/`·`data/graph/pass3/base/`), Pass 2 산출물(`data/graph/pass2/`).
 - 출력 파일 하나 말고는 아무 파일도 만들거나 고치지 않는다.
 - 맡은 기록 밖의 기록(`context_records`)을 판정하지 않는다.
 - 확신도·사실 지위를 올리지 않는다(규칙 3.6절). 올려야 한다고 보이면 `upgrade_flags`에 적는다.

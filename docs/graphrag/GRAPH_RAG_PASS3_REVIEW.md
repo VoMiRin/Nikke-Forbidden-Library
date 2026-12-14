@@ -103,7 +103,7 @@ Pass 3에서는 GPT가 같은 기록을 서로 모르게 두 번 판정했다. �
 
 ## 9. 하지 않는 것
 
-- 다음은 읽지 않는다: Pass 3 설계·지시서, `scripts/` 소스, `data/graph/pass3/<run>/` 아래의 `shards*`·`stamps*`·`raw*`·`groups/`·`compare.json`·`audit/`·`adjudication/`·다른 재판정 묶음의 출력, Pass 2 산출물(`data/graph/pass2/`).
+- 다음은 읽지 않는다: Pass 3 설계·지시서, `scripts/` 소스, `data/graph/pass3/<run>/` 아래의 `shards*`·`stamps*`·`raw*`·`groups/`·`compare.json`·`audit/`·`adjudication/`·다른 재판정 묶음의 출력·`carry.json`·`base.json`, 지난 확정본과 그 사본(`data/graph/pass3/merged/`·`data/graph/pass3/base/`), Pass 2 산출물(`data/graph/pass2/`).
 - 출력 파일 하나 말고는 아무 파일도 만들거나 고치지 않는다.
 - 맡은 기록 밖의 기록(`context_records`)을 판정하지 않는다.
 - 확신도·사실 지위를 올리지 않는다(규칙 3.6절).

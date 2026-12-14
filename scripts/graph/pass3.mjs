@@ -519,6 +519,50 @@ export const buildAll = ({ inputs, run, limits }) => {
   };
 };
 
+// ---------------------------------------------------------------------------
+// 증분 묶음(증분 도구 1 지시서 5절): 가르기(carry.json)의 새로 판정 목록만 본 실행과 같은 법으로 묶는다
+
+export const incrementBundleId = (incNo, kind, i) => `P3I${incNo}_${kind}__${pad(i)}`;
+
+/** judge: { D: Set, C: Set, B: Set }(새로 판정할 link_id). 순위는 모두 1. D 사슬 무리가 통째가 아니면 멈춘다 */
+export const buildIncrementPlan = ({ inputs, run, limits, judge, increment, incNo, carrySha = null }) => {
+  const pop = populationOf(inputs);
+  const chosen = {};
+  for (const kind of ['D', 'C', 'B']) {
+    const want = judge[kind] ?? new Set();
+    chosen[kind] = pop[kind].filter((r) => want.has(r.link_id));
+    if (chosen[kind].length !== want.size) {
+      const have = new Set(chosen[kind].map((r) => r.link_id));
+      const miss = [...want].filter((id) => !have.has(id));
+      throw new Error(`${kind} 새로 판정 기록 ${miss.length}건이 지금 Pass 2 범위에 없다(carry를 다시 한다): ${miss.slice(0, 5).join(', ')}`);
+    }
+  }
+  const broken = [];
+  for (const comp of chainComponents(inputs.D)) {
+    const inJ = comp.filter((r) => judge.D?.has(r.link_id)).length;
+    if (inJ && inJ !== comp.length) broken.push(comp.map((r) => r.link_id).sort(cmpStr).join(','));
+  }
+  if (broken.length) throw new Error(`D 사슬 무리가 통째로 들지 않았다 ${broken.length}건: ${broken.slice(0, 3).join(' | ')}`);
+  const bundles = [];
+  for (const kind of ['D', 'C', 'B']) {
+    const units = unitsOf(kind, chosen[kind], inputs).map((u) => ({ ...u, tier: 1 }));
+    const packed = packUnits(units, inputs.store, limits);
+    packed.forEach((b, i) => bundles.push({ bundle_id: incrementBundleId(incNo, kind, i + 1), kind, tier: 1, link_ids: b.records.map((r) => r.link_id), est_chars: b.chars }));
+  }
+  return {
+    schema_version: 'pass3-plan-0.1.0',
+    run,
+    increment,
+    generated_at: new Date().toISOString(),
+    limits,
+    carry_sha256: carrySha,
+    sources_sha256: inputs.sources,
+    population: Object.fromEntries(Object.entries(chosen).map(([k, v]) => [k, v.length])),
+    tiers: Object.fromEntries(['D', 'C', 'B'].map((k) => [k, [1, 2, 3].map((t) => bundles.filter((b) => b.kind === k && b.tier === t).reduce((n, b) => n + b.link_ids.length, 0))])),
+    bundles,
+  };
+};
+
 const recordsByKind = (inputs) => {
   const pop = populationOf(inputs);
   return { D: new Map(pop.D.map((r) => [r.link_id, r])), C: new Map(pop.C.map((r) => [r.link_id, r])), B: new Map(pop.B.map((r) => [r.link_id, r])) };
@@ -953,6 +997,40 @@ const main = async () => {
     return;
   }
 
+  if (cmd === 'build' && argValue(args, 'increment')) {
+    if (run === 'main') throw new Error('증분 묶음은 --run=inc<N>에서 만든다(본 실행은 닫혔다)');
+    if (args.includes('--all') || argValue(args, 'select')) throw new Error('--increment는 --all·--select와 함께 쓰지 않는다');
+    const I = await import('./pass3-inc.mjs');
+    const increment = argValue(args, 'increment');
+    const incNo = I.incrementNoOf(increment);
+    I.baseCheck(run);
+    const carryPath = I.incPaths(run).carry;
+    if (!fs.existsSync(carryPath)) throw new Error(`${relPath(carryPath)}이 없다(pass3-inc.mjs carry --increment=${increment} --run=${run} 먼저)`);
+    const carryText = fs.readFileSync(carryPath, 'utf8');
+    const carry = JSON.parse(carryText);
+    if (carry.increment !== increment || carry.run !== run) throw new Error(`carry.json은 ${carry.run}·${carry.increment}의 것이다`);
+    const stale = I.staleInputs(carry.inputs);
+    if (stale.length) throw new Error(`carry.json을 만든 뒤 입력이 바뀌었다: ${stale.join(', ')}. pass3-inc.mjs carry --increment=${increment} --run=${run}을 다시 한다`);
+    const limits = readJson(pathsOf('main').plan).limits;
+    const inputs = loadInputs();
+    const judge = Object.fromEntries(['D', 'C', 'B'].map((k) => [k, new Set(carry.judge.filter((x) => x.kind === k).map((x) => x.link_id))]));
+    const plan = buildIncrementPlan({ inputs, run, limits, judge, increment, incNo, carrySha: sha256(carryText) });
+    const write = !args.includes('--dry');
+    if (write) {
+      plan.bundles = materialize({ P, plan, ids: plan.bundles.map((b) => b.bundle_id), inputs, run, radius: limits.radius, shortFull: limits.shortFull });
+      await writeJsonAtomic(P.plan, plan);
+    }
+    const kinds = ['D', 'C', 'B'];
+    for (const k of kinds) {
+      const bs = plan.bundles.filter((b) => b.kind === k);
+      if (!bs.length) continue;
+      const est = bs.map((b) => b.excerpt_chars ?? b.est_chars);
+      console.log(`[build] ${k}: 기록 ${plan.population[k]} → 묶음 ${bs.length}개(${bs[0].bundle_id} ~ ${bs.at(-1).bundle_id}), 발췌 합계 ${est.reduce((a, b) => a + b, 0).toLocaleString()}자·최대 ${Math.max(...est).toLocaleString()}자, 기록 최대 ${Math.max(...bs.map((b) => b.link_ids.length))}`);
+    }
+    console.log(`[build] ${run} ${increment}: 묶음 ${plan.bundles.length}개${write ? ` → ${relPath(P.plan)}` : ' (--dry: 파일을 쓰지 않았다. 글자 수는 어림)'}`);
+    return;
+  }
+
   if (cmd === 'build' && args.includes('--all')) {
     if (run !== 'main') throw new Error('전수 계획은 --run=main에서만 만든다. 파일럿은 build --select');
     const limits = { maxRecords: numArg(args, 'max-records', MAX_RECORDS), maxChars: numArg(args, 'max-chars', MAX_CHARS), radius: numArg(args, 'radius', DEFAULT_RADIUS), shortFull: numArg(args, 'short-full', DEFAULT_SHORT_FULL) };
@@ -1060,7 +1138,7 @@ const main = async () => {
     return;
   }
 
-  throw new Error('명령: schema | build --all [--dry] [--max-records] [--max-chars] [--radius] [--short-full] | build --select=a,b --run=<pilot…> [--radius] [--short-full] | validate <id>… | status [--tier] [--balance-diff=N] | compare | (validate·status는 --pass=2로 두 번째 판정) | show <scene_id> [시작 끝] | entity <이름>');
+  throw new Error('명령: schema | build --all [--dry] [--max-records] [--max-chars] [--radius] [--short-full] | build --select=a,b --run=<pilot…> [--radius] [--short-full] | build --increment=inc_NNN --run=inc<N> [--dry] | validate <id>… | status [--tier] [--balance-diff=N] | compare | (validate·status는 --pass=2로 두 번째 판정) | show <scene_id> [시작 끝] | entity <이름>');
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {

@@ -1032,9 +1032,40 @@ const argValue = (args, name) => {
   return a ? a.slice(name.length + 3) : null;
 };
 
+// ---------------------------------------------------------------------------
+// 본 실행 가드(증분 도구 1 지시서 7절): 본 실행은 닫혔다(확정본 = 바닥). 지금 Pass 2 병합본이 확정본 입력과 다르면 반영 계산을 하지 않는다
+
+/** 반영 계산을 하는 명령(상태만 읽는 명령은 막지 않는다) */
+export const MAIN_GUARDED_COMMANDS = new Set(['build', 'write', 'check', 'followups', 'followup-input', 'revive-audit-input']);
+/** manifest: 확정본 manifest.json, current: { 상대 경로 → 지금 해시 }(Pass 2 병합본 셋). 다르면 멈춘다 */
+export const guardClosedRun = ({ run, cmd, manifest, current, commit = null }) => {
+  if (run !== 'main' || !MAIN_GUARDED_COMMANDS.has(cmd)) return;
+  const inc = manifest?.increment ?? manifest?.increment_no ?? null;
+  if (inc !== null && inc !== undefined) throw new Error(`본 실행(main)은 닫혔다: 확정본 data/graph/pass3/merged/${commit ? `(커밋 ${commit.slice(0, 8)})` : ''}이 증분 반영 뒤의 것이다(increment ${inc}). 본 실행 반영(${cmd})은 다시 돌리지 않는다. 증분 반영을 쓴다`);
+  const differ =Object.entries(current).filter(([rel, sha]) => manifest?.inputs?.[rel] !== sha).map(([rel]) => rel);
+  if (!differ.length) return;
+  throw new Error(`본 실행(main)은 닫혔다(확정본 data/graph/pass3/merged/${commit ? `, 커밋 ${commit.slice(0, 8)}` : ''}). 지금 Pass 2 병합본이 확정본을 만든 입력과 다르다: ${differ.join(', ')}. 본 실행 반영(${cmd})은 다시 돌리지 않는다. 증분은 pass3-inc.mjs(가르기) → 증분 판정 → 증분 반영을 쓴다`);
+};
+const assertMainRunOpen = async (run, cmd) => {
+  if (run !== 'main' || !MAIN_GUARDED_COMMANDS.has(cmd)) return;
+  const W = await import('./pass3-reflect-write.mjs');
+  const manifestPath = path.join(W.mergedDirOf('main'), 'manifest.json');
+  const manifest = readJsonIfExists(manifestPath);
+  if (!manifest) return; // 확정본이 아직 없으면 본 실행이 열려 있다
+  const current = Object.fromEntries(Object.values(W.PASS2_FILES).map((P) => [relPath(P.path), createHash('sha256').update(fs.readFileSync(P.path)).digest('hex')]));
+  let commit = null;
+  try {
+    const { spawnSync } = await import('node:child_process');
+    const r = spawnSync('git', ['log', '-1', '--format=%H', '--', relPath(manifestPath)], { cwd: path.resolve(path.dirname(__filename), '..', '..'), encoding: 'utf8' });
+    commit = r.status === 0 ? r.stdout.trim() || null : null;
+  } catch { commit = null; }
+  guardClosedRun({ run, cmd, manifest, current, commit });
+};
+
 const main = async () => {
   const [cmd, ...args] = process.argv.slice(2);
   const run = argValue(args, 'run') ?? 'main';
+  await assertMainRunOpen(run, cmd);
   if (cmd === 'build') {
     const t0 = Date.now();
     const { summary } = await build(run);

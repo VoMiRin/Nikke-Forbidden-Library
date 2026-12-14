@@ -48,6 +48,9 @@ export const AUDIT_MAX_SIBLINGS = 8;
 export const REVIEW_RADIUS = 5;
 // 표본 비율(설계 2.4절). 확정은 전환 3종·비정사·established·가능성이면 8%, 나머지 3%
 export const AUDIT_RATES = { rejudge: 1, doubtful: 1, fix_A: 0.25, retract: 0.25, confirmed_high: 0.08, confirmed_low: 0.03 };
+/** 감사 전수(audit-input --all, 증분 결정 3: 새로 판정한 기록 전수): 모든 층 비율 1 */
+export const AUDIT_RATES_ALL = Object.fromEntries(Object.keys(AUDIT_RATES).map((k) => [k, 1]));
+export const auditRatesOf = ({ all = false } = {}) => (all ? AUDIT_RATES_ALL : AUDIT_RATES);
 export const EXPAND_THRESHOLD = 0.2;
 const CONF_RANK = { '유력한 해석': 0, '가능성': 1, '판단 보류': 2 };
 const CONFIDENCES = Object.keys(CONF_RANK);
@@ -256,12 +259,21 @@ export const taskOf = (r, { oldRules = false } = {}) => {
   return { final_verdict: null, task: 'rejudge' };
 };
 
+/** 새 회차군 번호. 증분 실행(계획에 increment가 있는 실행)의 첫 회차군은 본 실행 마지막 회차군 + 1(회차군 3부터의 동작을 잇고 묶음 ID가 겹치지 않게).
+ *  그 밖(본 실행·파일럿)은 지금처럼 그 실행 안에서 1부터 */
+export const nextGroupNo = ({ groups, increment = null, mainGroups = [] }) => {
+  if (groups.length) return Math.max(...groups.map((x) => x.group)) + 1;
+  if (increment) return Math.max(0, ...mainGroups.map((x) => x.group)) + 1;
+  return 1;
+};
+
 const makeGroup = async (run, { limit, tiers, bundles: only }) => {
   const G = gpaths(run);
   const P1 = pathsOf(run, 1);
   const P2 = pathsOf(run, 2);
   const plan = readJson(P1.plan);
   const groups = listGroups(G);
+  const incremental = run !== 'main' && !!plan.increment;
   const taken = new Set(groups.flatMap((g) => g.bundles));
   const chosen = [];
   for (const b of plan.bundles) {
@@ -276,7 +288,7 @@ const makeGroup = async (run, { limit, tiers, bundles: only }) => {
   const ctx = makeCtx();
   const res = compareRuns({ plan: { ...plan, bundles: chosen }, P1, P2, ctx });
   if (res.summary.bundles !== chosen.length) throw new Error(`두 판정 중 검증을 통과하지 못한 묶음이 있다: ${chosen.length - res.summary.bundles}개`);
-  const g = groups.length ? Math.max(...groups.map((x) => x.group)) + 1 : 1;
+  const g = nextGroupNo({ groups, increment: incremental ? plan.increment : null, mainGroups: incremental ? listGroups(gpaths('main')) : [] });
   const shards = {};
   for (const b of chosen) shards[b.bundle_id] = [1, 2].map((p) => sha256(fs.readFileSync(path.join(pathsOf(run, p).shards, `${b.bundle_id}.json`), 'utf8')));
   const oldRulesBundles = new Set(chosen.filter((b) => [P1, P2].some((P) => PRE_1208_RULES_SHA256.has(readJson(path.join(P.stamps, `${b.bundle_id}.json`)).rules_sha256))).map((b) => b.bundle_id));
@@ -856,7 +868,8 @@ export const EXPAND_STRATA = ['fix_A', 'retract'];
 /** 확대할 층 목록. true면 둘 다(옛 동작), 배열이면 그 층만 */
 const expandList = (x) => (x === true ? EXPAND_STRATA : Array.isArray(x) ? x : []);
 
-const buildAudit = async (run, g, { expandFixes = false, rates = AUDIT_RATES } = {}) => {
+const buildAudit = async (run, g, { expandFixes = false, all = false, rates = auditRatesOf({ all }) } = {}) => {
+  if (all && expandList(expandFixes).length) throw new Error('--all(전수)과 --expand-fixes는 함께 쓰지 않는다');
   const expandSet = new Set(expandList(expandFixes));
   for (const s of expandSet) if (!EXPAND_STRATA.includes(s)) throw new Error(`확대할 수 없는 층 ${s}(${EXPAND_STRATA.join('·')})`);
   const expanding = expandSet.size > 0;
@@ -967,7 +980,7 @@ const buildAudit = async (run, g, { expandFixes = false, rates = AUDIT_RATES } =
       });
     }
   }
-  key.batches.push({ at: new Date().toISOString(), expand_fixes: expanding ? [...expandSet] : false, rates, bundles: newBundles, pending_rejudge: pending.length });
+  key.batches.push({ at: new Date().toISOString(), expand_fixes: expanding ? [...expandSet] : false, ...(all ? { all: true } : {}), rates, bundles: newBundles, pending_rejudge: pending.length });
   await writeJsonAtomic(G.auditKey(g), key);
   return { key, added: newBundles, pending, population: Object.fromEntries([...byStratum].map(([s, ids]) => [s, ids.length])) };
 };
@@ -1127,7 +1140,8 @@ const auditCheck = async (run, g) => {
   const fixAudited = (strata.fix_A?.audited ?? 0) + (strata.retract?.audited ?? 0);
   const fixDisagree = (strata.fix_A?.disagree ?? 0) + (strata.retract?.disagree ?? 0);
   // 문턱은 층마다 따로 본다(2026-12-08 사용자: 회차군 2에서 같은 철회 47%·같은 수정 16%). 한 층은 한 번만 확대한다
-  const expandedSet = new Set(key.batches.flatMap((b) => expandList(b.expand_fixes)));
+  // 전수 감사(--all) 묶음이 있으면 확대할 층이 남지 않는다
+  const expandedSet = new Set(key.batches.flatMap((b) => (b.all ? EXPAND_STRATA : expandList(b.expand_fixes))));
   const over = (s) => { const v = strata[s]; if (!v?.audited) return false; return v.audited < 5 ? v.disagree >= 2 : v.disagree / v.audited > EXPAND_THRESHOLD; };
   const expandStrata = EXPAND_STRATA.filter((s) => !expandedSet.has(s) && over(s));
   const expanded = expandedSet.size > 0;
@@ -1223,6 +1237,32 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false, 
     const r = recById.get(id);
     rows.set(id, { audit_id: entry.audit_id, link_id: id, kind: entry.kind, bundle_id: r.bundle_id, stratum: entry.stratum, disagreement: 'rewrite_doubt', expected: entry.expected, neon: neon.get(entry.audit_id) });
   }
+  // 증분 실행: 바닥과 부딪힌 기록(carry.json의 base_conflict). 최종 판정 직전 상태가 바닥과 다른 쪽이면 최종 판정에 넣고 '지난 검증' 의견을 더한다(증분 도구 1 지시서 6절 3)
+  const pastOpinion = new Map();
+  let baseConflict = null;
+  const runPlan = readJsonIfExists(pathsOf(run).plan);
+  if (run !== 'main' && runPlan?.increment) {
+    const I = await import('./pass3-inc.mjs');
+    const carry = readJsonIfExists(I.incPaths(run).carry);
+    if (!carry) throw new Error(`증분 실행 ${run}의 carry.json이 없다`);
+    const merges = I.currentMerges();
+    baseConflict = { same: [], other: [], added: [], pending: [] };
+    for (const j of carry.judge) {
+      if (!j.base_conflict?.length || !recById.has(j.link_id)) continue;
+      const r = recById.get(j.link_id);
+      const st = finalStateOf({ r, orig: ctx.origByKind[r.kind].get(r.link_id), p1v: p1.get(r.bundle_id).get(r.link_id), review: reviews.get(r.link_id), store: ctx.store, names, deferRewrite: rewriteDeferred(run, g) });
+      if (!st) { baseConflict.pending.push(j.link_id); continue; }
+      if (I.baseConflictSide(j.base_conflict, st, merges) === 'same') { baseConflict.same.push(j.link_id); continue; }
+      baseConflict.other.push(j.link_id);
+      pastOpinion.set(j.link_id, I.pastVerificationOpinion(j.base_conflict));
+      if (rows.has(j.link_id) || keptIds.has(j.link_id)) continue;
+      const entry = key.entries.find((e) => e.link_id === j.link_id);
+      const disRow = dis.disagreements.find((x) => x.link_id === j.link_id);
+      if (disRow) { skippedSet.delete(j.link_id); skipped.splice(skipped.indexOf(j.link_id), 1); rows.set(j.link_id, disRow); }
+      else rows.set(j.link_id, { audit_id: entry?.audit_id ?? null, link_id: j.link_id, kind: r.kind, bundle_id: r.bundle_id, stratum: entry?.stratum ?? null, disagreement: 'base_conflict', expected: entry?.expected ?? { verdict: st.verdict, evidence_tier: st.evidence_tier, confidence: st.record.confidence ?? null, by: st.by }, neon: entry ? neon.get(entry.audit_id) : null });
+      baseConflict.added.push(j.link_id);
+    }
+  }
 
   const units = [];
   for (const bid of grp.bundles) {
@@ -1268,11 +1308,14 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false, 
         const st = finalStateOf({ r, orig, p1v: a, review: rv, store: ctx.store, names, deferRewrite: rewriteDeferred(run, g) });
         const { rationale, ...stView } = viewRecord(kind, st.record, viewInputs(kind));
         const entry = key.entries.find((e) => e.link_id === r.link_id);
-        const n = neon.get(entry.audit_id);
+        // 감사 카드가 없는 기록은 증분 실행의 바닥과 부딪힌 기록뿐이다(그때는 Neon 의견 없이 넣는다)
+        const n = entry ? neon.get(entry.audit_id) : null;
         const opinions = [{ by: 'GPT 1', ...stripVerdict(a) }, { by: 'GPT 2', ...stripVerdict(b) }];
         if (rv?.task === 'rejudge') opinions.push({ by: reviewerFor(r.link_id), ...stripVerdict(rv), rationale_new: rv.rationale_new });
         if (rv?.task === 'rewrite') opinions.push({ by: reviewerFor(r.link_id), rationale_new: rv.rationale_new, fix_doubtful: rv.fix_doubtful, doubt_line_refs: rv.doubt_line_refs });
-        opinions.push({ by: 'Neon', saw: cards.get(entry.audit_id).claim, verdict: n.verdict, evidence_tier: n.evidence_tier, independent_confidence: n.independent_confidence, issues: n.issues });
+        if (n) opinions.push({ by: 'Neon', saw: cards.get(entry.audit_id).claim, verdict: n.verdict, evidence_tier: n.evidence_tier, independent_confidence: n.independent_confidence, issues: n.issues });
+        else if (!pastOpinion.has(r.link_id)) throw new Error(`${r.link_id}: 감사 카드가 없다`);
+        if (pastOpinion.has(r.link_id)) opinions.push(pastOpinion.get(r.link_id));
         items.push({
           link_id: r.link_id,
           task: 'adjudicate',
@@ -1283,7 +1326,7 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false, 
         });
         ranges.push(...rangesOfView(view), ...rangesOfView(stView), ...rangesOfVerdict(a), ...rangesOfVerdict(b));
         if (rv?.task === 'rejudge') ranges.push(...rangesOfVerdict(rv));
-        for (const is of n.issues) for (const e of is.line_refs) ranges.push([e.scene_id, e.line_start, e.line_end]);
+        for (const is of n?.issues ?? []) for (const e of is.line_refs) ranges.push([e.scene_id, e.line_start, e.line_end]);
       }
       for (const x of nearContext({ sb, unit: u, inItems, ctx, kind })) {
         const pass3 = finalOf(recById.get(x.link_id));
@@ -1322,7 +1365,7 @@ const buildAdjudicate = async (run, g, { maxItems = ADJ_MAX_ITEMS, all = false, 
       excerpt_chars: excerpt.length,
     });
   });
-  const plan = { schema_version: 'pass3-adjudicate-plan-0.1.0', run, group: g, generated_at: new Date().toISOString(), ...(skipNeonOnly ? { skipped_neon_only_retract: skipped.sort() } : {}), bundles: planBundles };
+  const plan = { schema_version: 'pass3-adjudicate-plan-0.1.0', run, group: g, generated_at: new Date().toISOString(), ...(skipNeonOnly ? { skipped_neon_only_retract: skipped.sort() } : {}), ...(baseConflict ? { base_conflict: Object.fromEntries(Object.entries(baseConflict).map(([k, v]) => [k, [...v].sort()])) } : {}), bundles: planBundles };
   await writeJsonAtomic(G.adjPlan(g), plan);
   return plan;
 };
@@ -1690,6 +1733,10 @@ const main = async () => {
     const plan = await buildAdjudicate(run, needGroup(), { maxItems: Number(argValue(args, 'max-items') ?? ADJ_MAX_ITEMS), all: args.includes('--all'), extra: (argValue(args, 'extra') ?? '').split(',').filter(Boolean) });
     for (const b of plan.bundles) console.log(`[adjudicate-input] ${b.bundle_id}: 판정 ${b.items}, 같은 쌍 다른 기록 ${b.context} | 입력 ${b.input_chars.toLocaleString()}바이트, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
     console.log(`[adjudicate-input] 회차군 ${plan.group}: ${plan.bundles.length}묶음, 갈린 기록 ${plan.bundles.reduce((n, b) => n + b.items, 0)}${plan.skipped_neon_only_retract ? `(Neon만 철회 ${plan.skipped_neon_only_retract.length}건은 빼고 지금 상태 유지)` : ''} → ${relPath(gpaths(run).adjPlan(plan.group))}`);
+    if (plan.base_conflict) {
+      const bc = plan.base_conflict;
+      console.log(`[adjudicate-input] 바닥과 부딪힌 기록 ${bc.same.length + bc.other.length + bc.pending.length}: 같은 쪽 ${bc.same.length}(그대로), 다른 쪽 ${bc.other.length}(지난 검증 의견, 그중 최종 판정에 새로 넣음 ${bc.added.length})${bc.pending.length ? `, 상태 없음(재판정 전) ${bc.pending.length}` : ''}`);
+    }
     return;
   }
 
@@ -1754,7 +1801,8 @@ const main = async () => {
 
   if (cmd === 'audit-input') {
     const ef = argValue(args, 'expand-fixes');
-    const r = await buildAudit(run, needGroup(), { expandFixes: ef ? ef.split(',').map((x) => x.trim()).filter(Boolean) : args.includes('--expand-fixes') });
+    const r = await buildAudit(run, needGroup(), { expandFixes: ef ? ef.split(',').map((x) => x.trim()).filter(Boolean) : args.includes('--expand-fixes'), all: args.includes('--all') });
+    if (args.includes('--all')) console.log('[audit-input] 전수: 모든 층 비율 1(감사 키 batches[].rates에 적음)');
     if (r.population) console.log(`[audit-input] 층별 모집단 ${Object.entries(r.population).map(([s, n]) => `${s} ${n}`).join(', ')}`);
     for (const b of r.added) console.log(`[audit-input] ${b.bundle_id}: 카드 ${b.cards} | 입력 ${b.input_chars.toLocaleString()}자, 발췌 ${b.excerpt_chars.toLocaleString()}자`);
     const by = {};
