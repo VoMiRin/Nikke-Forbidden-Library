@@ -36,6 +36,10 @@ import {
   incrementPriorFields,
   resolvePriorSource,
   buildIncrementBundles,
+  buildCleanup,
+  checkCleanupPriorOpt,
+  resolveCleanupPriorSource,
+  stringifyBundle,
   memosExclusive,
   mergeRanges,
   packUnits,
@@ -712,4 +716,167 @@ test('지난 판정 9: 묶음 prior_source·prior_retracted, plan.increments의 
   // 지난 판정 요약 밖(메모·발췌·단위 머리)은 두 출처가 같다
   const strip = (x) => { const { prior_source: _s, ...rest } = x; return { ...rest, units: rest.units.map(({ prior_links: _l, prior_retracted: _r, ...y }) => y) }; };
   assert.deepEqual(strip(r3.bundles[0]), strip(r2.bundles[0]));
+});
+
+// ── 정리 회차 묶음의 지난 판정 요약(GRAPH_RAG_PASS2_D_DR_PRIOR_TOOL 2절·3절·5절) ──
+// 쌍 피–큐의 메모가 두 옛 묶음에 흩어져 있다: D1__950:U001(Pass 3 검증을 거침)과 D1__960:U002(검증 밖)
+const drMemo = (n, unit_id) => ({ item_id: `main_14_14__rln_90${n}`, unit_id, scene_id: 'main_14_14', subject: '피', target: '큐', subject_node: 'entity:char_p', target_node: 'entity:char_q', relation_or_change: 'x', epistemic_type: 'narration', line_start: 69, line_end: 72 });
+const drNodes = { node_a: { key: 'entity:char_p', ref: pe('char_p', '피') }, node_b: { key: 'entity:char_q', ref: pe('char_q', '큐') } };
+const drFixture = () => {
+  const msA = [drMemo(1, 'U001'), drMemo(2, 'U001')];
+  const msB = [drMemo(3, 'U002'), drMemo(4, 'U002')];
+  const a1 = oldRec(1, { memo_ids: [msA[0].item_id] });
+  const a2 = oldRec(2, { memo_ids: [msA[0].item_id, msA[1].item_id], relation_type: 'affiliation' });
+  const a3 = oldRec(3, { memo_ids: [msA[1].item_id] });
+  const b1 = oldRec(1, { link_id: 'D1__960__001', bundle_id: 'D1__960', unit_id: 'U002', memo_ids: [msB[0].item_id], confidence: '가능성' });
+  const entryA = { bundle: { bundle_id: 'D1__950', units: [{ unit_id: 'U001', pair_key: P3_PAIR, ...drNodes }], memos: msA }, shard: { candidate_links: [a1, a2, a3], excluded_memos: [] } };
+  const entryB = { bundle: { bundle_id: 'D1__960', units: [{ unit_id: 'U002', pair_key: P3_PAIR, ...drNodes }], memos: msB }, shard: { candidate_links: [b1], excluded_memos: [{ unit_id: 'U002', item_id: msB[1].item_id, reason: '일회성 행동', note: 'n' }] } };
+  const effOf = (bundle_id, unit_id) => ({ bundle_id, unit_id, subject: 'entity:char_p', target: 'entity:char_q', overridden: {} });
+  const target = { pair_key: P3_PAIR, owners: [{ bundle_id: 'D1__950', unit_id: 'U001' }, { bundle_id: 'D1__960', unit_id: 'U002' }], memos: [...msA.map((memo) => ({ entry: entryA, memo, eff: effOf('D1__950', 'U001') })), ...msB.map((memo) => ({ entry: entryB, memo, eff: effOf('D1__960', 'U002') }))] };
+  // 확정본: a1 그대로, a2 관계 종류 고침, a3 철회. b1(D1__960)은 확정본에도 철회 목록에도 없다
+  const prior = p3Prior({ verified: [a1, { ...a2, relation_type: 'affinity_or_trust' }], retracted: [{ link_id: a3.link_id, kind: 'D', codes: ['SAME_STATE_SPLIT'], record: a3 }], pass2: [a1, a2, a3, b1] });
+  return { target, prior, a1, a2, a3, b1 };
+};
+const drInputs = { store, timeline: new Map(), sceneById: new Map(), bLinks: [], cLinks: [] };
+const drBuild = (target, prior) => buildCleanup({ run: 'main', plan: { bundles: [{ wave: 19 }], base_increment: 'inc_003' }, targets: [target], canon: p3Canon, inputs: drInputs, round: 9, write: false, prior });
+
+test('정리 회차 지난 판정 1: pass3이면 묶음 prior_source, 단위 prior_links·prior_excluded·prior_retracted, 계획 묶음 prior_source·prior_json_chars(increment 칸 없음)', () => {
+  const { target, prior } = drFixture();
+  const r = drBuild(target, prior);
+  const bundle = r.bundles[0];
+  assert.equal(bundle.bundle_id, 'DR9__001');
+  assert.deepEqual(Object.keys(bundle), ['schema_version', 'kind', 'bundle_id', 'run', 'wave', 'base_increment', 'cleanup_round', 'prior_source', 'solo', 'script_file', 'units', 'memos']);
+  assert.equal(bundle.prior_source, 'pass3');
+  assert.equal('increment' in bundle, false);
+  const u = bundle.units[0];
+  assert.deepEqual(Object.keys(u), ['unit_id', 'pair_key', 'node_a', 'node_b', 'memo_ids', 'prior_owners', 'prior_links', 'prior_excluded', 'prior_retracted', 'address_summary', 'prior_pass2_context', 'ambiguous_endpoints']);
+  assert.equal('increment_kind' in u, false);
+  assert.deepEqual(u.prior_excluded, [{ bundle_id: 'D1__960', item_id: 'main_14_14__rln_904', reason: '일회성 행동', note: 'n' }]);
+  assert.deepEqual(u.prior_retracted.map((x) => [x.link_id, x.codes, x.memo_ids]), [['D1__950__003', ['SAME_STATE_SPLIT'], ['main_14_14__rln_902']]]);
+  const pb = r.planBundles[0];
+  assert.deepEqual(Object.keys(pb).slice(0, 9), ['bundle_id', 'wave', 'units', 'memos', 'solo', 'cleanup_round', 'prior_source', 'prior_json_chars', 'excerpt_chars']);
+  assert.equal(pb.prior_source, 'pass3');
+  assert.equal(pb.prior_json_chars, priorJsonCharsOf(bundle.units));
+  assert.equal(pb.prior_json_chars, JSON.stringify(u.prior_links).length + JSON.stringify(u.prior_excluded).length + JSON.stringify(u.prior_retracted).length);
+  assert.equal('increment' in pb, false);
+  assert.deepEqual(r.pairChanged, []);
+});
+
+test('정리 회차 지난 판정 2: 옛 주인 단위가 섞이면 검증 단위 기록은 confirmed·changed, 검증 밖 단위 샤드 기록은 unvalidated로 한 단위 prior_links에 함께', () => {
+  const { target, prior } = drFixture();
+  const u = drBuild(target, prior).bundles[0].units[0];
+  assert.deepEqual(u.prior_links.map((l) => [l.link_id, l.pass3, l.pass3_changed, l.memo_ids]), [
+    ['D1__950__001', 'confirmed', [], ['main_14_14__rln_901']],
+    ['D1__950__002', 'changed', ['relation_type'], ['main_14_14__rln_901', 'main_14_14__rln_902']],
+    ['D1__960__001', 'unvalidated', [], ['main_14_14__rln_903']],
+  ]);
+  // 정리 회차 대상({ memos })과 증분 모양({ old })이 같은 결과
+  assert.deepEqual(priorJudgmentsOf(target, prior), priorJudgmentsOf({ old: target.memos }, prior));
+});
+
+test('정리 회차 지난 판정 3: 지난 판정 요약이 없으면(none) 새 칸이 하나도 없고 고치기 전 buildCleanup 결과와 같다', () => {
+  const { target, prior } = drFixture();
+  const r = drBuild(target, null);
+  const bundle = r.bundles[0];
+  assert.deepEqual(Object.keys(bundle), ['schema_version', 'kind', 'bundle_id', 'run', 'wave', 'base_increment', 'cleanup_round', 'solo', 'script_file', 'units', 'memos']);
+  assert.deepEqual(Object.keys(bundle.units[0]), ['unit_id', 'pair_key', 'node_a', 'node_b', 'memo_ids', 'prior_owners', 'address_summary', 'prior_pass2_context', 'ambiguous_endpoints']);
+  assert.deepEqual(Object.keys(r.planBundles[0]), ['bundle_id', 'wave', 'units', 'memos', 'solo', 'cleanup_round', 'excerpt_chars', 'bundle_json_chars', 'total_input_chars', 'input', 'script', 'output', 'validate']);
+  // 기대값: 고치기 전 코드(커밋 e4855d56)의 buildCleanup으로 같은 대상을 만든 결과의 SHA-256
+  const h = (x) => createHash('sha256').update(x).digest('hex');
+  assert.equal(h(stringifyBundle(bundle)), '0d0f0826b80ef2384d971ac014a924c4425b864b52d085ce5598a6ac3ccb4d7c');
+  assert.equal(h(JSON.stringify(r.planBundles[0])), '07339ae20fdef1db036711abdeff00ce4d30d5db9626887f0388a249f3bf16c8');
+  // 요약 밖(메모·발췌·단위 머리)은 pass3과 같다
+  const p3 = drBuild(target, prior).bundles[0];
+  const strip = (x) => { const { prior_source: _s, ...rest } = x; return { ...rest, units: rest.units.map(({ prior_links: _l, prior_excluded: _e, prior_retracted: _r, ...y }) => y) }; };
+  assert.deepEqual(strip(p3), bundle);
+});
+
+const drGuardDir = (fn) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pass2-d-dr-prior-'));
+  try {
+    const f = (name, obj) => { const p = path.join(dir, name); fs.writeFileSync(p, typeof obj === 'string' ? obj : JSON.stringify(obj)); return p; };
+    const sha = (p) => createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+    fn({ dir, f, sha });
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+};
+
+test('정리 회차 지난 판정 4: 가드 (가) 확정본 source.pass2_sha256이 지금 병합과 같으면 통과', () => drGuardDir(({ f, sha }) => {
+  const pass2 = f('D_relations.json', '{"relations":[]}\n');
+  const verified = f('verified.json', { source: { pass2_sha256: sha(pass2) }, relations: [] });
+  const retracted = f('retracted.json', { links: [] });
+  const r = resolveCleanupPriorSource(null, { base_increment: 'inc_003', increments: [] }, { verified, retracted, pass2 });
+  assert.equal(r.source, 'pass3');
+  assert.equal(r.via, 'merge');
+  assert.equal(r.verifiedSha, sha(verified));
+  assert.equal(r.retractedSha, sha(retracted));
+  assert.equal(resolveCleanupPriorSource('pass3', {}, { verified, retracted, pass2 }).via, 'merge');
+}));
+
+test('정리 회차 지난 판정 5: 가드 (나) 병합 해시가 달라도 base_increment 증분 항목의 두 해시가 지금 확정본과 같으면 통과, 아니면 오류', () => drGuardDir(({ f, sha }) => {
+  const pass2 = f('D_relations.json', '{"relations":[]}\n');
+  const verified = f('verified.json', { source: { pass2_sha256: 'beefbeef' }, relations: [] });
+  const retracted = f('retracted.json', { links: [] });
+  const paths = { verified, retracted, pass2 };
+  const inc = { increment_id: 'inc_003', prior_source: 'pass3', pass3_verified_sha256: sha(verified), pass3_retracted_sha256: sha(retracted) };
+  const plan = (x, base = 'inc_003') => ({ base_increment: base, increments: [{ increment_id: 'inc_002' }, x] });
+  const ok = resolveCleanupPriorSource(null, plan(inc), paths);
+  assert.deepEqual([ok.source, ok.via, ok.increment_id], ['pass3', 'increment', 'inc_003']);
+  const err = (p) => assert.throws(() => resolveCleanupPriorSource(null, p, paths), (e) => e.message.includes('직전 증분 빌드 때 쓴 판과도 맞지 않는다') && e.message.includes('--prior=none') && e.message.includes(sha(pass2)) && e.message.includes('beefbeef') && e.message.includes(sha(verified)) && e.message.includes(sha(retracted)));
+  // 증분 항목에 prior_source가 없다
+  const { prior_source: _p, ...noSource } = inc;
+  err(plan(noSource));
+  // 해시 하나가 다르다
+  err(plan({ ...inc, pass3_retracted_sha256: 'f'.repeat(64) }));
+  err(plan({ ...inc, pass3_verified_sha256: 'f'.repeat(64) }));
+  // base_increment가 다른 증분이다(해시가 맞는 항목이 base가 아니다)
+  err(plan(inc, 'inc_002'));
+  err(plan(inc, 'inc_004'));
+  // 계획에 적힌 두 해시를 오류 글에 적는다(없으면 없다고)
+  assert.throws(() => resolveCleanupPriorSource(null, plan({ ...inc, pass3_verified_sha256: 'a'.repeat(64) }), paths), (e) => e.message.includes('a'.repeat(64)));
+  assert.throws(() => resolveCleanupPriorSource(null, plan(inc, 'inc_004'), paths), /증분 항목이 없다/);
+}));
+
+test('정리 회차 지난 판정 6: 파일이 없으면 옵션 없음 → none, --prior=pass3 → 오류. pass2·그 밖의 값은 오류', () => drGuardDir(({ dir, f, sha }) => {
+  const pass2 = f('D_relations.json', '{"relations":[]}\n');
+  const verified = f('verified.json', { source: { pass2_sha256: sha(pass2) }, relations: [] });
+  const missing = { verified, retracted: path.join(dir, 'none.json'), pass2 };
+  assert.deepEqual(resolveCleanupPriorSource(null, {}, missing), { source: 'none' });
+  assert.throws(() => resolveCleanupPriorSource('pass3', {}, missing), /Pass 3 확정본 파일이 없다/);
+  // 파일이 있어도 none을 명시하면 읽지 않는다
+  const retracted = f('retracted.json', { links: [] });
+  assert.deepEqual(resolveCleanupPriorSource('none', {}, { verified, retracted, pass2 }), { source: 'none' });
+  assert.throws(() => resolveCleanupPriorSource('pass2', {}, { verified, retracted, pass2 }), /pass3 또는 none/);
+  assert.throws(() => checkCleanupPriorOpt('pass2'), /pass3 또는 none/);
+  assert.throws(() => checkCleanupPriorOpt('pass9'), /pass3 또는 none/);
+  assert.equal(checkCleanupPriorOpt(undefined), null);
+  assert.equal(checkCleanupPriorOpt('none'), 'none');
+}));
+
+test('정리 회차 지난 판정 7: pass2Relations에 없는 link_id는 옛 주인 샤드의 같은 기록과 견주고(confirmed·changed), 둘 다 없으면 new_record', () => {
+  const { target, a1, a2 } = drFixture();
+  const split = { ...a1, link_id: 'D1__950__001__s1' };
+  // pass2Relations가 비어 있다: a1·a2는 샤드 기록과 견준다
+  const prior = p3Prior({ verified: [a1, { ...a2, bidirectional: true }, split], pass2: [] });
+  const r = priorJudgmentsOf(target, prior);
+  assert.deepEqual(r.prior_links.filter((l) => l.pass3 !== 'unvalidated').map((l) => [l.link_id, l.pass3, l.pass3_changed]), [
+    ['D1__950__001', 'confirmed', []],
+    ['D1__950__002', 'changed', ['bidirectional']],
+    ['D1__950__001__s1', 'new_record', []],
+  ]);
+  // pass2Relations에 있으면 그 기록이 기준이다(샤드보다 앞선다)
+  const r2 = priorJudgmentsOf(target, p3Prior({ verified: [a1], pass2: [{ ...a1, confidence: '가능성' }] }));
+  assert.deepEqual(r2.prior_links.find((l) => l.link_id === 'D1__950__001').pass3_changed, ['confidence']);
+});
+
+test('정리 회차 지난 판정 8: plan.cleanup_rounds 항목 끝에 prior_source·두 해시·prior_counts(none이면 없음)', () => {
+  const { target, prior } = drFixture();
+  const r = drBuild(target, prior);
+  const base = { round: 9, official_terms_sha256: 't'.repeat(64) };
+  const item = { ...base, ...incrementPriorFields({ source: 'pass3', verifiedSha: 'v'.repeat(64), retractedSha: 'r'.repeat(64), bundles: r.bundles }) };
+  assert.deepEqual(Object.keys(item), ['round', 'official_terms_sha256', 'prior_source', 'pass3_verified_sha256', 'pass3_retracted_sha256', 'prior_counts']);
+  assert.deepEqual(item.prior_counts, { links: 3, confirmed: 1, changed: 1, new_record: 0, unvalidated: 1, retracted: 1 });
+  assert.deepEqual([item.prior_source, item.pass3_verified_sha256, item.pass3_retracted_sha256], ['pass3', 'v'.repeat(64), 'r'.repeat(64)]);
+  assert.deepEqual({ ...base, ...incrementPriorFields({ source: 'none' }) }, base);
 });
