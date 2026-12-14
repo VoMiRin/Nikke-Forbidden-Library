@@ -8,7 +8,7 @@
 import { DatabaseSync } from 'node:sqlite';
 
 export const KG_SCHEMA_VERSION = 'kg-0.1.0';
-export const PACK_VERSION = 'kg-pack-1.2';
+export const PACK_VERSION = 'kg-pack-1.3';
 
 // ---------------------------------------------------------------------------
 // 상한·자리 수·점수 상수(시작값. 평가 뒤 고친다. 첫 묶음 값은 게이트 채점 전에 고정하고, 바꾸면 PACK_VERSION을 올린다)
@@ -82,6 +82,18 @@ export const PACK = {
   revealWeight: 0, // 정체 기록 공개 근거 장면 계수
   recordCapRatio: 1, // 장면 하나의 기록 점수 상한 = 낱말 점수 최댓값 × 이 값(1.1: 2 → 1. 기록 점수는 걸린 기록 가운데 가장 큰 값 하나)
   rareMaxScenes: 60, // 이름으로 안 잡힌 낱말은 맞은 장면이 이 수 이하일 때만 '드문 낱말'
+  // 1.3: 대사 인용·장면 이름(제목 + 부제)·한 글자 로마자 이름(지시서 GRAPH_RAG_PASS4_P45_PACK13.md 3절). 계수 0이면 끔
+  phraseExactMaxScenes: 1, // 따옴표 어구가 이 수 이하 장면에만 맞으면 '정확한 인용'
+  phraseExactWeight: 1.5, // 정확한 인용의 글귀 점수 계수. 0이면 끔
+  subtitlePairWeight: 3, // 제목과 부제가 함께 맞은 장면의 점수 계수. 0이면 끔
+  subtitleWeight: 1.5, // 부제만 맞은 장면의 점수 계수. 0이면 끔
+  subtitlePairMinChars: 3, // 제목과 함께일 때 부제 꼴의 최소 글자 수
+  subtitleMinChars: 4, // 부제만일 때 부제 꼴의 최소 글자 수
+  subtitleMaxScenes: 3, // 부제만일 때 그 부제를 가진 장면 수 상한
+  subtitleTextMaxScenes: 2, // 부제만일 때 그 부제 글이 다른 장면의 원문 줄에 나오는 장면 수 상한
+  namedScenesMax: 3, // 가리킨 장면으로 다루는 장면 수 상한(점수 순)
+  namedSceneLineMax: 250, // 가리킨 장면의 원문 줄 상한(다른 장면은 sceneLineMax 그대로)
+  singleLetterNames: true, // 한 글자 로마자 대표 이름을 질문에서 찾는다
   hookSeeds: 30, // 단서 씨앗 상한
   hookLinks: 30, // 단서 연결 상한
   dossierRecords: 12,
@@ -341,6 +353,63 @@ const nameIndex = (g) => lazy(g, 'nameIndex', () => {
   const keys = [...byKey.keys()].sort((a, b) => b.length - a.length || cmpStr(a, b));
   return { byKey, byVk, keys };
 });
+/**
+ * 한 글자 로마자 이름(1.3 R4): 이름이 로마자 한 글자 · 종류가 대표 이름이나 표기 · 범위 이야기 없음인 names 행.
+ * 소문자 열쇠 → { upper(질문에서 찾을 대문자), rows }. 목록을 박지 않고 이 조건으로 뽑는다
+ */
+const singleLetterIndex = (g) => lazy(g, 'singleLetterIndex', () => {
+  const m = new Map();
+  for (const r of g.all("SELECT name, name_vk, node_key, name_kind, scope_title FROM names WHERE name_kind IN ('canonical', 'label') AND (scope_title IS NULL OR scope_title = '') ORDER BY name, node_key, name_kind, scope_title")) {
+    const nm = nfkc(r.name).trim();
+    if (!/^[A-Za-z]$/.test(nm)) continue;
+    const k = nm.toLowerCase();
+    if (!m.has(k)) m.set(k, { upper: nm.toUpperCase(), rows: [] });
+    m.get(k).rows.push({ ...r });
+  }
+  return new Map([...m.entries()].sort((a, b) => cmpStr(a[0], b[0])));
+});
+const SINGLE_BEFORE = new Set(['"', "'", '‘', '“', '(', '「', '『', '[']);
+const SINGLE_AFTER = new Set(['"', "'", '’', '”', ')', '」', '』', ']', ',', '?', '!']);
+/** text의 pos 글자(한 글자 이름)가 앞뒤 경계 규칙(R4)에 맞는가 */
+const singleLetterBoundary = (text, pos) => {
+  const before = pos > 0 ? text[pos - 1] : '';
+  if (before && !/\s/.test(before) && !SINGLE_BEFORE.has(before)) return false;
+  const rest = text.slice(pos + 1);
+  if (!rest || /^\s/.test(rest) || SINGLE_AFTER.has(rest[0])) return true;
+  if (!/^[가-힣]/.test(rest)) return false;
+  // 조사: termPositions와 같은 규칙(호격 아·야·여는 뒤에 한글이 이어지지 않을 때만)
+  const vocativeOnly = /^[아야여][가-힣]/.test(rest) && !/^(야말로|여서)/.test(rest);
+  return PARTICLE.test(rest) && !vocativeOnly;
+};
+
+/** 부제 꼴(1.3 R2): squashTitle한 부제. 부제가 비었거나 숫자뿐이면(블라블라 '001' 등) null */
+export const subtitleForm = (subTitle) => {
+  const raw = nfkc(subTitle ?? '').trim();
+  if (!raw || /^\d+$/.test(raw)) return null;
+  return squashTitle(raw) || null;
+};
+/** 부제 재료: 부제 꼴 → { scenes(장면 순), raws(원문 부제들) } · 이야기 → 제목 꼴(두 글자 이상) · 모든 제목 꼴 · 이름 꼴 */
+const subtitleMaterials = (g) => lazy(g, 'subtitleMaterials', () => {
+  const forms = new Map();
+  for (const s of scenesOf(g).values()) {
+    const f = subtitleForm(s.sub_title);
+    if (!f) continue;
+    if (!forms.has(f)) forms.set(f, { form: f, len: cps(f), scenes: [], raws: [] });
+    const x = forms.get(f);
+    x.scenes.push(s.scene_id);
+    if (!x.raws.includes(s.sub_title)) x.raws.push(s.sub_title);
+  }
+  const titleForms = new Map();
+  const allTitleForms = new Set();
+  for (const t of titlesOf(g).values()) {
+    const tf = [...new Set([squashTitle(t.title), squashTitle(t.title_id.split('__')[1] ?? '')])].filter((f) => cps(f) >= 2);
+    titleForms.set(t.title_id, tf);
+    for (const f of tf) allTitleForms.add(f);
+  }
+  const nameForms = new Set(g.all('SELECT DISTINCT name FROM names ORDER BY name').map((r) => squashTitle(r.name)).filter(Boolean));
+  const list = [...forms.values()].sort((a, b) => b.len - a.len || cmpStr(a.form, b.form));
+  return { forms, list, titleForms, allTitleForms, nameForms };
+});
 /** 대상의 기록 수(관계 + 정체 + 출연 장면) */
 const recordCounts = (g) => lazy(g, 'recordCounts', () => {
   const m = new Map();
@@ -425,7 +494,7 @@ const candidatesFromRows = (g, rows, titleSet) => {
  * 질문·글에서 대상 이름과 이야기를 찾는다.
  * → { text, titles, terms: [{ term, positions, candidates, ambiguous, scoped_skipped }] }
  */
-export const matchNames = (g, text, { titles = [] } = {}) => {
+export const matchNames = (g, text, { titles = [], singleLetter = true } = {}) => {
   const t = nfkc(text);
   const tl = t.toLowerCase();
   const foundTitles = [...new Set([...titles.filter((x) => titlesOf(g).has(x)), ...matchTitlesIn(t, titleMatchers(g))])].sort((a, b) => (titlesOf(g).get(a).title_order - titlesOf(g).get(b).title_order));
@@ -446,6 +515,20 @@ export const matchNames = (g, text, { titles = [] } = {}) => {
     if (!poss.length) continue;
     const { candidates, skipped } = candidatesFromRows(g, byKey.get(k), titleSet);
     terms.push({ term: t.slice(poss[0], poss[0] + k.length), key: k, positions: poss, candidates, ambiguous: candidates.length > 1, scoped_skipped: skipped });
+  }
+  // 한 글자 로마자 이름(1.3 R4): 긴 이름을 다 찾은 뒤, 원문이 대문자이고 앞뒤 경계가 맞고 다른 이름이 덮지 않은 자리만
+  if (singleLetter) {
+    for (const [k, x] of singleLetterIndex(g)) {
+      const poss = [];
+      for (let pos = t.indexOf(x.upper); pos >= 0; pos = t.indexOf(x.upper, pos + 1)) {
+        if (covered[pos] || !singleLetterBoundary(t, pos)) continue;
+        covered[pos] = true;
+        poss.push(pos);
+      }
+      if (!poss.length) continue;
+      const { candidates, skipped } = candidatesFromRows(g, x.rows, titleSet);
+      terms.push({ term: t.slice(poss[0], poss[0] + 1), key: k, positions: poss, candidates, ambiguous: candidates.length > 1, scoped_skipped: skipped });
+    }
   }
   terms.sort((a, b) => a.positions[0] - b.positions[0]);
   return { text: t, titles: foundTitles, terms };
@@ -922,7 +1005,7 @@ const resolveEntity = (g, nameOrId, titleId) => {
   if (!rows) {
     const m = matchNames(g, nameOrId, { titles: titleId ? [titleId] : [] });
     const t = m.terms.find((x) => x.candidates.length || x.scoped_skipped);
-    if (t) { rows = byKey.get(t.key); via = `낱말 "${t.term}"`; }
+    if (t) { rows = byKey.get(t.key) ?? singleLetterIndex(g).get(t.key)?.rows; via = `낱말 "${t.term}"`; }
   }
   if (!rows) return { notFound: true, similar: similarNames(g, nameOrId) };
   const { candidates } = candidatesFromRows(g, rows, titleSet);
@@ -1549,7 +1632,7 @@ export const getPairInteractions = (g, args) => {
 // 6.4 get_mystery_dossier
 
 const IDENTITY_KINDS = new Set(['unk', 'dsp', 'dca']);
-const dossierData = (g, { query, scene_id = null, title = null }, { extraTitles = [], nodes = [], phrases = null } = {}) => {
+const dossierData = (g, { query, scene_id = null, title = null }, { extraTitles = [], nodes = [], phrases = null, singleLetter = true } = {}) => {
   const items = []; // [item_id, 찾은 길]
   const recs = []; // [link_id, 찾은 길]
   const addItem = (id, why) => { if (!items.some((x) => x[0] === id)) items.push([id, why]); };
@@ -1590,7 +1673,7 @@ const dossierData = (g, { query, scene_id = null, title = null }, { extraTitles 
   // 묘사형 화자 이름(identity_b)과 대상 이름 → 그 대상으로 밝혀진 정체 기록
   const rtTitles = new Set(extraTitles);
   if (title) rtTitles.add(title);
-  const m = matchNames(g, q, { titles: [...rtTitles] });
+  const m = matchNames(g, q, { titles: [...rtTitles], singleLetter });
   const nodeKeys = [...nodes];
   for (const t of m.terms) for (const c of t.candidates) {
     if (c.name_kind === 'identity_b' || !nodes.length) if (!nodeKeys.includes(c.node_key)) nodeKeys.push(c.node_key);
@@ -1925,11 +2008,77 @@ const clueVocab = (g) => lazy(g, 'clueVocab', () => {
   return { map: m, keys: [...m.keys()].sort((a, b) => b.length - a.length || cmpStr(a, b)) };
 });
 
+/** q 안에 f가 [a, b)와 겹치지 않는 자리에 나오는가 */
+const occursOutside = (q, f, a, b) => {
+  for (let p = q.indexOf(f); p >= 0; p = q.indexOf(f, p + 1)) if (p + f.length <= a || p >= b) return true;
+  return false;
+};
+/** q 안에 f가 [a, b)와 겹치는 자리에 나오는가 */
+const occursInside = (q, f, a, b) => {
+  for (let p = q.indexOf(f); p >= 0; p = q.indexOf(f, p + 1)) if (p < b && p + f.length > a) return true;
+  return false;
+};
+/**
+ * 부제로 가리킨 장면(1.3 R2). 질문을 squashTitle로 줄인 글에서 부제 꼴을 찾는다.
+ * → [{ scene_id, via: 'title_subtitle' | 'subtitle', sub_title, shared, weight }](장면마다 하나. 장면은 부제가 하나뿐이다)
+ */
+const subtitleHits = (g, text, titlesFound, B) => {
+  const usePair = B.subtitlePairWeight > 0;
+  const useOnly = B.subtitleWeight > 0;
+  if (!usePair && !useOnly) return [];
+  const mat = subtitleMaterials(g);
+  const q = squashTitle(text);
+  const minLen = Math.min(usePair ? B.subtitlePairMinChars : Infinity, useOnly ? B.subtitleMinChars : Infinity);
+  // 1. 통째로 든 부제 꼴(긴 것 먼저)의 첫 자리. 더 긴 꼴의 자리에 통째로 든 짧은 꼴은 버린다
+  const found = [];
+  for (const x of mat.list) {
+    if (x.len < minLen) break;
+    const a = q.indexOf(x.form);
+    if (a >= 0) found.push({ x, a, b: a + x.form.length });
+  }
+  const kept = found.filter((f) => !found.some((o) => o.x.len > f.x.len && o.a <= f.a && f.b <= o.b));
+  const titleSet = new Set(titlesFound);
+  const out = [];
+  const sub = (sid) => scenesOf(g).get(sid)?.sub_title ?? '';
+  for (const f of kept) {
+    // 2. 제목 + 부제: 이야기를 질문에서 찾았거나(챕터 번호 포함) 그 이야기의 제목 꼴이 부제 자리 밖에 있다
+    const pairs = [];
+    if (usePair && f.x.len >= B.subtitlePairMinChars) {
+      for (const sid of f.x.scenes) {
+        const tid = titleOfScene(g, sid);
+        const tfs = mat.titleForms.get(tid) ?? [];
+        // ② 제목 꼴이 부제 자리 밖에 있다 / ① 이야기를 찾았고, 제목 꼴이 부제 자리와 겹치는 자리에는 하나도 안 나온다
+        // (겹쳐서만 나오면 제목을 찾은 근거가 부제와 같은 글자다. 챕터 번호로만 찾은 이야기는 짝)
+        if (tfs.some((tf) => occursOutside(q, tf, f.a, f.b)) || (titleSet.has(tid) && !tfs.some((tf) => occursInside(q, tf, f.a, f.b)))) pairs.push(sid);
+      }
+    }
+    if (pairs.length) {
+      for (const sid of pairs) out.push({ scene_id: sid, via: 'title_subtitle', sub_title: sub(sid), shared: f.x.scenes.length, weight: B.subtitlePairWeight * idfOf(g, 1) });
+      continue;
+    }
+    // 3. 부제만: 긴 꼴·적은 장면·이름이나 제목이 아님·부제 글이 다른 장면 원문에 드묾
+    if (!useOnly || f.x.len < B.subtitleMinChars || f.x.scenes.length > B.subtitleMaxScenes) continue;
+    if (mat.nameForms.has(f.x.form) || mat.allTitleForms.has(f.x.form)) continue;
+    const own = new Set(f.x.scenes);
+    const others = new Set();
+    let usable = true;
+    for (const raw of f.x.raws) {
+      if (!ftsPieces(raw).length) { usable = false; break; }
+      const r = unitLines(g, raw);
+      if (r.capped) { usable = false; break; }
+      for (const h of r.hits) if (!own.has(h.scene_id)) others.add(h.scene_id);
+    }
+    if (!usable || others.size > B.subtitleTextMaxScenes) continue;
+    for (const sid of f.x.scenes) out.push({ scene_id: sid, via: 'subtitle', sub_title: sub(sid), shared: f.x.scenes.length, weight: B.subtitleWeight * idfOf(g, f.x.scenes.length) });
+  }
+  return out;
+};
+
 export const firstPack = (g, question, budget = {}) => {
   const B = { ...PACK, ...budget };
   const N = sceneCount(g);
   const tools = [];
-  const m = matchNames(g, question);
+  const m = matchNames(g, question, { singleLetter: B.singleLetterNames });
   const text = m.text;
   const tl = text.toLowerCase();
   const { phrases, spans } = quotedPhrases(text);
@@ -2033,7 +2182,7 @@ export const firstPack = (g, question, budget = {}) => {
   const qLinesAreUnknown = phraseUnits.some((p) => unitLines(g, p).hits.some((h) => h.speaker === '???' || /^\s*\?\?\?\s*:/.test(h.text)));
   let dossier = null;
   if (isIdentity || qLinesAreUnknown) {
-    dossier = dossierData(g, { query: text }, { extraTitles: m.titles, nodes: isIdentity ? nodesShown.slice(0, B.overviewNodes).map((n) => n.node_key) : [], phrases: phraseUnits });
+    dossier = dossierData(g, { query: text }, { extraTitles: m.titles, nodes: isIdentity ? nodesShown.slice(0, B.overviewNodes).map((n) => n.node_key) : [], phrases: phraseUnits, singleLetter: B.singleLetterNames });
     tools.push('get_mystery_dossier');
     for (const [id] of dossier.recs.slice(0, B.dossierRecords)) addPool('B', id, 'dossier');
   }
@@ -2076,11 +2225,19 @@ export const firstPack = (g, question, budget = {}) => {
   if (units.length) tools.push('search_lore');
   // 4. 장면 점수
   const score = new Map();
-  const part = (sid, key, w) => { if (!score.has(sid)) score.set(sid, { term: 0, title: 0, phrase: 0, record: 0 }); score.get(sid)[key] += w; };
+  const part = (sid, key, w) => { if (!score.has(sid)) score.set(sid, { term: 0, title: 0, phrase: 0, subtitle: 0, record: 0 }); score.get(sid)[key] += w; };
   for (const t of scoreTerms) for (const sid of t.scenes) part(sid, 'term', t.idf);
   const titleInfo = m.titles.map((tid) => { const sids = titleScenes(g).get(tid) ?? []; return { title_id: tid, scenes: sids.length, weight: idfOf(g, sids.length) }; });
   for (const ti of titleInfo) for (const sid of titleScenes(g).get(ti.title_id) ?? []) part(sid, 'title', ti.weight);
-  for (const u of units) for (const sid of u.scenes) part(sid, 'phrase', (u.quoted ? B.phraseWeight : B.wordWeight) * u.idf);
+  // 글귀(1.3 R1): 맞은 장면이 1 이상 phraseExactMaxScenes 이하인 따옴표 어구는 '정확한 인용'
+  const unitWeight = (u) => {
+    if (u.quoted && u.scenes.size >= 1 && u.scenes.size <= B.phraseExactMaxScenes) return Math.max(B.phraseWeight, B.phraseExactWeight);
+    return u.quoted ? B.phraseWeight : B.wordWeight;
+  };
+  for (const u of units) for (const sid of u.scenes) part(sid, 'phrase', unitWeight(u) * u.idf);
+  // 부제로 가리킨 장면(1.3 R2)
+  const subHits = subtitleHits(g, text, m.titles, B);
+  for (const h of subHits) part(h.scene_id, 'subtitle', h.weight);
   // 기록 점수
   for (const [k, p] of pool) {
     const inf = recordInfo(g, p.kind, p.id);
@@ -2102,14 +2259,18 @@ export const firstPack = (g, question, budget = {}) => {
   let maxTerm = 0;
   for (const v of score.values()) maxTerm = Math.max(maxTerm, v.term);
   let capBase = maxTerm;
-  if (!capBase) for (const v of score.values()) capBase = Math.max(capBase, v.title + v.phrase);
+  if (!capBase) for (const v of score.values()) capBase = Math.max(capBase, v.title + v.phrase + v.subtitle);
   const cap = B.recordCapRatio * capBase;
   for (const [sid, w] of recordPart) part(sid, 'record', cap > 0 ? Math.min(w, cap) : w);
-  const total = (v) => v.term + v.title + v.phrase + v.record;
+  const total = (v) => v.term + v.title + v.phrase + v.subtitle + v.record;
   const ranked = [...score.entries()].filter(([, v]) => total(v) > 0).sort((a, b) => total(b[1]) - total(a[1]) || sceneOrder(g, a[0]) - sceneOrder(g, b[0]) || cmpStr(a[0], b[0]));
   const sceneScore = new Map(ranked.map(([sid, v]) => [sid, total(v)]));
   const r3 = (x) => Number(x.toFixed(3));
-  const scenes = ranked.slice(0, B.topScenes).map(([sid, v]) => ({ scene_id: sid, score: r3(total(v)), parts: { term: r3(v.term), title: r3(v.title), phrase: r3(v.phrase), record: r3(v.record) } }));
+  const scenes = ranked.slice(0, B.topScenes).map(([sid, v]) => ({ scene_id: sid, score: r3(total(v)), parts: { term: r3(v.term), title: r3(v.title), phrase: r3(v.phrase), subtitle: r3(v.subtitle), record: r3(v.record) } }));
+  // 가리킨 장면: 부제로 점수를 받은 장면 가운데 총점 순 namedScenesMax개
+  const rankPos = new Map(ranked.map(([sid], i) => [sid, i]));
+  const named = subHits.filter((h) => rankPos.has(h.scene_id)).sort((a, b) => rankPos.get(a.scene_id) - rankPos.get(b.scene_id)).slice(0, B.namedScenesMax);
+  const namedSet = new Set(named.map((h) => h.scene_id));
   // 5. 기록 고르기(60건, 그 가운데 몫 15)
   const recList = [...pool.values()].map((p) => {
     const inf = recordInfo(g, p.kind, p.id);
@@ -2136,6 +2297,10 @@ export const firstPack = (g, question, budget = {}) => {
     const out = [`[첫 묶음 ${PACK_VERSION}] 질문: ${text}`];
     for (const t of m.titles) ctx.titles.add(t);
     if (m.titles.length) out.push(`이야기: ${m.titles.map((t) => `${titleLabel(g, t)} (${t})`).join(' · ')}`);
+    for (const h of named) {
+      touchScene(g, ctx, h.scene_id);
+      out.push(`가리킨 장면: ${titleLabel(g, titleOfScene(g, h.scene_id))} · 장면 "${h.sub_title}" (${h.scene_id}) · ${h.via === 'title_subtitle' ? '제목과 부제가 맞음' : '부제가 맞음'}`);
+    }
     if (terms.length) {
       out.push('찾은 대상:');
       let shownNodes = 0;
@@ -2208,8 +2373,11 @@ export const firstPack = (g, question, budget = {}) => {
     const out = [];
     for (const sid of sq.picked) {
       const n = scenesOf(g).get(sid)?.line_count ?? 0;
-      const cores = (unitHitsByScene.get(sid) ?? []).map((x) => [x, x]);
-      for (const r of keptRecs) if (r.inf.scenes.has(sid)) for (const e of r.inf.ev) if (e.scene_id === sid && e.line_start != null) cores.push([e.line_start, e.line_end ?? e.line_start]);
+      // 가리킨 장면(1.3 R3)은 장면 전체가 핵심 줄, 줄 상한은 namedSceneLineMax
+      const isNamed = namedSet.has(sid) && n > 0;
+      const lineMax = isNamed ? B.namedSceneLineMax : B.sceneLineMax;
+      const cores = isNamed ? [[1, n]] : (unitHitsByScene.get(sid) ?? []).map((x) => [x, x]);
+      if (!isNamed) for (const r of keptRecs) if (r.inf.scenes.has(sid)) for (const e of r.inf.ev) if (e.scene_id === sid && e.line_start != null) cores.push([e.line_start, e.line_end ?? e.line_start]);
       if (!cores.length) for (const t of scoreTerms) for (const r of g.all('SELECT line_no FROM scene_lines WHERE scene_id = ? AND instr(lower(text), ?) > 0 ORDER BY line_no LIMIT 5', sid, t.key)) cores.push([r.line_no, r.line_no]);
       if (!cores.length) cores.push([1, Math.min(n, 10)]);
       let newCore = 0;
@@ -2225,15 +2393,15 @@ export const firstPack = (g, question, budget = {}) => {
       let cutLines = 0;
       for (const r of fresh) {
         const len = r.to - r.from + 1;
-        if (used >= B.sceneLineMax) { cutLines += len; continue; }
-        const to = Math.min(r.to, r.from + (B.sceneLineMax - used) - 1);
+        if (used >= lineMax) { cutLines += len; continue; }
+        const to = Math.min(r.to, r.from + (lineMax - used) - 1);
         for (const row of readLines(g, sid, r.from, to)) rows.push({ n: row.line_no, t: `L${String(row.line_no).padStart(4, '0')} ${row.text}` });
         rows.push({ n: null, t: '…' });
         used += to - r.from + 1;
         cutLines += r.to - to;
       }
       const notes = [];
-      if (cutLines) notes.push(`핵심 줄 ${cutLines}줄은 장면마다 ${B.sceneLineMax}줄 상한으로 뺐다`);
+      if (cutLines) notes.push(`핵심 줄 ${cutLines}줄은 장면마다 ${lineMax}줄 상한으로 뺐다`);
       if (dup) notes.push(`이미 기록 근거로 실린 ${dup}줄은 다시 싣지 않았다`);
       out.push({ sid, rows, notes, newCore, score: sceneScore.get(sid) ?? 0 });
     }
@@ -2276,7 +2444,7 @@ export const firstPack = (g, question, budget = {}) => {
   // (라) 빈 묶음의 이유
   const emptyOf = (n) => {
     if (n) return null;
-    const anyFound = m.terms.length || m.titles.length || units.length;
+    const anyFound = m.terms.length || m.titles.length || units.length || named.length;
     const lv = m.titles.filter((t) => titlesOf(g).get(t)?.graph_level !== 'pass3');
     if (!anyFound) return '이름 못 찾음';
     if (lv.length && lv.length === m.titles.length) return '그래프 미반영 이야기';
@@ -2298,8 +2466,11 @@ export const firstPack = (g, question, budget = {}) => {
     foot.push(...tailLines(g, ctx));
     const er = emptyOf(recN);
     const lines = [...hl, ...rs.lines, ...raw.lines, ...foot];
-    if (er) lines.splice(1, 0, `근거 묶음 비어 있음: ${er}`);
-    return { text: lines.join('\n'), ctx, er, recN, raw, slots: { head: L(hl), records: L(rs.lines), raw: L(raw.lines), footer: L(foot) + (er ? er.length + 12 : 0) } };
+    // 1.3 R5: 기록은 없고 원문 장면만 실린 묶음은 '비어 있음' 대신 원문만 실었다고 적는다(data.empty_reason은 그대로)
+    const rawOnly = er === '기록 없음' && raw.ids.length > 0 ? `그래프 기록 없음: 원문 ${raw.ids.length}장면만 실었다` : null;
+    if (rawOnly) lines.splice(1, 0, rawOnly);
+    else if (er) lines.splice(1, 0, `근거 묶음 비어 있음: ${er}`);
+    return { text: lines.join('\n'), ctx, er, recN, raw, slots: { head: L(hl), records: L(rs.lines), raw: L(raw.lines), footer: L(foot) + (rawOnly ? rawOnly.length + 1 : er ? er.length + 12 : 0) } };
   };
   let footGuess = 200;
   let st = null;
@@ -2337,6 +2508,7 @@ export const firstPack = (g, question, budget = {}) => {
       scoped_skipped: m.terms.filter((t) => !t.candidates.length && t.scoped_skipped).map((t) => ({ term: t.term, count: t.scoped_skipped })),
       titles: titleInfo.map((t) => ({ ...t, weight: r3(t.weight) })),
       phrases: units.map((u) => ({ unit: u.unit, quoted: u.quoted, scenes: u.scenes.size, weight: r3(u.idf) })),
+      named_scenes: named.map((h) => ({ scene_id: h.scene_id, via: h.via, sub_title: h.sub_title, shared: h.shared, weight: r3(h.weight) })),
       clue_terms: clueTerms,
       nature: { identity: isIdentity || qLinesAreUnknown, hook: isHook, pair: pairs.length > 0 },
       nodes: nodesShown.map((n) => n.node_key),
