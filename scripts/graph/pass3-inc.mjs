@@ -37,6 +37,8 @@ export const MERGES_FILES = [
   path.join(GRAPH_DATA_DIR, 'pass2', 'terms.json'),
 ];
 export const INCREMENTS_DIR = path.join(GRAPH_DATA_DIR, 'increments');
+/** D 감사 고침 목록(…_fix_round<숫자>.json)이 있는 폴더(지시서 12.1절) */
+export const D_AUDIT_DIR = path.join(GRAPH_DATA_DIR, 'pass2', 'd', 'audit');
 const MAIN_MERGED_DIR = mergedDirOf('main');
 
 export const incPaths = (run) => {
@@ -275,6 +277,33 @@ const quotesOk = (rec, store, changedScenes) => {
 };
 
 // ---------------------------------------------------------------------------
+// D 감사 뒤 글만 고친 기록 목록(지시서 12.1절)
+
+const FIX_ROUND_RE = /_fix_round\d+\.json$/;
+/**
+ * dir 아래 이름이 _fix_round<숫자>.json으로 끝나는 파일 전부를 이름 순으로 읽어 text_only 번호를 한 집합으로 모은다.
+ * text_only 칸이 없는 파일은 빈 목록, 칸이 있는데 글자열 배열이 아니면 멈춘다. 폴더가 없으면 빈 집합.
+ * 증분 번호로 파일을 고르지 않는다(지난 증분 목록의 번호는 바닥에 들어가 새 기록이 아니므로 걸리지 않는다)
+ * → { ids: Set<link_id>, files: [읽은 파일 경로…] }
+ */
+export const auditTextFixOf = (dir = D_AUDIT_DIR) => {
+  const ids = new Set();
+  const files = [];
+  if (!fs.existsSync(dir)) return { ids, files };
+  for (const f of fs.readdirSync(dir).filter((x) => FIX_ROUND_RE.test(x)).sort(cmpStr)) {
+    const p = path.join(dir, f);
+    if (!fs.statSync(p).isFile()) continue;
+    const doc = readJson(p);
+    files.push(p);
+    if (!doc || typeof doc !== 'object' || !Object.hasOwn(doc, 'text_only')) continue;
+    const list = doc.text_only;
+    if (!Array.isArray(list) || list.some((x) => typeof x !== 'string')) throw new Error(`${f}: text_only가 글자열 배열이 아니다`);
+    for (const id of list) ids.add(id);
+  }
+  return { ids, files };
+};
+
+// ---------------------------------------------------------------------------
 // 가르기(지시서 4절)
 
 const setEq = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
@@ -282,9 +311,10 @@ const setEq = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
 /**
  * base: { verified: {D,C,B}, retracted: [...], pass2: {D,C,B} }, now: {D,C,B}(지금 Pass 2 원 기록)
  * merges: 지금 합침 표, store: 장면 원문(lines), changedScenes: 바닥 뒤 증분에서 바뀐·지운 장면
+ * textFixIds: D 감사 뒤 글만 고친 기록 번호(지시서 12절, auditTextFixOf). 이 번호의 새 기록은 이어받지 않는다(까닭 audit_text_fix)
  * → { doc(carry.json 몸통, inputs 빼고), places(수 검사용 집합) }
  */
-export const carryOf = ({ base, now, merges, store, changedScenes = new Set(), run = null, increment = null, baseIncrement = null }) => {
+export const carryOf = ({ base, now, merges, store, changedScenes = new Set(), textFixIds = new Set(), run = null, increment = null, baseIncrement = null }) => {
   const mapCache = new WeakMap();
   const mapped = (rec) => { let m = mapCache.get(rec); if (!m) { m = mapRecord(rec, merges); mapCache.set(rec, m); } return m; };
   const fv = (rec) => fieldValues(mapped(rec).rec);
@@ -300,6 +330,7 @@ export const carryOf = ({ base, now, merges, store, changedScenes = new Set(), r
   const keyChanged = [];
   const passthrough = Object.fromEntries(KINDS.map((k) => [k, { verified: new Set(), retracted: new Set() }]));
   const chainMate = { D: 0 };
+  let textFixInNew = 0; // 목록 번호 가운데 D 새 기록인 수
   const addJudge = (link_id, kind, reasons, extra = {}) => {
     const e = judge.get(link_id) ?? { link_id, kind, reasons: [] };
     for (const r of reasons) if (!e.reasons.includes(r)) e.reasons.push(r);
@@ -330,6 +361,7 @@ export const carryOf = ({ base, now, merges, store, changedScenes = new Set(), r
     const Vret = ret.filter((x) => vanished(x.link_id, x.record));
     const N = cur.filter((r) => !baseIds.has(r.link_id));
     const Nids = new Set(N.map((r) => r.link_id));
+    textFixInNew = [...textFixIds].filter((id) => Nids.has(id)).length;
     const oldMemos = new Set([...base.pass2.D, ...ver, ...ret.map((x) => x.record)].flatMap((r) => r.memo_ids ?? []));
     const vanishedPairs = new Set([...Vver, ...Vret.map((x) => x.record)].map((r) => mapped(r).rec.pair_key));
     const byMemo = new Map();
@@ -386,6 +418,12 @@ export const carryOf = ({ base, now, merges, store, changedScenes = new Set(), r
       }
       return aeCache.get(o.link_id);
     };
+    // 짝 단위 탈락(지시서 12.2절): (a)·(e)에 더해 새 기록이 감사 뒤 글만 고친 목록에 있으면 audit_text_fix.
+    // aeFail은 옛 기록마다 캐시하므로 새 기록 쪽 조건은 여기서 따로 합친다(useList=false면 목록을 보지 않는다)
+    const pairFail = (nid, o, useList = true) => {
+      const rs = aeFail(o);
+      return useList && textFixIds.has(nid) ? [...rs, 'audit_text_fix'] : rs;
+    };
     // 나눈 기록 무리(사라진 것): 원 기록 번호가 같은 바닥 D 기록(확정본 + 철회) 가운데 나눈 기록이 하나라도 있는 무리 → 확정본 쪽 구성원
     const isSplitRec = (id, rec) => Boolean(rec?.pass3_split_from) || /__s\d+$/.test(id);
     const families = new Map(); // 원 번호 → { verified: [link_id], split: bool }
@@ -401,6 +439,7 @@ export const carryOf = ({ base, now, merges, store, changedScenes = new Set(), r
     // 나눈 기록 무리는 확정본 쪽 구성원이 모두 저마다 짝이 있고 (a)·(e)를 채울 때만 짝을 남긴다(하나라도 못 채우면 무리의 짝을 모두 푼다)
     const prevMismatch = new Set();
     const familyDropped = new Map(); // nid → 풀린 짝의 옛 기록
+    const familyByListOnly = new Set(); // 목록(audit_text_fix)만 아니었으면 풀리지 않았을 무리의 nid
     const verById = new Map(ver.map((r) => [r.link_id, r]));
     for (let guard = 0; ; guard += 1) {
       if (guard > N.length + 5) throw new Error('이어받기 짝이 수렴하지 않는다');
@@ -411,8 +450,16 @@ export const carryOf = ({ base, now, merges, store, changedScenes = new Set(), r
       let famDrop = 0;
       for (const f of splitFamilies) {
         if (!f.verified.some((oid) => M1.has(oid))) continue;
-        if (f.verified.every((oid) => M1.has(oid) && !aeFail(verById.get(oid)).length)) continue;
-        for (const oid of f.verified) if (M1.has(oid)) { const nid = M1.get(oid); familyDropped.set(nid, pairs.get(nid)); pairs.delete(nid); famDrop += 1; }
+        const famOk = (useList) => f.verified.every((oid) => M1.has(oid) && !pairFail(M1.get(oid), verById.get(oid), useList).length);
+        if (famOk(true)) continue;
+        const listOnly = famOk(false);
+        for (const oid of f.verified) if (M1.has(oid)) {
+          const nid = M1.get(oid);
+          familyDropped.set(nid, pairs.get(nid));
+          if (listOnly) familyByListOnly.add(nid);
+          pairs.delete(nid);
+          famDrop += 1;
+        }
       }
       if (!drop.length && !famDrop) break;
     }
@@ -444,9 +491,12 @@ export const carryOf = ({ base, now, merges, store, changedScenes = new Set(), r
     const ok = new Map(); // nid → true | reasons[]
     for (const n of N) {
       const o = pairs.get(n.link_id);
-      if (o) { const rs = aeFail(o); ok.set(n.link_id, rs.length ? [...rs] : true); continue; }
+      if (o) { const rs = pairFail(n.link_id, o); ok.set(n.link_id, rs.length ? [...rs] : true); continue; }
       const fo = familyDropped.get(n.link_id);
-      if (fo) ok.set(n.link_id, ['split_family', ...aeFail(fo)]);
+      if (!fo) continue;
+      // 무리를 푼 까닭이 목록뿐이면 목록 기록 자신은 audit_text_fix만(나머지가 split_family)
+      if (familyByListOnly.has(n.link_id) && textFixIds.has(n.link_id)) ok.set(n.link_id, ['audit_text_fix']);
+      else ok.set(n.link_id, ['split_family', ...aeFail(fo)]);
     }
 
     // 그대로 넘길 바닥 기록(사라지지 않은 것) 가운데 원 기록이 바뀌었거나 근거 장면이 바뀐 것은 다시 판정
@@ -502,6 +552,8 @@ export const carryOf = ({ base, now, merges, store, changedScenes = new Set(), r
         fields = c.d;
         if (prevMismatch.has(n.link_id) && !fields.includes('prev_link_ids')) fields.push('prev_link_ids');
       }
+      // 감사 뒤 글만 고친 기록은 다른 까닭으로 새로 판정에 가도 audit_text_fix를 늘 함께 적는다(지시서 12.2절)
+      if (textFixIds.has(n.link_id) && !reasons.includes('audit_text_fix')) reasons.push('audit_text_fix');
       // 바닥과 부딪힌 기록
       const conflicts = [];
       // 견줄 옛 기록: 짝(나눈 기록 무리로 풀린 짝 포함), 없으면 확정본·철회 통틀어 하나로 정해지는 옛 기록. 완전 동률이면 견주지 않는다
@@ -636,6 +688,12 @@ export const carryOf = ({ base, now, merges, store, changedScenes = new Set(), r
       base_conflict: Object.fromEntries(Object.entries(conflicts).sort(([a], [b]) => cmpStr(a, b))),
       key_changed: lists.key_changed.filter((x) => x.kind === k).length,
     };
+    // 감사 뒤 글만 고친 기록(지시서 12.3절). 목록을 안 주면(빈 집합) 칸을 두지 않아 출력이 전과 같다
+    if (textFixIds.size) {
+      counts[k].audit_text_fix = k === 'D'
+        ? { listed: textFixIds.size, in_new: textFixInNew, sole: judgeList.filter((x) => x.kind === 'D' && x.reasons.length === 1 && x.reasons[0] === 'audit_text_fix').length }
+        : { listed: 0, in_new: 0, sole: 0 };
+    }
   }
   const doc = { schema_version: CARRY_SCHEMA_VERSION, run, increment, base_increment: baseIncrement, counts, ...lists };
   const result = { doc, passthrough };
@@ -702,6 +760,7 @@ export const summaryLines = (doc) => {
     if (c.judge) lines.push(`${k}:   새로 판정 까닭 ${Object.entries(c.judge_reasons).map(([r, n]) => `${r} ${n}`).join(', ')}`);
     if (Object.keys(c.base_conflict).length) lines.push(`${k}:   바닥과 부딪힌 기록 ${Object.entries(c.base_conflict).map(([t, n]) => `${t} ${n}`).join(', ')}`);
     if (c.chain_mate) lines.push(`${k}:   사슬 무리 때문에 딸려 온 기록 ${c.chain_mate}`);
+    if (c.audit_text_fix?.listed) lines.push(`${k}:   감사 뒤 글만 고친 기록 목록 ${c.audit_text_fix.listed} · 그 가운데 새 기록 ${c.audit_text_fix.in_new} · 이 까닭만으로 새로 판정 ${c.audit_text_fix.sole}`);
   }
   return lines;
 };
@@ -725,8 +784,9 @@ export const incrementsAfter = (baseNo, upto, dir = INCREMENTS_DIR) => {
   return { scenes, files: used };
 };
 
-export const carryInputsOf = ({ run, incFiles }) => {
-  const files = [...KINDS.map((k) => PASS2_FILES[k].path), incPaths(run).base, ...MERGES_FILES, ...incFiles];
+/** carry.json 입력 해시. textFixFiles: 읽은 D 감사 고침 목록 파일(지시서 12.3절, 바뀌면 build --increment가 낡았다고 멈춘다) */
+export const carryInputsOf = ({ run, incFiles, textFixFiles = [] }) => {
+  const files = [...KINDS.map((k) => PASS2_FILES[k].path), incPaths(run).base, ...MERGES_FILES, ...incFiles, ...textFixFiles];
   return Object.fromEntries(files.map((p) => [relPath(p), fs.existsSync(p) ? shaFile(p) : null]));
 };
 /** 입력 해시가 지금 파일과 다른 것(낡은 carry.json) */
@@ -799,8 +859,9 @@ const main = async () => {
     const base = loadBase(dir);
     const now = Object.fromEntries(KINDS.map((k) => [k, readJson(PASS2_FILES[k].path)[PASS2_FILES[k].list]]));
     const inc = incrementsAfter(baseJson.base_increment, incNo);
-    const { doc } = carryOf({ base, now, merges: currentMerges(), store: new SceneStore(), changedScenes: inc.scenes, run, increment, baseIncrement: baseJson.base_increment });
-    const out = { ...doc, inputs: carryInputsOf({ run, incFiles: inc.files }) };
+    const textFix = auditTextFixOf();
+    const { doc } = carryOf({ base, now, merges: currentMerges(), store: new SceneStore(), changedScenes: inc.scenes, textFixIds: textFix.ids, run, increment, baseIncrement: baseJson.base_increment });
+    const out = { ...doc, inputs: carryInputsOf({ run, incFiles: inc.files, textFixFiles: textFix.files }) };
     // 키 순서: 머리 → 입력 → 수 → 목록
     const ordered = { schema_version: out.schema_version, run, increment, base_increment: out.base_increment, changed_scenes: [...inc.scenes].sort(cmpStr), inputs: out.inputs, ...Object.fromEntries(Object.entries(out).filter(([k]) => !['schema_version', 'run', 'increment', 'base_increment', 'inputs'].includes(k))) };
     for (const l of summaryLines(ordered)) console.log(`[carry] ${l}`);

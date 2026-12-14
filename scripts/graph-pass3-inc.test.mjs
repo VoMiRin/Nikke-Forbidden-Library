@@ -6,9 +6,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import {
+  auditTextFixOf,
   baseCheck,
   baseConflictSide,
   baseIncrementOf,
+  carryInputsOf,
   carryOf,
   checkCarry,
   expectedBaseOf,
@@ -306,6 +308,129 @@ test('이어받기: 합침 표로 키가 바뀐 끝점은 같다고 본다, 그�
   const st = D('D1__002__001', { memo: ['m5'], s: 'a_old' });
   const doc = carryOf({ ...world({ stay: [st] }), merges, store }).doc;
   assert.deepEqual(doc.key_changed, [{ link_id: 'D1__002__001', kind: 'D', pair_key_from: 'entity:a_old || entity:b', pair_key_to: 'entity:a || entity:b' }]);
+});
+
+// ---------------------------------------------------------------------------
+// D 감사 뒤 글만 고친 기록(지시서 12절)
+
+test('감사 뒤 글만 고친 기록: 조건을 모두 채워도 목록에 있으면 judge(audit_text_fix), inherited_by는 null', () => {
+  const o = D('D1__001__001', { memo: ['m1'] });
+  const n = D('DI3__001__001', { memo: ['m1'] });
+  const doc = runCarry(world({ old: [o], neu: [n] }), { textFixIds: new Set(['DI3__001__001']) });
+  assert.equal(doc.inherit.length, 0);
+  assert.deepEqual(judgeOf(doc, 'DI3__001__001'), { link_id: 'DI3__001__001', kind: 'D', reasons: ['audit_text_fix'] }, '짝은 남지만 칸이 같으므로 reverted_fix도 없다');
+  assert.deepEqual(doc.superseded, [{ link_id: 'D1__001__001', kind: 'D', was: 'verified', to: ['DI3__001__001'], inherited_by: null }]);
+  assert.deepEqual(doc.counts.D.audit_text_fix, { listed: 1, in_new: 1, sole: 1 });
+  assert.deepEqual(doc.counts.C.audit_text_fix, { listed: 0, in_new: 0, sole: 0 });
+  assert.deepEqual(doc.counts.B.audit_text_fix, { listed: 0, in_new: 0, sole: 0 });
+  assert.deepEqual(doc.counts.D.judge_reasons, { audit_text_fix: 1 });
+});
+
+test('감사 뒤 글만 고친 기록: 사슬 무리의 한 기록이 목록에 있으면 나머지는 chain_mate(목록 기록에는 chain_mate를 덧붙이지 않는다)', () => {
+  const o1 = D('D1__001__001', { memo: ['m1'] });
+  const o2 = D('D1__001__002', { memo: ['m2'], prev: ['D1__001__001'], line: 2 });
+  const o3 = D('D1__001__003', { memo: ['m3'], prev: ['D1__001__002'], line: 3 });
+  const o9 = D('D1__001__009', { memo: ['m9'], line: 9 });
+  const n1 = D('DI3__001__001', { memo: ['m1'] });
+  const n2 = D('DI3__001__002', { memo: ['m2'], prev: ['DI3__001__001'], line: 2 });
+  const n3 = D('DI3__001__003', { memo: ['m3'], prev: ['DI3__001__002'], line: 3 });
+  const n9 = D('DI3__001__009', { memo: ['m9'], line: 9 });
+  const w = world({ old: [o1, o2, o3, o9], neu: [n1, n2, n3, n9] });
+  const doc = runCarry(w, { textFixIds: new Set(['DI3__001__002']) });
+  assert.deepEqual(judgeOf(doc, 'DI3__001__002').reasons, ['audit_text_fix']);
+  assert.deepEqual(judgeOf(doc, 'DI3__001__001').reasons, ['chain_mate']);
+  assert.deepEqual(judgeOf(doc, 'DI3__001__003').reasons, ['chain_mate'], '짝은 남으므로 뒤 기록의 prev는 맞고 chain_mate다');
+  assert.deepEqual(doc.inherit, [{ link_id: 'DI3__001__009', from: 'D1__001__009' }], '다른 사슬 무리는 그대로 이어받는다');
+  assert.equal(doc.counts.D.chain_mate, 2);
+  // 목록 기록이 다른 사슬 기록 때문에도 딸려 올 처지여도 까닭은 audit_text_fix 하나
+  const doc2 = runCarry(world({ old: [o1, o2, o3], neu: [n1, n2, { ...n3, confidence: '가능성' }] }), { textFixIds: new Set(['DI3__001__001']) });
+  assert.deepEqual(judgeOf(doc2, 'DI3__001__001').reasons, ['audit_text_fix']);
+  assert.deepEqual(judgeOf(doc2, 'DI3__001__002').reasons, ['chain_mate']);
+  assert.deepEqual(judgeOf(doc2, 'DI3__001__003').reasons, ['changed_fields']);
+  assert.deepEqual(doc2.counts.D.audit_text_fix, { listed: 1, in_new: 1, sole: 1 });
+});
+
+test('감사 뒤 글만 고친 기록: 나눈 기록 무리의 한 짝이 목록에 있으면 무리의 짝이 모두 풀린다(나머지는 split_family)', () => {
+  const x = D('D1__001__001', { memo: ['m1'] });
+  const vX = V(x);
+  const vS = V(x, { link_id: 'D1__001__001__s1', relation_type: 'conflict_or_hostility', pass3_split_from: 'D1__001__001', pass3_status: 'followup' });
+  const n1 = D('DI3__001__001', { memo: ['m1'] });
+  const n2 = D('DI3__001__002', { memo: ['m1'], relation_type: 'conflict_or_hostility' });
+  const w = world({ old: [x], neu: [n1, n2], verified: [vX, vS] });
+  const doc = runCarry(w, { textFixIds: new Set(['DI3__001__002']) });
+  assert.equal(doc.inherit.length, 0);
+  assert.deepEqual(judgeOf(doc, 'DI3__001__001'), { link_id: 'DI3__001__001', kind: 'D', reasons: ['split_family'] });
+  assert.deepEqual(judgeOf(doc, 'DI3__001__002'), { link_id: 'DI3__001__002', kind: 'D', reasons: ['audit_text_fix'] });
+  assert.ok(doc.superseded.every((s) => s.inherited_by === null));
+  assert.deepEqual(doc.counts.D.audit_text_fix, { listed: 1, in_new: 1, sole: 1 });
+  // 무리가 목록과 상관없이도 풀릴 때(다른 짝이 (a)를 어김)는 목록 기록도 split_family와 audit_text_fix를 함께
+  const doc2 = runCarry(world({ old: [x], neu: [n1, n2], verified: [vX, { ...vS, semantic_validated: false }] }), { textFixIds: new Set(['DI3__001__001']) });
+  assert.deepEqual(judgeOf(doc2, 'DI3__001__001').reasons, ['audit_text_fix', 'split_family']);
+  assert.deepEqual(judgeOf(doc2, 'DI3__001__002').reasons, ['base_unvalidated', 'split_family']);
+  assert.deepEqual(doc2.counts.D.audit_text_fix, { listed: 1, in_new: 1, sole: 0 });
+});
+
+test('감사 뒤 글만 고친 기록: 다른 까닭으로 새로 판정에 가는 목록 기록에는 두 까닭을 함께 적는다', () => {
+  const o = D('D1__001__001', { memo: ['m1'] });
+  const doc = runCarry(world({ old: [o], neu: [D('DI3__001__001', { memo: ['m1'], confidence: '가능성' }), D('DI3__002__001', { memo: ['m7'], s: 'a', t: 'c' })] }), { textFixIds: new Set(['DI3__001__001', 'DI3__002__001']) });
+  const j = judgeOf(doc, 'DI3__001__001');
+  assert.deepEqual(j.reasons, ['audit_text_fix', 'changed_fields']);
+  assert.deepEqual(j.fields, ['confidence']);
+  assert.deepEqual(judgeOf(doc, 'DI3__002__001').reasons, ['audit_text_fix', 'new_memo', 'new_pair']);
+  assert.deepEqual(doc.counts.D.audit_text_fix, { listed: 2, in_new: 2, sole: 0 });
+  assert.deepEqual(doc.counts.D.judge_reasons, { audit_text_fix: 2, changed_fields: 1, new_memo: 1, new_pair: 1 });
+});
+
+test('감사 뒤 글만 고친 기록: 새 기록이 아닌 번호·지금 없는 번호는 결과를 바꾸지 않고 listed에만 잡힌다, 목록이 없으면 출력이 전과 같다', () => {
+  const o = D('D1__001__001', { memo: ['m1'] });
+  const st = D('D1__002__001', { memo: ['m5'] });
+  const w = world({ old: [o], stay: [st], neu: [D('DI3__001__001', { memo: ['m1'] })] });
+  const plain = runCarry(w);
+  assert.equal(plain.counts.D.audit_text_fix, undefined, '목록을 안 주면 칸을 두지 않는다');
+  assert.equal(JSON.stringify(runCarry(w, { textFixIds: new Set() })), JSON.stringify(plain), '빈 목록은 안 준 것과 바이트까지 같다');
+  const doc = runCarry(w, { textFixIds: new Set(['D1__002__001', 'D1__001__001', 'DI3__009__009']) });
+  assert.deepEqual(doc.counts.D.audit_text_fix, { listed: 3, in_new: 0, sole: 0 });
+  const strip = (d) => JSON.stringify({ ...d, counts: Object.fromEntries(Object.entries(d.counts).map(([k, c]) => { const { audit_text_fix, ...rest } = c; return [k, rest]; })) });
+  assert.equal(strip(doc), strip(plain));
+});
+
+test('감사 고침 목록 읽기: 파일 여럿·겹친 번호·text_only 없는 파일·이름이 안 맞는 파일은 안 읽음·꼴이 틀리면 멈춤', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'p3inc-tfx-'));
+  try {
+    assert.deepEqual(auditTextFixOf(path.join(tmp, 'none')), { ids: new Set(), files: [] }, '폴더가 없으면 빈 집합');
+    fs.writeFileSync(path.join(tmp, 'di3_fix_round2.json'), JSON.stringify({ text_only: ['DI3__001__002', 'DI3__001__003'] }));
+    fs.writeFileSync(path.join(tmp, 'di3_fix_round1.json'), JSON.stringify({ text_only: ['DI3__001__001', 'DI3__001__002'] }));
+    fs.writeFileSync(path.join(tmp, 'dr5_fix_round1.json'), JSON.stringify({ fields_changed: [] }));
+    fs.writeFileSync(path.join(tmp, 'di3_fix_round1_note.json'), JSON.stringify({ text_only: ['X__1'] }));
+    fs.writeFileSync(path.join(tmp, 'di3_round1.json'), JSON.stringify({ text_only: ['X__2'] }));
+    fs.writeFileSync(path.join(tmp, 'di3_fix_roundA.json'), JSON.stringify({ text_only: ['X__3'] }));
+    const r = auditTextFixOf(tmp);
+    assert.deepEqual([...r.ids].sort(), ['DI3__001__001', 'DI3__001__002', 'DI3__001__003']);
+    assert.deepEqual(r.files.map((p) => path.basename(p)), ['di3_fix_round1.json', 'di3_fix_round2.json', 'dr5_fix_round1.json'], '이름 순, text_only 없는 파일도 읽은 파일에 든다');
+    fs.writeFileSync(path.join(tmp, 'dr5_fix_round2.json'), JSON.stringify({ text_only: 'DI3__001__004' }));
+    assert.throws(() => auditTextFixOf(tmp), /dr5_fix_round2\.json: text_only가 글자열 배열이 아니다/);
+    fs.writeFileSync(path.join(tmp, 'dr5_fix_round2.json'), JSON.stringify({ text_only: ['DI3__001__004', 5] }));
+    assert.throws(() => auditTextFixOf(tmp), /dr5_fix_round2\.json/);
+    fs.writeFileSync(path.join(tmp, 'dr5_fix_round2.json'), JSON.stringify({ text_only: null }));
+    assert.throws(() => auditTextFixOf(tmp), /dr5_fix_round2\.json/);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test('carry.json 입력 해시에 감사 고침 목록 파일이 들고, 목록 파일이 바뀌면 낡았다고 알아챈다', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'p3inc-tfxin-'));
+  try {
+    const f = path.join(tmp, 'di3_fix_round1.json');
+    fs.writeFileSync(f, JSON.stringify({ text_only: ['DI3__001__001'] }));
+    const plain = carryInputsOf({ run: 'test-tfx-none', incFiles: [] });
+    const inputs = carryInputsOf({ run: 'test-tfx-none', incFiles: [], textFixFiles: [f] });
+    const added = Object.keys(inputs).filter((k) => !(k in plain));
+    assert.equal(added.length, 1);
+    assert.equal(inputs[added[0]], sha(fs.readFileSync(f, 'utf8')));
+    assert.deepEqual(Object.keys(carryInputsOf({ run: 'test-tfx-none', incFiles: [], textFixFiles: [] })), Object.keys(plain), '목록 파일이 없으면 입력 해시가 전과 같다');
+    assert.ok(!staleInputs(inputs).includes(added[0]));
+    fs.writeFileSync(f, JSON.stringify({ text_only: ['DI3__001__001', 'DI3__001__002'] }));
+    assert.ok(staleInputs(inputs).includes(added[0]));
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
 
 // ---------------------------------------------------------------------------
