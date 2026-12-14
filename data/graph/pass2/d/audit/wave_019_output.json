@@ -1,0 +1,2703 @@
+{
+  "schema_version": "pass2-audit-0.1.0",
+  "input_sha256": "855d9dff31058232e7e673310927ed1eca60e909cf24e811c84295b445c1d9d2",
+  "auditor_family": "gpt",
+  "auditor_model": "GPT-6",
+  "auditor_session": "01a27267-8caf-7582-9d50-5e6014538bbd",
+  "reviews": [
+    {
+      "audit_id": "DI3__024:U018",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_flora_01에서 플로라가 란타나님이라 부른 상대에게 센티가 직접 응답하고 지휘관도 센티임을 확인한다. 호칭이 생긴 경위나 합의는 없어 표기 대응을 관계에서 제외하고 병합을 제안한 처리가 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 3,
+          "quote": "센티: 어서 오십쇼, 플로라!"
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 4,
+          "quote": "플로라: 안녕하세요, 란타나님."
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 6,
+          "quote": "  [OPTION TEXT=\"역시 센티였구나.\"]"
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 27,
+          "quote": "플로라: 그래서 란타나님께 화분 만드는 법을 배우고 싶은데,"
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 29,
+          "quote": "센티: 물론임다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U026",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_sugar_04에서 지문이 한 바이크의 두 이름을 병기한다. 이미 같은 노드이며 이름을 붙인 경위는 없어 관계 아님으로 제외하는 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_sugar_04",
+          "line": 110,
+          "quote": "블랙 타이푼 Mk.8."
+        },
+        {
+          "scene_id": "treasurestory_sugar_04",
+          "line": 111,
+          "quote": "a.k.a. [화이트 타이푼]에서 뿜어져 나왔다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__021:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "팬텀이 go_ninja_thief_13 L190~192에서 만장일치로 델타의 수습 잔류를 확인하고 go_ninja_thief_00 L49~58에서도 다섯 명 중 델타를 수습이라고 소개한다. DI3__021__011의 소속이 이어진다는 근거다. 063에는 delta_ninjathief_00·chocolate_please_00·blabla_delta_007의 기존 자기소개만 남았다. treasurestory_phantom_05 L33·62에서 정의 괴도단과 동료들을 짚고 L314~316에서 델타가 자신을 수습으로 소개하며 정식 괴도를 목표로 한다고 말한다. 이 새 메모 treasurestory_phantom_05__rln_006을 065로 분리해 2차의 묶음 오류가 해소됐다. 두 기록 모두 델타의 현재 소속 진술이고, 011과의 선후를 확정할 단서가 없어 각각 continues·unknown으로 둔 것이 DI 7.6절에 맞다.",
+      "evidence": [
+        {
+          "scene_id": "go_ninja_thief_13",
+          "line": 27,
+          "quote": "폴리: 당신이 바로 수습 괴도 닌자인가영?!"
+        },
+        {
+          "scene_id": "go_ninja_thief_13",
+          "line": 28,
+          "quote": "델타: 그렇지 말입니다."
+        },
+        {
+          "scene_id": "go_ninja_thief_13",
+          "line": 161,
+          "quote": "델타: 저는 수습으로 남겠습니다."
+        },
+        {
+          "scene_id": "go_ninja_thief_13",
+          "line": 190,
+          "quote": "팬텀: 만장일치군!"
+        },
+        {
+          "scene_id": "go_ninja_thief_13",
+          "line": 192,
+          "quote": "팬텀: 정의 괴도단의 정식 수습 괴도 닌자, 델타!"
+        },
+        {
+          "scene_id": "go_ninja_thief_00",
+          "line": 49,
+          "quote": "팬텀: 알겠지만, 델타는 아직 수습이오."
+        },
+        {
+          "scene_id": "go_ninja_thief_00",
+          "line": 58,
+          "quote": "팬텀: 그럼, 다섯이 된 정의 괴도단."
+        },
+        {
+          "scene_id": "delta_ninjathief_00",
+          "line": 37,
+          "quote": "델타: 정의 괴도단의 괴도 닌자."
+        },
+        {
+          "scene_id": "delta_ninjathief_00",
+          "line": 38,
+          "quote": "델타: 델타라고 합니다."
+        },
+        {
+          "scene_id": "chocolate_please_00",
+          "line": 220,
+          "quote": "  [OPTION TEXT=\"좋아. 그럼 정의 괴도단을 소집해 보실까!\"]"
+        },
+        {
+          "scene_id": "chocolate_please_00",
+          "line": 297,
+          "quote": "델타: 괴도단에서 수습을 맡고 있는 델타라고 합니다."
+        },
+        {
+          "scene_id": "blabla_delta_007",
+          "line": 6,
+          "quote": "  [MSG SENDER=\"델타\"]"
+        },
+        {
+          "scene_id": "blabla_delta_007",
+          "line": 7,
+          "quote": "    이번에 정의 괴도단의 수습으로 들어오게 된"
+        },
+        {
+          "scene_id": "blabla_delta_007",
+          "line": 10,
+          "quote": "    괴도 닌자입니다"
+        },
+        {
+          "scene_id": "treasurestory_phantom_05",
+          "line": 33,
+          "quote": "  [OPTION TEXT=\"괴도복을 입지 않았다고 해서, 정의 괴도단이 아닌 건 아니니까.\"]"
+        },
+        {
+          "scene_id": "treasurestory_phantom_05",
+          "line": 62,
+          "quote": "  [OPTION TEXT=\"오늘 만났던 델타, 미란다, 퀀시 처럼.\"]"
+        },
+        {
+          "scene_id": "treasurestory_phantom_05",
+          "line": 314,
+          "quote": "델타: 수습 괴도 닌자, 스카우팅 델타입니다."
+        },
+        {
+          "scene_id": "treasurestory_phantom_05",
+          "line": 316,
+          "quote": "델타: 그리고, 정식 괴도가 되기 위해 노력하고 있습니다."
+        }
+      ],
+      "minor_notes": [
+        "DI3__021__007 / arcane_archive_14__rln_002 arcane_archive_14 L118에서 퀀시도 델타에게 정의괴도단에 함께하자고 제안한다.",
+        "[전환] DI3__021__010 / go_ninja_thief_13__rln_004 go_ninja_thief_13 L154~168에서 팬텀이 합격을 발표하려 하고 델타가 수습 잔류를 택하자 이를 받아들인 문답이 별도로 남지 않았다."
+      ]
+    },
+    {
+      "audit_id": "DI3__021:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "memories_teller_07·20·32, 중앙정부_트라이앵글_00, courthouse_06, mihara_03, treasurestory_privaty_00의 자기소개와 현장 활동을 구별했다. privaty_02~04에서는 더는 못하겠다는 말과 근신 처분, 아낀다는 평가와 반박, 잔류 의사와 복귀가 각각 구별된다. 사과 연습도 율하가 직접 듣고 복귀를 지시한다. zwei_00의 추론과 fool_burst_day_03의 독백은 별개이며 2x2_love_1ch_03·04 및 blabla_triangle_003의 배타 갈래도 분리됐다.",
+      "evidence": [
+        {
+          "scene_id": "memories_teller_07",
+          "line": 56,
+          "quote": "프리바티: 흐, 흠! 저는 중앙 정부 방주 수비군 휘하 방주 위협 제어 부대 트라이앵글의 프리바티예요."
+        },
+        {
+          "scene_id": "memories_teller_20",
+          "line": 4,
+          "quote": "프리바티: 방주 위협 제어 부대 트라이앵글의 프리바티라고 합니다."
+        },
+        {
+          "scene_id": "memories_teller_32",
+          "line": 110,
+          "quote": "프리바티: 지금 당장 이 민간인을 의료 시설로 옮기세요!"
+        },
+        {
+          "scene_id": "2x2_love_1ch_03",
+          "line": 166,
+          "quote": "    프리바티: 트라이앵글 스쿼드의 프리바티입니다."
+        },
+        {
+          "scene_id": "2x2_love_1ch_04",
+          "line": 166,
+          "quote": "    프리바티: 트라이앵글 스쿼드의 프리바티입니다."
+        },
+        {
+          "scene_id": "privaty_02",
+          "line": 66,
+          "quote": "프리바티: 더는 못하겠어요."
+        },
+        {
+          "scene_id": "privaty_02",
+          "line": 83,
+          "quote": "라피: 율하의 얘기론 일단 근신이라고는 하더군요."
+        },
+        {
+          "scene_id": "privaty_03",
+          "line": 106,
+          "quote": "  [OPTION TEXT=\"부대원들도 트라이앵글 니케들도 많이 아끼나 보네.\"]"
+        },
+        {
+          "scene_id": "privaty_03",
+          "line": 109,
+          "quote": "프리바티: 아끼긴 누가요!"
+        },
+        {
+          "scene_id": "privaty_03",
+          "line": 111,
+          "quote": "프리바티: 등을 맡길 수 있는 사람들이라고."
+        },
+        {
+          "scene_id": "privaty_04",
+          "line": 6,
+          "quote": "프리바티: 중앙 정부군도 트라이앵글도 그만두고 싶지 않아요."
+        },
+        {
+          "scene_id": "privaty_04",
+          "line": 30,
+          "quote": "율하: 그만 부끄러워하고 복귀 수속이나 해."
+        },
+        {
+          "scene_id": "privaty_04",
+          "line": 49,
+          "quote": "라피: 근신이 풀린 지가 얼마나 되었다고 여길 또 온 거야?"
+        },
+        {
+          "scene_id": "treasurestory_privaty_00",
+          "line": 4,
+          "quote": "트라이앵글 스쿼드 멤버들이 부대 행사 리허설을 마치고, 행정실에 돌아왔다."
+        },
+        {
+          "scene_id": "blabla_triangle_003",
+          "line": 58,
+          "quote": "          어 저는 트라이앵글 일도 있고 해서"
+        }
+      ],
+      "minor_notes": [
+        "DI3__021__017 / mihara_03__rln_002 mihara_03 L68~69에서 미하라도 프리바티 일행을 트라이앵글로 지목한다."
+      ]
+    },
+    {
+      "audit_id": "DI3__021:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "go_ninja_thief_07·08의 수습 확인, 델타의 요청과 팬텀의 위임, acpuhohoholdit_03의 폴리 요청과 팬텀의 수락을 구별했다. police_station_10의 가르침은 델타의 회고다. seedy_club_08에서는 팬텀이 반발해도 특훈이 실제 시작된다. delta_ninjathief_01에서 후배를 아끼는 방향과 treasurestory_phantom_01에서 팬텀이 말한 쌍방 동료 관계도 맞다.",
+      "evidence": [
+        {
+          "scene_id": "go_ninja_thief_07",
+          "line": 74,
+          "quote": "팬텀: 뭐··· 아직 수습이니, 그렇소."
+        },
+        {
+          "scene_id": "go_ninja_thief_08",
+          "line": 50,
+          "quote": "델타: 믿고 맡겨주시지 말입니다."
+        },
+        {
+          "scene_id": "go_ninja_thief_08",
+          "line": 59,
+          "quote": "팬텀: 이번 괴도 활동은, 델타에게 맡기겠소."
+        },
+        {
+          "scene_id": "go_ninja_thief_08",
+          "line": 61,
+          "quote": "델타: 최선을 다하겠습니다."
+        },
+        {
+          "scene_id": "go_ninja_thief_08",
+          "line": 72,
+          "quote": "팬텀: 그리고 난··· 델타에게 실패를 안겨주고 싶지 않소."
+        },
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line": 116,
+          "quote": "폴리: 그러니 여기서 퀀시랑 델타를 지휘해 주세영."
+        },
+        {
+          "scene_id": "acpuhohoholdit_03",
+          "line": 119,
+          "quote": "팬텀: 이의를 철회하겠소."
+        },
+        {
+          "scene_id": "police_station_10",
+          "line": 39,
+          "quote": "델타: 팬텀이 말해주었습니다."
+        },
+        {
+          "scene_id": "police_station_10",
+          "line": 41,
+          "quote": "델타: [적의 본거지를 제집처럼 드나들 수 있어야 한다.]"
+        },
+        {
+          "scene_id": "seedy_club_08",
+          "line": 129,
+          "quote": "팬텀: 앞으로도 더욱더 정진하도록 하시오."
+        },
+        {
+          "scene_id": "seedy_club_08",
+          "line": 165,
+          "quote": "델타: 닌자의 특훈을 알려드리도록 하겠습니다."
+        },
+        {
+          "scene_id": "seedy_club_08",
+          "line": 167,
+          "quote": "팬텀: 나는 리더잖소!"
+        },
+        {
+          "scene_id": "seedy_club_08",
+          "line": 170,
+          "quote": "이후 지하실에서는 팬텀을 위한 특별훈련이 시작되었고"
+        },
+        {
+          "scene_id": "delta_ninjathief_01",
+          "line": 8,
+          "quote": "팬텀: 사랑스러운 후배의 얼굴에 근심이 가득한데,"
+        },
+        {
+          "scene_id": "treasurestory_phantom_01",
+          "line": 63,
+          "quote": "팬텀: 나와 함께 활동하고 있는 이들은, 그대를 제외하면 셋."
+        },
+        {
+          "scene_id": "treasurestory_phantom_01",
+          "line": 64,
+          "quote": "팬텀: 퀀시, 미란다, 델타, 이렇게요."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI3__021__029 / seedy_club_08__rln_002 seedy_club_08 L124~130에서 팬텀이 특훈 합격을 직접 판정하고 델타가 그 평가를 받는 장면의 감독권 행사가 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DI3__021:U005",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "julia_04__rln_004에서 율리아가 지휘관을 은인이자 첫 관객이라고 부르고(L203~204), 입을 맞춘 뒤(L205) 혼의 한 조각을 맡기고 돌아오겠다고 다짐한다(L206~209). DI3__021__045·046·064가 이 순서대로 발언과 실제 행동, 뒤의 다짐을 나눠 1차의 선후 오류를 해소했다. 첫 발언은 입맞춤을 제안한 말이 아니므로 같은 애정이 이어진 것으로 볼 수 있다.",
+      "evidence": [
+        {
+          "scene_id": "julia_04",
+          "line": 203,
+          "quote": "율리아: 당신은 제 혼을 찾아준 은인이자."
+        },
+        {
+          "scene_id": "julia_04",
+          "line": 204,
+          "quote": "율리아: 제 생의 첫번째 관객입니다."
+        },
+        {
+          "scene_id": "julia_04",
+          "line": 205,
+          "quote": "율리아가 다가와 입을 맞췄다."
+        },
+        {
+          "scene_id": "julia_04",
+          "line": 206,
+          "quote": "율리아: 그러니 제 혼의 한 조각을 당신에게 맡겨두고 갈게요."
+        },
+        {
+          "scene_id": "julia_04",
+          "line": 209,
+          "quote": "율리아: 다시 당신에게 돌아갈 수 있게."
+        }
+      ],
+      "minor_notes": [
+        "DI3__021__048 / blabla_julia_001__rln_002 blabla_julia_001 L99~100에서 지휘관이 율리아의 평가에 고마움을 표한다.",
+        "DI3__021__045 / julia_04__rln_004 julia_04 L218~226에서 지휘관의 안부 당부와 율리아의 그리움 표현이 빠졌다.",
+        "DI3__021__057 / treasurestory_julia_04__rln_003 treasurestory_julia_04 L78~81에서 지휘관도 곡의 완성을 기다리겠다고 답하고 율리아가 감사한다.",
+        "[전환] DI3__021__057·DI3__021__060 / treasurestory_julia_04__rln_004·treasurestory_julia_05__rln_002 treasurestory_julia_05 L2~3, 40~42, 51~54에서 첫 관객 초청이 실제 방문과 연주로 이행된다. 다짐과 별도인 성립 기록이 없다."
+      ]
+    },
+    {
+      "audit_id": "DI3__022:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "diesel_03의 동행 요청과 수락 뒤 diesel_04에서 위령비에 도착한다. treasurestory_diesel_01 L49가 그 동행을 직접 되짚으므로 DI3__022__018에 회고를 합친 것이 맞다. 이어지는 데이트 신청과 합의는 035·036의 별도 사건이다. diesel_04 L75의 호감 표현, L82의 입맞춤, L87의 동행 감사도 019·020·075로 순서가 바로잡혔다. 031 / blabla_diesel_004__rln_001에서 사탕에 의미를 붙인 사람은 디젤이고 지휘관은 받은 사실을 바로 긍정한다. 두 발언이 함께 인용되어 새 DI 7.2절에 따라 두 화자를 유지할 수 있어 1차의 화자 지적을 거둔다.",
+      "evidence": [
+        {
+          "scene_id": "diesel_03",
+          "line": 248,
+          "quote": "디젤: 같이 가주실 수 있나요?"
+        },
+        {
+          "scene_id": "diesel_03",
+          "line": 252,
+          "quote": "  [OPTION TEXT=\"물론이야.\"]"
+        },
+        {
+          "scene_id": "diesel_04",
+          "line": 21,
+          "quote": "디젤은 거대한 위령비 앞에 섰다."
+        },
+        {
+          "scene_id": "diesel_04",
+          "line": 22,
+          "quote": "디젤: 드디어 왔네."
+        },
+        {
+          "scene_id": "diesel_04",
+          "line": 75,
+          "quote": "디젤: 지휘관한테 누나가 되긴 싫거든요."
+        },
+        {
+          "scene_id": "diesel_04",
+          "line": 82,
+          "quote": "디젤이 다가와 입 맞췄다."
+        },
+        {
+          "scene_id": "diesel_04",
+          "line": 87,
+          "quote": "디젤: 여기까지 함께 와줘서 고마워요, 지휘관."
+        },
+        {
+          "scene_id": "treasurestory_diesel_01",
+          "line": 49,
+          "quote": "디젤: 지휘관이랑 함께 동생의 위령비에 갔던 그날도 떠오르고,"
+        },
+        {
+          "scene_id": "treasurestory_diesel_01",
+          "line": 51,
+          "quote": "디젤: 이렇게 직접 데이트 신청을 하러 왔답니다~"
+        },
+        {
+          "scene_id": "treasurestory_diesel_01",
+          "line": 76,
+          "quote": "  [OPTION TEXT=\"장난감 가게에 가서 교체할 부품이 있는지 알아보는 게 좋을 거 같아.\"]"
+        },
+        {
+          "scene_id": "treasurestory_diesel_01",
+          "line": 79,
+          "quote": "디젤: 와아~ 좋아요."
+        },
+        {
+          "scene_id": "blabla_diesel_004",
+          "line": 13,
+          "quote": "    제가 지휘관과 처음으로 합류했을 때"
+        },
+        {
+          "scene_id": "blabla_diesel_004",
+          "line": 16,
+          "quote": "    친해지게 된 증표로"
+        },
+        {
+          "scene_id": "blabla_diesel_004",
+          "line": 19,
+          "quote": "    딸기 사탕을 드렸었잖아요?"
+        },
+        {
+          "scene_id": "blabla_diesel_004",
+          "line": 21,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]"
+        },
+        {
+          "scene_id": "blabla_diesel_004",
+          "line": 22,
+          "quote": "    그치, 많이 받았지"
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI3__022__015 / brid_03__rln_003 brid_03 L87~97에서 디젤이 청소를 지도하는 회상이 있어 지휘관의 회고 외에 실제 교육을 확인할 수 있다.",
+        "DI3__022__018 / diesel_03__rln_003 diesel_03 L255에서 디젤이 동행 수락에 감사한다.",
+        "[전환] DI3__022__022 / diesel_wintersweets_00__rln_002 diesel_wintersweets_00 L121~135에서 디젤이 잠을 돌보겠다고 하고 실제로 자장가를 불러 준다. 초기 실행 기록이 빠졌다.",
+        "[전환] DI3__022__024 / diesel_wintersweets_03__rln_002 diesel_wintersweets_03 L148~157에서 지휘관이 다른 방법을 같이 찾겠다고 제안해 돕는 방향이 바뀐다."
+      ]
+    },
+    {
+      "audit_id": "DI3__022:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "great_villain_union_13 L125~131에서 드레이크는 지휘관의 안전을 보장하며 함께하는 데 의미가 있다고 말한다. ark_ranger_19 L6~7의 그리웠다는 말은 지휘관을 다시 만난 자리에서 같은 유대를 표현한 것이다. 두 장면의 원문 머리말과 메모의 연표 번호가 각각 852와 930으로 일치한다. DI3__022__064가 두 발언을 드레이크의 한 방향 진술로 묶고 앞 기록 없이 initial로 둔 이유를 이 순서에 맞게 고쳐, 2차에 지적한 연표 미상 설명과 실제 근거의 불일치가 해소됐다.",
+      "evidence": [
+        {
+          "scene_id": "great_villain_union_13",
+          "line": 125,
+          "quote": "  [OPTION TEXT=\"굳이 협동 공격에 내가 있을 필요는···!\"]"
+        },
+        {
+          "scene_id": "great_villain_union_13",
+          "line": 129,
+          "quote": "드레이크: 네놈의 안전은 리더인 나, 드레이크 님이 보장할 테니까!"
+        },
+        {
+          "scene_id": "great_villain_union_13",
+          "line": 131,
+          "quote": "드레이크: 함께 있을 때 의미가 있는 거라고!"
+        },
+        {
+          "scene_id": "ark_ranger_19",
+          "line": 6,
+          "quote": "라플라스: 오, 왔군 버드 보이!"
+        },
+        {
+          "scene_id": "ark_ranger_19",
+          "line": 7,
+          "quote": "드레이크: 네놈! 빨리빨리 다녀라! 그리웠다!"
+        }
+      ],
+      "minor_notes": [
+        "DI3__022__061 / great_villain_union_11__rln_006 great_villain_union_11 L124~127에서 드레이크도 상대를 작전 참모라고 직접 부른다.",
+        "[전환] DI3__022__056 / blabla_drake_007__rln_002 blabla_drake_007 L85~88에서 지휘관은 연합원으로 함께 이름을 날리겠다는 선언에 자기 의견을 묻지 않았다고 이의를 제기한다."
+      ]
+    },
+    {
+      "audit_id": "DI3__022:U006",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "project_matis_08에서 엔메가 후계자 공표를 지시하고 실제 승계 소식 뒤 이미 자리에서 물러났다고 밝힌다. 같은 장면의 전환이 맞다. treasurestory_laplace_04의 2대 CEO는 project_matis_01의 직책과 통신 산업 설명을 결합해 엔메로 연결했으므로 가능성으로 나눈 근거가 있다.",
+      "evidence": [
+        {
+          "scene_id": "project_matis_08",
+          "line": 72,
+          "quote": "에닉: 그럼 차기 CEO는 슈엔으로 확정인 것입니까?"
+        },
+        {
+          "scene_id": "project_matis_08",
+          "line": 73,
+          "quote": "엔메: 그래."
+        },
+        {
+          "scene_id": "project_matis_08",
+          "line": 75,
+          "quote": "엔메: 미실리스의 CEO가 바뀐다는 것을 모두가 알 수 있게."
+        },
+        {
+          "scene_id": "project_matis_08",
+          "line": 78,
+          "quote": "뉴스 앵커: [차기 CEO로는, 엔메 CEO의 차녀 슈엔으로 결정되었···.]"
+        },
+        {
+          "scene_id": "project_matis_08",
+          "line": 84,
+          "quote": "엔메: CEO를 내려놓은 지 얼마나 됐다고, 벌써부터 허락도 없이 방을 들어오네."
+        },
+        {
+          "scene_id": "project_matis_08",
+          "line": 192,
+          "quote": "그리고 그날 저녁. 미실리스의 2대 CEO, 엔메가 방주에서 자취를 감췄다."
+        },
+        {
+          "scene_id": "treasurestory_laplace_04",
+          "line": 98,
+          "quote": "맥스웰: 그러던 와중에, 최초의 프로토타입 니케를 만들어낸 초대 미실리스의 CEO가 물러나고,"
+        },
+        {
+          "scene_id": "treasurestory_laplace_04",
+          "line": 99,
+          "quote": "맥스웰: 방주 전체의 통신망을 구축한 2대 CEO가 물러난 후,"
+        },
+        {
+          "scene_id": "treasurestory_laplace_04",
+          "line": 101,
+          "quote": "맥스웰: 슈엔이 3대 CEO로서 자신의 능력을 보여준 첫 성과가."
+        },
+        {
+          "scene_id": "project_matis_01",
+          "line": 113,
+          "quote": "맥스웰: 2대 CEO이신 네 아버지에게 자리를 물려주시곤, 연구에 들어가셨거든."
+        },
+        {
+          "scene_id": "project_matis_01",
+          "line": 116,
+          "quote": "맥스웰: 엔메 사장님이 니케 발전보다는 통신 산업쪽에 힘을 실으면서 사실상 더 이상 니케 기술의 발전은 없다고 봐도 무방했어."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__023:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "generator_02, cafe_03, frima_04, treasurestory_sugar_03에서 밀크가 부르는 리더는 프림이다. blabla_cafesweety_001에서는 교체 요청에 밀크가 소파 값을 돌려놓으라며 거절한다. clay_01의 호출은 프림의 말에 한정했고 milk_bloomingbunny_02의 호의 평가는 에이드에게 귀속했다. 슈가가 밝힌 미행 이유로 프림의 동기까지 부정할 수 없다.",
+      "evidence": [
+        {
+          "scene_id": "generator_02",
+          "line": 86,
+          "quote": "밀크: ···프림, 짜샤. 너도 리더면 뭐라고 말 좀 해 봐."
+        },
+        {
+          "scene_id": "cafe_03",
+          "line": 11,
+          "quote": "  [OPTION TEXT=\"밀크 혼자 있어? 슈가랑 프림은?\"]"
+        },
+        {
+          "scene_id": "cafe_03",
+          "line": 15,
+          "quote": "밀크: 쓸모라고는 하나도 없는 리더는···."
+        },
+        {
+          "scene_id": "frima_04",
+          "line": 29,
+          "quote": "밀크: 지금쯤 리더 짜식 저거 리페어 센터에 감금 당했을 거 아냐."
+        },
+        {
+          "scene_id": "clay_01",
+          "line": 55,
+          "quote": "프림: 밀크. 슈가. 부름."
+        },
+        {
+          "scene_id": "clay_01",
+          "line": 61,
+          "quote": "프림: 괜찮. 나. 리더."
+        },
+        {
+          "scene_id": "milk_bloomingbunny_02",
+          "line": 82,
+          "quote": "에이드: 슈가 아가씨랑 프림 아가씨는 항상 그렇게 투닥거리시면서도."
+        },
+        {
+          "scene_id": "milk_bloomingbunny_02",
+          "line": 83,
+          "quote": "에이드: 밀크 아가씨를 소중하게 생각하고 계셨군요."
+        },
+        {
+          "scene_id": "treasurestory_sugar_03",
+          "line": 98,
+          "quote": "밀크: 네가 리더잖아 이 짜샤!"
+        },
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line": 67,
+          "quote": "    바꿔줘"
+        },
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line": 73,
+          "quote": "    그만두고 싶으면 그 소파 산 돈 다시 복구해 놓던가"
+        },
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line": 76,
+          "quote": "    리더 된다고 해서 사준 거잖아"
+        }
+      ],
+      "minor_notes": [
+        "DI3__023__008 / cafe_03__rln_001 cafe_03 L14~18에서 리더 지칭 외에 밀크가 프림을 쓸모없다고 평가한다."
+      ]
+    },
+    {
+      "audit_id": "DI3__022:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "persona_on_frontline_26 L201~204에서 팬텀은 근무할 도서관을 오래 비웠다고 말한다. treasurestory_phantom_05 L329~330·342·349에서는 본인이 도서관에서 사서라고 소개한다. 두 장면 모두 arcane_archive_02 L22~23과 결합해야 방주 도서관으로 특정되므로 가능성이 맞다. treasurestory_phantom_05 L138의 철문은 phantom_01의 작업실 방문을 떠올리게 하지만, 이전 출입만으로 phantom_02의 직무 발언까지 포함한 045 전체나 persona_on_frontline_26과의 선후가 정해지지는 않는다. DI3__022__051에는 persona_on_frontline_26__rln_002만 남기고 treasurestory_phantom_05__rln_007을 078로 독립시켜 DI 7.6절에 따라 2차의 묶음 오류를 해소했다.",
+      "evidence": [
+        {
+          "scene_id": "persona_on_frontline_26",
+          "line": 201,
+          "quote": "미란다: ···앗. 저도 일을 해야 합니다!"
+        },
+        {
+          "scene_id": "persona_on_frontline_26",
+          "line": 203,
+          "quote": "팬텀: 그러고 보니 나도 도서관을 너무 오래 비워 두었소."
+        },
+        {
+          "scene_id": "persona_on_frontline_26",
+          "line": 204,
+          "quote": "모나: 근무 시간이라는 건가···. 퀀시는 어떤데?"
+        },
+        {
+          "scene_id": "treasurestory_phantom_05",
+          "line": 329,
+          "quote": "팬텀: 내 이름은 괴도 사서 팬텀."
+        },
+        {
+          "scene_id": "treasurestory_phantom_05",
+          "line": 330,
+          "quote": "팬텀: 책을 사랑하기에, 사서가 되었고."
+        },
+        {
+          "scene_id": "treasurestory_phantom_05",
+          "line": 342,
+          "quote": "팬텀: 도서관으로 빛이 새어들기 시작하는군."
+        },
+        {
+          "scene_id": "treasurestory_phantom_05",
+          "line": 349,
+          "quote": "팬텀: 그런데, 그대들은 내가 사서 팬텀인 걸 어떻게 알았소?"
+        },
+        {
+          "scene_id": "arcane_archive_02",
+          "line": 22,
+          "quote": "팬텀: 우리는 베스트셀러 스쿼드."
+        },
+        {
+          "scene_id": "arcane_archive_02",
+          "line": 23,
+          "quote": "팬텀: 방주 도서관의 사서이자, 지식을 수호하는 숭고한 사명을 지닌 자들이오."
+        },
+        {
+          "scene_id": "phantom_01",
+          "line": 57,
+          "quote": "팬텀의 안내에 따라 들어간 철문 안쪽에는."
+        },
+        {
+          "scene_id": "phantom_01",
+          "line": 64,
+          "quote": "팬텀: 이 공간은 나의 작업실."
+        },
+        {
+          "scene_id": "phantom_02",
+          "line": 82,
+          "quote": "팬텀: 그래서 도서관의 사서로서, 늘 자부심을 느끼고 있소."
+        },
+        {
+          "scene_id": "treasurestory_phantom_05",
+          "line": 138,
+          "quote": "우리는 언젠가 들어가 본 적 있는 철문 앞에 함께 섰다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__023:U007",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_diesel_00에서 지문은 디젤과 동생을 직접 연결한다. treasurestory_diesel_04에서 디젤은 동생을 위해 산 선물을 전하지 못한 일과 기차를 굴리며 그리워한 일을 회고한다. 두 장면 모두 디젤의 동생을 명시하며 보정에서 diesel_02의 AFX 동승 회고도 대조했다. 지문의 가족 관계와 디젤의 진술, 과거의 그리움을 구별한 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_diesel_00",
+          "line": 4,
+          "quote": "디젤은 추억의 상자 속에서 [무언가]를 발견했다."
+        },
+        {
+          "scene_id": "treasurestory_diesel_00",
+          "line": 7,
+          "quote": "디젤은 상자 속에서 그녀의 동생이 가장 갖고 싶어 했던,"
+        },
+        {
+          "scene_id": "treasurestory_diesel_00",
+          "line": 8,
+          "quote": "[장난감 기차]를 꺼내들었다."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 22,
+          "quote": "디젤: 사고가 나기 전에,"
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 24,
+          "quote": "디젤: 동생이 이 장난감을 너무 좋아해서."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 25,
+          "quote": "디젤: AFX를 타고 여행을 다 끝마치고 난 다음에,"
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 28,
+          "quote": "디젤: ···결국은 전해주지 못하게 되었지만요."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 34,
+          "quote": "디젤: 니케가 되어 예전의 짐을 전달받고 보니, 그 안에 이게 있더라고요."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 38,
+          "quote": "디젤: 이 장난감 기차도 조립했죠."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 44,
+          "quote": "디젤: 매일··· 매일."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 45,
+          "quote": "디젤: ···그리워질 때마다."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 58,
+          "quote": "디젤: 오히려 이렇게 마음껏 동생의 이야기를 할 수 있어서 좋아요."
+        },
+        {
+          "scene_id": "diesel_02",
+          "line": 75,
+          "quote": "디젤: 네. 하늘로 가버렸어요."
+        },
+        {
+          "scene_id": "diesel_02",
+          "line": 77,
+          "quote": "디젤: 저랑 동생이랑 AFX 테러 때 열차에 타고 있었거든요."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__021:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "for_rest_04, boom_the_ghost_02, workshop_00, seedy_club_02, treasurestory_tove_02에서 센티가 마이티 툴즈의 일원으로 말한다. 미실리스_연구팀_03과 frima_03의 호출 뒤 작업은 소속을 간접적으로 보여 준다. centi_00의 아니스, quiry_02의 지휘관 진술과 blabla_centi_006의 프라모델 선택지를 분리한 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "for_rest_04",
+          "line": 89,
+          "quote": "센티: [마이티 툴즈]의 명성에 흠이 가지 않도록 최선을 다할 테니,"
+        },
+        {
+          "scene_id": "boom_the_ghost_02",
+          "line": 157,
+          "quote": "센티: 그런 곳에 마이티 툴즈가 빠질 수 없슴다!"
+        },
+        {
+          "scene_id": "미실리스_연구팀_03",
+          "line": 98,
+          "quote": "라피: 마이티 툴즈가 볼트 주니어와 동일한 외형을 만들고."
+        },
+        {
+          "scene_id": "미실리스_연구팀_03",
+          "line": 113,
+          "quote": "센티: 완성임다!"
+        },
+        {
+          "scene_id": "workshop_00",
+          "line": 9,
+          "quote": "센티: 마이티 툴즈는 전지전능의 도구임다!"
+        },
+        {
+          "scene_id": "workshop_00",
+          "line": 10,
+          "quote": "센티: 우리에게 불가능이란 없슴다!"
+        },
+        {
+          "scene_id": "seedy_club_02",
+          "line": 168,
+          "quote": "센티: 또 필요한 게 있으시면 언제든 마이티 툴즈를 불러주십쇼!"
+        },
+        {
+          "scene_id": "centi_00",
+          "line": 22,
+          "quote": "아니스: 센티라면··· 마이티 툴즈의 공병이잖아."
+        },
+        {
+          "scene_id": "frima_03",
+          "line": 195,
+          "quote": "  [OPTION TEXT=\"그럼 바로 마이티 툴즈를 부를게.\"]"
+        },
+        {
+          "scene_id": "frima_03",
+          "line": 211,
+          "quote": "센티가 소파를 살짝 들어 올린 후, 얇은 판자를 밀어 넣었다."
+        },
+        {
+          "scene_id": "quiry_02",
+          "line": 8,
+          "quote": "키리: 마이티 툴즈 분들을 만나 뵙고 싶거든요."
+        },
+        {
+          "scene_id": "quiry_02",
+          "line": 10,
+          "quote": "  [OPTION TEXT=\"리타랑 센티를 알아?\"]"
+        },
+        {
+          "scene_id": "treasurestory_tove_02",
+          "line": 65,
+          "quote": "센티: 그렇슴다! 마이티 툴즈는 전지전능의 도구임다!"
+        },
+        {
+          "scene_id": "treasurestory_tove_02",
+          "line": 106,
+          "quote": "센티: 마이티 툴즈에서 필요한 재료는 리타 선배가 도맡아서 발주하고 있슴다!"
+        },
+        {
+          "scene_id": "blabla_centi_006",
+          "line": 28,
+          "quote": "          마이티 툴즈에게 프라모델을 만들게 할 셈임까?"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__022:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "brid_00 L132~136에서 브리드를 동료라 부른 사람은 디젤뿐이다. 1차에서는 동료라는 관계의 성격으로 쌍방 표시를 허용했으나, 새 DI 7.1절에 따르면 상대의 확인이 같은 기록에 있어야 한다. DI3__022__002 / brid_00__rln_005를 디젤 한 방향으로 고친 것이 맞다. 같은 메모의 리더 발언과 diesel_01·02에서 되풀이한 위계 진술은 003에 따로 있다.",
+      "evidence": [
+        {
+          "scene_id": "brid_00",
+          "line": 132,
+          "quote": "  [OPTION TEXT=\"디젤도 브리드를 쉬게 해주고 싶어?\"]"
+        },
+        {
+          "scene_id": "brid_00",
+          "line": 135,
+          "quote": "디젤: 어머, 그럼요. 연차를 한 번도 안 쓴 동료가 있으면."
+        },
+        {
+          "scene_id": "brid_00",
+          "line": 136,
+          "quote": "디젤: 리더로서 어찌나 눈치가 보이는데요~"
+        },
+        {
+          "scene_id": "diesel_01",
+          "line": 99,
+          "quote": "디젤: 제가 리더에요. 잊은 거 아니죠?"
+        },
+        {
+          "scene_id": "diesel_02",
+          "line": 200,
+          "quote": "디젤: 어휴~ 리더는 난데. 자꾸 책임을 지려고 하고~"
+        }
+      ],
+      "minor_notes": [
+        "DI3__022__002 / brid_00__rln_005 brid_00 L132~136에서 디젤은 연차를 쓰지 않은 브리드를 쉬게 하고 싶다는 질문에도 긍정한다."
+      ]
+    },
+    {
+      "audit_id": "DI3__022:U005",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "project_matis_01과 treasurestory_laplace_04에서 맥스웰은 프로토타입을 만든 초대 미실리스 CEO가 자리를 물려주고 물러난 일을 설명한다. 같은 과거 재임과 퇴임을 반복한 두 메모를 묶었고 회상 장면의 번호로 순서를 추정하지 않았다.",
+      "evidence": [
+        {
+          "scene_id": "project_matis_01",
+          "line": 106,
+          "quote": "맥스웰: 방주에 들어온 이후로, 미실리스에서 성능 좋은 새로운 타입의 니케를 만들어내지 않았으니까."
+        },
+        {
+          "scene_id": "project_matis_01",
+          "line": 110,
+          "quote": "맥스웰: 그래. 네 할머니인 1대 CEO께서 모든 니케의 프로토타입을 만들고,"
+        },
+        {
+          "scene_id": "project_matis_01",
+          "line": 111,
+          "quote": "맥스웰: 이후 그 마이너버전인 페어리테일 타입 니케들까지 만들어냈지."
+        },
+        {
+          "scene_id": "project_matis_01",
+          "line": 112,
+          "quote": "맥스웰: 그 후, 양산형 니케와 고유 외형을 가진 니케의 제작 방법까지 확립해 놓은 후."
+        },
+        {
+          "scene_id": "project_matis_01",
+          "line": 113,
+          "quote": "맥스웰: 2대 CEO이신 네 아버지에게 자리를 물려주시곤, 연구에 들어가셨거든."
+        },
+        {
+          "scene_id": "treasurestory_laplace_04",
+          "line": 98,
+          "quote": "맥스웰: 그러던 와중에, 최초의 프로토타입 니케를 만들어낸 초대 미실리스의 CEO가 물러나고,"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__022:U007",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "project_matis_12에서 슈엔이 지원자를 모집하고 남은 선발을 맥스웰에게 맡긴 행동과 맥스웰이 총책임자라고 부른 진술은 구별된다. treasurestory_laplace_04의 프로젝트는 메티스로 명시되고 라플라스의 참가를 허가한 과거의 별도 사례를 전한다.",
+      "evidence": [
+        {
+          "scene_id": "project_matis_12",
+          "line": 13,
+          "quote": "슈엔: [이름하여, PROJECT MATIS!]"
+        },
+        {
+          "scene_id": "project_matis_12",
+          "line": 21,
+          "quote": "슈엔: [그런 의미에서 지금부터 메티스의 니케가 될 사람들의 지원을 받을 거야.]"
+        },
+        {
+          "scene_id": "project_matis_12",
+          "line": 91,
+          "quote": "슈엔: 몰라. 머리 아파. 네가 알아서 뽑아."
+        },
+        {
+          "scene_id": "project_matis_12",
+          "line": 92,
+          "quote": "맥스웰: 아니, 총책임자는 넌데 어떻게 너 없이···!"
+        },
+        {
+          "scene_id": "project_matis_12",
+          "line": 93,
+          "quote": "슈엔: 어차피 다 똑같은 놈들이라며, 그럼 네가 대충 알아서 뽑아 놓으라고."
+        },
+        {
+          "scene_id": "project_matis_12",
+          "line": 95,
+          "quote": "슈엔은 면접실 밖으로 발걸음을 옮겼다."
+        },
+        {
+          "scene_id": "treasurestory_laplace_04",
+          "line": 103,
+          "quote": "맥스웰: 라는 목표로 만들어진, [프로젝트, 메티스]."
+        },
+        {
+          "scene_id": "treasurestory_laplace_04",
+          "line": 128,
+          "quote": "맥스웰: 실험에 참가하도록 허락해 준 게, 슈엔이었어."
+        },
+        {
+          "scene_id": "treasurestory_laplace_04",
+          "line": 134,
+          "quote": "맥스웰: 프로젝트 총책임자라는 권한을 사용하면서까지 받아주었지."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__022:U008",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "project_matis_16에서 맥스웰은 프로젝트 메티스 책임 연구원이라고 소개한 뒤 시험 절차를 설명한다. treasurestory_laplace_04 L103·120~121에서 같은 프로젝트에 인간 시절 그 직책으로 참여했다고 직접 되짚으므로 두 장면의 관계가 분명하다. DI3__022__072에 treasurestory_laplace_04__rln_007의 회고를 합쳐 1차의 중복이 해소됐고 073의 실제 진행은 따로 확인된다.",
+      "evidence": [
+        {
+          "scene_id": "project_matis_16",
+          "line": 3,
+          "quote": "맥스웰: 난 프로젝트 메티스의 책임 연구원인 맥스웰이라고 해."
+        },
+        {
+          "scene_id": "project_matis_16",
+          "line": 11,
+          "quote": "맥스웰: 강도 높은 고통을 견딜 수 있는 몸과 마음을 가졌는지, 테스트할 거야."
+        },
+        {
+          "scene_id": "project_matis_16",
+          "line": 22,
+          "quote": "100명의 실험 후보가 참여한 프로젝트 메티스가 시작되었다."
+        },
+        {
+          "scene_id": "treasurestory_laplace_04",
+          "line": 103,
+          "quote": "맥스웰: 라는 목표로 만들어진, [프로젝트, 메티스]."
+        },
+        {
+          "scene_id": "treasurestory_laplace_04",
+          "line": 120,
+          "quote": "맥스웰: 응. 인간이었을 때의 나도 그 프로젝트에 함께 했었거든."
+        },
+        {
+          "scene_id": "treasurestory_laplace_04",
+          "line": 121,
+          "quote": "맥스웰: 책임 연구원으로."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__023:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "great_villain_union_00은 마지막에 꿈임이 드러나며 리더 자칭과 부하들이 실제로 명령에 따르는 장면이 구별된다. drake_02, drake_greatvillain_04, treasurestory_drake_00·01·05, blabla_drake_004에서 드레이크가 연합 일원으로 말한 내용은 반복이다. 메신저의 정기 미팅 수락과 보고 시작은 별도 활동으로 확인된다.",
+      "evidence": [
+        {
+          "scene_id": "great_villain_union_00",
+          "line": 49,
+          "quote": "드레이크: 그리고 그들의 리더!"
+        },
+        {
+          "scene_id": "great_villain_union_00",
+          "line": 68,
+          "quote": "드레이크: 마음껏 날뛰어라. 네놈들의 방식대로."
+        },
+        {
+          "scene_id": "great_villain_union_00",
+          "line": 69,
+          "quote": "말이 끝나기 무섭게, 빌런들은 일제히 움직였고."
+        },
+        {
+          "scene_id": "great_villain_union_00",
+          "line": 177,
+          "quote": "드레이크: ···전부 꿈이었단 말인가."
+        },
+        {
+          "scene_id": "drake_02",
+          "line": 70,
+          "quote": "드레이크: 너와 나! 빌런 연합의 힘을 합칠 때다!"
+        },
+        {
+          "scene_id": "drake_greatvillain_04",
+          "line": 102,
+          "quote": "드레이크: 추종자와 만나서, 우리 빌런 연합의 필수 소양을 알려주고 오겠다."
+        },
+        {
+          "scene_id": "treasurestory_drake_00",
+          "line": 5,
+          "quote": "드레이크: 오랜만에 빌런 연합 활동을 하러 가볼···!"
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 47,
+          "quote": "드레이크: 빌런 연합의 새로운 멤버를 소개하지."
+        },
+        {
+          "scene_id": "treasurestory_drake_05",
+          "line": 268,
+          "quote": "드레이크: 역시 네놈과 빌런 연합에서 활동 하는 게 가장 재밌고 즐겁다!"
+        },
+        {
+          "scene_id": "blabla_drake_004",
+          "line": 16,
+          "quote": "    빌런 연합의 악행 보고지!"
+        },
+        {
+          "scene_id": "blabla_drake_004",
+          "line": 37,
+          "quote": "    알겠어"
+        },
+        {
+          "scene_id": "blabla_drake_004",
+          "line": 43,
+          "quote": "    그럼 내가 이번 주에 저지른 악행을 보고하도록 하겠다"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__023:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "train_station_07과 ein_01에서 아인이 재학 사실을 거듭 말한다. ein_02에서 루피가 학생임을 전제로 진로를 묻고 treasurestory_bay_03에서는 지휘관이 베이에게 소개한다. 진로 배정 가능성에 대한 아인의 답을 재학 부정으로 확대하지 않았다.",
+      "evidence": [
+        {
+          "scene_id": "train_station_07",
+          "line": 49,
+          "quote": "아인: 안녕하세요, 미미르 부속고에 다니고 있는 아인이예요."
+        },
+        {
+          "scene_id": "ein_01",
+          "line": 53,
+          "quote": "아인: 미미르 부속고 학생도 장래 희망 정도는 있다고요!"
+        },
+        {
+          "scene_id": "ein_02",
+          "line": 29,
+          "quote": "루피: 음··· 아인은 미미르 부속 고등학교 학생이지?"
+        },
+        {
+          "scene_id": "ein_02",
+          "line": 36,
+          "quote": "아인: 저는 우수한 학생이 아니라 따로 배정이 되지 않을지도 모르는 일이고."
+        },
+        {
+          "scene_id": "treasurestory_bay_03",
+          "line": 21,
+          "quote": "  [OPTION TEXT=\"미미르 부속 고등학교에 재학 중인 아인이야.\"]"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__023:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "milk_04의 감사에 대한 동의와 treasurestory_frima_05·06의 신뢰·감사·호감은 프림이 지휘관에게 밝힌 태도다. 불안하지만 믿겠다는 대사와 blabla_frima_003의 사랑 표현은 각 선택지에 한정했다. 잠의 해결사라는 말에 대한 호감 외에 호칭이 만들어지는 과정도 있다.",
+      "evidence": [
+        {
+          "scene_id": "milk_04",
+          "line": 52,
+          "quote": "슈가: 저 녀석을 사람으로 만들어줘서 고마워."
+        },
+        {
+          "scene_id": "milk_04",
+          "line": 53,
+          "quote": "프림: 동의."
+        },
+        {
+          "scene_id": "treasurestory_frima_05",
+          "line": 115,
+          "quote": "프림: 여. 계속. 함께함."
+        },
+        {
+          "scene_id": "treasurestory_frima_05",
+          "line": 116,
+          "quote": "프림: 불안. 안 함. 행복."
+        },
+        {
+          "scene_id": "treasurestory_frima_06",
+          "line": 32,
+          "quote": "    프림: ···불안."
+        },
+        {
+          "scene_id": "treasurestory_frima_06",
+          "line": 33,
+          "quote": "    프림: 하지만. 믿음!"
+        },
+        {
+          "scene_id": "treasurestory_frima_06",
+          "line": 90,
+          "quote": "프림: 믿음."
+        },
+        {
+          "scene_id": "treasurestory_frima_06",
+          "line": 91,
+          "quote": "프림: 여. 옆에 있음."
+        },
+        {
+          "scene_id": "treasurestory_frima_06",
+          "line": 92,
+          "quote": "프림: 행복해짐."
+        },
+        {
+          "scene_id": "treasurestory_frima_06",
+          "line": 94,
+          "quote": "프림: 도움. 고마워."
+        },
+        {
+          "scene_id": "treasurestory_frima_06",
+          "line": 100,
+          "quote": "프림: 여. 내 해결사. 칭찬. 필요."
+        },
+        {
+          "scene_id": "treasurestory_frima_06",
+          "line": 102,
+          "quote": "  [OPTION TEXT=\"잠의 해결사라는 거지?\"]"
+        },
+        {
+          "scene_id": "treasurestory_frima_06",
+          "line": 107,
+          "quote": "프림: 그거. 좋음."
+        },
+        {
+          "scene_id": "blabla_frima_003",
+          "line": 67,
+          "quote": "      [OPTION TEXT=\"심부름은 대가 없이 해줄게\"]"
+        },
+        {
+          "scene_id": "blabla_frima_003",
+          "line": 75,
+          "quote": "          사랑"
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI3__023__013 / treasurestory_frima_06__rln_003 treasurestory_frima_06 L99~107에서 프림이 내 해결사라 하고 지휘관이 잠의 해결사라고 구체화하자 프림이 받아들인다. 특별 호칭 합의가 빠졌다.",
+        "[전환] DI3__023__014 / treasurestory_frima_06__rln_001 treasurestory_frima_06 L26~43, L48~51에서 지휘관이 수선을 제안하고 합류 뒤 프림의 부탁을 수락해 베개를 고쳐 돌려준다. 공통 구간의 도움 성립이 따로 기록되지 않았다."
+      ]
+    },
+    {
+      "audit_id": "DI3__023:U005",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "julia_03 L71~72에서 율리아가 바이올린을 든 뒤 별도 회상 표지 없이 L73부터 머스탱의 과거 대사가 직접 나온다. L80의 동행 제안 직후 L81~82에서 율리아의 현재 독백으로 돌아와 회상 중 수락은 확인되지 않는다. DI3__023__018 / julia_03__rln_002에서 머스탱의 제안을 claimed·scene_present로 유지하고 script anchor를 L81~82에서 과거 첫 줄 L73으로 옮긴 것이 맞다. DI 7.5절에 보충된 정의는 기존 회상 기준을 명확히 한 것이며, 2차 지적이 해소된 이유는 인용 위치의 수정이다.",
+      "evidence": [
+        {
+          "scene_id": "julia_03",
+          "line": 71,
+          "quote": "율리아가 바이올린을 들어 올렸다."
+        },
+        {
+          "scene_id": "julia_03",
+          "line": 72,
+          "quote": "율리아: ··· ···."
+        },
+        {
+          "scene_id": "julia_03",
+          "line": 73,
+          "quote": "머스탱: Oh!"
+        },
+        {
+          "scene_id": "julia_03",
+          "line": 75,
+          "quote": "머스탱: Music을 향한 Shining한 열망이 있어Yo."
+        },
+        {
+          "scene_id": "julia_03",
+          "line": 78,
+          "quote": "머스탱: Art를 아는 모든 Nikke는 Me가 지켜야만 해요."
+        },
+        {
+          "scene_id": "julia_03",
+          "line": 79,
+          "quote": "머스탱: You. 율리아."
+        },
+        {
+          "scene_id": "julia_03",
+          "line": 80,
+          "quote": "머스탱: Me와 함께 가겠나Yo?"
+        },
+        {
+          "scene_id": "julia_03",
+          "line": 81,
+          "quote": "율리아: 은사님··· 지금이라면 할 수 있을 것 같습니다."
+        },
+        {
+          "scene_id": "julia_03",
+          "line": 82,
+          "quote": "율리아: 당신께서 말씀하셨던, 제 뼈와 혼이 담긴."
+        },
+        {
+          "scene_id": "julia_03",
+          "line": 85,
+          "quote": "그리고 율리아가 연주를 시작했다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__023:U006",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "privaty_02에서 율하가 자신을 포함해 소속과 의무를 말한다. yulha_02의 서류 관리 담당 진술과 treasurestory_privaty_00의 대원 복귀 지문을 나눠 실제 소속과 담당 업무를 구별했다.",
+      "evidence": [
+        {
+          "scene_id": "privaty_02",
+          "line": 58,
+          "quote": "율하: 우리는 니케이기 전에 중앙 정부 소속의 군인."
+        },
+        {
+          "scene_id": "privaty_02",
+          "line": 63,
+          "quote": "율하: 중앙 정부 군 소속 트라이앵글."
+        },
+        {
+          "scene_id": "yulha_02",
+          "line": 165,
+          "quote": "율하: 원래대로라면 중앙 정부에 소속된 트라이앵글의 니케 역시 지원 물자 중 하나로 분류되어서."
+        },
+        {
+          "scene_id": "yulha_02",
+          "line": 173,
+          "quote": "  [OPTION TEXT=\"그럼 트라이앵글 관련 서류 작성은 누가 해?\"]"
+        },
+        {
+          "scene_id": "yulha_02",
+          "line": 176,
+          "quote": "율하: 누가 하긴, 내가 하지."
+        },
+        {
+          "scene_id": "yulha_02",
+          "line": 189,
+          "quote": "율하: 그냥 처음부터 혼자 하는 게 나아."
+        },
+        {
+          "scene_id": "treasurestory_privaty_00",
+          "line": 4,
+          "quote": "트라이앵글 스쿼드 멤버들이 부대 행사 리허설을 마치고, 행정실에 돌아왔다."
+        },
+        {
+          "scene_id": "treasurestory_privaty_00",
+          "line": 9,
+          "quote": "율하: 그래도 프리바티, 너 예전에 이 행사에서 훈장 받았었잖아."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__023:U008",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "white_memory_page_1001223__rln_001을 다시 읽고 1차 해석을 바로잡았다. 지상 시절을 회상하는 L2~16에 이어 L17~18에서 스노우 화이트는 평화가 온 뒤 함께 살 수 있을지를 자문한다. L20의 대답도 도로시의 기대를 꺾지 못해 한 말이다. 1차에는 이런 불안을 인류가 니케를 어떻게 대할지에 대한 관계 진술로 넓혀 읽었다. 인류의 수용이나 배척은 가정 속에서도 정해지지 않았고 이를 현재 태도로 옮길 수도 없어 관계 아님 제외가 맞다. treasurestory_laplace_03에서 라플라스가 말한 과거의 보호와 현재의 회의는 030·031에서 별도로 다룬다.",
+      "evidence": [
+        {
+          "scene_id": "white_memory_page_1001223",
+          "line": 2,
+          "quote": "과거, 인류가 방주가 아닌 지상에 있던 시절."
+        },
+        {
+          "scene_id": "white_memory_page_1001223",
+          "line": 4,
+          "quote": "니케는 햇빛을 받아도 얼굴이 타지 않는데, 왜 양산을 쓰는 것인지 궁금해진 스노우 화이트가 물었다."
+        },
+        {
+          "scene_id": "white_memory_page_1001223",
+          "line": 14,
+          "quote": "\"후후, 언젠가 [방주]라는 것이 세워지면, 이렇게 양산 밑에 있는 삶이 일상이 되겠죠?\""
+        },
+        {
+          "scene_id": "white_memory_page_1001223",
+          "line": 17,
+          "quote": "과연 방주가 [우리]의 낙원이 될 수 있을까?"
+        },
+        {
+          "scene_id": "white_memory_page_1001223",
+          "line": 18,
+          "quote": "과연 모든 것이 평화로워졌을 때, 인류가 우리를 [양산] 아래에 함께 머무를 수 있게 해줄까?"
+        },
+        {
+          "scene_id": "white_memory_page_1001223",
+          "line": 20,
+          "quote": "\"분명 그렇게 될 거예요.\""
+        },
+        {
+          "scene_id": "white_memory_page_1001223",
+          "line": 23,
+          "quote": "스노우 화이트는 그 어떤 부정의 말도 할 수 없었다."
+        },
+        {
+          "scene_id": "treasurestory_laplace_03",
+          "line": 95,
+          "quote": "라플라스: 인류를 위해! 방주를 위한 수호자가 되어주었던 이들!"
+        },
+        {
+          "scene_id": "treasurestory_laplace_03",
+          "line": 99,
+          "quote": "라플라스: 그 시절, 니케는 인류에게 그런 존재였다."
+        },
+        {
+          "scene_id": "treasurestory_laplace_03",
+          "line": 100,
+          "quote": "라플라스: 하지만 지금은 아니다."
+        },
+        {
+          "scene_id": "treasurestory_laplace_03",
+          "line": 102,
+          "quote": "라플라스: 심지어 니케라는 존재의 필요성에 의문을 느끼고 있는 이들도 생겨났다."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI3__023__030·DI3__023__031 / treasurestory_laplace_03__rln_003 treasurestory_laplace_03 L91~102에서 인류가 니케를 희망과 영웅으로 보던 과거 평가가 지금은 달라졌다는 같은 방향의 전환이 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DI3__023:U009",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "DI3__023__032 / treasurestory_drake_00__rln_002에서 드레이크가 주워 든 것은 피규어다. treasurestory_drake_01 L61~64가 애니메이션의 빌런을 설명하고 L75~76이 따라 하려는 악행의 주체로 테러파이를 지목한다. 추가 인용으로 동경의 대상이 캐릭터임을 연결할 수 있어 1차의 근거 부족이 해소됐다. 두 장면을 결합한 032에는 가능성이 적절하다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_drake_00",
+          "line": 10,
+          "quote": "드레이크: 나의 소중한 테러파이가···!"
+        },
+        {
+          "scene_id": "treasurestory_drake_00",
+          "line": 11,
+          "quote": "드레이크는 바닥에 떨어진 빌런 피규어를 황급히 주워들었다."
+        },
+        {
+          "scene_id": "treasurestory_drake_00",
+          "line": 19,
+          "quote": "드레이크: 오늘은 네놈이 했던 악행을 따라 해야겠다!"
+        },
+        {
+          "scene_id": "treasurestory_drake_00",
+          "line": 20,
+          "quote": "드레이크: 그게 내가 빌런이 되고 싶었던 이유기도 하니까."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 61,
+          "quote": "드레이크: 이건 평범한 빌런 캐릭터 피규어가 아니다."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 62,
+          "quote": "드레이크: 현존하는 모든 애니메이션 빌런 캐릭터 중에."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 75,
+          "quote": "드레이크: 오늘은 최강 빌런 테러파이가 저질렀던 악행들을."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 76,
+          "quote": "드레이크: 방주에서 똑같이 저지르고 다닐 거다!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__023:U010",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "blabla_poli_001에서 폴리가 직접 밝힌 시민 보호 직무와 treasurestory_poli_03에서 에이드가 평가한 방주 안전 책임은 같은 방주를 향한다. 화자별로 구분했고 방주와 주민을 한 끝점으로 처리한 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_poli_03",
+          "line": 79,
+          "quote": "에이드: 게다가 폴리 아가씨는, 이곳은 물론 방주의 안전까지 책임지고 계시는."
+        },
+        {
+          "scene_id": "treasurestory_poli_03",
+          "line": 80,
+          "quote": "에이드: 대단한 일을 하고 계시잖아요."
+        },
+        {
+          "scene_id": "blabla_poli_001",
+          "line": 25,
+          "quote": "    저는 방주에서 시민들을 보호하고"
+        },
+        {
+          "scene_id": "blabla_poli_001",
+          "line": 28,
+          "quote": "    안전을 책임지고 있는"
+        },
+        {
+          "scene_id": "blabla_poli_001",
+          "line": 31,
+          "quote": "    경찰이에영!"
+        }
+      ],
+      "minor_notes": [
+        "DI3__023__035 / treasurestory_poli_03__rln_003 treasurestory_poli_03 L79~83에서 폴리도 자기 일이라고 답한다. 폴리 본인의 진술인 DI3__023__034에 이 확인을 함께 담을 수 있다."
+      ]
+    },
+    {
+      "audit_id": "DI3__023:U011",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_julia_02에서 돌아올 때마다 만났다는 회고만으로 친분이나 적대를 정할 수 없다. 소음 신고를 두고 율리아가 폴리를 번거롭게 했다고 자책하고 폴리가 악의가 없다는 점을 안다고 답한 부분은 각자의 태도로 나눈 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_julia_02",
+          "line": 20,
+          "quote": "율리아: 방주에 돌아올 때마다, 선율의 움직임을 따라가다 보면."
+        },
+        {
+          "scene_id": "treasurestory_julia_02",
+          "line": 21,
+          "quote": "율리아: 그 끝에는 반드시 폴리가 있었습니다."
+        },
+        {
+          "scene_id": "treasurestory_julia_02",
+          "line": 22,
+          "quote": "율리아: 마주칠 땐 항상 한숨을 쉬고 있더군요."
+        },
+        {
+          "scene_id": "treasurestory_julia_02",
+          "line": 27,
+          "quote": "폴리: 바이올린 관련 소음 신고라면, 누구인지 뻔하긴 해도,"
+        },
+        {
+          "scene_id": "treasurestory_julia_02",
+          "line": 30,
+          "quote": "율리아: 제 부족함으로 인해 폴리를 번거롭게 해버렸군요."
+        },
+        {
+          "scene_id": "treasurestory_julia_02",
+          "line": 31,
+          "quote": "폴리: 악의가 있어서 그러는 게 아니라는 것 정돈 알고 있어영."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__023:U012",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_zwei_03 L39~40의 입학 무렵 회고에 이어 츠바이는 L61~62에서 지금도 저희 학교 시험이 어렵고 위험하다고 말한다. DI3__023__039 / treasurestory_zwei_03__rln_002에 추가된 blabla_zwei_001 L10~16에서 본인이 미미르 부속 고등학교 2학년이라고 소개해 학교명 연결 근거가 보완됐다. 이 인용으로 대상을 식별하되 직접 학교명을 말한 038과 확신도를 달리한 것은 DI 7.6절에 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_zwei_03",
+          "line": 39,
+          "quote": "츠바이: 네. 학교에 처음 입학했을 때요."
+        },
+        {
+          "scene_id": "treasurestory_zwei_03",
+          "line": 40,
+          "quote": "츠바이: 입학하고 얼마 안 돼서 시험의 존재를 알게 되었는데, 그때 만들었던 것이었어요."
+        },
+        {
+          "scene_id": "treasurestory_zwei_03",
+          "line": 56,
+          "quote": "츠바이: 전 이 학교에 오고 나서부터··· 늘 행운을 찾고 싶어 했거든요."
+        },
+        {
+          "scene_id": "treasurestory_zwei_03",
+          "line": 61,
+          "quote": "츠바이: ···네. 저희 학교 시험은 늘 어렵고···."
+        },
+        {
+          "scene_id": "treasurestory_zwei_03",
+          "line": 62,
+          "quote": "츠바이: 위험하니까요."
+        },
+        {
+          "scene_id": "blabla_zwei_001",
+          "line": 10,
+          "quote": "    미미르 부속 고등학교 2학년"
+        },
+        {
+          "scene_id": "blabla_zwei_001",
+          "line": 12,
+          "quote": "  [MSG SENDER=\"츠바이\"]"
+        },
+        {
+          "scene_id": "blabla_zwei_001",
+          "line": 16,
+          "quote": "    츠바이예요"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__023:U013",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_flora_00에서 플로라가 공방에 가면 만난다고 한 란타나님을 treasurestory_flora_01 L3~6의 문답으로 센티와 연결할 수 있다. DI3__023__040의 간접 근거가 갖춰졌다. 센티가 공방을 오래 비울 수 없다는 041의 발언과 L52에서 직접 선반을 열어 재료를 확인한 042의 행동도 구별된다. L80~81의 흙과 작업대는 준비하겠다고 말한 범위로 설명이 고쳐졌다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_flora_00",
+          "line": 123,
+          "quote": "플로라: 란타나님이라면 분명 도움을 주실 수 있을 거예요."
+        },
+        {
+          "scene_id": "treasurestory_flora_00",
+          "line": 128,
+          "quote": "플로라: 예, 공방으로 가면 만나실 수 있습니다."
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 3,
+          "quote": "센티: 어서 오십쇼, 플로라!"
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 4,
+          "quote": "플로라: 안녕하세요, 란타나님."
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 6,
+          "quote": "  [OPTION TEXT=\"역시 센티였구나.\"]"
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 52,
+          "quote": "센티는 공방 한쪽의 선반을 열어 재료들을 확인했다."
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 66,
+          "quote": "센티: 현재 리타 선배가 출장 중이어서 공방을 오래 비울 수가 없슴다."
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 80,
+          "quote": "센티: 그럼 저는 그동안 흙과 작업대를 준비해 두겠슴다."
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 81,
+          "quote": "센티: 두 분이 돌아오시면 바로 반죽과 성형을 할 수 있게 말임다!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_diesel_05에서 AFX에 탄 아이가 디젤을 누나로 부르고 디젤은 그날 동생 몫의 사탕을 챙겼다고 한다. 회상 속 대화와 회고가 일치해 보정 후 남매 관계가 확인된다. 뒤의 가상 여행과 구분해 과거로 독립시켰다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 83,
+          "quote": "디젤: AFX를 탔던 그날의 기억이 오버랩될까 봐,"
+        },
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 136,
+          "quote": "남자 아이: 누나! 출발한다~!"
+        },
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 137,
+          "quote": "디젤: 후후, 그렇게 좋아?"
+        },
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 141,
+          "quote": "남자 아이: 응! AFX 최고야!"
+        },
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 160,
+          "quote": "디젤: 열차에서 내리면, 동생이 배고파할 것 같았거든요."
+        },
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 161,
+          "quote": "디젤: 그래서 동생 하나··· 저 하나···."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U002",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_exia_03에서 엑시아가 인간 시절 에닉을 지원하는 니케가 되라는 제안을 받은 경위를 회고한다. 엑시아가 지원하는 방향이며 실제 지원이 개시됐다고 단정하지 않았다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_exia_03",
+          "line": 40,
+          "quote": "엑시아: 아시다시피 난- 니케가 되기 전-"
+        },
+        {
+          "scene_id": "treasurestory_exia_03",
+          "line": 46,
+          "quote": "엑시아: 그때 한 가지 제안이 왔습니다-"
+        },
+        {
+          "scene_id": "treasurestory_exia_03",
+          "line": 51,
+          "quote": "엑시아: 니케가 되어 에닉을 서포트해 볼 생각이 없냐고 말이죠-"
+        },
+        {
+          "scene_id": "treasurestory_exia_03",
+          "line": 55,
+          "quote": "엑시아: 이렇게 지낼 바엔 차라리 니케가 되는 게 낫지 않을까-"
+        },
+        {
+          "scene_id": "treasurestory_exia_03",
+          "line": 59,
+          "quote": "엑시아: 그래서입니다- 쓰던 물건을 전부 처분한 이유는-"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U003",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_frima_04에서 프림은 사장님 카드로 베개를 샀다고 하고 창업 비용으로 받은 머스탱 카드인지 묻자 긍정한다. 머스탱이 자금을 지원한 방향과 프림의 과거 진술이라는 구분이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_frima_04",
+          "line": 34,
+          "quote": "프림: 카페. 창업. 비용. 사용."
+        },
+        {
+          "scene_id": "treasurestory_frima_04",
+          "line": 35,
+          "quote": "프림: 사장님. 카드. 굿."
+        },
+        {
+          "scene_id": "treasurestory_frima_04",
+          "line": 37,
+          "quote": "  [OPTION TEXT=\"카페 창업 비용으로 준 머스탱 카드로 샀다고?\"]"
+        },
+        {
+          "scene_id": "treasurestory_frima_04",
+          "line": 40,
+          "quote": "프림: 정답."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U004",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_viper_03에서 리타가 전문가용 물품을 사용할 사람이 트로니임을 듣고 믿을 만하다고 평가한다. 물품을 챙기겠다는 말과 함께 드러난 리타의 신뢰를 기록했다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_viper_03",
+          "line": 13,
+          "quote": "  [OPTION TEXT=\"아냐, 트로니가 쓸 거야.\"]"
+        },
+        {
+          "scene_id": "treasurestory_viper_03",
+          "line": 16,
+          "quote": "리타: 트로니?"
+        },
+        {
+          "scene_id": "treasurestory_viper_03",
+          "line": 18,
+          "quote": "리타: 그 녀석이라면 믿을 만하지."
+        },
+        {
+          "scene_id": "treasurestory_viper_03",
+          "line": 19,
+          "quote": "리타: 금방 챙겨주마."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U005",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_viper_05에서 바이퍼는 쥐들을 잡아먹은 뒤 독사라 불리게 됐다고 말한다. 같은 개인 안에서 별칭이 생긴 과정을 회고한 것이므로 작명 관계가 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_viper_05",
+          "line": 164,
+          "quote": "바이퍼: 내가 몇 마리의 쥐들을 잡아먹고서야 [독사]라고 불리게 됐는지."
+        },
+        {
+          "scene_id": "treasurestory_viper_05",
+          "line": 165,
+          "quote": "바이퍼: 하나하나 설명이라도 해줄까~?"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U006",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_drake_01에서 드레이크가 피규어를 꺼내 빌런 연합의 새 멤버로 소개한다. 소개자의 일방적인 소속 진술이며 테러파이 피규어가 구성원 쪽이다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 47,
+          "quote": "드레이크: 빌런 연합의 새로운 멤버를 소개하지."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 52,
+          "quote": "드레이크는 나에게 피규어 하나를 보여줬다."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 54,
+          "quote": "드레이크: 최강 빌런 [테러파이]다!"
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 56,
+          "quote": "  [OPTION TEXT=\"···평범한 빌런 캐릭터 피규어잖아.\"]"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U007",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_drake_03에서 미란다가 드레이크에게 특히 경찰서를 맡길 수 없다고 밝힌다. 근거로 댄 폴리의 지시와 구별해 미란다 자신의 거부와 경계를 담았다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_drake_03",
+          "line": 78,
+          "quote": "드레이크: 그건 걱정 마라! 내가 봐주지."
+        },
+        {
+          "scene_id": "treasurestory_drake_03",
+          "line": 79,
+          "quote": "미란다: 예? 그건 절대 안 됩니다!"
+        },
+        {
+          "scene_id": "treasurestory_drake_03",
+          "line": 80,
+          "quote": "미란다: 특히나 드레이크라면 더더욱이나 맡길 수 없습니다!"
+        },
+        {
+          "scene_id": "treasurestory_drake_03",
+          "line": 81,
+          "quote": "미란다: 폴리가 절대로! 무슨 일이 있어도!"
+        },
+        {
+          "scene_id": "treasurestory_drake_03",
+          "line": 82,
+          "quote": "미란다: 드레이크가 경찰서에 왔을 때, 혼자 두지 말라고 했기 때문입니다!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U008",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_drake_03에서 드레이크를 혼자 두지 말라고 앞서 당부한 쪽은 폴리이고 이를 전하는 화자는 미란다다. 과거의 경계 지시로 기록한 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_drake_03",
+          "line": 81,
+          "quote": "미란다: 폴리가 절대로! 무슨 일이 있어도!"
+        },
+        {
+          "scene_id": "treasurestory_drake_03",
+          "line": 82,
+          "quote": "미란다: 드레이크가 경찰서에 왔을 때, 혼자 두지 말라고 했기 때문입니다!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U009",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_drake_03에서 미란다는 지휘관이 대신 남겠다고 해도 자신이 경찰서를 지켜야 한다고 말한다. 경찰서는 현장에서 지킬 시설로 쓰였고 직무에 관한 진술의 방향도 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_drake_03",
+          "line": 76,
+          "quote": "미란다: 저는 경찰서를 지켜야 합니다!"
+        },
+        {
+          "scene_id": "treasurestory_drake_03",
+          "line": 107,
+          "quote": "  [OPTION TEXT=\"나도 경찰서에 있을 테니까, 걱정 말고 다녀와. 드레이크는 단속 잘하고 있을게.\"]"
+        },
+        {
+          "scene_id": "treasurestory_drake_03",
+          "line": 118,
+          "quote": "미란다: 그래도 안 됩니다!"
+        },
+        {
+          "scene_id": "treasurestory_drake_03",
+          "line": 119,
+          "quote": "미란다: 경찰은 경찰서를 지켜야 합니다! 우선 폴리에게 연락하겠습니다!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U010",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_drake_04에서 벨로타가 피규어 수리에 대한 감사를 받으며 장난감 상점 사장으로 자기를 설명한다. 상점과의 운영 관계를 본인 진술로 둔 것이 타당하다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_drake_04",
+          "line": 132,
+          "quote": "드레이크는 빠르게 장난감 가게를 벗어났다."
+        },
+        {
+          "scene_id": "treasurestory_drake_04",
+          "line": 134,
+          "quote": "  [OPTION TEXT=\"피규어 잘 고쳐줘서 고마워.\"]"
+        },
+        {
+          "scene_id": "treasurestory_drake_04",
+          "line": 137,
+          "quote": "벨로타: 별말씀을~"
+        },
+        {
+          "scene_id": "treasurestory_drake_04",
+          "line": 138,
+          "quote": "벨로타: 장난감 상점 사장이라면 이 정도는 해야지♡"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U011",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_poli_03에서 에이드는 전초 기지에서 함께 생활하는 이들의 입맛을 확인한다고 한다. 이곳이라는 지시어까지 이어져 공동생활 장소에 관한 에이드의 진술로 읽힌다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_poli_03",
+          "line": 76,
+          "quote": "폴리: 제가 이거 좋아하는 걸 어떻게 알공···."
+        },
+        {
+          "scene_id": "treasurestory_poli_03",
+          "line": 77,
+          "quote": "에이드: 전초 기지에서 함께 생활하는 아가씨들의 입맛 취향은."
+        },
+        {
+          "scene_id": "treasurestory_poli_03",
+          "line": 78,
+          "quote": "에이드: 필수적으로 체크하고 있답니다."
+        },
+        {
+          "scene_id": "treasurestory_poli_03",
+          "line": 79,
+          "quote": "에이드: 게다가 폴리 아가씨는, 이곳은 물론 방주의 안전까지 책임지고 계시는."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U012",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_poli_03에서 에이드가 폴리의 입맛을 아는 이유를 설명하며 이곳과 방주의 안전을 함께 언급한다. 전초기지에 대한 폴리의 책임을 에이드의 평가로 기록한 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_poli_03",
+          "line": 77,
+          "quote": "에이드: 전초 기지에서 함께 생활하는 아가씨들의 입맛 취향은."
+        },
+        {
+          "scene_id": "treasurestory_poli_03",
+          "line": 79,
+          "quote": "에이드: 게다가 폴리 아가씨는, 이곳은 물론 방주의 안전까지 책임지고 계시는."
+        },
+        {
+          "scene_id": "treasurestory_poli_03",
+          "line": 80,
+          "quote": "에이드: 대단한 일을 하고 계시잖아요."
+        },
+        {
+          "scene_id": "treasurestory_poli_03",
+          "line": 83,
+          "quote": "폴리: 저는 제 일을 하는 것뿐인 걸영."
+        }
+      ],
+      "minor_notes": [
+        "DI3__024__012 / treasurestory_poli_03__rln_002 treasurestory_poli_03 L79~83에서 폴리 자신도 그 일이 자기 직무라고 답한다."
+      ]
+    },
+    {
+      "audit_id": "DI3__024:U013",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_tove_02에서 센티가 토브에게 지난번 리타가 내린 공방 출입 금지와 당시의 분노를 전한다. 처분의 방향과 과거 시점, 전달 화자가 일치한다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_tove_02",
+          "line": 10,
+          "quote": "센티: 토브야말로 괜찮은 검까?"
+        },
+        {
+          "scene_id": "treasurestory_tove_02",
+          "line": 11,
+          "quote": "센티: 지난번 공방에서 요상한 물건을 만들다 리타 선배에게 출입 금지를 당한 이후."
+        },
+        {
+          "scene_id": "treasurestory_tove_02",
+          "line": 12,
+          "quote": "센티: 한동안 공방에선 얼굴을 못 봤지 말임다."
+        },
+        {
+          "scene_id": "treasurestory_tove_02",
+          "line": 15,
+          "quote": "센티: 그때 리타 선배가 [이 도구를 만든 녀석은 누구냐!]라며 화내는 모습은."
+        },
+        {
+          "scene_id": "treasurestory_tove_02",
+          "line": 16,
+          "quote": "센티: 정말 무서웠지 말임다!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U014",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_tove_04에서 토브가 언리미티드 선배들과 북부 기지에서 구조한 경험을 밝히고 선택지 합류 뒤에도 선배들의 임무 수행을 말한다. 현재 활동지와 화자가 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_tove_04",
+          "line": 52,
+          "quote": "토브: 하지만 그러다 언리미티드 스쿼드의 선배님들과 함께 북부 기지에서 많은 조난자분들을 구조하고."
+        },
+        {
+          "scene_id": "treasurestory_tove_04",
+          "line": 66,
+          "quote": "토브: ···선배님들은 정말 대단하세요."
+        },
+        {
+          "scene_id": "treasurestory_tove_04",
+          "line": 67,
+          "quote": "토브: 극한의 환경을 자랑하는 북부 기지에서 능숙하게 임무를 해내는 모습은 정말 존경스럽죠."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U015",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_julia_03에서 율리아는 이번 방문에서 코코아가 뮤즈로서 자신을 도왔다고 평가한다. 도움의 방향과 평가 화자가 다르며 방문 중의 관계로 본 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_julia_03",
+          "line": 19,
+          "quote": "율리아: 저는 오늘 이곳에 처음 저의 영혼을 들였습니다."
+        },
+        {
+          "scene_id": "treasurestory_julia_03",
+          "line": 153,
+          "quote": "코코아: 코코아는 아가씨가 하는 말, 잘 모르게써서 도와주지 못한 거 가타···."
+        },
+        {
+          "scene_id": "treasurestory_julia_03",
+          "line": 154,
+          "quote": "율리아: 아뇨. 전 이미 충분한 도움을 받았습니다."
+        },
+        {
+          "scene_id": "treasurestory_julia_03",
+          "line": 155,
+          "quote": "율리아: 코코아는 저의 뮤즈가 되어, 제 영혼에 신선한 바람을 넣어 주셨으니까요."
+        },
+        {
+          "scene_id": "treasurestory_julia_03",
+          "line": 157,
+          "quote": "율리아: 네, 물론입니다. 이곳에 흐름을 느끼기 위해 다시 방문하겠습니다."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI3__024__015 / treasurestory_julia_03__rln_004 treasurestory_julia_03 L152~155에서 코코아가 도움을 주지 못한 것 같다고 먼저 말하고 율리아가 반박한다. 코코아의 평가와 상충 연결이 빠졌다."
+      ]
+    },
+    {
+      "audit_id": "DI3__024:U016",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_privaty_00에서 트라이앵글 대원들이 복귀했다는 지문에 이어 애드미가 리허설을 함께 이야기한다. 실제 소속을 보여 주는 장면이다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_privaty_00",
+          "line": 4,
+          "quote": "트라이앵글 스쿼드 멤버들이 부대 행사 리허설을 마치고, 행정실에 돌아왔다."
+        },
+        {
+          "scene_id": "treasurestory_privaty_00",
+          "line": 7,
+          "quote": "애드미: 행사 리허설이라는 게 대체로 그렇죠."
+        },
+        {
+          "scene_id": "treasurestory_privaty_00",
+          "line": 8,
+          "quote": "애드미: 특히나 군대 행사라고 하면 더 딱딱한 느낌이 있으니까요."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U017",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_privaty_03은 한 시간 전으로 돌아간다. 얀은 메이드 카페에 납품할 의무와 배송 목록을 설명한다. 회상 당시의 진술만 독립시켰으며 배송을 마쳤다고 하지 않았다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_privaty_03",
+          "line": 2,
+          "quote": "한 시간 전."
+        },
+        {
+          "scene_id": "treasurestory_privaty_03",
+          "line": 105,
+          "quote": "얀: 내일까지 메이드 카페에 납품해야 하는데, 담당 기사가 몸살이 났단다."
+        },
+        {
+          "scene_id": "treasurestory_privaty_03",
+          "line": 106,
+          "quote": "얀: 거기 물건만 좀 배달해 도."
+        },
+        {
+          "scene_id": "treasurestory_privaty_03",
+          "line": 107,
+          "quote": "얀: 그래, 구연산도 배송 리스트에 있다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U019",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_rosanna_00 L12에서 로산나는 콘실리에리가 전에 처리한 대상을 안토니의 잔여물로 부른다. 콘실리에리도 그 일을 기억하며 L19·30에서 패거리와 녀석들이라는 복수 표현을 쓴다. DI3__024__018 / treasurestory_rosanna_00__rln_002의 대상을 안토니 패거리로 고쳐 1차의 끝점 오류가 해소됐다. 로산나가 전한 콘실리에리의 과거 적대 행위이며 정확한 시기는 특정되지 않는다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_rosanna_00",
+          "line": 12,
+          "quote": "로산나: 전에 네가 안토니의 잔여물을 쓸어버렸을 때."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_00",
+          "line": 15,
+          "quote": "콘실리에리: ···예, 기억하고 있습니다."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_00",
+          "line": 17,
+          "quote": "로산나: 그때 송장 더미에서 뭔가 나왔나 해서 말이야."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_00",
+          "line": 19,
+          "quote": "콘실리에리: 안토니 패거리에서 나올만한 것이라면-"
+        },
+        {
+          "scene_id": "treasurestory_rosanna_00",
+          "line": 30,
+          "quote": "콘실리에리: 안토니 녀석들이라면 후에도 저희가 몇 번이고-"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U020",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_rosanna_02에서 도라가 마르코가 선대 보스의 장남이면서 후계에서 제외됐음을 확인하고 사후 독립 경위를 전한다. 부모와 아들의 과거 관계를 도라의 진술로 둔 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 95,
+          "quote": "도라: 마르코라는 이름. 기억해?"
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 97,
+          "quote": "로산나: 전 보스의 장남, 아니야?"
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 98,
+          "quote": "로산나: 멍청한 짓만 골라 하다가, 후계에서 제외됐었던."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 100,
+          "quote": "도라: 장남임에도 불구하고 후계에서 제외되었던 건 맞아."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 101,
+          "quote": "도라: 선대 보스가 죽고 나서 독립적인 세력을 구축했지."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 102,
+          "quote": "도라: [정통성이 있는건 우리다]라고 주장하면서."
+        }
+      ],
+      "minor_notes": [
+        "DI3__024__019 / treasurestory_rosanna_02__rln_002 treasurestory_rosanna_02 L97~98에서 로산나도 장남이라는 점과 후계 제외를 먼저 언급한다."
+      ]
+    },
+    {
+      "audit_id": "DI3__024:U021",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_rosanna_02에서 로산나는 세력을 세운 마르코가 거슬려 자기 쪽에서 손봤다고 회고하고 그놈이라고 되묻는다. 마르코에 대한 적대의 주체와 회고 시점이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 101,
+          "quote": "도라: 선대 보스가 죽고 나서 독립적인 세력을 구축했지."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 103,
+          "quote": "로산나: 기억나, 거슬리게 굴어서 우리 쪽에서 손봐줬거든."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 104,
+          "quote": "로산나: 그런데 그놈이 왜?"
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 105,
+          "quote": "로산나: 부두술 같은 거라도 써서 무덤에서 기어 나왔대?"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U022",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_rosanna_02에서 도라는 마르코가 독립 세력을 꾸렸다고 설명하고 로산나는 저항한 이들과 항복한 이들을 구분한다. 도라가 L112~113에서 흡수 시기를 새 보스 취임 직후로 짚고 L114~115에서 전수 조사로 확인된 마르코 세력 출신 조직원을 언급한다. DI3__024__021 / treasurestory_rosanna_02__rln_005를 도라가 말한 과거의 세력 흡수로 한정하고 그 시점을 인용했다. 현재 소속을 그 출신 조직원들에게만 적용해 1차에서 지적한 과도한 해석이 해소됐다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 101,
+          "quote": "도라: 선대 보스가 죽고 나서 독립적인 세력을 구축했지."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 109,
+          "quote": "로산나: 저항하는 놈들은 죽이고 항복하는 놈들은···."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 112,
+          "quote": "도라: 네가 새로운 보스가 된 직후."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 113,
+          "quote": "도라: 여러 세력을 숙청하고 흡수하는 과정에서 탈이 난거지."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 114,
+          "quote": "도라: 헤도니아 조직원 전체를 대상으로 전수 조사를 해본 결과."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 115,
+          "quote": "도라: 마르코의 세력 출신이 꽤 되더라고."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U023",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_rosanna_02에서 로산나가 요청한 정보를 도라가 명단으로 건네고 보수를 받아 떠난다. 정보와 대가의 교환이 지문으로 확인돼 쌍방 협력의 성립으로 볼 수 있다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 90,
+          "quote": "로산나: 정보는 가지고 온 거겠지?"
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 91,
+          "quote": "도라: 물론이지."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 125,
+          "quote": "도라: 자, 여기 명단이야."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 127,
+          "quote": "도라는 정보를 전달한 뒤, 보수를 받아 들고 홀연히 사라졌다."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 129,
+          "quote": "로산나는 명단을 보며 생각에 잠겨있다."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "DI3__024:U024",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_rosanna_04에서 반지를 든 조직원이 로산나를 가짜 보스라고 공개적으로 비난한다. 원문이 이 화자를 별도 이름으로 특정하지 않으며 적대 발언의 방향과 화자가 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_rosanna_04",
+          "line": 22,
+          "quote": "콘실리에리: 지금부터 헤도니아의 대관식을 거행하겠다."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_04",
+          "line": 50,
+          "quote": "수상한 조직원: 형제들이여!"
+        },
+        {
+          "scene_id": "treasurestory_rosanna_04",
+          "line": 54,
+          "quote": "수상한 조직원: 너희들이 충성을 맹세한 것은 말 그대로 가짜!"
+        },
+        {
+          "scene_id": "treasurestory_rosanna_04",
+          "line": 55,
+          "quote": "수상한 조직원: 로산나가 너희들을 우롱한 거다!"
+        },
+        {
+          "scene_id": "treasurestory_rosanna_04",
+          "line": 56,
+          "quote": "수상한 조직원: 가짜 보스에게 걸맞은 가짜 반지로!"
+        }
+      ],
+      "minor_notes": [
+        "[전환] DI3__024__023 / treasurestory_rosanna_04__rln_002 treasurestory_rosanna_04 L67~81에서 의심을 심겠다는 발언에 이어 조직원이 인질을 앞세워 로산나를 위협하는 실행이 따로 기록되지 않았다."
+      ]
+    },
+    {
+      "audit_id": "DI3__024:U025",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_sugar_04에서 묶인 악당이 참변과 교전이라는 말을 가르침으로 고쳐 부른다. 스승이라는 표현을 악당 자신의 과거 진술에 한정해 실제 사제 관계로 확정하지 않은 점이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_sugar_04",
+          "line": 47,
+          "quote": "묶인 손으로 돌멩이를 들고, 마치 커피를 마시듯 입가에 기울이고 있다."
+        },
+        {
+          "scene_id": "treasurestory_sugar_04",
+          "line": 57,
+          "quote": "이상한 악당: 우리는 선발대였다네."
+        },
+        {
+          "scene_id": "treasurestory_sugar_04",
+          "line": 58,
+          "quote": "이상한 악당: 위대한 스승 슈가 님을 모시고 먼저 올라왔다가."
+        },
+        {
+          "scene_id": "treasurestory_sugar_04",
+          "line": 59,
+          "quote": "이상한 악당: 참변··· 아, 아니."
+        },
+        {
+          "scene_id": "treasurestory_sugar_04",
+          "line": 60,
+          "quote": "이상한 악당: 가르침을 받았지."
+        },
+        {
+          "scene_id": "treasurestory_sugar_04",
+          "line": 62,
+          "quote": "이상한 악당: 뒤따라 올라온 우리 본대와 교전··· 아니."
+        },
+        {
+          "scene_id": "treasurestory_sugar_04",
+          "line": 63,
+          "quote": "이상한 악당: 가르침을 내리시는 중이라네."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "override:DI3__023:U007:treasurestory_diesel_00__rln_001,treasurestory_diesel_04__rln_001:target",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_diesel_00__rln_001과 treasurestory_diesel_04__rln_001 모두 target의 현재 참조는 미해소 동생이다. 장난감 기차를 갖고 싶어 했던 동생과 AFX 여행 뒤 선물을 전하려던 동생을 diesel_02에서 함께 탑승했다가 잃은 디젤의 동생으로 연결했다. 보정은 세 장면을 인용하고 가능성으로 제한했다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_diesel_00",
+          "line": 7,
+          "quote": "디젤은 상자 속에서 그녀의 동생이 가장 갖고 싶어 했던,"
+        },
+        {
+          "scene_id": "treasurestory_diesel_00",
+          "line": 8,
+          "quote": "[장난감 기차]를 꺼내들었다."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 23,
+          "quote": "디젤: 생일 선물로 사놓은 거였어요."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 24,
+          "quote": "디젤: 동생이 이 장난감을 너무 좋아해서."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 25,
+          "quote": "디젤: AFX를 타고 여행을 다 끝마치고 난 다음에,"
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 28,
+          "quote": "디젤: ···결국은 전해주지 못하게 되었지만요."
+        },
+        {
+          "scene_id": "diesel_02",
+          "line": 75,
+          "quote": "디젤: 네. 하늘로 가버렸어요."
+        },
+        {
+          "scene_id": "diesel_02",
+          "line": 77,
+          "quote": "디젤: 저랑 동생이랑 AFX 테러 때 열차에 타고 있었거든요."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "override:DI3__023:U009:treasurestory_drake_00__rln_002:target",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_drake_00__rln_002의 target은 물건인 테러파이 피규어다. 악행을 따라 하겠다는 말은 treasurestory_drake_01에서 애니메이션 등장인물의 행적을 따라 하겠다고 구체화된다. 두 장면을 결합해 등장인물로 보정하고 가능성으로 둔 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_drake_00",
+          "line": 10,
+          "quote": "드레이크: 나의 소중한 테러파이가···!"
+        },
+        {
+          "scene_id": "treasurestory_drake_00",
+          "line": 11,
+          "quote": "드레이크는 바닥에 떨어진 빌런 피규어를 황급히 주워들었다."
+        },
+        {
+          "scene_id": "treasurestory_drake_00",
+          "line": 19,
+          "quote": "드레이크: 오늘은 네놈이 했던 악행을 따라 해야겠다!"
+        },
+        {
+          "scene_id": "treasurestory_drake_00",
+          "line": 20,
+          "quote": "드레이크: 그게 내가 빌런이 되고 싶었던 이유기도 하니까."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 62,
+          "quote": "드레이크: 현존하는 모든 애니메이션 빌런 캐릭터 중에."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 75,
+          "quote": "드레이크: 오늘은 최강 빌런 테러파이가 저질렀던 악행들을."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 76,
+          "quote": "드레이크: 방주에서 똑같이 저지르고 다닐 거다!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "override:DI3__023:U009:treasurestory_drake_01__rln_003:target",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_drake_01__rln_003의 target에 붙은 피규어와 달리 드레이크가 자신을 빌런으로 이끈 존재로 지목하는 것은 애니메이션 캐릭터다. 같은 장면에서 직접 구분되므로 등록 인물 테러파이로 보정한 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 54,
+          "quote": "드레이크: 최강 빌런 [테러파이]다!"
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 61,
+          "quote": "드레이크: 이건 평범한 빌런 캐릭터 피규어가 아니다."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 62,
+          "quote": "드레이크: 현존하는 모든 애니메이션 빌런 캐릭터 중에."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 63,
+          "quote": "드레이크: 제일 극악무도한 빌런 캐릭터지."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line": 69,
+          "quote": "드레이크: 어떻게 보면 최고의 빌런 드레이크를 있게 해준 캐릭터다!"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "override:DI3__024:U001:treasurestory_diesel_05__rln_002:subject",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_diesel_05__rln_002의 subject는 미해소 표기 남자 아이다. treasurestory_diesel_05의 AFX 회상에서 디젤을 누나라 부른 아이가 그날 함께 탔던 동생임이 같은 장면의 사탕 이야기로 확인된다. 등록된 디젤의 동생으로 고친 것이 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 83,
+          "quote": "디젤: AFX를 탔던 그날의 기억이 오버랩될까 봐,"
+        },
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 136,
+          "quote": "남자 아이: 누나! 출발한다~!"
+        },
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 141,
+          "quote": "남자 아이: 응! AFX 최고야!"
+        },
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 160,
+          "quote": "디젤: 열차에서 내리면, 동생이 배고파할 것 같았거든요."
+        },
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 161,
+          "quote": "디젤: 그래서 동생 하나··· 저 하나···."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "override:DI3__024:U022:treasurestory_rosanna_02__rln_005:target",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_rosanna_02__rln_005의 target에 붙은 마르코는 전 보스의 장남 개인이다. treasurestory_rosanna_02에서 도라가 조사한 출신 세력은 그가 세운 조직으로 직접 특정된다. 개인에서 마르코 세력으로의 보정은 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 101,
+          "quote": "도라: 선대 보스가 죽고 나서 독립적인 세력을 구축했지."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 105,
+          "quote": "로산나: 부두술 같은 거라도 써서 무덤에서 기어 나왔대?"
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 112,
+          "quote": "도라: 네가 새로운 보스가 된 직후."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 114,
+          "quote": "도라: 헤도니아 조직원 전체를 대상으로 전수 조사를 해본 결과."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_02",
+          "line": 115,
+          "quote": "도라: 마르코의 세력 출신이 꽤 되더라고."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "override:DI3__024:U019:treasurestory_rosanna_00__rln_002:target",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_rosanna_00__rln_002의 target_node는 entity:char2_안토니이고 단위의 안토니 개인 참조가 보정의 from과 일치한다. treasurestory_rosanna_00 L12의 잔여물, L19의 안토니 패거리, L30의 녀석들이 같은 집단을 가리킨다. 해당 집단을 따로 가리키는 등록 대상이 확인되지 않아 원문 표기 안토니 패거리를 target으로 쓴 보정이 타당하다. 한 장면에서 명시되므로 유력한 해석도 맞다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_rosanna_00",
+          "line": 12,
+          "quote": "로산나: 전에 네가 안토니의 잔여물을 쓸어버렸을 때."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_00",
+          "line": 17,
+          "quote": "로산나: 그때 송장 더미에서 뭔가 나왔나 해서 말이야."
+        },
+        {
+          "scene_id": "treasurestory_rosanna_00",
+          "line": 19,
+          "quote": "콘실리에리: 안토니 패거리에서 나올만한 것이라면-"
+        },
+        {
+          "scene_id": "treasurestory_rosanna_00",
+          "line": 30,
+          "quote": "콘실리에리: 안토니 녀석들이라면 후에도 저희가 몇 번이고-"
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "merge:DI3__024__M01",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_diesel_05에서 AFX 출발을 반기며 디젤을 누나라 부르는 남자 아이와 디젤이 그날 사탕을 준비해 준 동생은 같은 탑승 회상 속 한 사람이다. 등록된 디젤의 동생과 이 장면의 표기를 합칠 근거가 있다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 83,
+          "quote": "디젤: AFX를 탔던 그날의 기억이 오버랩될까 봐,"
+        },
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 136,
+          "quote": "남자 아이: 누나! 출발한다~!"
+        },
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 137,
+          "quote": "디젤: 후후, 그렇게 좋아?"
+        },
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 141,
+          "quote": "남자 아이: 응! AFX 최고야!"
+        },
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 159,
+          "quote": "디젤: 주머니 속에 사탕 두 개를 들고 탔어요."
+        },
+        {
+          "scene_id": "treasurestory_diesel_05",
+          "line": 160,
+          "quote": "디젤: 열차에서 내리면, 동생이 배고파할 것 같았거든요."
+        }
+      ],
+      "minor_notes": []
+    },
+    {
+      "audit_id": "merge:DI3__024__M02",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "treasurestory_flora_01에서 지휘관이 란타나님이라는 인사 직후 센티임을 알아보고 플로라가 그 이름으로 청한 수업에 센티가 직접 응한다. 두 표기는 같은 인물을 가리킨다.",
+      "evidence": [
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 3,
+          "quote": "센티: 어서 오십쇼, 플로라!"
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 4,
+          "quote": "플로라: 안녕하세요, 란타나님."
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 6,
+          "quote": "  [OPTION TEXT=\"역시 센티였구나.\"]"
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 27,
+          "quote": "플로라: 그래서 란타나님께 화분 만드는 법을 배우고 싶은데,"
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 28,
+          "quote": "플로라: 알려주실 수 있으실까요?"
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 29,
+          "quote": "센티: 물론임다."
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line": 30,
+          "quote": "센티: 제가 아는 선에서 전부 알려드리겠슴다."
+        }
+      ],
+      "minor_notes": []
+    }
+  ]
+}

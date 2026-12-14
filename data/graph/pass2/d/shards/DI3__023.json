@@ -1,0 +1,2608 @@
+{
+  "schema_version": "pass2-0.1.0",
+  "bundle_id": "DI3__023",
+  "endpoint_overrides": [
+    {
+      "unit_id": "U007",
+      "memo_ids": [
+        "treasurestory_diesel_00__rln_001",
+        "treasurestory_diesel_04__rln_001"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "surface",
+        "name": "동생",
+        "entity_type": null
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "char2_동생",
+        "name": "동생",
+        "entity_type": "character"
+      },
+      "confidence": "가능성",
+      "rationale": "treasurestory_diesel_00 L7-L8에서 디젤의 동생이 가장 갖고 싶어 했던 장난감 기차라 하고 treasurestory_diesel_04 L21-L28에서 AFX 여행을 마친 뒤 전해주려던 동생의 생일 선물이었다고 밝히는데, 이는 diesel_02 L75-L77에서 AFX 테러 당시 디젤과 함께 열차에 탔다가 세상을 떠난 디젤의 동생(char2_동생)과 부합한다. 다른 이야기의 장면을 결합해 특정하므로 가능성으로 보정한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_diesel_00",
+          "line_start": 7,
+          "line_end": 8,
+          "quote": "디젤은 상자 속에서 그녀의 동생이 가장 갖고 싶어 했던,\n[장난감 기차]를 꺼내들었다."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line_start": 21,
+          "line_end": 28,
+          "quote": "디젤: 이 장난감 기차 있잖아요.\n디젤: 사고가 나기 전에,\n디젤: 생일 선물로 사놓은 거였어요.\n디젤: 동생이 이 장난감을 너무 좋아해서.\n디젤: AFX를 타고 여행을 다 끝마치고 난 다음에,\n디젤: 짜잔. 선물이 있었네~\n디젤: 라고 말하면서 서프라이즈를 해주려고 했죠.\n디젤: ···결국은 전해주지 못하게 되었지만요."
+        },
+        {
+          "scene_id": "diesel_02",
+          "line_start": 75,
+          "line_end": 77,
+          "quote": "디젤: 네. 하늘로 가버렸어요.\n디젤: 저 혼자 이곳에 두고.\n디젤: 저랑 동생이랑 AFX 테러 때 열차에 타고 있었거든요."
+        }
+      ]
+    },
+    {
+      "unit_id": "U009",
+      "memo_ids": [
+        "treasurestory_drake_00__rln_002"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "term",
+        "term_key": "A2I3__005#E16",
+        "name": "테러파이 피규어",
+        "entity_type": "item"
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "char2_테러파이",
+        "name": "테러파이",
+        "entity_type": "character"
+      },
+      "confidence": "가능성",
+      "rationale": "treasurestory_drake_00 L10-L11에서는 바닥에 떨어진 빌런 피규어를 들고 말하지만, L19-L20의 '네놈이 했던 악행'과 '내가 빌런이 되고 싶었던 이유'는 이어지는 treasurestory_drake_01 L61-L64, L75-L76과 결합할 때 물건인 피규어가 아니라 작중 애니메이션 빌런 캐릭터 테러파이(char2_테러파이)를 가리킨다. 두 장면을 결합해 대상을 구분하므로 가능성으로 보정한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_drake_00",
+          "line_start": 10,
+          "line_end": 11,
+          "quote": "드레이크: 나의 소중한 테러파이가···!\n드레이크는 바닥에 떨어진 빌런 피규어를 황급히 주워들었다."
+        },
+        {
+          "scene_id": "treasurestory_drake_00",
+          "line_start": 19,
+          "line_end": 20,
+          "quote": "드레이크: 오늘은 네놈이 했던 악행을 따라 해야겠다!\n드레이크: 그게 내가 빌런이 되고 싶었던 이유기도 하니까."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line_start": 61,
+          "line_end": 64,
+          "quote": "드레이크: 이건 평범한 빌런 캐릭터 피규어가 아니다.\n드레이크: 현존하는 모든 애니메이션 빌런 캐릭터 중에.\n드레이크: 제일 극악무도한 빌런 캐릭터지.\n드레이크: 마치 나처럼."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line_start": 75,
+          "line_end": 76,
+          "quote": "드레이크: 오늘은 최강 빌런 테러파이가 저질렀던 악행들을.\n드레이크: 방주에서 똑같이 저지르고 다닐 거다!"
+        }
+      ]
+    },
+    {
+      "unit_id": "U009",
+      "memo_ids": [
+        "treasurestory_drake_01__rln_003"
+      ],
+      "side": "target",
+      "from": {
+        "ref": "term",
+        "term_key": "A2I3__005#E16",
+        "name": "테러파이 피규어",
+        "entity_type": "item"
+      },
+      "to": {
+        "ref": "entity",
+        "entity_id": "char2_테러파이",
+        "name": "테러파이",
+        "entity_type": "character"
+      },
+      "confidence": "유력한 해석",
+      "rationale": "treasurestory_drake_01 L61-L69에서 드레이크가 현존하는 모든 애니메이션 빌런 캐릭터 중 제일 극악무도한 빌런 캐릭터이자 최고의 빌런 드레이크를 있게 해 준 캐릭터라고 직접 밝혀, 물건인 피규어가 아니라 작중 애니메이션 캐릭터 테러파이(char2_테러파이)를 가리킨다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line_start": 61,
+          "line_end": 69,
+          "quote": "드레이크: 이건 평범한 빌런 캐릭터 피규어가 아니다.\n드레이크: 현존하는 모든 애니메이션 빌런 캐릭터 중에.\n드레이크: 제일 극악무도한 빌런 캐릭터지.\n드레이크: 마치 나처럼.\n[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]\n드레이크: 어떻게 보면 최고의 빌런 드레이크를 있게 해준 캐릭터다!"
+        }
+      ]
+    }
+  ],
+  "candidate_links": [
+    {
+      "link_id": "DI3__023__001",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_빌런_연합",
+          "name": "빌런 연합",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "drake_02__rln_002",
+        "drake_greatvillain_04__rln_004",
+        "treasurestory_drake_00__rln_001",
+        "treasurestory_drake_01__rln_001",
+        "treasurestory_drake_05__rln_002",
+        "blabla_drake_004__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 드레이크가 소음공해를 유발하자며 빌런 연합의 힘을 합칠 때라 말하고, 우리 빌런 연합의 필수 소양을 알려 주겠다거나 빌런 연합의 새 멤버 소개·빌런 연합 활동·빌런 연합의 정기 미팅과 악행 보고를 거듭 말하며 빌런 연합 소속임을 자처한다 / 선후·근거: drake_02, drake_greatvillain_04, treasurestory_drake_00·01·05, blabla_drake_004에서 사이에 상태 변화 없이 같은 화자·방향·맥락의 소속 자처가 되풀이되므로 한 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "drake_02",
+          "line_start": 64,
+          "line_end": 70,
+          "quote": "드레이크: 우리는 이곳에서 소리를 질러 소음공해를 유발한다!\n[CHOICE_START]\n  [OPTION TEXT=\"왜 [우리는]이야?\"]\n  [OPTION_END]\n[CHOICE_END]\n드레이크: 한 명이서 지르는 소리가 커봤자 얼마나 크겠나!\n드레이크: 너와 나! 빌런 연합의 힘을 합칠 때다!"
+        },
+        {
+          "scene_id": "drake_greatvillain_04",
+          "line_start": 102,
+          "line_end": 102,
+          "quote": "드레이크: 추종자와 만나서, 우리 빌런 연합의 필수 소양을 알려주고 오겠다."
+        },
+        {
+          "scene_id": "treasurestory_drake_00",
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "드레이크: 오랜만에 빌런 연합 활동을 하러 가볼···!"
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line_start": 46,
+          "line_end": 47,
+          "quote": "드레이크: 본격적인 활동을 들어가기 전에.\n드레이크: 빌런 연합의 새로운 멤버를 소개하지."
+        },
+        {
+          "scene_id": "treasurestory_drake_05",
+          "line_start": 268,
+          "line_end": 268,
+          "quote": "드레이크: 역시 네놈과 빌런 연합에서 활동 하는 게 가장 재밌고 즐겁다!"
+        },
+        {
+          "scene_id": "blabla_drake_004",
+          "line_start": 12,
+          "line_end": 26,
+          "quote": "  [MSG SENDER=\"드레이크\"]\n    무슨 미팅이긴!\n  [MSG_END]\n  [MSG SENDER=\"드레이크\"]\n    빌런 연합의 악행 보고지!\n  [MSG_END]\n  [MSG SENDER=\"드레이크\"]\n    이렇게 정기적으로 악행을 했다는 걸 제출하지 않으면\n  [MSG_END]\n  [MSG SENDER=\"드레이크\"]\n    모르는 사이에 정의에 물들어 버릴지도 모르니까 말이다!\n  [MSG_END]\n  [MSG SENDER=\"드레이크\"]\n    정기 미팅은 중요하다!\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__002",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_빌런_연합",
+          "name": "빌런 연합",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_drake_004__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 드레이크가 메신저에서 빌런 연합 악행 보고 정기 미팅을 열자 지휘관이 알겠다고 수락하고 드레이크가 이번 주에 저지른 악행 보고를 실제로 시작하며 빌런 연합 구성원 활동을 수행한다 / 선후·근거: blabla_drake_004에서 수락과 보고 실행이 확인되나 다른 이야기 기록들과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_drake_004",
+          "line_start": 6,
+          "line_end": 8,
+          "quote": "  [MSG SENDER=\"드레이크\"]\n    정기 미팅이다!\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_drake_004",
+          "line_start": 15,
+          "line_end": 17,
+          "quote": "  [MSG SENDER=\"드레이크\"]\n    빌런 연합의 악행 보고지!\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_drake_004",
+          "line_start": 36,
+          "line_end": 44,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    알겠어\n  [MSG_END]\n  [MSG SENDER=\"드레이크\"]\n    좋다\n  [MSG_END]\n  [MSG SENDER=\"드레이크\"]\n    그럼 내가 이번 주에 저지른 악행을 보고하도록 하겠다\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__003",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_빌런_연합",
+          "name": "빌런 연합",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "dream_or_hypothetical",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "great_villain_union_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 꿈속에서 드레이크가 자신을 리더로 소개하고 빌런 연합을 이 몸의 부하라고 부른다 / 선후·근거: great_villain_union_00 말미에 전부 꿈이었음이 드러나는 꿈 맥락 기록이므로 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "great_villain_union_00",
+          "line_start": 49,
+          "line_end": 50,
+          "quote": "드레이크: 그리고 그들의 리더!\n드레이크: 위대한 빌런 드레이크 님의 등장이시다!"
+        },
+        {
+          "scene_id": "great_villain_union_00",
+          "line_start": 62,
+          "line_end": 63,
+          "quote": "드레이크: 이제 안심하도록 해라. 히어로.\n드레이크: 빌런 연합이 등장했으니 말이야."
+        },
+        {
+          "scene_id": "great_villain_union_00",
+          "line_start": 71,
+          "line_end": 71,
+          "quote": "드레이크: 훌륭하다 빌런 연합, 역시 이 몸의 부하다운-"
+        },
+        {
+          "scene_id": "great_villain_union_00",
+          "line_start": 177,
+          "line_end": 177,
+          "quote": "드레이크: ···전부 꿈이었단 말인가."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__004",
+      "unit_id": "U001",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_빌런_연합",
+          "name": "빌런 연합",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "dream_or_hypothetical",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "great_villain_union_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 꿈속에서 드레이크가 빌런 연합에게 사냥의 시간이라며 마음껏 날뛰라고 명령하자 말이 끝나기 무섭게 빌런들이 일제히 움직여 전황을 뒤집기 시작한다 / 선후·근거: great_villain_union_00에서 지휘 행사가 지문으로 확인되나 전부 꿈이었음이 드러나는 꿈 맥락 기록이므로 사슬 밖에 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "great_villain_union_00",
+          "line_start": 62,
+          "line_end": 70,
+          "quote": "드레이크: 이제 안심하도록 해라. 히어로.\n드레이크: 빌런 연합이 등장했으니 말이야.\n쿵- 쿠웅- 쿵-\n어느샌가 빌런 연합을 중심으로 사방에서 랩쳐들이 몰려들고 있다.\n드레이크: 자, 나의 빌런들이여.\n드레이크: 사냥의 시간이다.\n드레이크: 마음껏 날뛰어라. 네놈들의 방식대로.\n말이 끝나기 무섭게, 빌런들은 일제히 움직였고.\n전황은 순식간에 뒤집히기 시작했다."
+        },
+        {
+          "scene_id": "great_villain_union_00",
+          "line_start": 177,
+          "line_end": 177,
+          "quote": "드레이크: ···전부 꿈이었단 말인가."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__005",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아인",
+          "name": "아인",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미미르_부속_고등학교",
+          "name": "미미르 부속 고등학교",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아인",
+          "name": "아인",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "train_station_07__rln_001",
+        "ein_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 아인이 미미르 부속고에 다니고 있다고 자기소개하고 졸업하고 나면 루셰의 전속 디자이너가 되고 싶다며 미미르 부속고 학생도 장래 희망 정도는 있다고 말한다 / 선후·근거: train_station_07과 ein_01에서 아인 본인이 현재 미미르 부속 고등학교 재학생임을 거듭 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "train_station_07",
+          "line_start": 48,
+          "line_end": 49,
+          "quote": "아인: 아.\n아인: 안녕하세요, 미미르 부속고에 다니고 있는 아인이예요."
+        },
+        {
+          "scene_id": "ein_01",
+          "line_start": 50,
+          "line_end": 53,
+          "quote": "아인: 저는 졸업하고 나면, 꼭 루셰의 전속 디자이너가 되고 싶거든요.\n아인: 다른 선배들이나 친구들처럼, 미리 포기하기 싫어요.\n아인: 어차피 한 번뿐인 인생인데, 후회 없이 살아야죠, 안 그래요?\n아인: 미미르 부속고 학생도 장래 희망 정도는 있다고요!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__006",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아인",
+          "name": "아인",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미미르_부속_고등학교",
+          "name": "미미르 부속 고등학교",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_루피",
+          "name": "루피",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "ein_02__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 루피가 아인은 미미르 부속 고등학교 학생이지 않느냐고 짚으며 그 학교는 졸업하는 순간 해야 할 일이나 소속을 학교 측에서 따로 배정받는다고 들었다고 말한다 / 선후·근거: ein_02에서 제3자인 루피가 아인의 소속을 짚은 진술이며, 이어지는 응답에서 아인은 다들 그렇다고 얘기해 주더라며 자신이 우수한 학생이 아니라 따로 배정되지 않을지도 모른다고만 말해 재학을 부정하지 않는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "ein_02",
+          "line_start": 29,
+          "line_end": 36,
+          "quote": "루피: 음··· 아인은 미미르 부속 고등학교 학생이지?\n루피: 거긴 졸업하는 순간, 해야 할 일이나 소속을 학교 측에서 따로 배정받는다고 들었어.\n루피: 그럼 확실히··· 원하는 직업을 가지기엔 힘들 수 있겠네.\n아인: 다들 그렇다고 얘기해주더라고요.\n아인: 하지만 그렇다고 해서.\n아인: 가능성이 아예 없는 건 아니잖아요?\n아인: 그리고 혹시 모르죠.\n아인: 저는 우수한 학생이 아니라 따로 배정이 되지 않을지도 모르는 일이고."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__007",
+      "unit_id": "U002",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_아인",
+          "name": "아인",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미미르_부속_고등학교",
+          "name": "미미르 부속 고등학교",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_bay_03__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 베이가 이 학생은 누구냐고 묻자 지휘관이 미미르 부속 고등학교에 재학 중인 아인이라고 소개한다 / 선후·근거: treasurestory_bay_03에서 제3자인 지휘관이 말한 재학 소개로 다른 이야기 기록들과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_bay_03",
+          "line_start": 19,
+          "line_end": 23,
+          "quote": "베이: 코치님, 이 학생은?\n[CHOICE_START]\n  [OPTION TEXT=\"미미르 부속 고등학교에 재학 중인 아인이야.\"]\n  [OPTION_END]\n[CHOICE_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__008",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "generator_02__rln_002",
+        "cafe_03__rln_001",
+        "frima_04__rln_001",
+        "treasurestory_sugar_03__rln_004",
+        "blabla_cafesweety_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 밀크가 프림을 리더라고 거듭 지칭하고, 리더를 바꾸면 되지 않느냐는 지휘관의 말에도 귀찮은 건 하기 싫다며 반대해 프림이 자신의 리더임을 말한다 / 선후·근거: generator_02, cafe_03, frima_04, treasurestory_sugar_03, blabla_cafesweety_001에서 같은 리더 지칭 상태가 되풀이되며 다른 이야기 기록들과 선후 근거가 없어 독립 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "generator_02",
+          "line_start": 86,
+          "line_end": 86,
+          "quote": "밀크: ···프림, 짜샤. 너도 리더면 뭐라고 말 좀 해 봐."
+        },
+        {
+          "scene_id": "cafe_03",
+          "line_start": 10,
+          "line_end": 16,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"밀크 혼자 있어? 슈가랑 프림은?\"]\n  [OPTION_END]\n[CHOICE_END]\n밀크: 슈가는 자기 커피 악평하고 도망간 녀석들 잡으러 바이크 끌고 나갔고.\n밀크: 쓸모라고는 하나도 없는 리더는···.\n밀크는 카페 안쪽을 가리켰다."
+        },
+        {
+          "scene_id": "frima_04",
+          "line_start": 28,
+          "line_end": 29,
+          "quote": "밀크: 맞아. 진짜 그때 마이티 툴즈를 안 불렀으면 단체 의뢰도 망치고.\n밀크: 지금쯤 리더 짜식 저거 리페어 센터에 감금 당했을 거 아냐."
+        },
+        {
+          "scene_id": "treasurestory_sugar_03",
+          "line_start": 97,
+          "line_end": 98,
+          "quote": "프림: 쿨···.\n밀크: 네가 리더잖아 이 짜샤!"
+        },
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line_start": 42,
+          "line_end": 44,
+          "quote": "  [MSG SENDER=\"밀크\"]\n    왜 저게 리더인 거야!!\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line_start": 54,
+          "line_end": 62,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    그렇게 싫으면 리더를 바꾸면 되지 않아?\n  [MSG_END]\n  [MSG SENDER=\"밀크\"]\n    형씨 그건 안돼\n  [MSG_END]\n  [MSG SENDER=\"밀크\"]\n    난 저런 귀찮은 건 하기 싫어\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__009",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_cafesweety_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 리더를 바꾸면 되지 않느냐는 대화 속에서 프림이 바꿔 달라고 요청한다 / 선후·근거: blabla_cafesweety_001에서 바로 뒤 밀크의 거절로 이어지는 문답의 시작 진술이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line_start": 54,
+          "line_end": 56,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    그렇게 싫으면 리더를 바꾸면 되지 않아?\n  [MSG_END]"
+        },
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line_start": 66,
+          "line_end": 68,
+          "quote": "  [MSG SENDER=\"프림\"]\n    바꿔줘\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__010",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "contradicts",
+      "prev_link_ids": [
+        "DI3__023__009"
+      ],
+      "order_basis": "script",
+      "memo_ids": [
+        "blabla_cafesweety_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 밀크가 리더 된다고 해서 사 준 것이라며 그만두고 싶으면 소파 산 돈을 다시 복구해 놓으라고 말해 프림의 리더 교체 요청을 거부한다 / 선후·근거: blabla_cafesweety_001에서 앞 기록 DI3__023__009 직후 이어지는 밀크의 반박이다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_cafesweety_001",
+          "line_start": 72,
+          "line_end": 77,
+          "quote": "  [MSG SENDER=\"밀크\"]\n    그만두고 싶으면 그 소파 산 돈 다시 복구해 놓던가\n  [MSG_END]\n  [MSG SENDER=\"밀크\"]\n    리더 된다고 해서 사준 거잖아\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__011",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "clay_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 카페를 보고 계셔야 한다고 하지 않았느냐는 말에 프림이 밀크와 슈가에게 연락해 불렀다며 자신이 리더니까 괜찮다고 말한다 / 선후·근거: 밀크의 수락이 확인되지 않은 채 핸드폰이 진동하는 clay_01의 프림 측 진술로 다른 이야기 기록들과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "clay_01",
+          "line_start": 53,
+          "line_end": 61,
+          "quote": "클레이: 아까 분명 카페를 보고 계셔야 한다고 하셨잖아요옷.\n프림: 괜찮. 연락. 마침.\n프림: 밀크. 슈가. 부름.\n···프림의 핸드폰이 무서울 정도로 진동 중이다.\n[CHOICE_START]\n  [OPTION TEXT=\"···괜찮은거야?\"]\n  [OPTION_END]\n[CHOICE_END]\n프림: 괜찮. 나. 리더."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__012",
+      "unit_id": "U003",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_밀크",
+          "name": "밀크",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에이드",
+          "name": "에이드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "milk_bloomingbunny_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에이드가 프림은 항상 투닥거리면서도 밀크를 소중하게 생각하고 있었다고 평한다 / 선후·근거: milk_bloomingbunny_02에서 제3자인 에이드가 말한 평가 진술이라 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "milk_bloomingbunny_02",
+          "line_start": 82,
+          "line_end": 83,
+          "quote": "에이드: 슈가 아가씨랑 프림 아가씨는 항상 그렇게 투닥거리시면서도.\n에이드: 밀크 아가씨를 소중하게 생각하고 계셨군요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__013",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "milk_04__rln_002",
+        "treasurestory_frima_05__rln_001",
+        "treasurestory_frima_06__rln_002",
+        "treasurestory_frima_06__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 프림이 밀크를 사람으로 만들어 줘서 고맙다는 슈가의 말에 동의하고, 지휘관이 계속 함께하고 옆에 있어 불안하지 않으며 믿고 행복해졌다며 도움에 감사하고 내 해결사라 칭찬이 필요하다며 잠의 해결사라는 말을 좋아한다 / 선후·근거: milk_04와 treasurestory_frima_05·06에서 사이에 상태 변화 없이 지휘관을 향한 프림의 감사·신뢰·호감이 되풀이되므로 한 기록으로 묶는다",
+      "supporting_evidence": [
+        {
+          "scene_id": "milk_04",
+          "line_start": 52,
+          "line_end": 53,
+          "quote": "슈가: 저 녀석을 사람으로 만들어줘서 고마워.\n프림: 동의."
+        },
+        {
+          "scene_id": "treasurestory_frima_05",
+          "line_start": 115,
+          "line_end": 116,
+          "quote": "프림: 여. 계속. 함께함.\n프림: 불안. 안 함. 행복."
+        },
+        {
+          "scene_id": "treasurestory_frima_06",
+          "line_start": 87,
+          "line_end": 94,
+          "quote": "프림: ···여.\n프림: 나. 더 이상. 준비. 안 함.\n프림: 대신.\n프림: 믿음.\n프림: 여. 옆에 있음.\n프림: 행복해짐.\n프림이 이쪽을 바라보았다.\n프림: 도움. 고마워."
+        },
+        {
+          "scene_id": "treasurestory_frima_06",
+          "line_start": 99,
+          "line_end": 107,
+          "quote": "프림: 당연.\n프림: 여. 내 해결사. 칭찬. 필요.\n[CHOICE_START]\n  [OPTION TEXT=\"잠의 해결사라는 거지?\"]\n  [OPTION_END]\n[CHOICE_END]\n프림: !!\n프림: 잠의 해결사···.\n프림: 그거. 좋음."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__014",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_frima_06__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 내가 해 주겠다는 지휘관이 가능하겠느냐는 물음에 아마도라고 답하자 프림이 불안하지만 믿는다고 말한다 / 선후·근거: treasurestory_frima_06의 선택지 한 갈래에서 프림이 직접 신뢰를 밝혀 branch·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_frima_06",
+          "line_start": 26,
+          "line_end": 34,
+          "quote": "  [OPTION TEXT=\"···내가 해줄게.\"]\n  [OPTION_END]\n[CHOICE_END]\n프림: 여? 가능?!\n[CHOICE_START]\n  [OPTION TEXT=\"아마도?\"]\n    프림: ···불안.\n    프림: 하지만. 믿음!\n  [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__015",
+      "unit_id": "U004",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_지휘관",
+          "name": "지휘관",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_프림",
+          "name": "프림",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_frima_003__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 심부름은 대가 없이 해 주겠다는 지휘관에게 프림이 천사냐며 사랑이라고 호감을 표한다 / 선후·근거: blabla_frima_003의 선택지 한 갈래에서 프림이 직접 말해 branch·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_frima_003",
+          "line_start": 67,
+          "line_end": 77,
+          "quote": "      [OPTION TEXT=\"심부름은 대가 없이 해줄게\"]\n        [MSG SENDER=\"프림\"]\n          여\n        [MSG_END]\n        [MSG SENDER=\"프림\"]\n          천사?\n        [MSG_END]\n        [MSG SENDER=\"프림\"]\n          사랑\n        [MSG_END]\n      [OPTION_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__016",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "julia_00__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 율리아가 음악에 영혼과 뼈가 없다며 집 나간 뼈를 찾아오라는 숙제를 내준 자신의 은사님이 머스탱이라고 확인한다 / 선후·근거: julia_00에서 현재 은사님으로 모시는 머스탱과 받은 숙제를 설명한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "julia_00",
+          "line_start": 76,
+          "line_end": 85,
+          "quote": "율리아: 은사님께 제 뼈를 찾아오라는 숙제를 받아서···.\n네온: 뼈? 뼈를 찾아오라고요?\n율리아: 네. 영혼도 없다고 말씀하셨습니다.\n네온: 어··· 저 도저히 이 이야기를 이해하지 못하겠는데요.\n율리아: 아, 그럼 은사님 표현대로 말해보겠습니다.\n율리아: 흠, 흠.\n율리아: 율리아! You의 음악은 Soul이 없어Yo!\n율리아: Soul 없는 음악은 Bone 없는 생선과 다를 바가 없습니Da!\n율리아: 집 나간 You의 뼈를 찾아오세Yo!\n율리아: 이렇게 말씀하셨습니다."
+        },
+        {
+          "scene_id": "julia_00",
+          "line_start": 88,
+          "line_end": 93,
+          "quote": "[CHOICE_START]\n  [OPTION TEXT=\"율리아의 은사님이 머스탱이었어?\"]\n  [OPTION_END]\n[CHOICE_END]\n율리아: 네··· 그렇습니다.\n율리아: 흥의 기운으로 가득 차신 분이시죠."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__017",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "julia_01",
+            "line_start": 191,
+            "line_end": 193,
+            "quote": "율리아: 그래서 전 지상 탈환 작전에 투입되었습니다.\n율리아: 그렇게 음악을 위해서가 아닌 그저 살아남기 위해 살아가던 어느 날···.\n율리아: 머스탱 은사님께서 찾아오셨습니다."
+          }
+        ]
+      },
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "julia_01__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 지상 탈환 작전에 투입되어 살아남기 위해 살아가던 율리아를 머스탱이 찾아와 음악을 아는 니케를 이렇게 둘 수 없다며 데려갔고 그때 처음으로 음악가라는 이름을 받았다고 율리아가 회고한다 / 선후·근거: julia_01에서 과거 사건으로 진술되며 다른 기록과 순서로 잇지 않아 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "julia_01",
+          "line_start": 191,
+          "line_end": 195,
+          "quote": "율리아: 그래서 전 지상 탈환 작전에 투입되었습니다.\n율리아: 그렇게 음악을 위해서가 아닌 그저 살아남기 위해 살아가던 어느 날···.\n율리아: 머스탱 은사님께서 찾아오셨습니다.\n율리아: 그러고는 음악을 아는 니케를 이렇게 둘 수 없다며 저를 데려가셨습니다.\n율리아: 그때 저는 처음으로 음악가라는 이름을 받았습니다,"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__018",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "julia_03",
+            "line_start": 73,
+            "line_end": 73,
+            "quote": "머스탱: Oh!"
+          }
+        ]
+      },
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "julia_03__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 회상 속에서 머스탱이 율리아의 눈에 음악을 향한 열망이 있다며 예술을 아는 모든 니케는 자신이 지켜야만 하니 함께 가겠느냐고 제안한다 / 선후·근거: julia_03 L73부터 화면이 과거로 넘어가 머스탱의 말이 그대로 나오고 L81에서 율리아의 현재 독백으로 돌아온다. 회상 표지 줄이 없어 과거가 시작되는 첫 줄 L73을 anchor로 둔다. 율리아의 대답 없이 현재로 돌아오며 다른 기록과 순서로 잇지 않아 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "julia_03",
+          "line_start": 73,
+          "line_end": 83,
+          "quote": "머스탱: Oh!\n머스탱: You의 눈에는 Soul이 있군요.\n머스탱: Music을 향한 Shining한 열망이 있어Yo.\n머스탱: You의 Soul이 당신의 음악에 담길 때!\n머스탱: 당신은 진정한 Musician이 될 거예Yo.\n머스탱: Art를 아는 모든 Nikke는 Me가 지켜야만 해요.\n머스탱: You. 율리아.\n머스탱: Me와 함께 가겠나Yo?\n율리아: 은사님··· 지금이라면 할 수 있을 것 같습니다.\n율리아: 당신께서 말씀하셨던, 제 뼈와 혼이 담긴.\n율리아: 저의 음악을."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__019",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "julia_04__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 머스탱이 한 달에 한 번 방주로 되돌아오기로 하고 지상에 남겨진 악보를 찾는다는 명목으로 율리아가 혼자 지상에 올라가는 것을 자신이 허락했다고 밝힌다 / 선후·근거: julia_04 메신저 대화 이전에 이루어진 허가를 전하며 다른 지휘·관리 기록과 잇지 않아 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "julia_04",
+          "line_start": 77,
+          "line_end": 80,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    혼자서 지상에 올라간다고?\n  [MSG_END]\n  [MSG SENDER=\"머스탱\"]"
+        },
+        {
+          "scene_id": "julia_04",
+          "line_start": 89,
+          "line_end": 100,
+          "quote": "  [MSG SENDER=\"머스탱\"]\n    한 달에 한 번은 Ark로 되돌아오기로 했고Yo\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    위에서 그걸 허락했어?\n  [MSG_END]\n  [MSG SENDER=\"머스탱\"]\n    No라고 할 이유가 있나Yo?\n  [MSG_END]\n  [MSG SENDER=\"머스탱\"]\n    Me가 허락했는데\n  [MSG_END]"
+        },
+        {
+          "scene_id": "julia_04",
+          "line_start": 101,
+          "line_end": 106,
+          "quote": "  [MSG SENDER=\"머스탱\"]\n    일단은 지상에 남겨진 악보를 Find 한다는\n  [MSG_END]\n  [MSG SENDER=\"머스탱\"]\n    명목이 있으니 No할 이유가 없Jo\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__020",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "julia_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 머스탱의 연락을 받고 왔다는 말을 들은 율리아가 은사님은 정말 좋은 분이라고 칭송한다 / 선후·근거: julia_04의 선택지 한 갈래에서 율리아가 직접 호감을 밝혀 branch·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "julia_04",
+          "line_start": 173,
+          "line_end": 177,
+          "quote": "  [OPTION TEXT=\"머스탱의 연락을 받고 왔어.\"]\n    율리아: 은사님께서···!\n    율리아: 그랬군요.\n    율리아: 은사님이 제 바람의 전달자가 되어주실 줄이야.\n    율리아: 정말··· 은사님은 좋은 분이십니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__021",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "branch",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "julia_04__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 머스탱이 지휘관에게 연락해 율리아의 바람의 전달자가 되어 준 덕분에 간절히 원했던 것을 이루고 갈 수 있게 되었다고 율리아가 말한다 / 선후·근거: julia_04의 선택지 한 갈래에서 이 장면에 이루어진 머스탱의 도움을 말하며 branch·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "julia_04",
+          "line_start": 173,
+          "line_end": 176,
+          "quote": "  [OPTION TEXT=\"머스탱의 연락을 받고 왔어.\"]\n    율리아: 은사님께서···!\n    율리아: 그랬군요.\n    율리아: 은사님이 제 바람의 전달자가 되어주실 줄이야."
+        },
+        {
+          "scene_id": "julia_04",
+          "line_start": 178,
+          "line_end": 178,
+          "quote": "    율리아: 덕분에 간절히 원했던 걸 이루고 갈 수 있게 되었군요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__022",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_julia_002__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 율리아가 과거 은사님에게서 예술가일수록 감성을 팔아 설득하는 말에 쉽게 넘어가선 안 된다는 가르침을 받았다고 말한다 / 선후·근거: blabla_julia_002에는 은사님이라는 호칭만 나와 다른 장면과 결합해야 머스탱임이 특정되므로 가능성·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_julia_002",
+          "line_start": 143,
+          "line_end": 148,
+          "quote": "  [MSG SENDER=\"율리아\"]\n    은사님께서 예술가일수록\n  [MSG_END]\n  [MSG SENDER=\"율리아\"]\n    감성을 팔아 설득하는 말에 쉽게 넘어가선 안된다고 하셨지만\n  [MSG_END]"
+        },
+        {
+          "scene_id": "julia_00",
+          "line_start": 89,
+          "line_end": 92,
+          "quote": "  [OPTION TEXT=\"율리아의 은사님이 머스탱이었어?\"]\n  [OPTION_END]\n[CHOICE_END]\n율리아: 네··· 그렇습니다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__023",
+      "unit_id": "U005",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_머스탱",
+          "name": "머스탱",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_julia_00__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 율리아가 노트를 마저 채우지 못한 것은 아쉬우나 한 달에 한 번 방주를 찾겠다는 은사님과의 약속 또한 저버릴 수 없는 일이라고 다짐한다 / 선후·근거: treasurestory_julia_00에는 은사님이라는 호칭만 나와 다른 장면과 결합해야 대상이 머스탱으로 특정되므로 가능성·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_julia_00",
+          "line_start": 30,
+          "line_end": 31,
+          "quote": "율리아: 이곳을 마저 채우지 못한 것은 아쉬우나,\n율리아: 한 달에 한 번, 방주를 찾겠다는 은사님과의 약속 또한 저버릴 수 없는 일."
+        },
+        {
+          "scene_id": "julia_00",
+          "line_start": 89,
+          "line_end": 92,
+          "quote": "  [OPTION TEXT=\"율리아의 은사님이 머스탱이었어?\"]\n  [OPTION_END]\n[CHOICE_END]\n율리아: 네··· 그렇습니다."
+        },
+        {
+          "scene_id": "julia_04",
+          "line_start": 90,
+          "line_end": 99,
+          "quote": "    한 달에 한 번은 Ark로 되돌아오기로 했고Yo\n  [MSG_END]\n  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    위에서 그걸 허락했어?\n  [MSG_END]\n  [MSG SENDER=\"머스탱\"]\n    No라고 할 이유가 있나Yo?\n  [MSG_END]\n  [MSG SENDER=\"머스탱\"]\n    Me가 허락했는데"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__024",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_트라이앵글",
+          "name": "트라이앵글",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "privaty_02__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 율하가 자신들은 중앙 정부 군 소속 트라이앵글의 군인으로서 관에 담긴 몸의 조각이 지상에 묻힐 때까지 니케임을 숨겨야 한다고 말한다 / 선후·근거: privaty_02에서 율하가 현재 트라이앵글 소속임을 직접 밝힌다",
+      "supporting_evidence": [
+        {
+          "scene_id": "privaty_02",
+          "line_start": 57,
+          "line_end": 64,
+          "quote": "율하: 인간에게 니케로서 인정받기를 바라지 마라.\n율하: 우리는 니케이기 전에 중앙 정부 소속의 군인.\n율하: 이 관에 담긴 몸의 조각이 지상에 묻힐 때까지.\n율하: 니케임을 숨겨라.\n프리바티: ··· ···.\n율하: 다시 한번 물을게.\n율하: 중앙 정부 군 소속 트라이앵글.\n율하: 못하겠어?"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__025",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_트라이앵글",
+          "name": "트라이앵글",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "command_or_hierarchy",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "yulha_02__rln_006"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 율하가 트라이앵글 니케들의 사용 요청서·보급 서류·평가서 등 트라이앵글 관련 서류 작성을 처음부터 혼자 맡아 하고 있다고 밝힌다 / 선후·근거: yulha_02에서 현재 맡고 있는 스쿼드 서류 관리 역할을 설명한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "yulha_02",
+          "line_start": 165,
+          "line_end": 176,
+          "quote": "율하: 원래대로라면 중앙 정부에 소속된 트라이앵글의 니케 역시 지원 물자 중 하나로 분류되어서.\n율하: 사용 요청서를 작성하고 합류하는 날 보급 받았다는 서류를 작성해야 해.\n율하: 임무가 끝나서 되돌려 보낼 땐, 목표는 달성했는지. 상태는 어땠는지.\n율하: 각 니케 별로 평가서를 작성해서 보내야 하고.\n율하: 그 외에도 작성해야 할 게 한두 개가 아니지만.\n율하: 네가 알아야 할 건 하나야.\n율하: 물자 지원 및 보급 요청서. 이것만 알면 돼.\n[CHOICE_START]\n  [OPTION TEXT=\"그럼 트라이앵글 관련 서류 작성은 누가 해?\"]\n  [OPTION_END]\n[CHOICE_END]\n율하: 누가 하긴, 내가 하지."
+        },
+        {
+          "scene_id": "yulha_02",
+          "line_start": 188,
+          "line_end": 189,
+          "quote": "율하: 두 번 일 할 바에야.\n율하: 그냥 처음부터 혼자 하는 게 나아."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__026",
+      "unit_id": "U006",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율하",
+          "name": "율하",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "squad_트라이앵글",
+          "name": "트라이앵글",
+          "entity_type": "squad"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_privaty_00__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 부대 행사 리허설을 마치고 중앙 정부군 행정실로 돌아온 트라이앵글 스쿼드 멤버들 가운데 율하가 프리바티·애드미와 함께 리허설에 관해 대화하며 스쿼드 일원으로 활동한다 / 선후·근거: treasurestory_privaty_00 지문과 대화로 소속이 확인되며 다른 이야기 기록들과 선후 근거가 없어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_privaty_00",
+          "line_start": 2,
+          "line_end": 10,
+          "quote": "중앙 정부군 행정실.\n지잉-\n트라이앵글 스쿼드 멤버들이 부대 행사 리허설을 마치고, 행정실에 돌아왔다.\n프리바티: 리허설 때 하는 것도 딱히 없어서 그런가.\n프리바티: 뭔가 많이 지루하네요.\n애드미: 행사 리허설이라는 게 대체로 그렇죠.\n애드미: 특히나 군대 행사라고 하면 더 딱딱한 느낌이 있으니까요.\n율하: 그래도 프리바티, 너 예전에 이 행사에서 훈장 받았었잖아.\n율하: 다른 사람도 아니고, 너는 좀 달라야지."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__027",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_동생",
+          "name": "동생",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_diesel_00__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 지문이 장난감 기차를 가장 갖고 싶어 했던 대상을 그녀의 동생이라고 서술해 디젤과 동생이 남매·형제자매 혈연 관계임을 확인한다 / 선후·근거: treasurestory_diesel_00에서 과거 시제로 언급되며 다른 이야기 장면과 결합해 등록 대상(char2_동생)을 특정하므로 가능성·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_diesel_00",
+          "line_start": 7,
+          "line_end": 8,
+          "quote": "디젤은 상자 속에서 그녀의 동생이 가장 갖고 싶어 했던,\n[장난감 기차]를 꺼내들었다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__028",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_동생",
+          "name": "동생",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": true,
+      "relation_type": "kinship_or_creation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_diesel_04__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 디젤이 사고가 나기 전 생일 선물로 장난감 기차를 사 놓았던 상대를 자신의 동생이라고 밝힌다 / 선후·근거: treasurestory_diesel_04에서 과거 일을 회고하며 말한 혈연 진술로 다른 이야기 장면과 결합해 등록 대상(char2_동생)을 특정하므로 가능성·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line_start": 21,
+          "line_end": 28,
+          "quote": "디젤: 이 장난감 기차 있잖아요.\n디젤: 사고가 나기 전에,\n디젤: 생일 선물로 사놓은 거였어요.\n디젤: 동생이 이 장난감을 너무 좋아해서.\n디젤: AFX를 타고 여행을 다 끝마치고 난 다음에,\n디젤: 짜잔. 선물이 있었네~\n디젤: 라고 말하면서 서프라이즈를 해주려고 했죠.\n디젤: ···결국은 전해주지 못하게 되었지만요."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line_start": 33,
+          "line_end": 38,
+          "quote": "디젤: 그런데···.\n디젤: 니케가 되어 예전의 짐을 전달받고 보니, 그 안에 이게 있더라고요.\n디젤: 후후, 왜인지는 모르겠는데··· 그걸 보니까 새것으로 두고 싶지 않아서.\n디젤: 선물 포장을 풀고~\n디젤: 혼자 기차 레일도 깔고~\n디젤: 이 장난감 기차도 조립했죠."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__029",
+      "unit_id": "U007",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_동생",
+          "name": "동생",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_디젤",
+          "name": "디젤",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_diesel_04__rln_001"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 디젤이 사고 전 동생의 생일 선물로 사 두었으나 전해주지 못한 장난감 기차를 니케가 된 뒤 조립해 동생이 그리워질 때마다 매일 레일 옆에 내려놓고 굴렸다고 말한다 / 선후·근거: treasurestory_diesel_04에서 과거의 애정과 그리움을 회고한 진술로 다른 이야기 장면과 결합해 등록 대상(char2_동생)을 특정하므로 가능성·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line_start": 21,
+          "line_end": 28,
+          "quote": "디젤: 이 장난감 기차 있잖아요.\n디젤: 사고가 나기 전에,\n디젤: 생일 선물로 사놓은 거였어요.\n디젤: 동생이 이 장난감을 너무 좋아해서.\n디젤: AFX를 타고 여행을 다 끝마치고 난 다음에,\n디젤: 짜잔. 선물이 있었네~\n디젤: 라고 말하면서 서프라이즈를 해주려고 했죠.\n디젤: ···결국은 전해주지 못하게 되었지만요."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line_start": 33,
+          "line_end": 45,
+          "quote": "디젤: 그런데···.\n디젤: 니케가 되어 예전의 짐을 전달받고 보니, 그 안에 이게 있더라고요.\n디젤: 후후, 왜인지는 모르겠는데··· 그걸 보니까 새것으로 두고 싶지 않아서.\n디젤: 선물 포장을 풀고~\n디젤: 혼자 기차 레일도 깔고~\n디젤: 이 장난감 기차도 조립했죠.\n디젤: 그리고 기차를 레일 위에 놓으려는데···.\n디젤: 음.\n디젤: 안되겠더라고요.\n디젤: 정말 이상하게도 레일 위에 올려놓을 수가 없었어요.\n디젤: 그래서 레일 옆에 내려놓고 굴렸답니다.\n디젤: 매일··· 매일.\n디젤: ···그리워질 때마다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__030",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "term",
+          "term_key": "A2__011#E2",
+          "name": "니케",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "target": [
+        {
+          "ref": "surface",
+          "name": "인류",
+          "entity_type": null
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라플라스",
+          "name": "라플라스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "past_before_scene",
+      "anchor": {
+        "kind": "script",
+        "evidence": [
+          {
+            "scene_id": "treasurestory_laplace_03",
+            "line_start": 90,
+            "line_end": 91,
+            "quote": "라플라스: 지금은 자세히 알 수 없지만, 아주 먼 옛날!\n라플라스: 방주가 세워졌던 그 무렵."
+          }
+        ]
+      },
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_laplace_03__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라플라스가 방주가 세워졌던 무렵 니케는 목숨을 걸고 싸워 인류의 보존을 이뤄내고 인류를 위한 수호자이자 인간에게 희망이 되어 주는 히어로였다고 말한다 / 선후·근거: treasurestory_laplace_03에서 방주 건립 무렵의 과거 상태로 진술되며 같은 방향의 다른 기록이 없어 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_laplace_03",
+          "line_start": 90,
+          "line_end": 99,
+          "quote": "라플라스: 지금은 자세히 알 수 없지만, 아주 먼 옛날!\n라플라스: 방주가 세워졌던 그 무렵.\n라플라스: 니케는 존재만으로도 인간에게 희망이 되어주는 존재였다고 한다.\n라플라스: 목숨을 걸고 싸워 인류의 보존이라는 위업을 이뤄내고,\n라플라스: 죽음을 눈앞에 둔 상황에서도,\n라플라스: 인류를 위해! 방주를 위한 수호자가 되어주었던 이들!\n라플라스: 그야말로, 히어로!\n라플라스: 저 슈퍼 그레이트 히어로에나 나올법한,\n라플라스: 진짜 중의 진짜 히어로였다는 얘기다!\n라플라스: 그 시절, 니케는 인류에게 그런 존재였다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__031",
+      "unit_id": "U008",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "surface",
+          "name": "인류",
+          "entity_type": null
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__011#E2",
+          "name": "니케",
+          "entity_type": "faction_or_species"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "conflict_or_hostility",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_라플라스",
+          "name": "라플라스",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_laplace_03__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 라플라스가 지금은 아무도 니케를 히어로라고 생각하지 않으며 니케라는 존재의 필요성에 의문을 느끼는 이들까지 생겨났다고 말한다 / 선후·근거: treasurestory_laplace_03에서 현재 인류 측의 불신·회의 상태를 말하며 인류→니케 방향의 앞 기록이 없어 initial로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_laplace_03",
+          "line_start": 99,
+          "line_end": 107,
+          "quote": "라플라스: 그 시절, 니케는 인류에게 그런 존재였다.\n라플라스: 하지만 지금은 아니다.\n라플라스: 아무도 니케를 히어로라고 생각하지 않는다.\n라플라스: 심지어 니케라는 존재의 필요성에 의문을 느끼고 있는 이들도 생겨났다.\n[CHOICE_START]\n  [OPTION TEXT=\"니케 포비아를 말하는 거구나.\"]\n  [OPTION_END]\n[CHOICE_END]\n라플라스: ···그래."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__032",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_테러파이",
+          "name": "테러파이",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_drake_00__rln_002"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 드레이크가 테러파이가 했던 악행이 자신이 빌런이 되고 싶었던 이유이기도 하다며 오늘은 그 악행을 따라 하겠다고 동경과 호감을 드러낸다 / 선후·근거: treasurestory_drake_00에서는 피규어를 들고 말하므로 다른 장면과 결합해야 애니메이션 캐릭터 테러파이(char2_테러파이)로 특정되어 확신도가 다른 DI3__023__033과 나누고 initial·가능성으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_drake_00",
+          "line_start": 10,
+          "line_end": 11,
+          "quote": "드레이크: 나의 소중한 테러파이가···!\n드레이크는 바닥에 떨어진 빌런 피규어를 황급히 주워들었다."
+        },
+        {
+          "scene_id": "treasurestory_drake_00",
+          "line_start": 19,
+          "line_end": 20,
+          "quote": "드레이크: 오늘은 네놈이 했던 악행을 따라 해야겠다!\n드레이크: 그게 내가 빌런이 되고 싶었던 이유기도 하니까."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line_start": 61,
+          "line_end": 64,
+          "quote": "드레이크: 이건 평범한 빌런 캐릭터 피규어가 아니다.\n드레이크: 현존하는 모든 애니메이션 빌런 캐릭터 중에.\n드레이크: 제일 극악무도한 빌런 캐릭터지.\n드레이크: 마치 나처럼."
+        },
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line_start": 75,
+          "line_end": 76,
+          "quote": "드레이크: 오늘은 최강 빌런 테러파이가 저질렀던 악행들을.\n드레이크: 방주에서 똑같이 저지르고 다닐 거다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__033",
+      "unit_id": "U009",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char2_테러파이",
+          "name": "테러파이",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_드레이크",
+          "name": "드레이크",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_drake_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 드레이크가 테러파이를 현존하는 모든 애니메이션 빌런 캐릭터 중 제일 극악무도하며 최고의 빌런 드레이크를 있게 해 준 캐릭터라고 치켜세운다 / 선후·근거: treasurestory_drake_01에서 애니메이션 빌런 캐릭터임이 직접 드러나므로 장면 결합이 필요한 DI3__023__032와 확신도를 구분해 유력한 해석·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_drake_01",
+          "line_start": 61,
+          "line_end": 69,
+          "quote": "드레이크: 이건 평범한 빌런 캐릭터 피규어가 아니다.\n드레이크: 현존하는 모든 애니메이션 빌런 캐릭터 중에.\n드레이크: 제일 극악무도한 빌런 캐릭터지.\n드레이크: 마치 나처럼.\n[CHOICE_START]\n  [OPTION TEXT=\"··· ···.\"]\n  [OPTION_END]\n[CHOICE_END]\n드레이크: 어떻게 보면 최고의 빌런 드레이크를 있게 해준 캐릭터다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__034",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__001#E1",
+          "name": "방주",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_poli_001__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 주로 무슨 일을 하느냐는 지휘관의 물음에 폴리가 자신은 방주에서 시민들을 보호하고 안전을 책임지고 있는 경찰이라고 밝힌다 / 선후·근거: blabla_poli_001에서 폴리 본인이 방주에서의 직무를 직접 말한다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_poli_001",
+          "line_start": 21,
+          "line_end": 32,
+          "quote": "  [MSG SENDER=\"지휘관\" IS_SENDER=\"true\"]\n    주로 폴리는 무슨 일을 해?\n  [MSG_END]\n  [MSG SENDER=\"폴리\"]\n    저는 방주에서 시민들을 보호하고\n  [MSG_END]\n  [MSG SENDER=\"폴리\"]\n    안전을 책임지고 있는\n  [MSG_END]\n  [MSG SENDER=\"폴리\"]\n    경찰이에영!\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__035",
+      "unit_id": "U010",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2__001#E1",
+          "name": "방주",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_에이드",
+          "name": "에이드",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_poli_03__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 에이드가 폴리는 이곳은 물론 방주의 안전까지 책임지는 대단한 일을 하고 있다고 말한다 / 선후·근거: treasurestory_poli_03에서 제3자인 에이드가 말한 진술이라 폴리 본인의 진술과 나누어 독립 기록으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_poli_03",
+          "line_start": 79,
+          "line_end": 80,
+          "quote": "에이드: 게다가 폴리 아가씨는, 이곳은 물론 방주의 안전까지 책임지고 계시는.\n에이드: 대단한 일을 하고 계시잖아요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__036",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_julia_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 바이올린 관련 소음 신고를 받으면 확인해야 한다는 폴리의 말에 율리아가 자신의 부족함으로 인해 폴리를 번거롭게 해 버렸다며 미안한 마음을 드러낸다 / 선후·근거: treasurestory_julia_02에서 율리아가 폴리를 향해 밝힌 태도로 initial로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_julia_02",
+          "line_start": 27,
+          "line_end": 30,
+          "quote": "폴리: 바이올린 관련 소음 신고라면, 누구인지 뻔하긴 해도,\n폴리: 일단 신고를 받은 이상 확인을 해야 한단 말이졍.\n율리아: 음률의 파도에 휩쓸리는 것은 아직 제가 부족하다는 증거.\n율리아: 제 부족함으로 인해 폴리를 번거롭게 해버렸군요."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__037",
+      "unit_id": "U011",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "char_율리아",
+          "name": "율리아",
+          "entity_type": "character"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affinity_or_trust",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_폴리",
+          "name": "폴리",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_julia_02__rln_002"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 바이올린 소음 신고가 들어오면 확인해야 한다는 폴리가 자신의 부족함으로 번거롭게 했다는 율리아에게 악의가 있어서 그러는 게 아니라는 것 정도는 알고 있다고 이해를 표한다 / 선후·근거: treasurestory_julia_02에서 폴리가 율리아를 향해 밝힌 우호적 이해로 반대 방향인 DI3__023__036과 잇지 않고 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_julia_02",
+          "line_start": 27,
+          "line_end": 31,
+          "quote": "폴리: 바이올린 관련 소음 신고라면, 누구인지 뻔하긴 해도,\n폴리: 일단 신고를 받은 이상 확인을 해야 한단 말이졍.\n율리아: 음률의 파도에 휩쓸리는 것은 아직 제가 부족하다는 증거.\n율리아: 제 부족함으로 인해 폴리를 번거롭게 해버렸군요.\n폴리: 악의가 있어서 그러는 게 아니라는 것 정돈 알고 있어영."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__038",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_츠바이",
+          "name": "츠바이",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미미르_부속_고등학교",
+          "name": "미미르 부속 고등학교",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_츠바이",
+          "name": "츠바이",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "blabla_zwei_001__rln_001"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 츠바이가 메신저에서 자신을 미미르 부속 고등학교 2학년이라고 소개한다 / 선후·근거: blabla_zwei_001에서 학교 이름과 학년을 직접 밝혀 유력한 해석·initial로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "blabla_zwei_001",
+          "line_start": 9,
+          "line_end": 17,
+          "quote": "  [MSG SENDER=\"츠바이\"]\n    미미르 부속 고등학교 2학년\n  [MSG_END]\n  [MSG SENDER=\"츠바이\"]\n    스쿨서클 스쿼드 소속인\n  [MSG_END]\n  [MSG SENDER=\"츠바이\"]\n    츠바이예요\n  [MSG_END]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__039",
+      "unit_id": "U012",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_츠바이",
+          "name": "츠바이",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "entity",
+          "entity_id": "org_미미르_부속_고등학교",
+          "name": "미미르 부속 고등학교",
+          "entity_type": "organization"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "affiliation",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_츠바이",
+          "name": "츠바이",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_zwei_03__rln_002"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 츠바이가 학교에 처음 입학했을 때 시험의 존재를 알고 책갈피를 만들었다며 저희 학교 시험은 늘 어렵고 위험하다고 말해 현재 그 학교에 재학 중임을 드러낸다 / 선후·근거: treasurestory_zwei_03에는 학교·이 학교·저희 학교라는 표기만 나와 다른 장면과 결합해야 미미르 부속 고등학교로 특정되므로 직접 학교명을 밝힌 DI3__023__038과 나누어 가능성·standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_zwei_03",
+          "line_start": 33,
+          "line_end": 41,
+          "quote": "츠바이: ···사실은요.\n츠바이: 그 책갈피··· 학교에 처음 들어왔을 때부터 갖고 있었던 거였어요.\n[CHOICE_START]\n  [OPTION TEXT=\"처음 들어왔을 때부터?\"]\n  [OPTION_END]\n[CHOICE_END]\n츠바이: 네. 학교에 처음 입학했을 때요.\n츠바이: 입학하고 얼마 안 돼서 시험의 존재를 알게 되었는데, 그때 만들었던 것이었어요.\n츠바이: 행운을 가져다주는 물건이라고 해서···."
+        },
+        {
+          "scene_id": "treasurestory_zwei_03",
+          "line_start": 56,
+          "line_end": 62,
+          "quote": "츠바이: 전 이 학교에 오고 나서부터··· 늘 행운을 찾고 싶어 했거든요.\n[CHOICE_START]\n  [OPTION TEXT=\"학교에 오고 나서부터?\"]\n  [OPTION_END]\n[CHOICE_END]\n츠바이: ···네. 저희 학교 시험은 늘 어렵고···.\n츠바이: 위험하니까요."
+        },
+        {
+          "scene_id": "blabla_zwei_001",
+          "line_start": 10,
+          "line_end": 16,
+          "quote": "    미미르 부속 고등학교 2학년\n  [MSG_END]\n  [MSG SENDER=\"츠바이\"]\n    스쿨서클 스쿼드 소속인\n  [MSG_END]\n  [MSG SENDER=\"츠바이\"]\n    츠바이예요"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__040",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_센티",
+          "name": "센티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2I3__001#E20",
+          "name": "마이티 툴즈의 공방",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_플로라",
+          "name": "플로라",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "initial",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_flora_00__rln_003"
+      ],
+      "confidence": "가능성",
+      "rationale": "상태: 플로라가 화분을 만드는 데 란타나님이 도움을 줄 수 있다며 공방으로 가면 만날 수 있다고 말한다 / 선후·근거: treasurestory_flora_00에서는 란타나님이라는 호칭만 나와 다음 장면과 결합해야 센티임이 특정되므로 가능성·initial로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_flora_00",
+          "line_start": 121,
+          "line_end": 128,
+          "quote": "플로라: 정원에는 화분을 만들 도구가 충분하지 않으니,\n플로라: 화분을 만들 수 있는 곳으로 가야겠지요.\n플로라: 란타나님이라면 분명 도움을 주실 수 있을 거예요.\n[CHOICE_START]\n  [OPTION TEXT=\"란타나님?\"]\n  [OPTION_END]\n[CHOICE_END]\n플로라: 예, 공방으로 가면 만나실 수 있습니다."
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line_start": 3,
+          "line_end": 6,
+          "quote": "센티: 어서 오십쇼, 플로라!\n플로라: 안녕하세요, 란타나님.\n[CHOICE_START]\n  [OPTION TEXT=\"역시 센티였구나.\"]"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__041",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_센티",
+          "name": "센티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2I3__001#E20",
+          "name": "마이티 툴즈의 공방",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "claimed",
+      "claimants": [
+        {
+          "ref": "entity",
+          "entity_id": "char_센티",
+          "name": "센티",
+          "entity_type": "character"
+        }
+      ],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_flora_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 센티가 현재 리타 선배가 출장 중이어서 자신이 공방을 오래 비울 수 없다고 밝힌다 / 선후·근거: treasurestory_flora_01에서 센티 본인이 공방을 맡아 지키고 있음을 직접 말해 standalone으로 둔다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line_start": 65,
+          "line_end": 66,
+          "quote": "센티: 제가 직접 다녀오고 싶지만,\n센티: 현재 리타 선배가 출장 중이어서 공방을 오래 비울 수가 없슴다."
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    },
+    {
+      "link_id": "DI3__023__042",
+      "unit_id": "U013",
+      "link_type": "relation",
+      "subject": [
+        {
+          "ref": "entity",
+          "entity_id": "char_센티",
+          "name": "센티",
+          "entity_type": "character"
+        }
+      ],
+      "target": [
+        {
+          "ref": "term",
+          "term_key": "A2I3__001#E20",
+          "name": "마이티 툴즈의 공방",
+          "entity_type": "location"
+        }
+      ],
+      "bidirectional": false,
+      "relation_type": "lore_or_management",
+      "epistemic_status": "established",
+      "claimants": [],
+      "context_scope": "canon",
+      "temporal_anchor": "scene_present",
+      "anchor": null,
+      "progression": "standalone",
+      "prev_link_ids": [],
+      "order_basis": "not_applicable",
+      "memo_ids": [
+        "treasurestory_flora_01__rln_003"
+      ],
+      "confidence": "유력한 해석",
+      "rationale": "상태: 센티가 공방을 찾은 지휘관과 플로라를 맞아 제작을 제안하고 공방의 흙·기본 도구·가마 상태를 안내하며 선반을 열어 재료를 확인하고, 두 사람이 다녀오는 동안 흙과 작업대를 준비해 두겠다고 말하는 등 실제로 공방을 운용한다 / 선후·근거: treasurestory_flora_01의 지문과 행동으로 공방 관리·운용이 확인되어 주장 기록과 나누어 standalone으로 둔다. 흙과 작업대 준비는 L80-L81에서 그렇게 해 두겠다고 말한 데까지다",
+      "supporting_evidence": [
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line_start": 13,
+          "line_end": 17,
+          "quote": "센티: 반장님도 어서 오십쇼!\n센티: 두 분이 공방엔 무슨 일이심까?\n플로라: 화분을 만들기 위해 왔습니다.\n센티: 화분말임까? 어떤 화분임까?\n센티: 말씀만 해주시면, 바로 제작에 들어가겠슴다."
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line_start": 46,
+          "line_end": 52,
+          "quote": "센티: 도자기용 흙은 충분히 있슴다.\n센티: 기본 도구도 있고, 가마도 문제없슴다.\n플로라: 물감과 유약도 있을까요?\n센티: 잠시만 기다려 주십쇼.\n센티: 한번 확인해 보겠슴다.\n달그락- 달그락-\n센티는 공방 한쪽의 선반을 열어 재료들을 확인했다."
+        },
+        {
+          "scene_id": "treasurestory_flora_01",
+          "line_start": 80,
+          "line_end": 81,
+          "quote": "센티: 그럼 저는 그동안 흙과 작업대를 준비해 두겠슴다.\n센티: 두 분이 돌아오시면 바로 반죽과 성형을 할 수 있게 말임다!"
+        }
+      ],
+      "contradicting_evidence": [],
+      "search_hints": []
+    }
+  ],
+  "excluded_memos": [
+    {
+      "unit_id": "U008",
+      "item_id": "white_memory_page_1001223__rln_001",
+      "reason": "관계 아님",
+      "note": "스노우 화이트가 모든 것이 평화로워졌을 때 인류가 니케를 방주의 양산 아래에 함께 머무를 수 있게 해 줄지 속으로 의문을 품는 독백일 뿐, 인류와 니케 사이의 우호나 적대 등 관계 상태를 진술하지 않는다"
+    },
+    {
+      "unit_id": "U011",
+      "item_id": "treasurestory_julia_02__rln_001",
+      "reason": "관계 아님",
+      "note": "율리아가 방주에 돌아와 선율의 움직임을 따라가다 보면 한숨을 쉬는 폴리와 늘 마주쳤다는 반복 조우 경위를 말할 뿐, 우호·적대·지휘 등 두 인물 사이의 관계 상태를 진술하지 않는다"
+    }
+  ],
+  "merge_suggestions": []
+}
