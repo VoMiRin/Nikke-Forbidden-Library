@@ -1,0 +1,171 @@
+{
+  "schema_version": "pass2-audit-0.1.0",
+  "input_sha256": "b20c38d5888fcf480a9e5690ef9aff60a87000805a6a1c226d637366ca35238f",
+  "auditor_family": "gpt",
+  "auditor_model": "gpt-6.3-astra",
+  "auditor_session": "01a27546-f6b9-7e03-8d0c-8648d59be75e",
+  "reviews": [
+    {
+      "audit_id": "DR5__001:U001",
+      "judgment": "맞음",
+      "problems": [],
+      "reason": "1차의 차단 지적 네 건이 모두 해소됐다. 판정 기준과 원문 해석은 그대로이며, 수정된 기록이 원문과 일치해 항목을 맞음으로 판정한다.\nDR5__001__001에 옛 002의 diesel_00__rln_001이 합쳐졌다. diesel_00 L58~60에서 노래를 평한 아이에게 디젤이 “제 동생도 그러던데”라고 한다. 아이가 엄마를 보고 떠난 뒤 지휘관이 깨어나고 디젤이 길 잃은 아이들을 만나는 일을 설명하므로(L73~81, L113~115) 실제 대화로 읽힌다. 혈연을 밝힌 사람은 디젤뿐이다. diesel_02 L70~77, diesel_03 L129~131, diesel_wintersweets_04 L9~14에서도 디젤이 같은 과거의 남매 관계를 회고한다. 디젤→동생 한 방향의 claimed로 묶은 것이 맞다. 같은 메모에서 004는 디젤의 돌봄, 005는 동생이 디젤과 함께 자기를 좋아했다는 디젤의 말로 방향이 구별된다.\nDR5__001__009의 treasurestory_diesel_00 L7~8에서 디젤은 기차를 꺼내고, 서술자는 “그녀의 동생”이라는 말로 두 사람의 혈연을 전제한다. DI 7.1·7.2절에 따라 서술자를 주장자로 적은 쌍방 claimed가 맞다. treasurestory_diesel_04 L24에서는 디젤이 직접 동생을 지칭해 같은 메모의 010은 디젤 쪽 한 방향이다. 두 장면에서 보정된 target은 모두 디젤의 동생으로 확인된다.\nDR5__001__011과 DR5__001__013은 treasurestory_diesel_04__rln_001에 담긴 서로 다른 시기의 마음을 구분했다. 사고 전에는 동생을 기쁘게 하려고 생일 선물을 준비했고(L21~27), 선물을 건네지 못한 뒤에는 니케가 되어 돌려받은 기차를 동생이 그리울 때마다 굴렸다(L28, L34~45). 같은 기차가 등장하지만 선물을 주려던 계획이 무산된 뒤 그 기차로 동생을 추억하게 됐다. 두 기록 모두 디젤이 말로 들려준 과거이므로 past_before_scene이 맞다. L22와 L34가 각각 선물 준비와 기차를 돌려받은 시기를 직접 밝혀 두 script 기준점과 011에서 013으로 이어지는 changes_from을 뒷받침한다.",
+      "evidence": [
+        {
+          "scene_id": "diesel_00",
+          "line": 58,
+          "quote": "어린 아이: 으으 그만···! 누나 노래 진짜 최악이야!"
+        },
+        {
+          "scene_id": "diesel_00",
+          "line": 59,
+          "quote": "디젤: 어머, 제 동생도 그러던데. 제가 그 정도로 못 부르나요?"
+        },
+        {
+          "scene_id": "diesel_00",
+          "line": 73,
+          "quote": "어린 아이: 어? 엄마다!"
+        },
+        {
+          "scene_id": "diesel_00",
+          "line": 76,
+          "quote": "아이가 뛰어가 버렸다."
+        },
+        {
+          "scene_id": "diesel_00",
+          "line": 81,
+          "quote": "디젤: 어머 일어나셨나요?"
+        },
+        {
+          "scene_id": "diesel_00",
+          "line": 114,
+          "quote": "디젤: 길 잃은 꼬마 친구들이나."
+        },
+        {
+          "scene_id": "diesel_00",
+          "line": 115,
+          "quote": "디젤: 잠에 취한, 우리 지휘관 같은 어른 친구분들을 만날 수 있거든요~"
+        },
+        {
+          "scene_id": "diesel_02",
+          "line": 70,
+          "quote": "디젤: 아주 예전에, 동생이 있었기도 했고요."
+        },
+        {
+          "scene_id": "diesel_02",
+          "line": 75,
+          "quote": "디젤: 네. 하늘로 가버렸어요."
+        },
+        {
+          "scene_id": "diesel_02",
+          "line": 77,
+          "quote": "디젤: 저랑 동생이랑 AFX 테러 때 열차에 타고 있었거든요."
+        },
+        {
+          "scene_id": "diesel_03",
+          "line": 129,
+          "quote": "디젤: 아, 동생이 하도 좋아해서 직접 만들어 본 적은 있는데."
+        },
+        {
+          "scene_id": "diesel_03",
+          "line": 130,
+          "quote": "디젤: 세상에, 한 번 먹어보더니 다시는 만들지 말라면서 화를 내는 거 있죠!"
+        },
+        {
+          "scene_id": "diesel_wintersweets_04",
+          "line": 9,
+          "quote": "디젤: 동생이 있었을 때."
+        },
+        {
+          "scene_id": "diesel_wintersweets_04",
+          "line": 10,
+          "quote": "디젤: 동생이 저랑 자는 걸 좋아했었어요."
+        },
+        {
+          "scene_id": "diesel_wintersweets_04",
+          "line": 12,
+          "quote": "디젤: 자장가를 들려줄 때마다 항상 칭얼거려서,"
+        },
+        {
+          "scene_id": "diesel_wintersweets_04",
+          "line": 13,
+          "quote": "디젤: 이것저것 동생이 좋아할 만한 건 전부 다 해봤죠."
+        },
+        {
+          "scene_id": "treasurestory_diesel_00",
+          "line": 7,
+          "quote": "디젤은 상자 속에서 그녀의 동생이 가장 갖고 싶어 했던,"
+        },
+        {
+          "scene_id": "treasurestory_diesel_00",
+          "line": 8,
+          "quote": "[장난감 기차]를 꺼내들었다."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 21,
+          "quote": "디젤: 이 장난감 기차 있잖아요."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 22,
+          "quote": "디젤: 사고가 나기 전에,"
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 23,
+          "quote": "디젤: 생일 선물로 사놓은 거였어요."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 24,
+          "quote": "디젤: 동생이 이 장난감을 너무 좋아해서."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 25,
+          "quote": "디젤: AFX를 타고 여행을 다 끝마치고 난 다음에,"
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 26,
+          "quote": "디젤: 짜잔. 선물이 있었네~"
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 27,
+          "quote": "디젤: 라고 말하면서 서프라이즈를 해주려고 했죠."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 28,
+          "quote": "디젤: ···결국은 전해주지 못하게 되었지만요."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 34,
+          "quote": "디젤: 니케가 되어 예전의 짐을 전달받고 보니, 그 안에 이게 있더라고요."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 43,
+          "quote": "디젤: 그래서 레일 옆에 내려놓고 굴렸답니다."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 44,
+          "quote": "디젤: 매일··· 매일."
+        },
+        {
+          "scene_id": "treasurestory_diesel_04",
+          "line": 45,
+          "quote": "디젤: ···그리워질 때마다."
+        }
+      ],
+      "minor_notes": [
+        "[전환] DR5__001__001 / diesel_02__rln_001 diesel_02 L207~212에서 디젤이 이번에는 동생을 만나러 가겠다고 밝힌 다짐이 빠졌다. DR5__001__007 / diesel_04__rln_001 diesel_04 L21~30의 위령비 방문으로 이어진다.",
+        "DR5__001__012 / treasurestory_diesel_05__rln_002 treasurestory_diesel_05 L158~162에서 디젤이 동생이 배고플까 봐 동생 몫의 사탕을 챙겨 탔다고 회고한다. 디젤이 동생을 배려한 이 진술은 혈연을 확인하는 근거로만 쓰였다."
+      ]
+    }
+  ]
+}

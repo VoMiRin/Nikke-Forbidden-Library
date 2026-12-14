@@ -2,7 +2,7 @@
   "schema_version": "pass2-d-merged-0.1.0",
   "kind": "pair_status",
   "run": "main",
-  "generated_at": "2026-12-14T15:04:55.691Z",
+  "generated_at": "2026-12-14T16:20:48.939Z",
   "pairs": [
     {
       "pair_key": "entity:char_지휘관 || entity:org_중앙_정부_니케_관리부",
@@ -35778,19 +35778,6 @@
       ]
     },
     {
-      "pair_key": "entity:char2_동생 || entity:char_디젤",
-      "bundle_id": "DR1__023",
-      "unit_id": "U004",
-      "wave": 13,
-      "memos": 5,
-      "links": 8,
-      "excluded": 0,
-      "stratum": "multi_steady",
-      "effective_pairs": [
-        "entity:char2_동생 || entity:char_디젤"
-      ]
-    },
-    {
       "pair_key": "entity:char2_잭 || entity:char_크로우",
       "bundle_id": "DR1__023",
       "unit_id": "U005",
@@ -37624,19 +37611,6 @@
       ]
     },
     {
-      "pair_key": "entity:char_디젤 || unres:treasure_story__diesel:동생",
-      "bundle_id": "DI3__023",
-      "unit_id": "U007",
-      "wave": 19,
-      "memos": 2,
-      "links": 3,
-      "excluded": 0,
-      "stratum": "multi_steady",
-      "effective_pairs": [
-        "entity:char2_동생 || entity:char_디젤"
-      ]
-    },
-    {
       "pair_key": "gen:인류 || term:A2__011#E2",
       "bundle_id": "DI3__023",
       "unit_id": "U008",
@@ -37712,19 +37686,6 @@
       "stratum": "multi_steady",
       "effective_pairs": [
         "entity:char_센티 || term:A2I3__001#E20"
-      ]
-    },
-    {
-      "pair_key": "entity:char_디젤 || unres:treasure_story__diesel:남자아이",
-      "bundle_id": "DI3__024",
-      "unit_id": "U001",
-      "wave": 19,
-      "memos": 1,
-      "links": 1,
-      "excluded": 0,
-      "stratum": "single_memo",
-      "effective_pairs": [
-        "entity:char2_동생 || entity:char_디젤"
       ]
     },
     {
@@ -38051,6 +38012,19 @@
       "effective_pairs": [
         "term:A2I3__003#E5 || term:A2I3__003#E5"
       ]
+    },
+    {
+      "pair_key": "entity:char2_동생 || entity:char_디젤",
+      "bundle_id": "DR5__001",
+      "unit_id": "U001",
+      "wave": 20,
+      "memos": 8,
+      "links": 12,
+      "excluded": 0,
+      "stratum": "has_change",
+      "effective_pairs": [
+        "entity:char2_동생 || entity:char_디젤"
+      ]
     }
   ],
   "pair_merge_needed": [
@@ -38221,24 +38195,6 @@
         }
       ],
       "kind": "same_bundle"
-    },
-    {
-      "pair_key": "entity:char2_동생 || entity:char_디젤",
-      "owners": [
-        {
-          "bundle_id": "DR1__023",
-          "unit_id": "U004"
-        },
-        {
-          "bundle_id": "DI3__023",
-          "unit_id": "U007"
-        },
-        {
-          "bundle_id": "DI3__024",
-          "unit_id": "U001"
-        }
-      ],
-      "kind": "cross_bundle"
     }
   ],
   "withdrawn_pairs": [
