@@ -1,29 +1,148 @@
 {
   "schema_version": "pass3-merged-0.1.0",
   "kind": "manifest",
-  "run": "main",
-  "generated_at": "2026-12-11T00:25:25.102Z",
+  "run": "inc3",
+  "generated_at": "2026-12-15T03:46:37.787Z",
+  "increment": "inc_003",
+  "increment_no": 3,
+  "base": {
+    "increment_no": 2,
+    "commit": "ccf1764277a93fce7d826264443d27be4ced3d7f",
+    "manifest_sha256": "07390e8f41eeffab14555370403840d262a35d626865a309c986bea52ecb1b4a"
+  },
+  "carry_counts": {
+    "D": {
+      "now": 12477,
+      "base_verified": 11729,
+      "base_retracted": 583,
+      "passthrough": {
+        "verified": 10684,
+        "retracted": 538
+      },
+      "inherit": 801,
+      "judge": 493,
+      "judge_reasons": {
+        "ambiguous_counterpart": 2,
+        "audit_text_fix": 29,
+        "chain_mate": 94,
+        "changed_fields": 69,
+        "new_memo": 292,
+        "new_pair": 30,
+        "no_counterpart": 25
+      },
+      "chain_mate": 94,
+      "superseded": {
+        "verified": 1045,
+        "retracted": 45
+      },
+      "rejudge_base": 0,
+      "carry_unvalidated": 0,
+      "base_conflict": {
+        "reverted_fix": 7,
+        "revived_retract": 3
+      },
+      "key_changed": 4,
+      "audit_text_fix": {
+        "listed": 29,
+        "in_new": 29,
+        "sole": 11
+      }
+    },
+    "C": {
+      "now": 4614,
+      "base_verified": 4449,
+      "base_retracted": 67,
+      "passthrough": {
+        "verified": 4447,
+        "retracted": 67
+      },
+      "inherit": 0,
+      "judge": 100,
+      "judge_reasons": {
+        "changed_orig": 2,
+        "new_record": 98
+      },
+      "chain_mate": 0,
+      "superseded": {
+        "verified": 0,
+        "retracted": 0
+      },
+      "rejudge_base": 2,
+      "carry_unvalidated": 0,
+      "base_conflict": {},
+      "key_changed": 0,
+      "audit_text_fix": {
+        "listed": 0,
+        "in_new": 0,
+        "sole": 0
+      }
+    },
+    "B": {
+      "now": 406,
+      "base_verified": 404,
+      "base_retracted": 2,
+      "passthrough": {
+        "verified": 403,
+        "retracted": 2
+      },
+      "inherit": 0,
+      "judge": 1,
+      "judge_reasons": {
+        "new_record": 1
+      },
+      "chain_mate": 0,
+      "superseded": {
+        "verified": 0,
+        "retracted": 0
+      },
+      "rejudge_base": 1,
+      "carry_unvalidated": 0,
+      "base_conflict": {},
+      "key_changed": 0,
+      "audit_text_fix": {
+        "listed": 0,
+        "in_new": 0,
+        "sole": 0
+      }
+    }
+  },
+  "groups": [
+    6
+  ],
+  "p3f_last_round": 11,
+  "check_report": "data/graph/pass3/inc3/reflect/check_report.md",
   "inputs": {
-    "data/graph/pass2/d/merged/D_relations.json": "d254eb86b7586aa6851bbfe81b7a14bc02f3ff28fc58edd1f124ed7751b1766a",
-    "data/graph/pass2/c/merged/C_candidates.json": "c66818e5ba6254f1b6956c1764a32feee62358d63ea35ec8bcdf1ba38d19ee6f",
+    "data/graph/pass2/d/merged/D_relations.json": "ae0a256b80f274b0ecf79c8805fffdb1e42a93f022125f308d7636607e3bfcbb",
+    "data/graph/pass2/c/merged/C_candidates.json": "5cdf42cacd39bdb406c24894ac1f25a32cc93b25f8fbc7bd2d6c86c997def94d",
     "data/graph/pass2/merged/B_candidates_a2.json": "c00b345c0dc362aa8270fa5422a7ff676fb443ae03bd9c5b328b6a851d1e9bb4",
-    "data/graph/pass3/main/reflect/overrides.json": "cca67fdb1ca30063144cadfa5a9135981c200ee966163d9c354c0072b487c6e2",
+    "data/graph/pass3/inc3/carry.json": "89c5f344895ad5ebfbeaaf454c2541124924f884a0f95cdddbc630e2c0eb01c0",
+    "data/graph/pass3/inc3/base.json": "b13b0901a8f04636a3f0c9340e33419abd74695a3775432d38bb5744c93ec185",
+    "data/graph/pass3/inc3/plan.json": "78bc1c1f839f6d2522bed125d5b57a2dfb1b1247152673b55c8b7f4487de9e32",
+    "data/graph/pass2/user_entity_merges.json": "c1c815baf5a1ddf01fdc2176666a34172fdc7006fd8d0c23175a7c574a2d49a3",
+    "data/graph/pass2/entities.json": "4889e763944416729164ca40d623113552a254c515c637325cd55870c1e9e830",
+    "data/graph/pass2/terms.json": "ddedfd50357571c47fa9d9d20a32ad1b9380a3a7a0fd194c84c57bbbfba7b893",
+    "data/graph/pass3/inc3/reflect/overrides.json": "24f9673a7ac848f1fc42533d42c724c463340caf3a5c76108917fbdab30cfe08",
     "data/graph/pass3/main/reflect/check_exceptions.json": "98b39f9e790114357a0cd56bb48e051dde7b9a968a37bc68b4350ec1cc62c888",
-    "data/graph/pass3/main/reflect/audit_key_revive.json": "dea6515139deb1eeb919b9ffa49932b965d41b80d0d223fc267e76464fc744a3",
-    "data/graph/pass3/main/reflect/audit_revive_resolved.json": "58e087a2a1a2fbbeab7bf13da5b5774109f7a9c565e97151c9a8d592a22a3b73"
+    "data/graph/pass3/main/reflect/overrides.json": "cca67fdb1ca30063144cadfa5a9135981c200ee966163d9c354c0072b487c6e2",
+    "data/graph/pass3/inc3/reflect/check_exceptions.json": null,
+    "data/graph/pass3/inc3/reflect/audit_key_revive.json": null,
+    "data/graph/pass3/inc3/reflect/audit_revive_resolved.json": null
   },
   "gates": [
-    "고정점 도달",
-    "check 오류 0, 경고 1436",
-    "되살림 감사 30장, 갈림 3건 모두 판정됨"
+    "왕복 확인 통과(바닥 상태 17005)",
+    "판정 층: 회차군 6, 새로 판정 594건이 모두 층에 있다, 감사 전수·도장·갈림 처리·바닥과 부딪힌 기록 확인 통과",
+    "P3F 9~11회차, 고정점 도달",
+    "check 오류 0, 경고 1526",
+    "되살림 감사: 증분 P3F가 되살린 기록 0"
   ],
   "files": {
-    "verified_D_relations.json": "73c15f015d5fa3121e5103a95bfaa79381a5aaf3627cf9c66bac076350dec024",
-    "verified_C_links.json": "61c7406b63ed7064dfc2edc2e5096f5022ea8b39ae57b57d261745417c8d5bab",
-    "verified_B_identities.json": "157d2bc5d13b95897f6b5af0273395d26e3224f9597b1d61686c64c6b9f80df2",
-    "retracted_links.json": "5115f7277e9d3b09a1ff71c4e9a0951de356c9e1de319e426ab17388c4bca66c",
-    "upgrade_candidates.json": "282f703e1bee3458678b63352b45fc065ff3863d561b3d833257f749ce29d615",
-    "alternative_candidates.json": "af92ae8aac8ffa07ab8968fe8823371a296321bba1f80c1a4d9451e34b1e7f90",
-    "reflect_report.md": "fef50de1992279d8d287410a84687a319a5395fa50c2874871c7f80a2fb08517"
+    "verified_D_relations.json": "94492e8168a7ecb1c305ef2efc2e54fff669ddce8f6dfd795df83b7470a0b1d4",
+    "verified_C_links.json": "a1c766d1abbec8763f92365c4a791b820dd5904fa8b6e017d965d8cf49d05efc",
+    "verified_B_identities.json": "35a7ff544654e01f32b9f09bbd7ca1a76b4d46b973bdb8230c9e003330150bb8",
+    "retracted_links.json": "157dd0264110b5c70e6b11acd6178f180fb4032cdaf460c403ea5d00490d9f21",
+    "upgrade_candidates.json": "021842710373ca1c45483d7f5457b685c640535c9b7246a347fddae9a5767d63",
+    "alternative_candidates.json": "68f3c9b2fa2ff20d258952d3babd7f3ed6c3cc39b028116a3a040c433c166f5e",
+    "reflect_report.md": "c8dc055f2f8265c78d328ec4760ae2d8efb7e31ba677b3a319f1655dc0390ebc",
+    "superseded_links.json": "34d0700563af61ff0f34180e1960d57cec74f42a85de46c9a36f080f9fbc595b"
   }
 }
