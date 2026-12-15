@@ -76,7 +76,7 @@ export const reportMarkdown = (rep) => {
   }
   p();
   const ic = rep.input_counts;
-  p(`- 입력 수: 장면 ${ic.scenes} · 이야기 ${ic.titles} · 원문 줄 ${ic.scene_lines} · 확정본 D ${ic.D} · C ${ic.C} · B ${ic.B} · 등록부 ${ic.registry} · 공식 표 ${ic.official} · 표기 묶음 ${ic.terms} · A-2 판정 ${ic.a2} · 미해결 단서 ${ic.open_hooks}`);
+  p(`- 입력 수: 장면 ${ic.scenes} · 이야기 ${ic.titles} · 원문 줄 ${ic.scene_lines} · 확정본 D ${ic.D} · C ${ic.C}${ic.hook_answers ? `(+손 규칙 ${ic.hook_answers})` : ''} · B ${ic.B} · 등록부 ${ic.registry} · 공식 표 ${ic.official} · 표기 묶음 ${ic.terms} · A-2 판정 ${ic.a2} · 미해결 단서 ${ic.open_hooks}`);
   p(`- 근거 인용 대조: 기록 근거 ${rep.quote_check.checked}줄 묶음 대조, 안 맞는 기록 ${rep.quote_check.mismatched} · 대안 근거 ${rep.quote_check.alt_checked} 대조, 안 맞음 ${rep.quote_check.alt_mismatched}(경고)`);
   p();
   // 2
@@ -152,12 +152,14 @@ export const reportMarkdown = (rep) => {
     p('| 규칙 | 종류 | 이름 → 대상 | 바뀐 자리 | 사라진 표면 대상 |');
     p('|---|---|---|---|---|');
     for (const r of hl.rules) {
-      const where = r.kind === 'label_links' ? `장면 ${r.scenes.join(', ')}` : r.kind === 'unknown_links' ? `항목 ${r.items.join(', ')}` : r.kind === 'new_nodes' ? `이야기 ${r.titles.join(', ')}` : `이야기 ${r.titles.length}`;
+      const where = r.kind === 'label_links' ? `장면 ${r.scenes.join(', ')}` : r.kind === 'unknown_links' ? `항목 ${r.items.join(', ')}` : r.kind === 'new_nodes' ? `이야기 ${r.titles.join(', ')}` : r.kind === 'claimant_drops' || r.kind === 'hook_answers' ? `기록 ${r.link_id}` : `이야기 ${r.titles.length}`;
       const nm = `이름 행 ${r.names}${r.names_existing ? `(이미 있음 ${r.names_existing})` : ''}`;
       const changed = r.kind === 'label_links' ? `등장 행 ${r.appearances} · Pass 1 칸 ${r.p1_fields} · 뺀 A-2 판정 ${r.a2_dropped} · ${nm}`
         : r.kind === 'surface_links' ? `기록 ${r.records}: ${r.link_ids.join(', ')} · ${nm}`
           : r.kind === 'new_nodes' ? `쓰는 규칙 ${r.used_by_rules.join(', ') || '-'} · 등장 행 ${r.rows?.appearances ?? 0} · 관계 ${r.rows?.relations ?? 0} · Pass 1 항목 ${r.rows?.p1_items ?? 0} · ${nm}`
-            : r.kind === 'unknown_links' ? `Pass 1 항목 정체 칸 ${r.p1_items}` : nm;
+            : r.kind === 'unknown_links' ? `Pass 1 항목 정체 칸 ${r.p1_items}`
+              : r.kind === 'claimant_drops' ? `뺀 주장자 ${r.drop.join(', ')} · 남은 주장자 ${r.kept}${r.why ? ` · ${r.why}` : ''}`
+                : r.kind === 'hook_answers' ? `확신도 ${r.confidence} · 남은 의문 ${r.remaining ? '있음' : '없음'}` : nm;
       p(`| ${cell(r.id)} | ${r.kind} | ${cell(r.surface)} → ${cell(r.to)} (${cell(where)}) | ${cell(changed)} | ${cell(r.vanished_keys.join(', ') || '-')} |`);
     }
   }

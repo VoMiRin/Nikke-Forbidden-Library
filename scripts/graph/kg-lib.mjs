@@ -22,10 +22,10 @@ import {
   parseChapterTextBlocks,
   resolveBranchOption,
 } from './lib.mjs';
-import { SceneStore, checkQuote, loadByTitle, loadRegistry, loadReleaseDates, readJsonIfExists } from './pass2-lib.mjs';
+import { SceneStore, checkQuote, compareRelease, loadByTitle, loadRegistry, loadReleaseDates, readJsonIfExists } from './pass2-lib.mjs';
 import { extractRawLinesFromNumberedScript } from './validate-output.mjs';
 import { officialResolutions, variantKey } from './pass2-a2.mjs';
-import { withUserAliases } from './pass2-c.mjs';
+import { annotateLinks, clhIndexByScene, normalizeEnd, withUserAliases } from './pass2-c.mjs';
 import { makeCanon, parseCsv, timelineOfScenes } from './pass2-d.mjs';
 import { loadScopes } from './increment-scope.mjs';
 import { PASS3_BASE_INCREMENT_NO } from './pass3-reflect-write.mjs';
@@ -714,6 +714,123 @@ export const bakeGraph = (inputs, dbPath) => {
   const live = { D: inputs.verified.D.filter(keep), C: inputs.verified.C.filter(keep), B: inputs.verified.B.filter(keep) };
   for (const k of ['D', 'C', 'B']) live[k].sort((a, b) => cmpStr(a.link_id, b.link_id));
 
+  // --- 주장자 빼기(claimant_drops, PASS4_VERIFY3 7.1): 확정본은 그대로 두고 살아 있는 D 기록의 주장자만 뺀다 ---
+  const claimDrops = []; // { id, link_id, drop, why, kept }
+  const keptClaimants = new Map(); // link_id → 뺀 뒤 주장자
+  if (ov.claimant_drops != null && !Array.isArray(ov.claimant_drops)) err('OVERRIDES', 'claimant_drops가 배열이 아니다');
+  {
+    const liveDOf = new Map(live.D.map((r) => [r.link_id, r]));
+    // 이름만 있는 주장자는 surface:<이름 열쇠>나 구운 키(surface:<이름 열쇠>@<이야기>)로 가리킨다
+    const claimKey = (c) => (c?.ref === 'entity' ? `entity:${c.entity_id}` : c?.ref === 'term' ? `term:${c.term_key}` : c?.ref === 'surface' ? `surface:${variantKey(c.name ?? '')}` : null);
+    const sameClaim = (ck, k) => Boolean(ck) && (ck === k || (ck.startsWith('surface:') && String(k).startsWith(`${ck}@`)));
+    const seenLinks = new Set();
+    for (const x of Array.isArray(ov.claimant_drops) ? ov.claimant_drops : []) {
+      checkRuleId(x.id, 'claimant_drops');
+      const where = `claimant_drops ${x.id}`;
+      const r = liveDOf.get(x.link_id);
+      if (!r) { err('OVERRIDES', `${where}: 살아 있는 D 기록이 아니다 ${x.link_id}`); continue; }
+      if (seenLinks.has(x.link_id)) { err('OVERRIDES', `${where}: 같은 기록(${x.link_id})에 규칙이 두 번 있다`); continue; }
+      seenLinks.add(x.link_id);
+      const cl = r.claimants ?? [];
+      const drop = Array.isArray(x.drop) ? x.drop : [];
+      let ok = true;
+      if (!drop.length) { err('OVERRIDES', `${where}: drop이 비었다`); ok = false; }
+      const idx = new Set();
+      for (const k of drop) {
+        const hits = cl.map((c, i) => [claimKey(c), i]).filter(([ck]) => sameClaim(ck, k));
+        if (hits.length !== 1 || idx.has(hits[0][1])) { err('OVERRIDES', `${where}: ${k}가 ${x.link_id} 주장자 가운데 정확히 하나가 아니다(${hits.length})`); ok = false; } else idx.add(hits[0][1]);
+      }
+      const rest = cl.filter((_, i) => !idx.has(i));
+      if (ok && !rest.length) { err('OVERRIDES', `${where}: 빼면 ${x.link_id}에 주장자가 하나도 안 남는다`); ok = false; }
+      if (!ok) continue;
+      keptClaimants.set(x.link_id, rest);
+      claimDrops.push({ id: x.id, link_id: x.link_id, drop: [...drop], why: x.why ?? null, kept: rest.length });
+    }
+  }
+  /** D 기록의 주장자(claimant_drops를 입힌 뒤) */
+  const claimantsOfD = (r) => keptClaimants.get(r.link_id) ?? r.claimants ?? [];
+
+  // --- 떡밥 답(hook_answers, PASS4_VERIFY4): 규칙 하나 = 확정본 C와 같은 모양의 떡밥 연결 하나. 확정본은 그대로 두고 live.C에 더한다 ---
+  const hookAns = []; // { id, link_id, item_id, end_key, confidence, remaining }
+  const hookAnsOf = new Map(); // 단서 항목 → 규칙
+  if (ov.hook_answers != null && !Array.isArray(ov.hook_answers)) err('OVERRIDES', 'hook_answers가 배열이 아니다');
+  if (Array.isArray(ov.hook_answers) && ov.hook_answers.length) {
+    const clhUnits = [];
+    for (const [sid, s] of p1Scene) for (const c of s.clues_and_hooks ?? []) clhUnits.push({ item_id: c.item_id, scene_id: sid, line_start: c.line_start, line_end: c.line_end ?? c.line_start });
+    const clhByScene = clhIndexByScene(clhUnits);
+    const clhIds = new Set(clhUnits.map((u) => u.item_id));
+    // lines 끝과 겹치는 항목(pass2-c overlapIndexOf와 같은 규칙). B 공개 근거는 확정본 B에서 읽는다
+    const overlapIndex = new Map();
+    const addOv = (sid, s, e, id) => {
+      if (!Number.isInteger(s) || s < 1) return;
+      if (!overlapIndex.has(sid)) overlapIndex.set(sid, []);
+      overlapIndex.get(sid).push({ line_start: s, line_end: e ?? s, id });
+    };
+    for (const [sid, s] of p1Scene) {
+      for (const e of s.events_and_claims ?? []) addOv(sid, e.line_start, e.line_end, e.item_id);
+      for (const x of [...(s.unknown_speakers ?? []), ...(s.descriptor_speakers ?? [])]) if (x.resolved_in_same_scene_to) addOv(sid, x.resolved_in_same_scene_to.line_start, x.resolved_in_same_scene_to.line_end, x.item_id);
+    }
+    for (const l of inputs.verified.B ?? []) for (const ev of l.supporting_evidence ?? []) if (ev.reveals_identity) addOv(ev.scene_id, ev.line_start, ev.line_end, l.link_id);
+    const sceneStore = { meta: (sid) => (sceneTitle.has(sid) ? { title_id: sceneTitle.get(sid) } : null) };
+    const openSet = new Set((inputs.unresolvedHooks ?? []).map((h) => h.item_id));
+    const takenIds = new Set(inputs.verified.C.map((r) => r.link_id));
+    /** 줄 범위가 장면 안이면 null, 아니면 까닭 */
+    const badRange = (x) => {
+      const lines = linesOf(x?.scene_id);
+      if (!lines) return `장면이 없다 ${x?.scene_id}`;
+      if (!Number.isInteger(x.line_start) || !Number.isInteger(x.line_end) || x.line_start < 1 || x.line_start > x.line_end || x.line_end > lines.length - 1) return `${x.scene_id} 줄 범위가 맞지 않다 L${x.line_start}-${x.line_end}`;
+      return null;
+    };
+    const evRow = (x) => ({ scene_id: x.scene_id, line_start: x.line_start, line_end: x.line_end, quote: linesOf(x.scene_id).slice(x.line_start, x.line_end + 1).join('\n') });
+    const recs = [];
+    for (const x of ov.hook_answers) {
+      checkRuleId(x.id, 'hook_answers');
+      const where = `hook_answers ${x.id}`;
+      let ok = true;
+      const bad = (m) => { err('OVERRIDES', `${where}: ${m}`); ok = false; };
+      if (typeof x.link_id !== 'string' || !/^C90__[A-Za-z0-9]+__\d{3}$/.test(x.link_id)) bad(`link_id가 C90__<영숫자>__<세 자리>가 아니다 ${x.link_id}`);
+      else if (takenIds.has(x.link_id)) bad(`link_id가 확정본이나 다른 규칙과 겹친다 ${x.link_id}`);
+      else takenIds.add(x.link_id);
+      if (!openSet.has(x.item_id)) bad(`open_hooks 입력에 없는 항목이다 ${x.item_id}`);
+      else if (hookAnsOf.has(x.item_id)) bad(`같은 항목(${x.item_id})에 규칙이 둘 있다(${hookAnsOf.get(x.item_id).id})`);
+      else hookAnsOf.set(x.item_id, { id: x.id });
+      let target = null;
+      if (x.to?.item_id != null) {
+        if (!clhIds.has(x.to.item_id)) bad(`to 항목이 clh 항목이 아니다 ${x.to.item_id}`);
+        else target = { ref: 'item', item_id: x.to.item_id };
+      } else {
+        const why = badRange(x.to);
+        if (why) bad(`to ${why}`);
+        else target = { ref: 'lines', scene_id: x.to.scene_id, line_start: x.to.line_start, line_end: x.to.line_end };
+      }
+      if (!Array.isArray(x.evidence) || !x.evidence.length) bad('evidence가 비었다');
+      else for (const e of x.evidence) { const why = badRange(e); if (why) bad(`evidence ${why}`); }
+      if (!['유력한 해석', '가능성'].includes(x.confidence)) bad(`confidence가 유력한 해석 | 가능성이 아니다 ${x.confidence}`);
+      if (!['EXTRACTED', 'INFERRED'].includes(x.evidence_tier)) bad(`evidence_tier가 EXTRACTED | INFERRED가 아니다 ${x.evidence_tier}`);
+      if (typeof x.rationale !== 'string' || !x.rationale.trim()) bad('rationale이 비었다');
+      if (x.remaining !== null && (typeof x.remaining !== 'string' || !x.remaining.trim())) bad('remaining이 null도 글도 아니다');
+      if (!ok) continue;
+      const subject = { ref: 'item', item_id: x.item_id };
+      // 줄 범위가 단서 하나 안에 완전히 들면(normalizeEnd) 확정본처럼 item 참조로 둔다
+      let tn = normalizeEnd(target, clhByScene);
+      if (target.ref === 'lines' && tn.item_id) { target = { ref: 'item', item_id: tn.item_id }; tn = normalizeEnd(target, clhByScene); }
+      const sn = normalizeEnd(subject, clhByScene);
+      if (sn.key === tn.key) { err('OVERRIDES', `${where}: 끝점 둘이 같다 ${sn.key}`); continue; }
+      const [rec] = annotateLinks({ store: sceneStore, releaseDates: inputs.releaseDates, overlapIndex, links: [{
+        link_id: x.link_id, link_type: 'hook', subject: [subject], target: [target], roles: { clue: 'subject', reveal: 'target' }, verdict: '같은 대상', confidence: x.confidence,
+        rationale: x.rationale, supporting_evidence: x.evidence.map(evRow), contradicting_evidence: [], search_hints: [], normalized: { subject: sn, target: tn },
+      }] });
+      recs.push({ ...rec, pass3_status: 'hand_checked', pass3_source: `overrides:${x.id}`, evidence_tier: x.evidence_tier, semantic_validated: true });
+      const h = { id: x.id, link_id: x.link_id, item_id: x.item_id, end_key: tn.key, confidence: x.confidence, remaining: x.remaining };
+      hookAnsOf.set(x.item_id, h);
+      hookAns.push(h);
+    }
+    // 오류로 빠진 규칙의 항목은 open_hooks를 그대로 둔다
+    for (const [k, v] of [...hookAnsOf]) if (!v.link_id) hookAnsOf.delete(k);
+    live.C.push(...recs);
+    live.C.sort((a, b) => cmpStr(a.link_id, b.link_id));
+  }
+
   // 근거 줄에서 공개일 범위(4.5)
   const releaseRange = (evRows) => {
     const titles = [...new Set(evRows.map((e) => sceneTitle.get(e.scene_id)).filter(Boolean))];
@@ -726,7 +843,7 @@ export const bakeGraph = (inputs, dbPath) => {
   const surfOcc = []; // { link_id, side, seq, name, vk, form, titles }
   for (const r of live.D) {
     const segs = String(r.pair_key ?? '').split(' || ');
-    const sides = [['subject', r.subject?.[0], 0], ['target', r.target?.[0], 0], ...(r.claimants ?? []).map((c, i) => ['claimant', c, i])];
+    const sides = [['subject', r.subject?.[0], 0], ['target', r.target?.[0], 0], ...claimantsOfD(r).map((c, i) => ['claimant', c, i])];
     for (const [side, x, seq] of sides) {
       if (x?.ref !== 'surface') continue;
       const vk = variantKey(x.name);
@@ -1023,6 +1140,8 @@ export const bakeGraph = (inputs, dbPath) => {
   }
 
   // --- D 관계 ---
+  /** 기록 참조의 이름. 이름 칸에 내부 ID가 그대로 든 entity 참조는 늦은 합침을 거친 대상의 이름으로(PASS4_VERIFY3 7.2) */
+  const refName = (x) => (x?.ref === 'entity' && x.entity_id && x.name === x.entity_id ? nodes.get(entityKey(x.entity_id))?.name ?? x.name : x?.name);
   const insRel = db.inserter('relations', ['link_id', 'subject_key', 'target_key', 'subject_name', 'target_name', 'pair_key', 'bidirectional', 'relation_type', 'epistemic_status', 'context_scope', 'temporal_anchor', 'anchor', 'progression', 'order_basis', 'chain_id', 'chain_seq', 'confidence', 'evidence_tier', 'semantic_validated', 'pass3_status', 'pass3_source', 'rationale', 'search_hints', 'titles', 'history_min', 'history_max', 'release_min', 'release_max', 'release_missing', 'split_from', 'memo_ids']);
   const insClaim = db.inserter('relation_claimants', ['link_id', 'seq', 'node_key', 'name']);
   const insPrev = db.inserter('relation_prev', ['link_id', 'prev_link_id']);
@@ -1079,13 +1198,13 @@ export const bakeGraph = (inputs, dbPath) => {
     const tlv = (r.timeline_info ?? []).map((x) => x.history_order).filter((x) => typeof x === 'number');
     const rr = releaseRange(ev);
     const titles = [...new Set((r.evidence_scenes ?? []).map((s) => sceneTitle.get(typeof s === 'string' ? s : s.scene_id)).filter(Boolean))].sort(byTitleOrder);
-    insRel([r.link_id, sk, tk, nn(r.subject?.[0]?.name), nn(r.target?.[0]?.name), nn(r.pair_key), b01(r.bidirectional), nn(r.relation_type), nn(r.epistemic_status), nn(r.context_scope), nn(r.temporal_anchor), sortedJson(r.anchor), nn(r.progression), nn(r.order_basis),
+    insRel([r.link_id, sk, tk, nn(refName(r.subject?.[0])), nn(refName(r.target?.[0])), nn(r.pair_key), b01(r.bidirectional), nn(r.relation_type), nn(r.epistemic_status), nn(r.context_scope), nn(r.temporal_anchor), sortedJson(r.anchor), nn(r.progression), nn(r.order_basis),
       inChain.has(r.link_id) ? chainUF.find(r.link_id) : null, inChain.has(r.link_id) ? seqOfD(r.link_id) : null,
       nn(r.confidence), nn(r.evidence_tier), b01(r.semantic_validated), nn(r.pass3_status), nn(r.pass3_source), nn(r.rationale), sortedJson(r.search_hints ?? []), sortedJson(titles),
       tlv.length ? Math.min(...tlv) : null, tlv.length ? Math.max(...tlv) : null, rr.release_min, rr.release_max, rr.release_missing, nn(r.pass3_split_from), sortedJson(r.memo_ids ?? [])]);
-    (r.claimants ?? []).forEach((c, i) => {
+    claimantsOfD(r).forEach((c, i) => {
       const k = c?.ref === 'surface' ? surfKeyOf.get(`${r.link_id}|claimant|${i}`) ?? null : recordRefKey(c, `${where} claimants[${i}]`);
-      insClaim([r.link_id, i, k, nn(c?.name)]);
+      insClaim([r.link_id, i, k, nn(refName(c))]);
     });
     for (const p of [...new Set(r.prev_link_ids ?? [])].sort(cmpStr)) insPrev([r.link_id, p]);
     putEvidence(r.link_id, ev);
@@ -1122,7 +1241,7 @@ export const bakeGraph = (inputs, dbPath) => {
     const ev = evidenceOf('B', r);
     const rr = releaseRange(ev);
     const reveal = ev.filter((e) => e.reveals_identity === true);
-    insId([r.link_id, nn(r.title_id), nn(r.link_type), nn(r.verdict), nn(r.confidence), tk, nn(t?.name), nn(r.evidence_tier), b01(r.semantic_validated), nn(r.pass3_status), nn(r.pass3_source), nn(r.rationale), sortedJson(r.search_hints ?? []), sortedJson(r.release_order),
+    insId([r.link_id, nn(r.title_id), nn(r.link_type), nn(r.verdict), nn(r.confidence), tk, nn(refName(t)), nn(r.evidence_tier), b01(r.semantic_validated), nn(r.pass3_status), nn(r.pass3_source), nn(r.rationale), sortedJson(r.search_hints ?? []), sortedJson(r.release_order),
       minStr(reveal.map((e) => sceneRelease(e.scene_id))), rr.release_min, rr.release_max, rr.release_missing]);
     (r.subject ?? []).forEach((s, i) => {
       if (!itemById.has(s.item_id)) err('MISSING_ITEM', `${where}: 주체 항목 ${s.item_id}이 Pass 1에 없다`);
@@ -1499,7 +1618,14 @@ export const bakeGraph = (inputs, dbPath) => {
   };
   const clusterModes = Object.fromEntries(HOOK_MODES.map((m) => [m, clusterOf(m)]));
   const cm = clusterModes[HOOK_MODES.includes(hookMode) ? hookMode : 'strict'];
-  const openIds = new Set((inputs.unresolvedHooks ?? []).map((h) => h.item_id));
+  // hook_answers(PASS4_VERIFY4 4절): 남은 의문이 없으면 행을 빼고, 있으면 해결됨(남은 의문)으로. inputs.unresolvedHooks는 그대로
+  const openList = [];
+  for (const h of inputs.unresolvedHooks ?? []) {
+    const a = hookAnsOf.get(h.item_id);
+    if (!a) openList.push(h);
+    else if (a.remaining !== null) openList.push({ ...h, status: '해결됨(남은 의문)', note: a.remaining, budget_exhausted: 0, clue_links: [...new Set([...(h.clue_links ?? []), a.link_id])].sort(cmpStr) });
+  }
+  const openIds = new Set(openList.map((h) => h.item_id));
   const endSortKey = (k) => {
     const e = ends.get(k);
     const rd = sceneRelease(e.scene_id);
@@ -1544,7 +1670,7 @@ export const bakeGraph = (inputs, dbPath) => {
     }
   }
   const insOpen = db.inserter('open_hooks', ['item_id', 'scene_id', 'title_id', 'clue_category', 'keyword', 'status', 'note', 'budget_exhausted', 'clue_links', 'cluster_id']);
-  for (const h of [...(inputs.unresolvedHooks ?? [])].sort((a, b) => cmpStr(a.item_id, b.item_id))) {
+  for (const h of [...openList].sort((a, b) => cmpStr(a.item_id, b.item_id))) {
     insOpen([h.item_id, nn(h.scene_id), nn(h.title_id), nn(h.clue_category), nn(h.keyword), nn(h.status), nn(h.note), b01(h.budget_exhausted), sortedJson(h.clue_links ?? []), cm.idOf.get(`item:${h.item_id}`) ?? null]);
     const txt = [h.keyword, h.note].filter(Boolean).join(' ');
     if (txt) ftsItems.push([txt, 'open_hook', h.item_id]);
@@ -1606,7 +1732,7 @@ export const bakeGraph = (inputs, dbPath) => {
   const tableN = (t) => db.get(`SELECT count(*) AS n FROM ${t}`).n;
   const excN = (k) => excluded.filter((x) => x.kind === k).length;
   for (const [k, t] of [['D', 'relations'], ['C', 'hooks'], ['B', 'identities']]) {
-    const total = inputs.verified[k].length;
+    const total = inputs.verified[k].length + (k === 'C' ? hookAns.length : 0); // C는 손 규칙(hook_answers)으로 더한 연결도 센다
     const got = tableN(t);
     if (total !== got + excN(k)) err('COUNT', `${k}: 확정본 ${total} ≠ 표 ${got} + 제외 ${excN(k)}`);
   }
@@ -1660,7 +1786,7 @@ export const bakeGraph = (inputs, dbPath) => {
 
   // --- 보고서 재료(7.2) ---
   const inputCounts = {
-    scenes: corpus.scenes.size, titles: corpus.titles.length, scene_lines: lineTotal, D: inputs.verified.D.length, C: inputs.verified.C.length, B: inputs.verified.B.length,
+    scenes: corpus.scenes.size, titles: corpus.titles.length, scene_lines: lineTotal, D: inputs.verified.D.length, C: inputs.verified.C.length, hook_answers: hookAns.length, B: inputs.verified.B.length,
     registry: inputs.registry.size, official: (official.entities ?? []).length, terms: terms.length, a2: (inputs.a2 ?? []).length, open_hooks: (inputs.unresolvedHooks ?? []).length,
   };
   // 지난 굽기(지금 쓰는 그래프의 manifest.json counts)와 행 수가 다른 표
@@ -1724,6 +1850,8 @@ export const bakeGraph = (inputs, dbPath) => {
         records: h.stats.records.size, link_ids: [...h.stats.records].sort(cmpStr), names: h.stats.names, names_existing: h.stats.names_existing, vanished_keys: [...h.stats.vanished].sort(cmpStr) })).concat(
         newNodes.map((x) => ({ id: x.id, kind: 'new_nodes', surface: x.name, to: x.node_key, scenes: [], titles: x.titles, names: x.stats.names, used_by_rules: x.stats.used_by_rules, rows: x.stats.rows, vanished_keys: [] })),
         unkLinks.map((h) => ({ id: h.id, kind: 'unknown_links', surface: '???', to: h.to, scenes: [], titles: [], items: h.items, p1_items: h.stats.items, vanished_keys: [] })),
+        claimDrops.map((x) => ({ id: x.id, kind: 'claimant_drops', surface: '주장자', to: x.drop.join(', '), scenes: [], titles: [], link_id: x.link_id, drop: x.drop, kept: x.kept, why: x.why, vanished_keys: [] })),
+        hookAns.map((x) => ({ id: x.id, kind: 'hook_answers', surface: x.item_id, to: x.end_key, scenes: [], titles: [], link_id: x.link_id, confidence: x.confidence, remaining: x.remaining !== null, vanished_keys: [] })),
       ),
       self_loops: linkSelfLoops.sort((a, b) => cmpStr(a.link_id, b.link_id)),
     },
@@ -1783,6 +1911,15 @@ export const writeGraph = ({ kgDir = KG_DIR, now = new Date() } = {}) => {
   return manifest;
 };
 
+const INTERNAL_ID_RE = /^(char2?|squad|org)_/;
+/** 이름 칸(관계 두 끝·주장자·정체 대상)에 남은 내부 ID 꼴(PASS4_VERIFY3 7.2) */
+export const internalIdNames = (db) => [
+  ...db.all('SELECT link_id AS id, subject_name AS name FROM relations ORDER BY link_id').map((r) => ({ col: 'relations.subject_name', ...r })),
+  ...db.all('SELECT link_id AS id, target_name AS name FROM relations ORDER BY link_id').map((r) => ({ col: 'relations.target_name', ...r })),
+  ...db.all("SELECT link_id || '#' || seq AS id, name FROM relation_claimants ORDER BY link_id, seq").map((r) => ({ col: 'relation_claimants.name', ...r })),
+  ...db.all('SELECT link_id AS id, target_name AS name FROM identities ORDER BY link_id').map((r) => ({ col: 'identities.target_name', ...r })),
+].filter((x) => typeof x.name === 'string' && INTERNAL_ID_RE.test(x.name));
+
 /** check: 지금 쓰는 파일이 manifest.json과 맞는지, 입력이 그 뒤 바뀌었는지 */
 export const checkGraph = ({ kgDir = KG_DIR, currentInputs = null } = {}) => {
   const errors = [];
@@ -1798,6 +1935,7 @@ export const checkGraph = ({ kgDir = KG_DIR, currentInputs = null } = {}) => {
   for (const [t, nRows] of Object.entries(man.counts ?? {})) if (counts[t] !== nRows) errors.push({ code: 'COUNT', msg: `${t}: 행 수 ${counts[t]} ≠ manifest ${nRows}` });
   const db = openDb(dbPath, { readOnly: true });
   const metaInputs = JSON.parse(db.get("SELECT value FROM meta WHERE key = 'inputs'")?.value ?? '{}');
+  for (const x of internalIdNames(db)) errors.push({ code: 'ID_NAME', msg: `${x.col} ${x.id}: 이름 칸에 내부 ID가 남았다(${x.name})` });
   db.close();
   if (currentInputs) {
     const changed = Object.keys({ ...metaInputs, ...currentInputs }).filter((k) => metaInputs[k] !== currentInputs[k]).sort(cmpStr);

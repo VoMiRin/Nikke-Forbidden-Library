@@ -195,18 +195,19 @@ export const renderExcerpt = (byScene, sceneOf, lines) => {
 // ---------------------------------------------------------------------------
 // 4.6 묶음
 
-export const bundleText = (bundleId, cards) => `{"bundle_id":${JSON.stringify(bundleId)},"cards":[\n${cards.map((c) => JSON.stringify(visibleCard(c))).join(',\n')}\n]}\n`;
+export const bundleText = (bundleId, cards, visible = visibleCard) => `{"bundle_id":${JSON.stringify(bundleId)},"cards":[\n${cards.map((c) => JSON.stringify(visible(c))).join(',\n')}\n]}\n`;
 
 /**
  * 회차 하나의 묶음. 같은 이야기 카드는 같은 묶음, 카드 maxCards장·발췌 maxChars자를 넘기지 않게 이야기 차례로 채운다.
  * 2회차는 이야기 차례와 카드 차례를 모두 거꾸로 한다. → [{ bundle_id, titles, card_ids, chars, sha256, json, excerpt }]
+ * 다른 카드 종류는 범위(rangesFor)·같이 둘 무리(groupOf, 기본은 이야기)·주는 칸(visible)을 바꿔 쓴다
  */
-export const packBundles = ({ cards, pass, run, sceneOf, lines, limits = LIMITS }) => {
-  const rangesOf = new Map(cards.map((c) => [c.card_id, cardRanges(c, lines)]));
+export const packBundles = ({ cards, pass, run, sceneOf, lines, limits = LIMITS, rangesFor = cardRanges, groupOf = (c) => c.title_id, visible = visibleCard }) => {
+  const rangesOf = new Map(cards.map((c) => [c.card_id, rangesFor(c, lines)]));
   const textOf = (cs) => renderExcerpt(unionRanges(cs.map((c) => rangesOf.get(c.card_id))), sceneOf, lines);
   const fits = (cs) => cs.length <= limits.maxCards && textOf(cs).length <= limits.maxChars;
   const stories = [];
-  for (const c of cards) { if (stories.at(-1)?.[0].title_id !== c.title_id) stories.push([]); stories.at(-1).push(c); }
+  for (const c of cards) { if (!stories.length || groupOf(stories.at(-1)[0]) !== groupOf(c)) stories.push([]); stories.at(-1).push(c); }
   if (pass === 2) { stories.reverse(); for (const s of stories) s.reverse(); }
   const groups = [];
   let cur = [];
@@ -220,7 +221,7 @@ export const packBundles = ({ cards, pass, run, sceneOf, lines, limits = LIMITS 
   close();
   return groups.map((cs, i) => {
     const bundleId = `${run}_p${pass}_${pad(i + 1, 3)}`;
-    const json = bundleText(bundleId, cs);
+    const json = bundleText(bundleId, cs, visible);
     const excerpt = textOf(cs);
     return { bundle_id: bundleId, titles: [...new Set(cs.map((c) => c.title_id))], card_ids: cs.map((c) => c.card_id), chars: excerpt.length, sha256: sha256(`${json}\u0000${excerpt}`), json, excerpt };
   });
@@ -258,7 +259,16 @@ export const perCardChars = (card, lines) => {
 // ---------------------------------------------------------------------------
 // 6절 형식 검사
 
-const isStr = (s) => typeof s === 'string' && s.trim().length > 0;
+export const isStr = (s) => typeof s === 'string' && s.trim().length > 0;
+
+/** 인용 한 줄 검사(6절): 줄에 그대로 있고, 네 글자보다 짧으면 그 줄 대사 전체. 문제가 있으면 [코드, 글], 없으면 null */
+export const quoteProblem = (l, quote, where) => {
+  const q = String(quote ?? '').trim();
+  const text = String(l.text ?? '');
+  if (!q || !text.includes(q)) return ['QUOTE_MISMATCH', `${where}에 인용이 그대로 없다`];
+  if ([...q].length < 4 && q !== stripSpeaker(text, l.speaker) && q !== text.trim()) return ['QUOTE_SHORT', `네 글자보다 짧은 인용은 그 줄 대사 전체여야 한다: '${q}'`];
+  return null;
+};
 
 /**
  * @param {{bundle:{bundle_id, cards}, shard:any, titleOf:(sid)=>string|null, lineOf:(sid, n)=>{text, speaker}|null}} x
@@ -303,10 +313,8 @@ export const checkShard = ({ bundle, shard, titleOf, lineOf }) => {
         if (titleOf(e?.scene_id) !== c.title_id) { err('QUOTE_SCENE', w, `${e?.scene_id}는 이 카드 이야기의 장면이 아니다`); return; }
         const l = Number.isInteger(e.line) ? lineOf(e.scene_id, e.line) : null;
         if (!l) { err('QUOTE_LINE', w, `${e.scene_id} L${e.line} 줄이 없다`); return; }
-        const q = String(e.quote ?? '').trim();
-        const text = String(l.text ?? '');
-        if (!q || !text.includes(q)) { err('QUOTE_MISMATCH', w, `${e.scene_id} L${e.line}에 인용이 그대로 없다`); return; }
-        if ([...q].length < 4 && q !== stripSpeaker(text, l.speaker) && q !== text.trim()) err('QUOTE_SHORT', w, `네 글자보다 짧은 인용은 그 줄 대사 전체여야 한다: '${q}'`);
+        const bad = quoteProblem(l, e.quote, `${e.scene_id} L${e.line}`);
+        if (bad) err(bad[0], w, bad[1]);
       });
     }
   }
@@ -318,7 +326,7 @@ export const checkShard = ({ bundle, shard, titleOf, lineOf }) => {
 // 5절 명령 감시
 
 const WRAP_RE = /^(?:\S*\/)?(?:ba|z)?sh\s+-l?c\s+(?:'([\s\S]*)'|"([\s\S]*)")$/;
-const SHOW_RE = /^(?:\S*\/)?node\s+(?:\.\/)?scripts\/graph\/pass3\.mjs\s+show\s+(?:'([^']*)'|"([^"]*)"|([^\s'"]+))(?:\s+\d+\s+\d+)?$/;
+export const SHOW_RE = /^(?:\S*\/)?node\s+(?:\.\/)?scripts\/graph\/pass3\.mjs\s+show\s+(?:'([^']*)'|"([^"]*)"|((?:\\ |[^\s'"])+))(?:\s+\d+\s+\d+)?$/;
 
 /** codex --json 이벤트의 셸 명령(item.id마다 하나) */
 export const commandsOf = (eventsText) => {
@@ -332,17 +340,23 @@ export const commandsOf = (eventsText) => {
   return [...byId.values()];
 };
 
+/** 셸 감싸기(`zsh -lc '…'`)를 벗긴다 */
+export const unwrapCommand = (cmd) => {
+  const s = String(cmd ?? '').trim();
+  const m = WRAP_RE.exec(s);
+  if (!m) return s;
+  return m[1] !== undefined ? m[1].replace(/'\\''/g, "'") : m[2].replace(/\\(["\\$`])/g, '$1');
+};
+
 /** 셸 감싸기와 `cd … &&`를 벗겨 보고, 그 묶음 이야기 장면의 `pass3.mjs show`만 이은 것이면 true */
 export const commandAllowed = (cmd, allowedScenes) => {
-  let s = String(cmd ?? '').trim();
-  const m = WRAP_RE.exec(s);
-  if (m) s = m[1] !== undefined ? m[1].replace(/'\\''/g, "'") : m[2].replace(/\\(["\\$`])/g, '$1');
+  const s = unwrapCommand(cmd);
   if (/[|<>`]|\$\(/.test(s)) return false;
   const parts = s.split(/&&|;|\n/).map((x) => x.trim()).filter(Boolean).filter((x) => !/^cd(\s|$)/.test(x));
   if (!parts.length) return false;
   return parts.every((p) => {
     const r = SHOW_RE.exec(p);
-    return Boolean(r) && allowedScenes.has(r[1] ?? r[2] ?? r[3]);
+    return Boolean(r) && allowedScenes.has(r[1] ?? r[2] ?? r[3].replace(/\\ /g, ' '));
   });
 };
 
@@ -356,7 +370,7 @@ export const personOf = (idx, answer, title) => {
   const keys = [...new Set([...(idx.global.get(vk) ?? []), ...(idx.scoped.get(`${vk}\u0000${title}`) ?? [])])].sort(cmpStr);
   return { name: answer.person, vk, entity: keys.length === 1 ? keys[0] : null, candidates: keys };
 };
-const samePerson = (a, b) => Boolean(a && b && (a.entity || b.entity ? a.entity === b.entity : a.vk === b.vk));
+export const samePerson = (a, b) => Boolean(a && b && (a.entity || b.entity ? a.entity === b.entity : a.vk === b.vk));
 
 /**
  * @param {{cards, p1: Map(card_id → 답), p2: Map(card_id → 답), names}} x

@@ -1,0 +1,147 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bundle_id",
+    "answers"
+  ],
+  "properties": {
+    "bundle_id": {
+      "type": "string"
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "card_id",
+          "facts"
+        ],
+        "properties": {
+          "card_id": {
+            "type": "string"
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "subject",
+                "target",
+                "relation_type",
+                "clue_type",
+                "basis",
+                "claimant",
+                "weight",
+                "line_start",
+                "line_end",
+                "quote_line",
+                "quote"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "RELATION",
+                    "CLUE",
+                    "SPEAKER"
+                  ]
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "target": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "relation_type": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "affiliation",
+                        "command_or_hierarchy",
+                        "status_or_rank",
+                        "affinity_or_trust",
+                        "conflict_or_hostility",
+                        "kinship_or_creation",
+                        "identity_or_naming",
+                        "origin_or_transformation",
+                        "lore_or_management"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "clue_type": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "OPEN_QUESTION",
+                        "PAST_EVENT",
+                        "LORE",
+                        "ITEM_OR_CODE",
+                        "TRAIT"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "basis": {
+                  "type": "string",
+                  "enum": [
+                    "SHOWN",
+                    "CLAIMED"
+                  ]
+                },
+                "claimant": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "weight": {
+                  "type": "string",
+                  "enum": [
+                    "KEY",
+                    "MINOR"
+                  ]
+                },
+                "line_start": {
+                  "type": "integer"
+                },
+                "line_end": {
+                  "type": "integer"
+                },
+                "quote_line": {
+                  "type": "integer"
+                },
+                "quote": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

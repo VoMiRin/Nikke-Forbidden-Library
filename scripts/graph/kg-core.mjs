@@ -847,20 +847,20 @@ export const formatHook = (g, id, ctx = newCtx(), { head = false } = {}) => {
   if (r.release_result) parts.push(`공개 앞뒤: ${r.release_result}`);
   const l1 = `${pre}[단서 ${id}] ${parts.join(' · ')}`;
   if (head) return [l1];
-  const out = [l1, `  확신도 ${r.confidence} · ${LABELS.evidence_tier[r.evidence_tier] ?? r.evidence_tier} · ${r.semantic_validated ? 'Pass 3 검증' : '[미검증]'}`];
+  const out = [l1, `  확신도 ${r.confidence} · ${LABELS.evidence_tier[r.evidence_tier] ?? r.evidence_tier} · ${r.pass3_status === 'hand_checked' ? '원문 확인' : r.semantic_validated ? 'Pass 3 검증' : '[미검증]'}`];
   if (r.rationale) out.push(`  설명: ${cut(oneLine(r.rationale), LIMITS.rationaleChars)}`);
   out.push(...evidenceLines(g, ctx, evidenceOf(g, id)));
   out.push(...altLines(g, ctx, id));
   return out;
 };
 
-/** 아직 안 풀린 단서(Pass 2 판정) */
+/** 아직 안 풀린 단서(Pass 2 판정). 손 규칙(hook_answers, C90)이 일부를 푼 것은 원문 확인 */
 export const formatOpenHook = (g, itemId, ctx = newCtx(), { head = false } = {}) => {
   const r = openRow(g, itemId);
   if (!r) return [`[안 풀린 단서 ${itemId}] (그래프에 없음)`];
   touchScene(g, ctx, r.scene_id);
   const it = itemRow(g, itemId);
-  const l1 = `[안 풀린 단서 ${itemId}] ${r.keyword ?? ''} — ${r.status} · ${loc(r.scene_id, it?.line_start, it?.line_end)}  (Pass 2 판정)`;
+  const l1 = `[안 풀린 단서 ${itemId}] ${r.keyword ?? ''} — ${r.status} · ${loc(r.scene_id, it?.line_start, it?.line_end)}  (${parseJson(r.clue_links, []).some((x) => x.startsWith('C90__')) ? '원문 확인' : 'Pass 2 판정'})`;
   if (head || !r.note) return [l1];
   return [l1, `  ${cut(oneLine(r.note), LIMITS.rationaleChars)}`];
 };

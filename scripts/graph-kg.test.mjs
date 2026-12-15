@@ -908,3 +908,205 @@ test('kg: new_nodes·unknown_links가 빈 배열이면 내용 해시가 같다',
   assert.equal(b.contentHash, a.contentHash);
   for (const x of [a, b]) x.db.close();
 });
+
+// ---------------------------------------------------------------------------
+// 그래프 검증 3(GRAPH_RAG_PASS4_VERIFY3) 7절: 주장자 빼기(claimant_drops)·이름 칸의 내부 ID
+
+/** D1__001__001에 주장자 셋(가나다·라마바·이름만 있는 TV 소리) */
+const withClaimants = () => {
+  const inp = fakeInputs();
+  inp.verified.D[0].claimants = [ent('char_가', '가나다'), ent('char_나', '라마바'), surf('TV 소리')];
+  return inp;
+};
+
+test('kg: claimant_drops — 주장자를 빼고 seq를 0부터 다시 매기며, 뺀 이름만 있는 주장자는 대상·이름 표에도 없다', () => {
+  const inp = withClaimants();
+  inp.overrides.claimant_drops = [{ id: 'cd1', link_id: 'D1__001__001', drop: ['entity:char_가', 'surface:tv소리@title_a'], why: '되살린 기록에 남은 주장자' }];
+  const r = bake(inp);
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.all("SELECT seq, node_key, name FROM relation_claimants WHERE link_id = 'D1__001__001' ORDER BY seq"), [{ seq: 0, node_key: 'entity:char_나', name: '라마바' }]);
+  // 같은 이름의 주장자가 D1__002__001에도 있어 표면 대상은 남지만, 그 기록 수에는 D1__001__001이 없다
+  assert.equal(JSON.parse(r.one("SELECT attrs FROM nodes WHERE node_key = 'surface:tv소리@title_a'").attrs).record_count, 1);
+  const h = r.report.hand_links.rules.find((x) => x.id === 'cd1');
+  assert.deepEqual([h.kind, h.link_id, h.drop, h.kept], ['claimant_drops', 'D1__001__001', ['entity:char_가', 'surface:tv소리@title_a'], 1]);
+  const md = reportMarkdown({ ...r.report, generated_at: 'x', elapsed_sec: 0, file_bytes: 0, table_bytes: null, twice: false, twice_same: null, gates: [], inputs: {}, errors: [], warnings: [] });
+  assert.match(md, /\| cd1 \| claimant_drops \| 주장자 → entity:char_가, surface:tv소리@title_a \(기록 D1__001__001\) \| 뺀 주장자 entity:char_가, surface:tv소리@title_a · 남은 주장자 1 · 되살린 기록에 남은 주장자 \|/);
+  r.db.close();
+  // 이름만 있는 주장자가 한 기록에만 있으면 표면 대상·이름 행이 사라진다
+  const inp2 = withClaimants();
+  inp2.verified.D[3].claimants = [];
+  inp2.overrides.claimant_drops = [{ id: 'cd1', link_id: 'D1__001__001', drop: ['surface:tv소리'], why: '시험' }];
+  const r2 = bake(inp2);
+  assert.deepEqual(r2.errors, []);
+  assert.equal(r2.one("SELECT count(*) AS n FROM nodes WHERE node_key LIKE 'surface:tv소리%'").n, 0);
+  assert.equal(r2.one("SELECT count(*) AS n FROM names WHERE name = 'TV 소리'").n, 0);
+  assert.deepEqual(r2.all("SELECT seq, node_key FROM relation_claimants WHERE link_id = 'D1__001__001' ORDER BY seq"), [{ seq: 0, node_key: 'entity:char_가' }, { seq: 1, node_key: 'entity:char_나' }]);
+  r2.db.close();
+});
+
+test('kg: claimant_drops 오류 — 살아 있는 D 기록 아님, 정확히 하나가 아님, 하나도 안 남음, 같은 기록 두 번, id 겹침', () => {
+  const run = (drops, extra = {}) => { const i = withClaimants(); Object.assign(i.overrides, { claimant_drops: drops }, extra); const x = bake(i); x.db.close(); return x.errors.filter((e) => e.code === 'OVERRIDES').map((e) => e.msg); };
+  assert.ok(run([{ id: 'x', link_id: 'D1__009__009', drop: ['entity:char_가'] }]).some((m) => m.includes('살아 있는 D 기록이 아니다')));
+  assert.ok(run([{ id: 'x', link_id: 'D1__001__001', drop: ['entity:char_없음'] }]).some((m) => m.includes('정확히 하나가 아니다')));
+  assert.ok(run([{ id: 'x', link_id: 'D1__001__001', drop: ['entity:char_가', 'entity:char_가'] }]).some((m) => m.includes('정확히 하나가 아니다')));
+  assert.ok(run([{ id: 'x', link_id: 'D1__001__002', drop: ['entity:char_가'] }]).some((m) => m.includes('하나도 안 남는다')));
+  assert.ok(run([{ id: 'x', link_id: 'D1__001__001', drop: ['entity:char_가'] }, { id: 'y', link_id: 'D1__001__001', drop: ['entity:char_나'] }]).some((m) => m.includes('규칙이 두 번')));
+  assert.ok(run([{ id: 'x', link_id: 'D1__001__001', drop: ['entity:char_가'] }], { scoped_names: [{ id: 'x', surface: '별명', titles: ['title_b'], to: 'entity:char_가' }] }).some((m) => m.includes('id가 겹친다')));
+  assert.deepEqual(run([{ id: 'x', link_id: 'D1__001__001', drop: ['entity:char_가'] }]), []);
+});
+
+test('kg: claimant_drops가 빈 배열이면 내용 해시가 같다', () => {
+  const a = bake(fakeInputs());
+  const inp = fakeInputs();
+  inp.overrides.claimant_drops = [];
+  const b = bake(inp);
+  assert.deepEqual(b.errors, []);
+  assert.equal(b.contentHash, a.contentHash);
+  for (const x of [a, b]) x.db.close();
+});
+
+test('kg: 이름 칸에 든 내부 ID는 대상 이름으로 바꾸고, 다른 이름은 그대로, check는 남은 내부 ID를 오류로 낸다', () => {
+  const inp = fakeInputs();
+  const d = inp.verified.D[0];
+  Object.assign(d, { subject: [ent('char_가', 'char_가')], target: [ent('char_나', 'char_나 친구')], claimants: [ent('char_나', 'char_나')] });
+  inp.verified.B[0].target = [ent('char_가', 'char_가')];
+  const r = bake(inp);
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.one("SELECT subject_name, target_name FROM relations WHERE link_id = 'D1__001__001'"), { subject_name: '가나다', target_name: 'char_나 친구' });
+  assert.equal(r.one("SELECT name FROM relation_claimants WHERE link_id = 'D1__001__001'").name, '라마바');
+  assert.equal(r.one("SELECT target_name FROM identities WHERE link_id = 'B1__title_b__001'").target_name, '가나다');
+  r.db.close();
+  // 이름만 있는 끝점이 내부 ID 꼴이면 그대로 남고 check가 오류로 낸다
+  const kgDir = tmpDir();
+  const buildDir = path.join(kgDir, 'build');
+  fs.mkdirSync(buildDir);
+  const inp2 = fakeInputs();
+  inp2.verified.D[3].claimants = [surf('org_비밀')];
+  const res = bakeGraph(inp2, path.join(buildDir, DB_NAME));
+  assert.deepEqual(res.errors, []);
+  fs.writeFileSync(path.join(buildDir, 'report.json'), JSON.stringify({ content_hash: res.contentHash, errors: [], gates: [], inputs: {} }));
+  writeGraph({ kgDir });
+  const c = checkGraph({ kgDir });
+  assert.deepEqual(c.errors.map((e) => [e.code, e.msg]), [['ID_NAME', 'relation_claimants.name D1__002__001#0: 이름 칸에 내부 ID가 남았다(org_비밀)']]);
+  assert.deepEqual(checkGraph({ kgDir: (() => { const k = tmpDir(); fs.mkdirSync(path.join(k, 'build')); const x = bakeGraph(fakeInputs(), path.join(k, 'build', DB_NAME)); fs.writeFileSync(path.join(k, 'build', 'report.json'), JSON.stringify({ content_hash: x.contentHash, errors: [], gates: [], inputs: {} })); writeGraph({ kgDir: k }); return k; })() }).errors, []);
+});
+
+// ---------------------------------------------------------------------------
+// 그래프 검증 4(GRAPH_RAG_PASS4_VERIFY4) 7절: 떡밥 답(hook_answers)
+
+/** 열린 단서 둘(c_00__clh_003 풀림 시험, a_01__clh_001 일부만 풀림 시험) */
+const withOpenHooks = () => {
+  const inp = fakeInputs();
+  inp.unresolvedHooks.push({ item_id: 'a_01__clh_001', scene_id: 'a_01', title_id: 'title_a', clue_category: 'foreshadowing', keyword: '단서', status: '짝 없음', note: '[검색 예산 소진] 단서가 무엇인지', budget_exhausted: true, clue_links: ['C1__001__002'] });
+  return inp;
+};
+const hookRule = (extra = {}) => ({ id: 'hk1', link_id: 'C90__hk__001', item_id: 'c_00__clh_003', to: { scene_id: 'b_00', line_start: 2, line_end: 2 }, evidence: [{ scene_id: 'c_00', line_start: 3, line_end: 3 }, { scene_id: 'b_00', line_start: 1, line_end: 2 }],
+  confidence: '유력한 해석', evidence_tier: 'EXTRACTED', remaining: null, rationale: '질문: 수수께끼 / 답: 정체를 밝힌다 / 근거: 원문', ...extra });
+const partRule = (extra = {}) => hookRule({ id: 'hk2', link_id: 'C90__hk__002', item_id: 'a_01__clh_001', to: { scene_id: 'c_00', line_start: 2, line_end: 2 }, evidence: [{ scene_id: 'c_00', line_start: 2, line_end: 2 }], confidence: '가능성', evidence_tier: 'INFERRED', remaining: '왜 그런지는 남는다', ...extra });
+
+test('kg: hook_answers — 풀린 규칙은 떡밥 연결 하나가 되고 open_hooks 행·검색 글이 빠진다', () => {
+  const inp = withOpenHooks();
+  inp.overrides.hook_answers = [hookRule()];
+  const r = bake(inp);
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.counts.hooks, 6);
+  assert.deepEqual(r.one("SELECT verdict, confidence, subject_end, target_end, clue_side, evidence_tier, semantic_validated, pass3_status, pass3_source, search_hints, release_result, release_basis, merged_from FROM hooks WHERE link_id = 'C90__hk__001'"), {
+    verdict: '같은 대상', confidence: '유력한 해석', subject_end: 'item:c_00__clh_003', target_end: 'lines:b_00:2-2', clue_side: 'subject', evidence_tier: 'EXTRACTED', semantic_validated: 1, pass3_status: 'hand_checked', pass3_source: 'overrides:hk1',
+    search_hints: '[]', release_result: '공개 시점 없음', release_basis: 'release_dates.csv에 없음: title_c', merged_from: null });
+  // 근거 줄: 인용은 원문에서(여러 줄은 \n으로)
+  assert.deepEqual(r.all("SELECT role, seq, scene_id, line_start, line_end, quote FROM evidence WHERE link_id = 'C90__hk__001' ORDER BY seq"), [
+    { role: 'supporting', seq: 0, scene_id: 'c_00', line_start: 3, line_end: 3, quote: LINES.c_00[2] },
+    { role: 'supporting', seq: 1, scene_id: 'b_00', line_start: 1, line_end: 2, quote: `${LINES.b_00[0]}\n${LINES.b_00[1]}` },
+  ]);
+  // lines 끝: B 공개 근거와 겹친다(overlap_b)
+  assert.deepEqual(r.one("SELECT ref, item_id, scene_id, line_start, line_end FROM hook_ends WHERE end_key = 'lines:b_00:2-2'"), { ref: 'lines', item_id: null, scene_id: 'b_00', line_start: 2, line_end: 2 });
+  assert.deepEqual(r.all("SELECT item_id, how FROM hook_end_items WHERE end_key = 'lines:b_00:2-2'"), [{ item_id: 'B1__title_b__001', how: 'overlap_b' }]);
+  // 남은 의문이 없으면 open_hooks 행도 검색 글도 없다. 묶음은 열린 단서 없음
+  assert.equal(r.one("SELECT count(*) AS n FROM open_hooks WHERE item_id = 'c_00__clh_003'").n, 0);
+  assert.equal(r.one("SELECT count(*) AS n FROM fts_items WHERE kind = 'open_hook' AND ref_id = 'c_00__clh_003'").n, 0);
+  assert.equal(r.one("SELECT has_open FROM hook_clusters WHERE cluster_id = (SELECT cluster_id FROM hook_ends WHERE end_key = 'item:c_00__clh_003')").has_open, 0);
+  assert.equal(r.one("SELECT count(*) AS n FROM fts_items WHERE kind = 'hook' AND ref_id = 'C90__hk__001'").n, 1);
+  // 입력은 그대로
+  assert.equal(inp.verified.C.length, 5);
+  assert.equal(inp.unresolvedHooks.length, 2);
+  // 보고서
+  assert.equal(r.report.input_counts.hook_answers, 1);
+  const h = r.report.hand_links.rules.find((x) => x.id === 'hk1');
+  assert.deepEqual([h.kind, h.surface, h.to, h.link_id, h.confidence, h.remaining], ['hook_answers', 'c_00__clh_003', 'lines:b_00:2-2', 'C90__hk__001', '유력한 해석', false]);
+  const md = reportMarkdown({ ...r.report, generated_at: 'x', elapsed_sec: 0, file_bytes: 0, table_bytes: null, twice: false, twice_same: null, gates: [], inputs: {}, errors: [], warnings: [] });
+  assert.match(md, /\| hk1 \| hook_answers \| c_00__clh_003 → lines:b_00:2-2 \(기록 C90__hk__001\) \| 확신도 유력한 해석 · 남은 의문 없음 \|/);
+  assert.match(md, /C 5\(\+손 규칙 1\)/);
+  r.db.close();
+});
+
+test('kg: hook_answers — 일부만 풀린 규칙은 해결됨(남은 의문)이 되고, 단서 하나 안에 드는 줄 범위는 그 항목 끝점이 된다', () => {
+  const inp = withOpenHooks();
+  inp.overrides.hook_answers = [partRule()];
+  const r = bake(inp);
+  assert.deepEqual(r.errors, []);
+  // c_00 L2는 c_00__clh_001(L2) 안에만 든다 → item 끝점
+  assert.deepEqual(r.one("SELECT subject_end, target_end, confidence, evidence_tier, release_result FROM hooks WHERE link_id = 'C90__hk__002'"), { subject_end: 'item:a_01__clh_001', target_end: 'item:c_00__clh_001', confidence: '가능성', evidence_tier: 'INFERRED', release_result: '공개 시점 없음' });
+  assert.equal(r.one("SELECT count(*) AS n FROM hook_ends WHERE end_key LIKE 'lines:c_00:%'").n, 0);
+  const cid = r.one("SELECT cluster_id AS c FROM hook_ends WHERE end_key = 'item:a_01__clh_001'").c;
+  assert.equal(r.one("SELECT cluster_id AS c FROM hook_ends WHERE end_key = 'item:c_00__clh_001'").c, cid);
+  assert.deepEqual(r.one("SELECT status, note, budget_exhausted, clue_links, cluster_id, keyword FROM open_hooks WHERE item_id = 'a_01__clh_001'"), { status: '해결됨(남은 의문)', note: '왜 그런지는 남는다', budget_exhausted: 0, clue_links: '["C1__001__002","C90__hk__002"]', cluster_id: cid, keyword: '단서' });
+  assert.deepEqual(r.one("SELECT status, note FROM open_hooks WHERE item_id = 'c_00__clh_003'"), { status: '짝 없음', note: '수수께끼의 답이 무엇인지' });
+  assert.equal(r.one('SELECT has_open FROM hook_clusters WHERE cluster_id = ?', cid).has_open, 1);
+  assert.deepEqual(r.all("SELECT kind, ref_id FROM fts_items WHERE fts_items MATCH '\"그런지는 남는다\"'"), [{ kind: 'open_hook', ref_id: 'a_01__clh_001' }]);
+  const md = reportMarkdown({ ...r.report, generated_at: 'x', elapsed_sec: 0, file_bytes: 0, table_bytes: null, twice: false, twice_same: null, gates: [], inputs: {}, errors: [], warnings: [] });
+  assert.match(md, /\| hk2 \| hook_answers \| a_01__clh_001 → item:c_00__clh_001 \(기록 C90__hk__002\) \| 확신도 가능성 · 남은 의문 있음 \|/);
+  r.db.close();
+  // 확정본 줄 끝점(C1__001__003의 lines:b_00:4-5)과 같은 끝이면 같은 끝점 하나로, 겹침·일부 항목도 같다
+  const inp2 = withOpenHooks();
+  inp2.overrides.hook_answers = [partRule({ to: { scene_id: 'b_00', line_start: 4, line_end: 5 }, evidence: [{ scene_id: 'b_00', line_start: 4, line_end: 5 }] })];
+  const r2 = bake(inp2);
+  assert.deepEqual(r2.errors, []);
+  assert.equal(r2.one("SELECT target_end FROM hooks WHERE link_id = 'C90__hk__002'").target_end, 'lines:b_00:4-5');
+  assert.deepEqual(r2.all("SELECT item_id, how FROM hook_end_items WHERE end_key = 'lines:b_00:4-5' ORDER BY how"), [{ item_id: 'b_00__eac_002', how: 'overlap' }, { item_id: 'b_00__clh_001', how: 'partial' }]);
+  r2.db.close();
+});
+
+test('kg: hook_answers 오류 — 모양·겹침·없는 항목·장면·줄·같은 끝점·빈 칸·정한 값 밖', () => {
+  const run = (rules, mut = () => {}) => { const i = withOpenHooks(); i.overrides.hook_answers = rules; mut(i); const x = bake(i); x.db.close(); return x.errors.filter((e) => e.code === 'OVERRIDES' || e.code === 'COUNT').map((e) => e.msg); };
+  const has = (msgs, s) => assert.ok(msgs.some((m) => m.includes(s)), `${s} 없음: ${msgs.join(' / ')}`);
+  has(run({}), 'hook_answers가 배열이 아니다');
+  has(run([hookRule(), partRule({ id: 'hk1' })]), '규칙 id가 겹친다');
+  for (const id of ['C91__hk__001', 'C90__h-k__001', 'C90__hk__01', 7]) has(run([hookRule({ link_id: id })]), 'link_id가 C90__');
+  has(run([hookRule(), partRule({ link_id: 'C90__hk__001' })]), 'link_id가 확정본이나 다른 규칙과 겹친다');
+  has(run([hookRule()], (i) => i.verified.C.push(C('C90__hk__001', 'a_00__clh_001', 'c_00__clh_001'))), 'link_id가 확정본이나 다른 규칙과 겹친다');
+  has(run([hookRule({ item_id: 'a_00__clh_001' })]), 'open_hooks 입력에 없는 항목이다');
+  has(run([hookRule(), partRule({ item_id: 'c_00__clh_003' })]), '같은 항목(c_00__clh_003)에 규칙이 둘 있다');
+  has(run([hookRule({ to: { item_id: 'a_00__eac_001' } })]), 'to 항목이 clh 항목이 아니다');
+  has(run([hookRule({ to: { item_id: 'z_00__clh_001' } })]), 'to 항목이 clh 항목이 아니다');
+  has(run([hookRule({ to: { scene_id: 'z_00', line_start: 1, line_end: 1 } })]), 'to 장면이 없다 z_00');
+  has(run([hookRule({ to: { scene_id: 'b_00', line_start: 5, line_end: 6 } })]), 'to b_00 줄 범위가 맞지 않다');
+  has(run([hookRule({ to: { scene_id: 'b_00', line_start: 3, line_end: 2 } })]), 'to b_00 줄 범위가 맞지 않다');
+  has(run([hookRule({ evidence: [{ scene_id: 'z_00', line_start: 1, line_end: 1 }] })]), 'evidence 장면이 없다 z_00');
+  has(run([hookRule({ evidence: [{ scene_id: 'c_00', line_start: 0, line_end: 1 }] })]), 'evidence c_00 줄 범위가 맞지 않다');
+  has(run([hookRule({ to: { item_id: 'c_00__clh_003' } })]), '끝점 둘이 같다 item:c_00__clh_003');
+  has(run([hookRule({ evidence: [] })]), 'evidence가 비었다');
+  has(run([hookRule({ confidence: '판단 보류' })]), 'confidence가');
+  has(run([hookRule({ evidence_tier: 'GUESS' })]), 'evidence_tier가');
+  has(run([hookRule({ rationale: ' ' })]), 'rationale이 비었다');
+  for (const rem of ['', 3, undefined]) has(run([hookRule({ remaining: rem })]), 'remaining이 null도 글도 아니다');
+  // 오류로 빠진 규칙은 C 수 검사에 안 걸리고 open_hooks도 그대로다
+  const i = withOpenHooks();
+  i.overrides.hook_answers = [hookRule({ confidence: 'x' })];
+  const x = bake(i);
+  assert.ok(!x.errors.some((e) => e.code === 'COUNT'));
+  assert.equal(x.counts.hooks, 5);
+  assert.equal(x.counts.open_hooks, 2);
+  x.db.close();
+  assert.deepEqual(run([hookRule(), partRule()]), []);
+});
+
+test('kg: hook_answers가 없거나 빈 배열이면 결과가 전과 바이트까지 같다', () => {
+  const a = bake(fakeInputs());
+  const inp = fakeInputs();
+  inp.overrides.hook_answers = [];
+  const b = bake(inp);
+  assert.deepEqual(b.errors, []);
+  assert.equal(b.contentHash, a.contentHash);
+  for (const x of [a, b]) x.db.close();
+  assert.ok(fs.readFileSync(a.p).equals(fs.readFileSync(b.p)));
+});
