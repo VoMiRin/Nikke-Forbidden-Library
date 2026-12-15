@@ -4,26 +4,36 @@ import { openGraph } from '../../scripts/graph/kg-core.mjs';
 import { DB_NAME, KG_DIR, sortedJson } from '../../scripts/graph/kg-lib.mjs';
 import { writeJsonAtomic } from '../../scripts/graph/lib.mjs';
 import { paragraphEvidenceErrors } from './check.mjs';
-import { allowsInterpretation, catalogOf, checkFormat, contentDir, readJson, readLink, storyAddressError } from './content.mjs';
+import {
+  allowsInterpretation, catalogOf, checkFormat, contentDir, readJson, readLink, readNames, storyAddressError,
+} from './content.mjs';
 import { readEntry } from './evidence.mjs';
 import { articleFiles, registerArticles } from './references.mjs';
 import { CATEGORIES } from './stories.mjs';
 
 const slugPattern = /^[가-힣A-Za-z0-9_-]+$/;
 
-function publicKey(catalog, label) {
-  const { byName, byQualifiedName } = catalog.stories;
-  // 분류를 생략한 이름은 인물·설정이 우선이다. 여러 대상 중 하나를 임의로 고르지 않는다.
-  const ids = byQualifiedName.get(label) ?? catalog.candidates.get(label) ?? byName.get(label) ?? [];
-  if (ids.length === 1) return ids[0];
-  const similar = ids.length ? ids : [...catalog.candidates, ...byQualifiedName]
-    .filter(([name]) => name.includes(label) || label.includes(name))
+function resolveLink(catalog, { key, label }) {
+  const name = key ?? label;
+  const qualified = catalog.stories.byQualifiedName.get(name);
+  const ids = qualified ?? catalog.nameCandidates(name);
+  let id;
+  // 명시한 ID는 병합 전 ID와 오타까지 기존 대상 검사에 맡긴다.
+  if (key && (catalog.hasId(key) || (!ids.length && key.includes(':')))) id = key;
+  else if (ids.length === 1) id = ids[0];
+  else if (!qualified) id = catalog.preferred.get(name);
+  if (id) {
+    const target = catalog.resolve(id);
+    return { id, shown: qualified && !key ? target.name : label };
+  }
+  const similar = ids.length ? ids : [...catalog.candidates, ...catalog.stories.byQualifiedName]
+    .filter(([candidate]) => candidate.includes(name) || name.includes(candidate))
     .slice(0, 5).flatMap(([, keys]) => keys);
   const choices = [...new Set(similar)].map(key => {
     const { name, category } = catalog.resolve(key);
     return key.startsWith('title:') ? `${CATEGORIES[category]}/${name} (${key})` : `${name} (${key})`;
   });
-  throw new Error(`[[${label}]] ${ids.length ? '대상이 여럿임' : '공개 이름 없음'} · 후보: ${choices.join(', ') || '없음'}`);
+  throw new Error(`[[${name}]] ${ids.length ? '대상이 여럿임' : '공개 이름 없음'} · 후보: ${choices.join(', ') || '없음'}`);
 }
 
 function expandLinks(text, catalog, error) {
@@ -34,14 +44,11 @@ function expandLinks(text, catalog, error) {
       i += 2;
     } else if (text.startsWith('[[', i)) {
       try {
-        const { key, label, end } = readLink(text, i, true);
-        const qualified = catalog.stories.byQualifiedName.has(key ?? label);
-        const id = !key || qualified ? publicKey(catalog, key ?? label) : key;
-        const target = catalog.resolve(id);
-        const shown = qualified && !key ? target.name : label;
+        const link = readLink(text, i, true);
+        const { id, shown } = resolveLink(catalog, link);
         const escape = value => value.replace(/[\\[\]|]/g, '\\$&');
         result += `[[${escape(id)}|${escape(shown)}]]`;
-        i = end;
+        i = link.end;
       } catch (failure) {
         error(failure.message);
         i += 2; // 같은 줄의 다음 링크도 검사한다.
@@ -238,9 +245,10 @@ export async function importArticle(file, { dir = contentDir, graph } = {}) {
   const g = graph ?? openGraph(path.join(KG_DIR, DB_NAME));
   try {
     const catalog = catalogOf(g);
+    const { preferred, errors: nameErrors } = readNames(dir, catalog);
     const errors = [];
     const report = (line, message) => errors.push({ line, message });
-    const { article, paragraphs, header } = parseMarkdown(source, g, catalog, report);
+    const { article, paragraphs, header } = parseMarkdown(source, g, { ...catalog, preferred }, report);
     const { slug } = article;
     const output = path.join(dir, 'articles', slug + '.json');
     let old;
@@ -264,9 +272,9 @@ export async function importArticle(file, { dir = contentDir, graph } = {}) {
         if (!errors.length) catalog.register(article);
       } catch (failure) { report(header.slug, failure.message); }
     }
-    if (errors.length) {
+    if (nameErrors.length || errors.length) {
       const messages = errors.sort((a, b) => a.line - b.line).map(e => `${file}:${e.line}줄: ${e.message}`);
-      throw new Error(messages.join('\n'));
+      throw new Error([...nameErrors.map(message => `names.json: ${message}`), ...messages].join('\n'));
     }
     // 같은 파일을 다시 들여와도 최근 바뀐 문서의 날짜를 바꾸지 않는다.
     if (sortedJson(old) !== sortedJson(article)) await writeJsonAtomic(output, article);

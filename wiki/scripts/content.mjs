@@ -94,6 +94,9 @@ export function catalogOf(g, articles = []) {
     candidates.get(name).push(node_key);
   }
   const stories = storyCatalog(g, candidates);
+  // 분류를 생략하면 그래프의 공개 이름과 별칭을 먼저 찾는다.
+  const nameCandidates = name => candidates.get(name) ?? stories.byName.get(name) ?? [];
+  const hasId = key => targets.has(key) || stories.targets.has(key);
   function resolve(key) {
     const target = key.startsWith('title:') ? stories.targets.get(key) : targets.get(canonical(key));
     if (!target) throw new Error(`없는 대상 ID: ${key}`);
@@ -126,13 +129,38 @@ export function catalogOf(g, articles = []) {
     for (const target of owners) target.slug = article.slug;
   }
   for (const article of articles) register(article);
-  return { canonical, sceneKey, resolve, candidates, stories, members, register };
+  return { canonical, sceneKey, resolve, candidates, stories, nameCandidates, hasId, members, register };
+}
+
+// 대표 대상은 들여올 때만 쓴다. 검색 후보와 이미 저장한 링크는 바꾸지 않는다.
+export function readNames(dir, catalog) {
+  const file = path.join(dir, 'names.json');
+  const preferred = new Map();
+  const errors = [];
+  if (!fs.existsSync(file)) return { preferred, errors };
+  let table;
+  try {
+    table = readJson(file);
+  } catch (error) {
+    return { preferred, errors: [error.message] };
+  }
+  if (!table || typeof table !== 'object' || Array.isArray(table)) {
+    return { preferred, errors: ['이름을 대상 ID에 연결하는 JSON 객체가 필요합니다.'] };
+  }
+  for (const [name, id] of Object.entries(table)) {
+    const ids = catalog.nameCandidates(name);
+    if (typeof id !== 'string' || !id.trim()) errors.push(`[[${name}]] 대상 ID는 빈칸이 아닌 문자열이어야 합니다.`);
+    else if (!catalog.hasId(id)) errors.push(`[[${name}]] 없는 대상 ID: ${id}`);
+    else if (!ids.includes(id)) errors.push(`[[${name}]] ${id}는 이 이름의 후보가 아님 · 후보: ${ids.join(', ') || '없음'}`);
+    else if (ids.length > 1) preferred.set(name, id);
+  }
+  return { preferred, errors };
 }
 
 // 링크 안의 \, [, ], |는 \로 이스케이프한다. #은 대상 ID의 일부다.
 const escaped = (text, i) => text[i] === '\\' && /[\\[\]|]/.test(text[i + 1] ?? '');
 
-// 짧은 [[이름]]은 md를 들여올 때만 허용한다.
+// [[이름]]과 [[이름|글자]]는 md를 들여올 때만 허용한다.
 export function readLink(text, start, shorthand = false) {
   let key;
   let value = '';

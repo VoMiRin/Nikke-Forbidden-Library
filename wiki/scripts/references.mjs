@@ -4,7 +4,7 @@ import { openGraph } from '../../scripts/graph/kg-core.mjs';
 import { DB_NAME, KG_DIR } from '../../scripts/graph/kg-lib.mjs';
 import { writeJsonAtomic } from '../../scripts/graph/lib.mjs';
 import { checkArticle, checkerOf } from './check.mjs';
-import { contentDir, readJson } from './content.mjs';
+import { contentDir, readJson, readNames } from './content.mjs';
 
 export function articleFiles(dir) {
   const folder = path.join(dir, 'articles');
@@ -26,6 +26,11 @@ export function registerArticles(dir, files, catalog) {
   });
 }
 
+function errorReport(slug, messages) {
+  const errors = messages.map(message => ({ slug, message }));
+  return { slug, errors, review: [], auto: [], notes: [], updated: false };
+}
+
 export async function run(args, dir = contentDir) {
   const [command, slug, reviewed] = args;
   const update = command === 'update';
@@ -34,7 +39,7 @@ export async function run(args, dir = contentDir) {
   }
   const files = articleFiles(dir);
   if (update && !files.includes(slug + '.json')) throw new Error(`없는 글: ${slug}`);
-  if (!files.length) return { ok: true, reports: [] };
+  if (!files.length && !fs.existsSync(path.join(dir, 'names.json'))) return { ok: true, reports: [] };
 
   const g = openGraph(path.join(KG_DIR, DB_NAME));
   try {
@@ -43,6 +48,10 @@ export async function run(args, dir = contentDir) {
     const order = update ? [...files.filter(file => file !== slug + '.json'), slug + '.json'] : files;
     const articles = registerArticles(dir, order, ctx.catalog);
     const reports = [];
+    if (!update) {
+      const { errors } = readNames(dir, ctx.catalog);
+      if (errors.length) reports.push(errorReport('names.json', errors));
+    }
     for (const { name, article, error } of articles) {
       if (update && name !== slug) continue;
       try {
@@ -55,8 +64,7 @@ export async function run(args, dir = contentDir) {
         const errors = report.errors.map((item) => ({ slug: name, ...item }));
         reports.push({ slug: name, ...report, errors, updated: update && !!snapshot });
       } catch (failure) {
-        const errors = [{ slug: name, message: failure.message }];
-        reports.push({ slug: name, errors, review: [], auto: [], notes: [], updated: false });
+        reports.push(errorReport(name, [failure.message]));
       }
     }
     return { ok: reports.every((r) => r.updated || (!r.errors.length && !r.review.length)), reports };

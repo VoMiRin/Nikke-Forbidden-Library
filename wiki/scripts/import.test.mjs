@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fixtureGraph } from '../fixtures/graph.mjs';
 import { checkArticle, checkerOf } from './check.mjs';
-import { checkFormat, graphFile, parseText, readJson } from './content.mjs';
+import { checkFormat, contentDir, graphFile, parseText, readJson } from './content.mjs';
 import { assignNumbers, importArticle } from './import.mjs';
 
 function setup(t) {
@@ -28,6 +28,59 @@ function setup(t) {
 
 const head = '# 시험\n주소: 시험\n대상: test:a\n';
 const first = head + '## 개요\n[사실] 시험 문장입니다. {main_00_00 L1-2}\n';
+
+test('이름과 표시 글자가 있는 링크에만 대표 대상을 적용하고 명시한 ID와 분류는 지킨다', async t => {
+  const { dir, graph, load, article } = setup(t);
+  graph.exec("INSERT INTO titles VALUES ('side__a', '시험 대상', 'side_stories', 1, NULL)");
+  const table = path.join(dir, 'names.json');
+  fs.writeFileSync(table, JSON.stringify({ '시험 대상': 'test:office' }));
+  const md = first.replace('시험 문장입니다.', '[[시험 대상]] [[시험 대상|표시]] [[test:a|시험 대상]] ' +
+    '[[사이드 스토리/시험 대상]] [[사이드 스토리/시험 대상|이야기]] [[나래|이름]]');
+  const doc = await load(md);
+  assert.equal(checkFormat(doc)[0].text, '[[test:office|시험 대상]] [[test:office|표시]] [[test:a|시험 대상]] ' +
+    '[[title:side__a|시험 대상]] [[title:side__a|이야기]] [[test:b|이름]]');
+  fs.writeFileSync(table, '{}');
+  await assert.rejects(load(md), error => {
+    const matches = error.message.match(/5줄: .*대상이 여럿임.*가람 \(test:a\).*시험 기록실 \(test:office\)/g);
+    assert.equal(matches?.length, 2);
+    return true;
+  });
+  assert.deepEqual(readJson(article), doc);
+});
+
+test('쓰지 않은 이름도 표 전체를 검사하고 글 오류까지 함께 알리며 기존 파일은 보존한다', async t => {
+  const { dir, load, article } = setup(t);
+  const original = await load(first);
+  const table = path.join(dir, 'names.json');
+  fs.writeFileSync(table, JSON.stringify({
+    가람: 'test:missing', '시험 대상': 'test:b', '숨긴 별칭': 'test:a', 나래: null,
+  }));
+  await assert.rejects(load(first.replace('시험 문장입니다.', '[[없는 이름]]')), error => {
+    assert.match(error.message, /names\.json: .*가람.*없는 대상 ID: test:missing/);
+    assert.match(error.message, /names\.json: .*시험 대상.*test:b.*후보.*test:a.*test:office/);
+    assert.match(error.message, /names\.json: .*숨긴 별칭.*후보가 아님/);
+    assert.match(error.message, /names\.json: .*나래.*문자열/);
+    assert.match(error.message, /5줄: .*없는 이름.*공개 이름 없음/);
+    return true;
+  });
+  for (const invalid of ['{', '[]', 'null']) {
+    fs.writeFileSync(table, invalid);
+    await assert.rejects(load(first.replace('시험 문장입니다.', '[[가람]]')), /names\.json:/);
+  }
+  assert.deepEqual(readJson(article), original);
+});
+
+test('실제 대표 대상 표의 모든 이름을 두 가지 링크 형식으로 들여온다',
+  { skip: !fs.existsSync(graphFile('kg', 'nikke_graph.db')) && '로컬 그래프 DB 필요' }, async t => {
+    const { dir, file } = setup(t);
+    const table = path.join(dir, 'names.json');
+    fs.copyFileSync(path.join(contentDir, 'names.json'), table);
+    const names = Object.entries(readJson(table));
+    const links = names.map(([name]) => `[[${name}]] [[${name}|표시]]`).join(' ');
+    fs.writeFileSync(file, '# 시험\n주소: 시험\n대상: entity:char_라피\n## 개요\n[사실] ' + links + ' {main_00_03 L9}');
+    const doc = await importArticle(file, { dir });
+    assert.equal(checkFormat(doc)[0].text, names.map(([name, id]) => `[[${id}|${name}]] [[${id}|표시]]`).join(' '));
+  });
 
 const chapter = '# Chapter.30: 보물\n주소: main_story__chapter_30\n대상: title:main_story__chapter_30\n';
 

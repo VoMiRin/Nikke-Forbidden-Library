@@ -87,6 +87,21 @@ describe('읽기 전용 그래프에서 근거 검사', { skip: !fs.existsSync(d
   });
   after(() => g.close());
 
+  test('글이 없어도 대표 대상 표에서 없는 ID와 후보에 들지 않는 ID를 모두 알린다', async t => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wiki-names-'));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    const file = path.join(dir, 'names.json');
+    fs.writeFileSync(file, JSON.stringify({ 지휘관: 'entity:char_라피', '양산형 니케': 'term:missing' }));
+    const { ok, reports } = await run(['check'], dir);
+    assert.equal(ok, false);
+    assert.equal(reports[0].slug, 'names.json');
+    const messages = reports[0].errors.map(error => error.message);
+    assert.match(messages[0], /지휘관.*entity:char_라피.*후보가 아님.*entity:char_지휘관/);
+    assert.match(messages[1], /양산형 니케.*없는 대상 ID: term:missing/);
+    fs.writeFileSync(file, JSON.stringify({ 지휘관: 'entity:char_지휘관' }));
+    assert.deepEqual(await run(['check'], dir), { ok: true, reports: [] });
+  });
+
   test('시험 대상 4개의 기본 분류, 공개 별칭과 동명이름 후보, 관계 없는 사건의 장면 근거', () => {
     const { catalog } = ctx;
     assert.deepEqual(articles.map((a) => catalog.resolve(a.target).category), ['character', 'character', 'organization', 'event']);
