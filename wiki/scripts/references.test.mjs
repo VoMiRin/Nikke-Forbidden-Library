@@ -40,6 +40,19 @@ test('글은 문단 번호·사실/해석·본문·근거가 필수이고 번호
   assert.throws(() => checkFormat({ ...makeArticle(), slug: '../name' }));
 });
 
+test('past는 정보표 관계의 선택 불리언이고 다른 기록이나 본문 근거에서는 거절한다', () => {
+  const a = makeArticle();
+  const record = { ...relation('x'), past: true };
+  for (const past of [true, false]) checkFormat({ ...a, infobox: [{ ...record, past }] });
+  for (const kind of ['identity', 'hook', 'open_hook']) {
+    assert.throws(() => checkFormat({ ...a, infobox: [{ ...record, kind }] }));
+  }
+  assert.throws(() => checkFormat({ ...a, infobox: [{ ...record, past: 'true' }] }));
+  assert.throws(() => checkFormat({ ...a, infobox: [record, relation('x')] }), /중복/);
+  paragraph(a).evidence = [record];
+  assert.throws(() => checkFormat(a));
+});
+
 test('해석은 절 제목의 끝이나 상위 절 제목의 끝이 성격·관계일 때 허용한다', () => {
   const a = makeArticle(undefined, [scene('a'), scene('b')]);
   const section = a.sections[0];

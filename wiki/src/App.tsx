@@ -5,6 +5,7 @@ import { UpdateNotice } from '../../components/UpdateNotice';
 import { useDeploymentRefresh } from '../../hooks/useDeploymentRefresh';
 import { DEFAULT_SITE_ORIGIN } from '../../lib/seo.mjs';
 import { ArticleView } from './Article';
+import { Search } from './Search';
 import { features } from './features';
 import { useNavigation } from './navigation';
 import { CATEGORIES, DIRECTORY, SITE_NAME, metadataFor } from './pages.mjs';
@@ -38,6 +39,7 @@ function WikiHeader({ page, recent }: { page: Page; recent: Recent }) {
         {fallback ? <a href={fallback.path} data-random>임의 문서</a> : <span aria-disabled="true">임의 문서</span>}
         <a href={DEFAULT_SITE_ORIGIN + '/'}>금서고<ArrowRightIcon aria-hidden className="-rotate-45" /></a>
       </nav>
+      <Search path={page.path} />
       {features.readingProgress && page.kind === 'article' && <div className="reading-progress" aria-hidden />}
     </div>
   );

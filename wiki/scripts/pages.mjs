@@ -4,9 +4,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scenePath } from '../../lib/pageRoutes.mjs';
 import { DEFAULT_SITE_ORIGIN } from '../../lib/seo.mjs';
-import { LABELS, openGraph } from '../../scripts/graph/kg-core.mjs';
+import { LABELS, mergeLines, openGraph } from '../../scripts/graph/kg-core.mjs';
 import { DB_NAME, KG_DIR } from '../../scripts/graph/kg-lib.mjs';
 import { CATEGORIES, DIRECTORY, MISSING, PAGE_VERSION, SITE_NAME, articlePath } from '../src/pages.mjs';
+import { searchIndex } from '../src/search.mjs';
 import { checkArticle, checkerOf } from './check.mjs';
 import { contentDir, parseText, readJson } from './content.mjs';
 import { articleFiles, registerArticles } from './references.mjs';
@@ -40,8 +41,8 @@ const contexts = {
   dream_or_hypothetical: '꿈·가정',
 };
 
-function infoRow(row, core, resolve) {
-  const notes = [];
+function infoRow(row, core, target, resolve) {
+  const notes = row.past ? ['과거'] : [];
   if (!row.fact) {
     for (const name of row.claimants) {
       if (name !== '주장자 없음') notes.push(`${name}의 주장`);
@@ -51,16 +52,37 @@ function infoRow(row, core, resolve) {
     if (core.epistemic_status === 'claimed' && row.claimants.includes('주장자 없음')) notes.push('주장자 없음');
   }
   if (row.kind === 'relation') {
-    return {
-      label: LABELS.relation_type[core.relation_type] ?? core.relation_type,
-      parts: [resolve(core.subject_key), { text: core.bidirectional ? ' ↔ ' : ' → ' }, resolve(core.target_key)],
-      notes,
-    };
+    const label = LABELS.relation_type[core.relation_type] ?? core.relation_type;
+    const subject = resolve(core.subject_key);
+    const object = resolve(core.target_key);
+    if (subject.key === target.key) return { label, parts: [object.part], notes };
+    if (object.key === target.key) {
+      if (core.bidirectional) return { label, parts: [subject.part], notes };
+      if (core.relation_type === 'affiliation') return { label: '구성원', parts: [subject.part], notes };
+    }
+    return { label, parts: [subject.part, { text: core.bidirectional ? ' ↔ ' : ' → ' }, object.part], notes };
   }
   const label = { identity: '정체', hook: '복선', open_hook: '미해결 단서' }[row.kind];
-  const parts = core.target_key ? [resolve(core.target_key)] : core.keyword ? [{ text: core.keyword }] : [];
+  const parts = core.target_key ? [resolve(core.target_key).part] : core.keyword ? [{ text: core.keyword }] : [];
   notes.push(row.context);
   return { label, parts, notes };
+}
+
+// 한 번호 안에서 처음 나온 장면 순서를 지킨다. 범위가 없는 인용은 장면 전체다.
+export function groupLocations(locations) {
+  const groups = new Map();
+  for (const { scene_id, branch_option, ranges } of locations) {
+    const key = JSON.stringify([scene_id, branch_option?.choice_line, branch_option?.option_text]);
+    const group = groups.get(key);
+    if (!group) groups.set(key, { scene_id, branch_option, ranges: [...ranges] });
+    else if (!ranges.length) group.ranges = [];
+    else if (group.ranges.length) group.ranges.push(...ranges);
+  }
+  for (const group of groups.values()) {
+    const intervals = group.ranges.map(([from, to]) => ({ scene_id: group.scene_id, from, to }));
+    group.ranges = mergeLines(intervals).map(({ from, to }) => [from, to]);
+  }
+  return [...groups.values()];
 }
 
 function sceneSource(g, location) {
@@ -82,9 +104,9 @@ function makeArticle(ctx, article, checked, updated) {
   if (!Object.hasOwn(CATEGORIES, target.category)) throw new Error(`분류 누락: ${article.target}`);
   const evidence = [];
   const links = new Set();
-  function cite(key) {
-    const { locations } = checked.snapshot.entries[key];
-    return evidence.push(locations.map(loc => sceneSource(g, loc)));
+  function cite(keys) {
+    const locations = keys.flatMap(key => checked.snapshot.entries[key].locations);
+    return evidence.push(groupLocations(locations).map(loc => sceneSource(g, loc)));
   }
   function part({ text, slug }) {
     if (!slug || slug === article.slug) return { text };
@@ -98,25 +120,33 @@ function makeArticle(ctx, article, checked, updated) {
       paragraphs: (item.paragraphs ?? []).map(p => ({
         number: p.number, interpretation: p.kind === 'interpretation',
         parts: parseText(p.text, catalog).parts.map(part),
-        citations: p.evidence.map((_, i) => cite(`p${p.number}.${i + 1}`)),
+        citation: cite(p.evidence.map((_, i) => `p${p.number}.${i + 1}`)),
       })),
       children: (item.subsections ?? []).map((child, i) => section(child, `${number}.${i + 1}`)),
     };
   }
-  const sections = article.sections.map((item, i) => section(item, String(i + 1)));
-  const infobox = checked.infobox.map((row, i) => {
+  // 같은 이름표를 모은 뒤 화면 순서로 번호를 매긴다. 원래 infobox.N의 순서는 바꾸지 않는다.
+  const rows = new Map();
+  checked.infobox.forEach((row, i) => {
     const key = `infobox.${i + 1}`;
-    const info = infoRow(row, checked.snapshot.entries[key].core, id => {
-      const { name, slug } = catalog.resolve(id);
-      return part({ text: name, slug });
+    const { label, parts, notes } = infoRow(row, checked.snapshot.entries[key].core, target, id => {
+      const { key, name, slug } = catalog.resolve(id);
+      return { key, part: part({ text: name, slug }) };
     });
-    return { ...info, citation: cite(key) };
+    if (!rows.has(label)) rows.set(label, []);
+    rows.get(label).push({ key, parts, notes });
   });
+  const infobox = [...rows].map(([label, items]) => ({
+    label, items: items.map(({ key, parts, notes }) => ({ parts, notes, citation: cite([key]) })),
+  }));
+  const sections = article.sections.map((item, i) => section(item, String(i + 1)));
   const page = {
     version: PAGE_VERSION, kind: 'article', title: article.title, path: articlePath(article.slug),
     updated, category: target.category, infobox, sections, evidence, related: [],
   };
-  return { page, links, aliases: target.aliases };
+  const aliases = [...new Set([target.name, ...target.aliases])].filter(name =>
+    name !== article.title && catalog.candidates.get(name)?.includes(target.key));
+  return { page, links, aliases };
 }
 
 function readArticles(g, dir, files, fixtures) {
@@ -172,7 +202,7 @@ function assemble(articles) {
   pages.set('/', { version: PAGE_VERSION, kind: 'home', title: SITE_NAME, path: '/', groups: home });
   pages.set(DIRECTORY, { version: PAGE_VERSION, kind: 'directory', title: '문서 목록', path: DIRECTORY, groups });
   pages.set(MISSING, { version: PAGE_VERSION, kind: 'missing', title: '문서를 찾을 수 없습니다.', path: MISSING });
-  return { pages, recent: { version: PAGE_VERSION, items: items.sort(byDate).slice(0, 6) } };
+  return { pages, recent: { version: PAGE_VERSION, items: items.sort(byDate).slice(0, 6) }, index: searchIndex(articles) };
 }
 
 export async function loadPages(fixtures = false, dir = fixtures ? fixtureDir : contentDir) {

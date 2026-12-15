@@ -4,4 +4,5 @@ export const features = {
   sectionLinks: true,
   highlightDestination: true,
   readingProgress: true,
+  searchShortcut: true,
 };

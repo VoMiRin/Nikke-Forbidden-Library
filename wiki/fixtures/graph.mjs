@@ -11,7 +11,10 @@ export function fixtureGraph() {
       ('test:office', '시험 기록실', 'organization', 'global'),
       ('test:event#1', '첫 번째 모의 훈련', 'event', 'global'), ('test:none', '미작성 대상', 'item', 'global');
     CREATE TABLE names(node_key, name, name_kind, scope_title);
-    INSERT INTO names VALUES ('test:office', '기록실', 'label', ''), ('test:a', '숨긴 이름', 'identity_b', '');
+    INSERT INTO names SELECT node_key, name, 'canonical', '' FROM nodes;
+    INSERT INTO names VALUES ('test:office', '기록실', 'label', ''), ('test:a', '숨긴 이름', 'identity_b', ''),
+      ('test:a', '시험 대상', 'label', ''), ('test:office', '시험 대상', 'label', ''),
+      ('test:a', '숨긴 별칭', 'label', 'test');
     CREATE TABLE titles(title_id, title, category);
     INSERT INTO titles VALUES ('test', '시험 기록', 'main_story');
     CREATE TABLE scenes(scene_id, title_id, sub_title, line_count, scene_order);
@@ -44,5 +47,6 @@ export function fixtureGraph() {
     scope, id === 'test-possible' ? '가능성' : '유력한 해석');
     g.run("INSERT INTO evidence VALUES (?, 'supporting', 0, 'main_00_01', 1, 2, NULL)", id);
   }
+  g.exec("UPDATE relations SET bidirectional = 1 WHERE link_id = 'test-dream'");
   return g;
 }

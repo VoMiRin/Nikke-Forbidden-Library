@@ -9,7 +9,22 @@
     "slug": { "type": "string", "pattern": "^[가-힣A-Za-z0-9_-]+$" },
     "target": { "$ref": "#/definitions/text" },
     "title": { "$ref": "#/definitions/text" },
-    "infobox": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/record" } },
+    "infobox": {
+      "type": "array", "uniqueItems": true,
+      "items": {
+        "oneOf": [
+          { "$ref": "#/definitions/record" },
+          {
+            "type": "object", "additionalProperties": false, "required": ["kind", "id", "past"],
+            "properties": {
+              "kind": { "const": "relation" },
+              "id": { "$ref": "#/definitions/text" },
+              "past": { "type": "boolean" }
+            }
+          }
+        ]
+      }
+    },
     "sections": {
       "type": "array", "minItems": 1,
       "items": {

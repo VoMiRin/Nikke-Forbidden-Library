@@ -22,6 +22,51 @@ function reveal(hash: string) {
   return target;
 }
 
+type Position = { y: number; open: string[] };
+
+function remember() {
+  const open = Array.from(document.querySelectorAll('main details[id][open]'), el => el.id);
+  const wiki: Position = { y: window.scrollY, open };
+  try {
+    history.replaceState({ ...history.state, wiki }, '');
+  } catch {
+    // 브라우저가 기록 쓰기를 제한해도 일반 문서 이동은 계속한다.
+  }
+}
+
+function restore(first = false, saved: Position | null = history.state?.wiki ?? null) {
+  if (saved && Number.isFinite(saved.y) && Array.isArray(saved.open)) {
+    const open = new Set(saved.open);
+    for (const section of document.querySelectorAll<HTMLDetailsElement>('main details[id]')) {
+      section.open = open.has(section.id);
+    }
+    window.scrollTo(0, saved.y);
+  } else if (location.hash) {
+    reveal(location.hash)?.scrollIntoView();
+  } else if (!first) {
+    window.scrollTo(0, 0);
+  }
+}
+
+// 웹 글꼴이 늦게 들어오면 긴 문서의 줄 수가 달라진다. 그사이 직접 움직였다면 덮어쓰지 않는다.
+function firstPosition() {
+  const saved = history.state?.wiki ?? null;
+  restore(true, saved);
+  if (!saved && !location.hash) return;
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  for (const event of ['wheel', 'pointerdown', 'touchstart', 'keydown', 'popstate', 'hashchange']) {
+    window.addEventListener(event, cancel, { signal: controller.signal, passive: true });
+  }
+  document.fonts.ready.then(() => {
+    if (!controller.signal.aborted) {
+      restore(true, saved);
+      cancel();
+    }
+  });
+  return cancel;
+}
+
 function localAnchor(target: EventTarget | null) {
   const link = target instanceof Element && target.closest<HTMLAnchorElement>('a[href]');
   if (!link || link.target || link.hasAttribute('download') || link.origin !== location.origin) return null;
@@ -41,6 +86,13 @@ export function useNavigation(initial: Page) {
   const showing = useRef('');
   const request = useRef(0);
   const hover = useRef<number | undefined>(undefined);
+  const pending = useRef<number | undefined>(undefined);
+
+  function save() {
+    window.clearTimeout(pending.current);
+    pending.current = undefined;
+    if (showing.current === location.pathname) remember();
+  }
 
   async function navigate(url: URL, push: boolean, random = false) {
     const id = ++request.current;
@@ -49,7 +101,10 @@ export function useNavigation(initial: Page) {
       if (id !== request.current) return;
       const next = url.pathname === missingPath.current ? initial : await getPage(pagePath(url.pathname));
       if (id !== request.current) return;
-      if (push) history.pushState(null, '', url);
+      if (push) {
+        save();
+        history.pushState(null, '', url);
+      }
       setPage(next);
     } catch {
       if (id === request.current) location.assign(url.href);
@@ -58,31 +113,54 @@ export function useNavigation(initial: Page) {
 
   useLayoutEffect(() => {
     if (page.kind === 'missing') missingPath.current = location.pathname;
-    if (showing.current) {
+    const first = !showing.current;
+    if (!first) {
       updateMetadata(page);
       document.querySelector('main')?.focus({ preventScroll: true });
-      if (!location.hash) window.scrollTo(0, 0);
     }
     showing.current = location.pathname;
-    if (location.hash) reveal(location.hash)?.scrollIntoView();
+    if (first) return firstPosition();
+    restore();
   }, [page]);
 
   useEffect(() => {
     const pop = () => {
+      window.clearTimeout(pending.current);
+      pending.current = undefined;
       if (showing.current !== location.pathname) void navigate(new URL(location.href), false);
-      else ++request.current;
+      else {
+        ++request.current;
+        restore();
+      }
     };
-    const hash = () => reveal(location.hash)?.scrollIntoView();
+    const hash = () => {
+      if (showing.current === location.pathname) restore();
+    };
+    // 스크롤 중에는 기록 API를 매 프레임 호출하지 않는다. 멈추거나 떠날 때는 바로 저장한다.
+    const scroll = () => { pending.current ??= window.setTimeout(save, 250); };
+    const toggle = (e: Event) => {
+      if (e.target instanceof HTMLDetailsElement) save();
+    };
+    window.addEventListener('scroll', scroll);
+    window.addEventListener('scrollend', save);
+    window.addEventListener('pagehide', save);
+    document.addEventListener('toggle', toggle, true);
     window.addEventListener('popstate', pop);
     window.addEventListener('hashchange', hash);
     return () => {
       window.clearTimeout(hover.current);
+      window.clearTimeout(pending.current);
+      window.removeEventListener('scroll', scroll);
+      window.removeEventListener('scrollend', save);
+      window.removeEventListener('pagehide', save);
+      document.removeEventListener('toggle', toggle, true);
       window.removeEventListener('popstate', pop);
       window.removeEventListener('hashchange', hash);
     };
   }, []);
 
   function onClick(event: MouseEvent<HTMLElement>) {
+    if (event.defaultPrevented || event.button !== 0) return;
     const link = localAnchor(event.target);
     if (!link) return;
     const random = link.hasAttribute('data-random');
@@ -90,7 +168,10 @@ export function useNavigation(initial: Page) {
       if (!link.hash) {
         followInApp(event, () => {
           ++request.current;
-          if (location.href !== link.href) history.pushState(null, '', link.href);
+          if (location.href !== link.href) {
+            save();
+            history.pushState(null, '', link.href);
+          }
           showing.current = location.pathname;
           window.scrollTo(0, 0);
         });
@@ -98,6 +179,7 @@ export function useNavigation(initial: Page) {
       }
       if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
         ++request.current;
+        save();
         reveal(link.hash);
       }
       return;

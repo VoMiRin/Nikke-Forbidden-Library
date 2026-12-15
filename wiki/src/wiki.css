@@ -8,6 +8,8 @@
   --bar-height: 62px;
   scroll-padding-top: calc(var(--bar-height) + 14px);
 }
+/* 고정 헤더 안의 입력 커서는 본문에 둔 상단 여백의 영향을 받지 않는다. */
+:root:has(.search-field input:focus) { scroll-padding-top: 0; }
 
 body { display: flex; flex-direction: column; min-height: 100vh; }
 #root { flex: 1; }
@@ -26,8 +28,9 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 
 /* 공용 헤더의 로고와 테마 버튼 사이에 위키의 일반 링크를 배치한다. */
 .wiki-bar {
-  @apply sticky top-0 z-30 grid items-center gap-x-10 border-b border-nikke-border bg-nikke-bg/[.96] backdrop-blur-md;
-  grid-template-columns: auto 1fr auto;
+  @apply sticky top-0 z-30 grid items-center border-b border-nikke-border bg-nikke-bg/[.96] backdrop-blur-md;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  column-gap: clamp(14px, 2.4vw, 35px);
   min-height: var(--bar-height);
   padding: 0 var(--edge);
 }
@@ -39,6 +42,26 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .wiki-nav a[aria-current] { @apply border-nikke-accent font-semibold text-nikke-text-primary; }
 .wiki-nav span { @apply text-nikke-text-muted; }
 .wiki-nav svg, .source svg { @apply h-3.5 w-3.5; }
+.wiki-search { @apply relative w-full max-w-[330px] justify-self-end text-sm; grid-area: 1 / 3; }
+.wiki-search svg { @apply h-[18px] w-[18px] shrink-0; }
+.wiki-search button { @apply flex h-9 w-9 shrink-0 items-center justify-center text-nikke-text-secondary hover:text-nikke-accent; }
+.wiki-search .search-toggle { display: none; }
+.search-field {
+  @apply flex h-9 items-center gap-2 rounded-lg border border-nikke-border-strong bg-nikke-surface pl-3 text-nikke-text-muted;
+}
+.search-field:focus-within { @apply border-nikke-accent ring-2 ring-nikke-accent/10; }
+.search-field input { @apply min-w-0 flex-1 bg-transparent text-nikke-text-primary outline-none placeholder:text-nikke-text-muted; }
+.search-field kbd { @apply mr-2 rounded border border-nikke-border px-1.5 font-mono text-xs; }
+.search-panel {
+  @apply absolute right-0 top-full mt-2 overflow-auto overscroll-contain rounded-lg border border-nikke-border-strong bg-nikke-surface shadow-xl;
+  width: max(100%, 320px);
+  max-height: min(58dvh, 440px);
+}
+.search-panel a { @apply flex items-center justify-between gap-3 border-b border-nikke-border/60 px-3 py-2 last:border-0; }
+.search-panel a[aria-selected="true"], .search-panel a:hover { @apply bg-nikke-accent/10 font-medium text-nikke-accent; }
+.search-panel small { @apply shrink-0 text-xs font-normal text-nikke-text-muted; }
+.search-status { @apply flex items-center justify-between gap-2 px-3 py-3 text-nikke-text-secondary; }
+.search-status button { @apply h-auto w-auto text-nikke-accent; }
 @keyframes reading { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -111,7 +134,8 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .infobox caption { @apply bg-nikke-accent px-3 py-2 text-center font-headline text-base font-bold text-nikke-accent-ink; }
 .infobox th, .infobox td { @apply border border-nikke-border-strong px-3 py-2; }
 .infobox th { @apply w-[29%] bg-nikke-surface-high/70 font-semibold text-nikke-text-secondary; }
-.infobox small { @apply mt-1 block text-xs font-medium text-nikke-text-secondary; }
+.infobox td > div + div { @apply mt-1.5 border-t border-dashed border-nikke-border pt-1.5; }
+.infobox td > div > small { @apply mt-1 block text-xs font-medium text-nikke-text-secondary; }
 .wiki summary { cursor: pointer; list-style: none; }
 .wiki summary::-webkit-details-marker { display: none; }
 .fold-label { @apply ml-auto shrink-0 pl-2 font-sans text-xs font-normal text-nikke-text-muted; }
@@ -150,19 +174,43 @@ details:not([open]) > summary .fold-label > :last-child { display: none; }
 .article-section p a:not(.citation) { @apply font-medium; }
 .interpretation { @apply mr-1.5 inline-block cursor-help rounded border border-nikke-accent/40 bg-nikke-accent/5 px-1.5 align-[1px] text-xs font-semibold leading-[1.6] text-nikke-accent; }
 .wiki sup { top: -.36em; }
+.cite-wrap::before { content: '\2060'; } /* 문단 끝 번호만 다음 줄로 넘어가지 않게 한다. */
 .citation { @apply px-[2px] font-sans text-[12px] font-semibold; }
-.highlight-destination :is(.evidence li, .citation, .list-groups section):target,
+.highlight-destination :is(.evidence li, .list-groups section):target,
 .highlight-destination .article-section:target > summary { @apply bg-nikke-accent/10; }
-.highlight-destination .citation:target { @apply rounded-sm bg-nikke-accent text-nikke-accent-ink; }
-.evidence h2, .related h2 { @apply mt-7 border-b border-nikke-border-strong pb-2; }
+.wiki.highlight-destination main .citation:target { @apply rounded-sm bg-nikke-accent text-nikke-accent-ink; }
+.evidence { @apply mt-7; }
+.related h2 { @apply mt-7 border-b border-nikke-border-strong pb-2; }
 .evidence ol { @apply text-[13px] leading-relaxed text-nikke-text-secondary; }
 .evidence li { @apply grid gap-x-2 border-b border-nikke-border/70 py-[6px]; grid-template-columns: 3em 1fr; }
 .evidence li > a { @apply text-center font-medium; }
-.source { @apply flex items-baseline justify-between gap-x-2; }
+.source { @apply block; overflow-wrap: anywhere; }
 .source + .source { @apply mt-1.5; }
 .source small { @apply text-xs text-nikke-text-muted; }
-.source a { @apply inline-flex shrink-0 items-center gap-0.5; }
-.source svg { @apply -rotate-45; }
+.source svg { @apply ml-0.5 inline-block -rotate-45; }
+
+/* 데스크톱은 번호 옆에, 터치 화면은 아래에 띄운다. 장면이 많으면 가운데 목록만 스크롤한다. */
+.preview {
+  @apply fixed z-40 flex flex-col overflow-hidden rounded-xl border border-nikke-border-strong bg-nikke-surface text-left text-sm font-normal text-nikke-text-primary shadow-xl;
+  width: min(376px, 100vw - 24px);
+}
+.preview-title { @apply flex shrink-0 items-center justify-between border-b border-nikke-border pl-4 text-sm font-bold; }
+.preview-title button { @apply grid h-10 w-11 place-items-center text-nikke-text-secondary hover:text-nikke-accent; }
+.preview-title svg { @apply h-[18px] w-[18px]; }
+.preview-sources { @apply overflow-y-auto overscroll-contain px-4 py-3 leading-relaxed; }
+.preview-sources .source + .source { @apply mt-2 border-t border-nikke-border/60 pt-2; }
+.preview-more { @apply flex shrink-0 items-center justify-between border-t border-nikke-border bg-nikke-surface-high/50 px-4 py-2.5 text-[13px] font-medium; }
+.preview-more svg { @apply h-4 w-4; }
+.wiki .preview :is(button, .preview-more):focus-visible { outline-offset: -3px; }
+.sheet {
+  @apply inset-x-0 bottom-0 top-auto mx-auto mb-0 w-full max-w-lg rounded-b-none p-0;
+  max-height: 78dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.sheet::backdrop { background: rgb(0 0 0 / .45); }
+html:has(.sheet[open]) { overflow: hidden; }
+.sheet .source a { @apply inline-block py-1; }
+.sheet .preview-more { @apply py-3.5 text-sm; }
 .related ul { @apply mt-3; }
 .disclaimer { @apply mt-6 rounded border border-nikke-border bg-nikke-surface-high/40 px-4 py-3 text-[13px] leading-relaxed text-nikke-text-secondary; }
 .jump-links {
@@ -178,12 +226,24 @@ details:not([open]) > summary .fold-label > :last-child { display: none; }
   .wiki-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .wiki-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (min-width: 681px) and (max-width: 959px) {
+  /* 사이드바가 아래로 내려가도 세로 이동 버튼이 글의 마지막 몇 글자를 가리지 않게 한다. */
+  .wiki main:has(.jump-links) { padding-right: calc(62px - var(--edge)); }
+}
 @media (max-width: 680px) {
   :root { --bar-height: 85px; --edge: 0px; }
   html:has(.jump-links) { scroll-padding-bottom: calc(54px + env(safe-area-inset-bottom)); }
-  .wiki-bar { grid-template-columns: 1fr auto; padding: 0 16px; column-gap: 0; }
-  .wiki-header > div > div:last-child { height: 46px; }
-  .wiki-nav { grid-area: 2 / 1 / 3 / 3; column-gap: 26px; }
+  .wiki-bar { grid-template-columns: 1fr auto auto; padding: 0 16px; column-gap: 0; }
+  .wiki-header > div > div:last-child { grid-column: -2; height: 46px; }
+  .wiki-nav { grid-area: 2 / 1 / 3 / 4; column-gap: 26px; }
+  .wiki-search { grid-area: 1 / 2; }
+  .wiki-search .search-toggle { @apply flex h-11 w-11; }
+  .wiki-search:not(.is-open) .search-field, .wiki-search.is-open .search-toggle { display: none; }
+  .wiki-search.is-open { @apply absolute inset-x-0 top-0 z-10 max-w-none bg-nikke-bg px-3 py-1; grid-area: auto; }
+  .search-field { height: 40px; }
+  .search-field input { font-size: 16px; }
+  .search-panel { left: 12px; right: 12px; width: auto; margin-top: 2px; }
+  .search-panel a { min-height: 44px; }
   .wiki-layout { padding: 0; }
   .wiki main { border-radius: 0; border-inline: none; padding: 18px 16px; }
   .wiki-sidebar { grid-template-columns: minmax(0, 1fr); padding: 0 12px 16px; gap: 12px; }
@@ -195,7 +255,6 @@ details:not([open]) > summary .fold-label > :last-child { display: none; }
   #toc a { padding-block: 3px; }
   .article-section :is(h2, h3) { gap: 6px; padding-block: 10px; }
   .evidence li { padding-block: 9px; grid-template-columns: 2.4em 1fr; }
-  .source { flex-wrap: wrap; }
   .source a { padding-block: 2px; }
   .jump-links {
     @apply inset-x-0 bottom-0 flex-row divide-x divide-y-0 rounded-none border-x-0 border-b-0 bg-nikke-surface;

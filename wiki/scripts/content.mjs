@@ -20,13 +20,19 @@ function validator(name) {
 
 const validateArticle = validator('article');
 export const validateReferences = validator('references');
+export const allowsInterpretation = title => /(성격|관계)$/.test(title.trimEnd());
 
 export function checkFormat(article) {
   validateArticle(article);
+  const records = new Set();
+  for (const { kind, id } of article.infobox) {
+    if (records.has(kind + ':' + id)) throw new Error(`정보표 기록 중복: ${id}`);
+    records.add(kind + ':' + id);
+  }
   const numbers = new Set();
   const paragraphs = [];
   function visit(section, inherited = false) {
-    const allowInterpretation = inherited || /(성격|관계)$/.test(section.title.trimEnd());
+    const allowInterpretation = inherited || allowsInterpretation(section.title);
     for (const p of section.paragraphs ?? []) {
       if (numbers.has(p.number)) throw new Error(`문단 번호 중복: ${p.number}`);
       numbers.add(p.number);
@@ -94,35 +100,40 @@ export function catalogOf(g, articles = []) {
 }
 
 // 링크 안의 \, [, ], |는 \로 이스케이프한다. #은 대상 ID의 일부다.
+const escaped = (text, i) => text[i] === '\\' && /[\\[\]|]/.test(text[i + 1] ?? '');
+
+// 짧은 [[이름]]은 md를 들여올 때만 허용한다.
+export function readLink(text, start, shorthand = false) {
+  let key;
+  let value = '';
+  for (let i = start + 2; i < text.length; i++) {
+    if (escaped(text, i)) value += text[++i];
+    else if (text.startsWith(']]', i)) {
+      if (!value.trim() || (!key && !shorthand)) break;
+      return { key, label: value, end: i + 2 };
+    } else if (text[i] === '|' && !key && value.trim()) {
+      key = value;
+      value = '';
+    } else if ('[]|'.includes(text[i])) throw new Error('링크 안의 ' + text[i] + ' 앞에 \\ 필요');
+    else value += text[i];
+  }
+  throw new Error('링크 형식 오류: [[대상 ID|보이는 글자]]');
+}
+
 // 문서가 없는 링크도 검사용 대상 키는 남기고, 표시용으로는 글자만 돌려준다.
 export function parseText(text, catalog) {
   const parts = [];
   const targets = new Set();
   let plain = '';
   let i = 0;
-  function character() {
-    const ch = text[i++];
-    if (ch === '\\' && /[\\[\]|]/.test(text[i] ?? '')) return text[i++];
-    return ch;
-  }
-  function field(end) {
-    let value = '';
-    while (i < text.length && !text.startsWith(end, i)) {
-      if ('[]|'.includes(text[i])) throw new Error(`링크 안의 ${text[i]} 앞에 \\ 필요`);
-      value += character();
-    }
-    if (!value.trim() || i === text.length) throw new Error('링크 형식 오류: [[대상 ID|보이는 글자]]');
-    i += end.length;
-    return value;
-  }
   while (i < text.length) {
     if (!text.startsWith('[[', i)) {
-      plain += character();
+      if (escaped(text, i)) i++;
+      plain += text[i++];
       continue;
     }
-    i += 2;
-    const key = field('|');
-    const label = field(']]');
+    const { key, label, end } = readLink(text, i);
+    i = end;
     const target = catalog.resolve(key);
     targets.add(catalog.sceneKey(key));
     if (!target.slug) {

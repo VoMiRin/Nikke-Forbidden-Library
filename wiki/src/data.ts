@@ -1,7 +1,17 @@
 import { DIRECTORY, MISSING, PAGE_VERSION, dataPath } from './pages.mjs';
+import { prepareSearch } from './search.mjs';
 import type { Page, Recent } from './types';
 
 const cache = new Map<string, Promise<Page>>();
+let index: Promise<ReturnType<typeof prepareSearch>> | undefined;
+
+export function getSearchIndex() {
+  index ??= readJson('/search-index.json').then(data => prepareSearch(data.documents)).catch(error => {
+    index = undefined;
+    throw error;
+  });
+  return index;
+}
 
 async function readJson(path: string) {
   const response = await fetch(path);

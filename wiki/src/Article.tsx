@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ArrowRightIcon, ChevronDownIcon, LinkIcon, MenuIcon } from '../../components/shared/Icons';
+import { ChevronDownIcon, LinkIcon, MenuIcon } from '../../components/shared/Icons';
+import { Citation, Citations, Sources } from './Citation';
 import { features } from './features';
 import { CATEGORIES, DIRECTORY } from './pages.mjs';
-import type { Article, Part, Section, Source } from './types';
+import type { Article, Part, Section } from './types';
 
 // HTML을 읽는 동안 사용자가 열었거나 브라우저가 해시 때문에 연 절도 그대로 이어받는다.
 function useInitialOpen(id: string, path: string, fallback: boolean) {
@@ -47,24 +48,22 @@ function Text({ parts }: { parts: Part[] }) {
   return parts.map(({ text, path }, index) => path ? <a key={index} href={path}>{text}</a> : text);
 }
 
-function Citation({ number }: { number: number }) {
-  return (
-    <sup><a className="citation" id={`cite-${number}`} href={`#ref-${number}`}>[{number}]</a></sup>
-  );
-}
-
 function InfoBox({ article }: { article: Article }) {
   return (
     <table className="infobox">
       <caption>{article.title}</caption>
       <tbody>
-        {article.infobox.map(({ label, parts, notes, citation }) => (
-          <tr key={citation}>
+        {article.infobox.map(({ label, items }) => (
+          <tr key={label}>
             <th scope="row">{label}</th>
             <td>
-              <Text parts={parts} />
-              <Citation number={citation} />
-              {!!notes.length && <small>{notes.join(' · ')}</small>}
+              {items.map(({ parts, notes, citation }) => (
+                <div key={citation}>
+                  <Text parts={parts} />
+                  <Citation number={citation} />
+                  {!!notes.length && <small>{notes.join(' · ')}</small>}
+                </div>
+              ))}
             </td>
           </tr>
         ))}
@@ -100,7 +99,7 @@ function ArticleSection({ item, path }: { item: Section; path: string }) {
               aria-description="여러 장면을 바탕으로 풀이한 내용입니다.">해석</span>
           )}
           <Text parts={p.parts} />
-          {p.citations.map(n => <Citation number={n} key={n} />)}
+          <Citation number={p.citation} />
         </p>
       ))}
       {children.map(child => <ArticleSection key={child.number} item={child} path={path} />)}
@@ -108,29 +107,20 @@ function ArticleSection({ item, path }: { item: Section; path: string }) {
   );
 }
 
-function Evidence({ evidence }: { evidence: Source[][] }) {
+function Evidence({ article }: { article: Article }) {
+  const open = useInitialOpen('evidence', article.path, true);
   return (
-    <section className="evidence">
-      <h2>근거</h2>
+    <details id="evidence" className="article-section evidence" open={open}>
+      <summary><h2><ChevronDownIcon aria-hidden />근거<FoldLabel /></h2></summary>
       <ol>
-        {evidence.map((sources, i) => (
+        {article.evidence.map((sources, i) => (
           <li key={i} id={`ref-${i + 1}`}>
             <a href={`#cite-${i + 1}`}>[{i + 1}]</a>
-            <div>
-              {sources.map(({ title, ranges, url, option }, j) => (
-                <div className="source" key={j}>
-                  <span>{title}
-                    {ranges.length > 0 && <small> · {ranges.map(([a, b]) => a === b ? a : `${a}–${b}`).join(', ')}줄</small>}
-                    {option && <small> · {option}</small>}
-                  </span>
-                  <a href={url}>원문 보기<ArrowRightIcon aria-hidden /></a>
-                </div>
-              ))}
-            </div>
+            <div><Sources sources={sources} /></div>
           </li>
         ))}
       </ol>
-    </section>
+    </details>
   );
 }
 
@@ -156,12 +146,14 @@ export function ArticleView({ article }: { article: Article }) {
         <a href={DIRECTORY + '#' + article.category}>{CATEGORIES[article.category]}</a>
       </div>
       <p className="spoiler">이 문서에는 작중 이야기의 결말과 반전이 들어 있습니다.</p>
-      <div className="article-guide">
-        {!!article.infobox.length && <InfoBox article={article} />}
-        <Contents article={article} />
-      </div>
-      {article.sections.map(item => <ArticleSection key={item.number} item={item} path={article.path} />)}
-      <Evidence evidence={article.evidence} />
+      <Citations sources={article.evidence}>
+        <div className="article-guide">
+          {!!article.infobox.length && <InfoBox article={article} />}
+          <Contents article={article} />
+        </div>
+        {article.sections.map(item => <ArticleSection key={item.number} item={item} path={article.path} />)}
+      </Citations>
+      <Evidence article={article} />
       {!!article.related.length && (
         <section className="related">
           <h2>관련 문서</h2>

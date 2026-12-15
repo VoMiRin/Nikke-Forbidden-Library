@@ -120,6 +120,19 @@ export function checkEntry(ctx, ref, previous, targets = []) {
   return result;
 }
 
+export function paragraphEvidenceErrors(kind, entries) {
+  const errors = [];
+  if (entries.some(({ core }) => core.confidence === '판단 보류')) {
+    errors.push('판단 보류 기록은 문단에 쓸 수 없음');
+  }
+  if (kind === 'interpretation') {
+    const scenes = new Set(entries.flatMap((entry) => entry.locations
+      .filter(({ role }) => role !== 'alternative').map(({ scene_id }) => scene_id)));
+    if (scenes.size < 2) errors.push('해석은 서로 다른 장면 2개 이상 필요');
+  }
+  return errors;
+}
+
 export function checkArticle(ctx, article, previous) {
   const paragraphs = checkFormat(article);
   const { g, catalog } = ctx;
@@ -157,7 +170,8 @@ export function checkArticle(ctx, article, previous) {
 
   article.infobox.forEach((ref, i) => {
     const entry = inspect(`infobox.${i + 1}`, ref, [sceneTarget]);
-    if (entry) infobox.push(infoboxRow(g, entry));
+    // 과거 표시는 글에서만 정한다. 근거 스냅샷과 비교 대상에 넣지 않는다.
+    if (entry) infobox.push({ ...infoboxRow(g, entry), past: ref.past === true });
   });
   for (const p of paragraphs) {
     const key = `p${p.number}`;
@@ -169,14 +183,7 @@ export function checkArticle(ctx, article, previous) {
     }
     const entries = p.evidence.map((ref, i) => inspect(`${key}.${i + 1}`, ref, targets));
     if (entries.some((entry) => !entry)) continue;
-    if (entries.some(({ core }) => core.confidence === '판단 보류')) {
-      report.errors.push({ key, message: '판단 보류 기록은 문단에 쓸 수 없음' });
-    }
-    if (p.kind === 'interpretation') {
-      const scenes = new Set(entries.flatMap((entry) => entry.locations
-        .filter(({ role }) => role !== 'alternative').map(({ scene_id }) => scene_id)));
-      if (scenes.size < 2) report.errors.push({ key, message: '해석은 서로 다른 장면 2개 이상 필요' });
-    }
+    for (const message of paragraphEvidenceErrors(p.kind, entries)) report.errors.push({ key, message });
   }
   for (const key of Object.keys(previous?.entries ?? {})) {
     if (!used.has(key)) report.review.push({ key, changes: ['removed'] });

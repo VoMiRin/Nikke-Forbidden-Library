@@ -5,6 +5,9 @@ import { initialData } from './data';
 import '../../styles/theme.css';
 import './wiki.css';
 
+// 브라우저가 아직 절을 복원하지 않은 정적 HTML에 먼저 스크롤하지 않도록 한다.
+history.scrollRestoration = 'manual';
+
 initialData().then(props => {
   hydrateRoot(document.getElementById('root')!, <ErrorBoundary><App {...props} /></ErrorBoundary>);
 }).catch(() => {

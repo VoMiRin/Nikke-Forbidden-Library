@@ -5,6 +5,8 @@ export type Link = { title: string; path: string };
 export type Listing = Link & { updated: string; aliases?: string[] };
 export type Recent = { version: number; revision: string; fixtures: boolean; items: Listing[] };
 export type Group = { key: Category; count: number; items: Listing[] };
+export type SearchDocument = Link & { category: Category; aliases: string[]; sections: [string, string][] };
+export type SearchResult = Link & { category: Category; alias?: string; section?: string; exact: boolean };
 
 export type Part = { text: string; path?: string };
 export type Section = {
@@ -14,7 +16,7 @@ export type Section = {
     number: number;
     interpretation: boolean;
     parts: Part[];
-    citations: number[];
+    citation: number;
   }[];
   children: Section[];
 };
@@ -24,7 +26,10 @@ export type Source = {
   ranges: [number, number][];
   option?: string;
 };
-export type InfoRow = { label: string; parts: Part[]; notes: string[]; citation: number };
+export type InfoRow = {
+  label: string;
+  items: { parts: Part[]; notes: string[]; citation: number }[];
+};
 
 type Base = Link & { version: number; revision: string };
 export type Article = Base & {

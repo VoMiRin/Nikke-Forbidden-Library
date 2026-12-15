@@ -1,7 +1,7 @@
 import { siteOrigin, websiteIdentity } from '../../lib/seo.mjs';
 
 // 배포한 화면이 읽을 수 없는 변경이 있을 때만 올린다. 글 스키마의 version과 별개다.
-export const PAGE_VERSION = 1;
+export const PAGE_VERSION = 2;
 export const SITE_NAME = '니케 금서고 위키';
 export const ORIGIN = siteOrigin('https://wiki.nikkeforbiddenlibrary.com');
 export const DIRECTORY = '/articles/';

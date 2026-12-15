@@ -10,7 +10,6 @@ import { MISSING, ORIGIN, dataPath, metadataFor, pagePath } from '../src/pages.m
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const configFile = path.join(root, 'vite.config.ts');
-const hash = text => createHash('sha256').update(text).digest('hex').slice(0, 16);
 const outputDir = fixtures => fixtures ? '.generated/fixtures-dist' : 'dist';
 
 async function publicAssets() {
@@ -22,18 +21,19 @@ async function publicAssets() {
 }
 
 // 처음 여는 HTML과 JSON의 내용이 서로 다른 배포에 걸쳤다면 이어받지 않는다.
+export function serialize(data) {
+  data.revision = createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0, 16);
+  return JSON.stringify(data);
+}
+
 async function prepare(fixtures) {
   const { loadPages } = await import('./pages.mjs');
-  const { pages, recent } = await loadPages(fixtures);
+  const { pages, recent, index } = await loadPages(fixtures);
   const json = new Map();
-  function add(pathname, data) {
-    const payload = JSON.stringify(data);
-    data.revision = hash(payload);
-    json.set(pathname, JSON.stringify(data));
-  }
   recent.fixtures = fixtures;
-  add('/recent.json', recent);
-  for (const page of pages.values()) add(dataPath(page.path), page);
+  json.set('/search-index.json', serialize(index));
+  json.set('/recent.json', serialize(recent));
+  for (const page of pages.values()) json.set(dataPath(page.path), serialize(page));
   return { pages, recent, json };
 }
 
