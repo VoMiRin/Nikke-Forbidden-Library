@@ -397,6 +397,14 @@ test('P3F 입히기: base_sha 검사, 되살림·고침·나눈 새 기록, 바�
   assert.deepEqual(rs.errors, []);
   assert.equal(s.status, 'followup');
   assert.equal(s.semantic_validated, true);
+  // 나눈 기록을 또 나누면 맨 처음 원 기록 아래의 빈 번호를 쓰고 부모도 원 기록이다(__s1__s1을 만들지 않는다)
+  const again = new Map([...states].map(([k, v]) => [k, structuredClone(v)]));
+  again.get(s.link_id).p3f3_sha = 'x';
+  const ra = applyFollowups(again, new Map([[s.link_id, { bundle_id: 'P3F3__001', base_sha: 'x', item: fuItem(s.link_id, { split_parts: [{ line_refs: [lref('s2', 3)], subject_ref: null, target_ref: null }] }) }]]), 3, args);
+  assert.deepEqual(ra.errors, []);
+  assert.deepEqual(ra.added, ['D1__001__002__s2']);
+  assert.equal(again.get('D1__001__002__s2').split_from, 'D1__001__002');
+  assert.equal(again.get('D1__001__002__s2').status, 'split_pending');
   // 주변 기록 근거 보강: 겹치지 않는 줄만 더하고 바뀐 칸으로 적는다
   const c = st(D('D1__001__003', { supporting_evidence: [ev('s3', 1, 3)] }), { p3f1_sha: 'c' });
   states.set(c.link_id, c);

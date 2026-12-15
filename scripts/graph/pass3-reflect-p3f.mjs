@@ -591,9 +591,12 @@ export const applyFollowups = (states, results, round, { store, names, recompute
     st.followups = [...(st.followups ?? []), { round, bundle_id: bid, verdict: it.verdict, from: prevVerdict }];
     st.actions.push({ step: 'p3f', round, bundle_id: bid, verdict: it.verdict, from: prevVerdict, touched });
     // 나눔: 남은 기록 사본에 근거만 바꾸고 사슬은 끊어 split_pending으로(2회차 1:1 판정)
-    (it.split_parts ?? []).forEach((part, k) => {
-      const nid = `${id}__s${k + 1}`;
-      if (states.has(nid)) { errors.push(`${nid} [${bid}] 이미 있는 기록 ID`); return; }
+    // 번호는 맨 처음 원 기록 아래의 빈 번호다. 나눈 기록을 또 나눠도 __s<n>__s<m>이 되지 않아 원 기록(Pass 2)을 한 단계로 찾는다
+    const root = st.split_from ?? id;
+    let seq = 0;
+    (it.split_parts ?? []).forEach((part) => {
+      do seq += 1; while (states.has(`${root}__s${seq}`));
+      const nid = `${root}__s${seq}`;
       const base0 = st.verdict === 'RETRACT' || st.verdict === 'UNDECIDED' ? before : st.record;
       let rec = structuredClone(base0);
       if (part.subject_ref || part.target_ref) rec = applyFix('D', rec, { subject_ref: part.subject_ref, target_ref: part.target_ref }, { store, names });
@@ -625,7 +628,7 @@ export const applyFollowups = (states, results, round, { store, names, recompute
         candidates: [],
         history: [`P3F${round}:split`],
         revived: false,
-        split_from: id,
+        split_from: root,
         semantic_validated: false,
         record: rec,
         actions: [{ step: 'split', round, bundle_id: bid, from: id }],

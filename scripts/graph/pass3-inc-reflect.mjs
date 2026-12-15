@@ -510,6 +510,8 @@ export const incPipelineCore = ({ base, idx, carry, ctx, entries, names = new Ma
     const fn = applyFollowups(states, followupResultsOf(n), n, p3fArgs);
     if (fn.errors.length) throw new Error(`P3F ${n}회차 입히기 오류 ${fn.errors.length}건:\n${fn.errors.join('\n')}`);
     for (const st of states.values()) if (st.status === 'split_pending' && st.followups?.some((x) => x.round === n)) { st.semantic_validated = true; st.status = 'followup'; }
+    // 나눈 새 기록의 덮어쓰기 확인 값(layer_sha)은 나눈 직후 상태로 매긴다
+    for (const id of fn.added) { const s = states.get(id); s.layer_sha = stateSha(s); }
     stages[`p3f${n}`] = { applied: fn.applied, split: fn.added.length };
     const ov = applyOverrides(states, overrides, n, { store: ctx.store, origOf, merges, p3fFields: fn.fields });
     if (ov.errors.length) throw new Error(`증분 덮어쓰기 ${n}단계 오류 ${ov.errors.length}건:\n${ov.errors.join('\n')}`);
