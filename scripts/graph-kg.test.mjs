@@ -725,3 +725,57 @@ test('kg: 손 연결 규칙이 하나도 없으면(빈 배열) 내용 해시가 
   assert.equal(b.contentHash, a.contentHash);
   for (const x of [a, b]) x.db.close();
 });
+
+// ---------------------------------------------------------------------------
+// 그래프 검증 1(GRAPH_RAG_PASS4_VERIFY1) 3절: 장면 안에서 밝혀진 묘사형 화자의 이름표
+
+/** b_00의 묘사형 화자 '수상한 남자'가 장면 안에서 밝혀졌다고 두고, 그 이름표로 된 언급(entity_id 없음)을 더한다 */
+const withReveal = (to = 'char_나', name = '라마바') => {
+  const inp = fakeInputs();
+  const b00 = inp.byTitle.get('title_b').scenes[0];
+  b00.descriptor_speakers[0].resolved_in_same_scene_to = { surface_text: name, entity_id: to, line_start: 2, line_end: 2, quote: LINES.b_00[1], in_branch_option: null };
+  b00.participants.mentioned_only.push({ item_id: 'b_00__mnt_001', surface_text: '수상한 남자', entity_id: null, entity_type: 'character', line_start: 2, line_end: 2, quote: LINES.b_00[1], chronology_type: 'present', in_branch_option: null });
+  return inp;
+};
+
+test('kg: same_scene_reveal — 장면 안에서 밝혀진 묘사형 화자의 이름표로도 풀린다', () => {
+  const before = bake(fakeInputs());
+  assert.deepEqual(before.one("SELECT actor_key, resolved_by FROM p1_items WHERE item_id = 'b_00__dsp_001'"), { actor_key: 'entity:char_가', resolved_by: '{"actor":"b_identity","target":"participants"}' });
+  before.db.close();
+  const r = bake(withReveal());
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.one("SELECT node_key, resolved_by FROM appearances WHERE item_id = 'b_00__mnt_001'"), { node_key: 'entity:char_나', resolved_by: 'same_scene_reveal' });
+  // 장면 사전이 B 정체보다 먼저라 묘사형 화자 칸도 장면 안 공개를 따른다
+  assert.deepEqual(r.one("SELECT actor_key, resolved_by FROM p1_items WHERE item_id = 'b_00__dsp_001'"), { actor_key: 'entity:char_나', resolved_by: '{"actor":"same_scene_reveal","target":"participants"}' });
+  assert.deepEqual(r.report.same_scene_reveal_conflicts, []);
+  r.db.close();
+});
+
+test('kg: same_scene_reveal — 같은 이름표가 서로 다른 대상으로 밝혀지면 이름표는 넣지 않고 보고서에 적는다', () => {
+  const inp = withReveal();
+  const b00 = inp.byTitle.get('title_b').scenes[0];
+  b00.descriptor_speakers.push({ ...structuredClone(b00.descriptor_speakers[0]), item_id: 'b_00__dsp_002', resolved_in_same_scene_to: { surface_text: '가나다', entity_id: 'char_가', line_start: 4, line_end: 4, quote: LINES.b_00[3], in_branch_option: null } });
+  const r = bake(inp);
+  assert.deepEqual(r.errors, []);
+  // 이름표로는 안 풀리고(장면 사전에 없음) 원래대로 B 정체로 풀린다
+  assert.deepEqual(r.one("SELECT node_key, resolved_by FROM appearances WHERE item_id = 'b_00__mnt_001'"), { node_key: 'entity:char_가', resolved_by: 'b_identity' });
+  assert.deepEqual(r.report.same_scene_reveal_conflicts, [{ scene_id: 'b_00', label: '수상한 남자', vk: '수상한남자', targets: [{ key: 'entity:char_가', item_ids: ['b_00__dsp_002'] }, { key: 'entity:char_나', item_ids: ['b_00__dsp_001'] }] }]);
+  const md = reportMarkdown({ ...r.report, generated_at: 't', elapsed_sec: 0, file_bytes: 0, table_bytes: null, twice: false, twice_same: null, gates: [], inputs: {}, errors: [], warnings: [] });
+  assert.match(md, /이름표를 넣지 않은 것\(same_scene_reveal\) 1: b_00 '수상한 남자'/);
+  r.db.close();
+});
+
+test('kg: same_scene_reveal — ???는 이름표를 넣지 않고, 밝혀진 이름은 예전처럼 넣는다', () => {
+  const inp = fakeInputs();
+  const a01 = inp.byTitle.get('title_a').scenes[1];
+  a01.unknown_speakers[0].resolved_in_same_scene_to = { surface_text: '라마바', entity_id: 'char_나', line_start: 3, line_end: 3, quote: LINES.a_01[2], in_branch_option: null };
+  a01.participants.mentioned_only.push({ item_id: 'a_01__mnt_001', surface_text: '라마바', entity_id: null, entity_type: 'character', line_start: 3, line_end: 3, quote: LINES.a_01[2], chronology_type: 'present', in_branch_option: null });
+  a01.participants.mentioned_only.push({ item_id: 'a_01__mnt_002', surface_text: '???', entity_id: null, entity_type: 'character', line_start: 2, line_end: 2, quote: LINES.a_01[1], chronology_type: 'present', in_branch_option: null });
+  const r = bake(inp);
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.one("SELECT node_key, resolved_by FROM appearances WHERE item_id = 'a_01__mnt_001'"), { node_key: 'entity:char_나', resolved_by: 'same_scene_reveal' });
+  assert.deepEqual(r.one("SELECT node_key, resolved_by FROM appearances WHERE item_id = 'a_01__mnt_002'"), { node_key: null, resolved_by: null });
+  assert.deepEqual(r.one("SELECT actor_key, resolved_by FROM p1_items WHERE item_id = 'a_01__unk_001'"), { actor_key: null, resolved_by: '{"target":"participants"}' });
+  assert.deepEqual(r.report.same_scene_reveal_conflicts, []);
+  r.db.close();
+});

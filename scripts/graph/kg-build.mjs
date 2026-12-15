@@ -185,6 +185,8 @@ export const reportMarkdown = (rep) => {
   for (const c of cols) p(`| ${c} | ${kinds.map((k) => by[`${c}:${k}`] ?? 0).join(' | ')} | ${rep.p1_resolution.unresolved[c] ?? 0} |`);
   p();
   p('- `generic`은 A-2가 일반 낱말로 본 표기라 풀지 않은 것(못 풂에 들어 있음). `???`는 세지 않는다.');
+  const rc = rep.same_scene_reveal_conflicts ?? [];
+  p(`- 장면 안에서 같은 이름표가 서로 다른 대상으로 밝혀져 이름표를 넣지 않은 것(same_scene_reveal) ${rc.length}${rc.length ? `: ${rc.map((x) => `${x.scene_id} '${cell(x.label)}'(${x.targets.map((t) => `${t.key} ${t.item_ids.join('·')}`).join(' / ')})`).join(', ')}` : ''}`);
   p();
   // 11
   p('## 11. 원문이 public/scripts와 다른 장면');

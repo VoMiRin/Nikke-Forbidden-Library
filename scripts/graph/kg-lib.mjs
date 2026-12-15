@@ -854,6 +854,7 @@ export const bakeGraph = (inputs, dbPath) => {
   const bumpUnres = (col) => { resolveStats.unresolved[col] = (resolveStats.unresolved[col] ?? 0) + 1; };
 
   // 장면별 사전
+  const revealConflicts = []; // 장면 안 같은 이름표가 서로 다른 대상으로 밝혀진 것(이름표를 넣지 않음)
   const titleNodesOf = new Map();
   const localOf = new Map();
   const titlesP1 = [...new Set([...p1Scene.values()].map((s) => sceneTitle.get(s.scene_id)))].sort(byTitleOrder);
@@ -883,9 +884,28 @@ export const bakeGraph = (inputs, dbPath) => {
       for (const x of p.present_silent ?? []) if (x.entity_id) put(x.name, preEntity(x.entity_id), 'participants');
       for (const x of p.mentioned_only ?? []) if (x.entity_id) put(x.surface_text, preEntity(x.entity_id), 'participants');
       if (p.document_author?.entity_id) put(p.document_author.name, preEntity(p.document_author.entity_id), 'participants');
+      // 장면 안에서 밝혀진 화자: 밝혀진 이름과 함께 묘사형 화자의 이름표도 넣는다(PASS4_VERIFY1 3절).
+      // ???(unknown_speakers)는 이름표를 넣지 않는다. 같은 이름표가 서로 다른 대상으로 밝혀지면 이름표는 넣지 않고 보고서에 적는다
+      const revealTo = new Map(); // 이름표 vk → { label, keys: Map(늦은 합침 전 키 → [item_id]) }
+      for (const u of s.descriptor_speakers ?? []) {
+        const rr = u.resolved_in_same_scene_to;
+        const key = rr?.entity_id ? preEntity(rr.entity_id) : null;
+        const vk = typeof u.speaker_label === 'string' && u.speaker_label.trim() !== '???' ? variantKey(u.speaker_label) : '';
+        if (!key || !vk) continue;
+        if (!revealTo.has(vk)) revealTo.set(vk, { label: u.speaker_label, keys: new Map() });
+        const x = revealTo.get(vk);
+        if (!x.keys.has(key)) x.keys.set(key, []);
+        x.keys.get(key).push(u.item_id);
+      }
+      for (const [vk, x] of revealTo) if (x.keys.size > 1) revealConflicts.push({ scene_id: s.scene_id, label: x.label, vk, targets: [...x.keys].sort(([a], [b]) => cmpStr(a, b)).map(([key, items]) => ({ key, item_ids: [...items].sort(cmpStr) })) });
+      const descriptorSet = new Set(s.descriptor_speakers ?? []);
       for (const u of [...(s.unknown_speakers ?? []), ...(s.descriptor_speakers ?? [])]) {
         const rr = u.resolved_in_same_scene_to;
-        if (rr?.entity_id) put(rr.surface_text, preEntity(rr.entity_id), 'same_scene_reveal');
+        if (!rr?.entity_id) continue;
+        put(rr.surface_text, preEntity(rr.entity_id), 'same_scene_reveal');
+        if (!descriptorSet.has(u)) continue;
+        const vk = typeof u.speaker_label === 'string' && u.speaker_label.trim() !== '???' ? variantKey(u.speaker_label) : '';
+        if (vk && revealTo.get(vk)?.keys.size === 1) put(u.speaker_label, preEntity(rr.entity_id), 'same_scene_reveal');
       }
       for (const [vk, key] of a2BySceneSurface.get(s.scene_id) ?? []) if (!m.has(vk)) { m.set(vk, { key, by: 'a2' }); tn.add(lateKey(key)); }
       for (const [vk, key] of scoped) if (!m.has(vk)) { m.set(vk, { key, by: 'scoped_alias' }); tn.add(lateKey(key)); }
@@ -1620,6 +1640,7 @@ export const bakeGraph = (inputs, dbPath) => {
     },
     hook_clusters: { mode: hookMode, modes: Object.fromEntries(HOOK_MODES.map((m) => [m, clusterModes[m].summary])) },
     p1_resolution: resolveStats,
+    same_scene_reveal_conflicts: revealConflicts,
     alternatives: { by_kind: altCount, unknown: altUnknown },
     public_diff: inputs.publicDiff ?? { status: '미구현', note: '입력에 없음', scenes: [] },
     check_warnings: inputs.checkWarnings ?? {},
