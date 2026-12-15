@@ -1098,3 +1098,19 @@ test('kg-pack-1.3 R6·R7: 게이트 결과에 named_scenes, 자기 점검 수', 
   assert.equal(s0.reduce((n, c) => n + c.named, 0), 0);
   g.close();
 });
+
+test('kg-core get_mystery_dossier: unknown_links(user_rule)가 있으면 [사용자 연결], 없으면 예전 글', () => {
+  const inp = fakeInputs();
+  inp.overrides.unknown_links = [{ id: 'unk_ra', items: ['m_01__unk_001'], to: 'entity:char_나', note: '시험' }];
+  const g = openGraph(bakeTo(inp));
+  const d = callTool(g, 'get_mystery_dossier', { query: '4', scene_id: 'm_01' });
+  assert.match(d.text, /\[Pass 1 추출\] 미상 화자 \?\?\? "나는 누구일까" · m_01 L4/);
+  assert.match(d.text, /\n {2}\[사용자 연결\] 이 화자: 라마바(\n|$)/);
+  assert.doesNotMatch(d.text, /같은 장면에서 풀림/);
+  g.close();
+  const g0 = graph();
+  const d0 = callTool(g0, 'get_mystery_dossier', { query: '4', scene_id: 'm_01' });
+  assert.match(d0.text, /\[Pass 1 추출\] 같은 장면에서 풀림: 가나다 · m_01 L1 \(정체 기록 없음, Pass 1 판단\)/);
+  assert.doesNotMatch(d0.text, /사용자 연결/);
+  g0.close();
+});

@@ -779,3 +779,111 @@ test('kg: same_scene_reveal — ???는 이름표를 넣지 않고, 밝혀진 이
   assert.deepEqual(r.report.same_scene_reveal_conflicts, []);
   r.db.close();
 });
+
+// ---------------------------------------------------------------------------
+// 다시 굽기 2(GRAPH_RAG_PASS4_REBAKE2) 3절: 손 대상(new_nodes)·??? 화자 정체(unknown_links)
+
+/** title_b의 가나다(char_가)를 손 대상 kg_가_동생으로 읽는 규칙 */
+const withNewNode = () => {
+  const inp = fakeInputs();
+  inp.overrides.new_nodes = [{ id: 'nn_dong', node_key: 'entity:kg_가_동생', entity_type: 'character', name: '가나다', qualifier: '이야기 B의 동생', titles: ['title_b'], note: '시험' }];
+  inp.overrides.scene_entity_rules = [{ id: 'dong', from: 'entity:char_가', to: 'entity:kg_가_동생', scene_range: [{ title_id: 'title_b', from: 'b_00', to: 'b_00' }] }];
+  return inp;
+};
+
+test('kg: new_nodes — 대상 행·이야기 범위 이름·장면 규칙의 to로 쓰이고, 전체 범위 이름에는 없다', () => {
+  const r = bake(withNewNode());
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.one("SELECT kind, entity_type, name, qualifier, scope, scope_titles, attrs FROM nodes WHERE node_key = 'entity:kg_가_동생'"),
+    { kind: 'official', entity_type: 'character', name: '가나다', qualifier: '이야기 B의 동생', scope: 'title', scope_titles: '["title_b"]', attrs: '{"user_rule":"nn_dong"}' });
+  // 이름은 그 이야기 범위로만(alias_user, 공개일 = 이야기 공개일). 전체 범위('') 이름은 없다
+  assert.deepEqual(r.all("SELECT name, name_kind, scope_title, first_release, source FROM names WHERE node_key = 'entity:kg_가_동생' AND name_kind = 'alias_user'"),
+    [{ name: '가나다', name_kind: 'alias_user', scope_title: 'title_b', first_release: '2024-02', source: 'nn_dong' }]);
+  assert.equal(r.one("SELECT count(*) AS n FROM names WHERE node_key = 'entity:kg_가_동생' AND scope_title = ''").n, 0);
+  assert.equal(r.one("SELECT count(*) AS n FROM names WHERE node_key = 'entity:kg_가_동생' AND name_kind = 'canonical'").n, 0);
+  // 장면 규칙의 to: b_00의 가나다만 바뀌고 다른 이야기의 가나다는 그대로
+  assert.deepEqual(r.one("SELECT node_key, resolved_by FROM appearances WHERE item_id = 'b_00__pis_001'"), { node_key: 'entity:kg_가_동생', resolved_by: 'entity_id+scene_rule' });
+  assert.equal(r.one("SELECT node_key FROM appearances WHERE item_id = 'a_00__pis_001'").node_key, 'entity:char_가');
+  assert.equal(r.one("SELECT actor_key FROM p1_items WHERE item_id = 'b_00__eac_001'").actor_key, 'entity:kg_가_동생');
+  // knownKeys() 비교 알림은 늘지 않는다
+  const base = bake(fakeInputs());
+  assert.deepEqual(r.report.notes, base.report.notes);
+  base.db.close();
+  const h = r.report.hand_links.rules.find((x) => x.id === 'nn_dong');
+  assert.deepEqual([h.kind, h.to, h.names, h.used_by_rules, h.rows.appearances > 0], ['new_nodes', 'entity:kg_가_동생', 1, ['dong'], true]);
+  const md = reportMarkdown({ ...r.report, generated_at: 't', elapsed_sec: 0, file_bytes: 0, table_bytes: null, twice: false, twice_same: null, gates: [], inputs: {}, errors: [], warnings: [] });
+  assert.match(md, /\| nn_dong \| new_nodes \| 가나다 → entity:kg_가_동생 \(이야기 title_b\) \| 쓰는 규칙 dong · 등장 행 \d+ · 관계 0 · Pass 1 항목 \d+ · 이름 행 1 \|/);
+  r.db.close();
+});
+
+test('kg: new_nodes 오류 — 키 앞머리, 이미 있는 키, 쓰는 규칙 없음, 구운 뒤 안 쓰임', () => {
+  const run = (f) => { const inp = withNewNode(); f(inp.overrides); const r = bake(inp); r.db.close(); return r.errors.filter((e) => e.code === 'OVERRIDES').map((e) => e.msg); };
+  assert.ok(run((o) => { o.new_nodes[0].node_key = 'entity:char_동생'; o.scene_entity_rules[0].to = 'entity:char_동생'; }).some((m) => m.includes('entity:kg_로 시작해야 한다')));
+  assert.ok(run((o) => { o.new_nodes.push({ ...o.new_nodes[0], id: 'nn_dup' }); }).some((m) => m.includes('이미 있는 대상 키다')));
+  assert.ok(run((o) => { o.scene_entity_rules = []; }).some((m) => m.includes('쓰는 규칙이 없다')));
+  // 이름 표에만 쓰이면(scoped_names) 등장·관계·항목 어디에도 없다
+  assert.ok(run((o) => { o.scene_entity_rules = []; o.scoped_names = [{ id: 'nm', surface: '동생', titles: ['title_b'], to: 'entity:kg_가_동생' }]; }).some((m) => m.includes('어디에서도 안 쓰인다')));
+  assert.ok(run((o) => { o.new_nodes[0].titles = ['title_z']; }).some((m) => m.includes('이야기가 없다 title_z')));
+});
+
+/** c_00에 B 정체 기록이 없는 ??? 화자 항목을 더한다(Pass 1은 가나다로 풂) */
+const withUnk = () => {
+  const inp = fakeInputs();
+  const c00 = inp.byTitle.get('title_c').scenes[0];
+  c00.unknown_speakers.push({ item_id: 'c_00__unk_001', unknown_id: 'unk_c_00_L0002', quote: '오래된 기억이다', speaking_style: '반말', target_addressed: null, contextual_clues: [], resolved_in_same_scene_to: { surface_text: '가나다', entity_id: 'char_가', line_start: 2, line_end: 2, quote: LINES.c_00[1], in_branch_option: null }, line: 2, chronology_type: 'present', in_branch_option: null });
+  return inp;
+};
+
+test('kg: unknown_links — extra의 정체 칸만 바뀌고 actor_key·resolved_by·등장·장면 사전은 그대로', () => {
+  const before = bake(withUnk());
+  assert.deepEqual(before.errors, []);
+  const inp = withUnk();
+  inp.overrides.unknown_links = [{ id: 'unk_ra', items: ['c_00__unk_001'], to: 'entity:char_나', note: '시험' }];
+  const r = bake(inp);
+  assert.deepEqual(r.errors, []);
+  const row = r.one("SELECT actor_key, resolved_by, extra FROM p1_items WHERE item_id = 'c_00__unk_001'");
+  const old = before.one("SELECT actor_key, resolved_by, extra FROM p1_items WHERE item_id = 'c_00__unk_001'");
+  assert.deepEqual([row.actor_key, row.resolved_by], [old.actor_key, old.resolved_by]);
+  const ex = JSON.parse(row.extra);
+  const exOld = JSON.parse(old.extra);
+  assert.deepEqual(ex.resolved_in_same_scene_to, { entity_id: 'char_나', surface_text: '라마바', user_rule: 'unk_ra', replaced: exOld.resolved_in_same_scene_to });
+  assert.equal(ex.resolved_in_same_scene_to.line_start, undefined);
+  // 다른 칸은 그대로
+  delete ex.resolved_in_same_scene_to;
+  delete exOld.resolved_in_same_scene_to;
+  assert.deepEqual(ex, exOld);
+  // 등장·이름·관계 표는 규칙 전과 같다(장면 사전에 넣지 않음)
+  for (const t of ['appearances', 'names', 'relations', 'nodes']) assert.deepEqual(r.all(`SELECT * FROM ${t} ORDER BY 1, 2, 3`), before.all(`SELECT * FROM ${t} ORDER BY 1, 2, 3`), t);
+  assert.deepEqual(r.all("SELECT item_id, actor_key, subject_key, target_key, resolved_by FROM p1_items WHERE item_id != 'c_00__unk_001' ORDER BY item_id"), before.all("SELECT item_id, actor_key, subject_key, target_key, resolved_by FROM p1_items WHERE item_id != 'c_00__unk_001' ORDER BY item_id"));
+  const h = r.report.hand_links.rules.find((x) => x.id === 'unk_ra');
+  assert.deepEqual([h.kind, h.to, h.items, h.p1_items], ['unknown_links', 'entity:char_나', ['c_00__unk_001'], 1]);
+  const md = reportMarkdown({ ...r.report, generated_at: 't', elapsed_sec: 0, file_bytes: 0, table_bytes: null, twice: false, twice_same: null, gates: [], inputs: {}, errors: [], warnings: [] });
+  assert.match(md, /\| unk_ra \| unknown_links \| \?\?\? → entity:char_나 \(항목 c_00__unk_001\) \| Pass 1 항목 정체 칸 1 \|/);
+  // 원래 정체가 없던 항목이면 replaced는 null
+  const inp2 = withUnk();
+  inp2.byTitle.get('title_c').scenes[0].unknown_speakers[0].resolved_in_same_scene_to = null;
+  inp2.overrides.unknown_links = [{ id: 'unk_ra', items: ['c_00__unk_001'], to: 'entity:char_나' }];
+  const r2 = bake(inp2);
+  assert.deepEqual(r2.errors, []);
+  assert.deepEqual(JSON.parse(r2.one("SELECT extra FROM p1_items WHERE item_id = 'c_00__unk_001'").extra).resolved_in_same_scene_to, { entity_id: 'char_나', surface_text: '라마바', user_rule: 'unk_ra', replaced: null });
+  for (const x of [before, r, r2]) x.db.close();
+});
+
+test('kg: unknown_links 오류 — 없는 항목, 다른 종류 항목, B 정체의 주체, 없는 대상', () => {
+  const run = (links) => { const inp = withUnk(); inp.overrides.unknown_links = links; const r = bake(inp); r.db.close(); return r.errors.filter((e) => e.code === 'OVERRIDES').map((e) => e.msg); };
+  assert.ok(run([{ id: 'x', items: ['c_00__unk_009'], to: 'entity:char_나' }]).some((m) => m.includes('항목이 없다 c_00__unk_009')));
+  assert.ok(run([{ id: 'x', items: ['b_00__dsp_001'], to: 'entity:char_나' }]).some((m) => m.includes('unknown_speakers 항목이 아니다')));
+  assert.ok(run([{ id: 'x', items: ['a_01__unk_001'], to: 'entity:char_나' }]).some((m) => m.includes('확정본 B 정체의 주체다')));
+  assert.ok(run([{ id: 'x', items: ['c_00__unk_001'], to: 'entity:char_없음' }]).some((m) => m.includes('to 대상이 없다')));
+  assert.ok(run([{ id: 'x', items: [], to: 'entity:char_나' }]).some((m) => m.includes('항목이 없다')));
+});
+
+test('kg: new_nodes·unknown_links가 빈 배열이면 내용 해시가 같다', () => {
+  const a = bake(fakeInputs());
+  const inp = fakeInputs();
+  Object.assign(inp.overrides, { new_nodes: [], unknown_links: [] });
+  const b = bake(inp);
+  assert.deepEqual(b.errors, []);
+  assert.equal(b.contentHash, a.contentHash);
+  for (const x of [a, b]) x.db.close();
+});

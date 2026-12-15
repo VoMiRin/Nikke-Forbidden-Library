@@ -1713,7 +1713,8 @@ const noRecordLines = (g, ctx, id) => {
     const key = res.entity_id ? `entity:${res.entity_id}` : null;
     const name = key && nodesOf(g).has(key) ? nodeName(g, key) : res.surface_text;
     if (key) ctx.nodes.add(key);
-    out.push(`  [Pass 1 추출] 같은 장면에서 풀림: ${name}${res.line_start != null ? ` · ${loc(it.scene_id, res.line_start, res.line_end)}` : ''} (정체 기록 없음, Pass 1 판단)`);
+    if (res.user_rule) out.push(`  [사용자 연결] 이 화자: ${name}`);
+    else out.push(`  [Pass 1 추출] 같은 장면에서 풀림: ${name}${res.line_start != null ? ` · ${loc(it.scene_id, res.line_start, res.line_end)}` : ''} (정체 기록 없음, Pass 1 판단)`);
   } else out.push('  정체 기록 없음');
   return out;
 };

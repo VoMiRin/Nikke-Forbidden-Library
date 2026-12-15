@@ -489,6 +489,30 @@ export const bakeGraph = (inputs, dbPath) => {
       else notes.push(`${msg} — 이 키를 가리키는 기록이 없어 결과에 영향 없음`);
     }
   }
+  // --- 손 대상(new_nodes, PASS4_REBAKE2 3.1): 등록부·공식 표에 없는 대상. knownKeys()와 비교한 뒤에 더한다 ---
+  const ruleIds = new Set();
+  const checkRuleId = (id, kind) => {
+    if (!id) err('OVERRIDES', `${kind}: id가 없는 규칙이 있다`);
+    else if (ruleIds.has(id)) err('OVERRIDES', `규칙 id가 겹친다: ${id}`);
+    ruleIds.add(id);
+  };
+  const newNodes = []; // { id, node_key, titles }
+  if (ov.new_nodes != null && !Array.isArray(ov.new_nodes)) err('OVERRIDES', 'new_nodes가 배열이 아니다');
+  for (const x of Array.isArray(ov.new_nodes) ? ov.new_nodes : []) {
+    checkRuleId(x.id, 'new_nodes');
+    const where = `new_nodes ${x.id}`;
+    let ok = true;
+    if (typeof x.node_key !== 'string' || !x.node_key.startsWith('entity:kg_') || x.node_key === 'entity:kg_') { err('OVERRIDES', `${where}: node_key는 entity:kg_로 시작해야 한다 ${x.node_key}`); ok = false; } else if (nodes.has(x.node_key)) { err('OVERRIDES', `${where}: 이미 있는 대상 키다 ${x.node_key}`); ok = false; }
+    if (typeof x.name !== 'string' || !variantKey(x.name)) { err('OVERRIDES', `${where}: 이름이 비었다`); ok = false; }
+    if (!(x.titles ?? []).length) { err('OVERRIDES', `${where}: 이야기가 없다`); ok = false; }
+    for (const tid of x.titles ?? []) if (!titleOrder.has(tid)) { err('OVERRIDES', `${where}: 이야기가 없다 ${tid}`); ok = false; }
+    if (!ok) continue;
+    const titles = [...new Set(x.titles)].sort(byTitleOrder);
+    addNode({ node_key: x.node_key, kind: 'official', entity_type: x.entity_type ?? null, name: x.name, qualifier: x.qualifier ?? null, scope: 'title', scope_titles: titles, attrs: { user_rule: x.id } });
+    known.add(x.node_key);
+    newNodes.push({ id: x.id, node_key: x.node_key, name: x.name, titles, stats: { names: 0, used_by_rules: [], rows: 0 } });
+  }
+  const newNodeKeys = new Set(newNodes.map((x) => x.node_key));
   /** 확정본 기록의 entity·term 참조 → 키. 사라진 ID·없는 키는 오류 */
   const recordRefKey = (r, where) => {
     if (r?.ref === 'entity') {
@@ -557,12 +581,6 @@ export const bakeGraph = (inputs, dbPath) => {
   };
 
   // --- 손 연결(label_links·surface_links·scoped_names) ---
-  const ruleIds = new Set();
-  const checkRuleId = (id, kind) => {
-    if (!id) err('OVERRIDES', `${kind}: id가 없는 규칙이 있다`);
-    else if (ruleIds.has(id)) err('OVERRIDES', `규칙 id가 겹친다: ${id}`);
-    ruleIds.add(id);
-  };
   for (const r of ov.scene_entity_rules ?? []) checkRuleId(r.id, 'scene_entity_rules');
   const HAND_KINDS = ['label_links', 'surface_links', 'scoped_names'];
   const hand = []; // { id, kind, surface, vk, to, scenes, titles, stats }
@@ -611,6 +629,34 @@ export const bakeGraph = (inputs, dbPath) => {
       if (kind === 'surface_links') { if (!surfLinksByVk.has(vk)) surfLinksByVk.set(vk, []); surfLinksByVk.get(vk).push(h); }
       hand.push(h);
     }
+  }
+  // --- ??? 화자 정체(unknown_links, PASS4_REBAKE2 3.2): p1_items.extra의 resolved_in_same_scene_to만 바꾼다 ---
+  const unkLinks = []; // { id, items, to, stats }
+  const unkLinkOf = new Map(); // item_id → 규칙
+  const bSubjectItems = new Set();
+  for (const r of inputs.verified.B ?? []) for (const s of r.subject ?? []) if (s?.item_id) bSubjectItems.add(s.item_id);
+  if (ov.unknown_links != null && !Array.isArray(ov.unknown_links)) err('OVERRIDES', 'unknown_links가 배열이 아니다');
+  for (const x of Array.isArray(ov.unknown_links) ? ov.unknown_links : []) {
+    checkRuleId(x.id, 'unknown_links');
+    const where = `unknown_links ${x.id}`;
+    let ok = true;
+    if (!known.has(x.to)) { err('OVERRIDES', `${where}: to 대상이 없다 ${x.to}`); ok = false; } else if (!/^entity:./.test(x.to)) { err('OVERRIDES', `${where}: to가 entity: 대상이 아니다 ${x.to}`); ok = false; }
+    if (!(x.items ?? []).length) { err('OVERRIDES', `${where}: 항목이 없다`); ok = false; }
+    const items = [];
+    for (const id of x.items ?? []) {
+      const it = itemById.get(id);
+      const isUnk = it && (p1Scene.get(it.scene_id)?.unknown_speakers ?? []).includes(it.obj);
+      if (!it) { err('OVERRIDES', `${where}: 항목이 없다 ${id}`); ok = false; continue; }
+      if (!isUnk) { err('OVERRIDES', `${where}: unknown_speakers 항목이 아니다 ${id}`); ok = false; continue; }
+      if (bSubjectItems.has(id)) { err('OVERRIDES', `${where}: 확정본 B 정체의 주체다 ${id}(확정본을 손 규칙으로 덮지 않는다)`); ok = false; continue; }
+      const prev = unkLinkOf.get(id);
+      if (prev && prev.to !== x.to) { err('OVERRIDES', `${where}: ${prev.id}와 같은 항목(${id})에 다른 대상을 준다`); ok = false; continue; }
+      items.push(id);
+    }
+    if (!ok) continue;
+    const h = { id: x.id, kind: 'unknown_links', to: x.to, items, stats: { items: 0 } };
+    for (const id of items) if (!unkLinkOf.has(id)) unkLinkOf.set(id, h);
+    unkLinks.push(h);
   }
 
   // --- 기록 제외 판정(5절) ---
@@ -1234,7 +1280,13 @@ export const bakeGraph = (inputs, dbPath) => {
     for (const it of s.relationship_and_lore_notes ?? []) push('rln', it, { subtype: it.epistemic_type, actor: it.claimant, subject: it.subject, target: it.target, text: it.relation_or_change }, ['epistemic_type', 'claimant', 'subject', 'target', 'relation_or_change']);
     for (const it of s.clues_and_hooks ?? []) push('clh', it, { subtype: it.category, subject: it.subject, keyword: it.keyword, text: `${it.keyword ?? ''} — ${it.detail ?? ''}`, extra: { keyword: it.keyword } }, ['category', 'subject', 'keyword', 'detail']);
     for (const it of s.forms_of_address ?? []) push('foa', it, { actor: it.from_speaker, subject: it.from_speaker, target: it.to_target, text: it.address_term }, ['from_speaker', 'to_target', 'address_term']);
-    for (const it of s.unknown_speakers ?? []) push('unk', it, { actor: '???', target: it.target_addressed, text: it.quote, line_start: it.line ?? null, line_end: it.line ?? null }, ['target_addressed', 'line']);
+    for (const it of s.unknown_speakers ?? []) {
+      // unknown_links: 정체 칸만 바꾼다. actor_key·resolved_by·등장 행·장면 사전은 그대로
+      const ul = unkLinkOf.get(it.item_id);
+      const ulExtra = ul ? { resolved_in_same_scene_to: { entity_id: ul.to.slice('entity:'.length), surface_text: nodes.get(ul.to)?.name ?? null, user_rule: ul.id, replaced: it.resolved_in_same_scene_to ?? null } } : undefined;
+      if (ul) ul.stats.items += 1;
+      push('unk', it, { actor: '???', target: it.target_addressed, text: it.quote, line_start: it.line ?? null, line_end: it.line ?? null, extra: ulExtra }, ['target_addressed', 'line']);
+    }
     for (const it of s.descriptor_speakers ?? []) push('dsp', it, { actor: it.speaker_label, target: it.target_addressed, text: it.quote }, ['speaker_label', 'target_addressed']);
     const da = s.participants?.document_author;
     if (da) push('dca', da, { actor: da.name, actor_direct: da.entity_id ?? null, text: da.name, extra: { voices: da.voices ?? [] } }, ['name', 'voices']);
@@ -1320,6 +1372,7 @@ export const bakeGraph = (inputs, dbPath) => {
   };
   for (const node of nodes.values()) {
     if (!['registry', 'official', 'term'].includes(node.kind)) continue;
+    if (newNodeKeys.has(node.node_key)) continue; // 손 대상은 이야기 범위 이름만(아래)
     putName(node.name, node.node_key, 'canonical', '', null, firstFromConfirmed(node.name, node.node_key));
     globalPairs.add(`${node.name}\u0000${node.node_key}`);
   }
@@ -1369,6 +1422,12 @@ export const bakeGraph = (inputs, dbPath) => {
     for (const t of [...x.titles].sort(byTitleOrder)) putHandName(x.h, x.name, t, fr);
   }
   for (const h of hand) if (h.kind === 'scoped_names') for (const t of h.titles) putHandName(h, h.surface, t, firstFromConfirmed(h.surface, h.to, t));
+  // 손 대상 이름: 그 이야기 범위로만(전체 범위 이름은 넣지 않는다), 공개일은 그 이야기 공개일
+  for (const x of newNodes) for (const t of x.titles) {
+    const had = names.has(`${x.name}\u0000${x.node_key}\u0000alias_user\u0000${t}`);
+    putName(x.name, x.node_key, 'alias_user', t, x.id, relDateOf(t));
+    if (!had) x.stats.names += 1;
+  }
   for (const h of hand) {
     const used = h.kind === 'label_links' ? h.stats.appearances + h.stats.p1_fields : h.kind === 'surface_links' ? h.stats.records.size : h.stats.names;
     if (!used) err('OVERRIDES', `${h.kind} ${h.id}: 맞는 자리가 하나도 없다(${h.kind === 'scoped_names' ? '더한 이름 행 없음' : h.kind === 'surface_links' ? '잡힌 기록 없음' : '등장 행·Pass 1 칸 없음'})`);
@@ -1553,6 +1612,24 @@ export const bakeGraph = (inputs, dbPath) => {
   dangling('SELECT end_key, item_id FROM hook_ends WHERE item_id IS NOT NULL AND item_id NOT IN (SELECT item_id FROM p1_items)', 'ITEM_REF', 'hook_ends.item_id가 p1_items에 없음');
   dangling("SELECT node_key FROM appearances WHERE node_key IS NOT NULL AND node_key NOT IN (SELECT node_key FROM nodes) GROUP BY node_key", 'APP_NODE', 'appearances가 없는 대상');
   for (const c of ['actor_key', 'subject_key', 'target_key', 'keyword_key']) dangling(`SELECT ${c} FROM p1_items WHERE ${c} IS NOT NULL AND ${c} NOT IN (SELECT node_key FROM nodes) GROUP BY ${c}`, 'P1_NODE', `p1_items.${c}가 없는 대상`);
+  // 손 대상(new_nodes): 규칙이 쓰고, 구운 뒤 등장·관계·항목 어디엔가 있어야 한다
+  for (const x of newNodes) {
+    const k = x.node_key;
+    x.stats.used_by_rules = [
+      ...(ov.scene_entity_rules ?? []).filter((r) => r.from === k || r.to === k).map((r) => r.id),
+      ...hand.filter((h) => h.to === k).map((h) => h.id),
+      ...unkLinks.filter((h) => h.to === k).map((h) => h.id),
+    ];
+    const rows = {
+      appearances: db.get('SELECT count(*) AS n FROM appearances WHERE node_key = ?', k).n,
+      relations: db.get('SELECT count(*) AS n FROM relations WHERE subject_key = ? OR target_key = ?', k, k).n + db.get('SELECT count(*) AS n FROM relation_claimants WHERE node_key = ?', k).n,
+      p1_items: db.get('SELECT count(*) AS n FROM p1_items WHERE actor_key = ? OR subject_key = ? OR target_key = ? OR keyword_key = ?', k, k, k, k).n + unkLinks.filter((h) => h.to === k).reduce((a, h) => a + h.stats.items, 0),
+    };
+    x.stats.rows = rows;
+    if (!x.stats.used_by_rules.length) err('OVERRIDES', `new_nodes ${x.id}: 이 대상(${k})을 쓰는 규칙이 없다`);
+    else if (!rows.appearances && !rows.relations && !rows.p1_items) err('OVERRIDES', `new_nodes ${x.id}: 구운 뒤 등장·관계·항목 어디에서도 안 쓰인다(${k})`);
+  }
+  for (const h of unkLinks) if (!h.stats.items) err('OVERRIDES', `unknown_links ${h.id}: 맞는 자리가 하나도 없다`);
 
   // --- meta ---
   const counts = {};
@@ -1635,7 +1712,10 @@ export const bakeGraph = (inputs, dbPath) => {
     scene_rules: { rules: rules.map((r) => ({ id: r.id, from: r.from, to: r.to, titles: r.titles, scenes: r.scope.size })), stats: ruleStats },
     hand_links: {
       rules: hand.map((h) => ({ id: h.id, kind: h.kind, surface: h.surface, to: h.to, scenes: h.scenes, titles: h.titles, appearances: h.stats.appearances, p1_fields: h.stats.p1_fields, a2_dropped: h.stats.a2_dropped,
-        records: h.stats.records.size, link_ids: [...h.stats.records].sort(cmpStr), names: h.stats.names, names_existing: h.stats.names_existing, vanished_keys: [...h.stats.vanished].sort(cmpStr) })),
+        records: h.stats.records.size, link_ids: [...h.stats.records].sort(cmpStr), names: h.stats.names, names_existing: h.stats.names_existing, vanished_keys: [...h.stats.vanished].sort(cmpStr) })).concat(
+        newNodes.map((x) => ({ id: x.id, kind: 'new_nodes', surface: x.name, to: x.node_key, scenes: [], titles: x.titles, names: x.stats.names, used_by_rules: x.stats.used_by_rules, rows: x.stats.rows, vanished_keys: [] })),
+        unkLinks.map((h) => ({ id: h.id, kind: 'unknown_links', surface: '???', to: h.to, scenes: [], titles: [], items: h.items, p1_items: h.stats.items, vanished_keys: [] })),
+      ),
       self_loops: linkSelfLoops.sort((a, b) => cmpStr(a.link_id, b.link_id)),
     },
     hook_clusters: { mode: hookMode, modes: Object.fromEntries(HOOK_MODES.map((m) => [m, clusterModes[m].summary])) },

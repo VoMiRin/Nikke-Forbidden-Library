@@ -152,10 +152,12 @@ export const reportMarkdown = (rep) => {
     p('| 규칙 | 종류 | 이름 → 대상 | 바뀐 자리 | 사라진 표면 대상 |');
     p('|---|---|---|---|---|');
     for (const r of hl.rules) {
-      const where = r.kind === 'label_links' ? `장면 ${r.scenes.join(', ')}` : `이야기 ${r.titles.length}`;
+      const where = r.kind === 'label_links' ? `장면 ${r.scenes.join(', ')}` : r.kind === 'unknown_links' ? `항목 ${r.items.join(', ')}` : r.kind === 'new_nodes' ? `이야기 ${r.titles.join(', ')}` : `이야기 ${r.titles.length}`;
       const nm = `이름 행 ${r.names}${r.names_existing ? `(이미 있음 ${r.names_existing})` : ''}`;
       const changed = r.kind === 'label_links' ? `등장 행 ${r.appearances} · Pass 1 칸 ${r.p1_fields} · 뺀 A-2 판정 ${r.a2_dropped} · ${nm}`
-        : r.kind === 'surface_links' ? `기록 ${r.records}: ${r.link_ids.join(', ')} · ${nm}` : nm;
+        : r.kind === 'surface_links' ? `기록 ${r.records}: ${r.link_ids.join(', ')} · ${nm}`
+          : r.kind === 'new_nodes' ? `쓰는 규칙 ${r.used_by_rules.join(', ') || '-'} · 등장 행 ${r.rows?.appearances ?? 0} · 관계 ${r.rows?.relations ?? 0} · Pass 1 항목 ${r.rows?.p1_items ?? 0} · ${nm}`
+            : r.kind === 'unknown_links' ? `Pass 1 항목 정체 칸 ${r.p1_items}` : nm;
       p(`| ${cell(r.id)} | ${r.kind} | ${cell(r.surface)} → ${cell(r.to)} (${cell(where)}) | ${cell(changed)} | ${cell(r.vanished_keys.join(', ') || '-')} |`);
     }
   }

@@ -4,6 +4,17 @@
   "global_surfaces": [],
   "hook_cluster_mode": "strict",
   "cautions": [],
+  "new_nodes": [
+    {
+      "id": "nn_puppy_lily",
+      "node_key": "entity:kg_릴리_강아지",
+      "entity_type": "character",
+      "name": "릴리",
+      "qualifier": "바우 와우 파라다이스의 강아지",
+      "titles": ["event_stories__bow-wow_paradise"],
+      "note": "게임 이름 키가 인물 릴리(852)와 다르다(npc_269). 같은 장면의 강아지 조이·로키·바비·버디는 따로 등록돼 있다. 원문 확인 12-15"
+    }
+  ],
   "scene_entity_rules": [
     {
       "id": "mustang_father",
@@ -20,6 +31,13 @@
       "to": "entity:char_엔더슨",
       "titles": ["event_lost_relics__old_tales_dialog", "event_lost_relics__white_memory", "character_episodes__홍련_흑영"],
       "note": "세 이야기의 지휘관은 모두 갓데스 시절 지휘관(원문 확인 12-15: old_tales_dialog_01, white_memory_page_1001407·white_memory_19, hongryeon_blackshadow_00·01·04). 주인공 지휘관은 나오지 않는다. 사용자 결정 12-13"
+    },
+    {
+      "id": "puppy_lily",
+      "from": "entity:char_릴리",
+      "to": "entity:kg_릴리_강아지",
+      "titles": ["event_stories__bow-wow_paradise"],
+      "note": "이 이야기의 릴리는 모두 강아지다(00 L26, 11 L51·52, 14 L8·9·35). 원문 확인 12-15"
     }
   ],
   "label_links": [
@@ -43,6 +61,62 @@
       "scenes": ["red_ash_19"],
       "to": "entity:char_프리시아",
       "note": "red_ash_19의 소녀 = 프리시아. 사용자 결정 12-13"
+    },
+    {
+      "id": "alden_persona",
+      "surface": "인자해 보이는 남자",
+      "scenes": ["persona_on_frontline_07", "persona_on_frontline_13", "persona_on_frontline_19", "persona_on_frontline_25", "persona_on_frontline_26"],
+      "to": "entity:char2_앨든",
+      "note": "같은 이름 키(npc_579)를 쓰는 다른 이야기에서 앨든. persona_on_frontline_07 L7~9에서 코인러시·메이드 카페 일로 지휘관을 원망하고, _20 L11에서 이름이 앨든으로 나온다. 원문 확인 12-15"
+    },
+    {
+      "id": "finch_old_clothes",
+      "surface": "낡은 옷을 입은 소녀",
+      "scenes": ["acpuhohoholdit_13", "acpuhohoholdit_14"],
+      "to": "entity:char2_핀치",
+      "note": "핀치와 같은 게임 그림(9043). 이름을 밝힌 뒤 화자 이름표가 핀치로 바뀐다. 원문 확인 12-15"
+    },
+    {
+      "id": "owl_red",
+      "surface": "훈련생 2호",
+      "scenes": ["eunhwa_00"],
+      "to": "entity:char2_빨간_올빼미",
+      "note": "eunhwa_00 L19~21에서 은화가 번호 대신 색으로 부르기로 한다. 게임 그림이 같다. 사용자 확인 12-15"
+    },
+    {
+      "id": "owl_blue",
+      "surface": "훈련생 3호",
+      "scenes": ["eunhwa_00"],
+      "to": "entity:char2_파란_올빼미",
+      "note": "eunhwa_00 L19~21에서 은화가 번호 대신 색으로 부르기로 한다. 게임 그림이 같다. 사용자 확인 12-15"
+    },
+    {
+      "id": "owl_yellow",
+      "surface": "훈련생 5호",
+      "scenes": ["eunhwa_00"],
+      "to": "entity:char2_노란_올빼미",
+      "note": "eunhwa_00 L19~21에서 은화가 번호 대신 색으로 부르기로 한다. 게임 그림이 같다. 사용자 확인 12-15"
+    },
+    {
+      "id": "owl_gray",
+      "surface": "훈련생 8호",
+      "scenes": ["eunhwa_00"],
+      "to": "entity:char2_회색_올빼미",
+      "note": "eunhwa_00 L19~21에서 은화가 번호 대신 색으로 부르기로 한다. 게임 그림이 같다. 사용자 확인 12-15"
+    },
+    {
+      "id": "owl_white",
+      "surface": "훈련생 13호",
+      "scenes": ["eunhwa_00"],
+      "to": "entity:char2_하얀_올빼미",
+      "note": "eunhwa_00 L19~21에서 은화가 번호 대신 색으로 부르기로 한다. 훈련생 여섯(L68) 가운데 남는 하나가 하얀 올빼미다(대사가 없어 그림으로는 확인 못 함). 사용자 확인 12-15"
+    },
+    {
+      "id": "yoyo_class_president",
+      "surface": "반장",
+      "scenes": ["pretty_star_02", "pretty_star_09", "pretty_star_12"],
+      "to": "entity:char_요요",
+      "note": "star_anis_22 L122·123의 반장(요요) 회상 대사가 pretty_star_02 L47·48과 같은 문장이다. 사용자 확인 12-15"
     }
   ],
   "surface_links": [
@@ -59,6 +133,20 @@
       "titles": ["character_episodes__홍련_흑영", "event_lost_relics__old_tales_dialog", "event_lost_relics__red_ash_lost", "event_lost_relics__white_memory"],
       "to": "entity:char_엔더슨",
       "note": "갓데스 시절 지휘관 = 엔더슨. 사용자 결정 12-13"
+    },
+    {
+      "id": "alden_coins_sf",
+      "surface": "인자해 보이는 남자",
+      "titles": ["event_stories__coins_in_rush"],
+      "to": "entity:char2_앨든",
+      "note": "alden_persona와 같은 사람인데 이름만 있는 끝점으로 남은 것. 같은 이름 키(npc_579)를 쓰는 다른 이야기에서 앨든. 원문 확인 12-15"
+    },
+    {
+      "id": "yoyo_pretty_sf",
+      "surface": "반장",
+      "titles": ["side_stories__pretty_star"],
+      "to": "entity:char_요요",
+      "note": "yoyo_class_president와 같은 사람인데 이름만 있는 끝점으로 남은 것. star_anis_22 L122·123의 반장(요요) 회상 대사가 pretty_star_02 L47·48과 같은 문장이다. 사용자 확인 12-15"
     }
   ],
   "scoped_names": [
@@ -68,6 +156,14 @@
       "titles": ["event_stories__red_ash", "event_stories__old_tales", "event_lost_relics__red_ash_lost", "character_episodes__스노우_화이트_이노센트_데이즈", "character_episodes__라푼젤_퓨어_그레이스", "special_stories__nonsense_red"],
       "to": "entity:char_엔더슨",
       "note": "이 이야기들은 Pass 1이 이미 지휘관을 엔더슨으로 이었고 이름 표에만 없었다. nonsense_red_00의 지휘관은 주인공이라 label_links로 이야기 전체를 잇지 않는다. 사용자 결정 12-13"
+    }
+  ],
+  "unknown_links": [
+    {
+      "id": "queen_makoto_unk",
+      "items": ["persona_on_frontline_01__unk_001", "persona_on_frontline_01__unk_018"],
+      "to": "entity:char_퀸_마코토",
+      "note": "게임 원본 화자가 퀸(마코토)다(ce009_01_unknown). Pass 1은 모르가나로 적었다. 원문 확인 12-15"
     }
   ]
 }
