@@ -31,7 +31,7 @@ const safePath = (p) => {
 };
 
 /** 그래프 내용 해시: 기본 파일이면 manifest.json의 값, 아니면 직접 잰다 */
-const graphHash = (dbPath) => {
+export const graphHash = (dbPath) => {
   const def = path.resolve(path.join(KG_DIR, DB_NAME));
   if (path.resolve(dbPath) === def) {
     const man = parseJson(fs.readFileSync(path.join(KG_DIR, 'manifest.json'), 'utf8'), {});

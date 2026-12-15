@@ -1,0 +1,118 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bundle_id",
+    "answers"
+  ],
+  "properties": {
+    "bundle_id": {
+      "type": "string"
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "card_id",
+          "verdict",
+          "person",
+          "scenes",
+          "basis",
+          "evidence",
+          "counter"
+        ],
+        "properties": {
+          "card_id": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "NAMED",
+              "NOT_NAMED",
+              "UNSURE"
+            ]
+          },
+          "person": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "basis": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "SELF_NAMED",
+                "CALLED_BY_NAME",
+                "LABEL_CHANGE",
+                "SAME_LINES",
+                "NARRATION",
+                "EVENT_MATCH"
+              ]
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "scene_id",
+                "line",
+                "quote"
+              ],
+              "properties": {
+                "scene_id": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "quote": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "counter": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "scene_id",
+                "line",
+                "quote"
+              ],
+              "properties": {
+                "scene_id": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "quote": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

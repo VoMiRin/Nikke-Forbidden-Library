@@ -94,7 +94,7 @@ export const parseEvents = (text) => {
   return { threadId, usage, commands, errors };
 };
 
-const runCodex = ({ bin, args, input, eventsPath, cwd }) => new Promise((resolve) => {
+export const runCodex = ({ bin, args, input, eventsPath, cwd }) => new Promise((resolve) => {
   const t0 = Date.now();
   const child = spawn(bin, args, { cwd, stdio: ['pipe', 'pipe', 'pipe'] });
   const out = fs.createWriteStream(eventsPath);
@@ -179,7 +179,7 @@ export const runBundle = async ({ P, id, opts, ctx, bin, log = console.log }) =>
   return { id, status: 'fail' };
 };
 
-const pool = async (items, n, fn) => {
+export const pool = async (items, n, fn) => {
   const out = [];
   let i = 0;
   const worker = async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k]); } };
