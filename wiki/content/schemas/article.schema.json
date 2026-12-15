@@ -3,11 +3,22 @@
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "id", "slug", "target", "title", "sections", "infobox"],
+  "if": { "properties": { "target": { "type": "string", "pattern": "^title:" } } },
+  "then": {
+    "properties": {
+      "target": { "type": "string", "pattern": "^title:[가-힣A-Za-z0-9_-]+$" },
+      "infobox": { "type": "array", "maxItems": 0 }
+    }
+  },
   "properties": {
     "version": { "const": 1 },
     "id": { "$ref": "#/definitions/text" },
     "slug": { "type": "string", "pattern": "^[가-힣A-Za-z0-9_-]+$" },
     "target": { "$ref": "#/definitions/text" },
+    "covers": {
+      "type": "array", "uniqueItems": true,
+      "items": { "$ref": "#/definitions/text" }
+    },
     "title": { "$ref": "#/definitions/text" },
     "infobox": {
       "type": "array", "uniqueItems": true,

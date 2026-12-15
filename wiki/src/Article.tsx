@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { ChevronDownIcon, LinkIcon, MenuIcon } from '../../components/shared/Icons';
 import { Citation, Citations, Sources } from './Citation';
+import { CATEGORIES } from './categories';
 import { features } from './features';
-import { CATEGORIES, DIRECTORY } from './pages.mjs';
+import { groupPath } from './pages.mjs';
 import type { Article, Part, Section } from './types';
 
 // HTML을 읽는 동안 사용자가 열었거나 브라우저가 해시 때문에 연 절도 그대로 이어받는다.
@@ -58,9 +59,9 @@ function InfoBox({ article }: { article: Article }) {
             <th scope="row">{label}</th>
             <td>
               {items.map(({ parts, notes, citation }) => (
-                <div key={citation}>
+                <div key={citation ?? label}>
                   <Text parts={parts} />
-                  <Citation number={citation} />
+                  {citation !== undefined && <Citation number={citation} />}
                   {!!notes.length && <small>{notes.join(' · ')}</small>}
                 </div>
               ))}
@@ -143,7 +144,7 @@ export function ArticleView({ article }: { article: Article }) {
       </div>
       <div className="category-box">
         <span>분류</span>
-        <a href={DIRECTORY + '#' + article.category}>{CATEGORIES[article.category]}</a>
+        <a href={groupPath(article.category)}>{CATEGORIES[article.category]}</a>
       </div>
       <p className="spoiler">이 문서에는 작중 이야기의 결말과 반전이 들어 있습니다.</p>
       <Citations sources={article.evidence}>

@@ -1,4 +1,4 @@
-import { DIRECTORY, MISSING, PAGE_VERSION, dataPath } from './pages.mjs';
+import { DIRECTORY, MISSING, PAGE_VERSION, dataPath, isGroupPath } from './pages.mjs';
 import { prepareSearch } from './search.mjs';
 import type { Page, Recent } from './types';
 
@@ -25,9 +25,11 @@ export function getPage(path: string): Promise<Page> {
   const existing = cache.get(path);
   if (existing) return existing;
   const request = readJson(dataPath(path)).then(page => {
-    const kind = path === '/' ? 'home' : path === DIRECTORY ? 'directory' : path === MISSING ? 'missing' : 'article';
+    const kind = path === '/' ? 'home' : path === DIRECTORY ? 'directory' : path === MISSING ? 'missing'
+      : isGroupPath(path) ? 'category' : 'article';
     if (page.path !== path || page.kind !== kind || !page.title ||
-        (kind === 'article' ? !Array.isArray(page.sections) : kind !== 'missing' && !Array.isArray(page.groups))) {
+        (kind === 'article' && !Array.isArray(page.sections)) || (kind === 'category' && !Array.isArray(page.group?.items)) ||
+        ((kind === 'home' || kind === 'directory') && !Array.isArray(page.groups))) {
       throw new Error(`문서 응답 불일치 ${path}`);
     }
     return page;

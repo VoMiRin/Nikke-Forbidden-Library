@@ -1,12 +1,12 @@
 import { cpus } from 'node:os';
 import { performance } from 'node:perf_hooks';
 import { gzipSync } from 'node:zlib';
-import { CATEGORIES, articlePath } from '../src/pages.mjs';
+import { TOPICS, articlePath } from '../src/pages.mjs';
 import { prepareSearch, search, searchIndex } from '../src/search.mjs';
 import { serialize } from './site.mjs';
 
 // 실제 글이나 DB 없이 같은 목록을 다시 만들 수 있도록 조합 순서를 고정한다.
-const categories = Object.keys(CATEGORIES);
+const categories = Object.keys(TOPICS);
 const syllables = [...'가나레모바소아자차카파하도미은진율빛린루별라새연운하유청한설월린솔서봄여름겨울'];
 const name = i => syllables[i % 24] + syllables[Math.floor(i / 24)] + syllables[i * 13 % syllables.length];
 const heading = (number, title, children = []) => ({ number, title, children });

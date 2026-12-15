@@ -1,10 +1,9 @@
-import type { CATEGORIES } from './pages.mjs';
-
-export type Category = keyof typeof CATEGORIES;
+export type Category = string;
 export type Link = { title: string; path: string };
 export type Listing = Link & { updated: string; aliases?: string[] };
 export type Recent = { version: number; revision: string; fixtures: boolean; items: Listing[] };
-export type Group = { key: Category; count: number; items: Listing[] };
+export type GroupSummary = { key: Category; count: number };
+export type Group = GroupSummary & { items: Listing[] };
 export type SearchDocument = Link & { category: Category; aliases: string[]; sections: [string, string][] };
 export type SearchResult = Link & { category: Category; alias?: string; section?: string; exact: boolean };
 
@@ -28,7 +27,7 @@ export type Source = {
 };
 export type InfoRow = {
   label: string;
-  items: { parts: Part[]; notes: string[]; citation: number }[];
+  items: { parts: Part[]; notes: string[]; citation?: number }[];
 };
 
 type Base = Link & { version: number; revision: string };
@@ -42,5 +41,7 @@ export type Article = Base & {
   related: Link[];
 };
 export type Page = Article
-  | (Base & { kind: 'home' | 'directory'; groups: Group[] })
+  | (Base & { kind: 'home'; groups: GroupSummary[] })
+  | (Base & { kind: 'directory'; groups: Group[] })
+  | (Base & { kind: 'category'; group: Group })
   | (Base & { kind: 'missing' });

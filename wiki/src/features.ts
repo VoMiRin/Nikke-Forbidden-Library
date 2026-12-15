@@ -5,4 +5,6 @@ export const features = {
   highlightDestination: true,
   readingProgress: true,
   searchShortcut: true,
+  categoryTrail: true,
+  groupTotals: true,
 };

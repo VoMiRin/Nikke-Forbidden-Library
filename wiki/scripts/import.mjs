@@ -4,19 +4,25 @@ import { openGraph } from '../../scripts/graph/kg-core.mjs';
 import { DB_NAME, KG_DIR, sortedJson } from '../../scripts/graph/kg-lib.mjs';
 import { writeJsonAtomic } from '../../scripts/graph/lib.mjs';
 import { paragraphEvidenceErrors } from './check.mjs';
-import { allowsInterpretation, catalogOf, checkFormat, contentDir, readJson, readLink } from './content.mjs';
+import { allowsInterpretation, catalogOf, checkFormat, contentDir, readJson, readLink, storyAddressError } from './content.mjs';
 import { readEntry } from './evidence.mjs';
 import { articleFiles, registerArticles } from './references.mjs';
+import { CATEGORIES } from './stories.mjs';
 
 const slugPattern = /^[가-힣A-Za-z0-9_-]+$/;
 
 function publicKey(catalog, label) {
-  const ids = catalog.candidates.get(label) ?? [];
+  const { byName, byQualifiedName } = catalog.stories;
+  // 분류를 생략한 이름은 인물·설정이 우선이다. 여러 대상 중 하나를 임의로 고르지 않는다.
+  const ids = byQualifiedName.get(label) ?? catalog.candidates.get(label) ?? byName.get(label) ?? [];
   if (ids.length === 1) return ids[0];
-  const similar = ids.length ? ids : [...catalog.candidates]
+  const similar = ids.length ? ids : [...catalog.candidates, ...byQualifiedName]
     .filter(([name]) => name.includes(label) || label.includes(name))
     .slice(0, 5).flatMap(([, keys]) => keys);
-  const choices = [...new Set(similar)].map(key => `${catalog.resolve(key).name} (${key})`);
+  const choices = [...new Set(similar)].map(key => {
+    const { name, category } = catalog.resolve(key);
+    return key.startsWith('title:') ? `${CATEGORIES[category]}/${name} (${key})` : `${name} (${key})`;
+  });
   throw new Error(`[[${label}]] ${ids.length ? '대상이 여럿임' : '공개 이름 없음'} · 후보: ${choices.join(', ') || '없음'}`);
 }
 
@@ -29,10 +35,12 @@ function expandLinks(text, catalog, error) {
     } else if (text.startsWith('[[', i)) {
       try {
         const { key, label, end } = readLink(text, i, true);
-        const id = key ?? publicKey(catalog, label);
-        catalog.resolve(id);
+        const qualified = catalog.stories.byQualifiedName.has(key ?? label);
+        const id = !key || qualified ? publicKey(catalog, key ?? label) : key;
+        const target = catalog.resolve(id);
+        const shown = qualified && !key ? target.name : label;
         const escape = value => value.replace(/[\\[\]|]/g, '\\$&');
-        result += `[[${escape(id)}|${escape(label)}]]`;
+        result += `[[${escape(id)}|${escape(shown)}]]`;
         i = end;
       } catch (failure) {
         error(failure.message);
@@ -140,17 +148,16 @@ function parseMarkdown(source, g, catalog, report) {
     const at = i + 1;
     const error = message => report(at, message);
     const heading = line.match(/^(#+)(?:\s+(.*))?$/);
-    const field = line.match(/^(주소|대상)\s*:\s*(.*)$/);
+    const field = line.match(/^(주소|대상|함께)\s*:\s*(.*)$/);
     if (heading?.[1] === '#' || field) {
-      const [key, value] = field ? [field[1] === '주소' ? 'slug' : 'target', field[2]] : ['title', heading[2]];
+      const key = field ? { 주소: 'slug', 대상: 'target', 함께: 'covers' }[field[1]] : 'title';
+      const value = (field ?? heading)[2];
       if (header[key] || tableSeen || parent) error('머리 항목이 중복되거나 위치가 잘못됨');
       header[key] = at;
-      article[key] = value;
+      article[key] = key === 'covers' ? value.split(',').map(id => id.trim()) : value;
       if (!value) error('빈 머리 항목');
       else if (key === 'slug' && !slugPattern.test(value)) error(`주소 이름 오류: ${value}`);
-      else if (key === 'target') {
-        try { catalog.resolve(value); } catch (failure) { error(failure.message); }
-      }
+      else if (key === 'covers' && article.covers.includes('')) error('함께 다룰 대상 ID 누락');
       continue;
     }
     if (heading) {
@@ -177,6 +184,7 @@ function parseMarkdown(source, g, catalog, report) {
       continue;
     }
     if (inTable) {
+      if (article.target?.startsWith('title:')) error('이야기 정보표는 자동으로 만듭니다.');
       const row = line.match(/^-\s+(\S+)(?:\s+\((과거)\))?$/);
       if (!row) {
         error('정보표 형식 오류: - 기록번호 또는 - 기록번호 (과거)');
@@ -216,6 +224,8 @@ function parseMarkdown(source, g, catalog, report) {
   for (const [key, name] of [['title', '제목'], ['slug', '주소'], ['target', '대상']]) {
     if (!header[key]) report(1, `머리에 ${name} 필요`);
   }
+  const addressError = storyAddressError(article);
+  if (header.slug && addressError) report(header.slug, addressError);
   if (!article.sections.length) report(1, '본문 절 필요');
   for (const [section, line] of headings) {
     if (!section.paragraphs.length && !section.subsections) report(line, `빈 절: ${section.title}`);
@@ -234,9 +244,13 @@ export async function importArticle(file, { dir = contentDir, graph } = {}) {
     const { slug } = article;
     const output = path.join(dir, 'articles', slug + '.json');
     let old;
-    if (slug && slugPattern.test(slug)) {
+    const validSlug = slug && slugPattern.test(slug);
+    if (validSlug) {
       const files = articleFiles(dir).filter(name => name !== slug + '.json');
       registerArticles(dir, files, catalog);
+    }
+    catalog.members(article, { available: true, report: (field, message) => report(header[field], message) });
+    if (validSlug) {
       try {
         old = fs.existsSync(output) ? readJson(output) : undefined;
         if (old && old.slug !== slug) throw new Error('기존 글의 주소 이름 불일치');
@@ -247,10 +261,6 @@ export async function importArticle(file, { dir = contentDir, graph } = {}) {
         const keys = fs.existsSync(snapshot) ? Object.keys(readJson(snapshot).entries) : [];
         const last = keys.reduce((n, key) => Math.max(n, Number(/^p(\d+)\./.exec(key)?.[1] ?? 0)), 0);
         assignNumbers(paragraphs, previous, last);
-        if (article.target && !errors.some(item => item.line === header.target)) {
-          const target = catalog.resolve(article.target);
-          if (target.slug) report(header.target, `대상 중복: ${target.key} (${target.slug})`);
-        }
         if (!errors.length) catalog.register(article);
       } catch (failure) { report(header.slug, failure.message); }
     }

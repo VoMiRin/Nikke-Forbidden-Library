@@ -6,11 +6,12 @@ import { scenePath } from '../../lib/pageRoutes.mjs';
 import { DEFAULT_SITE_ORIGIN } from '../../lib/seo.mjs';
 import { LABELS, mergeLines, openGraph } from '../../scripts/graph/kg-core.mjs';
 import { DB_NAME, KG_DIR } from '../../scripts/graph/kg-lib.mjs';
-import { CATEGORIES, DIRECTORY, MISSING, PAGE_VERSION, SITE_NAME, articlePath } from '../src/pages.mjs';
+import { DIRECTORY, MISSING, PAGE_VERSION, SITE_NAME, TOPICS, articlePath, groupPath } from '../src/pages.mjs';
 import { searchIndex } from '../src/search.mjs';
 import { checkArticle, checkerOf } from './check.mjs';
 import { contentDir, parseText, readJson } from './content.mjs';
 import { articleFiles, registerArticles } from './references.mjs';
+import { CATEGORIES, storyAliases, storyInfo } from './stories.mjs';
 
 const fixtureDir = fileURLToPath(new URL('../fixtures/', import.meta.url));
 const day = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' });
@@ -100,7 +101,10 @@ function sceneSource(g, location) {
 // 검토용 원문 해시·판정 설명·대상 ID는 화면 자료에 옮기지 않는다.
 function makeArticle(ctx, article, checked, updated) {
   const { catalog, g } = ctx;
-  const target = catalog.resolve(article.target);
+  const members = catalog.members(article);
+  const [target] = members;
+  const story = catalog.stories.targets.has(target.key);
+  const title = story ? catalog.stories.displayTitle(target, article.title) : article.title;
   if (!Object.hasOwn(CATEGORIES, target.category)) throw new Error(`분류 누락: ${article.target}`);
   const evidence = [];
   const links = new Set();
@@ -136,17 +140,21 @@ function makeArticle(ctx, article, checked, updated) {
     if (!rows.has(label)) rows.set(label, []);
     rows.get(label).push({ key, parts, notes });
   });
-  const infobox = [...rows].map(([label, items]) => ({
+  const infobox = story ? storyInfo(target, catalog, part) : [...rows].map(([label, items]) => ({
     label, items: items.map(({ key, parts, notes }) => ({ parts, notes, citation: cite([key]) })),
   }));
   const sections = article.sections.map((item, i) => section(item, String(i + 1)));
   const page = {
-    version: PAGE_VERSION, kind: 'article', title: article.title, path: articlePath(article.slug),
+    version: PAGE_VERSION, kind: 'article', title, path: articlePath(article.slug),
     updated, category: target.category, infobox, sections, evidence, related: [],
   };
-  const aliases = [...new Set([target.name, ...target.aliases])].filter(name =>
-    name !== article.title && catalog.candidates.get(name)?.includes(target.key));
-  return { page, links, aliases };
+  const aliases = new Set();
+  for (const member of members) {
+    const names = catalog.stories.targets.has(member.key) ? storyAliases(member, title)
+      : [member.name, ...member.aliases].filter(name => catalog.candidates.get(name)?.includes(member.key));
+    for (const name of names) if (name !== title) aliases.add(name);
+  }
+  return { page, links, aliases: [...aliases], order: target.order };
 }
 
 function readArticles(g, dir, files, fixtures) {
@@ -185,20 +193,22 @@ function assemble(articles) {
       related.get(target).add(page.path);
     }
   }
-  const groups = Object.keys(CATEGORIES).map(key => ({ key, items: [], count: 0 }));
-  const items = [];
-  for (const { page, aliases } of articles) {
+  const items = articles.map(({ page }) => {
     page.related = [...related.get(page.path)].map(path => ({ path, title: pages.get(path).title })).sort(byTitle);
-    const entry = { path: page.path, title: page.title, updated: page.updated };
-    items.push(entry);
-    const group = groups.find(group => group.key === page.category);
-    group.items.push({ ...entry, aliases });
-    group.count++;
-  }
-  for (const group of groups) group.items.sort(byTitle);
-  const home = groups.map(({ key, count, items }) => ({
-    key, count, items: [...items].sort(byDate).slice(0, 5),
-  }));
+    return { path: page.path, title: page.title, updated: page.updated };
+  });
+  const groups = Object.keys(CATEGORIES).map(key => {
+    const topic = Object.hasOwn(TOPICS, key);
+    const entries = articles.filter(({ page }) => page.category === key)
+      .sort((a, b) => topic ? byTitle(a.page, b.page) : a.order - b.order)
+      .map(({ page: { title, path, updated }, aliases }) => ({ title, path, updated, aliases: topic ? aliases : undefined }));
+    const group = { key, count: entries.length, items: entries };
+    const path = groupPath(key);
+    pages.set(path, { version: PAGE_VERSION, kind: 'category', title: CATEGORIES[key], path, group });
+    return group;
+  });
+  const home = groups.filter(group => group.count || !Object.hasOwn(TOPICS, group.key))
+    .map(({ key, count }) => ({ key, count }));
   pages.set('/', { version: PAGE_VERSION, kind: 'home', title: SITE_NAME, path: '/', groups: home });
   pages.set(DIRECTORY, { version: PAGE_VERSION, kind: 'directory', title: '문서 목록', path: DIRECTORY, groups });
   pages.set(MISSING, { version: PAGE_VERSION, kind: 'missing', title: '문서를 찾을 수 없습니다.', path: MISSING });

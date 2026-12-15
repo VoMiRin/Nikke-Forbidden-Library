@@ -20,7 +20,9 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .wiki h1 { font-size: clamp(25px, 3vw, 32px); letter-spacing: -.025em; }
 .wiki h2 { font-size: 22px; }
 .wiki h3 { font-size: 18px; }
-.wiki time, .wiki :is(.categories, .list-groups, .home-groups) small { @apply font-mono text-xs text-nikke-text-muted; }
+.wiki time, .wiki :is(.list-groups, .category-heading, .category-group h2) small {
+  @apply font-mono text-xs font-normal text-nikke-text-muted;
+}
 .wiki :is(main, aside) a, #load-error a { @apply text-nikke-accent; }
 .wiki :is(main, aside) a:hover, #load-error a:hover { @apply text-nikke-accent-strong underline underline-offset-4; }
 #load-error { @apply bg-nikke-surface-high p-3 text-center text-sm; }
@@ -101,21 +103,52 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .directory-heading { @apply mb-4; }
 .directory-heading a, .missing a { @apply inline-flex items-center gap-1.5 text-sm font-medium; }
 .directory-heading svg, .missing a svg { @apply h-4 w-4; }
-.categories { @apply mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-md border border-nikke-border px-4 py-3 text-sm; }
-.categories > span { @apply text-nikke-text-muted; }
-.wiki :is(.list-groups, .home-groups) h2 { @apply flex items-center gap-2 text-lg; }
-.wiki .home-groups h2 a { @apply text-nikke-text-primary; }
-.home-groups section {
-  @apply grid items-center gap-3 border-t border-nikke-border py-3;
-  grid-template-columns: 122px 1fr;
+.wiki :is(.list-groups, .category-group) h2 { @apply flex items-baseline gap-2 text-lg; }
+.category-group { @apply mt-5; container-type: inline-size; }
+.category-group h2 { @apply mb-3 border-b border-nikke-border-strong pb-2; }
+.category-grid, .category-index { @apply grid grid-cols-4 gap-2.5; }
+.wiki main :is(.category-card, .category-entry) {
+  @apply min-w-0 rounded-[10px] border border-nikke-border bg-nikke-surface text-nikke-text-primary transition-colors;
 }
-.home-groups ul, .related ul { @apply flex flex-wrap gap-x-5 gap-y-1; }
+.wiki main :is(.category-card, .category-entry):hover { @apply border-nikke-accent text-nikke-accent no-underline; }
+.category-card {
+  @apply p-[5px] dark:shadow-none;
+  box-shadow: 0 1px 2px rgb(14 22 38 / .04), 0 5px 12px -6px rgb(14 22 38 / .08);
+}
+.category-card .category-face {
+  @apply flex h-full flex-col items-center justify-center gap-1 rounded-md border border-nikke-border px-1.5 py-2.5 text-center;
+}
+.category-card:hover .category-face { @apply border-nikke-accent/45; }
+.category-roman { @apply font-headline tracking-wider text-nikke-text-muted; }
+.category-card:hover .category-roman { @apply text-nikke-accent; }
+.category-symbol { @apply my-0.5 grid h-10 w-10 place-items-center rounded-full border border-nikke-border-strong text-nikke-accent; }
+.category-symbol svg { @apply h-5 w-5; stroke-width: 1.4; }
+.category-name { @apply font-headline text-base font-bold; }
+.category-face small { @apply text-xs text-nikke-text-muted; }
+.category-index { @apply gap-1.5; }
+@container (min-width: 835px) {
+  #stories :is(.category-grid, .category-index) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@container (max-width: 675px) {
+  .category-index { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.category-entry .category-face { @apply flex items-center gap-2 px-2.5 py-2 text-sm; }
+.category-entry .category-name { @apply font-sans text-sm font-medium; }
+.category-entry small { @apply ml-auto font-mono; }
+.category-trail, .list-groups h2 a { @apply inline-flex items-center gap-1.5; }
+.category-trail { @apply mb-2 text-[13px] text-nikke-text-muted; }
+.category-trail svg, .list-groups h2 svg { @apply h-3.5 w-3.5; }
+.category-heading { @apply mb-4 flex items-baseline gap-3 border-b border-nikke-border-strong pb-3; }
+.category-heading .category-roman { @apply text-xl text-nikke-accent; }
+.related ul { @apply flex flex-wrap gap-x-5 gap-y-1; }
+.category-group + .list-groups { @apply mt-7; }
 .list-groups section + section { @apply mt-5; }
 .list-groups h2 { @apply mb-1 border-b border-nikke-border-strong pb-2; }
-.list-groups li { @apply flex items-center justify-between gap-x-2 border-b border-nikke-border/60 py-2; }
-.list-groups time { @apply shrink-0; }
-.list-groups a span { @apply text-[13px] text-nikke-text-muted; }
-.empty { @apply mb-4 text-sm text-nikke-text-muted; }
+.article-list li { @apply flex items-center justify-between gap-x-2 border-b border-nikke-border/60; }
+.article-list a { @apply min-w-0 flex-1 py-2; overflow-wrap: anywhere; }
+.article-list time { @apply shrink-0; }
+.article-list a span { @apply text-[13px] text-nikke-text-muted; }
+.empty { @apply my-4 text-sm text-nikke-text-muted; }
 .missing { @apply flex flex-col items-center gap-4 py-14 text-center; }
 .missing > svg { @apply h-6 w-6 text-nikke-accent; }
 .missing p { @apply text-nikke-text-secondary; }
@@ -177,6 +210,7 @@ details:not([open]) > summary .fold-label > :last-child { display: none; }
 .cite-wrap::before { content: '\2060'; } /* 문단 끝 번호만 다음 줄로 넘어가지 않게 한다. */
 .citation { @apply px-[2px] font-sans text-[12px] font-semibold; }
 .highlight-destination :is(.evidence li, .list-groups section):target,
+.highlight-destination .category-group:target > h2,
 .highlight-destination .article-section:target > summary { @apply bg-nikke-accent/10; }
 .wiki.highlight-destination main .citation:target { @apply rounded-sm bg-nikke-accent text-nikke-accent-ink; }
 .evidence { @apply mt-7; }
@@ -249,7 +283,13 @@ html:has(.sheet[open]) { overflow: hidden; }
   .wiki-sidebar { grid-template-columns: minmax(0, 1fr); padding: 0 12px 16px; gap: 12px; }
   .wiki h2 { font-size: 20px; }
   .wiki-sidebar h2 { font-size: 16px; }
-  .home-groups section { grid-template-columns: 1fr; gap: 6px; }
+  .category-grid, .category-index { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .category-card { padding: 3px; }
+  .category-card .category-face { padding: 7px 3px; gap: 2px; }
+  .category-symbol { width: 34px; height: 34px; }
+  .category-symbol svg { width: 18px; height: 18px; }
+  .category-name { font-size: 15px; }
+  .category-roman { font-size: 14px; }
   .infobox { float: none; width: 100%; margin-left: 0; }
   #toc { width: 100%; }
   #toc a { padding-block: 3px; }
@@ -264,4 +304,12 @@ html:has(.sheet[open]) { overflow: hidden; }
   .jump-links svg { @apply h-4 w-4; }
   .jump-links a::after { content: attr(aria-label); }
   body:has(.jump-links) .wiki-footer p { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 530px) {
+  .category-grid, .category-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .category-entry .category-face { gap: 5px; padding-inline: 7px; }
+}
+@media (max-width: 350px) {
+  .category-entry .category-face { gap: 4px; padding-inline: 5px; }
+  .category-entry .category-name { font-size: 13px; }
 }

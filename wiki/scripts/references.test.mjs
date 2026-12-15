@@ -271,6 +271,33 @@ describe('읽기 전용 그래프에서 근거 검사', { skip: !fs.existsSync(d
     }
   });
 
+  test('함께 다루는 대상의 장면 규칙도 재검토하고 근거 파일의 대표 대상은 유지한다', () => {
+    const a = makeArticle('entity:char_라피', [scene('star_anis_23')]);
+    const before = checkArticle(ctx, a).snapshot;
+    a.covers = ['entity:char_머스탱'];
+    const { report, snapshot } = checkArticle(ctx, a, before);
+    assert.equal(snapshot.target, a.target);
+    assert.deepEqual(report.review.map(row => row.changes), [['scene_rules']]);
+    assert.equal(snapshot.entries['p1.1'].scene_rules[0].from, a.covers[0]);
+    assert.deepEqual(checkArticle(ctx, a, snapshot).report.review, []);
+  });
+
+  test('대상이 겹치면 먼저 읽는 글도 나중에 읽는 글도 근거 갱신을 거절한다', async t => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wiki-covers-'));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    fs.mkdirSync(path.join(dir, 'articles'));
+    const a = { ...makeArticle('entity:char_라피', undefined, 'a'), covers: ['entity:char_리오'] };
+    const b = makeArticle('entity:char_리오', undefined, 'b');
+    for (const doc of [a, b]) fs.writeFileSync(path.join(dir, 'articles', doc.slug + '.json'), JSON.stringify(doc));
+    assert.equal((await run(['check'], dir)).ok, false);
+    for (const slug of ['a', 'b']) {
+      const { ok, reports } = await run(['update', slug, '--reviewed'], dir);
+      assert.equal(ok, false);
+      assert.match(reports[0].errors[0].message, /대상 중복: entity:char_리오/);
+    }
+    assert.ok(!fs.existsSync(path.join(dir, 'references')));
+  });
+
   test('radio_tower_01 선택지와 양 끝 포함 복수 범위, 잘못된 줄·다른 갈래 거부', () => {
     const id = 'radio_tower_01';
     const branch_option = { choice_line: 83, option_text: '디멘션 릴리즈-!' };

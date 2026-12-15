@@ -1,21 +1,24 @@
 import { siteOrigin, websiteIdentity } from '../../lib/seo.mjs';
+import { categoryPath } from '../../lib/pageRoutes.mjs';
 
 // 배포한 화면이 읽을 수 없는 변경이 있을 때만 올린다. 글 스키마의 version과 별개다.
-export const PAGE_VERSION = 2;
+export const PAGE_VERSION = 3;
 export const SITE_NAME = '니케 금서고 위키';
 export const ORIGIN = siteOrigin('https://wiki.nikkeforbiddenlibrary.com');
 export const DIRECTORY = '/articles/';
 export const MISSING = '/404.html';
 export const articlePath = slug => `/w/${encodeURIComponent(slug)}/`;
 export const dataPath = path => path === MISSING ? '/404.json' : path + 'page.json';
+export const groupPath = key => Object.hasOwn(TOPICS, key) ? `/topics/${key}/` : categoryPath(key);
+export const isGroupPath = path => /^\/(stories|topics)\/[a-z0-9_]+\/$/.test(path);
 
 export function pagePath(pathname) {
-  if (/^\/(articles|w\/[^/]+)$/.test(pathname)) return pathname + '/';
+  if (/^\/(articles|(?:w|stories|topics)\/[^/]+)$/.test(pathname)) return pathname + '/';
   return pathname.replace(/\/index\.html$/, '/');
 }
 
-export const CATEGORIES = {
-  character: '인물', organization: '조직', squad: '스쿼드', event: '사건',
+export const TOPICS = {
+  character: '인물', squad: '스쿼드', organization: '조직', event: '사건',
   location: '장소', item: '물건', concept: '개념', faction_or_species: '세력·종족',
 };
 

@@ -68,7 +68,8 @@ export function search(index, text) {
     }
     if (match) {
       const bucket = rank === 0 ? exact : rank === 1 ? prefix : contains;
-      bucket.push({ title, path, category, alias: match !== title ? match : undefined, exact: rank === 0 });
+      const alias = match !== title && !title.startsWith(match + ' (') ? match : undefined;
+      bucket.push({ title, path, category, alias, exact: rank === 0 });
     }
     for (const heading of headings) {
       if (position(heading, query, partial) < 0) continue;

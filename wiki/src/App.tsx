@@ -5,11 +5,12 @@ import { UpdateNotice } from '../../components/UpdateNotice';
 import { useDeploymentRefresh } from '../../hooks/useDeploymentRefresh';
 import { DEFAULT_SITE_ORIGIN } from '../../lib/seo.mjs';
 import { ArticleView } from './Article';
+import { CategoryView, Directory, Home } from './Directory';
 import { Search } from './Search';
 import { features } from './features';
 import { useNavigation } from './navigation';
-import { CATEGORIES, DIRECTORY, SITE_NAME, metadataFor } from './pages.mjs';
-import type { Group, Link, Page, Recent } from './types';
+import { DIRECTORY, SITE_NAME, metadataFor } from './pages.mjs';
+import type { Link, Page, Recent } from './types';
 
 function WikiHeader({ page, recent }: { page: Page; recent: Recent }) {
   // theme-init.js가 첫 페인트 전에 고른 테마를 이어받은 뒤 버튼에도 반영한다.
@@ -35,7 +36,7 @@ function WikiHeader({ page, recent }: { page: Page; recent: Recent }) {
       <Header siteName={SITE_NAME} navItems={[]} activeNav="" onNavigateMain={() => {}}
         themeMode={theme} onToggleTheme={toggleTheme} className="wiki-header" />
       <nav aria-label="주 메뉴" className="wiki-nav">
-        <a href={DIRECTORY} aria-current={page.kind === 'directory' ? 'page' : undefined}>문서 목록</a>
+        <a href={DIRECTORY} aria-current={page.kind === 'directory' ? 'page' : page.kind === 'category' ? 'location' : undefined}>문서 목록</a>
         {fallback ? <a href={fallback.path} data-random>임의 문서</a> : <span aria-disabled="true">임의 문서</span>}
         <a href={DEFAULT_SITE_ORIGIN + '/'}>금서고<ArrowRightIcon aria-hidden className="-rotate-45" /></a>
       </nav>
@@ -97,47 +98,6 @@ function Sidebar({ page, recent }: { page: Page; recent: Recent }) {
   );
 }
 
-function Directory({ groups, home }: { groups: Group[]; home: boolean }) {
-  const total = groups.reduce((sum, group) => sum + group.count, 0);
-  return (
-    <>
-      <div className="directory-heading">
-        <h1>{home ? SITE_NAME : '문서 목록'}</h1>
-        {home && <a href={DIRECTORY}>문서 목록<ArrowRightIcon aria-hidden /></a>}
-      </div>
-      {!home && (
-        <nav aria-label="분류" className="categories">
-          {groups.map(({ key, count }) => count
-            ? <a key={key} href={`#${key}`}>{CATEGORIES[key]} <small>{count}</small></a>
-            : <span key={key}>{CATEGORIES[key]} <small>0</small></span>)}
-        </nav>
-      )}
-      {!total && <p className="empty">아직 문서가 없습니다.</p>}
-      <div className={home ? 'home-groups' : 'list-groups'}>
-        {groups.filter(group => group.count || (home && !total)).map(({ key, count, items }) => (
-          <section id={key} key={key}>
-            <h2>
-              {home && count ? <a href={DIRECTORY + '#' + key}>{CATEGORIES[key]}</a> : CATEGORIES[key]}
-              <small>{count}</small>
-            </h2>
-            <ul>
-              {items.map(item => (
-                <li key={item.path}>
-                  <a href={item.path}>
-                    {item.title}
-                    {!home && !!item.aliases?.length && <span> ({item.aliases.join(' · ')})</span>}
-                  </a>
-                  {!home && <time dateTime={item.updated}>{item.updated}</time>}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-    </>
-  );
-}
-
 function Content({ page }: { page: Page }) {
   if (page.kind === 'article') return <ArticleView article={page} />;
   if (page.kind === 'missing') return (
@@ -148,7 +108,9 @@ function Content({ page }: { page: Page }) {
       <a href={DIRECTORY}>문서 목록<ArrowRightIcon aria-hidden /></a>
     </div>
   );
-  return <Directory groups={page.groups} home={page.kind === 'home'} />;
+  if (page.kind === 'category') return <CategoryView group={page.group} />;
+  if (page.kind === 'home') return <Home groups={page.groups} />;
+  return <Directory groups={page.groups} />;
 }
 
 export function App({ initial, recent }: { initial: Page; recent: Recent }) {

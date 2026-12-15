@@ -29,6 +29,83 @@ function setup(t) {
 const head = '# 시험\n주소: 시험\n대상: test:a\n';
 const first = head + '## 개요\n[사실] 시험 문장입니다. {main_00_00 L1-2}\n';
 
+const chapter = '# Chapter.30: 보물\n주소: main_story__chapter_30\n대상: title:main_story__chapter_30\n';
+
+test('이야기 대상은 타이틀 주소로 저장하고 이름만 쓰면 그래프, 분류를 쓰면 이야기를 잇는다', async t => {
+  const { load, graph, dir } = setup(t);
+  const doc = await load(chapter + '## 개요\n[사실] [[라피]] [[니케 에피소드/라피]] ' +
+    '[[니케 에피소드/라피|라피의 에피소드]] [[BOOM! THE GHOST!]] {main_30_00}');
+  assert.equal(doc.slug, 'main_story__chapter_30');
+  assert.equal(doc.target, 'title:' + doc.slug);
+  assert.deepEqual(doc.infobox, []);
+  assert.deepEqual(readJson(path.join(dir, 'articles', doc.slug + '.json')), doc);
+  assert.ok(!fs.existsSync(path.join(dir, 'references')));
+  const [p] = checkFormat(doc);
+  assert.equal(p.text, '[[entity:char_라피|라피]] [[title:character_episodes__라피|라피]] ' +
+    '[[title:character_episodes__라피|라피의 에피소드]] ' +
+    '[[title:event_stories__boom_the_ghost|BOOM! THE GHOST!]]');
+  const ctx = checkerOf(graph, [doc]);
+  const { snapshot, report } = checkArticle(ctx, doc);
+  assert.deepEqual(report.errors, []);
+  assert.deepEqual(Object.keys(snapshot.entries), ['p1.1']);
+  assert.deepEqual(checkArticle(ctx, doc, snapshot).report.review, []);
+  assert.throws(() => checkFormat({ ...doc, slug: '다른주소' }), /이야기 주소/);
+  assert.throws(() => checkFormat({ ...doc, infobox: [{ kind: 'relation', id: 'test-fact' }] }), /infobox/);
+  assert.throws(() => ctx.catalog.resolve('title:없음'), /없는 대상 ID/);
+});
+
+test('잘못된 이야기 주소, 수동 정보표, 모호한 이름을 한꺼번에 알리고 저장하지 않는다', async t => {
+  const { load, graph, dir } = setup(t);
+  graph.exec("INSERT INTO titles VALUES ('side__a', '시험 제목', 'side_stories', 1, NULL), " +
+    "('event__a', '시험 제목', 'event_stories', 2, NULL)");
+  const md = chapter.replace('주소: main_story__chapter_30', '주소: 보물') +
+    '## 정보표\n- test-fact\n## 개요\n[사실] [[시험 제목]] [[블라블라/라피]] {main_30_00}';
+  await assert.rejects(load(md), error => {
+    assert.match(error.message, /2줄: 이야기 주소.*main_story__chapter_30/);
+    assert.match(error.message, /5줄: 이야기 정보표/);
+    assert.match(error.message, /7줄: .*대상이 여럿임/);
+    for (const name of ['이벤트 스토리/시험 제목', '사이드 스토리/시험 제목', '블라블라/라피']) {
+      assert.ok(error.message.includes(name));
+    }
+    return true;
+  });
+  await assert.rejects(load('# 시험\n주소: 없음\n대상: title:없음\n## 개요\n[사실] 시험 문장입니다. {main_30_00}'),
+    /3줄: 없는 대상 ID: title:없음/);
+  await assert.rejects(load('# 라피\n주소: blabla__personal__rapi\n대상: title:blabla__personal__rapi\n' +
+    '## 개요\n[사실] 시험 문장입니다. {blabla_rapi_001}'), /3줄: 없는 대상 ID: title:blabla/);
+  assert.ok(!fs.existsSync(path.join(dir, 'articles')));
+});
+
+test('함께 다루는 대상도 대표 문서로 연결하고 다른 문서에서 대표·함께 어느 쪽으로도 다시 쓸 수 없다', async t => {
+  const { load, graph, dir } = setup(t);
+  const multi = first.replace('## 개요', '함께: test:annex,  test:branch\n## 개요');
+  const doc = await load(multi);
+  assert.deepEqual(doc.covers, ['test:annex', 'test:branch']);
+  assert.deepEqual(await load(multi), doc);
+  const other = '# 시험\n주소: 다른글\n대상: test:b\n## 개요\n[사실] [[시험 별관]] [[부속실]] [[시험 분소]] {blabla_rapi_001}';
+  const linked = await load(other);
+  const ctx = checkerOf(graph, [doc, linked]);
+  const { parts, targets } = parseText(checkFormat(linked)[0].text, ctx.catalog);
+  assert.deepEqual([...targets], doc.covers);
+  assert.deepEqual(parts.filter(part => part.slug).map(part => part.slug), ['시험', '시험', '시험']);
+  assert.deepEqual(checkArticle(ctx, linked).report.errors, []);
+  for (const key of [doc.target, ...doc.covers]) {
+    await assert.rejects(load(other.replace('test:b', key)), /3줄: 대상 중복: .*\(시험\)/);
+    await assert.rejects(load(other.replace('## 개요', '함께: ' + key + '\n## 개요')), /4줄: 대상 중복: .*\(시험\)/);
+  }
+  await assert.rejects(load(other.replace('## 개요', '함께: test:b, test:x, test:y, test:branch,\n## 개요')), error => {
+    for (const name of ['누락', 'test:b', 'test:x', 'test:y', 'test:branch']) assert.ok(error.message.includes(name));
+    return true;
+  });
+  assert.deepEqual(readJson(path.join(dir, 'articles/다른글.json')), linked);
+  assert.throws(() => checkerOf(graph, [doc, { ...linked, covers: ['test:branch'] }]), /대상 중복/);
+  assert.throws(() => checkerOf(graph, [doc, { ...linked, target: 'test:branch' }]), /대상 중복/);
+  assert.throws(() => checkArticle(ctx, { ...doc, covers: ['test:x'] }), /없는 대상 ID/);
+  for (const covers of ['test:annex', [doc.target], [''], ['test:annex', 'test:annex']]) {
+    assert.throws(() => checkFormat({ ...doc, covers }));
+  }
+});
+
 test('md 머리, 정보표, 짧은 링크와 이스케이프, 한 단계 하위 절을 읽고 작성 메모는 건너뛴다', async t => {
   const { load, graph, article, refs } = setup(t);
   const md = head + String.raw`

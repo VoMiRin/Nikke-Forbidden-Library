@@ -3,12 +3,18 @@ import type { KeyboardEvent } from 'react';
 import { SearchIcon, XIcon } from '../../components/shared/Icons';
 import { getSearchIndex } from './data';
 import { features } from './features';
-import { CATEGORIES } from './pages.mjs';
+import { CATEGORIES } from './categories';
 import { search } from './search.mjs';
 
 const batch = 40;
 const firstBatch = { start: 0, end: batch };
 const listId = 'wiki-search-results';
+
+// 겹치는 이름 뒤에 붙인 분류는 결과 오른쪽에 한 번만 표시한다.
+function resultTitle(title: string, category: string) {
+  const suffix = ` (${CATEGORIES[category]})`;
+  return title.endsWith(suffix) ? title.slice(0, -suffix.length) : title;
+}
 
 export function Search({ path }: { path: string }) {
   const [open, setOpen] = useState(false);
@@ -175,7 +181,7 @@ export function Search({ path }: { path: string }) {
             <a key={item.path} id={`result-${start + i}`} href={item.path} role="option" tabIndex={-1}
               aria-selected={start + i === selected} aria-posinset={start + i + 1} aria-setsize={results.length}
               onClick={() => { input.current?.blur(); close(); }}>
-              <span>{item.title}{item.section && ` › ${item.section}`}{item.alias && <small> ({item.alias})</small>}</span>
+              <span>{resultTitle(item.title, item.category)}{item.section && ` › ${item.section}`}{item.alias && <small> ({item.alias})</small>}</span>
               <small>{CATEGORIES[item.category]}</small>
             </a>
           ))}

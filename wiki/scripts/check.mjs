@@ -1,6 +1,6 @@
 import { isDeepStrictEqual as equal } from 'node:util';
 import { readJsonIfExists } from '../../scripts/graph/pass2-lib.mjs';
-import { catalogOf, checkFormat, graphFile, parseText, validateReferences } from './content.mjs';
+import { articleKeys, catalogOf, checkFormat, graphFile, parseText, validateReferences } from './content.mjs';
 import { infoboxRow, readEntry, sceneRulesOf } from './evidence.mjs';
 
 const linkKinds = { relation: 'D', identity: 'B', hook: 'C' };
@@ -136,8 +136,8 @@ export function paragraphEvidenceErrors(kind, entries) {
 export function checkArticle(ctx, article, previous) {
   const paragraphs = checkFormat(article);
   const { g, catalog } = ctx;
-  const target = catalog.resolve(article.target);
-  const sceneTarget = catalog.sceneKey(article.target);
+  const [target] = catalog.members(article);
+  const sceneTargets = articleKeys(article).map(catalog.sceneKey);
   const snapshot = { version: 1, id: article.id, target: target.key, entries: {} };
   const report = { errors: [], review: [], auto: [], notes: [] };
   const infobox = [];
@@ -169,13 +169,13 @@ export function checkArticle(ctx, article, previous) {
   }
 
   article.infobox.forEach((ref, i) => {
-    const entry = inspect(`infobox.${i + 1}`, ref, [sceneTarget]);
+    const entry = inspect(`infobox.${i + 1}`, ref, sceneTargets);
     // 과거 표시는 글에서만 정한다. 근거 스냅샷과 비교 대상에 넣지 않는다.
     if (entry) infobox.push({ ...infoboxRow(g, entry), past: ref.past === true });
   });
   for (const p of paragraphs) {
     const key = `p${p.number}`;
-    const targets = new Set([sceneTarget]);
+    const targets = new Set(sceneTargets);
     try {
       for (const t of parseText(p.text, catalog).targets) targets.add(t);
     } catch (error) {

@@ -39,7 +39,9 @@ export async function run(args, dir = contentDir) {
   const g = openGraph(path.join(KG_DIR, DB_NAME));
   try {
     const ctx = checkerOf(g);
-    const articles = registerArticles(dir, files, ctx.catalog);
+    // 한 글만 갱신해도 다른 글이 먼저 차지한 대상과의 충돌을 놓치지 않는다.
+    const order = update ? [...files.filter(file => file !== slug + '.json'), slug + '.json'] : files;
+    const articles = registerArticles(dir, order, ctx.catalog);
     const reports = [];
     for (const { name, article, error } of articles) {
       if (update && name !== slug) continue;

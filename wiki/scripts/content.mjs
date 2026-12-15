@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { GRAPH_DATA_DIR } from '../../scripts/graph/lib.mjs';
 import { canonStoredKey, makeCanon } from '../../scripts/graph/pass2-d.mjs';
 import { loadRegistry } from '../../scripts/graph/pass2-lib.mjs';
+import { storyCatalog } from './stories.mjs';
 
 export const contentDir = fileURLToPath(new URL('../content/', import.meta.url));
 export const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -21,9 +22,19 @@ function validator(name) {
 const validateArticle = validator('article');
 export const validateReferences = validator('references');
 export const allowsInterpretation = title => /(성격|관계)$/.test(title.trimEnd());
+export const articleKeys = ({ target, covers = [] }) => [target, ...covers];
+
+export function storyAddressError({ target, slug }) {
+  if (target?.startsWith('title:') && target.slice(6) !== slug) {
+    return `이야기 주소는 타이틀 ID와 같아야 함: ${target.slice(6)}`;
+  }
+}
 
 export function checkFormat(article) {
   validateArticle(article);
+  const error = storyAddressError(article);
+  if (error) throw new Error(error);
+  if (article.covers?.includes(article.target)) throw new Error(`대상 중복: ${article.target}`);
   const records = new Set();
   for (const { kind, id } of article.infobox) {
     if (records.has(kind + ':' + id)) throw new Error(`정보표 기록 중복: ${id}`);
@@ -53,7 +64,7 @@ function targetResolver() {
   const userMerges = data('user_entity_merges');
   const canon = makeCanon({ registry: loadRegistry(), official: data('entities'), terms: data('terms').terms, userMerges });
   const late = new Map((userMerges.late_id_merges ?? []).map(({ from, to }) => ['entity:' + from, 'entity:' + to]));
-  const sceneKey = (key) => canonStoredKey(key, null, { canon });
+  const sceneKey = (key) => key.startsWith('title:') ? key : canonStoredKey(key, null, { canon });
   function canonical(key) {
     let resolved = sceneKey(key);
     const seen = new Set();
@@ -82,21 +93,40 @@ export function catalogOf(g, articles = []) {
     if (!candidates.has(name)) candidates.set(name, []);
     candidates.get(name).push(node_key);
   }
+  const stories = storyCatalog(g, candidates);
   function resolve(key) {
-    const target = targets.get(canonical(key));
+    const target = key.startsWith('title:') ? stories.targets.get(key) : targets.get(canonical(key));
     if (!target) throw new Error(`없는 대상 ID: ${key}`);
     return target;
+  }
+  // 원래 ID가 달라도 병합 후 같은 대상이면 한 번만 등록한다.
+  function members(article, { available = false, report } = {}) {
+    const found = new Set();
+    for (const [i, key] of articleKeys(article).entries()) {
+      if (!key && report) continue; // 빈 머리 항목은 들여오기에서 줄 번호와 함께 알린다.
+      try {
+        const target = resolve(key);
+        if (found.has(target)) throw new Error(`대상 중복: ${key} (${target.key})`);
+        if (available && target.slug) throw new Error(`대상 중복: ${key} (${target.slug})`);
+        found.add(target);
+      } catch (error) {
+        if (!report) throw error;
+        report(i ? 'covers' : 'target', error.message);
+      }
+    }
+    return [...found];
   }
   const ids = new Set();
   function register(article) {
     checkFormat(article);
-    const target = resolve(article.target);
-    if (ids.has(article.id) || target.slug) throw new Error(`문서 ID 또는 대상 중복: ${article.id} / ${target.key}`);
+    const owners = members(article, { available: true });
+    if (ids.has(article.id)) throw new Error(`문서 ID 중복: ${article.id}`);
+    // 모든 ID를 확인한 후에만 주소를 지정한다. 실패한 글은 다른 글의 등록을 막지 않는다.
     ids.add(article.id);
-    target.slug = article.slug;
+    for (const target of owners) target.slug = article.slug;
   }
   for (const article of articles) register(article);
-  return { canonical, sceneKey, resolve, candidates, register };
+  return { canonical, sceneKey, resolve, candidates, stories, members, register };
 }
 
 // 링크 안의 \, [, ], |는 \로 이스케이프한다. #은 대상 ID의 일부다.
