@@ -1,0 +1,688 @@
+{
+ "schema_version": "pass3-review-shard-0.1.0",
+ "bundle_id": "P3J6__004",
+ "items": [
+  {
+   "link_id": "DI3__017__028",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "bidirectional",
+     "code": "BIDIRECTIONAL_WRONG",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_milk_01",
+       "line_start": 32,
+       "line_end": 34,
+       "quote": "밀크: ···했다고. 키스 정도는.\n슈가: 그 뒤에는?\n밀크: 딱히 뭐 없었는데."
+      }
+     ]
+    },
+    {
+     "field": "order_basis",
+     "code": "ORDER_BASIS_UNSUPPORTED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_milk_01",
+       "line_start": 29,
+       "line_end": 32,
+       "quote": "슈가: 애초에 키스를 하지 않았다는 결론이 합리적이다.\n밀크: 그건 너나 그렇겠지, 이 키스 괴인 짜샤!\n밀크: ··· ···.\n밀크: ···했다고. 키스 정도는."
+      }
+     ]
+    },
+    {
+     "field": "anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_milk_01",
+       "line_start": 32,
+       "line_end": 32,
+       "quote": "밀크: ···했다고. 키스 정도는."
+      },
+      {
+       "scene_id": "milk_04",
+       "line_start": 148,
+       "line_end": 150,
+       "quote": "밀크: 괜찮아. 형씨도 나에 대해 천천히 알아보···.\n밀크: !?\n밀크: 어··· 읍···!"
+      },
+      {
+       "scene_id": "milk_04",
+       "line_start": 156,
+       "line_end": 156,
+       "quote": "밀크: 마, 말이라도 하고 하라고 이 쨔샤-!!"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": false,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": {
+     "kind": "timeline",
+     "scene_id": "milk_04",
+     "evidence": [
+      {
+       "scene_id": "milk_04",
+       "line_start": 149,
+       "line_end": 150,
+       "quote": "밀크: !?\n밀크: 어··· 읍···!"
+      },
+      {
+       "scene_id": "milk_04",
+       "line_start": 156,
+       "line_end": 156,
+       "quote": "밀크: 마, 말이라도 하고 하라고 이 쨔샤-!!"
+      }
+     ]
+    },
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": "script",
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 파트너와 애초에 키스를 하지 않았다는 슈가의 결론에 밀크가 키스 정도는 했다고 반박한다. 밀크 한쪽의 말이라 한 방향 기록이다 / 선후·근거: treasurestory_milk_01 L29-L34에서 같은 장면의 앞 기록 DI3__017__027의 슈가 주장을 바로 부정하므로 줄 순서를 근거로 contradicts·script로 잇는다. 밀크가 말한 키스는 milk_04 L149-L156에서 말을 잇지 못하고 입이 막힌 밀크가 말이라도 하고 하라고 외치는 장면으로 나오므로 anchor를 그 장면으로 둔다"
+  },
+  {
+   "link_id": "DI3__017__032",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "progression",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_milk_05",
+       "line_start": 13,
+       "line_end": 15,
+       "quote": "···그리고, 밀크도 분명히 느꼈을 전투 중에 서로 마음이 통하는 순간들.\n말하지 않아도, 알려주지 않아도.\n상대방에 대한 믿음과 신뢰만으로 마음이 연결되는 경험은···."
+      },
+      {
+       "scene_id": "treasurestory_milk_05",
+       "line_start": 105,
+       "line_end": 107,
+       "quote": "밀크: 알게 해주··· 아, 나. 뭐라고 말해야 돼, 이걸?\n[CHOICE_START]\n  [OPTION TEXT=\"말 안 해도 알아.\"]"
+      }
+     ]
+    },
+    {
+     "field": "prev_link_ids",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_milk_05",
+       "line_start": 14,
+       "line_end": 15,
+       "quote": "말하지 않아도, 알려주지 않아도.\n상대방에 대한 믿음과 신뢰만으로 마음이 연결되는 경험은···."
+      },
+      {
+       "scene_id": "treasurestory_milk_05",
+       "line_start": 105,
+       "line_end": 107,
+       "quote": "밀크: 알게 해주··· 아, 나. 뭐라고 말해야 돼, 이걸?\n[CHOICE_START]\n  [OPTION TEXT=\"말 안 해도 알아.\"]"
+      }
+     ]
+    },
+    {
+     "field": "order_basis",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_milk_05",
+       "line_start": 9,
+       "line_end": 9,
+       "quote": "그 이후로도 몇 개의 의뢰를 밀크와 함께 처리했다."
+      },
+      {
+       "scene_id": "treasurestory_milk_05",
+       "line_start": 107,
+       "line_end": 107,
+       "quote": "  [OPTION TEXT=\"말 안 해도 알아.\"]"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": "continues",
+    "prev_link_ids": [
+     "DI3__017__041"
+    ],
+    "order_basis": "script",
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [
+    {
+     "code": "ESTABLISHED_DOWNGRADED",
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_milk_02",
+       "line_start": 25,
+       "line_end": 26,
+       "quote": "곧 지휘관실에 침묵이 내려앉았다.\n당연하지만, 불편함이나 어색함은 느껴지지 않는다."
+      }
+     ]
+    }
+   ],
+   "rationale_new": "상태: 지휘관이 침묵 속에서도 밀크와 불편함이나 어색함이 느껴지지 않는다고 생각하고, 부끄러운 말을 아무렇지 않게 하는 밀크가 그래서 좋다며 항상 지켜보고 있다고 말하며, 나답지 않은 행동을 하는 모습도 전부 똑같고 점점 더 성장하며 강해지는 밀크라고 긍정한 뒤 말을 맺지 못하는 밀크에게 말 안 해도 안다고 답한다 / 선후·근거: treasurestory_milk_02 L24-L28, treasurestory_milk_04 L73-L81, L87-L93, treasurestory_milk_05 L72-L86, L103-L109. 같은 장면 L107의 말 안 해도 안다는 답이 앞 기록 DI3__017__041의 회고(말하지 않아도 믿음과 신뢰만으로 마음이 연결되는 경험)를 받아 말하므로 그 회고 기록에서 continues·script로 잇는다"
+  },
+  {
+   "link_id": "DI3__023__018",
+   "task": "adjudicate",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "DI3__023__022",
+   "task": "adjudicate",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "INFERRED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "DI3__021__055",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "progression",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_julia_03",
+       "line_start": 145,
+       "line_end": 148,
+       "quote": "율리아: 영혼의 선율에 아름다운 색을 더할 수는 있었으나, 제 목적은 그것을 완성하는 것이기에.\n율리아: 그때까지 잘 부탁드립니다.\n[CHOICE_START]\n  [OPTION TEXT=\"그래. 잘 부탁해.\"]"
+      },
+      {
+       "scene_id": "treasurestory_julia_04",
+       "line_start": 55,
+       "line_end": 56,
+       "quote": "율리아: 이런 저라도 오늘 마에스트로와 함께하며,\n율리아: 당신에게만큼은 저의 음악이 닿기를 간절히 소망하게 되었습니다."
+      }
+     ]
+    },
+    {
+     "field": "prev_link_ids",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_julia_03",
+       "line_start": 145,
+       "line_end": 148,
+       "quote": "율리아: 영혼의 선율에 아름다운 색을 더할 수는 있었으나, 제 목적은 그것을 완성하는 것이기에.\n율리아: 그때까지 잘 부탁드립니다.\n[CHOICE_START]\n  [OPTION TEXT=\"그래. 잘 부탁해.\"]"
+      }
+     ]
+    },
+    {
+     "field": "order_basis",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_julia_04",
+       "line_start": 2,
+       "line_end": 3,
+       "quote": "율리아와 이곳저곳을 다니며 업무와 휴식을 마치고,\n다시 돌아오니 어느새 밤이 깊었다."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": "continues",
+    "prev_link_ids": [
+     "DI3__021__054"
+    ],
+    "order_basis": "script",
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 율리아가 오늘 마에스트로와 함께하며 지휘관에게만큼은 자신의 음악이 닿기를 간절히 소망하게 되었다고 밝히고, 자신의 이야기가 지휘관에게 닿아 기억될 수 있다는 증거로서 노트가 완성된다면 받아 달라고 부탁한다 / 선후·근거: treasurestory_julia_04 L55-L59. 같은 이야기의 앞 장면 treasurestory_julia_03에서 노트를 완성할 때까지 잘 부탁한다는 율리아의 말을 지휘관이 받아들인 앞 기록 DI3__021__054가 있고, 같은 날의 동행에서 소망이 더 깊어진 것이므로 그 기록에서 continues·script로 잇는다"
+  },
+  {
+   "link_id": "DI3__021__059",
+   "task": "adjudicate",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "DI3__011__043",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "progression",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_exia_03",
+       "line_start": 39,
+       "line_end": 39,
+       "quote": "엑시아: ··· ···네, 뭐. 뉴비한테 숨길 건- 아니겠죠-"
+      },
+      {
+       "scene_id": "treasurestory_exia_05",
+       "line_start": 261,
+       "line_end": 263,
+       "quote": "엑시아: 뉴비- 우린 동료가 맞습니까-?\n[CHOICE_START]\n  [OPTION TEXT=\"당연하지.\"]"
+      }
+     ]
+    },
+    {
+     "field": "prev_link_ids",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_exia_03",
+       "line_start": 39,
+       "line_end": 39,
+       "quote": "엑시아: ··· ···네, 뭐. 뉴비한테 숨길 건- 아니겠죠-"
+      }
+     ]
+    },
+    {
+     "field": "order_basis",
+     "code": "CHAIN_MISLINKED",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_exia_03",
+       "line_start": 39,
+       "line_end": 39,
+       "quote": "엑시아: ··· ···네, 뭐. 뉴비한테 숨길 건- 아니겠죠-"
+      },
+      {
+       "scene_id": "treasurestory_exia_05",
+       "line_start": 261,
+       "line_end": 261,
+       "quote": "엑시아: 뉴비- 우린 동료가 맞습니까-?"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": "continues",
+    "prev_link_ids": [
+     "DI3__011__042"
+    ],
+    "order_basis": "script",
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 엑시아가 지휘관(뉴비)에게 자신들이 동료가 맞는지 묻고 지휘관이 당연하다고 답하자 엑시아가 게임기를 남겨두길 잘했다며 서로 동료 관계임을 확인한다 / 선후·근거: treasurestory_exia_05 L261-L266의 문답으로 두 사람의 동료 관계가 확인된다. 같은 이야기의 앞 장면 treasurestory_exia_03에서 엑시아가 뉴비한테 숨길 건 아니라며 신뢰를 드러낸 앞 기록 DI3__011__042가 있으므로 그 기록에서 continues·script로 잇는다"
+  },
+  {
+   "link_id": "DI3__024__002",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "INFERRED",
+   "issues": [
+    {
+     "field": "confidence",
+     "code": "CONFIDENCE_TOO_HIGH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_exia_03",
+       "line_start": 51,
+       "line_end": 51,
+       "quote": "엑시아: 니케가 되어 에닉을 서포트해 볼 생각이 없냐고 말이죠-"
+      },
+      {
+       "scene_id": "treasurestory_exia_03",
+       "line_start": 53,
+       "line_end": 55,
+       "quote": "엑시아: 난 그런 생각이 들었습니다-\n엑시아: 내가 니케가 된다고 슬퍼할 사람이 있을까-\n엑시아: 이렇게 지낼 바엔 차라리 니케가 되는 게 낫지 않을까-"
+      }
+     ]
+    },
+    {
+     "field": "anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_exia_03",
+       "line_start": 40,
+       "line_end": 40,
+       "quote": "엑시아: 아시다시피 난- 니케가 되기 전-"
+      },
+      {
+       "scene_id": "treasurestory_exia_03",
+       "line_start": 46,
+       "line_end": 46,
+       "quote": "엑시아: 그때 한 가지 제안이 왔습니다-"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": {
+     "kind": "script",
+     "scene_id": null,
+     "evidence": [
+      {
+       "scene_id": "treasurestory_exia_03",
+       "line_start": 40,
+       "line_end": 40,
+       "quote": "엑시아: 아시다시피 난- 니케가 되기 전-"
+      },
+      {
+       "scene_id": "treasurestory_exia_03",
+       "line_start": 46,
+       "line_end": 46,
+       "quote": "엑시아: 그때 한 가지 제안이 왔습니다-"
+      }
+     ]
+    },
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": "가능성",
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 엑시아가 니케가 되기 전 니케가 되어 에닉을 서포트해 볼 생각이 없냐는 제안을 받았고, 이렇게 지낼 바엔 차라리 니케가 되는 게 낫겠다고 생각해 쓰던 물건을 전부 처분했다고 말한다. 에닉을 서포트하는 일을 받아들였다는 말은 직접 없고 제안을 계기로 니케가 되는 쪽을 택한 흐름에서 읽히므로 가능성으로 둔다 / 선후·근거: treasurestory_exia_03 L40-L46, L51-L59. L40의 니케가 되기 전과 L46의 그때 제안이 왔다는 말이 성립 시점을 가리키므로 anchor로 두고, 같은 쌍의 다른 기록이 없어 standalone으로 둔다"
+  },
+  {
+   "link_id": "DI3__023__031",
+   "task": "adjudicate",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "DI3__022__071",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "anchor",
+     "code": "ANCHOR_INVALID",
+     "rationale_action": "KEEP",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_laplace_04",
+       "line_start": 101,
+       "line_end": 103,
+       "quote": "맥스웰: 슈엔이 3대 CEO로서 자신의 능력을 보여준 첫 성과가.\n맥스웰: [니케의 퇴화한 전투 능력을 끌어올려, 최초의 니케, 프로토타입의 능력을 재현한다.]\n맥스웰: 라는 목표로 만들어진, [프로젝트, 메티스]."
+      },
+      {
+       "scene_id": "project_matis_12",
+       "line_start": 12,
+       "line_end": 13,
+       "quote": "Missilis Industry Advanced Technology Invincible Squad.\n슈엔: [이름하여, PROJECT MATIS!]"
+      },
+      {
+       "scene_id": "project_matis_12",
+       "line_start": 92,
+       "line_end": 92,
+       "quote": "맥스웰: 아니, 총책임자는 넌데 어떻게 너 없이···!"
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": null,
+    "clear_anchor": false,
+    "anchor": {
+     "kind": "timeline",
+     "scene_id": "project_matis_12",
+     "evidence": [
+      {
+       "scene_id": "project_matis_12",
+       "line_start": 12,
+       "line_end": 13,
+       "quote": "Missilis Industry Advanced Technology Invincible Squad.\n슈엔: [이름하여, PROJECT MATIS!]"
+      }
+     ]
+    },
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "DI3__024__015",
+   "task": "adjudicate",
+   "verdict": "CONFIRMED",
+   "evidence_tier": "EXTRACTED",
+   "issues": [],
+   "proposed": null,
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": null
+  },
+  {
+   "link_id": "DI3__002__027",
+   "task": "adjudicate",
+   "verdict": "NEEDS_FIX",
+   "evidence_tier": "EXTRACTED",
+   "issues": [
+    {
+     "field": "temporal_anchor",
+     "code": "PRESENT_AS_PAST",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": null,
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_privaty_03",
+       "line_start": 86,
+       "line_end": 86,
+       "quote": "프리바티: 제가 중앙 정부 일을 하면ㅅ···."
+      },
+      {
+       "scene_id": "treasurestory_privaty_03",
+       "line_start": 72,
+       "line_end": 72,
+       "quote": "얀: ···긍지 넘치는 군인이네."
+      }
+     ]
+    },
+    {
+     "field": "rationale",
+     "code": "RATIONALE_OVERREACH",
+     "rationale_action": "REWRITE_REQUIRED",
+     "rationale_quote": "그보다 앞선 중앙 정부 근무 시절을 언급하며",
+     "line_refs": [
+      {
+       "scene_id": "treasurestory_privaty_03",
+       "line_start": 85,
+       "line_end": 86,
+       "quote": "프리바티: 특히나 저한테는 더 의미 있는 물건이거든요.\n프리바티: 제가 중앙 정부 일을 하면ㅅ···."
+      }
+     ]
+    }
+   ],
+   "proposed": {
+    "subject_ref": null,
+    "target_ref": null,
+    "bidirectional": null,
+    "roles": null,
+    "relation_type": null,
+    "epistemic_status": null,
+    "claimants_refs": null,
+    "context_scope": null,
+    "temporal_anchor": "scene_present",
+    "clear_anchor": false,
+    "anchor": null,
+    "progression": null,
+    "prev_link_ids": null,
+    "order_basis": null,
+    "confidence": null,
+    "link_verdict": null,
+    "drop_supporting_indices": [],
+    "add_supporting_evidence": [],
+    "drop_reveal_indices": []
+   },
+   "evidence_additions": [],
+   "added_contradicting_evidence": [],
+   "alternative_candidates": [],
+   "upgrade_flags": [],
+   "rationale_new": "상태: 프리바티가 훈장이 자신에게 특히 더 의미 있는 물건이라며 자신이 중앙 정부 일을 하면서 있었던 일을 말하려다 얀이 돌아와 말을 멈춘다 / 선후·근거: treasurestory_privaty_03 L84-L87에서 프리바티가 중앙 정부 일을 하면서라고 말할 뿐 그 일이 끝났다거나 그보다 앞선 시절이라는 말은 없으므로 장면 시점의 소속으로 둔다. 같은 쌍의 다른 기록이 없어 독립 기록으로 둔다"
+  }
+ ]
+}

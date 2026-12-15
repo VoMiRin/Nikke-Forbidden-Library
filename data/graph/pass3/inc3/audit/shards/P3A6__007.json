@@ -1,0 +1,289 @@
+{
+  "schema_version": "pass3-audit-shard-0.1.0",
+  "bundle_id": "P3A6__007",
+  "auditor_model": "Gemini Neon",
+  "items": [
+    {
+      "audit_id": "A6_0121",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": [
+        {
+          "field": "anchor",
+          "code": "ANCHOR_INVALID",
+          "line_refs": [
+            {
+              "scene_id": "treasurestory_laplace_04",
+              "line_start": 99,
+              "line_end": 101,
+              "quote": "맥스웰: 방주 전체의 통신망을 구축한 2대 CEO가 물러난 후,\n맥스웰: 선대들과 계속 비교당해서 위치가 흔들리기 시작했던,\n맥스웰: 슈엔이 3대 CEO로서 자신의 능력을 보여준 첫 성과가."
+            },
+            {
+              "scene_id": "project_matis_12",
+              "line_start": 12,
+              "line_end": 13,
+              "quote": "Missilis Industry Advanced Technology Invincible Squad.\n슈엔: [이름하여, PROJECT MATIS!]"
+            },
+            {
+              "scene_id": "project_matis_12",
+              "line_start": 92,
+              "line_end": 92,
+              "quote": "맥스웰: 아니, 총책임자는 넌데 어떻게 너 없이···!"
+            },
+            {
+              "scene_id": "project_matis_15",
+              "line_start": 160,
+              "line_end": 160,
+              "quote": "슈엔: 그래서 뭐. 내가 총 책임자잖아."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "audit_id": "A6_0122",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": [
+        {
+          "field": "target",
+          "code": "WRONG_TARGET",
+          "line_refs": [
+            {
+              "scene_id": "bluewater_wisland_00",
+              "line_start": 38,
+              "line_end": 38,
+              "quote": "슈엔: 내가 해결해 줄게. 우리 메티스 애들 보내 준다고."
+            },
+            {
+              "scene_id": "bluewater_wisland_00",
+              "line_start": 41,
+              "line_end": 42,
+              "quote": "잉그리드: 메티스를 그곳에 상시 주둔이라도 시킬 셈인가?\n슈엔: ···아니?"
+            }
+          ]
+        },
+        {
+          "field": "prev_link_ids",
+          "code": "CHAIN_MISLINKED",
+          "line_refs": [
+            {
+              "scene_id": "bluewater_wisland_00",
+              "line_start": 3,
+              "line_end": 6,
+              "quote": "에닉: 현 시점에서 반드시 타개해야 할 위기 상황이 있어,\n에닉: 3대 기업 CEO 및 두 분 부사령관님께 회의를 요청 드렸습니다.\n슈엔: ···위기 상황이라.\n슈엔: 우리 미실리스에선 이미 이것저것 많이 해결해주고 있는 것 같은데."
+            },
+            {
+              "scene_id": "bluewater_wisland_00",
+              "line_start": 38,
+              "line_end": 38,
+              "quote": "슈엔: 내가 해결해 줄게. 우리 메티스 애들 보내 준다고."
+            }
+          ]
+        },
+        {
+          "field": "progression",
+          "code": "CHAIN_MISLINKED",
+          "line_refs": [
+            {
+              "scene_id": "bluewater_wisland_00",
+              "line_start": 3,
+              "line_end": 6,
+              "quote": "에닉: 현 시점에서 반드시 타개해야 할 위기 상황이 있어,\n에닉: 3대 기업 CEO 및 두 분 부사령관님께 회의를 요청 드렸습니다.\n슈엔: ···위기 상황이라.\n슈엔: 우리 미실리스에선 이미 이것저것 많이 해결해주고 있는 것 같은데."
+            },
+            {
+              "scene_id": "bluewater_wisland_00",
+              "line_start": 38,
+              "line_end": 38,
+              "quote": "슈엔: 내가 해결해 줄게. 우리 메티스 애들 보내 준다고."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "audit_id": "A6_0123",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0124",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "INFERRED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0125",
+      "verdict": "RETRACT",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": null,
+      "issues": [
+        {
+          "field": "record_whole",
+          "code": "SAME_STATE_SPLIT",
+          "line_refs": [
+            {
+              "scene_id": "treasurestory_poli_00",
+              "line_start": 66,
+              "line_end": 67,
+              "quote": "폴리: 오늘 급한 민원이나 사건 같은 건 없었으닝.\n폴리: 저는 잠시 나갔다 올게영."
+            },
+            {
+              "scene_id": "treasurestory_poli_00",
+              "line_start": 79,
+              "line_end": 80,
+              "quote": "폴리: 그리고 저는 오늘 파업이니까.\n폴리: 그런 줄 알공, 경찰서 잘 지키고 계세영!"
+            },
+            {
+              "scene_id": "treasurestory_poli_02",
+              "line_start": 60,
+              "line_end": 61,
+              "quote": "폴리: 넹, 이미 다 끝내놨졍.\n폴리: 갑자기 큰 일이 생기지 않는 이상은 없어영."
+            },
+            {
+              "scene_id": "treasurestory_poli_02",
+              "line_start": 73,
+              "line_end": 73,
+              "quote": "폴리: 이 시간에 경찰서가 아니라 다른 곳에 있는 것 자체가 좀 어색하거든영."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "audit_id": "A6_0126",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0127",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0128",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0129",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0130",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "INFERRED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0131",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0132",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0133",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0134",
+      "verdict": "NEEDS_FIX",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": [
+        {
+          "field": "context_scope",
+          "code": "WRONG_CONTEXT_SCOPE",
+          "line_refs": [
+            {
+              "scene_id": "treasurestory_laplace_03",
+              "line_start": 137,
+              "line_end": 137,
+              "quote": "[OPTION TEXT=\"하지만 응원할게.\"]"
+            },
+            {
+              "scene_id": "treasurestory_laplace_03",
+              "line_start": 144,
+              "line_end": 144,
+              "quote": "[OPTION TEXT=\"그러니 응원할게.\"]"
+            },
+            {
+              "scene_id": "treasurestory_laplace_03",
+              "line_start": 150,
+              "line_end": 150,
+              "quote": "[OPTION TEXT=\"네가 히어로의 사명을 이룰 수 있도록.\"]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "audit_id": "A6_0135",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0136",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0137",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0138",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0139",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    },
+    {
+      "audit_id": "A6_0140",
+      "verdict": "CONFIRMED",
+      "evidence_tier": "EXTRACTED",
+      "independent_confidence": "유력한 해석",
+      "issues": []
+    }
+  ]
+}
