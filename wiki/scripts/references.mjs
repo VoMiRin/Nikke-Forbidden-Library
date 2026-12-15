@@ -1,0 +1,67 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { openGraph } from '../../scripts/graph/kg-core.mjs';
+import { DB_NAME, KG_DIR } from '../../scripts/graph/kg-lib.mjs';
+import { writeJsonAtomic } from '../../scripts/graph/lib.mjs';
+import { checkArticle, checkerOf } from './check.mjs';
+import { contentDir, readJson } from './content.mjs';
+
+export async function run(args, dir = contentDir) {
+  const [command, slug, reviewed] = args;
+  const update = command === 'update';
+  if (!(update && args.length === 3 && reviewed === '--reviewed' || command === 'check' && args.length === 1)) {
+    throw new Error('사용법: npm run wiki:check 또는 npm run wiki:update -- <주소 이름> --reviewed');
+  }
+  const folder = path.join(dir, 'articles');
+  const files = fs.existsSync(folder) ? fs.readdirSync(folder).filter((f) => f.endsWith('.json')).sort() : [];
+  if (update && !files.includes(slug + '.json')) throw new Error(`없는 글: ${slug}`);
+  if (!files.length) return { ok: true, reports: [] };
+
+  const g = openGraph(path.join(KG_DIR, DB_NAME));
+  try {
+    const ctx = checkerOf(g);
+    // 글 자체를 읽지 못해도 파일명에서 오류가 난 글의 주소를 알 수 있다.
+    const articles = files.map((file) => {
+      const name = path.basename(file, '.json');
+      try {
+        const article = readJson(path.join(folder, file));
+        if (article?.slug !== name) throw new Error(`${file} 주소 이름 불일치`);
+        ctx.catalog.register(article);
+        return { name, article };
+      } catch (error) {
+        return { name, error };
+      }
+    });
+    const reports = [];
+    for (const { name, article, error } of articles) {
+      if (update && name !== slug) continue;
+      try {
+        if (error) throw error;
+        const file = path.join(dir, 'references', name + '.json');
+        const previous = fs.existsSync(file) ? readJson(file) : undefined;
+        const { report, snapshot } = checkArticle(ctx, article, previous);
+        // 후보가 남거나 오류가 있으면 --reviewed도 번호를 고를 수 없다.
+        if (update && snapshot) await writeJsonAtomic(file, snapshot);
+        const errors = report.errors.map((item) => ({ slug: name, ...item }));
+        reports.push({ slug: name, ...report, errors, updated: update && !!snapshot });
+      } catch (failure) {
+        const errors = [{ slug: name, message: failure.message }];
+        reports.push({ slug: name, errors, review: [], auto: [], notes: [], updated: false });
+      }
+    }
+    return { ok: reports.every((r) => r.updated || (!r.errors.length && !r.review.length)), reports };
+  } finally {
+    g.close();
+  }
+}
+
+if (import.meta.main) {
+  try {
+    const result = await run(process.argv.slice(2));
+    console.log(JSON.stringify(result, null, 2));
+    if (!result.ok) process.exitCode = 1;
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

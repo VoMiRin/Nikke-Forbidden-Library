@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "id", "slug", "target", "title", "sections", "infobox"],
+  "properties": {
+    "version": { "const": 1 },
+    "id": { "$ref": "#/definitions/text" },
+    "slug": { "type": "string", "pattern": "^[가-힣A-Za-z0-9_-]+$" },
+    "target": { "$ref": "#/definitions/text" },
+    "title": { "$ref": "#/definitions/text" },
+    "infobox": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/record" } },
+    "sections": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["title"],
+        "anyOf": [
+          { "required": ["paragraphs"], "properties": { "paragraphs": { "type": "array", "minItems": 1 } } },
+          { "required": ["subsections"] }
+        ],
+        "properties": {
+          "title": { "$ref": "#/definitions/text" },
+          "paragraphs": { "type": "array", "items": { "$ref": "#/definitions/paragraph" } },
+          "subsections": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["title", "paragraphs"],
+              "properties": {
+                "title": { "$ref": "#/definitions/text" },
+                "paragraphs": {
+                  "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/paragraph" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "line": { "type": "integer", "minimum": 1 },
+    "paragraph": {
+      "type": "object", "additionalProperties": false, "required": ["number", "kind", "text", "evidence"],
+      "properties": {
+        "number": { "$ref": "#/definitions/line" },
+        "kind": { "enum": ["fact", "interpretation"] },
+        "text": { "$ref": "#/definitions/text" },
+        "evidence": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "oneOf": [{ "$ref": "#/definitions/record" }, { "$ref": "#/definitions/scene" }] }
+        }
+      }
+    },
+    "record": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "id"],
+      "properties": {
+        "kind": { "enum": ["relation", "identity", "hook", "open_hook"] },
+        "id": { "$ref": "#/definitions/text" }
+      }
+    },
+    "scene": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "scene_id"],
+      "properties": {
+        "kind": { "const": "scene" },
+        "scene_id": { "$ref": "#/definitions/text" },
+        "ranges": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "array", "minItems": 2, "maxItems": 2,
+            "items": { "$ref": "#/definitions/line" }
+          }
+        },
+        "branch_option": {
+          "type": "object", "additionalProperties": false, "required": ["choice_line", "option_text"],
+          "properties": {
+            "choice_line": { "$ref": "#/definitions/line" },
+            "option_text": { "$ref": "#/definitions/text" }
+          }
+        }
+      }
+    }
+  }
+}
