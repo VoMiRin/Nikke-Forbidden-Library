@@ -29,18 +29,20 @@ export const knownKeys = () => {
 };
 
 /** 예외 목록(reflect/check_exceptions.json): { entries: [{ code, link_ids, note }] }. 같은 코드·같은 기록 묶음이면 오류를 경고로 돌린다 */
-const exceptionsOf = (file) => {
+const exceptionsOfEntries = (entries) => {
   const m = new Map();
-  for (const e of readJsonIfExists(file)?.entries ?? []) m.set(`${e.code}|${[...e.link_ids].sort().join(',')}`, e);
+  for (const e of entries ?? []) m.set(`${e.code}|${[...e.link_ids].sort().join(',')}`, e);
   return m;
 };
+const exceptionsOf = (file) => exceptionsOfEntries(readJsonIfExists(file)?.entries ?? []);
 
-export const checkStates = (res, { exceptionsFile = null, mechanicalRound = null } = {}) => {
+/** exceptionEntries: 예외 항목 배열을 바로 준다(증분 반영이 본 실행 예외 + 증분 예외를 합쳐 넘긴다). 주면 exceptionsFile보다 앞선다 */
+export const checkStates = (res, { exceptionsFile = null, exceptionEntries = null, mechanicalRound = null } = {}) => {
   const { states, ctx, origOf, overrides } = res;
   const { store } = ctx;
   const { timeline } = loadInputs();
   const { keys: known, gone } = knownKeys();
-  const exceptions = exceptionsFile ? exceptionsOf(exceptionsFile) : new Map();
+  const exceptions = exceptionEntries ? exceptionsOfEntries(exceptionEntries) : exceptionsFile ? exceptionsOf(exceptionsFile) : new Map();
   const usedExceptions = new Set();
   const errors = [];
   const warnings = [];

@@ -730,10 +730,10 @@ export const loadOverrides = (run) => readJsonIfExists(rpaths(run).overrides)?.e
 // ---------------------------------------------------------------------------
 // build(4절 순서)
 
-const queueKey = (q) => `${q.kind}|${[...q.link_ids].sort().join(',')}`;
+export const queueKey = (q) => `${q.kind}|${[...q.link_ids].sort().join(',')}`;
 
-/** 기계 정리 한 회차(5절 0~8). 대기열은 회차마다 새로 */
-const mechanicalRound = (states, ctx, origOf, merges, { final = false, last = false } = {}) => {
+/** 기계 정리 한 회차(5절 0~8). 대기열은 회차마다 새로(증분 반영 pass3-inc-reflect.mjs도 부른다) */
+export const mechanicalRound = (states, ctx, origOf, merges, { final = false, last = false } = {}) => {
   const queue = [];
   const warnings = [];
   const stale = new Set();
@@ -785,8 +785,8 @@ const mechanicalRound = (states, ctx, origOf, merges, { final = false, last = fa
   return { queue: queue.filter((q) => (seen.has(queueKey(q)) ? false : seen.add(queueKey(q)))), warnings, mech };
 };
 
-/** 키를 바꿔 생긴 자기 고리·같은 쌍 같은 종류(step: merged_key | merged_key_late) */
-const mergedKeyQueue = (states, step) => {
+/** 키를 바꿔 생긴 자기 고리·같은 쌍 같은 종류(step: merged_key | merged_key_late). 증분 반영도 부른다 */
+export const mergedKeyQueue = (states, step) => {
   const out = [];
   const byPair = new Map();
   for (const st of states.values()) if (st.kind === 'D') { if (!byPair.has(st.record.pair_key)) byPair.set(st.record.pair_key, []); byPair.get(st.record.pair_key).push(st); }
