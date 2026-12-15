@@ -8,7 +8,7 @@
 import { DatabaseSync } from 'node:sqlite';
 
 export const KG_SCHEMA_VERSION = 'kg-0.1.0';
-export const PACK_VERSION = 'kg-pack-1.3';
+export const PACK_VERSION = 'kg-pack-1.4';
 
 // ---------------------------------------------------------------------------
 // 상한·자리 수·점수 상수(시작값. 평가 뒤 고친다. 첫 묶음 값은 게이트 채점 전에 고정하고, 바꾸면 PACK_VERSION을 올린다)
@@ -94,6 +94,16 @@ export const PACK = {
   namedScenesMax: 3, // 가리킨 장면으로 다루는 장면 수 상한(점수 순)
   namedSceneLineMax: 250, // 가리킨 장면의 원문 줄 상한(다른 장면은 sceneLineMax 그대로)
   singleLetterNames: true, // 한 글자 로마자 대표 이름을 질문에서 찾는다
+  // 1.4: 이야기 한정 이름을 추정 대상으로 잇는다(지시서 GRAPH_RAG_PASS4_P46_PACK14.md 4절). 그래프에 scoped_aliases 표가 없으면 아무 일도 안 한다
+  aliasGuess: true, // false면 1.3과 글이 같다(판 번호 빼고)
+  aliasUserMinTitles: 3, // 사용자 별칭이 있는 이름: 별칭 이야기 수
+  aliasUserMinRatio: 1 / 3, //   원문 연결 비율(both_titles / text_titles)
+  aliasA2MinTitles: 5, // A-2 별칭만 있는 이름
+  aliasA2MinRatio: 1 / 2,
+  aliasFullRatio: true, // 비율이 1이면 이야기 수를 안 본다
+  aliasGuessNodes: 1, // 개요를 더하는 추정 대상 수
+  aliasGuessChars: 2000, // 개요와 기록을 더한 글자 상한
+  aliasGuessRecords: 3, // 더하는 기록 수
   hookSeeds: 30, // 단서 씨앗 상한
   hookLinks: 30, // 단서 연결 상한
   dossierRecords: 12,
@@ -423,6 +433,19 @@ const recordCounts = (g) => lazy(g, 'recordCounts', () => {
   return m;
 });
 const titleMatchers = (g) => lazy(g, 'titleMatchers', () => buildTitleMatchers([...titlesOf(g).values()]));
+/** 이야기 한정 이름 표(1.4): 이름 열쇠 → 센 값. 표가 없는 그래프(1.3까지 구운 것)면 null */
+const scopedAliasesOf = (g) => lazy(g, 'scopedAliases', () => {
+  if (!g.get("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'scoped_aliases'")) return null;
+  return new Map(g.all('SELECT * FROM scoped_aliases ORDER BY name_key').map((r) => [r.name_key, { ...r }]));
+});
+/** 4절 R1-3: 원문 글자 비율 1이거나, 사용자 별칭·A-2 별칭 기준(이야기 수·비율) 이상 */
+export const aliasPasses = (row, B = PACK) => {
+  if (!row || !(row.text_titles > 0)) return false;
+  if (B.aliasFullRatio && row.both_titles === row.text_titles) return true;
+  const ratio = row.both_titles / row.text_titles;
+  if (row.has_user) return row.alias_titles >= B.aliasUserMinTitles && ratio >= B.aliasUserMinRatio;
+  return row.alias_titles >= B.aliasA2MinTitles && ratio >= B.aliasA2MinRatio;
+};
 /** Pass 1 표기 → 그 표기가 actor·subject·target에 적힌 장면(희소도용) */
 const p1SurfaceScenes = (g) => lazy(g, 'p1SurfaceScenes', () => {
   const m = new Map();
@@ -1364,6 +1387,16 @@ const overviewHeader = (g, ctx, key, d) => {
   if (names) out.push(`  표기: ${names}`);
   return out;
 };
+/** 첫 묶음 머리의 대상 개요(요약): 머리줄·표기 + 주요 관계·정체·출연 줄. 추정 대상 덩어리(1.4 R3)도 같은 글을 쓴다 */
+const overviewSummaryLines = (g, ctx, key, d) => {
+  const out = overviewHeader(g, ctx, key, d);
+  const pl = d.pairList.slice(0, 5);
+  if (pl.length) out.push(`  주요 관계(기록 많은 쌍): ${pl.map(([other, rs]) => `${nodeName(g, other)} ${rs.length}`).join(', ')}${d.pairList.length > pl.length ? ` …외 ${d.pairList.length - pl.length}쌍` : ''}`);
+  out.push(`  정체: 이 대상으로 밝혀진 기록 ${d.revealed.length} · 후보로 거론됨(판단 보류) ${d.pending.length}`);
+  const ts = d.titlesShown.slice(0, 5);
+  if (ts.length) out.push(`  출연(장면 많은 이야기): ${ts.map(([t, x]) => `${titlesOf(g).get(t)?.title ?? t} ${x.scenes.size}`).join(', ')}${d.titleList.length > ts.length ? ` …외 ${d.titleList.length - ts.length}개 이야기` : ''}`);
+  return out;
+};
 const appearanceLine = (g, ctx, t, x) => {
   ctx.titles.add(t);
   const modes = ['present', 'silent', 'remote', 'mentioned', 'author'].filter((m) => x.modes[m]).map((m) => `${LABELS.mode[m]} ${x.modes[m].size}`).join(', ');
@@ -2075,6 +2108,49 @@ const subtitleHits = (g, text, titlesFound, B) => {
   return out;
 };
 
+/**
+ * 추정 대상 덩어리에 넣을 기록의 순서(1.4 R3): 그 대상의 소속·지휘 관계와 정체 기록('정체 후보 있음') 가운데 묶음에 아직 없는 것.
+ * 등급 0 근거 장면에 그 이름이 적힘 → 1 근거 장면의 이야기가 그 이름의 범위 이야기 → 2 그 밖. 관계는 상대마다 1건(한 번 고른 상대는 다시 안 고름),
+ * 정체 기록은 통틀어 1건(등급 0이면 맨 앞, 아니면 그 등급의 관계 뒤). 등급 2는 개요의 최신 소속(affil) 순서. → [[kind, id]]
+ */
+const guessRecordOrder = (g, x, d, inPack) => {
+  const key = x.node_key;
+  const nameScenes = x.term.scenes;
+  const scopeTitles = new Set((nameIndex(g).byKey.get(x.term.key) ?? []).map((r) => r.scope_title).filter(Boolean));
+  const gradeOf = (kind, id) => {
+    const inf = recordInfo(g, kind, id);
+    let gr = 2;
+    for (const sid of inf?.scenes ?? []) { if (nameScenes.has(sid)) return 0; if (scopeTitles.has(titleOfScene(g, sid))) gr = 1; }
+    return gr;
+  };
+  const pairN = new Map(d.pairList.map(([other, rs]) => [other, rs.length]));
+  const affilPos = new Map(d.affil.map((a, i) => [a.other, i]));
+  const affilLink = new Map(d.affil.map((a) => [a.other, a.link_id]));
+  const rels = d.rels.filter((r) => (r.relation_type === 'affiliation' || r.relation_type === 'command_or_hierarchy') && !inPack.has(`D:${r.link_id}`))
+    .map((r) => ({ r, other: r.subject_key === key ? r.target_key : r.subject_key, grade: gradeOf('D', r.link_id) }));
+  const ids = d.revealed.filter((id) => !inPack.has(`B:${id}`)).map((id) => ({ id, grade: gradeOf('B', id) }));
+  // 상대 하나의 기록 가운데 chain_seq가 큰 것, 같으면 link_id 순서의 첫 것
+  const bestOf = (xs) => xs.reduce((a, b) => ((b.r.chain_seq ?? 0) > (a.r.chain_seq ?? 0) || ((b.r.chain_seq ?? 0) === (a.r.chain_seq ?? 0) && cmpStr(b.r.link_id, a.r.link_id) < 0) ? b : a));
+  const out = [];
+  const usedOther = new Set();
+  let idTaken = false;
+  for (const grade of [0, 1, 2]) {
+    const byOther = new Map();
+    for (const y of rels) if (y.grade === grade && !usedOther.has(y.other)) { if (!byOther.has(y.other)) byOther.set(y.other, []); byOther.get(y.other).push(y); }
+    const picks = grade < 2
+      ? [...byOther].map(([other, xs]) => ({ other, n: xs.length, y: bestOf(xs) }))
+        .sort((a, b) => b.n - a.n || (pairN.get(b.other) ?? 0) - (pairN.get(a.other) ?? 0) || cmpStr(a.y.r.link_id, b.y.r.link_id))
+      : [...byOther].map(([other, xs]) => ({ other, y: xs.find((y) => y.r.link_id === affilLink.get(other)) ?? bestOf(xs) }))
+        .sort((a, b) => (affilPos.get(a.other) ?? Number.MAX_SAFE_INTEGER) - (affilPos.get(b.other) ?? Number.MAX_SAFE_INTEGER) || cmpStr(a.y.r.link_id, b.y.r.link_id));
+    const list = picks.map((p) => ['D', p.y.r.link_id]);
+    for (const p of picks) usedOther.add(p.other);
+    const idHere = idTaken ? null : ids.find((y) => y.grade === grade);
+    if (idHere) { idTaken = true; if (grade === 0) list.unshift(['B', idHere.id]); else list.push(['B', idHere.id]); }
+    out.push(...list);
+  }
+  return out;
+};
+
 export const firstPack = (g, question, budget = {}) => {
   const B = { ...PACK, ...budget };
   const N = sceneCount(g);
@@ -2272,6 +2348,23 @@ export const firstPack = (g, question, budget = {}) => {
   const rankPos = new Map(ranked.map(([sid], i) => [sid, i]));
   const named = subHits.filter((h) => rankPos.has(h.scene_id)).sort((a, b) => rankPos.get(a.scene_id) - rankPos.get(b.scene_id)).slice(0, B.namedScenesMax);
   const namedSet = new Set(named.map((h) => h.scene_id));
+  // 이야기 한정 이름 → 추정 대상(1.4 R1): 이야기·가리킨 장면이 없고, 그 이름에 후보가 없고 scoped_skipped가 있고, 표의 센 값이 기준을 넘을 때.
+  // 장면 점수·재료·기록 고르기에는 하나도 쓰지 않는다(R4). 표가 없는 그래프면 끈다
+  const saTable = B.aliasGuess && !m.titles.length && !named.length ? scopedAliasesOf(g) : null;
+  const guesses = [];
+  if (saTable) for (const t of nameTerms) {
+    if (t.candidates.length || !(t.scoped_skipped > 0)) continue;
+    const row = saTable.get(t.key);
+    if (aliasPasses(row, B) && nodesOf(g).has(row.node_key)) guesses.push({ term: t, row, node_key: row.node_key, selIdf: idfOf(g, selectScenes(g, t).size) });
+  }
+  const guessOf = new Map(guesses.map((x) => [x.term, x]));
+  const guessLine = (ctx, t, x) => {
+    const n = nodesOf(g).get(x.node_key);
+    const r = x.row;
+    ctx.nodes.add(x.node_key);
+    const est = r.both_titles === r.text_titles ? `이 이름이 나오는 이야기 ${r.text_titles}곳 모두 이 대상` : `이 이름이 나오는 이야기 ${r.text_titles}곳 가운데 ${r.both_titles}곳에서 이 대상. 다른 이야기에서는 다른 대상일 수 있다`;
+    return `  "${t.term}" → ${n.name}${n.qualifier ? `(${n.qualifier})` : ''} [${x.node_key}] [추정: ${est}] · 표기가 적힌 장면 ${t.scenes.size}`;
+  };
   // 5. 기록 고르기(60건, 그 가운데 몫 15)
   const recList = [...pool.values()].map((p) => {
     const inf = recordInfo(g, p.kind, p.id);
@@ -2294,7 +2387,8 @@ export const firstPack = (g, question, budget = {}) => {
   const rawMin = Math.floor(B.chars * B.rawShare);
 
   // (가) 머리: 고정 줄 + 대상 개요·쌍 요약 덩어리. 머리 자리를 넘으면 뒤 덩어리부터 뺀다
-  const headFixed = block(null, (ctx) => {
+  // withGuess면 통과한 이름의 '이야기마다 다른 대상' 줄을 그 자리에서 추정 줄로 바꾼다(1.4 R2)
+  const makeHeadFixed = (withGuess) => block(null, (ctx) => {
     const out = [`[첫 묶음 ${PACK_VERSION}] 질문: ${text}`];
     for (const t of m.titles) ctx.titles.add(t);
     if (m.titles.length) out.push(`이야기: ${m.titles.map((t) => `${titleLabel(g, t)} (${t})`).join(' · ')}`);
@@ -2313,29 +2407,32 @@ export const firstPack = (g, question, budget = {}) => {
         out.push(`  "${t.term}" → ${t.ambiguous ? `같은 이름 여러 대상 ${t.candidates.length}: ` : ''}${list.map((c) => `${c.name}${nodesOf(g).get(c.node_key)?.qualifier ? `(${nodesOf(g).get(c.node_key).qualifier})` : ''} [${c.node_key}]`).join(' · ')}${t.candidates.length > list.length ? ` …외 ${t.candidates.length - list.length}` : ''}`);
       }
     }
-    for (const t of nameTerms.filter((x) => !x.candidates.length)) out.push(`  "${t.term}" → 이야기마다 다른 대상(${t.scoped_skipped}). 질문에서 이야기를 찾지 못해 고르지 않았다 · 표기가 적힌 장면 ${t.scenes.size}`);
+    for (const t of nameTerms.filter((x) => !x.candidates.length)) {
+      if (withGuess && guessOf.has(t)) out.push(guessLine(ctx, t, guessOf.get(t)));
+      else out.push(`  "${t.term}" → 이야기마다 다른 대상(${t.scoped_skipped}). 질문에서 이야기를 찾지 못해 고르지 않았다 · 표기가 적힌 장면 ${t.scenes.size}`);
+    }
     const keyShown = keyTerms.filter((t) => t.scenes.size);
     if (keyShown.length) out.push(`그 밖에 잡힌 낱말: ${keyShown.map((t) => `${t.sources.map((x) => KEY_SOURCE_LABEL[x]).join('·')} '${t.term}' ${t.scenes.size}장면`).join(' · ')}`);
     if (units.length) out.push(`글귀: ${units.map((u) => `${u.quoted ? `'${u.unit}'` : u.unit} ${u.scenes.size}장면`).join(' · ')}`);
     return out;
   });
   const headBlocks = [
-    ...overviews.map((o) => block(null, (ctx) => {
-      const out = overviewHeader(g, ctx, o.node_key, o.d);
-      const pl = o.d.pairList.slice(0, 5);
-      if (pl.length) out.push(`  주요 관계(기록 많은 쌍): ${pl.map(([other, rs]) => `${nodeName(g, other)} ${rs.length}`).join(', ')}${o.d.pairList.length > pl.length ? ` …외 ${o.d.pairList.length - pl.length}쌍` : ''}`);
-      out.push(`  정체: 이 대상으로 밝혀진 기록 ${o.d.revealed.length} · 후보로 거론됨(판단 보류) ${o.d.pending.length}`);
-      const ts = o.d.titlesShown.slice(0, 5);
-      if (ts.length) out.push(`  출연(장면 많은 이야기): ${ts.map(([t, x]) => `${titlesOf(g).get(t)?.title ?? t} ${x.scenes.size}`).join(', ')}${o.d.titleList.length > ts.length ? ` …외 ${o.d.titleList.length - ts.length}개 이야기` : ''}`);
-      return out;
-    })),
+    ...overviews.map((o) => block(null, (ctx) => overviewSummaryLines(g, ctx, o.node_key, o.d))),
     ...pairDatas.map((p) => block(null, (ctx) => pairText(g, ctx, p.a, p.b, p.d))),
   ];
+  let headFixed = null;
+  let headN = 0;
+  let headUsed = 0;
+  let headCtxs = [];
   const headLinesOf = (n) => [...headFixed.lines, ...headBlocks.slice(0, n).flatMap((b) => b.lines)];
-  let headN = headBlocks.length;
-  while (headN > 0 && L(headLinesOf(headN)) > headCap) headN -= 1;
-  const headUsed = L(headLinesOf(headN));
-  const headCtxs = [headFixed.ctx, ...headBlocks.slice(0, headN).map((b) => b.ctx)];
+  const setHead = (withGuess) => {
+    headFixed = makeHeadFixed(withGuess);
+    headN = headBlocks.length;
+    while (headN > 0 && L(headLinesOf(headN)) > headCap) headN -= 1;
+    headUsed = L(headLinesOf(headN));
+    headCtxs = [headFixed.ctx, ...headBlocks.slice(0, headN).map((b) => b.ctx)];
+  };
+  setHead(false);
 
   // (나) 기록: 기록마다 덩어리를 한 번 만들고, 순위 앞 n건을 골라 쌍 기록은 사슬 순서로 모아 쓴다
   const recBlocks = picked.map((r) => ({ r, key: `${r.kind}:${r.id}`, ...block(null, (ctx) => (r.kind === 'B' ? dossierRecordLines(g, ctx, r.id) : formatRecord(g, r.kind, r.id, ctx))) }));
@@ -2452,10 +2549,11 @@ export const firstPack = (g, question, budget = {}) => {
     return '기록 없음';
   };
   // (마) 짜 맞추기: 마지막 글(줄인 수·빈 묶음·미반영 줄까지)의 길이로 본다
-  const compose = (recN, raws, raw) => {
+  // guess: 추정 대상 덩어리(1.4 R3) { lines, ctx }. 머리 바로 뒤, 기록 앞에 둔다
+  const compose = (recN, raws, raw, guess = null) => {
     const hl = headLinesOf(headN);
     const rs = recSection(recN);
-    const ctx = mergeCtx(...headCtxs, ...rs.used.map((b) => b.ctx), raw.ctx);
+    const ctx = mergeCtx(...headCtxs, ...(guess ? [guess.ctx] : []), ...rs.used.map((b) => b.ctx), raw.ctx);
     const cutNote = [];
     if (headN < headBlocks.length) cutNote.push(`머리: 대상 개요·쌍 요약 ${headBlocks.length - headN}개 뺌(머리 자리 ${headCap.toLocaleString('en-US')}자)`);
     const recCut = recList.length - recN;
@@ -2466,38 +2564,99 @@ export const firstPack = (g, question, budget = {}) => {
     if (cutNote.length) foot.push(`줄인 수(자리별): ${cutNote.join(' · ')}`);
     foot.push(...tailLines(g, ctx));
     const er = emptyOf(recN);
-    const lines = [...hl, ...rs.lines, ...raw.lines, ...foot];
+    const lines = [...hl, ...(guess ? guess.lines : []), ...rs.lines, ...raw.lines, ...foot];
     // 1.3 R5: 기록은 없고 원문 장면만 실린 묶음은 '비어 있음' 대신 원문만 실었다고 적는다(data.empty_reason은 그대로)
-    const rawOnly = er === '기록 없음' && raw.ids.length > 0 ? `그래프 기록 없음: 원문 ${raw.ids.length}장면만 실었다` : null;
+    // 1.4 R4: 추정 대상 덩어리가 든 묶음에는 둘 다 넣지 않는다(사실이 아니게 되므로)
+    const rawOnly = !guess && er === '기록 없음' && raw.ids.length > 0 ? `그래프 기록 없음: 원문 ${raw.ids.length}장면만 실었다` : null;
+    const emptyLine = !guess && !rawOnly && er ? `근거 묶음 비어 있음: ${er}` : null;
     if (rawOnly) lines.splice(1, 0, rawOnly);
-    else if (er) lines.splice(1, 0, `근거 묶음 비어 있음: ${er}`);
-    return { text: lines.join('\n'), ctx, er, recN, raw, slots: { head: L(hl), records: L(rs.lines), raw: L(raw.lines), footer: L(foot) + (rawOnly ? rawOnly.length + 1 : er ? er.length + 12 : 0) } };
+    else if (emptyLine) lines.splice(1, 0, emptyLine);
+    return { text: lines.join('\n'), ctx, er, recN, raws, raw, guess, slots: { head: L(hl), guess: guess ? L(guess.lines) : 0, records: L(rs.lines), raw: L(raw.lines), footer: L(foot) + (rawOnly ? rawOnly.length + 1 : emptyLine ? er.length + 12 : 0) } };
   };
-  let footGuess = 200;
-  let st = null;
-  for (let iter = 0; iter < 6; iter += 1) {
-    const avail = B.chars - headUsed - footGuess;
-    let recN = maxRecFor(avail - rawMin);
-    let raws = rawBlocksFor(recN);
-    const rawNeed = L(rawRender(raws, raws.length).lines);
-    if (rawNeed < rawMin) { recN = maxRecFor(avail - rawNeed); raws = rawBlocksFor(recN); }
-    const raw = rawFit(raws, avail - recLenOf(recN));
-    st = compose(recN, raws, raw);
-    if (st.text.length <= B.chars) break;
-    footGuess += st.text.length - B.chars;
+  const assemble = () => {
+    let footGuess = 200;
+    let st0 = null;
+    for (let iter = 0; iter < 6; iter += 1) {
+      const avail = B.chars - headUsed - footGuess;
+      let recN = maxRecFor(avail - rawMin);
+      let raws = rawBlocksFor(recN);
+      const rawNeed = L(rawRender(raws, raws.length).lines);
+      if (rawNeed < rawMin) { recN = maxRecFor(avail - rawNeed); raws = rawBlocksFor(recN); }
+      const raw = rawFit(raws, avail - recLenOf(recN));
+      st0 = compose(recN, raws, raw);
+      if (st0.text.length <= B.chars) break;
+      footGuess += st0.text.length - B.chars;
+    }
+    // 아주 작은 예산에서도 넘지 않게: 원문 → 기록 → 머리 순으로 더 뺀다
+    while (st0.text.length > B.chars) {
+      if (st0.raw.ids.length) { const raws = rawBlocksFor(st0.recN); st0 = compose(st0.recN, raws, rawRender(raws, st0.raw.ids.length - 1)); continue; }
+      if (st0.recN > 0) { const raws = rawBlocksFor(st0.recN - 1); st0 = compose(st0.recN - 1, raws, rawRender(raws, 0)); continue; }
+      if (headN > 0) { headN -= 1; headCtxs.length = headN + 1; const raws = rawBlocksFor(0); st0 = compose(0, raws, rawRender(raws, 0)); continue; }
+      break;
+    }
+    return st0;
+  };
+  // ① 지금 방식(옛 안내 줄)으로 짜 맞춘다
+  let st = assemble();
+  // ② 안내 줄을 바꾼다. 넘지 않으면 그대로 ③ 넘을 때만 새 줄을 머리에 둔 채 처음부터 다시 짠다(1.4 R4)
+  let guessRefit = 0;
+  let guessShown = guesses.length > 0;
+  if (guesses.length) {
+    const oldHead = { headFixed, headN, headUsed, headCtxs };
+    headFixed = makeHeadFixed(true);
+    headCtxs = [headFixed.ctx, ...headBlocks.slice(0, headN).map((b) => b.ctx)];
+    const swapped = compose(st.recN, st.raws, st.raw);
+    if (swapped.text.length <= B.chars) st = swapped;
+    else {
+      setHead(true);
+      const refit = assemble();
+      // 다시 짜도 넘으면(머리 고정 줄만으로 상한에 닿는 아주 작은 예산) 옛 줄 그대로 둔다: 추정 줄이 상한을 넘기게 하지 않는다
+      if (refit.text.length <= B.chars) { st = refit; guessRefit = 1; } else { ({ headFixed, headN, headUsed, headCtxs } = oldHead); guessShown = false; }
+    }
   }
-  // 아주 작은 예산에서도 넘지 않게: 원문 → 기록 → 머리 순으로 더 뺀다
-  while (st.text.length > B.chars) {
-    if (st.raw.ids.length) { const raws = rawBlocksFor(st.recN); st = compose(st.recN, raws, rawRender(raws, st.raw.ids.length - 1)); continue; }
-    if (st.recN > 0) { const raws = rawBlocksFor(st.recN - 1); st = compose(st.recN - 1, raws, rawRender(raws, 0)); continue; }
-    if (headN > 0) { headN -= 1; headCtxs.length = headN + 1; const raws = rawBlocksFor(0); st = compose(0, raws, rawRender(raws, 0)); continue; }
-    break;
+  // ④ 남은 자리에 추정 대상 덩어리(1.4 R3): 머리에 개요가 이미 실린 대상이 아닌 것을 희소도 순으로 aliasGuessNodes개
+  const guessDone = new Map(); // 덩어리에 든 추정(guesses의 항목) → 덩어리에 든 기록 ['D:…']
+  if (guessShown && B.aliasGuessNodes > 0) {
+    const inHead = new Set(overviews.slice(0, Math.min(headN, overviews.length)).map((o) => o.node_key));
+    const order = [...guesses].sort((a, b) => b.selIdf - a.selIdf || a.term.positions[0] - b.term.positions[0]);
+    const chosen = [];
+    for (const x of order) if (!inHead.has(x.node_key) && !chosen.some((c) => c.node_key === x.node_key) && chosen.length < B.aliasGuessNodes) chosen.push(x);
+    const inPack = new Set(recBlocks.slice(0, st.recN).map((b) => b.key));
+    const cap = Math.min(B.aliasGuessChars, B.chars - st.text.length);
+    const head = block(null, () => ['== 추정한 대상(이름으로 짐작했다. 질문의 이름이 이 대상이 아닐 수 있다) ==']);
+    const items = []; // [{ x, ov, recs: [block + key] }]
+    const render = () => {
+      const bs = [head, ...items.flatMap((it) => [it.ov, ...it.recs])];
+      return { lines: bs.flatMap((b) => b.lines), ctx: mergeCtx(...bs.map((b) => b.ctx)) };
+    };
+    for (const x of chosen) {
+      const d = overviewData(g, x.node_key, { summary: true });
+      const it = { x, ov: block(null, (ctx) => overviewSummaryLines(g, ctx, x.node_key, d)), recs: [] };
+      items.push(it);
+      if (L(render().lines) > cap) { items.pop(); continue; } // 개요가 안 들어가면 덩어리를 통째로 안 넣는다
+      for (const [kind, id] of guessRecordOrder(g, x, d, inPack)) {
+        if (it.recs.length >= B.aliasGuessRecords) break;
+        const rb = { key: `${kind}:${id}`, ...block(null, (ctx) => (kind === 'B' ? dossierRecordLines(g, ctx, id) : formatRecord(g, kind, id, ctx))) };
+        it.recs.push(rb);
+        if (L(render().lines) > cap) it.recs.pop(); // 안 들어가는 것은 건너뛰고 다음 것을 본다
+        else inPack.add(rb.key);
+      }
+    }
+    // 덩어리를 넣고 마지막 글 전체로 다시 잰다(주의·미반영 줄이 늘 수 있다). 넘으면 기록을 뒤에서부터, 그래도 넘으면 덩어리를 뺀다
+    while (items.length) {
+      const withGuess = compose(st.recN, st.raws, st.raw, render());
+      if (withGuess.text.length <= B.chars) { st = withGuess; break; }
+      const last = items[items.length - 1];
+      if (last.recs.length) last.recs.pop(); else items.pop();
+    }
+    if (st.guess) for (const it of items) guessDone.set(it.x, it.recs.map((b) => b.key));
   }
   const finalText = st.text;
   const records = recBlocks.slice(0, st.recN).map((b) => b.r);
   const rawScenes = st.raw.ids;
   const packScenes = new Set(rawScenes);
   for (const r of records) for (const s of r.inf.scenes) packScenes.add(s);
+  for (const ids of guessDone.values()) for (const k of ids) { const [kind, id] = [k.slice(0, 1), k.slice(2)]; for (const s of recordInfo(g, kind, id)?.scenes ?? []) packScenes.add(s); }
   const packScenesList = [...packScenes].sort((a, b) => (sceneScore.get(b) ?? 0) - (sceneScore.get(a) ?? 0) || sceneOrder(g, a) - sceneOrder(g, b));
   const lines = mergeLines(st.ctx.lines);
   return {
@@ -2519,8 +2678,9 @@ export const firstPack = (g, question, budget = {}) => {
       tools,
       chars: finalText.length,
       slots: { ...st.slots, head_cap: headCap, raw_min: rawMin },
-      cut: { head: headBlocks.length - headN, records: recList.length - st.recN, records_limit: rq.dropped, records_budget: picked.length - st.recN, scenes: Math.max(0, rankedIds.length - rawScenes.length), scenes_budget: sq.picked.length - rawScenes.length },
+      cut: { head: headBlocks.length - headN, records: recList.length - st.recN, records_limit: rq.dropped, records_budget: picked.length - st.recN, scenes: Math.max(0, rankedIds.length - rawScenes.length), scenes_budget: sq.picked.length - rawScenes.length, guess_refit: guessRefit },
       empty_reason: st.er,
+      guessed: (guessShown ? guesses : []).map((x) => ({ term: x.term.term, node_key: x.node_key, alias_titles: x.row.alias_titles, text_titles: x.row.text_titles, both_titles: x.row.both_titles, overview: guessDone.has(x), records: guessDone.get(x) ?? [] })),
       unreflected: unreflected(g, st.ctx),
     },
     lines,

@@ -130,6 +130,7 @@ CREATE INDEX appearances_scene ON appearances (scene_id);
 CREATE VIRTUAL TABLE fts_items USING fts5(text, kind UNINDEXED, ref_id UNINDEXED, tokenize='trigram');
 CREATE TABLE excluded (kind TEXT NOT NULL, link_id TEXT NOT NULL, reason TEXT, detail TEXT, PRIMARY KEY (kind, link_id));
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE scoped_aliases (name_key TEXT PRIMARY KEY, name TEXT, node_key TEXT NOT NULL, has_user INTEGER NOT NULL, has_a2 INTEGER NOT NULL, alias_titles INTEGER NOT NULL, text_titles INTEGER NOT NULL, both_titles INTEGER NOT NULL);
 `;
 
 /** 내용 해시에 쓰는 표와 행 순서(PK 순). FTS·SQLite 내부 표는 뺀다 */
@@ -155,9 +156,14 @@ export const HASH_ORDER = {
   relations: 'link_id',
   scene_lines: 'line_id',
   scenes: 'scene_id',
+  scoped_aliases: 'name_key',
   titles: 'title_id',
 };
 export const COUNT_TABLES = Object.keys(HASH_ORDER).filter((t) => t !== 'meta').sort(cmpStr);
+/** 더하기만 한 표(kg-pack-1.4 scoped_aliases). 이 표가 없던 그래프는 해시·행 수에서 빼고 본다(지금 쓰는 그래프의 해시가 그대로이게) */
+const OPTIONAL_TABLES = new Set(['scoped_aliases']);
+const tablesIn = (db) => new Set(db.all("SELECT name FROM sqlite_master WHERE type = 'table'").map((r) => r.name));
+const presentTables = (db, list) => { const have = tablesIn(db); return list.filter((t) => !OPTIONAL_TABLES.has(t) || have.has(t)); };
 
 /** 표(이름순)마다 행을 PK 순으로 읽어 JSON 줄로 이은 sha256 */
 export const contentHashOf = (dbOrPath) => {
@@ -165,7 +171,7 @@ export const contentHashOf = (dbOrPath) => {
   const db = own ? openDb(dbOrPath, { readOnly: true }) : dbOrPath;
   try {
     const h = createHash('sha256');
-    for (const t of Object.keys(HASH_ORDER).sort(cmpStr)) {
+    for (const t of presentTables(db, Object.keys(HASH_ORDER).sort(cmpStr))) {
       h.update(`#${t}\n`);
       for (const row of db.iterate(`SELECT * FROM ${t} ORDER BY ${HASH_ORDER[t]}`)) h.update(`${JSON.stringify(Object.values(row))}\n`);
     }
@@ -179,7 +185,7 @@ export const tableCountsOf = (dbOrPath) => {
   const own = typeof dbOrPath === 'string';
   const db = own ? openDb(dbOrPath, { readOnly: true }) : dbOrPath;
   try {
-    return Object.fromEntries([...COUNT_TABLES, 'fts_items'].map((t) => [t, db.get(`SELECT count(*) AS n FROM ${t}`).n]));
+    return Object.fromEntries([...presentTables(db, COUNT_TABLES), 'fts_items'].map((t) => [t, db.get(`SELECT count(*) AS n FROM ${t}`).n]));
   } finally {
     if (own) db.close();
   }
@@ -1591,6 +1597,45 @@ export const bakeGraph = (inputs, dbPath) => {
     const x = names.get(k);
     insName([x.name, x.name_vk, x.node_key, x.name_kind, x.scope_title, x.first_release, x.source]);
   }
+  // --- 이야기 한정 이름(kg-pack-1.4, 지시서 GRAPH_RAG_PASS4_P46_PACK14.md 3절): 판정 없이 센 값만. 통과 기준은 조회 쪽 PACK ---
+  const saT0 = performance.now();
+  const nameKeyOf = (s) => String(s ?? '').normalize('NFKC').toLowerCase().trim(); // 조회 쪽 이름 색인(nameIndex)의 열쇠와 같은 꼴
+  const saByKey = new Map();
+  for (const k of [...names.keys()].sort(cmpStr)) {
+    const x = names.get(k);
+    const nk = nameKeyOf(x.name);
+    if ([...nk].length < 2 || /^[?？]+$/.test(nk)) continue;
+    if (!saByKey.has(nk)) saByKey.set(nk, []);
+    saByKey.get(nk).push(x);
+  }
+  const saRows = [];
+  for (const [nk, rows] of saByKey) {
+    if (rows.some((x) => !x.scope_title)) continue; // ① 전체 범위 행이 없다
+    const keys = new Set(rows.map((x) => x.node_key));
+    if (keys.size !== 1) continue; // ② 대상 하나
+    const node = nodes.get(rows[0].node_key);
+    if (!node || node.kind === 'surface' || node.kind === 'provisional' || node.attrs?.is_generic_role) continue; // ③
+    const hasUser = rows.some((x) => x.name_kind === 'alias_user');
+    const hasA2 = rows.some((x) => x.name_kind === 'alias_a2');
+    if (!hasUser && !hasA2) continue; // ④
+    saRows.push({ nk, name: rows.map((x) => x.name).sort(cmpStr)[0], node_key: node.node_key, hasUser, hasA2, titles: new Set(rows.map((x) => x.scope_title)) });
+  }
+  // 이야기마다 원문 줄을 같은 꼴로 바꿔 한 글로(이미 메모리에 있는 원문 줄. 낱말 경계는 보지 않는다)
+  const titleTexts = [];
+  if (saRows.length) for (const t of corpus.titles) {
+    const parts = [];
+    for (const sid of t.scene_ids) { const s = corpus.scenes.get(sid); if (s) for (let i = 1; i < s.lines.length; i++) parts.push(String(s.lines[i] ?? '').normalize('NFKC').toLowerCase()); }
+    titleTexts.push([t.title_id, parts.join('\u0000')]);
+  }
+  const insSA = db.inserter('scoped_aliases', ['name_key', 'name', 'node_key', 'has_user', 'has_a2', 'alias_titles', 'text_titles', 'both_titles']);
+  for (const x of saRows) {
+    let text = 0;
+    let both = 0;
+    for (const [tid, tx] of titleTexts) if (tx.includes(x.nk)) { text += 1; if (x.titles.has(tid)) both += 1; }
+    insSA([x.nk, x.name, x.node_key, x.hasUser ? 1 : 0, x.hasA2 ? 1 : 0, x.titles.size, text, both]);
+  }
+  const scopedAliasStats = { rows: saRows.length, sec: Math.round((performance.now() - saT0) / 100) / 10 };
+
   const insCaution = db.inserter('cautions', ['node_key', 'text']);
   for (const c of [...(ov.cautions ?? [])].sort((a, b) => cmpStr(`${a.node_key}|${a.text}`, `${b.node_key}|${b.text}`))) {
     if (!nodes.has(c.node_key)) err('OVERRIDES', `cautions: 없는 대상 ${c.node_key}`);
@@ -1862,6 +1907,7 @@ export const bakeGraph = (inputs, dbPath) => {
     public_diff: inputs.publicDiff ?? { status: '미구현', note: '입력에 없음', scenes: [] },
     check_warnings: inputs.checkWarnings ?? {},
     p1_unregistered_scenes: p1Unregistered,
+    scoped_aliases: scopedAliasStats,
     notes,
   };
   return { errors, warnings, counts, contentHash, report };

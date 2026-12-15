@@ -6,8 +6,9 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { DB_NAME, bakeGraph } from './graph/kg-lib.mjs';
-import { LIMITS, PACK, PACK_VERSION, TOOL_DEFS, callTool, firstPack, matchNames, openGraph, similarNames, trimChains } from './graph/kg-core.mjs';
-import { probeQuoteLine, probeQuotes, probeSubtitles, runGateQuestions } from './graph/kg-query.mjs';
+import { DatabaseSync } from 'node:sqlite';
+import { LIMITS, PACK, PACK_VERSION, TOOL_DEFS, aliasPasses, callTool, firstPack, matchNames, openGraph, similarNames, trimChains } from './graph/kg-core.mjs';
+import { probeAliases, probeQuoteLine, probeQuotes, probeSubtitles, runGateQuestions, scopedOnlyNames } from './graph/kg-query.mjs';
 import { scoreRun } from './graph/gate-score.mjs';
 
 // 가짜 입력: P4-1 시험(graph-kg.test.mjs)의 꼴을 넓혔다. 이야기 3(이벤트·메인 4장·유실물), 장면 5. 원문 줄은 "화자: 내용" 꼴
@@ -671,7 +672,7 @@ test('kg-core: 도구 일곱 개를 부르는 동안 표준 출력 0글자(자�
 test('kg-core gate: 출력이 scoreRun에 그대로 들어간다(가짜 정답)', () => {
   const g = graph();
   const run = runGateQuestions(g, [{ question_id: 'Q1', type: 'relationship', question: PACK_Q }, { question_id: 'Q2', type: 'other', question: '아무것도 없는 질문' }], { contentHash: 'h', dbLabel: 'x.db', now: new Date('2026-12-11T00:00:00Z') });
-  assert.equal(run.pack_version, 'kg-pack-1.3');
+  assert.equal(run.pack_version, 'kg-pack-1.4');
   assert.equal(run.graph.meta.schema_version, 'kg-0.1.0');
   assert.equal(run.results[0].question_id, 'Q1');
   assert.ok(run.results[0].top.length > 0 && run.results[0].top.length <= 50);
@@ -710,9 +711,9 @@ const partsOf = (p, sid) => p.scenes.find((s) => s.scene_id === sid)?.parts ?? n
 test('kg-pack-1.1 R1: 별칭류(합쳐진 이름)는 그 표기가 적힌 장면만, 대표 이름·표기는 출연 장면 전체', () => {
   const g = graph11();
   const alias = firstPack(g, '옛가나다는 누구');
-  assert.equal(alias.data.pack_version, 'kg-pack-1.3');
-  assert.equal(PACK_VERSION, 'kg-pack-1.3');
-  assert.match(alias.text, /^\[첫 묶음 kg-pack-1\.3\] /);
+  assert.equal(alias.data.pack_version, 'kg-pack-1.4');
+  assert.equal(PACK_VERSION, 'kg-pack-1.4');
+  assert.match(alias.text, /^\[첫 묶음 kg-pack-1\.4\] /);
   const t = termOf(alias, '옛가나다');
   assert.deepEqual(t.candidates, ['entity:char_가']); // 대상 고르기는 그대로
   assert.equal(t.scenes, 1); // 표기가 적힌 m_01뿐(1.0은 가나다의 출연 장면 전체)
@@ -928,7 +929,7 @@ const shown = (p, sid, n) => p.lines.some((l) => l.scene_id === sid && l.from <=
 
 test('kg-pack-1.3 R1: 한 장면에만 맞는 따옴표 어구만 글귀 점수, 계수·장면 수는 budget으로', () => {
   const g = graph13();
-  assert.equal(PACK_VERSION, 'kg-pack-1.3');
+  assert.equal(PACK_VERSION, 'kg-pack-1.4');
   assert.deepEqual([PACK.phraseExactMaxScenes, PACK.phraseExactWeight], [1, 1.5]);
   const a = firstPack(g, '"오늘도 파도 소리가 들린다 77" 이거 누가 한 말이야?');
   assert.deepEqual(a.data.phrases.filter((x) => x.quoted).map((x) => [x.unit, x.scenes]), [['오늘도 파도 소리가 들린다 77', 1]]);
@@ -1113,4 +1114,249 @@ test('kg-core get_mystery_dossier: unknown_links(user_rule)가 있으면 [사용
   assert.match(d0.text, /\[Pass 1 추출\] 같은 장면에서 풀림: 가나다 · m_01 L1 \(정체 기록 없음, Pass 1 판단\)/);
   assert.doesNotMatch(d0.text, /사용자 연결/);
   g0.close();
+});
+
+// kg-pack-1.4(지시서 GRAPH_RAG_PASS4_P46_PACK14.md): 이야기 한정 이름을 추정 대상으로
+let DB14 = null;
+const CE = (n) => `character_episodes__e${n}`;
+const E_LINES = {
+  e1_00: ['라마바: 하얀 토끼가 왔다', '레비: 하얀 토끼는 내 부하다', '???: 나는 하얀 토끼의 그림자', '나레이션 끝'],
+  e2_00: ['가나다: 하얀 토끼 이야기', '레비아탄: 라마바는 내 밑이다'],
+  e3_00: ['라마바: 아무 말도 없다'],
+  e4_00: ['가나다: 하얀 토끼를 봤다'],
+  e5_00: ['레비아탄: 전설의 용사가 나다'],
+  e6_00: ['레비: 그냥 줄이다'],
+  e7_00: ['가나다: 검은 기사가 온다'],
+  e8_00: ['라마바: 검은 기사가 간다'],
+  e9_00: ['???: 나는 바다의 왕이다', '레비아탄: 그래 나다'],
+};
+const qe = (sid, a, b = a) => ({ scene_id: sid, line_start: a, line_end: b, quote: E_LINES[sid].slice(a - 1, b).join('\n') });
+/**
+ * 1.4 시험용 그래프: 캐릭터 에피소드(제목 인식에서 빠진 분류) 9개를 더했다.
+ * - '하얀 토끼'(사용자 별칭 → 라마바, 이야기 e1·e2·e3): 원문은 e1·e2·e4 → 원문에만 e4 · 별칭에만 e3 · 둘 다 e1·e2
+ * - '전설의 용사'(A-2 별칭만 → 레비아탄, e5): 원문 e5뿐(비율 1) · '구름 모자'(사용자 별칭 → 레비, e6): 원문에 없음
+ * - 표에 없어야 하는 것: '라마바'(전체 범위 이름에 이야기 한정 별칭을 더함) · '검은 기사'(e7 가나다 / e8 라마바) · '보초병'(일반 역할)
+ *   · '경비원'(이름만 있는 대상) · '수상한 남자'(정체 기록 이름뿐)
+ * - 라마바 기록: e1(이름이 적힌 장면)에 레비와의 지휘 기록과 정체 기록, e2(범위 이야기)에 레비아탄과의 지휘 기록, e9(그 밖)에 레비와의 소속 기록
+ */
+const graph14 = () => {
+  if (!DB14) {
+    const inputs = fakeInputs();
+    const p1 = new Map();
+    for (const [sid, lines] of Object.entries(E_LINES)) {
+      const n = Number(sid[1]);
+      inputs.corpus.titles.push({ title_id: CE(n), category: 'character_episodes', title: `에피${'일이삼사오육칠팔구'[n - 1]}`, scene_ids: [sid] });
+      const mgt = { line_speaker: Object.fromEntries(lines.map((l, i) => [String(i + 1), l.split(':')[0]])), choices: { choice_blocks: [] } };
+      inputs.corpus.scenes.set(sid, { scene_id: sid, title_id: CE(n), sub_title: null, source_sha256: `sha-${sid}`, route: null, mgt, lines: ['', ...lines] });
+      p1.set(sid, p1Scene(sid));
+      inputs.byTitle.set(CE(n), { title_id: CE(n), scenes: [p1.get(sid)] });
+      inputs.releaseDates.set(CE(n), { category: 'character_episodes', order: 10 + n, release_date: null });
+    }
+    inputs.corpus.scenes.get('e2_00').sub_title = '달빛 정원 산책';
+    const mntE = (sid, n, label, id, line) => ({ item_id: `${sid}__mnt_00${n}`, surface_text: label, entity_id: id, entity_type: 'character', line_start: line, line_end: line, quote: E_LINES[sid][line - 1], chronology_type: 'present', in_branch_option: null });
+    p1.get('e1_00').participants.mentioned_only.push(mntE('e1_00', 1, '하얀 토끼', 'char_나', 1));
+    p1.get('e5_00').participants.mentioned_only.push(mntE('e5_00', 1, '전설의 용사', 'char_레비아탄', 1));
+    p1.get('e1_00').unknown_speakers.push({ item_id: 'e1_00__unk_001', unknown_id: 'unk_e1_00_L0003', quote: '나는 하얀 토끼의 그림자', speaking_style: '반말', target_addressed: null, contextual_clues: [], resolved_in_same_scene_to: null, line: 3, chronology_type: 'present', in_branch_option: null });
+    const reg = (id, name, generic = false) => [id, { entity_id: id, canonical_name: name, entity_type: 'character', surface_labels: [name], is_generic_role: generic, is_voice_or_handle_variant: false, is_episode_or_blabla_hero: false }];
+    inputs.registry.set(...reg('char_병사', '병사', true));
+    const sa = (surface, id, name, titles) => ({ surface, to: ent(id, name), title_ids: titles, approval_id: `#${surface}` });
+    inputs.userMerges.scoped_aliases.push(
+      sa('하얀 토끼', 'char_나', '라마바', [CE(1), CE(2), CE(3)]),
+      sa('라마바', 'char_나', '라마바', [CE(1)]),
+      sa('구름 모자', 'char_레비', '레비', [CE(6)]),
+      sa('검은 기사', 'char_가', '가나다', [CE(7)]),
+      sa('검은 기사', 'char_나', '라마바', [CE(8)]),
+      sa('보초병', 'char_병사', '병사', [CE(1)]),
+    );
+    inputs.a2.push({ item_id: 'e5_00__mnt_001', surface: '전설의 용사', scene_id: 'e5_00', title_id: CE(5), link_id: 'A2__009__001', link_type: 'alias', verdict: '별칭', confidence: '유력한 해석', target: ent('char_레비아탄', '레비아탄'), decided_by: 'judge' });
+    const DE = (id, s, t, type, ev) => D(id, { subject: [ent(s[0], s[1])], target: [ent(t[0], t[1])], relation_type: type, pair_key: [`entity:${s[0]}`, `entity:${t[0]}`].sort().join(' || '), memo_ids: [], claimants: [], supporting_evidence: [ev], evidence_scenes: [ev.scene_id], progression: 'standalone' });
+    inputs.verified.D.push(
+      DE('D1__010__001', ['char_나', '라마바'], ['char_레비', '레비'], 'command_or_hierarchy', qe('e1_00', 2)),
+      DE('D1__010__002', ['char_나', '라마바'], ['char_레비아탄', '레비아탄'], 'command_or_hierarchy', qe('e2_00', 2)),
+      DE('D1__010__003', ['char_나', '라마바'], ['char_레비', '레비'], 'affiliation', qe('e9_00', 2)),
+    );
+    inputs.verified.B.push(B(CE(1), 1, [{ ref: 'item', item_id: 'e1_00__unk_001', unknown_id: 'unk_e1_00_L0003' }], [ent('char_나', '라마바')], '정체 후보 있음', [{ ...qe('e1_00', 3), reveals_identity: true }]));
+    DB14 = bakeTo(inputs);
+  }
+  return openGraph(DB14);
+};
+const OFF14 = { aliasGuess: false };
+const guessLineOf = (p, term) => p.text.split('\n').find((l) => l.startsWith(`  "${term}" → `));
+
+test('kg-pack-1.4 표: 원문에만·별칭에만·둘 다인 이야기를 센다, 원문에 없으면 0, 넣지 않는 이름', () => {
+  const g = graph14();
+  const rows = Object.fromEntries(g.all('SELECT * FROM scoped_aliases ORDER BY name_key').map((r) => [r.name_key, { ...r }]));
+  assert.deepEqual(rows['하얀 토끼'], { name_key: '하얀 토끼', name: '하얀 토끼', node_key: 'entity:char_나', has_user: 1, has_a2: 0, alias_titles: 3, text_titles: 3, both_titles: 2 });
+  assert.deepEqual(rows['전설의 용사'], { name_key: '전설의 용사', name: '전설의 용사', node_key: 'entity:char_레비아탄', has_user: 0, has_a2: 1, alias_titles: 1, text_titles: 1, both_titles: 1 });
+  assert.deepEqual(rows['구름 모자'], { name_key: '구름 모자', name: '구름 모자', node_key: 'entity:char_레비', has_user: 1, has_a2: 0, alias_titles: 1, text_titles: 0, both_titles: 0 });
+  for (const k of ['라마바', '검은 기사', '보초병', '경비원', '수상한 남자', '지휘관']) assert.equal(rows[k], undefined, k);
+  assert.deepEqual(Object.keys(rows), ['구름 모자', '전설의 용사', '하얀 토끼']);
+  assert.equal(aliasPasses(rows['구름 모자']), false); // 0으로 나누지 않는다
+  g.close();
+});
+
+test('kg-pack-1.4 기준 경계값: 사용자 별칭 3곳·1/3, A-2 별칭 5곳·1/2, 비율 100%', () => {
+  const row = (has_user, alias_titles, text_titles, both_titles) => ({ has_user, has_a2: has_user ? 0 : 1, alias_titles, text_titles, both_titles });
+  assert.equal(aliasPasses(row(1, 3, 9, 3)), true);
+  assert.equal(aliasPasses(row(1, 2, 9, 3)), false);
+  assert.equal(aliasPasses(row(1, 3, 10, 3)), false);
+  assert.equal(aliasPasses(row(1, 3, 6, 2)), true); // 2/6 = 1/3
+  assert.equal(aliasPasses(row(0, 5, 10, 5)), true);
+  assert.equal(aliasPasses(row(0, 4, 8, 4)), false);
+  assert.equal(aliasPasses(row(0, 5, 11, 5)), false);
+  assert.equal(aliasPasses(row(0, 3, 5, 3)), false); // A-2 별칭만이면 사용자 기준을 쓰지 않는다
+  assert.equal(aliasPasses(row(0, 1, 2, 2)), true); // 비율 1이면 이야기 수를 안 본다
+  assert.equal(aliasPasses(row(0, 1, 2, 2), { ...PACK, aliasFullRatio: false }), false);
+  assert.equal(aliasPasses(row(1, 1, 0, 0)), false);
+  assert.equal(aliasPasses(null), false);
+});
+
+test('kg-pack-1.4 R1·R2: 통과한 이름은 그 자리에서 추정 줄로, 이야기·가리킨 장면이 있으면 안 잇고, 다른 확실한 대상이 있어도 잇는다', () => {
+  const g = graph14();
+  const a = firstPack(g, '하얀 토끼는 누구야?');
+  const off = firstPack(g, '하얀 토끼는 누구야?', OFF14);
+  assert.equal(guessLineOf(a, '하얀 토끼'), '  "하얀 토끼" → 라마바 [entity:char_나] [추정: 이 이름이 나오는 이야기 3곳 가운데 2곳에서 이 대상. 다른 이야기에서는 다른 대상일 수 있다] · 표기가 적힌 장면 1');
+  assert.equal(guessLineOf(off, '하얀 토끼'), '  "하얀 토끼" → 이야기마다 다른 대상(1). 질문에서 이야기를 찾지 못해 고르지 않았다 · 표기가 적힌 장면 1');
+  assert.equal(a.text.split('\n').indexOf(guessLineOf(a, '하얀 토끼')), off.text.split('\n').indexOf(guessLineOf(off, '하얀 토끼')) - 1); // 빈 묶음 줄이 빠진 만큼만 앞으로
+  assert.deepEqual(a.data.guessed.map((x) => [x.term, x.node_key, x.alias_titles, x.text_titles, x.both_titles, x.overview]), [['하얀 토끼', 'entity:char_나', 3, 3, 2, true]]);
+  assert.deepEqual(off.data.guessed, []);
+  // R4: 장면·대상·기록·낱말은 그대로
+  for (const k of ['nodes', 'pairs', 'records', 'terms', 'scoped_skipped', 'empty_reason']) assert.deepEqual(a.data[k], off.data[k], k);
+  assert.deepEqual(a.scenes, off.scenes);
+  assert.equal(a.candidate_count, off.candidate_count);
+  const b = firstPack(g, '전설의 용사는 누구야?');
+  assert.match(guessLineOf(b, '전설의 용사'), /→ 레비아탄 \[entity:char_레비아탄\] \[추정: 이 이름이 나오는 이야기 1곳 모두 이 대상\] · /);
+  assert.equal(firstPack(g, '전설의 용사는 누구야?', { aliasFullRatio: false }).data.guessed.length, 0);
+  assert.equal(firstPack(g, '하얀 토끼는 누구야?', { aliasUserMinTitles: 4 }).data.guessed.length, 0);
+  assert.equal(firstPack(g, '구름 모자는 누구야?').data.guessed.length, 0);
+  // 이야기 제목·가리킨 장면이 있으면 안 잇고 글이 끈 것과 같다
+  for (const q0 of ['ALPHA STORY에서 하얀 토끼는 누구야?', '4장의 하얀 토끼', '달빛 정원 산책에서 하얀 토끼는 누구야?']) {
+    const p = firstPack(g, q0);
+    assert.ok(p.data.titles.length || p.data.named_scenes.length, q0);
+    assert.deepEqual(p.data.guessed, [], q0);
+    assert.equal(p.text, firstPack(g, q0, OFF14).text, q0);
+  }
+  // 다른 확실한 대상이 있어도 그 이름 하나만 보고 잇는다
+  const c = firstPack(g, '하얀 토끼와 레비아탄은 무슨 사이야?');
+  assert.deepEqual(c.data.nodes, ['entity:char_레비아탄']);
+  assert.deepEqual(c.data.guessed.map((x) => [x.node_key, x.overview]), [['entity:char_나', true]]);
+  assert.match(c.text, /^찾은 대상:\n {2}"레비아탄" → 레비아탄 \[entity:char_레비아탄\]\n {2}"하얀 토끼" → 라마바 \[entity:char_나\] \[추정: /m);
+  g.close();
+});
+
+test('kg-pack-1.4 R3: 덩어리 자리·글, 기록 순서(등급·상대마다 1건·정체 1건), 이미 머리에 있는 대상은 덩어리 없음', () => {
+  const g = graph14();
+  const a = firstPack(g, '하얀 토끼는 누구야?');
+  const t = a.text;
+  const head = t.indexOf('== 추정한 대상(이름으로 짐작했다. 질문의 이름이 이 대상이 아닐 수 있다) ==');
+  assert.ok(head > 0 && head < t.indexOf('== 기록 0건'));
+  assert.match(t.slice(head), /^== 추정한 대상[^\n]*\n\[대상 entity:char_나\] 라마바 · character · 등록 대상 · 범위 전체\n {2}표기: /);
+  assert.match(t, /^ {2}주요 관계\(기록 많은 쌍\): 가나다 8, /m);
+  assert.doesNotMatch(t, /근거 묶음 비어 있음|그래프 기록 없음/);
+  assert.equal(a.data.empty_reason, '기록 없음');
+  // 등급 0(이름이 적힌 e1): 정체 기록이 맨 앞, 그다음 레비 → 등급 1(범위 이야기 e2): 레비아탄 → 등급 2: 개요 소속 순(가나다 사슬 끝)
+  assert.deepEqual(a.data.guessed[0].records, ['B:B1__character_episodes__e1__001', 'D:D1__010__001', 'D:D1__010__002']);
+  assert.equal(a.data.slots.guess, t.slice(head, t.indexOf('== 기록 0건')).length);
+  const all = firstPack(g, '하얀 토끼는 누구야?', { aliasGuessRecords: 20, aliasGuessChars: 50000 });
+  const recs = all.data.guessed[0].records;
+  assert.deepEqual(recs.slice(0, 4), ['B:B1__character_episodes__e1__001', 'D:D1__010__001', 'D:D1__010__002', 'D:D1__001__006']);
+  assert.ok(!recs.includes('D:D1__010__003')); // 레비는 등급 0에서 이미 골랐다
+  assert.equal(recs.filter((x) => x.startsWith('B:')).length, 1); // 정체 기록은 통틀어 1건(라마바로 밝혀진 다른 정체 B1__main_story__chapter_04__001은 안 넣음)
+  assert.equal(recs.filter((x) => /^D:D1__00[13]__/.test(x)).length, 1); // 가나다는 1건
+  // 덩어리의 줄·장면·이야기가 lines·pack_scenes·unreflected에 든다
+  assert.ok(a.lines.some((l) => l.scene_id === 'e1_00' && l.from <= 3 && 3 <= l.to));
+  assert.ok(a.pack_scenes.includes('e1_00') && a.pack_scenes.includes('e2_00'));
+  // 글자 상한(aliasGuessChars)과 남는 자리
+  const small = firstPack(g, '하얀 토끼는 누구야?', { aliasGuessChars: 900 });
+  assert.ok(small.data.slots.guess > 0 && small.data.slots.guess <= 900, String(small.data.slots.guess));
+  assert.ok(small.data.guessed[0].records.length < a.data.guessed[0].records.length);
+  const ovOnly = firstPack(g, '하얀 토끼는 누구야?', { aliasGuessRecords: 0 });
+  assert.deepEqual([ovOnly.data.guessed[0].overview, ovOnly.data.guessed[0].records], [true, []]);
+  const off = firstPack(g, '하얀 토끼는 누구야?', OFF14);
+  const room = firstPack(g, '하얀 토끼는 누구야?', { chars: off.text.length + 200 });
+  assert.equal(room.data.guessed[0].overview, false); // 개요가 안 들어가면 덩어리를 통째로 안 넣는다
+  assert.equal(room.data.slots.guess, 0);
+  assert.ok(guessLineOf(room, '하얀 토끼').includes('[추정: '));
+  // 이미 머리에 개요가 있는 대상은 덩어리 없음(안내 줄은 있음)
+  const b = firstPack(g, '라마바와 하얀 토끼는 무슨 사이야?');
+  assert.deepEqual(b.data.guessed.map((x) => [x.node_key, x.overview]), [['entity:char_나', false]]);
+  assert.doesNotMatch(b.text, /== 추정한 대상/);
+  assert.match(guessLineOf(b, '하얀 토끼'), /\[추정: /);
+  assert.equal(b.data.slots.guess, 0);
+  g.close();
+});
+
+test('kg-pack-1.4 R4: 꽉 찬 묶음에서도 안내 줄은 있고 상한을 넘지 않는다, 원문·기록을 밀어내지 않는다', () => {
+  const g = graph14();
+  for (const q0 of ['하얀 토끼와 레비아탄은 무슨 사이야?', '하얀 토끼는 누구야?']) {
+    const full = firstPack(g, q0, OFF14).text.length;
+    for (const chars of [full, full - 40, 1500, 900, 700]) {
+      const p = firstPack(g, q0, { chars });
+      const p0 = firstPack(g, q0, { ...OFF14, chars });
+      assert.ok(p.text.length <= chars, `${q0} ${chars}`);
+      assert.ok(guessLineOf(p, '하얀 토끼').includes('[추정: '), `${q0} ${chars}`);
+      if (!p.data.cut.guess_refit) {
+        assert.deepEqual(p.data.records, p0.data.records, `${q0} ${chars}`);
+        assert.deepEqual(p.data.raw_scenes, p0.data.raw_scenes, `${q0} ${chars}`);
+      }
+    }
+  }
+  // 바꾼 줄이 넘치면 그때만 처음부터 다시 짠다(옛 줄로 짠 글이 상한에 바짝 붙은 예산)
+  const q1 = '하얀 토끼와 레비아탄은 무슨 사이야?';
+  // 줄만 바꾼 글과 옛 글의 차이: 바꾼 줄 + (옛 글에 없으면) 그 대상의 주의 줄
+  const lineDelta = guessLineOf(firstPack(g, q1), '하얀 토끼').length - guessLineOf(firstPack(g, q1, OFF14), '하얀 토끼').length;
+  const caution = '\n주의: 라마바 — 시험용 주의 글';
+  let refits = 0;
+  for (let chars = 300; chars <= 1300; chars += 1) {
+    const p0 = firstPack(g, q1, { ...OFF14, chars });
+    const p = firstPack(g, q1, { chars });
+    if (p0.text.length > chars) { assert.equal(p.text, p0.text, String(chars)); continue; } // 1.3도 넘는 아주 작은 예산은 그대로
+    assert.ok(p.text.length <= chars, String(chars));
+    const swapped = p0.text.length + lineDelta + (p0.text.includes(caution) ? 0 : caution.length);
+    if (swapped <= chars) assert.equal(p.data.cut.guess_refit, 0, String(chars));
+    else assert.ok(p.data.cut.guess_refit === 1 || !p.data.guessed.length, String(chars));
+    if (!p.data.guessed.length) { assert.equal(p.text, p0.text, String(chars)); continue; } // 다시 짜도 넘으면 옛 줄 그대로
+    assert.match(guessLineOf(p, '하얀 토끼'), /\[추정: /, String(chars));
+    if (p.data.cut.guess_refit) refits += 1;
+    else { assert.deepEqual(p.data.records, p0.data.records, String(chars)); assert.deepEqual(p.data.raw_scenes, p0.data.raw_scenes, String(chars)); }
+  }
+  assert.ok(refits > 0);
+  g.close();
+});
+
+test('kg-pack-1.4: aliasGuess false·표 없는 그래프는 1.3과 같은 글, 게이트 결과에 guessed', () => {
+  const g = graph14();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kg-core-test-'));
+  made.push(dir);
+  const noTable = path.join(dir, DB_NAME);
+  fs.copyFileSync(DB14, noTable);
+  const w = new DatabaseSync(noTable);
+  w.exec('DROP TABLE scoped_aliases');
+  w.close();
+  const g0 = openGraph(noTable);
+  for (const q0 of ['하얀 토끼는 누구야?', '하얀 토끼와 레비아탄은 무슨 사이야?', '전설의 용사는 누구야?', '라마바와 하얀 토끼는 무슨 사이야?', PACK_Q, '경비원은 누구']) {
+    const off = firstPack(g, q0, OFF14);
+    assert.equal(firstPack(g0, q0).text, off.text, q0);
+    assert.deepEqual(firstPack(g0, q0).data.guessed, [], q0);
+    assert.doesNotMatch(off.text, /\[추정: |== 추정한 대상/, q0);
+  }
+  // 통과한 이름이 없는 질문은 켜도 끈 것과 같다
+  for (const q0 of [PACK_Q, '경비원은 누구', '구름 모자는 누구야?', '가나다와 라마바']) assert.equal(firstPack(g, q0).text, firstPack(g, q0, OFF14).text, q0);
+  g0.close();
+  const run = runGateQuestions(g, [{ question_id: 'Q1', type: 'other', question: '하얀 토끼는 누구야?' }], { now: new Date('2026-12-15T00:00:00Z') });
+  assert.deepEqual(run.results[0].guessed.map((x) => x.node_key), ['entity:char_나']);
+  assert.match(run.method, /1\.4: 추정 대상/);
+  g.close();
+});
+
+test('kg-pack-1.4 R6: probe aliases 수', () => {
+  const g = graph14();
+  const c = probeAliases(g);
+  assert.equal(c.names, scopedOnlyNames(g).length);
+  assert.deepEqual([c.multi_guessed, c.over_chars, c.lost, c.title_diff], [0, 0, 0, 0]);
+  assert.equal(c.guessed, 2); // 하얀 토끼·전설의 용사
+  assert.equal(c.line, 2);
+  assert.equal(c.overview, 2);
+  assert.ok(scopedOnlyNames(g).some((x) => x.key === '검은 기사' && x.nodes.size === 2));
+  g.close();
 });

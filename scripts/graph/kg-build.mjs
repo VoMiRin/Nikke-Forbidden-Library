@@ -34,6 +34,7 @@ export const reportMarkdown = (rep) => {
   p(`- 걸린 시간 ${rep.elapsed_sec}초 · 파일 크기 ${mb(rep.file_bytes)} · 두 번 굽기 ${rep.twice ? (rep.twice_same ? '같음' : '**다름**') : '안 함'}`);
   p(`- 스키마 ${rep.schema_version} · 내용 해시 \`${rep.content_hash}\``);
   p(`- 관문: ${rep.gates.join(' · ') || '-'}`);
+  if (rep.scoped_aliases) p(`- 이야기 한정 이름 표(scoped_aliases): ${rep.scoped_aliases.rows}행 · 만드는 데 ${rep.scoped_aliases.sec}초(한 번 굽기)`);
   p();
   if (rep.errors.length) {
     p('### 오류');

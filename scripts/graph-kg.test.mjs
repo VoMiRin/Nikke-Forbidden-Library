@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { DB_NAME, bakeGraph, checkGraph, contentHashOf, inputFiles, openDb, parseCheckWarnings, pass3Settings, writeGraph } from './graph/kg-lib.mjs';
+import { DB_NAME, HASH_ORDER, bakeGraph, checkGraph, contentHashOf, inputFiles, openDb, parseCheckWarnings, pass3Settings, tableCountsOf, writeGraph } from './graph/kg-lib.mjs';
 import { reportMarkdown } from './graph/kg-build.mjs';
 import { ROOT_DIR } from './graph/lib.mjs';
 import { PASS3_BASE_INCREMENT_NO } from './graph/pass3-reflect-write.mjs';
@@ -499,6 +500,32 @@ test('kg: 같은 입력이면 같은 내용 해시, 입력 한 글자가 바뀌�
   const c = bake(inp);
   assert.notEqual(c.contentHash, a.contentHash);
   for (const x of [a, b, c]) x.db.close();
+});
+
+test('kg: scoped_aliases 표(kg-pack-1.4)는 해시·행 수에 들고, 이 표가 없던 그래프는 표 없이 그대로 잰다', () => {
+  const a = bake(fakeInputs());
+  // '별명'(사용자 별칭, title_a에서만 → 가나다). 원문에는 없다
+  assert.deepEqual(a.all('SELECT * FROM scoped_aliases'), [{ name_key: '별명', name: '별명', node_key: 'entity:char_가', has_user: 1, has_a2: 0, alias_titles: 1, text_titles: 0, both_titles: 0 }]);
+  assert.equal(a.counts.scoped_aliases, 1);
+  assert.equal(tableCountsOf(a.p).scoped_aliases, 1);
+  assert.equal(a.report.scoped_aliases.rows, 1);
+  assert.match(reportMarkdown({ ...a.report, generated_at: 'x', elapsed_sec: 0, file_bytes: 0, twice: false, gates: [], inputs: {}, errors: [], warnings: [] }), /이야기 한정 이름 표\(scoped_aliases\): 1행/);
+  a.db.close();
+  const old = path.join(tmpDir(), DB_NAME);
+  fs.copyFileSync(a.p, old);
+  const w = openDb(old);
+  w.exec('DROP TABLE scoped_aliases');
+  w.close();
+  const h = createHash('sha256');
+  const r = openDb(old, { readOnly: true });
+  for (const t of Object.keys(HASH_ORDER).filter((x) => x !== 'scoped_aliases').sort()) {
+    h.update(`#${t}\n`);
+    for (const row of r.iterate(`SELECT * FROM ${t} ORDER BY ${HASH_ORDER[t]}`)) h.update(`${JSON.stringify(Object.values(row))}\n`);
+  }
+  r.close();
+  assert.equal(contentHashOf(old), h.digest('hex'));
+  assert.equal('scoped_aliases' in tableCountsOf(old), false);
+  assert.notEqual(contentHashOf(old), contentHashOf(a.p));
 });
 
 test('kg: write는 오류 있는 보고서면 거절하고, 통과하면 갈아 끼우고 manifest.json을 쓴다', () => {

@@ -4,13 +4,15 @@
 //   node scripts/graph/kg-query.mjs gate <질문지.jsonl> <출력 run.json> [--db <경로>]
 //   node scripts/graph/kg-query.mjs probe quotes|subtitles [--category <분류>|all] [--budget '<JSON>'] [--misses <n>] [--db <경로>]
 //     (1.3 R7 자기 점검: 정답 없이 그래프에서 질문을 만들어 센다. 화면에는 분류마다 한 줄)
+//   node scripts/graph/kg-query.mjs probe aliases [--budget '<JSON>'] [--misses <n>] [--db <경로>]
+//     (1.4 R6: 이야기 한정으로만 있는 이름 전부로 묻고 개수만 찍는다)
 // --db가 없으면 data/graph/kg/nikke_graph.db, 그것이 없으면 data/graph/kg/build/nikke_graph.db.
 // gate는 질문지의 question_id·type·question 말고는 아무것도 읽지 않는다(정답 파일은 저장소 밖이고 여기서 찾지 않는다).
 // 화면에 찍는 것은 이 파일뿐이다(kg-core.mjs는 찍지 않는다).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CATEGORIES, PACK, PACK_VERSION, callTool, firstPack, graphMeta, openGraph, subtitleForm } from './kg-core.mjs';
+import { CATEGORIES, PACK, PACK_VERSION, callTool, firstPack, graphMeta, matchNames, nfkc, openGraph, subtitleForm } from './kg-core.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(__filename), '..', '..');
@@ -44,13 +46,14 @@ export const runGateQuestions = (g, questions, { contentHash = null, dbLabel = n
       titles: r.data.titles,
       phrases: r.data.phrases,
       named_scenes: r.data.named_scenes,
+      guessed: r.data.guessed,
       empty_reason: r.data.empty_reason,
     };
   });
   return {
     generated_at: now.toISOString(),
     pack_version: PACK_VERSION,
-    method: `kg-core.mjs firstPack ${PACK_VERSION} (질문 문장만으로 이름·이야기·글귀·열쇠 찾기 → 쌍·개요·정체·단서·글귀 재료 → 장면 점수(낱말 희소도[대표 이름과 같은 이름만 출연 장면 전체, 그 밖의 이름은 그 표기가 적힌 장면만, 후보를 못 고른 이름은 표기가 적힌 장면, 호칭·단서 낱말·묘사형 화자·색인에 없는 출연 표기·??? 열쇠, 더 긴 열쇠에 통째로 덮인 이름은 빼기] + 이야기. 글귀 ×${PACK.phraseWeight}·따옴표 없는 낱말 ×${PACK.wordWeight}·기록 ×${PACK.recordWeight}·공개 근거 ×${PACK.revealWeight}[1.2: 장면 점수는 낱말·이야기만, 그래프는 기록으로 싣는다]. 1.3: 정확한 인용[따옴표 어구가 ${PACK.phraseExactMaxScenes}장면 이하에만 맞으면 글귀 ×${PACK.phraseExactWeight}] · 부제로 가리킨 장면[제목 + 부제 ×${PACK.subtitlePairWeight}(부제 ${PACK.subtitlePairMinChars}글자 이상), 부제만 ×${PACK.subtitleWeight}(${PACK.subtitleMinChars}글자 이상 · ${PACK.subtitleMaxScenes}장면 이하 · 이름·제목 아님 · 다른 장면 원문 ${PACK.subtitleTextMaxScenes}장면 이하), 점수 순 ${PACK.namedScenesMax}장면까지 원문 ${PACK.namedSceneLineMax}줄까지 통째로] · 한 글자 이름[범위 없는 로마자 한 글자 대표 이름·표기, 대문자·경계가 맞을 때만]) → 원문 후보 상위 ${PACK.scenes}장면(유실물·블라블라 몫 ${PACK.sceneQuota}은 순위 ${PACK.sceneQuotaRank}위 안에서만) → 자리 나누기(머리 ${Math.floor(PACK.chars * PACK.headShare)}자까지 · 원문 ${Math.floor(PACK.chars * PACK.rawShare)}자 보장 · 기록 나머지))`,
+    method: `kg-core.mjs firstPack ${PACK_VERSION} (질문 문장만으로 이름·이야기·글귀·열쇠 찾기 → 쌍·개요·정체·단서·글귀 재료 → 장면 점수(낱말 희소도[대표 이름과 같은 이름만 출연 장면 전체, 그 밖의 이름은 그 표기가 적힌 장면만, 후보를 못 고른 이름은 표기가 적힌 장면, 호칭·단서 낱말·묘사형 화자·색인에 없는 출연 표기·??? 열쇠, 더 긴 열쇠에 통째로 덮인 이름은 빼기] + 이야기. 글귀 ×${PACK.phraseWeight}·따옴표 없는 낱말 ×${PACK.wordWeight}·기록 ×${PACK.recordWeight}·공개 근거 ×${PACK.revealWeight}[1.2: 장면 점수는 낱말·이야기만, 그래프는 기록으로 싣는다]. 1.3: 정확한 인용[따옴표 어구가 ${PACK.phraseExactMaxScenes}장면 이하에만 맞으면 글귀 ×${PACK.phraseExactWeight}] · 부제로 가리킨 장면[제목 + 부제 ×${PACK.subtitlePairWeight}(부제 ${PACK.subtitlePairMinChars}글자 이상), 부제만 ×${PACK.subtitleWeight}(${PACK.subtitleMinChars}글자 이상 · ${PACK.subtitleMaxScenes}장면 이하 · 이름·제목 아님 · 다른 장면 원문 ${PACK.subtitleTextMaxScenes}장면 이하), 점수 순 ${PACK.namedScenesMax}장면까지 원문 ${PACK.namedSceneLineMax}줄까지 통째로] · 한 글자 이름[범위 없는 로마자 한 글자 대표 이름·표기, 대문자·경계가 맞을 때만]. 1.4: 추정 대상[이야기·가리킨 장면이 없을 때 이야기 한정 이름을 한 대상으로 잇는 안내 줄(사용자 별칭 ${PACK.aliasUserMinTitles}곳·원문 비율 ${Number(PACK.aliasUserMinRatio.toFixed(3))} 이상, A-2 별칭 ${PACK.aliasA2MinTitles}곳·${Number(PACK.aliasA2MinRatio.toFixed(3))} 이상${PACK.aliasFullRatio ? ', 비율 1이면 이야기 수 안 봄' : ''}) + 남는 자리에 개요·기록 ${PACK.aliasGuessRecords}건(${PACK.aliasGuessChars}자까지), 장면 점수·기록 고르기에는 안 씀]) → 원문 후보 상위 ${PACK.scenes}장면(유실물·블라블라 몫 ${PACK.sceneQuota}은 순위 ${PACK.sceneQuotaRank}위 안에서만) → 자리 나누기(머리 ${Math.floor(PACK.chars * PACK.headShare)}자까지 · 원문 ${Math.floor(PACK.chars * PACK.rawShare)}자 보장 · 기록 나머지))`,
     top_k: PACK.topScenes,
     budget: { ...PACK },
     graph: {
@@ -121,6 +124,70 @@ export const probeSubtitles = (g, { category = 'all', budget = {} } = {}) => pro
   return c;
 });
 
+/** 받침에 맞춘 은/는(한글이 아니면 는) */
+const topic = (name) => {
+  const last = [...String(name)].pop() ?? '';
+  const code = last.charCodeAt(0) - 0xac00;
+  return code >= 0 && code < 11172 && code % 28 ? '은' : '는';
+};
+/** 이야기 한정으로만 있는 이름(전체 범위 행이 하나도 없는 이름 열쇠). 이름 색인과 같은 꼴(NFKC·소문자·앞뒤 공백 없앰), 두 글자 미만·?만 뺀다 */
+export const scopedOnlyNames = (g) => {
+  const by = new Map();
+  for (const r of g.all('SELECT name, node_key, scope_title FROM names ORDER BY name, node_key, name_kind, scope_title')) {
+    const k = nfkc(r.name).toLowerCase().trim();
+    if ([...k].length < 2 || /^[?？]+$/.test(k)) continue;
+    if (!by.has(k)) by.set(k, { key: k, name: r.name, nodes: new Set(), titles: new Set(), global: false });
+    const x = by.get(k);
+    x.nodes.add(r.node_key);
+    if (r.scope_title) x.titles.add(r.scope_title); else x.global = true;
+  }
+  return [...by.values()].filter((x) => !x.global);
+};
+const lostOf = (on, off) => {
+  const covered = (sid, n) => on.lines.some((l) => l.scene_id === sid && l.from <= n && n <= l.to);
+  const recs = new Set(on.data.records);
+  return off.data.records.some((r) => !recs.has(r)) || off.lines.some((l) => { for (let n = l.from; n <= l.to; n += 1) if (!covered(l.scene_id, n)) return true; return false; });
+};
+/**
+ * aliases(1.4 R6): 이야기 한정으로만 있는 이름마다 `{이름}은/는 누구야?`, 범위 이야기마다 `{제목}에서 {이름}은/는 누구야?`(제목이 실제로 잡힌 것만).
+ * aliasGuess: false와 견주는 것은 추정이 걸린 묶음만(안 걸리면 글이 같다)
+ */
+export const probeAliases = (g, { budget = {} } = {}) => {
+  const B = { ...PACK, ...budget };
+  const off = { ...budget, aliasGuess: false };
+  const c = { names: 0, captured: 0, multi_guessed: 0, guessed: 0, line: 0, overview: 0, records: [0, 0, 0, 0], over_chars: 0, lost: 0, lost_refit: 0, refit: 0, title_questions: 0, title_diff: 0, misses: { multi_guessed: [], over_chars: [], lost: [], title_diff: [] } };
+  for (const x of scopedOnlyNames(g)) {
+    c.names += 1;
+    const q = `${x.name}${topic(x.name)} 누구야?`;
+    const term = matchNames(g, q, { singleLetter: B.singleLetterNames }).terms.find((t) => t.key === x.key);
+    if (term) c.captured += 1;
+    const p = firstPack(g, q, budget);
+    if (p.data.chars > B.chars) { c.over_chars += 1; c.misses.over_chars.push(x.name); }
+    const gs = term ? p.data.guessed.filter((y) => y.term === term.term) : [];
+    if (gs.length) {
+      c.guessed += 1;
+      if (x.nodes.size > 1) { c.multi_guessed += 1; c.misses.multi_guessed.push(x.name); }
+      if (p.text.split('\n').some((l) => l.startsWith(`  "${term.term}" → `) && l.includes(' [추정: '))) c.line += 1;
+      const ov = gs.find((y) => y.overview);
+      if (ov) { c.overview += 1; c.records[Math.min(3, ov.records.length)] += 1; }
+    }
+    if (p.data.guessed.length) {
+      const p0 = firstPack(g, q, off);
+      if (p.data.cut.guess_refit) c.refit += 1;
+      if (lostOf(p, p0)) { if (p.data.cut.guess_refit) c.lost_refit += 1; else { c.lost += 1; c.misses.lost.push(x.name); } }
+    }
+    for (const t of [...x.titles].sort()) {
+      const title = g.get('SELECT title FROM titles WHERE title_id = ?', t)?.title;
+      if (!title) continue;
+      const q2 = `${title}에서 ${x.name}${topic(x.name)} 누구야?`;
+      if (!matchNames(g, q2).titles.includes(t)) continue;
+      c.title_questions += 1;
+      if (firstPack(g, q2, budget).text !== firstPack(g, q2, off).text) { c.title_diff += 1; c.misses.title_diff.push(`${t}:${x.name}`); }
+    }
+  }
+  return c;
+};
+
 const probeLine = (kind, c) => (kind === 'quotes'
   ? `${c.category}: 장면 ${c.scenes} · 고를 줄 없음 ${c.no_line} · 글귀를 찾음 ${c.found} · 한 장면에만 맞음 ${c.unique} · 그 줄이 실림 ${c.in_lines}(한 장면 인용 가운데 ${c.unique_in_lines}) · 그 장면이 1위 ${c.top1}`
   : `${c.category}: 장면 ${c.scenes} · 1위 ${c.top1} · 원문에 듦 ${c.raw} · 가리킨 장면 ${c.named}(제목과 부제 ${c.title_subtitle} · 부제만 ${c.subtitle}) · 가리켰는데 1위 아님 ${c.named_not_top1} · 가리켰는데 원문에 없음 ${c.named_not_raw} · 90% 이상 실림 ${c.full90}`);
@@ -132,6 +199,7 @@ const usage = () => {
     "  node scripts/graph/kg-query.mjs tool <도구 이름> '<인자 JSON>' [--db <경로>] [--json]",
     '  node scripts/graph/kg-query.mjs gate <질문지.jsonl> <출력 run.json> [--db <경로>]',
     "  node scripts/graph/kg-query.mjs probe quotes|subtitles [--category <분류>|all] [--budget '<JSON>'] [--misses <n>] [--db <경로>]",
+    "  node scripts/graph/kg-query.mjs probe aliases [--budget '<JSON>'] [--misses <n>] [--db <경로>]",
   ].join('\n'));
   process.exit(2);
 };
@@ -186,9 +254,20 @@ const main = async (argv) => {
       console.log(`질문 ${run.results.length}개 → ${outPath} · ${run.elapsed_sec}초 · 빈 묶음 ${empty.length ? empty.join(', ') : '없음'}`);
     } else if (cmd === 'probe') {
       const [kind] = rest;
-      if (kind !== 'quotes' && kind !== 'subtitles') usage();
+      if (kind !== 'quotes' && kind !== 'subtitles' && kind !== 'aliases') usage();
       let budget = {};
       if (budgetArg) { try { budget = JSON.parse(budgetArg); } catch (e) { console.error(`--budget JSON을 읽지 못했다: ${e.message}`); process.exit(2); } }
+      if (kind === 'aliases') {
+        const misses = missesArg ? Number(missesArg) : 0;
+        const t = performance.now();
+        const c = probeAliases(g, { budget });
+        const sec = ((performance.now() - t) / 1000).toFixed(1);
+        if (asJson) { console.log(JSON.stringify(misses ? c : { ...c, misses: Object.fromEntries(Object.entries(c.misses).map(([k, v]) => [k, v.length])) })); return; }
+        console.log(`누구야 질문: 이름 ${c.names} · 낱말로 잡힘 ${c.captured} · 대상이 여럿인 이름이 추정으로 이어짐 ${c.multi_guessed} · 통과 ${c.guessed} · 안내 줄 실림 ${c.line} · 개요 실림 ${c.overview} · 덩어리 기록 수 0:${c.records[0]} 1:${c.records[1]} 2:${c.records[2]} 3:${c.records[3]} · 글자 상한 넘음 ${c.over_chars} · aliasGuess false와 견줘 원문 줄·기록이 사라짐 ${c.lost}(안내 줄로 다시 짠 것 ${c.refit} 가운데 사라짐 ${c.lost_refit})`);
+        console.log(`이야기 제목 + 이름 질문: ${c.title_questions} · aliasGuess false와 글이 다름 ${c.title_diff} · ${sec}초`);
+        if (misses) for (const [k, v] of Object.entries(c.misses)) if (v.length) console.log(`  ${k} ${v.length}: ${v.slice(0, misses).join(', ')}${v.length > misses ? ' …' : ''}`);
+        return;
+      }
       const category = categoryArg ?? (kind === 'quotes' ? 'outpost_stories' : 'all');
       if (category !== 'all' && !CATEGORIES.includes(category)) { console.error(`없는 분류: ${category} (${CATEGORIES.join(', ')}, all)`); process.exit(2); }
       const misses = missesArg ? Number(missesArg) : 0;
