@@ -843,12 +843,19 @@ export const bakeGraph = (inputs, dbPath) => {
   };
   const a2BySceneSurface = new Map();
   const genericBySceneSurface = new Map();
+  const holdBySceneSurface = new Map();
   for (const r of resolvedA2) {
     const vk = variantKey(r.surface);
     if (!vk) continue;
     if (r.link_type === 'generic_term') {
       if (!genericBySceneSurface.has(r.scene_id)) genericBySceneSurface.set(r.scene_id, new Set());
       genericBySceneSurface.get(r.scene_id).add(vk);
+      continue;
+    }
+    // 판단 보류는 후보만 적어 둔 것이라 잇지 않는다(target은 후보). 손 규칙·승인 별칭만 이을 수 있다
+    if (r.link_type === 'unresolved') {
+      if (!holdBySceneSurface.has(r.scene_id)) holdBySceneSurface.set(r.scene_id, new Set());
+      holdBySceneSurface.get(r.scene_id).add(vk);
       continue;
     }
     const key = a2Node(r);
@@ -976,6 +983,8 @@ export const bakeGraph = (inputs, dbPath) => {
     if (b) return { key: b.key, by: 'b_identity', noRule: true };
     if (genericBySceneSurface.get(s.scene_id)?.has(vk)) return { key: null, by: 'generic' };
     const g = vk === COMMANDER_VK || aliasVks.has(vk) ? [] : [...(globalDict.get(vk) ?? [])];
+    // 판단 보류 표기는 이야기 안 유일 이름으로도 잇지 않는다. 대상의 본이름과 같은 표기만 예외
+    if (holdBySceneSurface.get(s.scene_id)?.has(vk) && !(g.length === 1 && variantKey(nodes.get(g[0])?.name ?? '') === vk)) return { key: null, by: 'a2_hold' };
     if (g.length === 1 && titleNodesOf.get(sceneTitle.get(s.scene_id))?.has(g[0])) {
       const pres = globalPre.get(`${vk}\u0000${g[0]}`) ?? new Set();
       return { key: pres.size === 1 ? [...pres][0] : g[0], by: 'title_unique' };

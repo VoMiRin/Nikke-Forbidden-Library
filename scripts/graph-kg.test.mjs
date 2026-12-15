@@ -628,6 +628,27 @@ const withGirl = () => {
   return inp;
 };
 
+test('kg: A-2 판단 보류는 후보가 적혀 있어도 잇지 않는다. 본이름과 같은 표기와 손 규칙만 잇는다', () => {
+  const hold = (surface) => {
+    const inp = withGirl();
+    inp.byTitle.get('title_b').scenes[0].participants.mentioned_only[0].surface_text = surface;
+    Object.assign(inp.a2[0], { surface, link_type: 'unresolved', verdict: '판단 보류', confidence: '판단 보류' });
+    return inp;
+  };
+  const row = (inp) => { const r = bake(inp); assert.deepEqual(r.errors, []); const x = r.one("SELECT node_key, resolved_by FROM appearances WHERE item_id = 'b_00__mnt_001'"); r.db.close(); return x; };
+  assert.deepEqual(row(hold('노래하는 사람')), { node_key: null, resolved_by: 'a2_hold' });
+  // 이 이야기에 나온 대상의 다른 이름(등록부 표기)은 막고, 본이름은 잇는다
+  const other = hold('가나');
+  other.registry.get('char_가').surface_labels.push('가나');
+  assert.deepEqual(row(other), { node_key: null, resolved_by: 'a2_hold' });
+  const own = hold('가나다');
+  own.byTitle.get('title_b').scenes[0].participants.present_in_scene[0].speaker_label = '가나씨';
+  assert.deepEqual(row(own), { node_key: 'entity:char_가', resolved_by: 'title_unique' });
+  const linked = hold('노래하는 사람');
+  linked.overrides.label_links = [{ id: 'singer', surface: '노래하는 사람', scenes: ['b_00'], to: 'entity:char_나', note: '시험' }];
+  assert.deepEqual(row(linked), { node_key: 'entity:char_나', resolved_by: 'label_link' });
+});
+
 test('kg: label_links — 장면 안 이름표를 A-2·B 정체보다 먼저 대상에 잇고, 장면 범위 규칙은 입히지 않는다', () => {
   const before = bake(withGirl());
   assert.deepEqual(before.errors, []);
