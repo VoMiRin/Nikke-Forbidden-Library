@@ -3,7 +3,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { DB_NAME, bakeGraph, checkGraph, contentHashOf, openDb, parseCheckWarnings, writeGraph } from './graph/kg-lib.mjs';
+import { DB_NAME, bakeGraph, checkGraph, contentHashOf, inputFiles, openDb, parseCheckWarnings, pass3Settings, writeGraph } from './graph/kg-lib.mjs';
+import { reportMarkdown } from './graph/kg-build.mjs';
+import { ROOT_DIR } from './graph/lib.mjs';
+import { PASS3_BASE_INCREMENT_NO } from './graph/pass3-reflect-write.mjs';
 
 // 가짜 입력: 이야기 3개(title_a 장면 2, title_b·title_c 장면 1). 원문 줄은 "화자: 내용" 꼴
 const LINES = {
@@ -530,4 +533,195 @@ test('kg: write는 오류 있는 보고서면 거절하고, 통과하면 갈아 
 test('kg: 반영 검사 보고서의 경고 표를 옮긴다', () => {
   const md = '# 검사\n\n## 오류\n\n| 코드 | 수 |\n|---|---|\n\n## 경고\n\n| 코드 | 수 |\n|---|---|\n| SHARED_EVIDENCE | 999 |\n| CHAIN_ORDER | 267 |\n\n- [CHAIN_ORDER] x\n';
   assert.deepEqual(parseCheckWarnings(md), { SHARED_EVIDENCE: 999, CHAIN_ORDER: 267 });
+});
+
+// ---------------------------------------------------------------------------
+// 다시 굽기 1(GRAPH_RAG_PASS4_REBAKE1): 확정본 manifest 읽기·대체된 번호·손 연결
+
+const relPaths = (files) => files.map((f) => path.relative(ROOT_DIR, f.path).split(path.sep).join('/'));
+
+test('kg: 확정본 manifest의 증분 번호·검사 보고서·대체 목록으로 입력 목록을 정한다', () => {
+  const old = pass3Settings({ files: { 'verified_D_relations.json': 'h' } });
+  assert.equal(old.baseIncrement, PASS3_BASE_INCREMENT_NO);
+  assert.equal(path.relative(ROOT_DIR, old.checkReport).split(path.sep).join('/'), 'data/graph/pass3/main/reflect/check_report.md');
+  assert.equal(old.hasSuperseded, false);
+  const inc = pass3Settings({ increment_no: 3, check_report: 'data/graph/pass3/inc3/reflect/check_report.md', files: { 'superseded_links.json': 'h' } });
+  assert.equal(inc.baseIncrement, 3);
+  assert.equal(path.relative(ROOT_DIR, inc.checkReport).split(path.sep).join('/'), 'data/graph/pass3/inc3/reflect/check_report.md');
+  assert.equal(inc.hasSuperseded, true);
+  assert.throws(() => pass3Settings({ check_report: '../밖/check_report.md' }), /저장소 밖/);
+  assert.throws(() => pass3Settings({ check_report: '/tmp/check_report.md' }), /저장소 밖/);
+  // 입력 목록: 칸이 없으면 예전 목록 그대로, 있으면 검사 보고서 경로가 바뀌고 대체 목록이 붙는다
+  const a = relPaths(inputFiles({ files: {} }));
+  assert.ok(a.includes('data/graph/pass3/main/reflect/check_report.md'));
+  assert.ok(!a.includes('data/graph/pass3/merged/superseded_links.json'));
+  assert.equal(a.length, 23);
+  const b = relPaths(inputFiles({ increment_no: 3, check_report: 'data/graph/pass3/inc3/reflect/check_report.md', files: { 'superseded_links.json': 'h' } }));
+  assert.ok(b.includes('data/graph/pass3/inc3/reflect/check_report.md'));
+  assert.ok(!b.includes('data/graph/pass3/main/reflect/check_report.md'));
+  assert.ok(b.includes('data/graph/pass3/merged/superseded_links.json'));
+  assert.equal(b.length, 24);
+  const c = relPaths(inputFiles({ increment_no: 3, files: {} }));
+  assert.ok(c.includes('data/graph/pass3/main/reflect/check_report.md') && !c.includes('data/graph/pass3/merged/superseded_links.json'));
+});
+
+test('kg: check는 입력 목록에 새로 붙은 파일도 STALE로 낸다', () => {
+  const kgDir = tmpDir();
+  const buildDir = path.join(kgDir, 'build');
+  fs.mkdirSync(buildDir);
+  const res = bakeGraph(fakeInputs(), path.join(buildDir, DB_NAME));
+  fs.writeFileSync(path.join(buildDir, 'report.json'), JSON.stringify({ content_hash: res.contentHash, errors: [], gates: [], inputs: {} }));
+  writeGraph({ kgDir });
+  const stale = checkGraph({ kgDir, currentInputs: { 'data/graph/manifest.json': 'x', 'data/graph/pass3/merged/superseded_links.json': 's' } });
+  assert.equal(stale.warnings.length, 1);
+  assert.match(stale.warnings[0].msg, /superseded_links\.json/);
+});
+
+test('kg: 대체된 번호가 살아 있거나 앞 기록이면 SUPERSEDED', () => {
+  const inp = fakeInputs();
+  inp.verified.superseded = ['D1__000__001', 'C1__001__004'];
+  inp.verified.D[2].prev_link_ids = ['D1__001__002', 'D1__000__001'];
+  const r = bake(inp);
+  const sup = r.errors.filter((e) => e.code === 'SUPERSEDED');
+  assert.equal(sup.length, 2);
+  assert.ok(sup.some((e) => e.msg.includes('D1__001__003') && e.msg.includes('D1__000__001')));
+  assert.ok(sup.some((e) => e.msg.includes('C1__001__004')));
+  r.db.close();
+  const ok = fakeInputs();
+  ok.verified.superseded = ['D1__000__001'];
+  const o = bake(ok);
+  assert.deepEqual(o.errors, []);
+  o.db.close();
+});
+
+test('kg: 지난 굽기와 행 수 견주기·반영 단계 기대값은 확정본 증분 번호를 따른다', () => {
+  const base = bake(fakeInputs());
+  assert.equal(base.report.prev_count_diffs, null);
+  assert.equal(base.report.graph_levels.matches_expectation, true);
+  base.db.close();
+  const inp = fakeInputs();
+  inp.prevCounts = { ...base.counts, relations: 4, names: base.counts.names + 2 };
+  inp.scopes = [{ increment_id: 'inc_003', new_titles: ['title_b'], changed_scenes: [], deleted_scenes: [] }];
+  const r = bake(inp);
+  assert.deepEqual(r.report.prev_count_diffs, [{ table: 'names', prev: base.counts.names + 2, now: base.counts.names, diff: -2 }, { table: 'relations', prev: 4, now: 5, diff: 1 }]);
+  // title_b는 확정본 뒤 증분의 새 이야기라 pass3이 아니어도 기대값과 같다
+  assert.equal(r.one("SELECT graph_level FROM titles WHERE title_id = 'title_b'").graph_level, 'pass2');
+  assert.equal(r.report.graph_levels.matches_expectation, true);
+  assert.deepEqual(r.report.graph_levels.pending_titles, ['title_b']);
+  r.db.close();
+  inp.pass3BaseIncrement = 3; // 확정본이 inc_003까지 다뤘으면 예외가 없다
+  const s = bake(inp);
+  assert.equal(s.one("SELECT graph_level FROM titles WHERE title_id = 'title_b'").graph_level, 'pass3');
+  assert.deepEqual(s.report.graph_levels.pending_titles, []);
+  s.db.close();
+  const md = reportMarkdown({ ...r.report, generated_at: 't', elapsed_sec: 0, file_bytes: 0, table_bytes: null, twice: false, twice_same: null, gates: [], inputs: {}, errors: [], warnings: [] });
+  assert.match(md, /지난 굽기와 다른 것/);
+  assert.match(md, /\| relations \| 4 \| 5 \| \+1 \|/);
+});
+
+/** b_00에 이름표 '수상한 남자'(entity_id 없음) 언급과 그 표기를 char_가로 본 A-2 판정을 더한다 */
+const withGirl = () => {
+  const inp = fakeInputs();
+  const b00 = inp.byTitle.get('title_b').scenes[0];
+  b00.participants.mentioned_only.push({ item_id: 'b_00__mnt_001', surface_text: '수상한 남자', entity_id: null, entity_type: 'character', line_start: 2, line_end: 2, quote: LINES.b_00[1], chronology_type: 'present', in_branch_option: null });
+  inp.a2 = [{ item_id: 'b_00__mnt_001', surface: '수상한 남자', scene_id: 'b_00', title_id: 'title_b', link_id: 'A2__002__001', link_type: 'alias', verdict: '별칭', confidence: '유력한 해석', target: ent('char_가', '가나다'), decided_by: 'judge' }];
+  return inp;
+};
+
+test('kg: label_links — 장면 안 이름표를 A-2·B 정체보다 먼저 대상에 잇고, 장면 범위 규칙은 입히지 않는다', () => {
+  const before = bake(withGirl());
+  assert.deepEqual(before.errors, []);
+  assert.deepEqual(before.one("SELECT node_key, resolved_by FROM appearances WHERE item_id = 'b_00__mnt_001'"), { node_key: 'entity:char_가', resolved_by: 'a2' });
+  assert.equal(before.all("SELECT * FROM names WHERE name = '수상한 남자' AND name_kind = 'alias_a2'").length, 1);
+  before.db.close();
+  const inp = withGirl();
+  inp.overrides.label_links = [{ id: 'girl', surface: '수상한  남자', scenes: ['b_00'], to: 'entity:char_나', note: '시험' }];
+  inp.overrides.scene_entity_rules = [{ id: 'father', from: 'entity:char_나', to: 'entity:char2_구가', titles: ['title_b'] }];
+  const r = bake(inp);
+  assert.deepEqual(r.errors, []);
+  // 등장 행(A-2보다 먼저)·Pass 1 칸(B 정체보다 먼저). 장면 범위 규칙(char_나 → 구가)은 입히지 않는다
+  assert.deepEqual(r.one("SELECT node_key, resolved_by FROM appearances WHERE item_id = 'b_00__mnt_001'"), { node_key: 'entity:char_나', resolved_by: 'label_link' });
+  assert.deepEqual(r.one("SELECT actor_key, resolved_by FROM p1_items WHERE item_id = 'b_00__dsp_001'"), { actor_key: 'entity:char_나', resolved_by: '{"actor":"label_link","target":"participants"}' });
+  // 이름 표: 그 장면의 A-2 별칭은 빠지고 사용자 별칭 한 줄
+  assert.equal(r.all("SELECT * FROM names WHERE name = '수상한 남자' AND name_kind = 'alias_a2'").length, 0);
+  assert.deepEqual(r.all("SELECT name, node_key, scope_title, first_release, source FROM names WHERE name_kind = 'alias_user' AND source = 'girl'"), [{ name: '수상한  남자', node_key: 'entity:char_나', scope_title: 'title_b', first_release: null, source: 'girl' }]);
+  // B 정체 이름(identity_b)은 확정본 값이라 그대로
+  assert.equal(r.all("SELECT * FROM names WHERE name = '수상한 남자' AND name_kind = 'identity_b'").length, 1);
+  const h = r.report.hand_links.rules[0];
+  assert.deepEqual([h.id, h.kind, h.appearances, h.p1_fields, h.a2_dropped, h.names], ['girl', 'label_links', 1, 1, 1, 1]);
+  r.db.close();
+});
+
+test('kg: label_links 오류 — entity_id 있는 이름표, 안 쓰인 규칙, 없는 대상·장면, 겹치는 규칙, 겹치는 id', () => {
+  const run = (links, extra = {}) => { const inp = withGirl(); inp.overrides.label_links = links; Object.assign(inp.overrides, extra); const r = bake(inp); r.db.close(); return r.errors.filter((e) => e.code === 'OVERRIDES').map((e) => e.msg); };
+  assert.ok(run([{ id: 'x', surface: '가나다', scenes: ['a_00'], to: 'entity:char_나' }]).some((m) => m.includes('entity_id')));
+  assert.ok(run([{ id: 'x', surface: '없는이름', scenes: ['a_00'], to: 'entity:char_가' }]).some((m) => m.includes('맞는 자리가 하나도 없다')));
+  assert.ok(run([{ id: 'x', surface: '수상한 남자', scenes: ['b_00'], to: 'entity:char_없음' }]).some((m) => m.includes('to 대상이 없다')));
+  assert.ok(run([{ id: 'x', surface: '수상한 남자', scenes: ['z_00'], to: 'entity:char_나' }]).some((m) => m.includes('장면이 없다')));
+  assert.ok(run([{ id: 'x', surface: '수상한 남자', scenes: ['b_00'], to: 'entity:char_나' }, { id: 'y', surface: '수상한남자', scenes: ['b_00'], to: 'entity:char_가' }]).some((m) => m.includes('다른 대상')));
+  assert.ok(run([{ id: 'x', surface: '수상한 남자', scenes: ['b_00'], to: 'entity:char_나' }], { scoped_names: [{ id: 'x', surface: '별칭', titles: ['title_a'], to: 'entity:char_가' }] }).some((m) => m.includes('id가 겹친다')));
+});
+
+test('kg: surface_links — 이름만 있는 끝점·주장한 사람을 대상에 잇고 표면 대상이 사라진다', () => {
+  const inp = fakeInputs();
+  inp.overrides.surface_links = [
+    { id: 'guard', surface: '경비원', titles: ['title_b', 'title_c'], to: 'entity:char_나', note: '시험' },
+    { id: 'tv', surface: 'TV 소리', titles: ['title_a'], to: 'entity:char_가', note: '시험' },
+  ];
+  const r = bake(inp);
+  assert.deepEqual(r.errors, []);
+  // 키만 바뀌고 이름·pair_key는 확정본 값 그대로
+  assert.deepEqual(r.one("SELECT subject_key, subject_name, pair_key FROM relations WHERE link_id = 'D1__002__002'"), { subject_key: 'entity:char_나', subject_name: '경비원', pair_key: 'entity:char_나 || gen:경비원' });
+  assert.equal(r.one("SELECT subject_key AS k FROM relations WHERE link_id = 'D1__002__001'").k, 'surface:경비원@title_a');
+  assert.deepEqual(r.one("SELECT node_key, name FROM relation_claimants WHERE link_id = 'D1__002__001'"), { node_key: 'entity:char_가', name: 'TV 소리' });
+  assert.equal(r.one("SELECT count(*) AS n FROM nodes WHERE node_key IN ('surface:경비원@title_b', 'surface:tv소리@title_a')").n, 0);
+  assert.equal(r.one("SELECT scope_titles AS s FROM nodes WHERE node_key = 'surface:경비원@title_a'").s, '["title_a"]');
+  // 이름 표: 이야기마다 사용자 별칭, 공개일은 근거 장면 가운데 가장 이른 것
+  assert.deepEqual(r.all("SELECT name, node_key, scope_title, first_release, source FROM names WHERE source IN ('guard', 'tv') ORDER BY source, scope_title"), [
+    { name: '경비원', node_key: 'entity:char_나', scope_title: 'title_b', first_release: '2024-02', source: 'guard' },
+    { name: '경비원', node_key: 'entity:char_나', scope_title: 'title_c', first_release: '2024-02', source: 'guard' },
+    { name: 'TV 소리', node_key: 'entity:char_가', scope_title: 'title_a', first_release: '2023-01-05', source: 'tv' },
+  ]);
+  assert.equal(r.all("SELECT * FROM names WHERE name_kind = 'surface' AND node_key = 'surface:경비원@title_b'").length, 0);
+  const g = r.report.hand_links.rules.find((x) => x.id === 'guard');
+  assert.deepEqual([g.records, g.link_ids, g.vanished_keys, g.names], [1, ['D1__002__002'], ['surface:경비원@title_b'], 2]);
+  // 끝점 둘이 같은 대상(char_나 → char_나)이 된 기록은 목록에만
+  assert.deepEqual(r.report.hand_links.self_loops.map((x) => x.link_id), ['D1__002__002']);
+  assert.ok(!r.report.surfaces.multi_title.some((x) => x.vk === '경비원'));
+  r.db.close();
+  const run = (links) => { const i = fakeInputs(); i.overrides.surface_links = links; const x = bake(i); x.db.close(); return x.errors.filter((e) => e.code === 'OVERRIDES').map((e) => e.msg); };
+  assert.ok(run([{ id: 'x', surface: '경비원', titles: ['title_b'], to: 'entity:char_나' }]).some((m) => m.includes('일부만 겹친다')));
+  assert.ok(run([{ id: 'x', surface: '경비원', titles: ['title_a'], to: 'entity:char_없음' }]).some((m) => m.includes('to 대상이 없다')));
+  assert.ok(run([{ id: 'x', surface: '없는이름', titles: ['title_a'], to: 'entity:char_가' }]).some((m) => m.includes('맞는 자리가 하나도 없다')));
+  assert.ok(run([{ id: 'x', surface: '경비원', titles: ['title_z'], to: 'entity:char_가' }]).some((m) => m.includes('이야기가 없다')));
+  assert.ok(run([{ id: 'x', surface: '경비원', titles: ['title_a'], to: 'entity:char_가' }, { id: 'y', surface: '경비원', titles: ['title_a'], to: 'entity:char_나' }]).some((m) => m.includes('다른 대상')));
+});
+
+test('kg: scoped_names — 이름 표에만 한 줄씩, 이미 있는 행은 한 줄만', () => {
+  const inp = fakeInputs();
+  inp.overrides.scoped_names = [{ id: 'nick', surface: '별명', titles: ['title_a', 'title_b'], to: 'entity:char_가', note: '시험' }];
+  const r = bake(inp);
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.all("SELECT scope_title, source, first_release FROM names WHERE name = '별명' AND node_key = 'entity:char_가' AND name_kind = 'alias_user' ORDER BY scope_title"), [
+    { scope_title: 'title_a', source: '#9', first_release: null },
+    { scope_title: 'title_b', source: 'nick', first_release: null },
+  ]);
+  const h = r.report.hand_links.rules[0];
+  assert.deepEqual([h.names, h.names_existing], [1, 1]);
+  // Pass 1 칸은 바꾸지 않는다
+  assert.deepEqual(r.one("SELECT node_key, resolved_by FROM appearances WHERE item_id = 'a_00__mnt_001'"), { node_key: 'entity:char_가', resolved_by: 'scoped_alias' });
+  r.db.close();
+  const run = (links) => { const i = fakeInputs(); i.overrides.scoped_names = links; const x = bake(i); x.db.close(); return x.errors.filter((e) => e.code === 'OVERRIDES').map((e) => e.msg); };
+  assert.ok(run([{ id: 'x', surface: '별명', titles: ['title_a'], to: 'entity:char_가' }]).some((m) => m.includes('맞는 자리가 하나도 없다')));
+  assert.ok(run([{ id: 'x', surface: '별명', titles: ['title_a'], to: 'entity:char_없음' }]).some((m) => m.includes('to 대상이 없다')));
+});
+
+test('kg: 손 연결 규칙이 하나도 없으면(빈 배열) 내용 해시가 같다', () => {
+  const a = bake(fakeInputs());
+  const inp = fakeInputs();
+  Object.assign(inp.overrides, { label_links: [], surface_links: [], scoped_names: [] });
+  const b = bake(inp);
+  assert.deepEqual(b.errors, []);
+  assert.equal(b.contentHash, a.contentHash);
+  for (const x of [a, b]) x.db.close();
 });

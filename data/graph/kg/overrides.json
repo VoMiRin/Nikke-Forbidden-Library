@@ -13,6 +13,61 @@
       "scene_range": [{ "title_id": "event_stories__star_anis", "from": "star_anis_00", "to": "star_anis_22" }],
       "split_scenes": [{ "scene_id": "star_anis_23", "line": 146 }],
       "note": "star_anis_23 L146부터 화자 머스탱은 한슨(신분 승계). 그 앞과 옛 이야기의 머스탱은 아버지(12-10 사용자 결정, 12-11 원문 확인)"
+    },
+    {
+      "id": "goddess_commander",
+      "from": "entity:char_지휘관",
+      "to": "entity:char_엔더슨",
+      "titles": ["event_lost_relics__old_tales_dialog", "event_lost_relics__white_memory", "character_episodes__홍련_흑영"],
+      "note": "세 이야기의 지휘관은 모두 갓데스 시절 지휘관(원문 확인 12-15: old_tales_dialog_01, white_memory_page_1001407·white_memory_19, hongryeon_blackshadow_00·01·04). 주인공 지휘관은 나오지 않는다. 사용자 결정 12-13"
+    }
+  ],
+  "label_links": [
+    {
+      "id": "hospital_girl_ch05",
+      "surface": "소녀",
+      "scenes": ["main_05_04"],
+      "to": "entity:char_닥터_마리아",
+      "note": "병원 소녀 = 닥터 마리아. 사용자 결정 12-13"
+    },
+    {
+      "id": "hospital_girl_ch48",
+      "surface": "소녀",
+      "scenes": ["chapter_48_04"],
+      "to": "entity:char_닥터_마리아",
+      "note": "병원 소녀 = 닥터 마리아(A-2는 온리 원으로 봄). 사용자 결정 12-13"
+    },
+    {
+      "id": "red_ash_girl",
+      "surface": "소녀",
+      "scenes": ["red_ash_19"],
+      "to": "entity:char_프리시아",
+      "note": "red_ash_19의 소녀 = 프리시아. 사용자 결정 12-13"
+    }
+  ],
+  "surface_links": [
+    {
+      "id": "goddess_commander_sf1",
+      "surface": "지휘관",
+      "titles": ["event_stories__red_ash", "event_lost_relics__red_ash_lost", "character_episodes__스노우_화이트_이노센트_데이즈", "character_episodes__라푼젤", "character_episodes__레드_후드"],
+      "to": "entity:char_엔더슨",
+      "note": "갓데스 시절 지휘관 = 엔더슨. 라푼젤·레드 후드 이야기의 지휘관 표면 끝점 3건(DR1__012__047·048·050)은 1차 침공 때 갓데스 스쿼드의 지휘관이고, 같은 이야기의 '최초의 지휘관'·'대장'은 A-2에서 이미 엔더슨이다. main_story__chapter_00의 지휘관(D1__004__001)은 직책을 말한 것이라 넣지 않는다. 사용자 결정 12-13"
+    },
+    {
+      "id": "goddess_commander_sf2",
+      "surface": "갓데스 스쿼드의 지휘관",
+      "titles": ["character_episodes__홍련_흑영", "event_lost_relics__old_tales_dialog", "event_lost_relics__red_ash_lost", "event_lost_relics__white_memory"],
+      "to": "entity:char_엔더슨",
+      "note": "갓데스 시절 지휘관 = 엔더슨. 사용자 결정 12-13"
+    }
+  ],
+  "scoped_names": [
+    {
+      "id": "goddess_commander_nm",
+      "surface": "지휘관",
+      "titles": ["event_stories__red_ash", "event_stories__old_tales", "event_lost_relics__red_ash_lost", "character_episodes__스노우_화이트_이노센트_데이즈", "character_episodes__라푼젤_퓨어_그레이스", "special_stories__nonsense_red"],
+      "to": "entity:char_엔더슨",
+      "note": "이 이야기들은 Pass 1이 이미 지휘관을 엔더슨으로 이었고 이름 표에만 없었다. nonsense_red_00의 지휘관은 주인공이라 label_links로 이야기 전체를 잇지 않는다. 사용자 결정 12-13"
     }
   ]
 }

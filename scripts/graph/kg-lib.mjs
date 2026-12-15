@@ -189,34 +189,56 @@ export const tableCountsOf = (dbOrPath) => {
 // 입력 읽기(파일은 여기서만 읽는다)
 
 const P = (...xs) => path.join(GRAPH_DATA_DIR, ...xs);
-export const INPUT_FILES = [
-  { path: P('manifest.json') },
-  { path: P('pass1', 'batches'), dir: true, filter: (f) => f.endsWith('.json') },
-  { path: P('pass1', 'by_title'), dir: true, filter: (f) => f.endsWith('.json') },
-  { path: P('entity_registry.json') },
-  { path: P('pass2', 'entities.json') },
-  { path: P('pass2', 'terms.json') },
-  { path: P('pass2', 'user_entity_merges.json') },
-  { path: P('pass2', 'a2', 'merged', 'A2_resolutions.json') },
-  { path: P('pass3', 'merged', 'manifest.json') },
-  { path: P('pass3', 'merged', 'verified_D_relations.json') },
-  { path: P('pass3', 'merged', 'verified_C_links.json') },
-  { path: P('pass3', 'merged', 'verified_B_identities.json') },
-  { path: P('pass3', 'merged', 'alternative_candidates.json') },
-  { path: P('pass3', 'merged', 'retracted_links.json') },
-  { path: P('pass2', 'c', 'merged', 'unresolved_hooks.json') },
-  { path: P('pass2', 'd', 'merged', 'D_relations.json') },
-  { path: P('pass2', 'd', 'merged', 'D_excluded_memos.json') },
-  { path: P('pass2', 'c', 'merged', 'C_unit_status.json') },
-  { path: P('release_dates.csv') },
-  { path: P('world_history_order.csv') },
-  { path: P('increments'), dir: true, filter: (f) => /^inc_\d{3}\.json$/.test(f) },
-  { path: P('pass3', 'main', 'reflect', 'check_report.md') },
-  { path: P('kg', 'overrides.json') },
-];
+const PASS3_MERGED_DIR = P('pass3', 'merged');
+const DEFAULT_CHECK_REPORT = P('pass3', 'main', 'reflect', 'check_report.md');
+
+/** 확정본 manifest에서 증분 번호·검사 보고서 경로를 읽는다. 칸이 없으면(본 실행 확정본) 예전 값 */
+export const pass3Settings = (pass3Manifest) => {
+  const no = pass3Manifest?.increment_no;
+  if (no != null && !Number.isInteger(no)) throw new Error(`확정본 manifest의 increment_no가 정수가 아니다: ${no}`);
+  let checkReport = DEFAULT_CHECK_REPORT;
+  if (pass3Manifest?.check_report != null) {
+    const p = path.resolve(ROOT_DIR, String(pass3Manifest.check_report));
+    const r = path.relative(ROOT_DIR, p);
+    if (!r || r.startsWith('..') || path.isAbsolute(r)) throw new Error(`확정본 manifest의 check_report가 저장소 밖을 가리킨다: ${pass3Manifest.check_report}`);
+    checkReport = p;
+  }
+  return { baseIncrement: no ?? PASS3_BASE_INCREMENT_NO, checkReport, hasSuperseded: Object.hasOwn(pass3Manifest?.files ?? {}, 'superseded_links.json') };
+};
+
+/** 입력 목록. 확정본 manifest(없으면 파일을 읽음)에 따라 검사 보고서·대체 목록이 달라진다 */
+export const inputFiles = (pass3Manifest = readJson(path.join(PASS3_MERGED_DIR, 'manifest.json'))) => {
+  const st = pass3Settings(pass3Manifest);
+  return [
+    { path: P('manifest.json') },
+    { path: P('pass1', 'batches'), dir: true, filter: (f) => f.endsWith('.json') },
+    { path: P('pass1', 'by_title'), dir: true, filter: (f) => f.endsWith('.json') },
+    { path: P('entity_registry.json') },
+    { path: P('pass2', 'entities.json') },
+    { path: P('pass2', 'terms.json') },
+    { path: P('pass2', 'user_entity_merges.json') },
+    { path: P('pass2', 'a2', 'merged', 'A2_resolutions.json') },
+    { path: P('pass3', 'merged', 'manifest.json') },
+    { path: P('pass3', 'merged', 'verified_D_relations.json') },
+    { path: P('pass3', 'merged', 'verified_C_links.json') },
+    { path: P('pass3', 'merged', 'verified_B_identities.json') },
+    { path: P('pass3', 'merged', 'alternative_candidates.json') },
+    { path: P('pass3', 'merged', 'retracted_links.json') },
+    ...(st.hasSuperseded ? [{ path: P('pass3', 'merged', 'superseded_links.json') }] : []),
+    { path: P('pass2', 'c', 'merged', 'unresolved_hooks.json') },
+    { path: P('pass2', 'd', 'merged', 'D_relations.json') },
+    { path: P('pass2', 'd', 'merged', 'D_excluded_memos.json') },
+    { path: P('pass2', 'c', 'merged', 'C_unit_status.json') },
+    { path: P('release_dates.csv') },
+    { path: P('world_history_order.csv') },
+    { path: P('increments'), dir: true, filter: (f) => /^inc_\d{3}\.json$/.test(f) },
+    { path: st.checkReport },
+    { path: P('kg', 'overrides.json') },
+  ];
+};
 
 /** 입력 경로(저장소 기준) → sha256. 폴더는 파일 이름순으로 이어 붙인 내용의 해시 하나 */
-export const inputHashes = (files = INPUT_FILES) => {
+export const inputHashes = (files = inputFiles()) => {
   const out = {};
   for (const f of files) {
     if (f.dir) {
@@ -281,8 +303,10 @@ export const loadInputs = ({ withPublicDiff = true } = {}) => {
     if (!lines) throw new Error(`${sid}: 배치 입력에서 원문을 찾지 못했다`);
     corpus.scenes.set(sid, { scene_id: sid, title_id: m.title_id, sub_title: m.sub_title, source_sha256: ms.source_sha256, route: ms.route ?? null, mgt: m.mgt, lines });
   }
-  const pass3Dir = P('pass3', 'merged');
+  const pass3Dir = PASS3_MERGED_DIR;
   const pass3Manifest = readJson(path.join(pass3Dir, 'manifest.json'));
+  const st = pass3Settings(pass3Manifest);
+  const kgManifest = readJsonIfExists(path.join(KG_DIR, 'manifest.json'));
   const pass3FileHashes = {};
   for (const name of Object.keys(pass3Manifest.files ?? {})) {
     const p = path.join(pass3Dir, name);
@@ -303,6 +327,7 @@ export const loadInputs = ({ withPublicDiff = true } = {}) => {
       B: readJson(path.join(pass3Dir, 'verified_B_identities.json')).links,
       alternatives: readJson(path.join(pass3Dir, 'alternative_candidates.json')).links,
       retracted: readJson(path.join(pass3Dir, 'retracted_links.json')).links.map((x) => x.link_id),
+      superseded: st.hasSuperseded ? readJson(path.join(pass3Dir, 'superseded_links.json')).links.map((x) => x.link_id) : [],
     },
     pass3Manifest,
     pass3ManifestSha256: sha256(fs.readFileSync(path.join(pass3Dir, 'manifest.json'))),
@@ -314,10 +339,11 @@ export const loadInputs = ({ withPublicDiff = true } = {}) => {
     releaseDates: loadReleaseDates(),
     historyRows: parseCsv(fs.readFileSync(P('world_history_order.csv'), 'utf8')),
     scopes: loadScopes(),
-    pass3BaseIncrement: PASS3_BASE_INCREMENT_NO,
-    checkWarnings: parseCheckWarnings(fs.readFileSync(P('pass3', 'main', 'reflect', 'check_report.md'), 'utf8')),
+    pass3BaseIncrement: st.baseIncrement,
+    checkWarnings: parseCheckWarnings(fs.readFileSync(st.checkReport, 'utf8')),
     overrides: readJson(P('kg', 'overrides.json')),
-    inputHashes: inputHashes(),
+    inputHashes: inputHashes(inputFiles(pass3Manifest)),
+    prevCounts: kgManifest?.counts ?? null,
     externalKnownKeys: [...knownKeys().keys].sort(cmpStr),
   };
   inputs.publicDiff = withPublicDiff ? publicScriptDiff(corpus) : null;
@@ -345,8 +371,6 @@ const makeUF = (cmp = cmpStr) => {
   };
   return { find, union, keys: () => [...parent.keys()] };
 };
-
-const EXPECTED = { scenes: 5749, titles: 676, scene_lines: 707617, D: 11729, C: 4449, B: 404, registry: 415, official: 490, terms: 925, a2: 43270, open_hooks: 634 };
 
 /**
  * 입력 객체로 dbPath에 그래프를 굽는다. 반환: { errors, warnings, counts, contentHash, report }
@@ -532,6 +556,63 @@ export const bakeGraph = (inputs, dbPath) => {
     return res;
   };
 
+  // --- 손 연결(label_links·surface_links·scoped_names) ---
+  const ruleIds = new Set();
+  const checkRuleId = (id, kind) => {
+    if (!id) err('OVERRIDES', `${kind}: id가 없는 규칙이 있다`);
+    else if (ruleIds.has(id)) err('OVERRIDES', `규칙 id가 겹친다: ${id}`);
+    ruleIds.add(id);
+  };
+  for (const r of ov.scene_entity_rules ?? []) checkRuleId(r.id, 'scene_entity_rules');
+  const HAND_KINDS = ['label_links', 'surface_links', 'scoped_names'];
+  const hand = []; // { id, kind, surface, vk, to, scenes, titles, stats }
+  const labelAt = new Map(); // `${scene}\u0000${vk}` → 규칙
+  const titleRuleAt = new Map(); // `${title}\u0000${vk}` → 규칙(surface_links·scoped_names)
+  const surfLinksByVk = new Map(); // vk → [surface_links 규칙]
+  const P1_LABELS = [['present_in_scene', 'speaker_label'], ['remote_or_voice_only', 'speaker_label'], ['present_silent', 'name'], ['mentioned_only', 'surface_text']];
+  for (const kind of HAND_KINDS) {
+    const list = ov[kind] ?? [];
+    if (!Array.isArray(list)) { err('OVERRIDES', `${kind}가 배열이 아니다`); continue; }
+    for (const x of list) {
+      checkRuleId(x.id, kind);
+      const where = `${kind} ${x.id}`;
+      const vk = variantKey(x.surface ?? '');
+      let ok = true;
+      if (!vk) { err('OVERRIDES', `${where}: 이름이 비었다`); ok = false; }
+      if (!known.has(x.to)) { err('OVERRIDES', `${where}: to 대상이 없다 ${x.to}`); ok = false; }
+      const scenes = [];
+      const titles = [];
+      if (kind === 'label_links') {
+        if (!(x.scenes ?? []).length) { err('OVERRIDES', `${where}: 장면이 없다`); ok = false; }
+        for (const sid of x.scenes ?? []) {
+          if (!sceneTitle.has(sid)) { err('OVERRIDES', `${where}: 장면이 없다 ${sid}`); ok = false; continue; }
+          scenes.push(sid);
+          const p = p1Scene.get(sid)?.participants ?? {};
+          const fixed = [...P1_LABELS.flatMap(([col, lab]) => (p[col] ?? []).map((it) => [it, it[lab]])), ...(p.document_author ? [[p.document_author, p.document_author.name]] : [])]
+            .filter(([it, lab]) => it.entity_id && variantKey(lab ?? '') === vk);
+          if (vk && fixed.length) { err('OVERRIDES', `${where}: ${sid}에 entity_id가 적힌 같은 이름표가 있다(${fixed.map(([it]) => it.item_id).join(', ')}) — scene_entity_rules를 쓴다`); ok = false; }
+        }
+      } else {
+        if (!(x.titles ?? []).length) { err('OVERRIDES', `${where}: 이야기가 없다`); ok = false; }
+        for (const tid of x.titles ?? []) {
+          if (!titleOrder.has(tid)) { err('OVERRIDES', `${where}: 이야기가 없다 ${tid}`); ok = false; continue; }
+          titles.push(tid);
+        }
+      }
+      if (!ok) continue;
+      const h = { id: x.id, kind, surface: x.surface, vk, to: x.to, scenes, titles, stats: { appearances: 0, p1_fields: 0, a2_dropped: 0, records: new Set(), names: 0, names_existing: 0, vanished: [] } };
+      const at = kind === 'label_links' ? labelAt : titleRuleAt;
+      for (const s of kind === 'label_links' ? scenes : titles) {
+        const k = `${s}\u0000${vk}`;
+        const prev = at.get(k);
+        if (prev && prev.to !== h.to) err('OVERRIDES', `${where}: ${prev.id}와 같은 이름(${x.surface})·${kind === 'label_links' ? '장면' : '이야기'}(${s})에 다른 대상을 준다`);
+        else if (!prev) at.set(k, h);
+      }
+      if (kind === 'surface_links') { if (!surfLinksByVk.has(vk)) surfLinksByVk.set(vk, []); surfLinksByVk.get(vk).push(h); }
+      hand.push(h);
+    }
+  }
+
   // --- 기록 제외 판정(5절) ---
   const revalScenes = new Map();
   for (const s of inputs.scopes ?? []) {
@@ -556,9 +637,12 @@ export const bakeGraph = (inputs, dbPath) => {
       seen.add(r.link_id);
     }
   }
+  const superseded = new Set(inputs.verified.superseded ?? []);
   for (const kind of ['D', 'C', 'B']) for (const r of inputs.verified[kind]) {
     if (dupRecs.has(r)) continue;
     if (retracted.has(r.link_id)) err('RETRACTED', `${kind} ${r.link_id}: 철회된 기록이 확정본에 있다`);
+    if (superseded.has(r.link_id)) err('SUPERSEDED', `${kind} ${r.link_id}: 대체된 번호가 확정본에 살아 있다`);
+    for (const p of r.prev_link_ids ?? []) if (superseded.has(p)) err('SUPERSEDED', `${kind} ${r.link_id}: 앞 기록 ${p}이 대체된 번호다`);
     if (r.pass3_status === 'split_pending') err('SPLIT_PENDING', `${kind} ${r.link_id}: split_pending이 남아 있다`);
     const ev = evidenceOf(kind, r);
     const reval = ev.filter((e) => revalScenes.has(e.scene_id));
@@ -616,35 +700,62 @@ export const bakeGraph = (inputs, dbPath) => {
       }
       if (!titles) titles = memoTitles(r);
       if (!titles.length) { err('UNRESOLVED_REF', `D ${r.link_id} ${side}: 이름만 있는 끝점 '${x.name}'의 이야기를 정하지 못함(메모 장면 없음)`); continue; }
-      surfOcc.push({ link_id: r.link_id, side, seq, name: x.name, vk, form, titles });
+      // 손 연결(surface_links): 이야기가 모두 규칙 안이면 표면 대상 대신 규칙의 대상
+      let link = null;
+      for (const h of surfLinksByVk.get(vk) ?? []) {
+        const inside = titles.filter((t) => h.titles.includes(t));
+        if (inside.length === titles.length) { if (!link) link = h; } else if (inside.length) err('OVERRIDES', `surface_links ${h.id}: D ${r.link_id} ${side} '${x.name}'의 이야기가 일부만 겹친다(${titles.join(', ')})`);
+      }
+      surfOcc.push({ link_id: r.link_id, side, seq, name: x.name, vk, form, titles, link });
     }
   }
-  const surfUF = makeUF((a, b) => {
-    const [, ta] = a.split('\u0000');
-    const [, tb] = b.split('\u0000');
-    return byTitleOrder(ta, tb);
-  });
-  const unionedBy = new Map(); // 묶음 대표 → 기록 ID
-  for (const o of surfOcc) {
-    if (globalSurfaces.has(o.vk)) continue;
-    for (const t of o.titles) surfUF.find(`${o.vk}\u0000${t}`);
-    for (let i = 1; i < o.titles.length; i++) surfUF.union(`${o.vk}\u0000${o.titles[0]}`, `${o.vk}\u0000${o.titles[i]}`);
-  }
-  for (const o of surfOcc) {
-    if (globalSurfaces.has(o.vk)) { o.key = `surface:${o.vk}`; continue; }
-    const rep = surfUF.find(`${o.vk}\u0000${o.titles[0]}`);
-    o.key = `surface:${o.vk}@${rep.split('\u0000')[1]}`;
-    if (o.titles.length > 1) { if (!unionedBy.has(o.key)) unionedBy.set(o.key, new Set()); unionedBy.get(o.key).add(o.link_id); }
-  }
-  const surfScope = new Map(); // key → Set(title)
-  for (const k of surfUF.keys()) {
-    const [vk, t] = k.split('\u0000');
-    const key = `surface:${vk}@${surfUF.find(k).split('\u0000')[1]}`;
-    if (!surfScope.has(key)) surfScope.set(key, new Set());
-    surfScope.get(key).add(t);
+  /** 이름만 있는 끝점을 이름·이야기로 묶어 키를 매긴다 */
+  const groupSurfaces = (occs) => {
+    const uf = makeUF((a, b) => {
+      const [, ta] = a.split('\u0000');
+      const [, tb] = b.split('\u0000');
+      return byTitleOrder(ta, tb);
+    });
+    for (const o of occs) {
+      if (globalSurfaces.has(o.vk)) continue;
+      for (const t of o.titles) uf.find(`${o.vk}\u0000${t}`);
+      for (let i = 1; i < o.titles.length; i++) uf.union(`${o.vk}\u0000${o.titles[0]}`, `${o.vk}\u0000${o.titles[i]}`);
+    }
+    const keyOf = new Map();
+    const unioned = new Map(); // 묶음 대표 → 기록 ID
+    for (const o of occs) {
+      if (globalSurfaces.has(o.vk)) { keyOf.set(o, `surface:${o.vk}`); continue; }
+      const key = `surface:${o.vk}@${uf.find(`${o.vk}\u0000${o.titles[0]}`).split('\u0000')[1]}`;
+      keyOf.set(o, key);
+      if (o.titles.length > 1) { if (!unioned.has(key)) unioned.set(key, new Set()); unioned.get(key).add(o.link_id); }
+    }
+    const scope = new Map(); // key → Set(title)
+    for (const k of uf.keys()) {
+      const [vk, t] = k.split('\u0000');
+      const key = `surface:${vk}@${uf.find(k).split('\u0000')[1]}`;
+      if (!scope.has(key)) scope.set(key, new Set());
+      scope.get(key).add(t);
+    }
+    return { keyOf, unioned, scope };
+  };
+  const freeOcc = surfOcc.filter((o) => !o.link);
+  const linkedOcc = surfOcc.filter((o) => o.link);
+  const grouped = groupSurfaces(freeOcc);
+  for (const o of freeOcc) o.key = grouped.keyOf.get(o);
+  for (const o of linkedOcc) { o.key = o.link.to; o.link.stats.records.add(o.link_id); }
+  const unionedBy = grouped.unioned;
+  const surfScope = grouped.scope;
+  if (linkedOcc.length) {
+    // 규칙이 없었으면 생겼을 표면 대상 가운데 사라진 키
+    const all = groupSurfaces(surfOcc);
+    const freeKeys = new Set(freeOcc.map((o) => o.key));
+    for (const o of linkedOcc) {
+      const k = all.keyOf.get(o);
+      if (!freeKeys.has(k) && !o.link.stats.vanished.includes(k)) o.link.stats.vanished.push(k);
+    }
   }
   const surfByKey = new Map();
-  for (const o of surfOcc) { if (!surfByKey.has(o.key)) surfByKey.set(o.key, []); surfByKey.get(o.key).push(o); }
+  for (const o of freeOcc) { if (!surfByKey.has(o.key)) surfByKey.set(o.key, []); surfByKey.get(o.key).push(o); }
   const surfKeyOf = new Map(surfOcc.map((o) => [`${o.link_id}|${o.side}|${o.seq}`, o.key]));
   const surfOccByLink = new Map();
   for (const o of surfOcc) { if (!surfOccByLink.has(o.link_id)) surfOccByLink.set(o.link_id, []); surfOccByLink.get(o.link_id).push(o); }
@@ -764,6 +875,8 @@ export const bakeGraph = (inputs, dbPath) => {
         m.set(vk, { key, by });
         tn.add(lateKey(key));
       };
+      // 손 연결(label_links)이 가장 먼저. 장면 범위 규칙은 입히지 않는다
+      for (const h of hand) if (h.kind === 'label_links' && h.scenes.includes(s.scene_id) && labelAt.get(`${s.scene_id}\u0000${h.vk}`) === h) { m.set(h.vk, { key: h.to, by: 'label_link', noRule: true, link: h }); tn.add(h.to); }
       const p = s.participants ?? {};
       for (const x of p.present_in_scene ?? []) if (x.entity_id) put(x.speaker_label, preEntity(x.entity_id), 'participants');
       for (const x of p.remote_or_voice_only ?? []) if (x.entity_id) put(x.speaker_label, preEntity(x.entity_id), 'participants');
@@ -875,6 +988,8 @@ export const bakeGraph = (inputs, dbPath) => {
   };
   const surfFirst = new Map(); // `${name}|${key}` → Set(scene) (근거 장면)
   const surfSource = new Map();
+  const linkNames = new Map(); // `${규칙}\u0000${name}` → { h, name, titles, scenes } (surface_links 이름)
+  const linkSelfLoops = []; // 손 연결로 끝점 둘이 같은 대상이 된 기록
   for (const r of live.D) {
     const where = `D ${r.link_id}`;
     const endKey = (side) => {
@@ -884,6 +999,7 @@ export const bakeGraph = (inputs, dbPath) => {
     };
     const sk = endKey('subject');
     const tk = endKey('target');
+    if (sk && sk === tk && (surfOccByLink.get(r.link_id) ?? []).some((o) => o.link && o.side !== 'claimant')) linkSelfLoops.push({ link_id: r.link_id, node_key: sk, relation_type: r.relation_type });
     const ev = evidenceOf('D', r);
     const tlv = (r.timeline_info ?? []).map((x) => x.history_order).filter((x) => typeof x === 'number');
     const rr = releaseRange(ev);
@@ -901,6 +1017,13 @@ export const bakeGraph = (inputs, dbPath) => {
     if (r.rationale) ftsItems.push([r.rationale, 'relation', r.link_id]);
     // 이름만 있는 끝점의 근거 장면(names.first_release)
     for (const o of surfOccByLink.get(r.link_id) ?? []) {
+      if (o.link) {
+        const k = `${o.link.id}\u0000${o.name}`;
+        if (!linkNames.has(k)) linkNames.set(k, { h: o.link, name: o.name, titles: new Set(), scenes: new Set() });
+        for (const t of o.titles) linkNames.get(k).titles.add(t);
+        for (const e of ev) linkNames.get(k).scenes.add(e.scene_id);
+        continue;
+      }
       const k = `${o.name}|${o.key}`;
       if (!surfFirst.has(k)) surfFirst.set(k, new Set());
       for (const e of ev) surfFirst.get(k).add(e.scene_id);
@@ -1064,6 +1187,7 @@ export const bakeGraph = (inputs, dbPath) => {
       if (r.skip) return { key: null, by: null };
       if (!r.key) { bumpUnres(col); if (r.by) bumpBy(col, r.by); return { key: null, by: r.by }; }
       bumpBy(col, r.by);
+      if (r.link) r.link.stats.p1_fields += 1;
       const res = applyRules(r.key, sid, line, r.noRule);
       if (res[0].how === 'both') { ruleStats.p1_fields_split_no_line += 1; return { key: res[0].key, by: r.by }; }
       if (res[0].how === 'rule') ruleStats.p1_fields_by_col[col] = (ruleStats.p1_fields_by_col[col] ?? 0) + 1;
@@ -1112,7 +1236,7 @@ export const bakeGraph = (inputs, dbPath) => {
         if (!key) bumpUnres('appearance');
       } else {
         const r = resolveName(s, label);
-        if (r.key) { key = r.key; by = r.by; noRule = Boolean(r.noRule); bumpBy('appearance', by); } else { by = r.by; if (!r.skip) { bumpUnres('appearance'); if (r.by) bumpBy('appearance', r.by); } }
+        if (r.key) { key = r.key; by = r.by; noRule = Boolean(r.noRule); bumpBy('appearance', by); if (r.link) r.link.stats.appearances += 1; } else { by = r.by; if (!r.skip) { bumpUnres('appearance'); if (r.by) bumpBy('appearance', r.by); } }
       }
       const res = key ? applyRules(key, sid, ls, noRule) : [{ key: null, how: null }];
       for (const x of res) {
@@ -1145,7 +1269,10 @@ export const bakeGraph = (inputs, dbPath) => {
     if (!key0 || !nodes.has(lateKey(key0))) continue;
     const line = itemById.get(r.item_id)?.obj?.line_start ?? null;
     const res = applyRules(key0, r.scene_id, line);
+    const lk = labelAt.get(`${r.scene_id}\u0000${variantKey(r.surface)}`);
     for (const x of res) {
+      // 손 연결이 그 장면의 그 표기를 다른 대상에 이었으면 이 판정은 이름 표에 남기지 않는다
+      if (lk && x.key !== lk.to) { lk.stats.a2_dropped += 1; continue; }
       if (r.link_type === 'alias' || r.link_type === 'new_entity') confirm(r.surface, x.key, r.scene_id);
       if (r.link_type !== 'alias') continue;
       if (x.how === 'rule') ruleStats.alias_a2_changed += 1;
@@ -1209,6 +1336,22 @@ export const bakeGraph = (inputs, dbPath) => {
     const key = refToKey(a.to);
     if (!key) continue;
     for (const t of a.title_ids ?? []) putName(a.surface, key, 'alias_user', t, nn(a.approval_id), firstFromConfirmed(a.surface, key, t));
+  }
+  // 손 연결 이름(alias_user). 같은 행이 이미 있으면 한 줄만
+  const putHandName = (h, name, t, fr) => {
+    const had = names.has(`${name}\u0000${h.to}\u0000alias_user\u0000${t}`);
+    putName(name, h.to, 'alias_user', t, h.id, fr);
+    if (had) h.stats.names_existing += 1; else h.stats.names += 1;
+  };
+  for (const h of hand) if (h.kind === 'label_links') for (const t of [...new Set(h.scenes.map((sid) => sceneTitle.get(sid)))].sort(byTitleOrder)) putHandName(h, h.surface, t, null);
+  for (const x of [...linkNames.values()].sort((a, b) => cmpStr(`${a.h.id}|${a.name}`, `${b.h.id}|${b.name}`))) {
+    const fr = minStr([...x.scenes].map(sceneRelease));
+    for (const t of [...x.titles].sort(byTitleOrder)) putHandName(x.h, x.name, t, fr);
+  }
+  for (const h of hand) if (h.kind === 'scoped_names') for (const t of h.titles) putHandName(h, h.surface, t, firstFromConfirmed(h.surface, h.to, t));
+  for (const h of hand) {
+    const used = h.kind === 'label_links' ? h.stats.appearances + h.stats.p1_fields : h.kind === 'surface_links' ? h.stats.records.size : h.stats.names;
+    if (!used) err('OVERRIDES', `${h.kind} ${h.id}: 맞는 자리가 하나도 없다(${h.kind === 'scoped_names' ? '더한 이름 행 없음' : h.kind === 'surface_links' ? '잡힌 기록 없음' : '등장 행·Pass 1 칸 없음'})`);
   }
   for (const x of identityNames.sort((a, b) => cmpStr(a.link_id, b.link_id))) {
     const k = `${x.name}\u0000${x.key}\u0000identity_b\u0000${x.title}`;
@@ -1414,14 +1557,19 @@ export const bakeGraph = (inputs, dbPath) => {
     scenes: corpus.scenes.size, titles: corpus.titles.length, scene_lines: lineTotal, D: inputs.verified.D.length, C: inputs.verified.C.length, B: inputs.verified.B.length,
     registry: inputs.registry.size, official: (official.entities ?? []).length, terms: terms.length, a2: (inputs.a2 ?? []).length, open_hooks: (inputs.unresolvedHooks ?? []).length,
   };
-  const diffs = Object.entries(EXPECTED).filter(([k, v]) => inputCounts[k] !== v).map(([k, v]) => ({ key: k, expected: v, actual: inputCounts[k] }));
+  // 지난 굽기(지금 쓰는 그래프의 manifest.json counts)와 행 수가 다른 표
+  const prev = inputs.prevCounts ?? null;
+  const prevDiffs = prev ? [...new Set([...Object.keys(prev), ...Object.keys(counts)])].sort(cmpStr)
+    .map((t) => ({ table: t, prev: prev[t] ?? null, now: counts[t] ?? null }))
+    .filter((x) => x.prev !== x.now)
+    .map((x) => ({ ...x, diff: x.prev != null && x.now != null ? x.now - x.prev : null })) : null;
   const levelCounts = {};
   for (const v of levelOf.values()) levelCounts[v] = (levelCounts[v] ?? 0) + 1;
-  const treasure = corpus.titles.filter((t) => t.category === 'treasure_story').map((t) => t.title_id);
-  const levelExpect = treasure.every((t) => levelOf.get(t) === 'pass1') && [...levelOf].filter(([t]) => !treasure.includes(t)).every(([, v]) => v === 'pass3') && treasure.length === 21;
-  // 4번: 여러 이야기에 걸친 이름만 있는 끝점(이름 열쇠별)
+  // 확정본이 다룬 증분까지의 이야기는 모두 pass3, 그 뒤 증분의 새 이야기만 예외
+  const levelExpect = [...levelOf].filter(([t]) => !pendingTitles.has(t)).every(([, v]) => v === 'pass3');
+  // 4번: 여러 이야기에 걸친 이름만 있는 끝점(이름 열쇠별). 손 연결로 대상에 이은 것은 뺀다
   const byVk = new Map();
-  for (const o of surfOcc) { if (!byVk.has(o.vk)) byVk.set(o.vk, []); byVk.get(o.vk).push(o); }
+  for (const o of freeOcc) { if (!byVk.has(o.vk)) byVk.set(o.vk, []); byVk.get(o.vk).push(o); }
   const nodeName = (k) => nodes.get(k)?.name ?? k;
   const dById = liveD;
   const multiTitle = [];
@@ -1455,16 +1603,21 @@ export const bakeGraph = (inputs, dbPath) => {
     content_hash: contentHash,
     counts,
     input_counts: inputCounts,
-    expected_diffs: diffs,
+    prev_count_diffs: prevDiffs,
     excluded: excluded.map((x) => ({ ...x })).sort((a, b) => cmpStr(`${a.kind}|${a.link_id}`, `${b.kind}|${b.link_id}`)),
     quote_check: quoteStats,
-    graph_levels: { counts: levelCounts, not_pass3: corpus.titles.filter((t) => levelOf.get(t.title_id) !== 'pass3').map((t) => ({ title_id: t.title_id, level: levelOf.get(t.title_id), why: levelWhy.get(t.title_id) ?? null })), matches_expectation: levelExpect },
-    surfaces: { endpoint_forms: surfForms, endpoints: surfOcc.filter((o) => o.side !== 'claimant').length, claimants: surfOcc.filter((o) => o.side === 'claimant').length, nodes: surfByKey.size, multi_title: multiTitle, unions, global_surfaces: [...globalSurfaces].sort(cmpStr) },
+    graph_levels: { counts: levelCounts, not_pass3: corpus.titles.filter((t) => levelOf.get(t.title_id) !== 'pass3').map((t) => ({ title_id: t.title_id, level: levelOf.get(t.title_id), why: levelWhy.get(t.title_id) ?? null })), matches_expectation: levelExpect, base_increment: inputs.pass3BaseIncrement, pending_titles: [...pendingTitles].sort(byTitleOrder) },
+    surfaces: { endpoint_forms: surfForms, endpoints: surfOcc.filter((o) => o.side !== 'claimant').length, claimants: surfOcc.filter((o) => o.side === 'claimant').length, linked: linkedOcc.length, nodes: surfByKey.size, multi_title: multiTitle, unions, global_surfaces: [...globalSurfaces].sort(cmpStr) },
     provisional: [...provByKey].sort(([a], [b]) => cmpStr(a, b)).map(([key, occ]) => ({ node_key: key, name: occ[0].name, title_id: occ[0].title_id, link_ids: occ.map((o) => o.link_id).sort(cmpStr) })),
     ambiguous_names: { count: ambiguous.length, top: ambiguous.slice(0, 30) },
     unnamed_nodes: unnamed,
     merged_labels: mergedLabels,
     scene_rules: { rules: rules.map((r) => ({ id: r.id, from: r.from, to: r.to, titles: r.titles, scenes: r.scope.size })), stats: ruleStats },
+    hand_links: {
+      rules: hand.map((h) => ({ id: h.id, kind: h.kind, surface: h.surface, to: h.to, scenes: h.scenes, titles: h.titles, appearances: h.stats.appearances, p1_fields: h.stats.p1_fields, a2_dropped: h.stats.a2_dropped,
+        records: h.stats.records.size, link_ids: [...h.stats.records].sort(cmpStr), names: h.stats.names, names_existing: h.stats.names_existing, vanished_keys: [...h.stats.vanished].sort(cmpStr) })),
+      self_loops: linkSelfLoops.sort((a, b) => cmpStr(a.link_id, b.link_id)),
+    },
     hook_clusters: { mode: hookMode, modes: Object.fromEntries(HOOK_MODES.map((m) => [m, clusterModes[m].summary])) },
     p1_resolution: resolveStats,
     alternatives: { by_kind: altCount, unknown: altUnknown },

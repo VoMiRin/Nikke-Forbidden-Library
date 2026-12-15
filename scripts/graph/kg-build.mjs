@@ -64,10 +64,19 @@ export const reportMarkdown = (rep) => {
   for (const [k, v] of Object.entries(rep.counts).sort(([a], [b]) => cmpStr(a, b))) p(`| ${k} | ${v} | ${rep.table_bytes?.[k] != null ? mb(rep.table_bytes[k]) : '-'} |`);
   if (rep.table_bytes?.fts_lines != null) p(`| fts_lines(원문 색인) | - | ${mb(rep.table_bytes.fts_lines)} |`);
   p();
-  p('### 지시서 3절 "지금 수"와 다른 것');
+  p('### 지난 굽기와 다른 것');
   p();
-  if (!rep.expected_diffs.length) p('- 없음(장면·이야기·원문 줄·확정본 D·C·B·등록부·공식 표·표기 묶음·A-2 판정·미해결 단서 모두 같음)');
-  for (const d of rep.expected_diffs) p(`- ${d.key}: 지시서 ${d.expected} → 지금 ${d.actual}`);
+  const pd0 = rep.prev_count_diffs;
+  if (!pd0) p('- 지난 굽기 없음(data/graph/kg/manifest.json에 counts가 없다)');
+  else if (!pd0.length) p('- 없음(표별 행 수가 지금 쓰는 그래프와 모두 같음)');
+  else {
+    p('| 표 | 지난 행 | 지금 행 | 차이 |');
+    p('|---|---|---|---|');
+    for (const d of pd0) p(`| ${d.table} | ${d.prev ?? '-'} | ${d.now ?? '-'} | ${d.diff == null ? '-' : d.diff > 0 ? `+${d.diff}` : d.diff} |`);
+  }
+  p();
+  const ic = rep.input_counts;
+  p(`- 입력 수: 장면 ${ic.scenes} · 이야기 ${ic.titles} · 원문 줄 ${ic.scene_lines} · 확정본 D ${ic.D} · C ${ic.C} · B ${ic.B} · 등록부 ${ic.registry} · 공식 표 ${ic.official} · 표기 묶음 ${ic.terms} · A-2 판정 ${ic.a2} · 미해결 단서 ${ic.open_hooks}`);
   p(`- 근거 인용 대조: 기록 근거 ${rep.quote_check.checked}줄 묶음 대조, 안 맞는 기록 ${rep.quote_check.mismatched} · 대안 근거 ${rep.quote_check.alt_checked} 대조, 안 맞음 ${rep.quote_check.alt_mismatched}(경고)`);
   p();
   // 2
@@ -80,7 +89,8 @@ export const reportMarkdown = (rep) => {
   p('## 3. 이야기별 반영 단계');
   p();
   p(`- ${Object.entries(rep.graph_levels.counts).sort(([a], [b]) => cmpStr(a, b)).map(([k, v]) => `${k} ${v}`).join(' · ')}`);
-  p(`- 기대값(애장품 21 = pass1, 나머지 pass3)과 ${rep.graph_levels.matches_expectation ? '같음' : '**다름**'}`);
+  const gl = rep.graph_levels;
+  p(`- 기대값(Pass 3 확정본이 다룬 증분 ${gl.base_increment}까지의 이야기는 모두 pass3, 그 뒤 증분의 새 이야기 ${gl.pending_titles.length}개만 예외)과 ${gl.matches_expectation ? '같음' : '**다름**'}`);
   p();
   if (rep.graph_levels.not_pass3.length) {
     p('| 이야기 | 단계 | 까닭 |');
@@ -92,7 +102,7 @@ export const reportMarkdown = (rep) => {
   const s = rep.surfaces;
   p('## 4. 이름만 있는 끝점 — 사용자 확인용');
   p();
-  p(`- 끝점 ${s.endpoints}곳(${Object.entries(s.endpoint_forms).sort(([a], [b]) => cmpStr(a, b)).map(([k, v]) => `${FORM_NAME[k] ?? k} ${v}`).join(' · ')}) · 주장한 사람 ${s.claimants}곳 · 대상 ${s.nodes}개 · 전체 대상으로 둔 이름(global_surfaces) ${s.global_surfaces.length}`);
+  p(`- 끝점 ${s.endpoints}곳(${Object.entries(s.endpoint_forms).sort(([a], [b]) => cmpStr(a, b)).map(([k, v]) => `${FORM_NAME[k] ?? k} ${v}`).join(' · ')}) · 주장한 사람 ${s.claimants}곳 · 대상 ${s.nodes}개 · 전체 대상으로 둔 이름(global_surfaces) ${s.global_surfaces.length} · 손 연결(surface_links)로 대상에 이은 곳 ${s.linked ?? 0}(아래 표에서 뺌)`);
   p(`- 여러 이야기에 나오는 이름 **${s.multi_title.length}개**. \`global_surfaces\`에 넣을 이름을 사용자가 정한다(넣으면 전체에서 한 대상).`);
   p();
   p('| 이름 | 키 꼴 | 이야기 수 | 기록 수 | 이야기 | 대표 기록 |');
@@ -132,6 +142,25 @@ export const reportMarkdown = (rep) => {
   const st = rep.scene_rules.stats;
   p(`- p1_items 칸별 바꿈: ${Object.entries(st.p1_fields_by_col ?? {}).sort(([a], [b]) => cmpStr(a, b)).map(([k, v]) => `${k} ${v}`).join(' · ') || '-'}`);
   p(`- 출연 행 to로 바꿈 ${st.appearances_changed} · 줄 없는 나눔 장면 출연(두 대상) ${st.appearances_both}행 · p1_items 칸 바꿈 ${st.p1_fields_changed} · 줄 없어 못 가른 p1 칸 ${st.p1_fields_split_no_line} · A-2 별칭 대상 바꿈 ${st.alias_a2_changed} · scene_rule 이름 ${st.names_added}`);
+  p();
+  // 8-2: 손 연결
+  const hl = rep.hand_links ?? { rules: [], self_loops: [] };
+  p(`### 손 연결 (${hl.rules.length})`);
+  p();
+  if (!hl.rules.length) p('- 없음');
+  else {
+    p('| 규칙 | 종류 | 이름 → 대상 | 바뀐 자리 | 사라진 표면 대상 |');
+    p('|---|---|---|---|---|');
+    for (const r of hl.rules) {
+      const where = r.kind === 'label_links' ? `장면 ${r.scenes.join(', ')}` : `이야기 ${r.titles.length}`;
+      const nm = `이름 행 ${r.names}${r.names_existing ? `(이미 있음 ${r.names_existing})` : ''}`;
+      const changed = r.kind === 'label_links' ? `등장 행 ${r.appearances} · Pass 1 칸 ${r.p1_fields} · 뺀 A-2 판정 ${r.a2_dropped} · ${nm}`
+        : r.kind === 'surface_links' ? `기록 ${r.records}: ${r.link_ids.join(', ')} · ${nm}` : nm;
+      p(`| ${cell(r.id)} | ${r.kind} | ${cell(r.surface)} → ${cell(r.to)} (${cell(where)}) | ${cell(changed)} | ${cell(r.vanished_keys.join(', ') || '-')} |`);
+    }
+  }
+  p();
+  p(`- 끝점 둘이 같은 대상이 된 기록(오류 아님) ${hl.self_loops.length}${hl.self_loops.length ? `: ${hl.self_loops.map((x) => `${x.link_id}(${x.node_key}, ${x.relation_type})`).join(', ')}` : ''}`);
   p();
   // 9
   p('## 9. 단서 묶음 방식별 분포');
