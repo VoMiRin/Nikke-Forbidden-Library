@@ -1,0 +1,160 @@
+import { createHash } from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
+import { build, createServer, preview } from 'vite';
+import { escapeHtml } from '../../lib/seo.mjs';
+import { renderPageDocument, renderSitemap } from '../../scripts/staticPages.mjs';
+import { MISSING, ORIGIN, dataPath, metadataFor, pagePath } from '../src/pages.mjs';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const configFile = path.join(root, 'vite.config.ts');
+const hash = text => createHash('sha256').update(text).digest('hex').slice(0, 16);
+const outputDir = fixtures => fixtures ? '.generated/fixtures-dist' : 'dist';
+
+async function publicAssets() {
+  const dir = path.join(root, '.generated/public');
+  await fs.mkdir(dir, { recursive: true });
+  for (const name of ['theme-init.js', 'favicon.png']) {
+    await fs.copyFile(path.join(root, '../public', name), path.join(dir, name));
+  }
+}
+
+// 처음 여는 HTML과 JSON의 내용이 서로 다른 배포에 걸쳤다면 이어받지 않는다.
+async function prepare(fixtures) {
+  const { loadPages } = await import('./pages.mjs');
+  const { pages, recent } = await loadPages(fixtures);
+  const json = new Map();
+  function add(pathname, data) {
+    const payload = JSON.stringify(data);
+    data.revision = hash(payload);
+    json.set(pathname, JSON.stringify(data));
+  }
+  recent.fixtures = fixtures;
+  add('/recent.json', recent);
+  for (const page of pages.values()) add(dataPath(page.path), page);
+  return { pages, recent, json };
+}
+
+function documentFor(template, render, page, recent) {
+  const { html, footer } = render(page, recent);
+  const preload = `<link rel="preload" as="fetch" crossorigin href="${escapeHtml(dataPath(page.path))}" id="wiki-data" data-path="${escapeHtml(page.path)}" data-revision="${page.revision}">
+    <link rel="preload" as="fetch" crossorigin href="/recent.json" id="wiki-recent" data-revision="${recent.revision}">`;
+  const shell = template.replace('</head>', () => preload + '\n  </head>')
+    .replace('<div id="bottom"></div>', () => `${footer}<div id="bottom"></div>`);
+  return renderPageDocument(shell, { html, metadata: metadataFor(page) });
+}
+
+export async function buildSite(fixtures, outDir = outputDir(fixtures), ssr = '.generated/ssr') {
+  const { pages, recent, json } = await prepare(fixtures);
+  const dist = path.join(root, outDir);
+  await publicAssets();
+  await build({ configFile, build: { outDir, emptyOutDir: true } });
+  await build({ configFile, logLevel: 'warn',
+    build: { ssr: 'src/server.tsx', outDir: ssr, copyPublicDir: false, emptyOutDir: true } });
+  const { render } = await import(pathToFileURL(path.join(root, ssr, 'server.js')));
+  const template = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+  const version = createHash('sha256');
+  async function write(pathname, value) {
+    const file = path.join(dist, decodeURIComponent(pathname));
+    await fs.mkdir(path.dirname(file), { recursive: true });
+    await fs.writeFile(file, value);
+    version.update(value);
+  }
+  for (const [pathname, value] of json) await write(pathname, value);
+  const paths = [];
+  for (const page of pages.values()) {
+    const missing = page.kind === 'missing';
+    if (!missing) paths.push(page.path);
+    await write(missing ? MISSING : page.path + 'index.html', documentFor(template, render, page, recent));
+  }
+  await write('/sitemap.xml', renderSitemap(paths, ORIGIN));
+  await write('/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+  await fs.writeFile(path.join(dist, 'app-version.json'), JSON.stringify({ version: version.digest('hex') }));
+  console.log(`위키 ${fixtures ? '(시험용) ' : ''}${pages.size}개 페이지 → wiki/${outDir}/`);
+}
+
+async function devSite(fixtures, options) {
+  await publicAssets();
+  const server = await createServer({ configFile, appType: 'custom', server: options });
+  let data;
+  server.watcher.on('all', (_, file) => {
+    if (file.startsWith(path.join(root, fixtures ? 'fixtures' : 'content') + path.sep)) {
+      data = undefined;
+      server.ws.send({ type: 'full-reload' });
+    }
+  });
+  server.middlewares.use(async (req, res, next) => {
+    try {
+      const url = new URL(req.url, 'http://localhost');
+      const pathname = pagePath(url.pathname);
+      data ??= await prepare(fixtures);
+      const { pages, recent, json } = data;
+      res.setHeader('Cache-Control', 'no-store');
+      if (json.has(pathname)) {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(json.get(pathname));
+        return;
+      }
+      const page = pages.get(pathname) ?? pages.get(MISSING);
+      const { render } = await server.ssrLoadModule('/src/server.tsx');
+      const template = await server.transformIndexHtml(pathname, await fs.readFile(path.join(root, 'index.html'), 'utf8'));
+      res.statusCode = page.kind === 'missing' ? 404 : 200;
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.end(documentFor(template, render, page, recent));
+    } catch (error) {
+      server.ssrFixStacktrace(error);
+      next(error);
+    }
+  });
+  await server.listen();
+  server.printUrls();
+}
+
+async function previewSite(fixtures, options) {
+  const outDir = outputDir(fixtures);
+  const missing = path.join(root, outDir, '404.html');
+  try {
+    await fs.access(missing);
+  } catch {
+    throw new Error(`먼저 npm run wiki:build${fixtures ? ' -- --fixtures' : ''}를 실행하세요.`);
+  }
+  const server = await preview({
+    configFile, appType: 'custom', build: { outDir }, preview: options,
+    plugins: [{
+      name: 'wiki-404',
+      configurePreviewServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const url = new URL(req.url, 'http://localhost');
+          const pathname = pagePath(url.pathname);
+          if (pathname.endsWith('/')) req.url = pathname + 'index.html' + url.search;
+          next();
+        });
+        return () => server.middlewares.use(async (req, res, next) => {
+          try {
+            const html = await fs.readFile(missing);
+            res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+            res.end(html);
+          } catch (error) {
+            next(error);
+          }
+        });
+      },
+    }],
+  });
+  server.printUrls();
+}
+
+if (import.meta.main) {
+  const { positionals: [command], values } = parseArgs({ allowPositionals: true, options: {
+    fixtures: { type: 'boolean', default: false }, port: { type: 'string' }, host: { type: 'string' },
+    strictPort: { type: 'boolean' },
+  } });
+  const { fixtures, ...options } = values;
+  if (options.port) options.port = Number(options.port);
+  if (command === 'build') await buildSite(fixtures);
+  else if (command === 'dev') await devSite(fixtures, options);
+  else if (command === 'preview') await previewSite(fixtures, options);
+  else throw new Error('wiki:dev / wiki:build / wiki:preview [--fixtures]');
+}

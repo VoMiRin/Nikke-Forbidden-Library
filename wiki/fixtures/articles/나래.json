@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "fixture-나래",
+  "slug": "나래",
+  "target": "test:b",
+  "title": "나래",
+  "infobox": [
+    { "kind": "relation", "id": "test-possible" },
+    { "kind": "relation", "id": "test-role" }
+  ],
+  "sections": [
+    {
+      "title": "개요",
+      "paragraphs": [
+        {
+          "number": 1,
+          "kind": "fact",
+          "text": "짧은 시험 문장입니다. [[test:a|가람]]을 가리킵니다.",
+          "evidence": [{"kind":"scene","scene_id":"main_00_01"}]
+        }
+      ]
+    },
+    {
+      "title": "성격",
+      "paragraphs": [
+        {
+          "number": 2,
+          "kind": "interpretation",
+          "text": "서로 다른 장면을 바탕으로 한 해석의 시험 문장입니다.",
+          "evidence": [{"kind":"scene","scene_id":"main_00_02","ranges":[[3,6]]}, {"kind":"scene","scene_id":"main_00_04","ranges":[[3,6]]}]
+        }
+      ]
+    }
+  ]
+}

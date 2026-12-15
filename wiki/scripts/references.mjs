@@ -6,32 +6,40 @@ import { writeJsonAtomic } from '../../scripts/graph/lib.mjs';
 import { checkArticle, checkerOf } from './check.mjs';
 import { contentDir, readJson } from './content.mjs';
 
+export function articleFiles(dir) {
+  const folder = path.join(dir, 'articles');
+  return fs.existsSync(folder) ? fs.readdirSync(folder).filter((f) => f.endsWith('.json')).sort() : [];
+}
+
+// 링크를 풀기 전에 모든 글을 등록한다. 읽지 못한 파일도 주소 이름은 남긴다.
+export function registerArticles(dir, files, catalog) {
+  return files.map((file) => {
+    const name = path.basename(file, '.json');
+    try {
+      const article = readJson(path.join(dir, 'articles', file));
+      if (article?.slug !== name) throw new Error(`${file} 주소 이름 불일치`);
+      catalog.register(article);
+      return { name, article };
+    } catch (error) {
+      return { name, error };
+    }
+  });
+}
+
 export async function run(args, dir = contentDir) {
   const [command, slug, reviewed] = args;
   const update = command === 'update';
   if (!(update && args.length === 3 && reviewed === '--reviewed' || command === 'check' && args.length === 1)) {
     throw new Error('사용법: npm run wiki:check 또는 npm run wiki:update -- <주소 이름> --reviewed');
   }
-  const folder = path.join(dir, 'articles');
-  const files = fs.existsSync(folder) ? fs.readdirSync(folder).filter((f) => f.endsWith('.json')).sort() : [];
+  const files = articleFiles(dir);
   if (update && !files.includes(slug + '.json')) throw new Error(`없는 글: ${slug}`);
   if (!files.length) return { ok: true, reports: [] };
 
   const g = openGraph(path.join(KG_DIR, DB_NAME));
   try {
     const ctx = checkerOf(g);
-    // 글 자체를 읽지 못해도 파일명에서 오류가 난 글의 주소를 알 수 있다.
-    const articles = files.map((file) => {
-      const name = path.basename(file, '.json');
-      try {
-        const article = readJson(path.join(folder, file));
-        if (article?.slug !== name) throw new Error(`${file} 주소 이름 불일치`);
-        ctx.catalog.register(article);
-        return { name, article };
-      } catch (error) {
-        return { name, error };
-      }
-    });
+    const articles = registerArticles(dir, files, ctx.catalog);
     const reports = [];
     for (const { name, article, error } of articles) {
       if (update && name !== slug) continue;

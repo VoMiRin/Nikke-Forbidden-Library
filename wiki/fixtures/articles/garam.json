@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "id": "fixture-garam",
+  "slug": "garam",
+  "target": "test:a",
+  "title": "가람",
+  "infobox": [
+    { "kind": "relation", "id": "test-fact" },
+    { "kind": "relation", "id": "test-claim" },
+    { "kind": "relation", "id": "test-branch" }
+  ],
+  "sections": [
+    {
+      "title": "개요",
+      "paragraphs": [
+        {
+          "number": 1,
+          "kind": "fact",
+          "text": "시험 문장입니다. [[test:office|시험 기록실]]과 [[test:b|나래]]를 가리키는 시험 문장입니다. 두 번째 시험 문장이 이어집니다.",
+          "evidence": [{"kind":"scene","scene_id":"main_00_00"}, {"kind":"scene","scene_id":"main_00_01"}]
+        },
+        {
+          "number": 2,
+          "kind": "fact",
+          "text": "[[test:event#1|첫 번째 모의 훈련]]을 가리키는 시험 문장입니다. [[test:none|미작성 대상]]도 들어 있습니다.",
+          "evidence": [{"kind":"scene","scene_id":"main_00_02","ranges":[[3,6]]}]
+        }
+      ]
+    },
+    {
+      "title": "작중 행적",
+      "paragraphs": [
+        {
+          "number": 3,
+          "kind": "fact",
+          "text": "여러 장면을 함께 적은 시험 문장입니다. 첫 번째 시험 문장 뒤에 두 번째 시험 문장이 이어집니다.",
+          "evidence": [{"kind":"scene","scene_id":"main_00_01","ranges":[[1,2],[5,5]]}, {"kind":"scene","scene_id":"main_00_02","ranges":[[1,2],[5,5]]}, {"kind":"scene","scene_id":"main_00_03","ranges":[[1,2],[5,5]]}]
+        }
+      ],
+      "subsections": [
+        {
+          "title": "첫 번째 기록",
+          "paragraphs": [
+            {
+              "number": 4,
+              "kind": "fact",
+              "text": "첫 번째 하위 절의 시험 문장입니다. [[test:b|나래]]를 가리키는 시험 문장이 이어집니다.",
+              "evidence": [{"kind":"scene","scene_id":"main_00_03","ranges":[[3,6]]}, {"kind":"scene","scene_id":"main_00_04","ranges":[[3,6]]}]
+            },
+            {
+              "number": 5,
+              "kind": "fact",
+              "text": "두 번째 문단의 시험 문장입니다. 여러 줄을 확인하는 시험 문장입니다.",
+              "evidence": [{"kind":"scene","scene_id":"main_01_00"}]
+            }
+          ]
+        },
+        {
+          "title": "두 번째 기록",
+          "paragraphs": [
+            {
+              "number": 6,
+              "kind": "fact",
+              "text": "두 번째 하위 절의 시험 문장입니다. 시험 문장이 한 줄 더 이어집니다.",
+              "evidence": [{"kind":"scene","scene_id":"main_01_01","ranges":[[1,2],[5,5]]}, {"kind":"scene","scene_id":"main_01_02","ranges":[[1,2],[5,5]]}]
+            },
+            {
+              "number": 7,
+              "kind": "fact",
+              "text": "두 번째 문단의 시험 문장입니다. [[test:office|시험 기록실]]을 가리킵니다.",
+              "evidence": [{"kind":"scene","scene_id":"main_01_03"}, {"kind":"scene","scene_id":"main_01_04"}]
+            }
+          ]
+        },
+        {
+          "title": "세 번째 기록",
+          "paragraphs": [
+            {
+              "number": 8,
+              "kind": "fact",
+              "text": "세 번째 하위 절의 시험 문장입니다. [[test:event#1|첫 번째 모의 훈련]]을 가리키는 시험 문장입니다.",
+              "evidence": [{"kind":"scene","scene_id":"main_00_00","ranges":[[3,6]]}, {"kind":"scene","scene_id":"main_01_04","ranges":[[3,6]]}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "성격",
+      "paragraphs": [
+        {
+          "number": 9,
+          "kind": "interpretation",
+          "text": "서로 다른 두 장면을 바탕으로 한 해석의 시험 문장입니다. 두 번째 시험 문장이 이어집니다.",
+          "evidence": [{"kind":"scene","scene_id":"main_00_02","ranges":[[1,2],[5,5]]}, {"kind":"scene","scene_id":"main_00_04","ranges":[[1,2],[5,5]]}]
+        },
+        {
+          "number": 10,
+          "kind": "fact",
+          "text": "일반 문단의 시험 문장입니다. 같은 절에 있는 두 번째 문단입니다.",
+          "evidence": [{"kind":"scene","scene_id":"main_01_00","ranges":[[3,6]]}]
+        }
+      ]
+    },
+    {
+      "title": "인간관계",
+      "subsections": [
+        {
+          "title": "나래와의 관계",
+          "paragraphs": [
+            {
+              "number": 11,
+              "kind": "interpretation",
+              "text": "[[test:b|나래]]를 가리키는 시험 문장입니다. 두 번째 시험 문장이 이어집니다.",
+              "evidence": [{"kind":"scene","scene_id":"main_00_03"}, {"kind":"scene","scene_id":"main_01_02"}]
+            },
+            {
+              "number": 12,
+              "kind": "fact",
+              "text": "추가 시험 문장입니다. [[test:office|시험 기록실]]을 가리키는 시험 문장입니다.",
+              "evidence": [{"kind":"scene","scene_id":"main_01_03","ranges":[[1,2],[5,5]]}]
+            }
+          ]
+        },
+        {
+          "title": "기록실과의 관계",
+          "paragraphs": [
+            {
+              "number": 13,
+              "kind": "fact",
+              "text": "일반 문단의 시험 문장입니다. [[test:office|시험 기록실]]을 가리키는 시험 문장이 이어집니다.",
+              "evidence": [{"kind":"scene","scene_id":"main_00_02"}, {"kind":"scene","scene_id":"main_01_01"}]
+            },
+            {
+              "number": 14,
+              "kind": "interpretation",
+              "text": "하위 절에 들어갈 해석의 시험 문장입니다. 시험 문장이 한 줄 더 이어집니다.",
+              "evidence": [{"kind":"scene","scene_id":"main_00_00","ranges":[[3,6]]}, {"kind":"scene","scene_id":"main_00_03","ranges":[[3,6]]}, {"kind":"scene","scene_id":"main_01_00","ranges":[[3,6]]}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "숨겨진 정체",
+      "paragraphs": [
+        {
+          "number": 15,
+          "kind": "fact",
+          "text": "처음에 접혀 있는 문단의 시험 문장입니다. 두 번째 시험 문장이 이어집니다.",
+          "evidence": [{"kind":"scene","scene_id":"main_01_00","ranges":[[1,2],[5,5]]}, {"kind":"scene","scene_id":"main_01_04","ranges":[[1,2],[5,5]]}]
+        }
+      ],
+      "subsections": [
+        {
+          "title": "추가 기록",
+          "paragraphs": [
+            {
+              "number": 16,
+              "kind": "fact",
+              "text": "접힌 절의 하위 절에 들어가는 시험 문장입니다.",
+              "evidence": [{"kind":"scene","scene_id":"main_00_03","ranges":[[3,6]]}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "복선",
+      "paragraphs": [
+        {
+          "number": 17,
+          "kind": "fact",
+          "text": "마지막 절의 시험 문장입니다. 두 번째 시험 문장이 이어집니다.",
+          "evidence": [{"kind":"scene","scene_id":"main_00_04"}, {"kind":"scene","scene_id":"main_01_01"}]
+        }
+      ]
+    }
+  ]
+}
