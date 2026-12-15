@@ -1,5 +1,5 @@
 import React from 'react';
-import { SITE_NAME } from '../lib/seo.mjs';
+import { SITE_NAME } from '../../lib/seo.mjs';
 
 interface FooterProps {
   className?: string;

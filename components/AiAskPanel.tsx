@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRightIcon } from './Icons';
+import { ArrowRightIcon } from './shared/Icons';
 import { normalizeSourceTarget, sourceTargetUrl } from '../lib/sourceLinks.mjs';
 import { clearPendingAsk, readPendingAsk, savePendingAsk } from './pendingAsk.mjs';
 

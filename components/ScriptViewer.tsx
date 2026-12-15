@@ -15,8 +15,8 @@ import {
   type BranchRouteButton,
   type ExtendedMessengerChoiceOption,
 } from './script';
-import { BranchIcon, ChevronLeftIcon, ChevronRightIcon, FourPointStarIcon, LinkIcon } from './Icons';
-import { NikkeLogo } from './NikkeLogo';
+import { BranchIcon, ChevronLeftIcon, ChevronRightIcon, FourPointStarIcon, LinkIcon } from './shared/Icons';
+import { NikkeLogo } from './shared/NikkeLogo';
 import { toPlainInlineText } from './script/InlineText';
 import { titleDescriptionFor } from '../data/titleDescriptions';
 

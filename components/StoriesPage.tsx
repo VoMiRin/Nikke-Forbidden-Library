@@ -5,7 +5,7 @@ import { followInApp } from '../lib/linkNavigation';
 import React, { useEffect, useMemo, useState } from 'react';
 import type { Script, ScriptCategory } from '../types';
 import { SectionTabs } from './SectionTabs';
-import { ArrowRightIcon, ChevronRightIcon, SearchIcon, XIcon, type IconProps } from './Icons';
+import { ArrowRightIcon, ChevronRightIcon, SearchIcon, XIcon, type IconProps } from './shared/Icons';
 
 interface StoriesPageProps {
   categories: ScriptCategory[];

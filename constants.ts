@@ -1,6 +1,14 @@
 import React from 'react';
 import type { ScriptCategory } from './types';
-import { BookOpenIcon, ChatBubbleIcon, UserCircleIcon, CalendarDaysIcon, SparklesIcon, ArchiveBoxIcon, PuzzlePieceIcon, GiftIcon } from './components/Icons';
+import { BookOpenIcon, ChatBubbleIcon, UserCircleIcon, CalendarDaysIcon, SparklesIcon, ArchiveBoxIcon, PuzzlePieceIcon, GiftIcon } from './components/shared/Icons';
+
+export const NAV_ITEMS = [
+  { key: 'stories', label: '스토리' },
+  { key: 'search', label: '검색' },
+  { key: 'ai_chat', label: 'AI 채팅' },
+] as const;
+
+export type MainNavKey = typeof NAV_ITEMS[number]['key'];
 
 export const SCRIPT_CATEGORIES: ScriptCategory[] = [
   { key: 'main_story', name: '메인 스토리', roman: 'I', icon: React.createElement(BookOpenIcon) },

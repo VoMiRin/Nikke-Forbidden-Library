@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Header } from './components/Header';
+import { Header } from './components/shared/Header';
 import { Sidebar } from './components/Sidebar';
 import { ScriptViewer } from './components/ScriptViewer';
-import { Footer } from './components/Footer';
+import { Footer } from './components/shared/Footer';
 import { SearchPage } from './components/SearchPage';
 import { SpeakerIndexPage } from './components/SpeakerIndexPage';
 import { parseHistoryStateFromLocation, buildHistoryUrl, type BrowserHistoryState, type ViewerSearchFocus } from './lib/navigation';
@@ -10,7 +10,7 @@ import { normalizeSearchValue } from './lib/search.mjs';
 import { StoriesPage } from './components/StoriesPage';
 import { AiChatPage } from './components/AiChatPage';
 import { UpdateNotice } from './components/UpdateNotice';
-import { SCRIPT_CATEGORIES } from './constants';
+import { NAV_ITEMS, SCRIPT_CATEGORIES, type MainNavKey } from './constants';
 import type { Script } from './types';
 import { updatePageMetadata } from './lib/pageMetadata';
 import { SITE_NAME, HOME_TITLE } from './lib/seo.mjs';
@@ -126,7 +126,7 @@ const App: React.FC<{ initialData?: AppInitialData }> = ({ initialData }) => {
   const isStoriesView = currentView === 'stories';
   const isAiChatView = currentView === 'ai_chat';
 
-  const activeNav: 'stories' | 'search' | 'ai_chat' = isAiChatView
+  const activeNav: MainNavKey = isAiChatView
     ? 'ai_chat'
     : isStoriesView || currentView === 'script_viewer'
     ? 'stories'
@@ -463,7 +463,7 @@ const App: React.FC<{ initialData?: AppInitialData }> = ({ initialData }) => {
 
   const drawerProps = {
     activeNav,
-    onNavigateMain: (navKey: 'stories' | 'search' | 'ai_chat') => {
+    onNavigateMain: (navKey: MainNavKey) => {
       if (navKey === 'stories') {
         handleNavigateToStoriesWithoutSearchFocus(activeCategoryKey ?? SCRIPT_CATEGORIES[0]?.key ?? null);
       } else if (navKey === 'search') {
@@ -717,9 +717,9 @@ const App: React.FC<{ initialData?: AppInitialData }> = ({ initialData }) => {
         isSidebarOpen={isSidebarOpenOnMobile}
         className="sticky top-0 z-50 shrink-0"
         onNavigateToHome={() => handleNavigateToStoriesWithoutSearchFocus(null)}
-        onNavigateToSearch={handleNavigateToSearchWithoutSearchFocus}
-        onNavigateToStories={() => handleNavigateToStoriesWithoutSearchFocus(activeCategoryKey ?? SCRIPT_CATEGORIES[0]?.key ?? null)}
-        onNavigateToAiChat={handleNavigateToAiChatWithoutSearchFocus}
+        siteName={SITE_NAME}
+        navItems={NAV_ITEMS}
+        onNavigateMain={drawerProps.onNavigateMain}
         activeNav={activeNav}
         themeMode={themeMode}
         onToggleTheme={toggleTheme}

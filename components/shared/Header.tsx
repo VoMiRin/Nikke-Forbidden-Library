@@ -1,26 +1,19 @@
 import React from 'react';
 import { NikkeLogo } from './NikkeLogo';
 import { MenuIcon, MoonIcon, SunIcon } from './Icons';
-import { SITE_NAME } from '../lib/seo.mjs';
 
-interface HeaderProps {
+interface HeaderProps<Key extends string> {
+  siteName: string;
+  navItems: readonly { key: Key; label: string }[];
+  activeNav: Key;
+  onNavigateMain: (key: Key) => void;
   onToggleSidebar?: () => void;
   isSidebarOpen?: boolean;
   className?: string;
   onNavigateToHome?: () => void;
-  onNavigateToSearch?: () => void;
-  onNavigateToStories?: () => void;
-  onNavigateToAiChat?: () => void;
-  activeNav: 'stories' | 'search' | 'ai_chat';
   themeMode: 'dark' | 'light';
   onToggleTheme: () => void;
 }
-
-export const NAV_ITEMS: { key: 'stories' | 'search' | 'ai_chat'; label: string }[] = [
-  { key: 'stories', label: '스토리' },
-  { key: 'search', label: '검색' },
-  { key: 'ai_chat', label: 'AI 채팅' },
-];
 
 export const ArchiveStatus: React.FC<{ className?: string }> = ({ className = '' }) => (
   <span className={`flex items-center gap-2 text-xs text-nikke-text-muted ${className}`}>
@@ -29,30 +22,23 @@ export const ArchiveStatus: React.FC<{ className?: string }> = ({ className = ''
   </span>
 );
 
-export const Header: React.FC<HeaderProps> = ({
+export const Header = <Key extends string,>({
+  siteName,
+  navItems,
+  onNavigateMain,
   onToggleSidebar,
   isSidebarOpen,
   className,
   onNavigateToHome,
-  onNavigateToSearch,
-  onNavigateToStories,
-  onNavigateToAiChat,
   activeNav,
   themeMode,
   onToggleTheme,
-}) => {
+}: HeaderProps<Key>) => {
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const navigate = onNavigateToHome ?? onNavigateToSearch;
-    if (navigate) {
+    if (onNavigateToHome) {
       e.preventDefault();
-      navigate();
+      onNavigateToHome();
     }
-  };
-
-  const navHandlers = {
-    stories: onNavigateToStories,
-    search: onNavigateToSearch,
-    ai_chat: onNavigateToAiChat,
   };
 
   return (
@@ -75,20 +61,20 @@ export const Header: React.FC<HeaderProps> = ({
           <a
             href="/"
             onClick={handleLogoClick}
-            aria-label={`${SITE_NAME} 홈`}
+            aria-label={`${siteName} 홈`}
             className="flex min-w-0 items-center gap-3 rounded-lg text-nikke-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-nikke-accent max-sm:flex-1 max-sm:gap-2.5"
           >
             <NikkeLogo aria-hidden="true" className="h-6 w-4 shrink-0 sm:h-8 sm:w-[22px]" />
-            <span className="whitespace-nowrap font-headline text-lg font-bold sm:text-xl">{SITE_NAME}</span>
+            <span className="whitespace-nowrap font-headline text-lg font-bold sm:text-xl">{siteName}</span>
           </a>
         </div>
         <nav aria-label="주 메뉴" className="hidden gap-7 self-stretch sm:flex">
-          {NAV_ITEMS.map(item => {
+          {navItems.map(item => {
             const isActive = activeNav === item.key;
             return (
               <button
                 key={item.key}
-                onClick={navHandlers[item.key]}
+                onClick={() => onNavigateMain(item.key)}
                 type="button"
                 aria-current={isActive ? 'page' : undefined}
                 className={`border-b-2 pb-[19px] pt-[21px] text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-nikke-accent ${

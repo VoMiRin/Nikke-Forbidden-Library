@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import type { Script, ScriptCategory, SpeakerDetail, SpeakerSummary } from '../types';
 import { loadSpeakerCatalog, loadSpeakerIndex } from '../lib/speakers';
 import { normalizeSearchValue } from '../lib/search.mjs';
-import { ChevronRightIcon, SearchIcon } from './Icons';
+import { ChevronRightIcon, SearchIcon } from './shared/Icons';
 
 interface SpeakerIndexPageProps {
   scripts: Script[];

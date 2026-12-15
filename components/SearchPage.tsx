@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import type { Script, ScriptCategory } from '../types';
-import { ChevronRightIcon, SearchIcon, XIcon } from './Icons';
+import { ChevronRightIcon, SearchIcon, XIcon } from './shared/Icons';
 import { SpeakerInput } from './SpeakerInput';
 import { displaySearchText, findMatchRange } from '../lib/search.mjs';
 

@@ -3,12 +3,11 @@ import { listSections } from '../lib/sections';
 import { followInApp } from '../lib/linkNavigation';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { Script, ScriptCategory } from '../types';
-import { SearchIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, XIcon } from './Icons';
-import { NikkeLogo } from './NikkeLogo';
+import { SearchIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, XIcon } from './shared/Icons';
+import { NikkeLogo } from './shared/NikkeLogo';
 import { SectionTabs } from './SectionTabs';
-import { ArchiveStatus, NAV_ITEMS } from './Header';
-
-type MainNavKey = 'stories' | 'search' | 'ai_chat';
+import { ArchiveStatus } from './shared/Header';
+import { NAV_ITEMS, type MainNavKey } from '../constants';
 
 interface SidebarProps {
   categories: ScriptCategory[];

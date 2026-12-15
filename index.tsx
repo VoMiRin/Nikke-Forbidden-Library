@@ -1,8 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import ErrorBoundary from './components/ErrorBoundary';
+import ErrorBoundary from './components/shared/ErrorBoundary';
 import './index.css';
+import './styles/theme.css';
 import { buildScripts } from './data/scriptLoader';
 import { parseHistoryStateFromLocation } from './lib/navigation';
 import type { AppInitialData } from './App';

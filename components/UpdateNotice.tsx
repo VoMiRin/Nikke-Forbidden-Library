@@ -1,5 +1,5 @@
 import React from 'react';
-import { XIcon } from './Icons';
+import { XIcon } from './shared/Icons';
 
 interface UpdateNoticeProps {
   onReload: () => void;

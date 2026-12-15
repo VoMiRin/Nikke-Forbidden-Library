@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRightIcon, FourPointStarIcon } from '../Icons';
+import { ArrowRightIcon, FourPointStarIcon } from '../shared/Icons';
 
 interface NextSubChapterButtonProps {
   buttonText: string;
