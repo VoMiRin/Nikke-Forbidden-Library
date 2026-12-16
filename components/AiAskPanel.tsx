@@ -192,7 +192,7 @@ const requestInitialAnswer = async (
   if (!result.ok) {
     if (result.status === 429 && typeof payload.status === 'string' && LIMIT_STATUSES.has(payload.status)
       && typeof payload.error === 'string') {
-      throw new AskLimitError(payload.error + '\n지금 바로 묻고 싶다면 아래 주소로 평소 쓰는 AI에 연결해 보세요.');
+      throw new AskLimitError(payload.error + '\n계속 묻고 싶다면 아래 안내대로 평소 쓰는 AI(Claude, ChatGPT, Gemini)에 연결해 보세요. 이 페이지의 질문 수와 상관없이 물어볼 수 있습니다.');
     }
     const retryMessage = result.status === 429 ? formatRetryAfter(result.headers.get('retry-after')) : null;
     throw new TerminalAskRequestError(
