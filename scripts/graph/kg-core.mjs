@@ -321,7 +321,21 @@ export const openGraph = (dbPath) => {
   if (sv !== KG_SCHEMA_VERSION) { db.close(); throw new Error(`그래프 스키마 판이 다르다: ${sv ?? '(없음)'} ≠ ${KG_SCHEMA_VERSION}`); }
   return g;
 };
-const lazy = (g, key, f) => { if (!(key in g.cache)) g.cache[key] = f(); return g.cache[key]; };
+// 고정 색인에는 ':'가 없고, 검색어·기록별 열쇠는 '종류:값'이다.
+const lazy = (g, key, f) => {
+  const cache = key.includes(':') ? (g.lookupCache ??= new Map()) : null;
+  if (cache) {
+    if (!cache.has(key)) cache.set(key, f());
+    return cache.get(key);
+  }
+  if (!(key in g.cache)) g.cache[key] = f();
+  return g.cache[key];
+};
+
+const withLookupCache = (g, run) => {
+  try { return run(); }
+  finally { if (g.lookupCache?.size > 512) g.lookupCache.clear(); }
+};
 
 export const graphMeta = (g) => lazy(g, 'meta', () => Object.fromEntries(g.all('SELECT key, value FROM meta ORDER BY key').map((r) => [r.key, r.value])));
 
@@ -2151,7 +2165,7 @@ const guessRecordOrder = (g, x, d, inPack) => {
   return out;
 };
 
-export const firstPack = (g, question, budget = {}) => {
+export const firstPack = (g, question, budget = {}) => withLookupCache(g, () => {
   const B = { ...PACK, ...budget };
   const N = sceneCount(g);
   const tools = [];
@@ -2690,7 +2704,7 @@ export const firstPack = (g, question, budget = {}) => {
     candidate_count: ranked.length,
     pack_scenes: packScenesList,
   };
-};
+});
 
 // ---------------------------------------------------------------------------
 // 도구 정의(순수 자료: MCP·챗이 그대로 쓴다. 어느 SDK 형식도 여기서 만들지 않는다)
@@ -2809,8 +2823,7 @@ export const callTool = (g, name, args = {}) => {
   if (err) return fail(err);
   const clean = Object.fromEntries(Object.entries(args ?? {}).filter(([, v]) => v !== undefined && v !== null));
   try {
-    const r = IMPL[name](g, clean);
-    return r;
+    return withLookupCache(g, () => IMPL[name](g, clean));
   } catch (e) {
     return fail(`도구 실행 오류: ${e.message}`);
   }

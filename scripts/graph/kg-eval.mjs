@@ -5,16 +5,15 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { request } from 'undici';
 import { setTimeout as wait } from 'node:timers/promises';
+import { usageMicros } from '../../server/usageBudget.mjs';
 
-const USD_PER_MILLION = { input: 0.75, cached: 0.0375, outputAndThoughts: 3.75 };
-const MODES = ['file_search', 'graph_pack', 'graph_tools'];
+const MODES = ['graph_pack', 'graph_tools'];
 const HELP = `node scripts/graph/kg-eval.mjs run --base <dev API 주소> --questions data/graph/gate/questions.jsonl \\
-  --modes file_search,graph_pack,graph_tools --out data/graph/gate/runs/answers/<이름> [--ids G001,G003] [--resume]
+  --modes graph_pack,graph_tools --out data/graph/gate/runs/answers/<이름> [--ids G001,G003] [--resume]
 node scripts/graph/kg-eval.mjs summary --out data/graph/gate/runs/answers/<이름>
 --resume 은 이미 있는 결과를 건너뛰되, 공급자 혼잡(429·503)으로 실패한 것은 다시 묻는다.
 
-dev 서버의 질문 제한(10분에 10번, 1분에 6번, 하루 100번)
-ASK_RATE_LIMIT_MAX_REQUESTS=300 ASK_GLOBAL_RATE_LIMIT_MAX_REQUESTS=300 ASK_DAILY_LIMIT_MAX_REQUESTS=300 npm run dev
+ASK_GLOBAL_RATE_LIMIT_MAX_REQUESTS=300 npm run dev
 DEV_GRAPH_PACK_CHARS=15000 / DEV_GRAPH_PACK_CHARS=30000`;
 
 async function writeAtomic(filename, data) {
@@ -116,8 +115,10 @@ function summarize({ mode, budget, rows }) {
     if (counts?.status === 'none') citations.none++;
     citations.unknownScene += response?.citations?.filter(c => c.status === 'unknown_scene').length ?? 0;
   }
-  const estimatedUsd = ((tokens.prompt - tokens.cached + tokens.toolUse) * USD_PER_MILLION.input + tokens.cached * USD_PER_MILLION.cached
-    + (tokens.output + tokens.thoughts) * USD_PER_MILLION.outputAndThoughts) / 1e6;
+  const estimatedUsd = usageMicros({
+    promptTokenCount: tokens.prompt, cachedContentTokenCount: tokens.cached, toolUsePromptTokenCount: tokens.toolUse,
+    candidatesTokenCount: tokens.output, thoughtsTokenCount: tokens.thoughts,
+  }) / 1e6;
   return {
     mode, packCharsBudget: budget,
     questions: rows.length, success, failure: rows.length - success,
@@ -157,9 +158,10 @@ export async function main(args) {
     ids: { type: 'string' }, resume: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
   } });
   if (values.help) { console.log(HELP); return; }
+  const modes = values.modes?.split(',') ?? MODES;
+  if (positionals[0] === 'run' && modes.includes('file_search')) throw Error('file_search: 없앤 방식');
   if (positionals.length !== 1 || !values.out) throw Error(HELP);
   if (positionals[0] === 'summary') return summary(values.out);
-  const modes = values.modes?.split(',') ?? MODES;
   if (positionals[0] !== 'run' || !values.base || !values.questions || !modes.every(mode => MODES.includes(mode))) throw Error(HELP);
   await run(values, modes);
 }

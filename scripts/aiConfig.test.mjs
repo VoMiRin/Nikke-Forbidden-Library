@@ -5,7 +5,6 @@ import path from 'node:path';
 import test from 'node:test';
 import { GoogleGenAI } from '@google/genai';
 import { loadAiConfig } from '../server/aiConfig.mjs';
-import { createGeminiFallbackRouter } from '../server/geminiFallback.mjs';
 
 const fixture = async t => {
   const rootDir = await fs.mkdtemp(path.join(os.tmpdir(), 'nikke-ai-config-'));
@@ -14,32 +13,20 @@ const fixture = async t => {
   return rootDir;
 };
 
-test('development fixes Hydrogen/Flex, reuses the store, and never mutates operational settings', async t => {
+test('development fixes Hydrogen/Flex and never mutates operational settings', async t => {
   const rootDir = await fixture(t);
   const env = {
     GEMINI_API_KEY: 'operational-test-key', GEMINI_MODEL: 'operational-model',
-    GEMINI_FALLBACK_MODEL: 'fallback-model', GEMINI_FILE_SEARCH_STORE: 'fileSearchStores/existing',
+    GEMINI_FALLBACK_MODEL: 'fallback-model',
   };
   const original = { ...env };
   const config = await loadAiConfig({ rootDir, env, development: true });
   assert.equal(config.apiKey, 'dev-test-key');
   assert.equal(config.model, 'gemini-4-hydrogen');
-  assert.equal(config.fallbackModel, '');
-  assert.equal(config.fileSearchStore, 'fileSearchStores/existing');
   assert.equal(config.requestConfig.serviceTier, 'flex');
   assert.equal(config.requestConfig.httpOptions.timeout, 0);
   assert.equal(config.requestConfig.httpOptions.headers['X-Server-Timeout'], '3600');
   assert.deepEqual(env, original);
-
-  const router = createGeminiFallbackRouter({ primaryModel: config.model, fallbackModel: config.fallbackModel });
-  let attempts = 0;
-  await assert.rejects(router.generate({ config: config.requestConfig }, async request => {
-    attempts += 1;
-    assert.equal(request.model, 'gemini-4-hydrogen');
-    assert.equal(request.config.serviceTier, 'flex');
-    throw new Error('429 daily request quota exceeded');
-  }), /daily request quota/);
-  assert.equal(attempts, 1);
 });
 
 test('missing development keys cannot fall back to any operational key', async t => {
@@ -56,34 +43,31 @@ test('missing development keys cannot fall back to any operational key', async t
 test('production ignores the development file and variables; deployed processes reject --dev', async t => {
   const rootDir = await fixture(t);
   const env = {
-    DEV_GEMINI_API_KEY: 'dev-key', DEV_GEMINI_FILE_SEARCH_STORE: 'fileSearchStores/dev',
+    DEV_GEMINI_API_KEY: 'dev-key',
     GEMINI_API_KEY: 'prod-key', GEMINI_MODEL: 'prod-model',
-    GEMINI_FALLBACK_MODEL: 'fallback-model', GEMINI_FILE_SEARCH_STORE: 'fileSearchStores/prod',
+    GEMINI_FALLBACK_MODEL: 'fallback-model',
   };
   assert.deepEqual(await loadAiConfig({ rootDir, env }), {
-    apiKey: 'prod-key', model: 'prod-model', fallbackModel: 'fallback-model',
-    fileSearchStore: 'fileSearchStores/prod', requestConfig: {},
+    apiKey: 'prod-key', model: 'gemini-4-hydrogen',
+    graphSettings: { db: path.join(rootDir, 'data/graph/kg/nikke_graph.db') },
+    requestConfig: { serviceTier: 'flex', httpOptions: { timeout: 240_000 } },
   });
   for (const guard of [{ NODE_ENV: 'production' }, { K_SERVICE: 'cloud-run' }]) {
     await assert.rejects(loadAiConfig({ rootDir, development: true, env: { ...env, ...guard } }), /cannot be used in production/);
   }
 });
 
-test('development store and shell key overrides stay separate from production', async t => {
+test('development shell key overrides stay separate from production', async t => {
   const rootDir = await fixture(t);
   const config = await loadAiConfig({ rootDir, development: true, env: {
-    DEV_GEMINI_API_KEY: 'shell-dev-key', DEV_GEMINI_FILE_SEARCH_STORE: 'fileSearchStores/dev',
-    GEMINI_FILE_SEARCH_STORE: 'fileSearchStores/prod',
+    DEV_GEMINI_API_KEY: 'shell-dev-key',
   } });
   assert.equal(config.apiKey, 'shell-dev-key');
-  assert.equal(config.fileSearchStore, 'fileSearchStores/dev');
 });
 
-test('installed SDK sends Flex at the API request level alongside File Search', async t => {
+test('installed SDK sends Flex at the API request level', async t => {
   const rootDir = await fixture(t);
-  const config = await loadAiConfig({ rootDir, development: true, env: {
-    GEMINI_FILE_SEARCH_STORE: 'fileSearchStores/existing',
-  } });
+  const config = await loadAiConfig({ rootDir, development: true, env: {} });
   const originalFetch = globalThis.fetch;
   t.after(() => { globalThis.fetch = originalFetch; });
   let captured;
@@ -96,12 +80,11 @@ test('installed SDK sends Flex at the API request level alongside File Search', 
   const client = new GoogleGenAI({ apiKey: config.apiKey, vertexai: false });
   await client.models.generateContent({
     model: config.model, contents: 'test',
-    config: { ...config.requestConfig, tools: [{ fileSearch: { fileSearchStoreNames: [config.fileSearchStore] } }] },
+    config: config.requestConfig,
   });
   assert.match(captured.url, /generativelanguage\.googleapis\.com\/.*models\/gemini-4-hydrogen:generateContent/);
   assert.equal(captured.headers.get('x-goog-api-key'), 'dev-test-key');
   assert.equal(captured.headers.get('x-server-timeout'), '3600');
   assert.equal(captured.signal, undefined, 'the SDK must not install a local timeout signal');
   assert.equal(captured.body.serviceTier, 'flex');
-  assert.deepEqual(captured.body.tools, [{ fileSearch: { fileSearchStoreNames: ['fileSearchStores/existing'] } }]);
 });

@@ -1,223 +1,120 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
+import { makeTestGraph } from './fixtures/graphChatFixture.mjs';
+import { contentHashOf } from './graph/kg-lib.mjs';
 
-const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
-const deployScriptPath = path.join(scriptDirectory, 'deploy.sh');
-const serverDockerfilePath = path.join(scriptDirectory, '..', 'server', 'Dockerfile');
-
-function writeExecutable(filePath, contents) {
-  fs.writeFileSync(filePath, contents, 'utf8');
-  fs.chmodSync(filePath, 0o755);
-}
-
-function makeFixture() {
-  const rootDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'nikke-deploy-test-'));
-  const scriptsDirectory = path.join(rootDirectory, 'scripts');
-  const mockBinDirectory = path.join(rootDirectory, 'mock-bin');
-  const logPath = path.join(rootDirectory, 'commands.log');
-  fs.mkdirSync(scriptsDirectory, { recursive: true });
-  fs.mkdirSync(mockBinDirectory, { recursive: true });
-  fs.copyFileSync(deployScriptPath, path.join(scriptsDirectory, 'deploy.sh'));
-
-  const mockCommand = `#!/usr/bin/env bash
+const mock = `#!/usr/bin/env bash
 set -eu
-command_name="$(basename "$0")"
-printf '%s %s\n' "$command_name" "$*" >> "$DEPLOY_FLOW_LOG"
-
-if [[ "$command_name" == "npm" && "$*" == "run build" ]]; then
-  mkdir -p public
-  printf '{}\n' > public/search-index.json
-fi
-
-if [[ "$command_name" == "npm" && "$*" == "run gemini:file-search:sync" ]]; then
-  exit "\${MOCK_SYNC_EXIT:-0}"
-fi
-
-if [[ "$command_name" == "gcloud" && -n "\${EXPECTED_SECRET_VALUE:-}" ]]; then
-  case "$*" in
-    "secrets versions add"*)
-      secret_value=""
-      IFS= read -r secret_value || true
-      [[ "$secret_value" == "$EXPECTED_SECRET_VALUE" ]] || exit 97
-      ;;
-  esac
-fi
+name="$(basename "$0")"
+printf '%s %s\\n' "$name" "$*" >> commands.log
+case "$name $*" in
+  "npm run build")
+    printf '[]' > public/search-index.json
+    printf '%s' "$MOCK_SCENES" > public/script-manifest.json ;;
+  "gcloud iam service-accounts describe"*) exit "\${ACCOUNT_MISSING:-0}" ;;
+  "gcloud projects add-iam-policy-binding"*) exit "\${IAM_FAILURE:-0}" ;;
+  "gcloud secrets versions add"*)
+    secret=""
+    IFS= read -r secret || true
+    [[ "$secret" == "$EXPECTED_SECRET_VALUE" ]] || exit 97 ;;
+esac
 `;
 
-  for (const commandName of ['npm', 'gcloud', 'firebase']) {
-    writeExecutable(path.join(mockBinDirectory, commandName), mockCommand);
+function runFixture(t, overrides = {}, graph = 'ok') {
+  const source = makeTestGraph(t);
+  const root = path.dirname(source);
+  const bin = path.join(root, 'mock-bin');
+  const dir = path.join(root, 'data/graph/kg');
+  for (const folder of [bin, dir, path.join(root, 'scripts'), path.join(root, 'public')]) fs.mkdirSync(folder, { recursive: true });
+  for (const command of ['npm', 'gcloud', 'firebase']) fs.writeFileSync(path.join(bin, command), mock, { mode: 0o755 });
+  for (const file of ['deploy.sh', 'checkDeployGraph.mjs']) {
+    fs.copyFileSync(new URL(file, import.meta.url), path.join(root, 'scripts', file));
   }
-
-  return {
-    rootDirectory,
-    logPath,
-    env: {
-      ...process.env,
-      PATH: `${mockBinDirectory}:${process.env.PATH}`,
-      DEPLOY_FLOW_LOG: logPath,
-      MOCK_SYNC_EXIT: '0',
-      EXPECTED_SECRET_VALUE: '',
-      PROJECT_ID: 'test-project',
-      GEMINI_API_KEY: 'test-only-key',
-      GOOGLE_API_KEY: '',
-      GEMINI_API_KEYS: '',
-      GEMINI_API_KEY_1: '',
-      GEMINI_API_KEY_2: '',
-      GEMINI_API_KEY_3: '',
-      GEMINI_API_KEY_4: '',
-      GEMINI_API_KEY_5: '',
-      GEMINI_API_KEY_6: '',
-      GEMINI_API_KEY_7: '',
-      GEMINI_API_KEY_8: '',
-      GEMINI_API_KEY_9: '',
-      GEMINI_API_KEY_10: '',
-      GEMINI_FILE_SEARCH_STORE: 'fileSearchStores/test-store',
-      SYNC_GEMINI_FILE_SEARCH: '1',
-      SYNC_GEMINI_SECRET: '0',
-      SYNC_FIRESTORE_IAM: '0',
-      ASK_LOG_STORAGE: 'off',
-      DEPLOY_HOSTING: '1',
-    },
-  };
-}
-
-function runFixture(overrides = {}) {
-  const fixture = makeFixture();
+  fs.symlinkSync(path.resolve('scripts/graph'), path.join(root, 'scripts/graph'));
+  if (graph !== 'missing') fs.copyFileSync(source, path.join(dir, 'nikke_graph.db'));
+  if (graph !== 'no-manifest') fs.writeFileSync(path.join(dir, 'manifest.json'),
+    JSON.stringify({ content_hash: graph === 'stale' ? 'stale' : contentHashOf(source) }));
+  fs.writeFileSync(path.join(root, '.env.local'), [
+    'GEMINI_MODEL=old', 'GEMINI_FALLBACK_MODEL=old', 'ASK_RATE_LIMIT_MAX_REQUESTS=99',
+    'ASK_DAILY_LIMIT_MAX_REQUESTS=100', 'RUN_SERVICE_ACCOUNT=old-default',
+  ].join('\n'));
   const result = spawnSync('bash', ['scripts/deploy.sh'], {
-    cwd: fixture.rootDirectory,
-    env: { ...fixture.env, ...overrides },
-    encoding: 'utf8',
+    cwd: root, encoding: 'utf8',
+    env: {
+      PATH: bin + ':' + process.env.PATH, PROJECT_ID: 'test-project', SYNC_GEMINI_SECRET: '0',
+      MOCK_SCENES: '[{"id":"a_00"},{"id":"a_01"}]', ...overrides,
+    },
   });
-  const commands = fs.existsSync(fixture.logPath)
-    ? fs.readFileSync(fixture.logPath, 'utf8').trim().split('\n').filter(Boolean)
-    : [];
-
-  return { ...fixture, result, commands };
+  const log = path.join(root, 'commands.log');
+  const commands = fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n') : [];
+  return { ...result, commands, find: prefix => commands.find(line => line.startsWith(prefix)) };
 }
 
-function commandIndex(commands, prefix) {
-  return commands.findIndex((command) => command.startsWith(prefix));
-}
-
-test('the Cloud Run image includes the Gemini fallback module', () => {
-  const dockerfile = fs.readFileSync(serverDockerfilePath, 'utf8');
-  assert.match(dockerfile, /COPY server\/geminiFallback\.mjs \.\/server\/geminiFallback\.mjs/);
-});
-
-test('deploy syncs File Search once before any external deployment command', () => {
-  const fixture = runFixture();
-
-  try {
-    assert.equal(fixture.result.status, 0, fixture.result.stderr || fixture.result.stdout);
-    assert.match(fixture.result.stdout, /GEMINI_MODEL=gemini-3\.7-flash/);
-    assert.match(fixture.result.stdout, /GEMINI_FALLBACK_MODEL=gemini-3\.5-flash-lite/);
-    assert.equal(
-      fixture.commands.filter((command) => command === 'npm run gemini:file-search:sync').length,
-      1
-    );
-
-    const buildIndex = commandIndex(fixture.commands, 'npm run build');
-    const syncIndex = commandIndex(fixture.commands, 'npm run gemini:file-search:sync');
-    const cloudBuildIndex = commandIndex(fixture.commands, 'gcloud builds submit');
-    const cloudRunIndex = commandIndex(fixture.commands, 'gcloud run deploy');
-    const hostingIndex = commandIndex(fixture.commands, 'firebase deploy --only hosting');
-
-    assert.ok(buildIndex >= 0);
-    assert.ok(buildIndex < syncIndex);
-    assert.ok(syncIndex < cloudBuildIndex);
-    assert.ok(cloudBuildIndex < cloudRunIndex);
-    assert.ok(cloudRunIndex < hostingIndex);
-    assert.match(
-      fixture.commands[cloudRunIndex],
-      /GEMINI_FALLBACK_MODEL=gemini-3\.5-flash-lite/
-    );
-  } finally {
-    fs.rmSync(fixture.rootDirectory, { recursive: true, force: true });
+test('운영 이미지에 DB·코드만 복사하고 정적 폴더에 DB를 넣지 않는다', () => {
+  const file = fs.readFileSync(new URL('../server/Dockerfile', import.meta.url), 'utf8');
+  assert.match(file, /COPY data\/graph\/kg\/nikke_graph.db data\/graph\/kg\/manifest.json .\/data\/graph\/kg\//);
+  assert.ok(file.indexOf('nikke_graph.db') < file.indexOf('server/index.mjs'));
+  assert.doesNotMatch(file, /COPY .*\.db .*public|groundingSources|devTransport|public\/scripts/);
+  for (const name of ['kg-core', 'kg-mcp', 'kg-query', 'usageBudget', 'contentFilter', 'graphChat', 'geminiFallback']) {
+    assert.ok(file.includes('/' + name + '.mjs'));
   }
 });
 
-test('explicit sync opt-out preserves the rest of the deploy flow', () => {
-  const fixture = runFixture({ SYNC_GEMINI_FILE_SEARCH: '0' });
-
-  try {
-    assert.equal(fixture.result.status, 0, fixture.result.stderr || fixture.result.stdout);
-    assert.equal(
-      fixture.commands.some((command) => command === 'npm run gemini:file-search:sync'),
-      false
-    );
-    assert.ok(commandIndex(fixture.commands, 'npm run build') >= 0);
-    const buildIndex = commandIndex(fixture.commands, 'npm run build');
-    const cloudBuildIndex = commandIndex(fixture.commands, 'gcloud builds submit');
-    const cloudRunIndex = commandIndex(fixture.commands, 'gcloud run deploy');
-    const hostingIndex = commandIndex(fixture.commands, 'firebase deploy --only hosting');
-    assert.ok(buildIndex < cloudBuildIndex);
-    assert.ok(cloudBuildIndex < cloudRunIndex);
-    assert.ok(cloudRunIndex < hostingIndex);
-  } finally {
-    fs.rmSync(fixture.rootDirectory, { recursive: true, force: true });
-  }
+test('빌드 뒤 그래프 검사, 전용 계정 생성, 필요한 권한 두 개, 서버와 Hosting 순서', t => {
+  const result = runFixture(t, { ACCOUNT_MISSING: '1' });
+  assert.equal(result.status, 0, result.stderr);
+  const account = 'nikke-search-api-runtime@test-project.iam.gserviceaccount.com';
+  const run = result.find('gcloud run deploy');
+  assert.match(result.stdout, /Graph OK: 2 scenes/);
+  assert.equal(result.commands[0], 'npm run build');
+  assert.match(result.commands[1], /^gcloud builds submit /);
+  assert.ok(result.find('gcloud iam service-accounts create nikke-search-api-runtime'));
+  assert.equal(result.commands.at(-2), run);
+  assert.match(result.commands.at(-1), /^firebase deploy --only hosting/);
+  assert.deepEqual(result.commands.filter(line => line.includes('iam-policy-binding')), [
+    'gcloud projects add-iam-policy-binding test-project --member=serviceAccount:' + account + ' --role=roles/datastore.user',
+    'gcloud secrets add-iam-policy-binding nikke-gemini-api-key --project=test-project --member=serviceAccount:' + account + ' --role=roles/secretmanager.secretAccessor',
+  ]);
+  assert.ok(run.includes('--service-account ' + account));
+  assert.match(run, /--memory 1Gi --timeout 600 .*--max-instances 1/);
+  assert.match(run, /ASK_DAILY_QUESTIONS=20,ASK_MONTHLY_BUDGET_USD=45,ASK_PERSON_DAILY_QUESTIONS=5/);
+  assert.match(run, /MCP_ENABLED=1/);
+  assert.doesNotMatch(result.commands.join('\n'), /GEMINI_.*MODEL|ASK_DAILY_LIMIT_|ASK_RATE_LIMIT_|old-default|roles\/(editor|owner)|compute@/);
 });
 
-test('a sync failure stops Cloud Build, Cloud Run, and Hosting', () => {
-  const fixture = runFixture({ MOCK_SYNC_EXIT: '42' });
-
-  try {
-    assert.equal(fixture.result.status, 42);
-    assert.deepEqual(fixture.commands, [
-      'npm run build',
-      'npm run gemini:file-search:sync',
-    ]);
-  } finally {
-    fs.rmSync(fixture.rootDirectory, { recursive: true, force: true });
-  }
+test('기존 서버 계정과 서버만 배포하는 설정, 실제 값 대신 가짜 보조 키 사용', t => {
+  const result = runFixture(t, { RUN_SERVICE_ACCOUNT_NAME: 'separate', DEPLOY_HOSTING: '0', MCP_ENABLED: '0',
+    GEMINI_API_KEY: 'YOUR_GEMINI_API_KEY', GOOGLE_API_KEY: 'test-google-key', SYNC_GEMINI_SECRET: '1', EXPECTED_SECRET_VALUE: 'test-google-key' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.find('firebase'), undefined);
+  assert.equal(result.find('gcloud iam service-accounts create'), undefined);
+  assert.ok(result.find('gcloud secrets versions add'));
+  assert.match(result.find('gcloud run deploy'), /--service-account separate@test-project.*MCP_ENABLED=0/);
+  assert.doesNotMatch(result.stdout + result.commands.join(' '), /test-google-key/);
 });
 
-test('invalid sync flag values fail before build', () => {
-  const fixture = runFixture({ SYNC_GEMINI_FILE_SEARCH: 'yes' });
-
-  try {
-    assert.notEqual(fixture.result.status, 0);
-    assert.deepEqual(fixture.commands, []);
-    assert.match(fixture.result.stdout, /must be 0 or 1/);
-  } finally {
-    fs.rmSync(fixture.rootDirectory, { recursive: true, force: true });
+test('해시·장면·파일 누락이면 Cloud Build 전에 중단, 명시적으로 허용하면 경고 후 진행', t => {
+  for (const [graph, count] of [['stale', 0], ['no-manifest', 0], ['missing', 2], ['ok', 1]]) {
+    const result = runFixture(t, graph === 'ok' ? { MOCK_SCENES: '[{"id":"a_00"},{"id":"new"}]' } : {}, graph);
+    assert.equal(result.status, 1);
+    assert.deepEqual(result.commands, ['npm run build']);
+    assert.match(result.stderr, /그래프를 다시 만든 뒤 배포하세요/);
+    assert.ok(result.stderr.includes('빠진 장면 ' + count + '개'));
   }
+  const allowed = runFixture(t, { ALLOW_STALE_GRAPH: '1' }, 'stale');
+  assert.equal(allowed.status, 0);
+  assert.match(allowed.stderr, /그래프를 다시 만든 뒤 배포하세요/);
+  assert.ok(allowed.find('gcloud builds submit'));
 });
 
-test('placeholder API keys are rejected when a deploy operation needs a key', () => {
-  const fixture = runFixture({
-    GEMINI_API_KEY: 'PLACEHOLDER_API_KEY',
-    SYNC_GEMINI_FILE_SEARCH: '0',
-    SYNC_GEMINI_SECRET: '1',
-  });
-
-  try {
-    assert.notEqual(fixture.result.status, 0);
-    assert.deepEqual(fixture.commands, []);
-    assert.match(fixture.result.stdout, /Gemini API key is empty/);
-  } finally {
-    fs.rmSync(fixture.rootDirectory, { recursive: true, force: true });
-  }
-});
-
-test('a valid fallback key is used instead of a placeholder primary key', () => {
-  const fixture = runFixture({
-    GEMINI_API_KEY: 'YOUR_GEMINI_API_KEY',
-    GOOGLE_API_KEY: 'valid-google-key',
-    EXPECTED_SECRET_VALUE: 'valid-google-key',
-    SYNC_GEMINI_FILE_SEARCH: '0',
-    SYNC_GEMINI_SECRET: '1',
-  });
-
-  try {
-    assert.equal(fixture.result.status, 0, fixture.result.stderr || fixture.result.stdout);
-    assert.ok(commandIndex(fixture.commands, 'gcloud secrets versions add') >= 0);
-  } finally {
-    fs.rmSync(fixture.rootDirectory, { recursive: true, force: true });
-  }
+test('빈 키로 비밀값 갱신, IAM 오류 시 배포 중단', t => {
+  const invalid = runFixture(t, { GEMINI_API_KEY: 'PLACEHOLDER_API_KEY', SYNC_GEMINI_SECRET: '1' });
+  assert.equal(invalid.status, 1);
+  assert.deepEqual(invalid.commands, []);
+  const denied = runFixture(t, { IAM_FAILURE: '42' });
+  assert.equal(denied.status, 42);
+  assert.equal(denied.find('gcloud run deploy'), undefined);
 });

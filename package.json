@@ -13,11 +13,8 @@
     "build:ssg": "node scripts/buildStaticPages.mjs",
     "preview": "vite preview",
     "search-api": "node server/index.mjs",
-    "gemini:file-search:test": "node scripts/testGeminiFileSearch.mjs",
-    "gemini:file-search:sync": "node scripts/syncGeminiFileSearchStore.mjs",
     "gpt:knowledge:build": "npm run build:search-assets && AI_KNOWLEDGE_TARGET=custom-gpt node scripts/buildNotebookLmMarkdown.mjs custom_gpt_knowledge && npm run gpt:knowledge:validate",
     "gpt:knowledge:validate": "node scripts/validateCustomGptKnowledge.mjs custom_gpt_knowledge",
-    "test:gemini-file-search-sync": "node --test scripts/syncGeminiFileSearchStore.test.mjs",
     "test:deploy-flow": "node --test scripts/deploy.test.mjs",
     "test": "node --test scripts/*.test.mjs wiki/scripts/*.test.mjs",
     "wiki:test": "node --test wiki/scripts/*.test.mjs",
@@ -34,11 +31,11 @@
   },
   "dependencies": {
     "@google/genai": "^2.1.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

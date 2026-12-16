@@ -5,7 +5,6 @@ import { clearPendingAsk, readPendingAsk, savePendingAsk } from './pendingAsk.mj
 
 type AskSource = {
   title: string;
-  fileSearchStore?: string;
   target?: { kind: 'chapter' | 'category' | 'scene'; categoryKey: string; title?: string; scriptId?: string; subTitle?: string };
 };
 
@@ -22,18 +21,16 @@ type TokenUsage = {
 type AskResponse = {
   answer: string;
   model: string;
-  grounded: boolean;
   sources: AskSource[];
   groundingChunkCount: number;
   groundingSupportCount: number;
   tokenUsage?: TokenUsage | null;
-  askLogId?: string | null;
   graphSummary?: string;
 };
 
 const ASK_RECOVERY_POLL_INTERVAL_MS = 2_000;
 const ASK_RECOVERY_START_DELAY_MS = 8_000;
-const ASK_RECOVERY_TIMEOUT_MS = import.meta.env.DEV ? Infinity : 4 * 60_000;
+const ASK_RECOVERY_TIMEOUT_MS = import.meta.env.DEV ? Infinity : 9 * 60_000;
 const ASK_RECOVERY_FETCH_TIMEOUT_MS = 10_000;
 const ASK_RECOVERY_NOT_FOUND_TIMEOUT_MS = 30_000;
 const ASK_INITIAL_REQUEST_DEADLINE_MS = 70_000;
@@ -83,7 +80,6 @@ const normalizeAskResponse = (payload: Record<string, unknown>): AskResponse | n
     ...(import.meta.env.DEV && { graphSummary: graphSummary(payload) }),
     answer: payload.answer,
     model: payload.model,
-    grounded: payload.grounded === true,
     sources,
     groundingChunkCount: typeof payload.groundingChunkCount === 'number'
       ? payload.groundingChunkCount
@@ -92,13 +88,14 @@ const normalizeAskResponse = (payload: Record<string, unknown>): AskResponse | n
       ? payload.groundingSupportCount
       : 0,
     tokenUsage,
-    askLogId: typeof payload.askLogId === 'string' ? payload.askLogId : null,
   };
 };
 
 const createAskRequestId = () => `ask_${crypto.randomUUID().replaceAll('-', '')}`;
 
 class TerminalAskRequestError extends Error {}
+class AskLimitError extends TerminalAskRequestError {}
+const LIMIT_STATUSES = new Set(['DAILY_LIMIT', 'MONTHLY_BUDGET', 'PERSON_LIMIT']);
 
 const createAbortError = () => new DOMException('The operation was aborted.', 'AbortError');
 const isAbortError = (error: unknown) => (
@@ -152,7 +149,7 @@ const fetchRecoveryResult = async (requestId: string, signal: AbortSignal) => {
 };
 
 const requestInitialAnswer = async (
-  body: { prompt: string; requestId: string; mode?: FormDataEntryValue | null },
+  body: { prompt: string; requestId: string },
   signal: AbortSignal
 ): Promise<AskResponse | null> => {
   let result: Response;
@@ -193,6 +190,10 @@ const requestInitialAnswer = async (
   }
 
   if (!result.ok) {
+    if (result.status === 429 && typeof payload.status === 'string' && LIMIT_STATUSES.has(payload.status)
+      && typeof payload.error === 'string') {
+      throw new AskLimitError(payload.error + '\n지금 바로 묻고 싶다면 아래 주소로 평소 쓰는 AI에 연결해 보세요.');
+    }
     const retryMessage = result.status === 429 ? formatRetryAfter(result.headers.get('retry-after')) : null;
     throw new TerminalAskRequestError(
       retryMessage
@@ -391,7 +392,7 @@ const formatTokenUsage = (tokenUsage?: TokenUsage | null): string | null => {
   return parts.length > 0 ? `${parts.join(' · ')} 토큰` : null;
 };
 
-export const AiAskPanel: React.FC = () => {
+export const AiAskPanel: React.FC<React.PropsWithChildren<{ onLimit: () => void }>> = ({ onLimit, children }) => {
   const [prompt, setPrompt] = useState('');
   const [response, setResponse] = useState<AskResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -499,7 +500,7 @@ export const AiAskPanel: React.FC = () => {
 
     let initialDeadlineId = 0;
     const initialRequestPromise = requestInitialAnswer(
-      { prompt: prompt.trim(), requestId, ...(import.meta.env.DEV && { mode: new FormData(event.currentTarget).get('mode') }) },
+      { prompt: prompt.trim(), requestId },
       postController.signal
     );
     const initialDeadlinePromise = new Promise<null>((resolve) => {
@@ -566,6 +567,7 @@ export const AiAskPanel: React.FC = () => {
         if (requestError instanceof TerminalAskRequestError) {
           setPendingRequestId(null);
         }
+        if (requestError instanceof AskLimitError) onLimit();
         setError(requestError instanceof Error ? requestError.message : 'AI 질문 요청에 실패했습니다.');
       }
     } finally {
@@ -651,14 +653,6 @@ export const AiAskPanel: React.FC = () => {
           <p className="text-xs leading-[1.6] text-nikke-text-muted">
             질문과 답변은 위키 품질 개선을 위해 저장될 수 있습니다. · {prompt.length} / 1200
           </p>
-          {import.meta.env.DEV && (
-            <select name="mode" aria-label="방식 고르기" defaultValue="graph_tools" disabled={isSubmitting}
-              className="min-h-11 rounded-lg border border-nikke-border bg-nikke-surface px-2 text-sm text-nikke-text-primary">
-              <option value="file_search">지금 방식 (File Search)</option>
-              <option value="graph_pack">그래프: 첫 묶음만</option>
-              <option value="graph_tools">그래프: 첫 묶음 + 도구</option>
-            </select>
-          )}
           <button
             type="submit"
             disabled={!canSubmit}
@@ -687,7 +681,7 @@ export const AiAskPanel: React.FC = () => {
 
       {error && (
         <div className="mt-6 rounded-lg bg-red-500/10 px-4 py-3.5" role="alert">
-          <p className="text-sm leading-[1.65] text-red-600 dark:text-[#FFB4B6]">{error}</p>
+          <p className="whitespace-pre-line text-sm leading-[1.65] text-red-700 [word-break:keep-all] dark:text-[#FFB4B6]">{error}</p>
           {pendingRequestId && !isSubmitting && (
             <button
               type="button"
@@ -699,6 +693,8 @@ export const AiAskPanel: React.FC = () => {
           )}
         </div>
       )}
+
+      {children}
 
       {response && (
         <section aria-labelledby="ai-answer-title" className="mt-10">

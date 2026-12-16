@@ -14,17 +14,14 @@ WORKDIR /app
 
 COPY package.json package-lock.json ./
 # Fail if the base image does not meet package.json's patched Node.js requirement.
-# 개발 SDK가 선택적 peer로 설치되는 것도 막는다.
 RUN node --version && npm ci --omit=dev --engine-strict --omit=optional
 
-COPY lib/search.mjs lib/sourceLinks.mjs lib/pageRoutes.mjs lib/scriptBlocks.mjs ./lib/
-COPY server/groundingSources.mjs ./server/groundingSources.mjs
-COPY server/index.mjs ./server/index.mjs
-COPY server/askRecovery.mjs ./server/askRecovery.mjs
-COPY server/geminiFallback.mjs ./server/geminiFallback.mjs
-COPY server/aiConfig.mjs ./server/aiConfig.mjs
+COPY data/graph/kg/nikke_graph.db data/graph/kg/manifest.json ./data/graph/kg/
 COPY public/search-index.json public/script-manifest.json ./public/
-COPY public/scripts ./public/scripts/
+COPY lib/search.mjs lib/sourceLinks.mjs lib/pageRoutes.mjs ./lib/
+COPY scripts/graph/kg-core.mjs scripts/graph/kg-query.mjs scripts/graph/kg-mcp.mjs ./scripts/graph/
+COPY server/graphChat.mjs server/usageBudget.mjs server/contentFilter.mjs ./server/
+COPY server/aiConfig.mjs server/askRecovery.mjs server/geminiFallback.mjs server/index.mjs ./server/
 
 ENV PORT=8080
 

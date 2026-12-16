@@ -32,7 +32,6 @@ test('Firestore fields are decoded into the stored AI response shape', () => {
             mapValue: {
               fields: {
                 title: { stringValue: '챕터 1' },
-                fileSearchStore: { stringValue: 'fileSearchStores/test' },
               },
             },
           },
@@ -51,15 +50,12 @@ test('Firestore fields are decoded into the stored AI response shape', () => {
   assert.deepEqual(
     buildRecoveredAskResponse('ask_0123456789abcdef0123456789abcdef', logEntry),
     {
-      status: 'completed',
       answer: '저장된 답변',
       model: 'gemini-3.7-flash',
-      grounded: true,
-      sources: [{ title: '챕터 1', fileSearchStore: 'fileSearchStores/test' }],
+      sources: [{ title: '챕터 1' }],
       groundingChunkCount: 2,
       groundingSupportCount: 1,
       tokenUsage: { totalTokenCount: 42 },
-      askLogId: 'ask_0123456789abcdef0123456789abcdef',
     }
   );
 });
@@ -83,7 +79,6 @@ test('a stored fallback-model answer keeps its effective model during recovery',
 
   assert.equal(response.model, 'gemini-3.5-flash-lite');
   assert.equal(response.answer, 'Flash-Lite가 생성한 답변');
-  assert.equal(response.askLogId, documentId);
 });
 
 test('recovery distinguishes a missing request, active generation, and failed generation', () => {

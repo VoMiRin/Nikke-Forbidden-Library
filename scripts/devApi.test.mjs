@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
+import { makeTestGraph } from './fixtures/graphChatFixture.mjs';
 
 test('development API uses only Hydrogen Flex and recovers answers locally without Firestore', async t => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'nikke-dev-api-'));
@@ -25,12 +26,11 @@ test('development API uses only Hydrogen Flex and recovers answers locally witho
         url: String(url), body, usesDevKey: new Headers(options.headers).get('x-goog-api-key') === 'dev-integration-key'
       }) + '\\n');
       await new Promise(resolve => setTimeout(resolve, 200));
-      const failure = body.contents[0].parts[0].text === 'fail';
+      const failure = body.contents[0].parts[0].text.endsWith('fail');
       return new Response(JSON.stringify(failure ? {
         error: { code: 429, status: 'RESOURCE_EXHAUSTED', message: 'daily request quota exceeded' }
       } : {
-        candidates: [{ content: { parts: [{ text: '개발용 답변' }] },
-          groundingMetadata: { groundingChunks: [{ retrievedContext: { title: '테스트 출처' } }] }
+        candidates: [{ content: { parts: [{ text: '개발용 답변' }] }
         }], usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 10, totalTokenCount: 20 }
       }), { status: failure ? 429 : 200, headers: { 'content-type': 'application/json' } });
     };
@@ -40,12 +40,11 @@ test('development API uses only Hydrogen Flex and recovers answers locally witho
     env: {
       ...process.env, NODE_ENV: 'development', K_SERVICE: '', PORT: '0',
       DEV_GEMINI_API_KEY: 'dev-integration-key', GEMINI_API_KEY: 'unused-production-key',
-      DEV_GEMINI_FILE_SEARCH_STORE: 'fileSearchStores/test-existing',
       GEMINI_MODEL: 'unused-model', GEMINI_FALLBACK_MODEL: 'unused-fallback',
       GEMINI_RETRY_COUNT: '0', GEMINI_COUNT_TOKENS_BEFORE_REQUEST: '0',
       ASK_LOG_STORAGE: 'firestore', ASK_LOG_INCLUDE_ANSWER: '0',
-      ASK_RATE_LIMIT_MAX_REQUESTS: '100', ASK_GLOBAL_RATE_LIMIT_MAX_REQUESTS: '100',
-      SCRIPT_MANIFEST_PATH: manifestPath, DEV_GRAPH_DB: path.join(dir, 'missing.db'),
+      ASK_GLOBAL_RATE_LIMIT_MAX_REQUESTS: '100',
+      SCRIPT_MANIFEST_PATH: manifestPath, DEV_GRAPH_DB: makeTestGraph(t),
     },
     stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
   });
@@ -99,7 +98,7 @@ test('development API uses only Hydrogen Flex and recovers answers locally witho
     assert.match(request.url, /models\/gemini-4-hydrogen:generateContent/);
     assert.ok(request.usesDevKey);
     assert.equal(request.body.serviceTier, 'flex');
-    assert.deepEqual(request.body.tools, [{ fileSearch: { fileSearchStoreNames: ['fileSearchStores/test-existing'] } }]);
+    assert.ok(request.body.tools[0].functionDeclarations.length);
   }
 });
 

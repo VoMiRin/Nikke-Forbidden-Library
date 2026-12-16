@@ -16,15 +16,48 @@ const instructions = `니케 대본 아카이브의 지식 그래프(관계·정
 그래프에 기록이 없다는 것은 작중에 없다는 뜻이 아니다. "그래프 미반영" 이야기는 그렇게 밝힌다.
 인용은 [장면ID L시작-끝] 꼴로 쓰고, 글로 읽은 줄만 인용한다. 위치만 적힌 줄은 get_scene_lines로 읽은 뒤 인용한다.`;
 
-export function createGraphServer(g) {
-  const server = new Server({ name: 'nikke-graph', version: '1.0.0' }, {
+const annotations = { readOnlyHint: true, destructiveHint: false, openWorldHint: false };
+const validText = value => typeof value === 'string' && value.length <= 1200;
+const validRange = value => validText(value) && (!value.includes(':')
+  || value.slice(value.indexOf(':') + 1).split('-').every(n => /^\d+$/.test(n.trim()) && Number.isSafeInteger(Number(n))));
+
+function withinLimits(name, args) {
+  if (!validText(name)) return false;
+  return Object.entries(args).every(([key, value]) => {
+    if (!validText(key)) return false;
+    if (Array.isArray(value)) return value.length <= 20 && value.every(validRange);
+    if (typeof value === 'number' || ['page', 'from', 'to'].includes(key)) return Number.isSafeInteger(value);
+    return validText(value);
+  });
+}
+
+export function createGraphServer(g, { onCall, filter } = {}) {
+  const server = new Server({
+    name: 'nikke-forbidden-library', version: '1.0.0', title: '니케 금서고',
+    websiteUrl: 'https://nikkeforbiddenlibrary.com',
+    description: '승리의 여신: 니케 대본과 인물 관계·떡밥 기록을 찾아 읽는 아카이브',
+  }, {
     capabilities: { tools: {} }, instructions,
   });
   server.setRequestHandler(ListToolsRequestSchema, () => ({
-    tools: TOOL_DEFS.map(({ name, description, parameters }) => ({ name, description, inputSchema: parameters })),
+    tools: TOOL_DEFS.map(({ name, description, parameters }) => ({ name, description, inputSchema: parameters, annotations })),
   }));
   server.setRequestHandler(CallToolRequestSchema, ({ params }) => {
-    const result = callTool(g, params.name, params.arguments ?? {});
+    const start = performance.now();
+    const args = params.arguments ?? {};
+    let error = null;
+    if (!withinLimits(params.name, args)) error = 'Invalid params';
+    else if (filter) {
+      // ranges and scene_id are archive coordinates, not free-text searches.
+      const terms = ['question', 'query', 'keyword', 'name_or_id', 'entity', 'a', 'b', 'title']
+        .map(key => args[key]).filter(value => typeof value === 'string');
+      error = filter(terms.join(' '));
+    }
+    const result = error ? { ok: false, error } : callTool(g, params.name, args);
+    if (!result.ok && result.error.startsWith('도구 실행 오류:')) result.error = 'Internal error';
+    if (TOOL_DEFS.some(tool => tool.name === params.name)) {
+      onCall?.({ name: params.name, ms: Math.round(performance.now() - start), chars: (result.text ?? result.error).length });
+    }
     return {
       content: [{ type: 'text', text: result.ok ? result.text : result.error }],
       ...(!result.ok && { isError: true }),

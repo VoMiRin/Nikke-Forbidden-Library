@@ -47,9 +47,6 @@ const normalizeSources = (sources) => {
     .map((source) => ({
       title: source.title,
       ...(normalizeSourceTarget(source.target) ? { target: normalizeSourceTarget(source.target) } : {}),
-      ...(typeof source.fileSearchStore === 'string'
-        ? { fileSearchStore: source.fileSearchStore }
-        : {}),
     }));
 };
 
@@ -63,21 +60,21 @@ export const buildRecoveredAskResponse = (documentId, logEntry, development = fa
   const graph = development && logEntry.graph;
   const sources = graph ? logEntry.sources : normalizeSources(logEntry.sources);
 
+  const usage = logEntry.tokenUsage;
+  const tokenUsage = usage && typeof usage === 'object'
+    ? development ? usage : Object.fromEntries(Object.entries(usage).filter(([key]) => key.endsWith('TokenCount')))
+    : null;
   return {
-    status: 'completed',
     answer: logEntry.answer,
     model: typeof logEntry.model === 'string' ? logEntry.model : '',
-    grounded: graph ? logEntry.grounded : true,
+    ...(development && { status: 'completed', grounded: logEntry.grounded, askLogId: documentId }),
     ...(graph && {
       mode: logEntry.mode, graph: logEntry.graph, citations: logEntry.citations, citationSummary: logEntry.citationSummary,
     }),
     sources,
     groundingChunkCount: Number.isFinite(groundingChunkCount) ? groundingChunkCount : 0,
     groundingSupportCount: Number.isFinite(groundingSupportCount) ? groundingSupportCount : 0,
-    tokenUsage: logEntry.tokenUsage && typeof logEntry.tokenUsage === 'object'
-      ? logEntry.tokenUsage
-      : null,
-    askLogId: documentId,
+    tokenUsage,
   };
 };
 
@@ -86,7 +83,7 @@ export const buildAskRecoveryResult = (documentId, logEntry, development = false
     return { state: 'not_found' };
   }
 
-  if (development && logEntry.generationStatus === 'failed' && logEntry.graph && typeof logEntry.answer === 'string') {
+  if (logEntry.generationStatus === 'failed' && logEntry.graph && typeof logEntry.answer === 'string') {
     const { askLogId, ...response } = buildRecoveredAskResponse(documentId, logEntry, development);
     return { state: 'failed', graphFailure: { ...response, status: 'failed', error: logEntry.failureMessage, failureCode: logEntry.failureCode } };
   }

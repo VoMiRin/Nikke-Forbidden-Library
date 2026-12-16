@@ -25,9 +25,9 @@ test('평가 run·429·resume·ids와 방식·예산별 summary', async t => {
     requests.push(data);
     if (requests.length === 1) { res.writeHead(429, { 'retry-after': '0.01' }); res.end('{}'); return; }
     const { prompt, mode } = data;
-    res.writeHead(mode === 'file_search' && prompt === 'G003' ? 502 : 200);
+    res.writeHead(mode === 'graph_pack' && prompt === 'G003' ? 502 : 200);
     res.end(JSON.stringify({ answer: prompt, tokenUsage: { promptTokenCount: 100, cachedContentTokenCount: 25,
-      thoughtsTokenCount: 5, candidatesTokenCount: 10 }, ...(mode !== 'file_search' && {
+      thoughtsTokenCount: 5, candidatesTokenCount: 10 }, ...(mode !== 'graph_pack' && {
       graph: { packCharsBudget: 15000, rounds: prompt === 'G003' ? 3 : 1, toolCalls: [{}, {}] },
       citationSummary: { shown: 2, refOnly: 1, outside: 1, quoteMiss: 1 },
     }) }));
@@ -36,11 +36,11 @@ test('평가 run·429·resume·ids와 방식·예산별 summary', async t => {
   await once(server, 'listening');
   t.after(() => new Promise(resolve => server.close(resolve)));
   const args = ['run', '--base', 'http://127.0.0.1:' + server.address().port, '--questions', queries, '--out', out,
-    '--modes', 'graph_tools,file_search', '--ids', 'G001,G003'];
+    '--modes', 'graph_tools,graph_pack', '--ids', 'G001,G003'];
   await main(args);
   assert.equal(requests.length, 5);
   assert.deepEqual(requests[0], requests[1]);
-  assert.deepEqual(await fs.readdir(out), ['G001__file_search.json', 'G001__graph_tools.json', 'G003__file_search.json', 'G003__graph_tools.json']);
+  assert.deepEqual(await fs.readdir(out), ['G001__graph_pack.json', 'G001__graph_tools.json', 'G003__graph_pack.json', 'G003__graph_tools.json']);
   assert.equal(requests.filter(r => r.prompt === 'G002').length, 0);
   const saved = await fs.readFile(path.join(out, 'G001__graph_tools.json'), 'utf8');
   assert.ok(!saved.includes('excluded'));
@@ -56,7 +56,7 @@ test('평가 run·429·resume·ids와 방식·예산별 summary', async t => {
   assert.deepEqual([graph.prompt, graph.cached, graph.thoughts, graph.output], [200, 50, 10, 20]);
   assert.equal(graph.estimatedUsd, (150 * 0.75 + 50 * 0.0375 + 30 * 3.75) / 1e6);
   assert.ok(graph.elapsedMsMax >= graph.elapsedMsMedian);
-  assert.equal(rows.find(row => row.mode === 'file_search').failure, 1);
+  assert.equal(rows.find(row => row.mode === 'graph_pack').failure, 1);
   assert.match(await fs.readFile(path.join(out, 'summary.md'), 'utf8'), /graph_tools \| 15000/);
 });
 
@@ -68,8 +68,8 @@ test('평가 재개는 429·503·깨진 JSON과 없는 파일만 묻고 이번 �
   await fs.writeFile(queries, ids.map(id => JSON.stringify({ question_id: id, type: 'test', question: id })).join('\n'));
   const filename = (id, mode) => path.join(dir, `${id}__${mode}.json`);
   const cached = [
-    ['G001', 'graph_pack', '{"httpStatus":429}'], ['G001', 'file_search', '{"httpStatus":200}'],
-    ['G002', 'graph_pack', '{"httpStatus":503}'], ['G002', 'file_search', '{"httpStatus":502}'],
+    ['G001', 'graph_pack', '{"httpStatus":429}'], ['G001', 'graph_tools', '{"httpStatus":200}'],
+    ['G002', 'graph_pack', '{"httpStatus":503}'], ['G002', 'graph_tools', '{"httpStatus":502}'],
     ['G003', 'graph_pack', '{'], ['G004', 'graph_pack', '{"httpStatus":503}'],
   ];
   for (const [id, mode, contents] of cached) await fs.writeFile(filename(id, mode), contents);
@@ -90,10 +90,10 @@ test('평가 재개는 429·503·깨진 JSON과 없는 파일만 묻고 이번 �
 
   const cli = (...args) => promisify(execFile)(process.execPath, ['scripts/graph/kg-eval.mjs', ...args]);
   const run = () => cli('run', '--base', 'http://127.0.0.1:' + server.address().port, '--questions', queries,
-    '--modes', 'graph_pack,file_search,graph_pack', '--out', dir, '--ids', 'G001,G002,G003', '--resume');
+    '--modes', 'graph_pack,graph_tools,graph_pack', '--out', dir, '--ids', 'G001,G002,G003', '--resume');
   const { stdout, stderr } = await run();
   assert.equal(stdout, '');
-  assert.deepEqual(requests, [['G001', 'graph_pack'], ['G002', 'graph_pack'], ['G003', 'graph_pack'], ['G003', 'file_search']]);
+  assert.deepEqual(requests, [['G001', 'graph_pack'], ['G002', 'graph_pack'], ['G003', 'graph_pack'], ['G003', 'graph_tools']]);
   const lines = stderr.trimEnd().split('\n');
   for (const [i, [id, mode]] of requests.entries()) {
     const saved = JSON.parse(await fs.readFile(filename(id, mode), 'utf8'));
@@ -109,6 +109,10 @@ test('평가 재개는 429·503·깨진 JSON과 없는 파일만 묻고 이번 �
   assert.equal((await run()).stderr.trimEnd(), '끝: 성공 0 · 실패 0');
   assert.equal(requests.length, 4);
   assert.ok((await cli('--help')).stdout.includes('--resume 은 이미 있는 결과를 건너뛰되, 공급자 혼잡(429·503)으로 실패한 것은 다시 묻는다.'));
+});
+
+test('폐기한 방식은 질문 파일을 열기 전에 거절한다', async () => {
+  await assert.rejects(main(['run', '--modes', 'graph_pack,file_search', '--base', 'invalid', '--questions', 'missing', '--out', 'unused']), /없앤 방식/);
 });
 
 test('File Search 요금은 도구 입력을 합산하고 캐시된 입력은 캐시 단가로 센다', async t => {

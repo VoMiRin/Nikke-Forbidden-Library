@@ -14,7 +14,8 @@ const args = {
   get_entity_overview: { name_or_id: '가나다' }, get_hooks: { keyword: '열쇠' },
   get_mystery_dossier: { query: '가나다' }, get_scene_lines: { scene_id: 'a_00' }, first_pack: { question: '가나다' },
 };
-const list = TOOL_DEFS.map(({ name, description, parameters }) => ({ name, description, inputSchema: parameters }));
+const list = TOOL_DEFS.map(({ name, description, parameters }) => ({ name, description, inputSchema: parameters,
+  annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false } }));
 
 test('MCP 안내문·선언과 일곱 도구의 글·범위·오류', async t => {
   const g = openGraph(makeTestGraph(t));
@@ -65,6 +66,7 @@ test('MCP stdio의 초기화·목록·호출 응답과 없는 파일 종료 코�
   assert.deepEqual(await exited, [0, null]);
   assert.ok((await lines.next()).done);
   assert.equal(replies[0].instructions, INSTRUCTIONS);
+  assert.equal(replies[0].serverInfo.name, 'nikke-forbidden-library');
   assert.deepEqual(replies[1].tools, list);
   assert.match(replies[2].content[0].text, /붉은 열쇠/);
   const missing = spawnSync(process.execPath, [...cli, db + '.missing'], { encoding: 'utf8' });

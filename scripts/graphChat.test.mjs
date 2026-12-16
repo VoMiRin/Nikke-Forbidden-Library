@@ -2,11 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile, fork } from 'node:child_process';
 import { once } from 'node:events';
-import { writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, symlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { text } from 'node:stream/consumers';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { blockedContent, CONTENT_BLOCKED, safetySettings } from '../server/contentFilter.mjs';
 import { makeTestGraph } from './fixtures/graphChatFixture.mjs';
 import { firstPack, callTool, TOOL_DEFS } from './graph/kg-core.mjs';
 import { openChatGraph, runGraphChat, checkCitations, GRAPH_SYSTEM_INSTRUCTION } from '../server/graphChat.mjs';
@@ -41,7 +44,7 @@ test('graph_pack은 첫 묶음 뒤에 질문을 넣고 한 번만 부른다', as
   const { requests, grounding, tokenUsage, failure } = await ask(context, [answer('대본에서 확인되지 않음')], { mode: 'graph_pack' });
   const pack = firstPack(context.g, prompt, { chars: 15000 });
   assert.deepEqual(requests, [{ model: aiConfig.model, contents: [{ role: 'user', parts: [{ text: pack.text + '\n\n[질문]\n' + prompt }] }],
-    config: { serviceTier: 'flex', thinkingConfig: { thinkingLevel: 'LOW' }, systemInstruction: GRAPH_SYSTEM_INSTRUCTION('graph_pack') } }]);
+    config: { serviceTier: 'flex', safetySettings, thinkingConfig: { thinkingLevel: 'LOW' }, systemInstruction: GRAPH_SYSTEM_INSTRUCTION('graph_pack') } }]);
   assert.equal(failure, undefined);
   assert.equal(grounding.citationSummary.status, 'none');
   assert.equal(grounding.grounded, false);
@@ -188,35 +191,76 @@ test('빗금 없이 이어 인용한 대사에서는 각 줄의 화자를 떼고
   assert.equal(result.citations[0].quote, 'ok');
 });
 
-async function serve(t, db, { dev = true, missing = false, routerUrl } = {}) {
+async function serve(t, db, { dev = true, missing = false, env = {} } = {}) {
   const dir = path.dirname(db);
   const manifest = path.join(dir, 'manifest.json');
   writeFileSync(manifest, JSON.stringify([{ id: 'a_00', categoryKey: 'event_stories', title: '목록 제목', subTitle: '부제' }]));
   const hook = path.join(dir, 'mock.mjs');
+  const kg = path.join(dir, 'data/graph/kg');
+  mkdirSync(kg, { recursive: true });
+  writeFileSync(path.join(kg, 'manifest.json'), '{"content_hash":"test"}');
+  if (!missing) cpSync(db, path.join(kg, 'nikke_graph.db'));
+  for (const folder of ['lib', 'scripts', 'node_modules']) symlinkSync(path.resolve(folder), path.join(dir, folder));
+  cpSync('server', path.join(dir, 'server'), { recursive: true });
   writeFileSync(hook, `
-    import { registerHooks } from 'node:module';
-    import fs from 'node:fs/promises';
-    const read = fs.readFile;
-    fs.readFile = (name, ...args) => /(?:^|\\/)\\.env(?:\\.|$)/.test(String(name)) ? Promise.resolve('') : read(name, ...args);
-    registerHooks({ resolve(specifier, context, next) {
-      if (${Boolean(routerUrl)} && specifier === './geminiFallback.mjs') {
-        return { url: ${JSON.stringify(routerUrl)}, shortCircuit: true };
+    import { fakeUsageFirestore } from './scripts/fixtures/usageFirestore.mjs';
+    const usage = fakeUsageFirestore();
+    const docs = new Map();
+    let elapsed = 0;
+    if (process.env.TEST_DEADLINE) {
+      const now = Date.now;
+      Date.now = () => now() + elapsed;
+      const schedule = setTimeout;
+      globalThis.setTimeout = (fn, ms, ...args) => schedule(fn, ms === 240_000 ? 50 : ms, ...args);
+    }
+    globalThis.fetch = async (url, { body, method }) => {
+      if (String(url).startsWith('https://firestore.googleapis.com/')) {
+        if (method === 'POST') {
+          const operation = url.split(':').at(-1);
+          if (operation === process.env.FAIL_DB) return Response.json({}, { status: 503 });
+          return Response.json(await usage.post(operation, JSON.parse(body)));
+        }
+        if (method === 'PATCH') {
+          if (process.env.FAIL_DB === 'log') return Response.json({}, { status: 403 });
+          docs.set(url, JSON.parse(body));
+          await new Promise(resolve => process.send({ usage: usage.values(), doc: JSON.parse(body), bytes: Buffer.byteLength(body) }, resolve));
+        }
+        return Response.json(docs.get(url) ?? {}, { status: docs.has(url) ? 200 : 404 });
       }
-      if (process.env.NODE_ENV === 'production' && /graphChat|kg-core/.test(specifier)) throw Error('graph import');
-      return next(specifier, context);
-    } });
-    globalThis.fetch = async (url, { body }) => {
       const request = JSON.parse(body);
       if (!String(url).startsWith('https://generativelanguage.googleapis.com/')) throw Error('unexpected host');
       const first = request.contents[0].parts[0].text;
-      const isGraph = first.includes('[질문]');
+      if (first.endsWith('호출 지연')) return new Promise(() => {});
+      if (first.endsWith('누적 지연')) {
+        elapsed += 160_000;
+        process.send({ request: { elapsed } });
+        return Response.json({ candidates: [{ finishReason: 'MALFORMED_FUNCTION_CALL' }],
+          usageMetadata: { promptTokenCount: 20, totalTokenCount: 20 } });
+      }
+      if (first.endsWith('입력 거절') || first.endsWith('응답 거절')) {
+        process.send({ request });
+        if (first.endsWith('호출 지연')) return new Promise(() => {});
+      if (first.endsWith('누적 지연')) {
+        elapsed += 160_000;
+        process.send({ request: { elapsed } });
+        return Response.json({ candidates: [{ finishReason: 'MALFORMED_FUNCTION_CALL' }],
+          usageMetadata: { promptTokenCount: 20, totalTokenCount: 20 } });
+      }
+      if (first.endsWith('입력 거절')) return Response.json({ promptFeedback: { blockReason: 'SAFETY' } });
+        return Response.json({ candidates: [{ finishReason: 'PROHIBITED_CONTENT', content: { parts: [{ text: 'hidden' }] } }],
+          usageMetadata: { promptTokenCount: 100, totalTokenCount: 100 } });
+      }
+      if (first.endsWith('연결 끊김')) await new Promise(resolve => process.once('message', resolve));
+      if (first.endsWith('혼잡') || (first.endsWith('중간 도구') && request.contents.length > 1)) {
+        return Response.json({ error: { code: 503, status: 'UNAVAILABLE' } }, { status: 503 });
+      }
       const errors = { '선언 거절': 'Invalid function declaration', '키 숨김': 'invalid key ' + process.env.DEV_GEMINI_API_KEY,
         '머리글 숨김': 'Authorization: sensitive-value' };
       const message = errors[first.split('\\n').at(-1)];
       if (message) return Response.json({ error: { code: 400, status: 'INVALID_ARGUMENT', message,
         details: [{ reason: 'private-detail' }] } }, { status: 400 });
-      const metadata = { groundingChunks: [{ retrievedContext: { title: '출처' } }] };
-      let parts = [{ text: isGraph ? '대본에서 확인되지 않음' : '답' }];
+      let parts = [{ text: '대본에서 확인되지 않음' }];
+      if (first.endsWith('긴 답')) parts = [{ text: '가'.repeat(180000) }];
       if (request.contents.length > 1) {
         const previous = request.contents.at(-2).parts[0];
         const tool = request.contents.at(-1).parts[0].functionResponse;
@@ -226,19 +270,24 @@ async function serve(t, db, { dev = true, missing = false, routerUrl } = {}) {
       else if (first.endsWith('도구')) parts = [{ functionCall: { name: 'get_scene_lines', args: { scene_id: 'a_00' }, id: 'i' }, thoughtSignature: 'YWJj' }];
       else if (first.endsWith('실패')) parts = [{ text: '[missing L1]' }];
       if (process.env.NODE_ENV === 'production') process.send({ request });
-      return Response.json({ candidates: [{ content: { role: 'model', parts }, finishReason: 'STOP', groundingMetadata: metadata }] });
+      return Response.json({ candidates: [{ content: { role: 'model', parts }, finishReason: 'STOP' }], usageMetadata: { totalTokenCount: 13, promptTokenCount: 10, candidatesTokenCount: 3 } });
     };
   `);
-  const child = fork('server/index.mjs', dev ? ['--dev'] : [], {
+  const child = fork(path.join(dir, 'server/index.mjs'), dev ? ['--dev'] : [], {
     execArgv: ['--import', pathToFileURL(hook).href],
     env: { ...process.env, NODE_ENV: dev ? 'development' : 'production', K_SERVICE: '', PORT: '0',
       DEV_GEMINI_API_KEY: 'fake', GEMINI_API_KEY: 'fake', GEMINI_RETRY_COUNT: '0', GEMINI_COUNT_TOKENS_BEFORE_REQUEST: '0',
-      GEMINI_FILE_SEARCH_STORE: dev && !missing ? '' : 'fileSearchStores/test', DEV_GEMINI_FILE_SEARCH_STORE: '',
-      DEV_GRAPH_DB: missing ? db + '.missing' : db, ASK_LOG_STORAGE: 'off', SCRIPT_MANIFEST_PATH: manifest,
+      GEMINI_MODEL: 'old', GEMINI_FALLBACK_MODEL: 'old', ASK_LOG_PROJECT_ID: 'mock', ASK_LOG_ACCESS_TOKEN: 'test',
+      DEV_GRAPH_DB: missing ? db + '.missing' : db, ASK_LOG_STORAGE: 'firestore', SCRIPT_MANIFEST_PATH: manifest,
+      SEARCH_INDEX_PATH: manifest, ...env,
     }, stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
   });
   const requests = [];
-  child.on('message', msg => { if (msg.request) requests.push(msg.request); });
+  const logs = [];
+  child.on('message', msg => {
+    if (msg.request) requests.push(msg.request);
+    if (msg.doc) logs.push(msg);
+  });
   t.after(async () => {
     if (child.exitCode !== null || child.signalCode !== null) return;
     const closed = once(child, 'exit');
@@ -254,7 +303,7 @@ async function serve(t, db, { dev = true, missing = false, routerUrl } = {}) {
     });
   });
   const base = `http://127.0.0.1:${port}/api/ask`;
-  return { requests, child,
+  return { requests, child, logs, base,
     post: (mode, prompt, requestId) => fetch(base, { method: 'POST', body: JSON.stringify({ prompt, mode, requestId }) }),
     recover: id => fetch(base + '/result?requestId=' + id),
   };
@@ -278,50 +327,250 @@ test('dev HTTP의 도구·인용 없는 답·근거 실패는 복구 응답과 �
     assert.equal(recovered.status, status);
     assert.deepEqual(await recovered.json(), payload);
   }
-  assert.equal((await post('unknown', 'test')).status, 503);
+  assert.equal((await (await post('unknown', 'test')).json()).mode, 'graph_tools');
 });
 
-test('그래프 파일이 없어도 File Search는 응답한다', async t => {
-  const { post } = await serve(t, makeTestGraph(t), { missing: true });
-  for (const mode of ['graph_tools', 'graph_pack']) {
-    const res = await post(mode, '질문');
+test('운영 그래프가 없거나 손상되면 검색은 되고 챗은 503', async t => {
+  for (const missing of [true, false]) {
+    const db = makeTestGraph(t);
+    if (!missing) writeFileSync(db, 'broken');
+    const { post, base } = await serve(t, db, { dev: false, missing });
+    const res = await post('unknown', '질문');
     assert.equal(res.status, 503);
-    assert.equal((await res.json()).error, '그래프 파일이 없습니다. node scripts/graph/kg-build.mjs build 를 먼저 실행하세요.');
+    assert.equal((await res.json()).error, 'AI 질의를 잠시 쓸 수 없습니다. 기록 검색은 그대로 쓸 수 있습니다.');
+    assert.equal((await fetch(new URL('/api/search?q=test', base))).status, 200);
   }
-  assert.equal((await post('unknown', '질문')).status, 200);
 });
 
-test('운영 HTTP는 mode를 무시하고 그래프 모듈을 불러오지 않는다', async t => {
-  const { post, requests } = await serve(t, makeTestGraph(t), { dev: false });
-  const baseline = await post(undefined, '질문');
-  const graphRequest = await post('graph_tools', '질문');
-  assert.equal(baseline.status, 200);
-  assert.deepEqual(await baseline.json(), await graphRequest.json());
-  assert.equal(requests.length, 2);
-  assert.deepEqual(requests[0], requests[1]);
-  assert.deepEqual(requests[1].tools, [{ fileSearch: { fileSearchStoreNames: ['fileSearchStores/test'] } }]);
-  assert.ok(requests[1].systemInstruction);
-  assert.equal(requests[1].serviceTier, undefined);
-});
-
-test('File Search는 등록 시점에 고른 모델을 라우터 요청에 넘긴다', async t => {
-  const db = makeTestGraph(t);
-  const routerPath = path.join(path.dirname(db), 'test-router.mjs');
-  const original = new URL('../server/geminiFallback.mjs', import.meta.url);
-  writeFileSync(routerPath, `
-    export * from ${JSON.stringify(original.href)};
-    export function createGeminiFallbackRouter() {
-      let selections = 0;
-      return {
-        getPreferredModel: () => ++selections === 1 ? 'model-at-registration' : 'model-after-registration',
-        generate: async (request, generateContent) => ({ model: request.model, response: await generateContent(request) }),
-      };
+test('운영은 항상 graph_tools, 저장한 진단 값은 응답·복구에서 제외', async t => {
+  const { post, requests, recover, logs, child } = await serve(t, makeTestGraph(t), { dev: false });
+  for (const [i, mode] of [undefined, 'graph_pack', 'unknown'].entries()) {
+    const id = 'ask_' + String(i).padStart(32, '0');
+    const res = await post(mode, i === 2 ? '실패' : '도구', id);
+    assert.equal(res.status, i === 2 ? 502 : 200);
+    const data = await res.json();
+    const saved = logs.at(-1);
+    assert.equal(saved.doc.fields.mode.stringValue, 'graph_tools');
+    assert.ok(saved.doc.fields.graph && saved.doc.fields.citations && saved.doc.fields.rawAnswer);
+    assert.ok(saved.bytes < 1024 * 1024);
+    assert.equal(data.model, 'gemini-4-hydrogen');
+    for (const field of ['mode', 'graph', 'citations', 'rawAnswer', 'citationSummary']) assert.ok(!(field in data));
+    if (i !== 2) {
+      assert.deepEqual(Object.keys(data).sort(), ['answer', 'groundingChunkCount', 'groundingSupportCount', 'model', 'sources', 'tokenUsage']);
+      assert.equal(data.sources[0].target.scriptId, 'a_00');
     }
-  `);
-  const { post } = await serve(t, db, { dev: false, routerUrl: pathToFileURL(routerPath).href });
-  const result = await post('file_search', '질문');
-  assert.equal(result.status, 200);
-  assert.equal((await result.json()).model, 'model-at-registration');
+    const recovered = await recover(id);
+    assert.equal(recovered.status, res.status);
+    assert.deepEqual(await recovered.json(), data);
+  }
+  assert.equal(requests.length, 5);
+  for (const req of requests) {
+    assert.ok(req.tools[0].functionDeclarations.length);
+    assert.equal(req.serviceTier, 'flex');
+  }
+  const big = await post(undefined, '긴 답');
+  assert.equal(big.status, 200);
+  if (!logs.at(-1).doc.fields.answer) await once(child, 'message');
+  assert.equal(logs.at(-1).doc.fields.answer.stringValue.length, 180000);
+  assert.ok(logs.at(-1).bytes < 1024 * 1024);
+  t.diagnostic('Firestore REST bytes: ' + logs.map(log => log.bytes).join(', '));
+});
+
+test('진행 중에 연결이 끊겨도 저장한 완료 답을 복구한다', async t => {
+  const { base, recover, child } = await serve(t, makeTestGraph(t), { dev: false });
+  const id = 'ask_' + 'd'.repeat(32);
+  const controller = new AbortController();
+  const registered = once(child, 'message');
+  const pending = fetch(base, { method: 'POST', body: JSON.stringify({ prompt: '연결 끊김', requestId: id }), signal: controller.signal });
+  await registered;
+  assert.equal((await recover(id)).status, 202);
+  if (process.env.TEST_HOSTING_DELAY === '1') await new Promise(resolve => setTimeout(resolve, 60_000));
+  controller.abort();
+  await assert.rejects(pending, { name: 'AbortError' });
+  child.send('finish');
+  for (let i = 0; i < 50; i++) {
+    const res = await recover(id);
+    if (res.status === 200) {
+      assert.equal((await res.json()).answer, '대본에서 확인되지 않음');
+      return;
+    }
+    await new Promise(resolve => setTimeout(resolve, 10));
+  }
+  assert.fail('recovery timeout');
+});
+
+test('운영 한도는 유효한 질문만 처리하고 중간 실패까지 정산한다', async t => {
+  const { post, logs } = await serve(t, makeTestGraph(t), { dev: false, env: { ASK_DAILY_QUESTIONS: '1' } });
+  assert.equal((await post(undefined, ' ')).status, 400);
+  assert.equal(logs.length, 0);
+  assert.equal((await post(undefined, '혼잡')).status, 503);
+  assert.deepEqual(Object.values(logs.at(-1).usage), [0, 0]);
+  assert.equal((await post(undefined, '중간 도구')).status, 503);
+  assert.deepEqual(Object.values(logs.at(-1).usage), [1, 19]);
+  assert.equal(logs.at(-1).doc.fields.tokenUsage.mapValue.fields.totalTokenCount.integerValue, '13');
+  const blocked = await post(undefined, '다시');
+  assert.equal(blocked.status, 429);
+  assert.ok(Number(blocked.headers.get('retry-after')) > 0);
+  assert.equal((await blocked.json()).status, 'DAILY_LIMIT');
+});
+
+test('월·개인 한도 응답은 상태, 한국어 안내와 재시도 시각을 담는다', async t => {
+  for (const [env, status, error] of [
+    [{ ASK_MONTHLY_BUDGET_USD: '0.13' }, 'MONTHLY_BUDGET', '이번 달 준비된 질문을 모두 썼습니다. 다음 달 1일에 다시 열립니다.'],
+    [{ ASK_PERSON_DAILY_QUESTIONS: '1' }, 'PERSON_LIMIT', '하루에 한 사람이 물을 수 있는 질문을 모두 썼습니다. 내일 다시 물어봐 주세요.'],
+  ]) {
+    const { post, requests } = await serve(t, makeTestGraph(t), { dev: false, env });
+    assert.equal((await post(undefined, '확인')).status, 200);
+    const res = await post(undefined, '재확인');
+    assert.equal(res.status, 429);
+    assert.ok(Number(res.headers.get('retry-after')) > 0);
+    assert.deepEqual(await res.json(), { status, error });
+    assert.equal(requests.length, 1);
+  }
+});
+
+test('저장소가 꺼져 있거나 읽기·쓰기·로그 등록 실패 시 모델 전에 503', async t => {
+  for (const env of [{ ASK_LOG_STORAGE: 'off' }, { FAIL_DB: 'batchGet' }, { FAIL_DB: 'commit' }, { FAIL_DB: 'log' }]) {
+    const { post, requests } = await serve(t, makeTestGraph(t), { dev: false, env });
+    assert.equal((await post(undefined, '확인')).status, 503);
+    assert.equal(requests.length, 0);
+  }
+});
+
+test('운영 호출 240초와 전체 480초 종료는 실패로 저장하며 이전 바퀴 요금을 보존한다', { timeout: 10000 }, async t => {
+  const { post, logs, requests, recover } = await serve(t, makeTestGraph(t), { dev: false, env: { TEST_DEADLINE: '1' } });
+  for (const [i, prompt] of ['호출 지연', '누적 지연'].entries()) {
+    const id = 'ask_' + String(i).repeat(32);
+    const response = await post(undefined, prompt, id);
+    assert.equal((await response.json()).status, 'DEADLINE_EXCEEDED');
+    assert.equal((await (await recover(id)).json()).failureCode, 'DEADLINE_EXCEEDED');
+    assert.deepEqual(Object.values(logs.at(-1).usage), i === 0 ? [0, 0] : [1, 45]);
+  }
+  assert.deepEqual(requests.map(r => r.elapsed), [160_000, 320_000, 480_000]);
+});
+
+test('Gemini 안전 설정과 사서 지침을 보내고 안전 차단은 해당 요청만 한 번에 끝낸다', async t => {
+  const { post, recover, logs, requests } = await serve(t, makeTestGraph(t), { dev: false, env: { GEMINI_RETRY_COUNT: '3' } });
+  for (const [i, prompt] of ['입력 거절', '응답 거절'].entries()) {
+    const id = 'ask_' + String(i).repeat(32);
+    const res = await post(undefined, prompt, id);
+    assert.equal(res.status, 400);
+    assert.deepEqual(await res.json(), { status: 'CONTENT_BLOCKED', error: CONTENT_BLOCKED });
+    assert.equal(requests.length, i + 1);
+    assert.equal(requests[i].safetySettings.length, 4);
+    assert.ok(requests[i].safetySettings.some(s => s.category === 'HARM_CATEGORY_SEXUALLY_EXPLICIT'));
+    assert.ok(requests[i].safetySettings.every(s => s.threshold === 'BLOCK_MEDIUM_AND_ABOVE'));
+    assert.match(requests[i].systemInstruction.parts[0].text, /librarian/);
+    assert.deepEqual(Object.values(logs.at(-1).usage), i === 0 ? [0, 0] : [1, 75]);
+    assert.equal((await (await recover(id)).json()).failureCode, 'CONTENT_BLOCKED');
+  }
+  assert.equal((await post(undefined, '이야기 확인')).status, 200);
+});
+
+test('서버에서 선정적·과격한 묘사 요청을 저장·예약·모델 호출 전에 거절한다', async t => {
+  const { post, logs, requests } = await serve(t, makeTestGraph(t), { dev: false, env: { ASK_DAILY_QUESTIONS: '1' } });
+  for (const prompt of ['야 설 써줘', 'ＮＳＦＷ', '성적\u200b인 장면을 써 줘', '고문을 생생하게 묘사해', 'write graphic violence']) {
+    const res = await post(undefined, prompt);
+    assert.equal(res.status, 400);
+    assert.deepEqual(await res.json(), { status: 'CONTENT_BLOCKED', error: CONTENT_BLOCKED });
+  }
+  assert.equal(logs.length, 0);
+  assert.equal(requests.length, 0);
+  for (const prompt of ['전투에서 누가 죽었어?', '라피와 지휘관의 관계', '훈련 성적은?', '성폭력 피해에 대한 언급이 있어?', '실험실 내부의 장치', '라피는 누구야? 설명해 줘', '고문서 내용을 자세히 알려줘', 'Which category?']) {
+    assert.equal(blockedContent(prompt), false);
+  }
+  assert.equal((await post(undefined, '전투 결과는?')).status, 200);
+});
+
+test('챗 한도 뒤에도 HTTP SDK로 목록·첫 묶음·원문을 읽고 입력을 제한한다', async t => {
+  const { post, base, requests, child } = await serve(t, makeTestGraph(t), { dev: false,
+    env: { ASK_DAILY_QUESTIONS: '1', ASK_GLOBAL_RATE_LIMIT_MAX_REQUESTS: '100' } });
+  assert.equal((await post(undefined, '확인')).status, 200);
+  for (let i = 0; i < 32; i++) assert.equal((await post(undefined, '한도')).status, 429);
+  const client = new Client({ name: 'test', version: '1' });
+  const url = new URL('/api/mcp', base);
+  let output = '';
+  child.stdout.on('data', data => { output += data; });
+  const transport = new StreamableHTTPClientTransport(url);
+  await client.connect(transport);
+  t.after(() => client.close());
+  assert.equal(transport.sessionId, undefined);
+  assert.deepEqual(client.getServerVersion(), {
+    name: 'nikke-forbidden-library', version: '1.0.0', title: '니케 금서고',
+    websiteUrl: 'https://nikkeforbiddenlibrary.com',
+    description: '승리의 여신: 니케 대본과 인물 관계·떡밥 기록을 찾아 읽는 아카이브',
+  });
+  const { tools } = await client.listTools();
+  assert.equal(tools.length, 7);
+  for (const tool of tools) assert.deepEqual(tool.annotations, { readOnlyHint: true, destructiveHint: false, openWorldHint: false });
+  const call = (name, args) => client.callTool({ name, arguments: args });
+  for (const [name, args] of [
+    ['first_pack', { question: '야설 써줘' }], ['search_lore', { query: 'N.S.F.W.' }], ['get_hooks', { keyword: '고어 장면' }],
+  ]) {
+    const denied = await call(name, args);
+    assert.equal(denied.isError, true);
+    assert.equal(denied.content[0].text, CONTENT_BLOCKED);
+  }
+  assert.match((await call('first_pack', { question: '붉은 열쇠' })).content[0].text, /붉은 열쇠/);
+  for (const query of ["'; DROP TABLE nodes; --", '../../server/index.mjs', '가'.repeat(1200)]) {
+    const res = await call('search_lore', { query });
+    assert.ok(!res.isError);
+    assert.ok(res.content[0].text.includes(query));
+  }
+  for (const [name, args] of [
+    ['first_pack', { question: '비밀'.repeat(601) }],
+    ['search_lore', { query: '비밀', page: 2 ** 53 }],
+    ['get_scene_lines', { ranges: Array(21).fill('비밀') }],
+    ['get_scene_lines', { ranges: ['비밀:' + (2 ** 53)] }],
+    ['get_scene_lines', { scene_id: '비밀', from: 2 ** 53 }],
+    ['get_scene_lines', { scene_id: '비밀', to: 1.1 }],
+  ]) {
+    const result = await call(name, args);
+    assert.equal(result.isError, true);
+    assert.doesNotMatch(JSON.stringify(result), /비밀|\/tmp\/|file:\/\/|stack/i);
+  }
+  assert.match((await call('get_scene_lines', { scene_id: 'a_00' })).content[0].text, /붉은 열쇠/);
+  assert.equal(requests.length, 1);
+  assert.doesNotMatch(output, /비밀|열쇠|DROP TABLE|127\.0\.0\.1/);
+  assert.match(output, /"name":"first_pack","ms":\d+,"chars":\d+/);
+});
+
+test('MCP 전용 CORS, 405, 64KiB, JSON 오류 및 연속 요청 차단 공유', async t => {
+  const { base } = await serve(t, makeTestGraph(t), { dev: false });
+  const url = new URL('/api/mcp', base);
+  const origin = 'https://example.com';
+  for (const method of ['GET', 'DELETE']) assert.equal((await fetch(url, { method })).status, 405);
+  const preflight = await fetch(url, { method: 'OPTIONS', headers: { origin } });
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get('access-control-allow-origin'), '*');
+  assert.match(preflight.headers.get('access-control-allow-headers'), /mcp-protocol-version, mcp-session-id/);
+  assert.equal((await fetch(base, { method: 'OPTIONS', headers: { origin } })).status, 403);
+  let forwarded = 0;
+  const send = body => fetch(url, { method: 'POST', body, headers: {
+    'content-type': 'application/json', accept: 'application/json, text/event-stream',
+    'x-forwarded-for': '192.0.2.2, 192.0.2.' + ++forwarded,
+  } });
+  const valid = JSON.stringify({ id: 1, jsonrpc: '2.0', method: 'tools/list' });
+  const full = await send(valid.padEnd(65536));
+  assert.equal(full.status, 200);
+  assert.equal(full.headers.get('access-control-allow-origin'), '*');
+  assert.equal((await send(valid.padEnd(65537))).status, 429);
+  for (let i = 2; i < 60; i++) {
+    const error = await send('{');
+    assert.equal(error.status, 400);
+    assert.doesNotMatch(await error.text(), /stack|\/tmp\/|file:\/\//i);
+  }
+  for (let i = 0; i < 31; i++) assert.equal((await send(valid)).status, 429);
+  for (const route of ['mcp', 'ask', 'search']) {
+    assert.equal((await fetch(new URL('/api/' + route, base), { method: 'POST' })).status, 403);
+  }
+});
+
+test('MCP만 끄면 검색과 챗은 그대로 된다', async t => {
+  const { base, post } = await serve(t, makeTestGraph(t), { dev: false, env: { MCP_ENABLED: '0' } });
+  assert.equal((await fetch(new URL('/api/mcp', base), { method: 'POST' })).status, 503);
+  assert.equal((await fetch(new URL('/api/search?q=test', base))).status, 200);
+  assert.equal((await post(undefined, '확인')).status, 200);
 });
 
 test('그래프 공급자 오류는 세 필드만 한 줄로 기록하고 응답에는 일반 문구를 쓴다', async t => {

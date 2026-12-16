@@ -26,14 +26,11 @@ export const loadAiConfig = async ({ rootDir, env = process.env, development = f
     return {
       apiKey,
       model: 'gemini-4-hydrogen',
-      fallbackModel: '',
       graphSettings: {
         db: env.DEV_GRAPH_DB ?? local.DEV_GRAPH_DB,
         packChars: env.DEV_GRAPH_PACK_CHARS ?? local.DEV_GRAPH_PACK_CHARS,
         thinkingLevel: env.DEV_GRAPH_THINKING_LEVEL ?? local.DEV_GRAPH_THINKING_LEVEL,
       },
-      fileSearchStore: (env.DEV_GEMINI_FILE_SEARCH_STORE ?? local.DEV_GEMINI_FILE_SEARCH_STORE)?.trim()
-        || env.GEMINI_FILE_SEARCH_STORE || '',
       requestConfig: {
         serviceTier: 'flex',
         httpOptions: {
@@ -53,9 +50,8 @@ export const loadAiConfig = async ({ rootDir, env = process.env, development = f
   ];
   return {
     apiKey: candidates.map(usableKey).find(Boolean) || '',
-    model: env.GEMINI_MODEL ?? 'gemini-3.7-flash',
-    fallbackModel: env.GEMINI_FALLBACK_MODEL ?? 'gemini-3.5-flash-lite',
-    fileSearchStore: env.GEMINI_FILE_SEARCH_STORE ?? '',
-    requestConfig: {},
+    model: 'gemini-4-hydrogen',
+    graphSettings: { db: path.join(rootDir, 'data/graph/kg/nikke_graph.db') },
+    requestConfig: { serviceTier: 'flex', httpOptions: { timeout: 240_000 } },
   };
 };
