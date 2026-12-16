@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clientKey, createRequestLimits, createUsageBudget, usageMicros } from '../server/usageBudget.mjs';
+import { clientKey, createRequestLimits, createUsageBudget, remainingOutputTokens, usageMicros } from '../server/usageBudget.mjs';
 import { fakeUsageFirestore } from './fixtures/usageFirestore.mjs';
 
 const start = Date.parse('2026-12-31T14:59:59.500Z');
@@ -35,6 +35,55 @@ test('마지막 한 자리 동시 트랜잭션에서 하나만 승인', async ()
   assert.equal(results.filter(r => r.settle).length, 1);
   assert.equal(results.filter(r => r.status === 'DAILY_LIMIT').length, 1);
   assert.deepEqual(values(), { 'day_2026-12-31': 1, 'month_2026-12': 130000 });
+});
+
+test('개인 5개는 동시 예약에 적용되고, 재시작은 개인 한도만 초기화한다', async () => {
+  const { reserve, restart, advance, values } = fixture();
+  const held = await Promise.all(Array.from({ length: 6 }, () => reserve('same')));
+  assert.equal(held.filter(r => r.settle).length, 5);
+  assert.equal(held.at(-1).status, 'PERSON_LIMIT');
+  assert.ok((await restart().reserve('same')).settle);
+  assert.equal(values()['day_2026-12-31'], 6);
+  advance(500);
+  for (let i = 0; i < 5; i++) assert.ok((await reserve('same')).settle);
+  await held[0].settle({}, true);
+  assert.equal((await reserve('same')).status, 'PERSON_LIMIT');
+  assert.deepEqual(values(), { 'day_2026-12-31': 5, 'month_2026-12': 650000, 'day_2027-01-01': 5, 'month_2027-01': 650000 });
+});
+
+test('월 마지막 두 예약은 동시 정산해도 45달러 안에 든다', async () => {
+  const { post, values } = fakeUsageFirestore();
+  const month = 'test/aiUsage/month_2026-12';
+  await post('commit', { writes: [{ update: { name: month, fields: { micros: { integerValue: '44740000' } } } }] });
+  const ask = () => createUsageBudget({ env: {}, documents: 'test', post, now: () => start }).reserve('a');
+  const results = await Promise.all([ask(), ask(), ask()]);
+  assert.equal(results.filter(r => r.status === 'MONTHLY_BUDGET').length, 1);
+  await Promise.all(results.filter(r => r.settle).map((r, i) => {
+    const promptTokenCount = 40003;
+    const candidatesTokenCount = remainingOutputTokens({}, promptTokenCount);
+    const usage = { promptTokenCount, candidatesTokenCount };
+    assert.ok(usageMicros(usage) <= 130000);
+    assert.equal(remainingOutputTokens(usage, 1), 0);
+    return r.settle(usage, Boolean(i));
+  }));
+  assert.deepEqual(values(), { 'month_2026-12': 45000000, 'day_2026-12-31': 2 });
+  assert.equal((await ask()).status, 'MONTHLY_BUDGET');
+});
+
+test('불완전하거나 모순되는 Firestore 읽기는 승인하지 않는다', async () => {
+  for (const invalid of [{ error: { status: 'UNAVAILABLE' } }, { missing: 'day' }, { value: false }, { value: ' ' }]) {
+    const ops = [];
+    const { reserve } = createUsageBudget({ env: {}, documents: 'test', post: async (op, data) => {
+      ops.push(op);
+      if (op !== 'batchGet') return {};
+      const [day, month] = data.documents;
+      const counter = { found: { name: day, fields: { count: { integerValue: invalid.value ?? '0' } } } };
+      return [{ transaction: 't' }, { missing: month }, counter,
+        ...('value' in invalid ? [] : [invalid.missing ? { missing: day } : invalid])];
+    } });
+    await assert.rejects(reserve('a'));
+    assert.deepEqual(ops, ['batchGet', 'rollback']);
+  }
 });
 
 test('월 예산에 예약까지 꼭 맞으면 승인, 자정 뒤에도 원래 달에 정산', async () => {
@@ -99,6 +148,8 @@ test('10분 이동 구간에서 개인 속도 제한 31번째부터 한 시간 �
   for (let i = 0; i < 150; i++) takeRequest('a', 'search');
   assert.equal(blocked('a'), true);
   assert.equal(blocked('b'), false);
+  for (let i = 0; i < 10_000; i++) takeRequest(i, 'search');
+  assert.equal(blocked('a'), true);
   time += 3_599_999;
   assert.equal(blocked('a'), true);
   time++;

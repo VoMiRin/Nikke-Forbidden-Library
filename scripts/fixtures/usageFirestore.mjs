@@ -26,7 +26,7 @@ export function fakeUsageFirestore() {
       }
       docs.set(document, fields);
     }
-    return {};
+    return { writeResults: writes.map(() => ({})) };
   }
   const values = () => Object.fromEntries([...docs].map(([name, fields]) =>
     [name.split('/').at(-1), Number(Object.values(fields)[0].integerValue)]));

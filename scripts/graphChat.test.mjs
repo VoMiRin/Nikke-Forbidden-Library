@@ -218,6 +218,7 @@ async function serve(t, db, { dev = true, missing = false, env = {} } = {}) {
         if (method === 'POST') {
           const operation = url.split(':').at(-1);
           if (operation === process.env.FAIL_DB) return Response.json({}, { status: 503 });
+          if (operation === 'commit' && process.env.FAIL_DB === 'unconfirmed') return Response.json({});
           return Response.json(await usage.post(operation, JSON.parse(body)));
         }
         if (method === 'PATCH') {
@@ -229,8 +230,20 @@ async function serve(t, db, { dev = true, missing = false, env = {} } = {}) {
       }
       const request = JSON.parse(body);
       if (!String(url).startsWith('https://generativelanguage.googleapis.com/')) throw Error('unexpected host');
+      if (String(url).endsWith(':countTokens')) {
+        const input = request.generateContentRequest;
+        if (request.contents || input.model !== 'models/gemini-4-hydrogen' || !input.systemInstruction.parts[0].text
+          || !input.tools[0].functionDeclarations.length) throw Error('incomplete count request');
+        const question = input.contents[0].parts[0].text;
+        if (question.endsWith('계산 실패')) return Response.json({});
+        if (question.endsWith('예산 도구')) {
+          return Response.json({ totalTokens: input.contents.length === 1 ? 10000 : 30000 });
+        }
+        return Response.json({ totalTokens: 10 });
+      }
       const first = request.contents[0].parts[0].text;
       if (first.endsWith('호출 지연')) return new Promise(() => {});
+      if (first.endsWith('뒤늦은 답')) elapsed += 480_001;
       if (first.endsWith('누적 지연')) {
         elapsed += 160_000;
         process.send({ request: { elapsed } });
@@ -239,14 +252,7 @@ async function serve(t, db, { dev = true, missing = false, env = {} } = {}) {
       }
       if (first.endsWith('입력 거절') || first.endsWith('응답 거절')) {
         process.send({ request });
-        if (first.endsWith('호출 지연')) return new Promise(() => {});
-      if (first.endsWith('누적 지연')) {
-        elapsed += 160_000;
-        process.send({ request: { elapsed } });
-        return Response.json({ candidates: [{ finishReason: 'MALFORMED_FUNCTION_CALL' }],
-          usageMetadata: { promptTokenCount: 20, totalTokenCount: 20 } });
-      }
-      if (first.endsWith('입력 거절')) return Response.json({ promptFeedback: { blockReason: 'SAFETY' } });
+        if (first.endsWith('입력 거절')) return Response.json({ promptFeedback: { blockReason: 'SAFETY' } });
         return Response.json({ candidates: [{ finishReason: 'PROHIBITED_CONTENT', content: { parts: [{ text: 'hidden' }] } }],
           usageMetadata: { promptTokenCount: 100, totalTokenCount: 100 } });
       }
@@ -270,7 +276,16 @@ async function serve(t, db, { dev = true, missing = false, env = {} } = {}) {
       else if (first.endsWith('도구')) parts = [{ functionCall: { name: 'get_scene_lines', args: { scene_id: 'a_00' }, id: 'i' }, thoughtSignature: 'YWJj' }];
       else if (first.endsWith('실패')) parts = [{ text: '[missing L1]' }];
       if (process.env.NODE_ENV === 'production') process.send({ request });
-      return Response.json({ candidates: [{ content: { role: 'model', parts }, finishReason: 'STOP' }], usageMetadata: { totalTokenCount: 13, promptTokenCount: 10, candidatesTokenCount: 3 } });
+      let usageMetadata = { totalTokenCount: 13, promptTokenCount: 10, candidatesTokenCount: 3 };
+      if (first.endsWith('예산 도구')) {
+        const promptTokenCount = request.contents.length === 1 ? 10000 : 30000;
+        const thoughtsTokenCount = request.contents.length === 1 ? 20000 : request.generationConfig.maxOutputTokens - 1;
+        usageMetadata = { promptTokenCount, thoughtsTokenCount, candidatesTokenCount: 1,
+          totalTokenCount: promptTokenCount + thoughtsTokenCount + 1 };
+      }
+      if (first.endsWith('비용 누락')) usageMetadata = undefined;
+      if (first.endsWith('비용 누락 도구') && request.contents.length > 1) usageMetadata = { totalTokenCount: 900 };
+      return Response.json({ candidates: [{ content: { role: 'model', parts }, finishReason: 'STOP' }], usageMetadata });
     };
   `);
   const child = fork(path.join(dir, 'server/index.mjs'), dev ? ['--dev'] : [], {
@@ -399,6 +414,18 @@ test('진행 중에 연결이 끊겨도 저장한 완료 답을 복구한다', a
   assert.fail('recovery timeout');
 });
 
+test('운영 답변 저장을 끄면 원본 답변도 저장하지 않는다', async t => {
+  const { post, recover, logs } = await serve(t, makeTestGraph(t), { dev: false, env: { ASK_LOG_INCLUDE_ANSWER: '0' } });
+  for (const [i, question] of ['확인', '실패'].entries()) {
+    const id = 'ask_' + String(i).repeat(32);
+    const response = await post(undefined, question, id);
+    assert.equal(response.status, i ? 502 : 200);
+    assert.equal(logs.at(-1).doc.fields.answer, undefined);
+    assert.equal(logs.at(-1).doc.fields.rawAnswer, undefined);
+    assert.equal((await recover(id)).status, 503);
+  }
+});
+
 test('운영 한도는 유효한 질문만 처리하고 중간 실패까지 정산한다', async t => {
   const { post, logs } = await serve(t, makeTestGraph(t), { dev: false, env: { ASK_DAILY_QUESTIONS: '1' } });
   assert.equal((await post(undefined, ' ')).status, 400);
@@ -429,24 +456,48 @@ test('월·개인 한도 응답은 상태, 한국어 안내와 재시도 시각�
   }
 });
 
+test('운영은 매 바퀴의 입력과 이미 쓴 비용을 빼고 생각·답 토큰을 제한한다', async t => {
+  const { post, requests, logs } = await serve(t, makeTestGraph(t), { dev: false,
+    env: { ASK_MONTHLY_BUDGET_USD: '0.13' } });
+  assert.equal((await post(undefined, '계산 실패')).status, 500);
+  assert.equal(requests.length, 0);
+  assert.deepEqual(Object.values(logs.at(-1).usage), [0, 0]);
+  assert.equal((await post(undefined, '예산 도구')).status, 200);
+  const [first, last] = requests.map(req => req.generationConfig.maxOutputTokens);
+  assert.equal(first, Math.floor((130000 - 10000 * 0.75) / 3.75));
+  const spent = 10000 * 0.75 + 20001 * 3.75 + 30000 * 0.75;
+  assert.equal(last, Math.floor((130000 - spent) / 3.75));
+  assert.deepEqual(Object.values(logs.at(-1).usage), [1, Math.ceil(spent + last * 3.75)]);
+  assert.equal((await (await post(undefined, '다음')).json()).status, 'MONTHLY_BUDGET');
+});
+
+test('첫 바퀴나 나중 바퀴의 사용량이 불완전하면 예약을 유지한다', async t => {
+  const { post, logs } = await serve(t, makeTestGraph(t), { dev: false });
+  for (const [i, question] of ['비용 누락', '비용 누락 도구'].entries()) {
+    assert.equal((await post(undefined, question)).status, 200);
+    assert.deepEqual(Object.values(logs.at(-1).usage), [i + 1, 130000 * (i + 1)]);
+  }
+});
+
 test('저장소가 꺼져 있거나 읽기·쓰기·로그 등록 실패 시 모델 전에 503', async t => {
-  for (const env of [{ ASK_LOG_STORAGE: 'off' }, { FAIL_DB: 'batchGet' }, { FAIL_DB: 'commit' }, { FAIL_DB: 'log' }]) {
+  for (const env of [{ ASK_LOG_STORAGE: 'off' }, { FAIL_DB: 'batchGet' }, { FAIL_DB: 'commit' },
+    { FAIL_DB: 'unconfirmed' }, { FAIL_DB: 'log' }]) {
     const { post, requests } = await serve(t, makeTestGraph(t), { dev: false, env });
     assert.equal((await post(undefined, '확인')).status, 503);
     assert.equal(requests.length, 0);
   }
 });
 
-test('운영 호출 240초와 전체 480초 종료는 실패로 저장하며 이전 바퀴 요금을 보존한다', { timeout: 10000 }, async t => {
+test('운영 호출 240초는 미확정 예약을 유지하고 전체 480초에는 확인된 바퀴만 정산한다', { timeout: 10000 }, async t => {
   const { post, logs, requests, recover } = await serve(t, makeTestGraph(t), { dev: false, env: { TEST_DEADLINE: '1' } });
-  for (const [i, prompt] of ['호출 지연', '누적 지연'].entries()) {
+  for (const [i, prompt] of ['호출 지연', '누적 지연', '뒤늦은 답'].entries()) {
     const id = 'ask_' + String(i).repeat(32);
     const response = await post(undefined, prompt, id);
     assert.equal((await response.json()).status, 'DEADLINE_EXCEEDED');
     assert.equal((await (await recover(id)).json()).failureCode, 'DEADLINE_EXCEEDED');
-    assert.deepEqual(Object.values(logs.at(-1).usage), i === 0 ? [0, 0] : [1, 45]);
+    assert.deepEqual(Object.values(logs.at(-1).usage), [[1, 130000], [2, 130045], [3, 130064]][i]);
   }
-  assert.deepEqual(requests.map(r => r.elapsed), [160_000, 320_000, 480_000]);
+  assert.deepEqual(requests.filter(r => r.elapsed).map(r => r.elapsed), [160_000, 320_000, 480_000]);
 });
 
 test('Gemini 안전 설정과 사서 지침을 보내고 안전 차단은 해당 요청만 한 번에 끝낸다', async t => {
@@ -527,12 +578,45 @@ test('챗 한도 뒤에도 HTTP SDK로 목록·첫 묶음·원문을 읽고 입�
   ]) {
     const result = await call(name, args);
     assert.equal(result.isError, true);
+    assert.match(result.content[0].text, /1,200자/);
     assert.doesNotMatch(JSON.stringify(result), /비밀|\/tmp\/|file:\/\/|stack/i);
+  }
+  // 잘못 부른 AI가 스스로 고쳐 부를 수 있게 안내가 그대로 가야 한다.
+  for (const [name, args, hint] of [
+    ['비밀', {}, /없는 도구.*first_pack/],
+    ['get_scene_lines', { scene_id: 'a_99' }, /없는 장면: a_99.*비슷한 장면: .*a_00/],
+    ['search_lore', { query: '검색', '비밀': 1 }, /받는 인자: query/],
+    ['get_scene_lines', {}, /scene_id나 ranges/],
+  ]) {
+    const result = await call(name, args);
+    assert.equal(result.isError, true);
+    assert.match(result.content[0].text, hint);
+    assert.doesNotMatch(JSON.stringify(result), /file:\/\/|stack|node_modules/i);
   }
   assert.match((await call('get_scene_lines', { scene_id: 'a_00' })).content[0].text, /붉은 열쇠/);
   assert.equal(requests.length, 1);
   assert.doesNotMatch(output, /비밀|열쇠|DROP TABLE|127\.0\.0\.1/);
   assert.match(output, /"name":"first_pack","ms":\d+,"chars":\d+/);
+});
+
+test('잘못된 MCP 버전이나 호출에 머리글과 내부 오류를 싣지 않는다', async t => {
+  const { base } = await serve(t, makeTestGraph(t), { dev: false });
+  const url = new URL('/api/mcp', base);
+  const secret = '/tmp/private-key-sentinel';
+  for (const version of [undefined, secret]) {
+    const res = await fetch(url, {
+      method: 'POST', headers: { accept: 'application/json, text/event-stream', 'content-type': 'application/json',
+        authorization: 'Bearer ' + secret, ...(version && { 'mcp-protocol-version': version }) },
+      body: JSON.stringify({ id: 9, jsonrpc: '2.0', method: 'tools/call', params: { name: secret, arguments: [] } }),
+    });
+    assert.equal(res.status, version ? 400 : 200);
+    const body = await res.text();
+    assert.doesNotMatch(body, /private-key-sentinel|stack|\/tmp\/|file:\/\/|node_modules|ZodError/i);
+    if (!version) {
+      assert.equal(JSON.parse(body).id, 9);
+      assert.ok(JSON.parse(body).error);
+    }
+  }
 });
 
 test('MCP 전용 CORS, 405, 64KiB, JSON 오류 및 연속 요청 차단 공유', async t => {

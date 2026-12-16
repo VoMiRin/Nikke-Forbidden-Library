@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONTENT_BLOCKED, isSafetyReason, safetySettings } from './contentFilter.mjs';
+import { hasCompleteUsage } from './usageBudget.mjs';
 import { defaultDbPath } from '../scripts/graph/kg-query.mjs';
 
 const { PACK, TOOL_DEFS, callTool, firstPack, graphMeta, openGraph } = await import('../scripts/graph/kg-core.mjs');
@@ -260,11 +261,16 @@ export async function runGraphChat({ context, mode, prompt, aiConfig, generate, 
         ? { ...config, toolConfig: { functionCallingConfig: { mode: 'NONE' } } } : config };
     const start = performance.now();
     const counted = await countTokens?.(request);
-    const response = await generate(request);
+    const response = await generate(request, counted);
     const candidate = response.candidates?.[0];
     const content = candidate?.content;
     const finishReason = candidate?.finishReason ?? null;
     const usage = response.usageMetadata ?? {};
+    const block = response.promptFeedback?.blockReason;
+    const rejectedPrompt = block && block !== 'BLOCKED_REASON_UNSPECIFIED';
+    if (!hasCompleteUsage(usage) && !(rejectedPrompt && !candidate && !usage.totalTokenCount && !usage.promptTokenCount)) {
+      tokenUsage.incomplete = true;
+    }
     const stats = { ms: Math.round(performance.now() - start), finishReason };
     for (const [short, field] of Object.entries(usageFields)) {
       stats[short] = usage[field] ?? null;
@@ -274,8 +280,7 @@ export async function runGraphChat({ context, mode, prompt, aiConfig, generate, 
     if (usage.toolUsePromptTokenCount != null) tokenUsage.toolUsePromptTokenCount = (tokenUsage.toolUsePromptTokenCount ?? 0) + usage.toolUsePromptTokenCount;
     tokenUsage.rounds.push(stats);
     // Account for this round, but never process a blocked response or try another round.
-    const block = response.promptFeedback?.blockReason;
-    if ((block && block !== 'BLOCKED_REASON_UNSPECIFIED') || isSafetyReason(finishReason)
+    if (rejectedPrompt || isSafetyReason(finishReason)
       || candidate?.safetyRatings?.some(rating => rating.blocked)) {
       throw Object.assign(new Error(CONTENT_BLOCKED), { status: 'CONTENT_BLOCKED' });
     }

@@ -17,6 +17,8 @@ const instructions = `니케 대본 아카이브의 지식 그래프(관계·정
 인용은 [장면ID L시작-끝] 꼴로 쓰고, 글로 읽은 줄만 인용한다. 위치만 적힌 줄은 get_scene_lines로 읽은 뒤 인용한다.`;
 
 const annotations = { readOnlyHint: true, destructiveHint: false, openWorldHint: false };
+// The received text is never repeated here.
+const BAD_INPUT = '인자가 너무 길거나 꼴이 맞지 않는다. 글자는 1,200자, 목록은 20칸까지이고 쪽·줄 번호는 정수다. 줄여서 다시 부른다';
 const validText = value => typeof value === 'string' && value.length <= 1200;
 const validRange = value => validText(value) && (!value.includes(':')
   || value.slice(value.indexOf(':') + 1).split('-').every(n => /^\d+$/.test(n.trim()) && Number.isSafeInteger(Number(n))));
@@ -46,7 +48,7 @@ export function createGraphServer(g, { onCall, filter } = {}) {
     const start = performance.now();
     const args = params.arguments ?? {};
     let error = null;
-    if (!withinLimits(params.name, args)) error = 'Invalid params';
+    if (!withinLimits(params.name, args)) error = BAD_INPUT;
     else if (filter) {
       // ranges and scene_id are archive coordinates, not free-text searches.
       const terms = ['question', 'query', 'keyword', 'name_or_id', 'entity', 'a', 'b', 'title']

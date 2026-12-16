@@ -5,8 +5,9 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI } from '@google/genai';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import { SUPPORTED_PROTOCOL_VERSIONS } from '@modelcontextprotocol/sdk/types.js';
 import { createGraphServer } from '../scripts/graph/kg-mcp.mjs';
-import { clientKey, createRequestLimits, createUsageBudget } from './usageBudget.mjs';
+import { clientKey, createRequestLimits, createUsageBudget, remainingOutputTokens } from './usageBudget.mjs';
 import { blockedContent, CONTENT_BLOCKED, isSafetyReason } from './contentFilter.mjs';
 import { loadAiConfig } from './aiConfig.mjs';
 import { searchDocuments } from '../lib/search.mjs';
@@ -89,7 +90,7 @@ const geminiRetryCount = Number(process.env.GEMINI_RETRY_COUNT ?? 3);
 const geminiRetryInitialDelayMs = Number(process.env.GEMINI_RETRY_INITIAL_DELAY_MS ?? 5_000);
 const geminiRetryMaxDelayMs = Number(process.env.GEMINI_RETRY_MAX_DELAY_MS ?? 60_000);
 const geminiProviderCooldownMs = Number(process.env.GEMINI_PROVIDER_COOLDOWN_MS ?? 60_000);
-const geminiCountTokensBeforeRequest = process.env.GEMINI_COUNT_TOKENS_BEFORE_REQUEST === '1';
+const countDevelopmentTokens = process.env.GEMINI_COUNT_TOKENS_BEFORE_REQUEST === '1';
 const askLogStorage = development ? 'memory' : (process.env.ASK_LOG_STORAGE ?? 'off').trim().toLowerCase();
 const developmentAskLogs = new Map();
 const askLogProjectId = (
@@ -311,9 +312,19 @@ const callModel = async (client, method, request, deadline) => {
         timer = setTimeout(() => { reject(error); controller.abort(); }, timeout);
       }),
       client.models[method]({ ...request, config: {
-        ...request.config, abortSignal: controller.signal, httpOptions: { timeout },
+        ...request.config, abortSignal: controller.signal, httpOptions: { ...request.config.httpOptions, timeout },
       } }),
     ]);
+  } catch (failure) {
+    // A local transport timeout after dispatch does not confirm zero usage.
+    // A deadline reached before dispatch (above) or a rejected request does.
+    if (method === 'generateContent') {
+      if (failure === error || failure?.name === 'AbortError' || failure?.name === 'TimeoutError') {
+        throw Object.assign(error, { usageUnknown: true });
+      }
+      if (failure instanceof TypeError && failure.cause) failure.usageUnknown = true;
+    }
+    throw failure;
   } finally {
     clearTimeout(timer);
   }
@@ -336,12 +347,22 @@ const generateContentWithRetry = async (client, request, deadline) => {
   }
 };
 
-const countTokensIfEnabled = async (client, request, deadline) => {
-  if (!geminiCountTokensBeforeRequest) return null;
-  return callModel(client, 'countTokens', request, deadline).catch(error => {
-    if (isSafetyError(error) || error?.status === 'DEADLINE_EXCEEDED') throw error;
+const countPrompt = async (client, { model, contents, config }, deadline) => {
+  if (development && !countDevelopmentTokens) return null;
+  // The SDK rejects tools and systemInstruction in CountTokensConfig for
+  // the Gemini API. Use its REST generateContentRequest field instead.
+  const generateContentRequest = {
+    model: 'models/' + model, contents, tools: config.tools, toolConfig: config.toolConfig,
+    systemInstruction: { parts: [{ text: config.systemInstruction }] },
+  };
+  try {
+    return await callModel(client, 'countTokens', {
+      model, config: { httpOptions: { ...config.httpOptions, extraBody: { generateContentRequest } } },
+    }, deadline);
+  } catch (error) {
+    if (!development || isSafetyError(error)) throw error;
     return null;
-  });
+  }
 };
 
 const getGeminiCooldownRetryAfterSeconds = () => {
@@ -451,6 +472,9 @@ const postUsage = async (operation, body) => {
   }, askLogWriteTimeoutMs);
   const result = await response.json();
   if (!response.ok) throw Object.assign(new Error('Usage storage unavailable'), { status: result.error?.status });
+  if (operation === 'commit' && (!Array.isArray(result?.writeResults) || result.writeResults.length !== body.writes.length)) {
+    throw new Error('Unconfirmed usage write');
+  }
   return result;
 };
 const usageBudget = createUsageBudget({ development, documents, post: postUsage });
@@ -553,7 +577,7 @@ const saveAskLog = async ({
     groundingChunkCount: grounding?.groundingChunkCount ?? 0,
     groundingSupportCount: grounding?.groundingSupportCount ?? 0,
     tokenUsage,
-    mode: graphMode, ...grounding, rawAnswer,
+    mode: graphMode, ...grounding,
   };
 
   if (failureCode) {
@@ -570,6 +594,7 @@ const saveAskLog = async ({
 
   if (askLogIncludeAnswer && typeof answer === 'string') {
     logEntry.answer = answer;
+    logEntry.rawAnswer = rawAnswer;
   }
 
   if (development) {
@@ -696,9 +721,17 @@ const handleAskRequest = async (request, response, ip) => {
     const client = getGeminiClient();
     const result = await graphChat.runGraphChat({
       context: chatGraph, mode: graphMode, prompt, aiConfig, scripts: graphScripts, tokenUsage,
-      generate: req => generateContentWithRetry(client, req, deadline),
-      countTokens: req => countTokensIfEnabled(client, req, deadline),
+      countTokens: req => countPrompt(client, req, deadline),
+      generate: (req, counted) => {
+        if (!development) {
+          const maxOutputTokens = remainingOutputTokens(tokenUsage, counted?.totalTokens);
+          if (!maxOutputTokens) throw new Error('Cannot fit generation into the reservation');
+          req = { ...req, config: { ...req.config, maxOutputTokens } };
+        }
+        return generateContentWithRetry(client, req, deadline);
+      },
     });
+    if (Date.now() >= deadline) throw Object.assign(new Error('AI request timed out'), { status: 'DEADLINE_EXCEEDED' });
     await settle(Boolean(result.failure));
     graphChat.logGraphUsage(result);
     const { answer, grounding, rawAnswer, failure } = result;
@@ -761,6 +794,7 @@ const handleAskRequest = async (request, response, ip) => {
       return;
     }
 
+    if (error?.usageUnknown) tokenUsage.incomplete = true;
     await settle(true);
     if (isSafetyError(error)) {
       await saveAskFailure('CONTENT_BLOCKED', CONTENT_BLOCKED);
@@ -867,6 +901,19 @@ const handleAskResultRequest = async (request, response, url) => {
   }
 };
 
+// SDK errors can include raw validation data and exception messages. Only the
+// JSON-RPC code and request ID should cross the public HTTP boundary.
+class PublicMcpTransport extends StreamableHTTPServerTransport {
+  send(message, options) {
+    if (message.error) {
+      const { code } = message.error;
+      const text = code === -32601 ? 'Method not found' : code === -32602 ? 'Invalid params' : 'Internal error';
+      message = { ...message, error: { code, message: text } };
+    }
+    return super.send(message, options);
+  }
+}
+
 const handleMcp = async (request, response, ip) => {
   const headers = {
     ...buildSecurityHeaders(request),
@@ -890,6 +937,8 @@ const handleMcp = async (request, response, ip) => {
   if (!chatGraph) return end(503);
   const retry = limits.takeRequest(ip, 'mcp');
   if (retry) return end(429, retry);
+  const version = request.headers['mcp-protocol-version'];
+  if (version !== undefined && !SUPPORTED_PROTOCOL_VERSIONS.includes(version)) return end(400);
   let body;
   try {
     body = await readJsonBody(request, 64 * 1024);
@@ -904,7 +953,7 @@ const handleMcp = async (request, response, ip) => {
     filter: text => blockedContent(text) ? CONTENT_BLOCKED : null,
   });
   try {
-    const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
+    const transport = new PublicMcpTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     await mcp.connect(transport);
     await transport.handleRequest(request, response, body);
   } catch {

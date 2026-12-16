@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 const RESERVE_MICROS = 130_000;
+const OUTPUT_MICROS = 3.75;
 const KST = 9 * 60 * 60_000;
 const DAY = 86_400_000;
 
@@ -13,7 +15,22 @@ const messages = {
 export function usageMicros({ promptTokenCount = 0, cachedContentTokenCount = 0, toolUsePromptTokenCount = 0,
   candidatesTokenCount = 0, thoughtsTokenCount = 0 }) {
   return (promptTokenCount - cachedContentTokenCount + toolUsePromptTokenCount) * 0.75
-    + cachedContentTokenCount * 0.0375 + (candidatesTokenCount + thoughtsTokenCount) * 3.75;
+    + cachedContentTokenCount * 0.0375 + (candidatesTokenCount + thoughtsTokenCount) * OUTPUT_MICROS;
+}
+
+// Price each new prompt (including tool history) without assuming any cache hits.
+// maxOutputTokens covers both thinking and the visible candidate.
+export function remainingOutputTokens(usage, inputTokens) {
+  if (!Number.isSafeInteger(inputTokens) || inputTokens <= 0 || usage.incomplete) return 0;
+  const remaining = RESERVE_MICROS - usageMicros(usage) - usageMicros({ promptTokenCount: inputTokens });
+  return Math.max(0, Math.floor(remaining / OUTPUT_MICROS));
+}
+
+export function hasCompleteUsage(usage) {
+  const { promptTokenCount: prompt, cachedContentTokenCount: cached = 0, toolUsePromptTokenCount: tool = 0,
+    candidatesTokenCount: output = 0, thoughtsTokenCount: thoughts = 0, totalTokenCount: total } = usage;
+  return [prompt, cached, tool, output, thoughts].every(n => Number.isSafeInteger(n) && n >= 0)
+    && prompt > 0 && cached <= prompt && (total == null || total === prompt + tool + output + thoughts);
 }
 
 function positive(env, key, fallback, scale = 1) {
@@ -34,10 +51,13 @@ function period(now) {
 }
 
 function readCounter(rows, name, field) {
-  if (rows.some(row => row.missing === name)) return 0;
-  const value = rows.find(row => row.found?.name === name)?.found.fields?.[field]?.integerValue;
+  const matches = rows.filter(row => row.missing === name || row.found?.name === name);
+  if (matches.length !== 1) throw new Error('Invalid usage document');
+  const [row] = matches;
+  if (row.missing === name && !row.found) return 0;
+  const value = row.found?.fields?.[field]?.integerValue;
   const n = Number(value);
-  if (value == null || value === '' || !Number.isSafeInteger(n) || n < 0) throw new Error('Invalid usage counter');
+  if (typeof value !== 'string' || !/^\d+$/.test(value) || !Number.isSafeInteger(n)) throw new Error('Invalid usage counter');
   return n;
 }
 
@@ -57,7 +77,7 @@ async function reserveFirestore(post, day, month, dailyMax, monthlyMax) {
       // batchGet opens a read/write transaction and returns its ID in the first row.
       const rows = await post('batchGet', { documents: [day, month], newTransaction: { readWrite: {} } });
       transaction = rows[0]?.transaction;
-      if (!transaction) throw new Error('Missing transaction');
+      if (typeof transaction !== 'string' || !transaction || rows.some(row => row.error)) throw new Error('Invalid transaction');
       const count = readCounter(rows, day, 'count');
       const cost = readCounter(rows, month, 'micros');
       if (count >= dailyMax || cost + RESERVE_MICROS > monthlyMax) {
@@ -71,7 +91,9 @@ async function reserveFirestore(post, day, month, dailyMax, monthlyMax) {
     } catch (error) {
       if (transaction) await post('rollback', { transaction }).catch(() => {});
       // Only a confirmed abort is safe to retry. A lost commit response may have charged us.
-      if (error.status !== 'ABORTED' || attempt >= 3) throw error;
+      if (error.status !== 'ABORTED' || attempt >= 5) throw error;
+      // Up to six requests can start in the same minute. Avoid lockstep retries.
+      await sleep(10 * (2 ** attempt) * (1 + Math.random()));
     }
   }
 }
@@ -122,10 +144,10 @@ export function createUsageBudget({ env = process.env, development = false, now 
       if (settled) return;
       settled = true;
       const actual = usageMicros(usage);
-      // A total with no billable breakdown cannot be priced. Keep the reservation.
-      if (!Number.isFinite(actual) || actual < 0 || (!actual && usage.totalTokenCount)) return;
+      // Missing usage is not evidence of a free call, even if another round reported tokens.
+      if (usage.incomplete || !Number.isFinite(actual) || actual < 0 || (!actual && (!failed || usage.totalTokenCount))) return;
       const refund = failed && !actual && !usage.totalTokenCount;
-      const delta = Math.round(actual) - RESERVE_MICROS;
+      const delta = Math.ceil(actual) - RESERVE_MICROS;
       if (refund) releasePerson();
       if (development) {
         if (refund) memory.set(day, memory.get(day) - 1);
@@ -154,6 +176,8 @@ const MINUTE = 60_000;
 const MAX_CLIENTS = 10_000;
 export function createRequestLimits({ searchLimit = 120, searchWindow = MINUTE, now = Date.now } = {}) {
   const clients = new Map();
+  // Churn in the short-lived counters must not evict an hour-long ban.
+  const bans = new Map();
   const global = {};
   let nextSweep = 0;
 
@@ -171,9 +195,10 @@ export function createRequestLimits({ searchLimit = 120, searchWindow = MINUTE, 
     const time = now();
     if (time >= nextSweep) {
       for (const [key, state] of clients) if (state.expires <= time) clients.delete(key);
+      for (const [key, until] of bans) if (until <= time) bans.delete(key);
       nextSweep = time + MINUTE;
     }
-    return (clients.get(ip)?.blockedUntil ?? 0) > time;
+    return (bans.get(ip) ?? 0) > time;
   }
 
   function takeRequest(ip, route) {
@@ -197,8 +222,9 @@ export function createRequestLimits({ searchLimit = 120, searchWindow = MINUTE, 
       state.strikes.push(time);
       state.expires = Math.max(state.expires, time + 10 * MINUTE);
       if (state.strikes.length > 30) {
-        state.blockedUntil = state.expires = time + 60 * MINUTE;
-        state.strikes = [];
+        if (bans.size >= MAX_CLIENTS) bans.delete(bans.keys().next().value);
+        bans.set(ip, time + 60 * MINUTE);
+        clients.delete(ip);
       }
     }
     return retry;
