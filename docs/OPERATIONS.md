@@ -187,7 +187,37 @@ BASE=https://nikkeforbiddenlibrary.com
 
 - 홈, 장면 링크, 본문·화자 검색을 엽니다. `BASE`를 사이트 주소로 둔 채 아래 MCP 확인을 반복하고 실제 AI 클라이언트에서도 연결해 봅니다. 공개 주소를 확인한 뒤 README의 공개 준비 안내를 제거합니다.
 - 사이트에서 60초 넘게 걸리는 질문을 보내고 같은 탭에서 답변 끝과 출처가 보이는지 확인합니다. 최초 요청이 끊겨도 `/api/ask/result`가 202에서 200으로 바뀌는지, 저장된 답변과 화면이 일치하는지 확인합니다. 새 질문을 보낼 때마다 비용과 한도가 소모됩니다.
-- 같은 네트워크의 같은 사용자가 Hosting을 통해 보낸 요청에서 `x-forwarded-for` 사슬이 안정적인지 확인합니다. [요청 제한 코드](../server/usageBudget.mjs)의 `clientKey`는 공백을 정리한 전체 사슬을 해시합니다. 중간 주소가 바뀌면 한 사람의 요청이 여러 한도로 나뉠 수 있습니다. 원본 IP나 헤더를 기록하지 말고, 같은 인스턴스에서 실제 키가 일치하는지 확인할 수 없는 경우 미검증으로 남깁니다. 첫 주소만 신뢰하도록 임의 변경하지 않습니다.
+- [접속자별 한도 확인](#접속자별-한도-확인) 절차로 Hosting을 거쳐도 같은 사용자에게 한도가 유지되는지 확인합니다.
+
+### 접속자별 한도 확인
+
+검색, 질문, 답변 조회, MCP와 차단은 [같은 접속자 키](../server/usageBudget.mjs)를 사용합니다. 2026-12-17 미리보기에서 Cloud Run 직접 접속은 `X-Forwarded-For`의 마지막 주소가 접속자였습니다. Hosting을 거치면 마지막 주소는 매번 바뀔 수 있는 Google 중계 주소였고, 끝에서 두 번째 주소가 접속자였습니다.
+
+서버는 Cloud Run이 마지막에 붙인 주소를 기본으로 사용합니다. 아래 조건을 모두 만족할 때만 끝에서 두 번째 주소를 사용합니다.
+
+1. Cloud Run 호스트가 Firebase의 `fh-` 태그 주소이고 `X-Forwarded-Host`가 금서고 도메인 또는 이 프로젝트의 미리보기 주소입니다.
+2. 마지막 주소가 [Google 소유 프록시 대역](../server/googleProxyRanges.json)에 포함됩니다.
+3. 끝에서 두 번째 주소와 `Fastly-Client-IP`가 같은 유효한 IP입니다.
+
+호스트나 헤더 하나만으로는 경로를 판단할 수 없습니다. 로컬 서버는 소켓 주소만 사용합니다. 원본 IP와 전달 헤더를 앱 로그나 Firestore에 남기지 않습니다.
+
+- 로컬에서 `node --test scripts/usageBudget.test.mjs`로 중계 주소 변경, 사용자 분리, 개인 한도와 차단을 확인합니다.
+- 운영에서는 한도가 초기화되도록 해당 접속에서 MCP 사용을 1분 이상 멈춥니다. 같은 네트워크에서 1분 안에 공개 MCP로 가벼운 `ping` 요청을 순차적으로 보내고 첫 429 또는 61번째 요청에서 중단합니다. 같은 인스턴스에서 60번 성공 후 61번째에 429가 와야 합니다. 이 확인에는 모델 호출이 없습니다.
+- 도메인, Hosting 연결 방식 또는 중계 대역이 바뀌면 미리보기에서 직접 접속과 Hosting의 키가 같은지 다시 확인합니다. 새 대역이 목록에서 빠지면 한 사용자의 요청이 다시 나뉠 수 있습니다.
+
+대역 목록은 [Google의 프록시 목록 설명](https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers) 중 Google 소유 목록만 사용합니다. 현재 파일은 2026-12-16 공개본에서 주소 범위를 넓히지 않고 인접한 CIDR을 합친 것입니다. 갱신할 때는 아래 명령으로 후보를 만들어 차이를 검토하고, 검토한 파일만 `server/googleProxyRanges.json`에 반영합니다.
+
+```bash
+python3 - <<'PY'
+import ipaddress, json, urllib.request
+url = 'https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json'
+with urllib.request.urlopen(url, timeout=15) as response:
+    entries = json.load(response)['prefixes']
+nets = [ipaddress.ip_network(item.get('ipv4Prefix') or item['ipv6Prefix']) for item in entries]
+ranges = [str(net) for v in (4, 6) for net in ipaddress.collapse_addresses(n for n in nets if n.version == v)]
+print(json.dumps(ranges, indent=2))
+PY
+```
 
 ### MCP 확인
 

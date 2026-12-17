@@ -118,10 +118,76 @@ test('개발에서는 저장소나 질문 예산으로 막지 않는다', async 
   for (let i = 0; i < 25; i++) await (await reserve('a')).settle({ promptTokenCount: 10 }, false);
 });
 
-test('직접 연결의 가짜 XFF는 IP를 바꾸지 못하고 프록시 앞에 덧붙인 주소는 피해자와 분리된다', () => {
-  const key = (peer, xff, managed) => clientKey({ socket: { remoteAddress: peer }, headers: { 'x-forwarded-for': xff } }, managed);
-  assert.equal(key('192.0.2.1', '192.0.2.2', false), '192.0.2.1');
-  assert.notEqual(key('proxy', '192.0.2.2, 192.0.2.1, 192.0.2.3', true), key('proxy', '192.0.2.2, 192.0.2.3', true));
+const browser = '192.0.2.10';
+const other = '198.51.100.23';
+const proxies = ['66.249.82.42', '192.178.14.17'];
+const runKey = (chain, headers = {}) => clientKey({
+  socket: { remoteAddress: '127.0.0.1' },
+  headers: { host: 'example.a.run.app', 'x-forwarded-for': chain, ...headers },
+}, true);
+const hostingHeaders = address => ({
+  host: 'fh-0123456789abcdef---example.a.run.app',
+  'x-forwarded-host': 'nikkeforbiddenlibrary.com',
+  'fastly-client-ip': address,
+});
+const hostedKey = (address, proxy) => runKey(address + ', ' + proxy, hostingHeaders(address));
+
+test('로컬은 소켓, 직접 Cloud Run은 마지막 주소만 사용하고 임의 전달 헤더는 무시한다', () => {
+  assert.equal(clientKey({ socket: { remoteAddress: browser }, headers: {
+    ...hostingHeaders(other), 'x-forwarded-for': other + ', ' + proxies[0],
+  } }, false), browser);
+  const key = runKey(browser);
+  assert.ok(!key.includes(browser));
+  assert.notEqual(key, runKey(other));
+  assert.equal(runKey(other + ', ' + browser, hostingHeaders(other)), key);
+  assert.equal(runKey(other + ', ' + proxies[0] + ', ' + browser, hostingHeaders(other)), key);
+  assert.equal(runKey('garbage, ' + browser), key);
+  assert.equal(runKey(undefined, hostingHeaders(other)), runKey('127.0.0.1'));
+  assert.equal(runKey(browser + ', invalid'), runKey('127.0.0.1'));
+});
+
+test('Hosting은 태그 주소, Google 중계 대역과 일치하는 두 주소를 함께 확인한다', () => {
+  const key = runKey(browser);
+  const [proxy] = proxies;
+  const chain = browser + ', ' + proxy;
+  assert.equal(hostedKey(browser, proxy), key);
+  assert.equal(hostedKey(browser, proxies[1]), key);
+  assert.equal(runKey(other + ', ' + chain, hostingHeaders(browser)), key);
+  for (const host of ['nikkeforbiddenlibrary.web.app', 'nikkeforbiddenlibrary--test-123.web.app', 'nikkeforbiddenlibrary.firebaseapp.com']) {
+    assert.equal(runKey(chain, { ...hostingHeaders(browser), 'x-forwarded-host': host }), key);
+  }
+  assert.notEqual(runKey(chain, { ...hostingHeaders(browser), 'x-forwarded-host': 'nikkeforbiddenlibrary.com.example.org' }), key);
+  assert.notEqual(hostedKey(other, proxy), key);
+  assert.notEqual(runKey(chain, { ...hostingHeaders(browser), host: 'example.a.run.app' }), key);
+  assert.notEqual(runKey(chain, { ...hostingHeaders(browser), 'fastly-client-ip': undefined }), key);
+  assert.notEqual(runKey(chain, hostingHeaders(other)), key);
+  assert.notEqual(runKey(chain, hostingHeaders(browser + ', ' + other)), key);
+  assert.notEqual(hostedKey(browser, '192.178.14.32'), key);
+  assert.notEqual(hostedKey(browser, 'invalid'), key);
+  assert.notEqual(runKey(browser + ', invalid, ' + proxy, hostingHeaders(browser)), key);
+});
+
+test('IPv6 표기 차이와 IPv4 매핑이 사용자를 나누지 않는다', () => {
+  assert.equal(runKey('::ffff:c000:020a'), runKey(browser));
+  assert.equal(runKey('2001:0db8:0:0::A, 2001:4860:4801:4004::5', hostingHeaders('2001:db8::a')), runKey('2001:db8::a'));
+  assert.notEqual(hostedKey('2001:db8::b', proxies[0]), runKey('2001:db8::a'));
+});
+
+test('중계 주소가 바뀌어도 하루 5개, 분당 MCP 60회, 1시간 차단을 같은 사용자에게 적용한다', async () => {
+  const { reserve } = fixture();
+  const limits = createRequestLimits({ now: () => start });
+  const key = i => hostedKey(browser, proxies[i % proxies.length]);
+  const neighbor = hostedKey(other, proxies[0]);
+  for (let i = 0; i < 5; i++) assert.ok((await reserve(key(i))).settle);
+  assert.equal((await reserve(key(5))).status, 'PERSON_LIMIT');
+  assert.equal((await reserve(runKey(browser))).status, 'PERSON_LIMIT');
+  assert.ok((await reserve(neighbor)).settle);
+  for (let i = 0; i < 60; i++) assert.equal(limits.takeRequest(key(i), 'mcp'), null);
+  for (let i = 0; i < 31; i++) assert.equal(limits.takeRequest(key(i), 'mcp'), 60);
+  assert.ok(limits.blocked(key(1)));
+  assert.ok(limits.blocked(runKey(browser)));
+  assert.equal(limits.blocked(neighbor), false);
+  assert.equal(limits.takeRequest(neighbor, 'mcp'), null);
 });
 
 test('MCP 전체 분당 300회와 결과 조회 429는 차단 횟수에서 제외', () => {

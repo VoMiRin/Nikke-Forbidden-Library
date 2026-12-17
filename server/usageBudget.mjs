@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
+import { BlockList, isIP, SocketAddress } from 'node:net';
 import { setTimeout as sleep } from 'node:timers/promises';
+import googleProxyRanges from './googleProxyRanges.json' with { type: 'json' };
 
 const RESERVE_MICROS = 130_000;
 const OUTPUT_MICROS = 3.75;
@@ -162,14 +164,48 @@ export function createUsageBudget({ env = process.env, development = false, now 
   return { reserve };
 }
 
-// A direct socket cannot assert a forwarded address. Behind managed ingress,
-// keep the chain together until the Hosting and direct Run hops are verified.
-// An arbitrary leftmost entry must never select somebody else's ban record.
+// Google-owned fetchers only. See docs/OPERATIONS.md for the source and refresh procedure.
+const googleProxies = new BlockList();
+for (const range of googleProxyRanges) {
+  const [network, prefix] = range.split('/');
+  googleProxies.addSubnet(network, Number(prefix), isIP(network) === 6 ? 'ipv6' : 'ipv4');
+}
+
+function canonicalIp(value) {
+  if (typeof value !== 'string') return null;
+  const ip = value.trim();
+  const family = isIP(ip);
+  if (family === 4) return ip;
+  if (family !== 6 || ip.includes('%')) return null;
+  const { address } = new SocketAddress({ address: ip, family: 'ipv6' });
+  return address.startsWith('::ffff:') && address.includes('.') ? address.slice(7) : address;
+}
+
+const hostingDomains = new Set([
+  'nikkeforbiddenlibrary.com', 'www.nikkeforbiddenlibrary.com',
+  'nikkeforbiddenlibrary.web.app', 'nikkeforbiddenlibrary.firebaseapp.com',
+]);
+
+// Hosting pins a tagged Run URL. That URL is also public, so the host and
+// Fastly headers alone cannot establish that the request came from Hosting.
+function hostingClient(headers, proxy, forwarded) {
+  if (!/^fh-[a-f0-9]+---[a-z0-9.-]+\.run\.app$/i.test(headers.host)) return null;
+  const host = headers['x-forwarded-host']?.toLowerCase().replace(/:443$/, '');
+  if (!hostingDomains.has(host) && !/^nikkeforbiddenlibrary--[a-z0-9-]+\.web\.app$/.test(host)) return null;
+  if (!googleProxies.check(proxy, isIP(proxy) === 6 ? 'ipv6' : 'ipv4')) return null;
+  const client = canonicalIp(forwarded);
+  return client && client === canonicalIp(headers['fastly-client-ip']) ? client : null;
+}
+
 export function clientKey(request, managed = Boolean(process.env.K_SERVICE)) {
   const peer = request.socket.remoteAddress ?? 'unknown';
-  const chain = request.headers['x-forwarded-for'];
-  if (!managed || !chain) return peer;
-  return 'proxy:' + createHash('sha256').update(chain.split(',').map(s => s.trim()).join(',')).digest('hex');
+  if (!managed) return peer;
+  const chain = request.headers['x-forwarded-for']?.split(',') ?? [];
+  // Run appends its observed peer on the right. Only step back one more hop
+  // for a verified Hosting rewrite. Never use arbitrary client-supplied prefixes.
+  const last = canonicalIp(chain.at(-1));
+  const client = last && chain.length >= 2 ? hostingClient(request.headers, last, chain.at(-2)) : null;
+  return 'proxy:' + createHash('sha256').update(client ?? last ?? peer).digest('hex');
 }
 
 const MINUTE = 60_000;

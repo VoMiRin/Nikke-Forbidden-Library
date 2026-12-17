@@ -20,6 +20,7 @@ COPY data/graph/kg/nikke_graph.db data/graph/kg/manifest.json ./data/graph/kg/
 COPY public/search-index.json public/script-manifest.json ./public/
 COPY lib/search.mjs lib/sourceLinks.mjs lib/pageRoutes.mjs ./lib/
 COPY scripts/graph/kg-core.mjs scripts/graph/kg-query.mjs scripts/graph/kg-mcp.mjs ./scripts/graph/
+COPY server/googleProxyRanges.json ./server/
 COPY server/graphChat.mjs server/usageBudget.mjs server/contentFilter.mjs ./server/
 COPY server/aiConfig.mjs server/askRecovery.mjs server/geminiFallback.mjs server/index.mjs ./server/
 

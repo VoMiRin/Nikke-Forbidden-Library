@@ -62,6 +62,8 @@ test('운영 이미지에 DB·코드만 복사하고 정적 폴더에 DB를 넣�
   assert.match(file, /COPY data\/graph\/kg\/nikke_graph.db data\/graph\/kg\/manifest.json .\/data\/graph\/kg\//);
   assert.ok(file.indexOf('nikke_graph.db') < file.indexOf('server/index.mjs'));
   assert.doesNotMatch(file, /COPY .*\.db .*public|groundingSources|devTransport|public\/scripts/);
+  assert.ok(file.includes('COPY server/googleProxyRanges.json ./server/'));
+  assert.match(fs.readFileSync(new URL('../.gcloudignore', import.meta.url), 'utf8'), /^!server\/googleProxyRanges\.json$/m);
   for (const name of ['kg-core', 'kg-mcp', 'kg-query', 'usageBudget', 'contentFilter', 'graphChat', 'geminiFallback']) {
     assert.ok(file.includes('/' + name + '.mjs'));
   }
