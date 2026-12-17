@@ -642,6 +642,7 @@ export const AiAskPanel: React.FC<React.PropsWithChildren<{ onLimit: () => void 
         <label htmlFor="ai-ask-prompt" className="sr-only">질문</label>
         <textarea
           id="ai-ask-prompt"
+          aria-describedby="ai-ask-notice"
           value={prompt}
           onChange={(event) => setPrompt(event.target.value)}
           rows={3}
@@ -649,18 +650,23 @@ export const AiAskPanel: React.FC<React.PropsWithChildren<{ onLimit: () => void 
           className="block min-h-28 w-full resize-y border-0 bg-transparent px-5 pb-2 pt-5 text-[17px] leading-[1.7] text-nikke-text-primary outline-none placeholder:text-nikke-text-muted max-sm:px-4 max-sm:text-base"
           placeholder="궁금한 내용을 입력하세요"
         />
-        <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 pl-5 pr-2.5 max-sm:pl-4">
-          <p className="text-xs leading-[1.6] text-nikke-text-muted">
-            질문과 답변은 위키 품질 개선을 위해 저장될 수 있습니다. · {prompt.length} / 1200
+        <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 pl-5 pr-2.5 max-sm:px-4">
+          <p id="ai-ask-notice" className="text-xs leading-[1.6] text-nikke-text-muted [word-break:keep-all]">
+            질문과 답변은 서비스 품질 개선을 위해 저장될 수 있습니다.
+            <br />
+            지나치게 선정적이거나 폭력적인 내용의 질문은 삼가 주세요.
           </p>
-          <button
-            type="submit"
-            disabled={!canSubmit}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-nikke-accent px-5 text-sm font-semibold text-nikke-accent-ink hover:bg-nikke-accent-strong disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-nikke-accent max-sm:w-full"
-          >
-            {isRecovering ? '답변 생성 중…' : isSubmitting ? '질문 중…' : '질문하기'}
-            {!isSubmitting && <ArrowRightIcon aria-hidden="true" className="h-4 w-4" />}
-          </button>
+          <div className="ml-auto flex items-center gap-3 max-sm:w-full">
+            <span className="whitespace-nowrap text-xs tabular-nums text-nikke-text-muted">{prompt.length} / 1200</span>
+            <button
+              type="submit"
+              disabled={!canSubmit}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-nikke-accent px-5 text-sm font-semibold text-nikke-accent-ink hover:bg-nikke-accent-strong disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-nikke-accent max-sm:flex-1"
+            >
+              {isRecovering ? '답변 생성 중…' : isSubmitting ? '질문 중…' : '질문하기'}
+              {!isSubmitting && <ArrowRightIcon aria-hidden="true" className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
       </form>
 
