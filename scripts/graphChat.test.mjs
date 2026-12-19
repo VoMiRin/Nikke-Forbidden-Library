@@ -14,7 +14,7 @@ import { makeTestGraph } from './fixtures/graphChatFixture.mjs';
 import { firstPack, callTool, TOOL_DEFS } from './graph/kg-core.mjs';
 import { openChatGraph, runGraphChat, checkCitations, GRAPH_SYSTEM_INSTRUCTION } from '../server/graphChat.mjs';
 
-const aiConfig = { model: 'gemini-4-hydrogen', requestConfig: { serviceTier: 'flex' } };
+const aiConfig = { model: 'gemini-helium', requestConfig: { serviceTier: 'flex' } };
 const prompt = '붉은 열쇠';
 const turn = (parts, finishReason = 'STOP') => ({
   candidates: [{ content: { role: 'model', parts }, finishReason }],
@@ -232,7 +232,7 @@ async function serve(t, db, { dev = true, missing = false, env = {} } = {}) {
       if (!String(url).startsWith('https://generativelanguage.googleapis.com/')) throw Error('unexpected host');
       if (String(url).endsWith(':countTokens')) {
         const input = request.generateContentRequest;
-        if (request.contents || input.model !== 'models/gemini-4-hydrogen' || !input.systemInstruction.parts[0].text
+        if (request.contents || input.model !== 'models/gemini-helium' || !input.systemInstruction.parts[0].text
           || !input.tools[0].functionDeclarations.length) throw Error('incomplete count request');
         const question = input.contents[0].parts[0].text;
         if (question.endsWith('계산 실패')) return Response.json({});
@@ -368,7 +368,7 @@ test('운영은 항상 graph_tools, 저장한 진단 값은 응답·복구에서
     assert.equal(saved.doc.fields.mode.stringValue, 'graph_tools');
     assert.ok(saved.doc.fields.graph && saved.doc.fields.citations && saved.doc.fields.rawAnswer);
     assert.ok(saved.bytes < 1024 * 1024);
-    assert.equal(data.model, 'gemini-4-hydrogen');
+    assert.equal(data.model, 'gemini-helium');
     for (const field of ['mode', 'graph', 'citations', 'rawAnswer', 'citationSummary']) assert.ok(!(field in data));
     if (i !== 2) {
       assert.deepEqual(Object.keys(data).sort(), ['answer', 'groundingChunkCount', 'groundingSupportCount', 'model', 'sources', 'tokenUsage']);

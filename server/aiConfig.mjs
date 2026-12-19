@@ -2,6 +2,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { parseEnv } from 'node:util';
 
+const CHAT_MODEL = 'gemini-helium';
+
 const usableKey = value => {
   const key = value?.trim();
   return key && key !== 'PLACEHOLDER_API_KEY' && !key.includes('YOUR_') ? key : '';
@@ -25,7 +27,7 @@ export const loadAiConfig = async ({ rootDir, env = process.env, development = f
     }
     return {
       apiKey,
-      model: 'gemini-4-hydrogen',
+      model: CHAT_MODEL,
       graphSettings: {
         db: env.DEV_GRAPH_DB ?? local.DEV_GRAPH_DB,
         packChars: env.DEV_GRAPH_PACK_CHARS ?? local.DEV_GRAPH_PACK_CHARS,
@@ -50,7 +52,7 @@ export const loadAiConfig = async ({ rootDir, env = process.env, development = f
   ];
   return {
     apiKey: candidates.map(usableKey).find(Boolean) || '',
-    model: 'gemini-4-hydrogen',
+    model: CHAT_MODEL,
     graphSettings: { db: path.join(rootDir, 'data/graph/kg/nikke_graph.db') },
     requestConfig: { serviceTier: 'flex', httpOptions: { timeout: 240_000 } },
   };

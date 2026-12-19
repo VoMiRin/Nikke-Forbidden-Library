@@ -15,7 +15,7 @@ test('native fetch and the SDK send Gemini requests without response timeouts', 
     await mock.close();
   });
   mock.get('https://generativelanguage.googleapis.com')
-    .intercept({ path: '/v1beta/models/gemini-4-hydrogen:generateContent', method: 'POST' })
+    .intercept({ path: '/v1beta/models/gemini-helium:generateContent', method: 'POST' })
     .reply(200, { candidates: [{ content: { parts: [{ text: 'delayed answer' }] } }] }, {
       headers: { 'content-type': 'application/json' },
     }).delay(100);

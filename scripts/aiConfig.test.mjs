@@ -13,7 +13,7 @@ const fixture = async t => {
   return rootDir;
 };
 
-test('development fixes Hydrogen/Flex and never mutates operational settings', async t => {
+test('development fixes Helium/Flex and never mutates operational settings', async t => {
   const rootDir = await fixture(t);
   const env = {
     GEMINI_API_KEY: 'operational-test-key', GEMINI_MODEL: 'operational-model',
@@ -22,7 +22,7 @@ test('development fixes Hydrogen/Flex and never mutates operational settings', a
   const original = { ...env };
   const config = await loadAiConfig({ rootDir, env, development: true });
   assert.equal(config.apiKey, 'dev-test-key');
-  assert.equal(config.model, 'gemini-4-hydrogen');
+  assert.equal(config.model, 'gemini-helium');
   assert.equal(config.requestConfig.serviceTier, 'flex');
   assert.equal(config.requestConfig.httpOptions.timeout, 0);
   assert.equal(config.requestConfig.httpOptions.headers['X-Server-Timeout'], '3600');
@@ -48,7 +48,7 @@ test('production ignores the development file and variables; deployed processes 
     GEMINI_FALLBACK_MODEL: 'fallback-model',
   };
   assert.deepEqual(await loadAiConfig({ rootDir, env }), {
-    apiKey: 'prod-key', model: 'gemini-4-hydrogen',
+    apiKey: 'prod-key', model: 'gemini-helium',
     graphSettings: { db: path.join(rootDir, 'data/graph/kg/nikke_graph.db') },
     requestConfig: { serviceTier: 'flex', httpOptions: { timeout: 240_000 } },
   });
@@ -82,7 +82,7 @@ test('installed SDK sends Flex at the API request level', async t => {
     model: config.model, contents: 'test',
     config: config.requestConfig,
   });
-  assert.match(captured.url, /generativelanguage\.googleapis\.com\/.*models\/gemini-4-hydrogen:generateContent/);
+  assert.match(captured.url, /generativelanguage\.googleapis\.com\/.*models\/gemini-helium:generateContent/);
   assert.equal(captured.headers.get('x-goog-api-key'), 'dev-test-key');
   assert.equal(captured.headers.get('x-server-timeout'), '3600');
   assert.equal(captured.signal, undefined, 'the SDK must not install a local timeout signal');

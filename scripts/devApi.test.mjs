@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { makeTestGraph } from './fixtures/graphChatFixture.mjs';
 
-test('development API uses only Hydrogen Flex and recovers answers locally without Firestore', async t => {
+test('development API uses only Helium Flex and recovers answers locally without Firestore', async t => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'nikke-dev-api-'));
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
   const hookPath = path.join(dir, 'mock-provider.mjs');
@@ -79,7 +79,7 @@ test('development API uses only Hydrogen Flex and recovers answers locally witho
   assert.equal(pending.status, 202);
   const answer = await post;
   assert.equal(answer.status, 200);
-  assert.equal((await answer.json()).model, 'gemini-4-hydrogen');
+  assert.equal((await answer.json()).model, 'gemini-helium');
   const recovery = await fetch(`${base}/api/ask/result?requestId=${requestId}`);
   assert.equal(recovery.status, 200);
   assert.equal((await recovery.json()).answer, '개발용 답변');
@@ -95,7 +95,7 @@ test('development API uses only Hydrogen Flex and recovers answers locally witho
   const requests = (await fs.readFile(requestsPath, 'utf8')).trim().split('\n').map(JSON.parse);
   assert.equal(requests.length, 2, 'daily quota errors must not use another model or key');
   for (const request of requests) {
-    assert.match(request.url, /models\/gemini-4-hydrogen:generateContent/);
+    assert.match(request.url, /models\/gemini-helium:generateContent/);
     assert.ok(request.usesDevKey);
     assert.equal(request.body.serviceTier, 'flex');
     assert.ok(request.body.tools[0].functionDeclarations.length);
