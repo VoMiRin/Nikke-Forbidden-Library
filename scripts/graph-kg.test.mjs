@@ -480,6 +480,26 @@ test('kg: 공개일 칸 — 가장 이른·늦은, 없는 것 셈, YYYY-MM', () 
   r.db.close();
 });
 
+test('kg: 확정 뒤 두 공개일이 모두 채워진 단서는 단서·공개 역할 순으로 다시 비교한다', () => {
+  const inp = fakeInputs();
+  const [, link, missing] = inp.verified.C;
+  const unknown = Object.freeze({ result: '공개 시점 없음', basis: 'release_dates.csv에 없음: title_b' });
+  link.release_order = unknown;
+  missing.release_order = { result: '공개 시점 없음', basis: 'release_dates.csv에 없음: title_c' };
+  for (const [clue, reveal, result, basis] of [
+    ['subject', 'target', '단서 먼저', 'date 2023-01-05 / 2024-02'],
+    ['target', 'subject', '공개 먼저', 'date 2024-02 / 2023-01-05'],
+  ]) {
+    link.roles = { clue, reveal };
+    const r = bake(inp);
+    const order = (id) => r.one('SELECT release_result AS result, release_basis AS basis FROM hooks WHERE link_id = ?', id);
+    assert.deepEqual(order(link.link_id), { result, basis });
+    assert.deepEqual(order(missing.link_id), missing.release_order);
+    assert.deepEqual(link.release_order, unknown);
+    r.db.close();
+  }
+});
+
 test('kg: FTS — 세 글자 이상 한글 글귀가 fts_lines·fts_items에서 찾아진다', () => {
   const r = bake(fakeInputs());
   const hit = r.all("SELECT l.scene_id, l.line_no FROM fts_lines f JOIN scene_lines l ON l.line_id = f.rowid WHERE fts_lines MATCH '\"소속을\"'");

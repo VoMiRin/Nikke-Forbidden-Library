@@ -1313,7 +1313,14 @@ export const bakeGraph = (inputs, dbPath) => {
     }
     const ev = evidenceOf('C', r);
     const rr = releaseRange(ev);
-    const ro = r.release_order && typeof r.release_order === 'object' && !Array.isArray(r.release_order) ? r.release_order : null;
+    let ro = r.release_order && typeof r.release_order === 'object' && !Array.isArray(r.release_order) ? r.release_order : null;
+    // Pass 3 확정 뒤 공개일이 채워진 경우, 확정된 단서·공개 역할로 순서만 다시 계산한다.
+    if (ro?.result === '공개 시점 없음' && r.roles && r.verdict !== '다른 대상') {
+      const titleOf = (side) => sceneTitle.get(ends.get(r.normalized?.[side]?.key)?.scene_id);
+      const clue = titleOf(r.roles.clue);
+      const reveal = titleOf(r.roles.reveal);
+      if (relDateOf(clue) && relDateOf(reveal)) ro = compareRelease(inputs.releaseDates, clue, reveal);
+    }
     insHook([r.link_id, nn(r.verdict), nn(r.confidence), nn(r.normalized?.subject?.key), nn(r.normalized?.target?.key), nn(r.roles?.clue), nn(r.evidence_tier), b01(r.semantic_validated), nn(r.pass3_status), nn(r.pass3_source), nn(r.rationale), sortedJson(r.search_hints ?? []),
       nn(ro?.result), nn(ro?.basis), rr.release_min, rr.release_max, rr.release_missing, sortedJson(r.merged_from ?? null)]);
     putEvidence(r.link_id, ev);
