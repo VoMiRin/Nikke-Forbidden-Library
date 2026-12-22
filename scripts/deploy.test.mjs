@@ -79,7 +79,7 @@ test('빌드 뒤 그래프 검사, 전용 계정 생성, 필요한 권한 두 �
   assert.match(result.commands[1], /^gcloud builds submit --project=test-project /);
   assert.ok(result.find('gcloud iam service-accounts create nikke-search-api-runtime'));
   assert.equal(result.commands.at(-2), run);
-  assert.match(result.commands.at(-1), /^firebase deploy --only hosting/);
+  assert.equal(result.commands.at(-1), 'firebase deploy --only hosting:main');
   assert.deepEqual(result.commands.filter(line => line.includes('iam-policy-binding')), [
     'gcloud projects add-iam-policy-binding test-project --member=serviceAccount:' + account + ' --role=roles/datastore.user',
     'gcloud secrets add-iam-policy-binding nikke-gemini-api-key --project=test-project --member=serviceAccount:' + account + ' --role=roles/secretmanager.secretAccessor',
@@ -89,6 +89,27 @@ test('빌드 뒤 그래프 검사, 전용 계정 생성, 필요한 권한 두 �
   assert.match(run, /ASK_DAILY_QUESTIONS=20,ASK_MONTHLY_BUDGET_USD=45,ASK_PERSON_DAILY_QUESTIONS=5/);
   assert.match(run, /MCP_ENABLED=1/);
   assert.doesNotMatch(result.commands.join('\n'), /GEMINI_.*MODEL|GEMINI_COUNT_TOKENS_BEFORE_REQUEST|ASK_DAILY_LIMIT_|ASK_RATE_LIMIT_|old-default|roles\/(editor|owner)|compute@/);
+});
+
+test('Firebase에서 본 사이트와 위키의 대상과 배포 폴더를 분리하고 API는 본 사이트에만 연결한다', () => {
+  const read = file => JSON.parse(fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
+  const { projects, targets } = read('.firebaserc');
+  const sites = targets[projects.default].hosting;
+  assert.deepEqual(sites.main, ['nikkeforbiddenlibrary']);
+  assert.equal(sites.wiki.length, 1);
+  assert.ok(!sites.main.includes(sites.wiki[0]));
+  const { hosting } = read('firebase.json');
+  const main = hosting.find(site => site.target === 'main');
+  const wiki = hosting.find(site => site.target === 'wiki');
+  assert.equal(main.public, 'dist');
+  assert.equal(wiki.public, 'wiki/dist');
+  assert.ok(wiki.trailingSlash);
+  assert.equal(main.rewrites.find(rule => rule.source === '/api/**').run.serviceId, 'nikke-search-api');
+  assert.equal(wiki.rewrites, undefined);
+  assert.deepEqual(wiki.headers.find(rule => rule.source === '**'), main.headers.find(rule => rule.source === '**'));
+  const { scripts } = read('package.json');
+  assert.equal(scripts['wiki:deploy'], 'npm run wiki:prepare && firebase deploy --only hosting:wiki');
+  assert.ok(scripts['wiki:prepare'].endsWith('npm run wiki:build'));
 });
 
 test('기존 서버 계정과 서버만 배포하는 설정, 실제 값 대신 가짜 보조 키 사용', t => {

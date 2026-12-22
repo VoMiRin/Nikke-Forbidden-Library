@@ -2,19 +2,33 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { LABELS, openGraph } from '../../scripts/graph/kg-core.mjs';
 import { DB_NAME, KG_DIR } from '../../scripts/graph/kg-lib.mjs';
-import { PAGE_VERSION, articlePath } from '../src/pages.mjs';
+import { PAGE_VERSION, articlePath, excerptPath } from '../src/pages.mjs';
 import { storyAliases } from './stories.mjs';
 import { createInlineRefs } from './inline-refs.mjs';
 
 // 장면 전체나 떨어진 두 인용 사이의 대사를 읽지 않는다.
-export function readExcerpt(excerpt) {
+function readExcerpt(db, excerpt) {
   if (!excerpt?.ranges.length) return [];
+  return excerpt.ranges.flatMap(([from, to]) =>
+    db.all(`SELECT line_no AS n, text, speaker, branch_option FROM scene_lines
+      WHERE scene_id = ? AND line_no BETWEEN ? AND ? ORDER BY line_no`, excerpt.scene_id, from, to)
+      .map(({ branch_option, ...line }) => ({ ...line, branch: option(branch_option)?.option_text })));
+}
+
+// 문서에서 등록한 인용만 내보낸다. 브라우저는 장면 ID나 줄 범위를 지정할 수 없다.
+export function* excerptFiles(excerpts) {
+  const groups = new Map();
+  for (const [id, excerpt] of excerpts) {
+    const file = excerptPath(id);
+    if (!groups.has(file)) groups.set(file, []);
+    groups.get(file).push([id, excerpt]);
+  }
   const db = openGraph(path.join(KG_DIR, DB_NAME));
   try {
-    return excerpt.ranges.flatMap(([from, to]) =>
-      db.all(`SELECT line_no AS n, text, speaker, branch_option FROM scene_lines
-        WHERE scene_id = ? AND line_no BETWEEN ? AND ? ORDER BY line_no`, excerpt.scene_id, from, to)
-        .map(({ branch_option, ...line }) => ({ ...line, branch: option(branch_option)?.option_text })));
+    for (const [file, entries] of groups) {
+      const lines = Object.fromEntries(entries.map(([id, excerpt]) => [id, readExcerpt(db, excerpt)]));
+      yield [file, JSON.stringify(lines)];
+    }
   } finally {
     db.close();
   }
@@ -282,7 +296,9 @@ export function exploreArticles(ctx) {
     const freq = new Map();
     for (const key of list(ctx.appearancesByTitle, id)) freq.set(key, (freq.get(key) ?? 0) + 1);
     const cast = [...freq].sort((a, b) => b[1] - a[1]).map(([k]) => b.nodePart(k));
-    const profile = cast.length ? [{ label: '등장·언급', parts: cast }] : [];
+    const profile = [];
+    if (story.date) profile.push({ label: '공개일', parts: [{ text: story.date.replaceAll('-', '.') }] });
+    if (cast.length) profile.push({ label: '등장·언급', parts: cast });
     const tabs = [
       tab('timeline', '장면', scenes.map((sc, i) => ({ key: sc.scene_id, title: sc.sub_title || story.name, subtitle: '장면 ' + (i + 1),
         records: [sceneRecord(sc, b)] }))),

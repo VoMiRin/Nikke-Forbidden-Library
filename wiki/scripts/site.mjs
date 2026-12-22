@@ -10,10 +10,15 @@ import { MISSING, ORIGIN, dataPath, metadataFor, pagePath } from '../src/pages.m
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const configFile = path.join(root, 'vite.config.ts');
-const outputDir = (fixtures, db = false) => db ? '.generated/db-dist' : fixtures ? '.generated/fixtures-dist' : 'dist';
+export const outputDir = mode => mode === 'explore' ? 'dist' : `.generated/${mode}-dist`;
 
-async function publicAssets() {
-  const dir = path.join(root, '.generated/public');
+export function siteMode(flags) {
+  const modes = ['explore', 'articles', 'fixtures', 'db'].filter(name => flags[name]);
+  if (modes.length > 1) throw new Error('위키 모드는 하나만 선택하세요.');
+  return modes[0] ?? 'explore';
+}
+
+async function publicAssets(dir = path.join(root, '.generated/public')) {
   await fs.mkdir(dir, { recursive: true });
   for (const name of ['theme-init.js', 'favicon.png']) {
     await fs.copyFile(path.join(root, '../public', name), path.join(dir, name));
@@ -26,17 +31,21 @@ export function serialize(data) {
   return JSON.stringify(data);
 }
 
-async function prepare(fixtures, db = false, explore = false) {
-  const { pages, recent, index, excerpts } = db
-    ? await (await import('./db-pages.mjs')).loadDbPages(explore ? (await import('./explore.mjs')).exploreArticles : undefined)
-    : await (await import('./pages.mjs')).loadPages(fixtures);
+async function prepare(mode) {
+  const explore = mode === 'explore' ? await import('./explore.mjs') : undefined;
+  const { pages, recent, index, excerpts } = explore || mode === 'db'
+    ? await (await import('./db-pages.mjs')).loadDbPages(explore?.exploreArticles)
+    : await (await import('./pages.mjs')).loadPages(mode === 'fixtures');
   const json = new Map();
-  recent.fixtures = fixtures || db;
+  recent.fixtures = mode === 'fixtures' || mode === 'db';
   if (explore) recent.explore = true;
   json.set('/search-index.json', serialize(index));
   json.set('/recent.json', serialize(recent));
   for (const page of pages.values()) json.set(dataPath(page.path), serialize(page));
-  return { pages, recent, json, excerpts };
+  if (explore) {
+    for (const [file, value] of explore.excerptFiles(excerpts)) json.set(file, value);
+  }
+  return { pages, recent, json };
 }
 
 function documentFor(template, render, page, recent) {
@@ -48,11 +57,11 @@ function documentFor(template, render, page, recent) {
   return renderPageDocument(shell, { html, metadata: metadataFor(page) });
 }
 
-export async function buildSite(fixtures, outDir = outputDir(fixtures), ssr = '.generated/ssr', db = false) {
-  const { pages, recent, json } = await prepare(fixtures, db);
+export async function buildSite(mode = 'explore', outDir = outputDir(mode), ssr = '.generated/ssr') {
+  const { pages, recent, json } = await prepare(mode);
   const dist = path.join(root, outDir);
-  await publicAssets();
-  await build({ configFile, build: { outDir, emptyOutDir: true } });
+  await build({ configFile, build: { outDir, emptyOutDir: true, copyPublicDir: false } });
+  await publicAssets(dist);
   await build({ configFile, logLevel: 'warn',
     build: { ssr: 'src/server.tsx', outDir: ssr, copyPublicDir: false, emptyOutDir: true } });
   const { render } = await import(pathToFileURL(path.join(root, ssr, 'server.js')));
@@ -74,15 +83,16 @@ export async function buildSite(fixtures, outDir = outputDir(fixtures), ssr = '.
   await write('/sitemap.xml', renderSitemap(paths, ORIGIN));
   await write('/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
   await fs.writeFile(path.join(dist, 'app-version.json'), JSON.stringify({ version: version.digest('hex') }));
-  console.log(`위키 ${fixtures ? '(시험용) ' : ''}${pages.size}개 페이지 → wiki/${outDir}/`);
+  console.log(`위키 (${mode}) ${pages.size}개 페이지 → wiki/${outDir}/`);
 }
 
-async function devSite(fixtures, options, db = false, explore = false) {
+async function devSite(mode, options) {
   await publicAssets();
   const server = await createServer({ configFile, appType: 'custom', server: options });
   let data;
+  const contentDir = mode === 'fixtures' ? 'fixtures' : mode === 'articles' ? 'content' : null;
   server.watcher.on('all', (_, file) => {
-    if (!db && file.startsWith(path.join(root, fixtures ? 'fixtures' : 'content') + path.sep)) {
+    if (contentDir && file.startsWith(path.join(root, contentDir) + path.sep)) {
       data = undefined;
       server.ws.send({ type: 'full-reload' });
     }
@@ -92,14 +102,8 @@ async function devSite(fixtures, options, db = false, explore = false) {
       const url = new URL(req.url, 'http://localhost');
       const pathname = pagePath(url.pathname);
       // 첫 화면을 여러 탭에서 동시에 열어도 그래프는 한 번만 읽는다.
-      data ??= prepare(fixtures, db, explore).catch(error => { data = undefined; throw error; });
-      const { pages, recent, json, excerpts } = await data;
-      if (explore && pathname === '/scene.json') {
-        const lines = (await import('./explore.mjs')).readExcerpt(excerpts.get(url.searchParams.get('excerpt')));
-        res.writeHead(lines.length ? 200 : 404, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-        res.end(JSON.stringify(lines));
-        return;
-      }
+      data ??= prepare(mode).catch(error => { data = undefined; throw error; });
+      const { pages, recent, json } = await data;
       res.setHeader('Cache-Control', 'no-store');
       if (json.has(pathname)) {
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -121,13 +125,13 @@ async function devSite(fixtures, options, db = false, explore = false) {
   server.printUrls();
 }
 
-async function previewSite(fixtures, options, db = false) {
-  const outDir = outputDir(fixtures, db);
+async function previewSite(mode, options) {
+  const outDir = outputDir(mode);
   const missing = path.join(root, outDir, '404.html');
   try {
     await fs.access(missing);
   } catch {
-    throw new Error(`먼저 npm run wiki:build${db ? ' -- --db' : fixtures ? ' -- --fixtures' : ''}를 실행하세요.`);
+    throw new Error(`먼저 npm run wiki:build${mode === 'explore' ? '' : ' -- --' + mode}를 실행하세요.`);
   }
   const server = await preview({
     configFile, appType: 'custom', build: { outDir }, preview: options,
@@ -157,18 +161,15 @@ async function previewSite(fixtures, options, db = false) {
 
 if (import.meta.main) {
   const { positionals: [command], values } = parseArgs({ allowPositionals: true, options: {
-    fixtures: { type: 'boolean', default: false }, db: { type: 'boolean', default: false }, explore: { type: 'boolean', default: false },
+    fixtures: { type: 'boolean' }, db: { type: 'boolean' }, explore: { type: 'boolean' }, articles: { type: 'boolean' },
     port: { type: 'string' }, host: { type: 'string' }, strictPort: { type: 'boolean' },
   } });
-  const { fixtures, db, explore, ...options } = values;
-  if (explore && (command !== 'dev' || fixtures)) throw new Error('--explore는 실제 DB를 사용하는 개발 서버 전용입니다.');
-  if (explore) {
-    options.port ??= '3101';
-    options.strictPort = true;
-  }
+  const { port, host, strictPort, ...flags } = values;
+  const mode = siteMode(flags);
+  const options = { port, host, strictPort };
   if (options.port) options.port = Number(options.port);
-  if (command === 'build') await buildSite(fixtures, outputDir(fixtures, db), '.generated/ssr', db);
-  else if (command === 'dev') await devSite(fixtures, options, db || explore, explore);
-  else if (command === 'preview') await previewSite(fixtures, options, db);
-  else throw new Error('wiki:dev / wiki:build / wiki:preview [--fixtures | --db]');
+  if (command === 'build') await buildSite(mode);
+  else if (command === 'dev') await devSite(mode, options);
+  else if (command === 'preview') await previewSite(mode, options);
+  else throw new Error('wiki:dev / wiki:build / wiki:preview [--articles | --fixtures | --db]');
 }

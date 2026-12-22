@@ -21,6 +21,8 @@
     "wiki:dev": "node wiki/scripts/site.mjs dev",
     "wiki:build": "node wiki/scripts/site.mjs build",
     "wiki:preview": "node wiki/scripts/site.mjs preview",
+    "wiki:prepare": "node scripts/graph/kg-build.mjs check && npm run wiki:typecheck && npm run wiki:test && npm run wiki:build",
+    "wiki:deploy": "npm run wiki:prepare && firebase deploy --only hosting:wiki",
     "wiki:typecheck": "tsc -p wiki/tsconfig.json --noEmit",
     "wiki:check": "node wiki/scripts/references.mjs check",
     "wiki:import": "node wiki/scripts/import.mjs",

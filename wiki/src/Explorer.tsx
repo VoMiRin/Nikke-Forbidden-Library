@@ -68,8 +68,7 @@ function MapPreview({ title, groups, current }: { title: string; groups: RecordG
       </g>
     </svg>
     <span title={title}>{title}</span>
-    {nodes.map((g, i) => <a key={g.id} href={'#s-' + g.id} aria-current={current === g.id || undefined}
-      style={{ left: points[i][0] / 4.86 + '%', top: points[i][1] / 1.72 + '%' }}>
+    {nodes.map(g => <a key={g.id} href={'#s-' + g.id} aria-current={current === g.id || undefined}>
       <span>{g.title}</span><small>{g.records.length}</small></a>)}
   </div>;
 }

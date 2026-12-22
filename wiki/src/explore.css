@@ -1,4 +1,4 @@
-/* 로컬 탐색 시안. 일반 위키의 레이아웃과 테마는 그대로 사용한다. */
+/* 기록 탐색 화면 */
 .wiki .exploring { display: block; }
 .exploring .wiki-sidebar { display: none; }
 .wiki .exploring main { padding: 0; background: transparent; border: none; }
@@ -43,6 +43,11 @@
 .ex-map { width: 486px; height: 172px; position: relative; flex-shrink: 0; }
 .ex-map > svg { position: absolute; width: 100%; height: 100%; color: var(--accent); }
 .ex-map > span, .ex-map a { position: absolute; transform: translate(-50%,-50%); }
+/* Explorer의 SVG 선 끝점과 같은 좌표 */
+.ex-map a:nth-of-type(1) { left: 101px; top: 46px; }
+.ex-map a:nth-of-type(2) { left: 387px; top: 46px; }
+.ex-map a:nth-of-type(3) { left: 80px; top: 126px; }
+.ex-map a:nth-of-type(4) { left: 405px; top: 126px; }
 .ex-map > span {
   inset: 50% auto auto 50%; font-weight: 700; color: var(--fg); text-align: center;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;

@@ -338,7 +338,7 @@ function buildDbPages(g, exploreArticles) {
       ? `${node.name} (${TOPICS[node.category]})` : node.name;
   }
 
-  // 탐색 시안에서 실제 인용된 구간만 원문 미리보기에 등록한다.
+  // 실제 인용된 구간만 원문 미리보기에 등록한다.
   const excerpts = new Map();
   function sceneSource(location) {
     const scene = scenesById.get(location.scene_id);

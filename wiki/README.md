@@ -4,13 +4,26 @@
 
 | 명령 | 동작 |
 | --- | --- |
-| `npm run wiki:dev` | 개발 화면을 `http://127.0.0.1:3100/`에서 연다. 직접 연 주소의 HTML도 React로 미리 그린다. |
-| `npm run wiki:dev -- --explore` | 그래프 DB를 읽는 탐색형 시안을 [라피](http://127.0.0.1:3101/w/라피/)에서 확인한다. 기본 위키와 동시에 실행할 수 있다. |
-| `npm run wiki:build` | `content/articles/`와 `content/references/`를 읽어 `wiki/dist/`를 만든다. |
+| `npm run wiki:dev` | 그래프 DB를 읽어 [기록 탐색 위키](http://127.0.0.1:3100/)를 연다. |
+| `npm run wiki:build` | 문서 HTML, JSON, 검색 색인과 인용한 줄을 `wiki/dist/`에 만든다. |
 | `npm run wiki:preview` | 빌드한 파일을 `http://127.0.0.1:4100/`에서 확인한다. |
 | `npm run wiki:typecheck` | 위키 화면과 Vite 설정의 타입을 검사한다. |
+| `npm run wiki:prepare` | 그래프 검사, 타입 검사, 위키 시험, 배포용 빌드까지 로컬에서 실행한다. |
+| `npm run wiki:deploy` | 준비 과정을 다시 실행하고 성공하면 Firebase의 `hosting:wiki`에만 배포한다. |
 
-탐색형 시안은 개발 서버에서만 동작한다. DB가 갱신되면 서버를 다시 시작한다.
+개발과 빌드에는 로컬 `data/graph/kg/nikke_graph.db`가 필요하다. DB를 갱신하면 개발 서버를 다시 시작하고 정적 파일을 다시 만든다. 기존 `--explore` 옵션도 기본 화면으로 연결된다.
+
+### 배포
+
+금서고와 위키는 같은 Firebase 프로젝트에서 [Hosting 대상을 분리한다](https://firebase.google.com/docs/hosting/multisites). `npm run deploy`는 금서고 서버와 `hosting:main`을 갱신한다. 위키에는 Cloud Run이나 `/api/**` 연결이 없다. 두 사이트를 함께 올리는 `firebase deploy --only hosting`은 피한다.
+
+1. `npm run wiki:prepare`를 실행한 뒤 `npm run wiki:preview`로 검색, 문서 직접 접속, 근거 창과 금서고 링크를 확인한다. Firebase 설정까지 확인할 때는 `firebase emulators:start --only hosting:wiki`를 쓴다.
+2. 최초 공개 시 `firebase hosting:sites:list --project nikkeforbiddenlibrary`로 사이트를 확인한다. 위키 사이트가 없으면 `firebase hosting:sites:create nikkeforbiddenlibrary-wiki --project nikkeforbiddenlibrary`로 만든다. 다른 ID를 선택하면 [.firebaserc](../.firebaserc)의 `hosting.wiki`에도 같은 값을 넣는다.
+3. 공개할 때 `npm run wiki:deploy`를 실행한다. Firebase Hosting에서 위키 사이트에 `wiki.nikkeforbiddenlibrary.com`을 연결하고 안내에 따라 DNS를 설정한다. 이 주소는 canonical과 사이트맵에도 쓰인다.
+
+배포 폴더에는 그래프 DB, 대본 파일, `content/`의 글과 검토용 근거 파일을 복사하지 않는다. 인용문은 등록된 줄만 ID별로 추려 `/excerpts/` 아래에 나눠 저장한다. 근거 창을 열 때 해당 묶음을 받아 선택한 ID의 줄만 보여 준다.
+
+### 기록 탐색
 
 - 행적은 각 이야기에서 대상이 등장하거나 언급된 첫 연표 위치로 정렬하고 연표 밖의 이야기는 뒤에 모은다. ‘행동·사건’은 대상이 한 일로 추출된 기록만 보여 준다. 이때 원문이 세 줄 이내이고 요약이 ‘묻는다’, ‘답한다’, ‘반문한다’, ‘대꾸한다’, ‘말한다’로 끝나는 짧은 대화도 제외한다. 남는 사건이 없는 문서는 ‘전체’로 열린다.
 - ‘전체’에는 발언과 장면 요약도 포함한다. 같은 장면에서 여러 방식으로 등장하면 직접 등장(말없이 있는 경우 포함), 원격, 작성자, 언급만 순으로 한 번씩 센다.
@@ -21,9 +34,11 @@
 
 ‘소속 언급’에는 실제 합류 장면과 대사에서 언급된 대상을 한 번씩 모아 표시한다. 과거 이력, 일시적인 활동, 거절하거나 부인한 소속도 포함한다. 추정, 선택지, 역할극, 꿈·가정, 판단 보류는 따로 구분한다. 이름을 누르면 해당 대상과의 소속 기록과 원문을 모두 볼 수 있다. 조직 문서에서 들어오는 소속 관계는 ‘구성원’으로 찾는다.
 
-### 가짜 문서로 확인
+### 기존 화면과 시험 문서
 
-개발, 빌드, 미리보기에서 각각 `--fixtures`를 지정해야 한다. 일반 빌드에 글이 없어도 홈, 문서 목록, 분류 페이지와 404가 나온다.
+기존 글 기반 화면은 `npm run wiki:dev -- --articles`, 이전 DB 목록 화면은 `npm run wiki:dev -- --db`로 연다. 빌드와 미리보기에도 같은 옵션을 쓴다. 결과는 각각 `wiki/.generated/articles-dist/`와 `wiki/.generated/db-dist/`에만 쓴다.
+
+가짜 문서는 개발, 빌드, 미리보기에서 각각 `--fixtures`를 지정한다.
 
 ```sh
 npm run wiki:dev -- --fixtures
@@ -39,7 +54,7 @@ npm run wiki:preview -- --fixtures
 - 입력은 [시험 글 아홉 개](fixtures/articles/)와 [메모리 안에서만 쓰는 시험 자료](fixtures/graph.mjs)다. 글 형식과 링크, 근거 위치, 정보표 판정은 2단계 도구를 쓴다. 문장과 판정은 모두 가짜이고 원문 링크는 본 사이트의 실제 장면으로 연결된다. 긴 문서는 [가람](http://127.0.0.1:4100/w/garam/)이다.
 - ‘라피’로 인물과 니케 에피소드의 구별을, ‘메인 30장’으로 이전·다음 이야기의 링크 유무를 확인한다. 라피 문서에는 블라블라 장면 근거가 있다. ‘시험 별관’, ‘부속실’, ‘시험 분소’는 모두 ‘시험 기록실’ 문서로 간다.
 - 시험 결과는 `wiki/.generated/fixtures-dist/`에만 쓴다. 최근 본 문서도 시험용과 일반용을 따로 저장한다. 시험 글이나 시험 근거를 `content/`로 옮길 필요가 없다.
-- 일반 빌드는 근거 파일을 쓰지 않는다. 근거가 없거나 재검토가 남아 있으면 문제가 있는 글을 모두 보고하고 빌드를 중단한다. 마지막 갱신은 글 파일의 마지막 커밋 날짜다. 새 글, 수정 중인 글, Git 이력이 없는 파일은 수정 날짜를 쓴다. 날짜 기준은 한국 시간이다.
+- `--articles` 빌드는 근거 파일을 쓰지 않는다. 근거가 없거나 재검토가 남아 있으면 문제가 있는 글을 모두 보고하고 빌드를 중단한다. 마지막 갱신은 글 파일의 마지막 커밋 날짜다. 새 글, 수정 중인 글, Git 이력이 없는 파일은 수정 날짜를 쓴다. 날짜 기준은 한국 시간이다.
 
 ### 페이지와 이동
 

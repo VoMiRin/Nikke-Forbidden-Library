@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+@media (scripting: none) {
+  .wiki-header button, .wiki-search, .reading-progress { display: none; }
+}
+
 :root {
   --gutter: clamp(16px, 3vw, 32px);
   --edge: max(var(--gutter), calc((100vw - 1256px) / 2));

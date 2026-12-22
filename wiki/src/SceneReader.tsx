@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRightIcon, BookOpenIcon, XIcon } from '../../components/shared/Icons';
+import { excerptPath } from './pages.mjs';
 import type { Source } from './types';
 
 type Line = { n: number; text: string; speaker?: string; branch?: string };
@@ -26,12 +27,17 @@ export function SceneReader({ source, close }: { source: Source; close: () => vo
     const element = dialog.current!;
     element.showModal();
     const controller = new AbortController();
-    fetch('/scene.json?excerpt=' + encodeURIComponent(source.excerpt ?? ''), { signal: controller.signal })
+    const id = source.excerpt!;
+    fetch(excerptPath(id), { signal: controller.signal })
       .then(response => {
         if (!response.ok) throw new Error('장면 없음');
         return response.json();
       })
-      .then((data: Line[]) => setLines(data.map(line => ({ ...line, text: displayLine(line) })).filter(line => line.text)))
+      .then((data: Record<string, Line[]>) => {
+        const excerpt = data[id];
+        if (!excerpt?.length) throw new Error('근거 없음');
+        setLines(excerpt.map(line => ({ ...line, text: displayLine(line) })).filter(line => line.text));
+      })
       .catch(() => { if (!controller.signal.aborted) setFailed(true); });
     return () => { controller.abort(); element.close(); };
   }, [source]);

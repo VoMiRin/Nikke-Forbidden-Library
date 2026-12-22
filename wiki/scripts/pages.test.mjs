@@ -10,7 +10,7 @@ import { DIRECTORY, MISSING, ORIGIN, PAGE_VERSION, TOPICS, articlePath, dataPath
 import { prepareSearch, search } from '../src/search.mjs';
 import { catalogOf } from './content.mjs';
 import { groupLocations, infoRow, loadPages } from './pages.mjs';
-import { buildSite } from './site.mjs';
+import { buildSite, outputDir, siteMode } from './site.mjs';
 import { CATEGORIES, storyInfo } from './stories.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -224,10 +224,20 @@ test('시험 글도 2단계 검사를 거치고 최근 변경일은 글의 날�
   await assert.rejects(loadPages(true, dir), /garam: .*없는 대상 ID.*\noffice: .*주소 이름 불일치/);
 });
 
+test('기본 위키만 배포 폴더를 쓰고 글·시험·기존 DB 화면은 따로 둔다', () => {
+  assert.equal(siteMode({}), 'explore');
+  assert.equal(outputDir(siteMode({})), 'dist');
+  assert.equal(siteMode({ explore: true }), 'explore');
+  for (const mode of ['articles', 'fixtures', 'db']) {
+    assert.equal(outputDir(siteMode({ [mode]: true })), `.generated/${mode}-dist`);
+    assert.throws(() => siteMode({ [mode]: true, explore: true }), /하나만/);
+  }
+});
+
 test('정적 HTML과 JSON, 문서 링크, 근거, 메타데이터를 한 번에 만든다', async t => {
   const work = path.relative(root, await temporaryDir(t));
   const out = path.join(work, 'dist');
-  await buildSite(true, out, path.join(work, 'ssr'));
+  await buildSite('fixtures', out, path.join(work, 'ssr'));
   const read = file => fs.readFile(path.join(root, out, decodeURIComponent(file)), 'utf8');
   const json = async file => JSON.parse(await read(file));
   const files = await fs.readdir(path.join(root, 'fixtures/articles'));

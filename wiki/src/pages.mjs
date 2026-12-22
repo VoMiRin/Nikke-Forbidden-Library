@@ -9,6 +9,8 @@ export const DIRECTORY = '/articles/';
 export const MISSING = '/404.html';
 export const articlePath = slug => `/w/${encodeURIComponent(slug)}/`;
 export const dataPath = path => path === MISSING ? '/404.json' : path + 'page.json';
+// 13만여 인용을 해시 앞 세 자리로 나눠 정적 파일 수를 4,096개 이내로 유지한다.
+export const excerptPath = id => `/excerpts/${id.slice(0, 3)}.json`;
 export const groupPath = key => Object.hasOwn(TOPICS, key) ? `/topics/${key}/` : categoryPath(key);
 export const isGroupPath = path => /^\/(stories|topics)\/[a-z0-9_]+\/$/.test(path);
 

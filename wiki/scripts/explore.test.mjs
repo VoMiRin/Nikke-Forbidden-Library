@@ -3,12 +3,13 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { DB_NAME, KG_DIR } from '../../scripts/graph/kg-lib.mjs';
+import { loadReleaseDates } from '../../scripts/graph/pass2-lib.mjs';
 import { parsePagePath } from '../../lib/pageRoutes.mjs';
-import { articlePath } from '../src/pages.mjs';
+import { articlePath, excerptPath } from '../src/pages.mjs';
 import { exploreHash, readExploreHash } from '../src/exploreLocation.ts';
 import { matchRanges, relationOverview, searchGroups, timelineViews } from '../src/exploreResults.ts';
 import { loadDbPages } from './db-pages.mjs';
-import { exploreArticles, readExcerpt } from './explore.mjs';
+import { exploreArticles, excerptFiles } from './explore.mjs';
 import { createInlineRefs } from './inline-refs.mjs';
 
 test('검색은 공백·대소문자를 무시하면서 원문의 일치 범위와 해당 문장의 근거를 유지한다', () => {
@@ -214,16 +215,30 @@ test('탐색 시안은 그래프의 관계와 장면을 자르지 않고 원문�
   const scene = parsePagePath(new URL(source.url).pathname).scriptId;
   const [start, end] = source.ranges[0];
   assert.equal(excerpts.get(source.excerpt).scene_id, scene);
-  const lines = readExcerpt(excerpts.get(source.excerpt));
+  const files = new Map(excerptFiles(excerpts));
+  assert.ok(files.size > 0 && files.size <= 4096);
+  const readExcerpt = ({ excerpt }) => excerpt ? JSON.parse(files.get(excerptPath(excerpt)))[excerpt] : [];
+  const lines = readExcerpt(source);
   assert.ok(lines.some(l => l.text.includes('자결용 권총')));
   assert.ok(lines.every(l => l.n >= start && l.n <= end));
 
+  const dates = loadReleaseDates();
+  const timeline = pages.get(articlePath('세계관_연표')).explore.tabs[0].groups;
+  for (const page of pages.values()) {
+    if (page.kind !== 'article' || page.category !== 'side_stories') continue;
+    const id = decodeURIComponent(page.path.split('/')[2]);
+    const date = dates.get(id)?.release_date;
+    assert.match(date ?? '', /^\d{4}-\d{2}-\d{2}$/, id);
+    assert.equal(page.explore.profile.find(row => row.label === '공개일')?.parts[0].text, date.replaceAll('-', '.'), id);
+    const story = timeline.find(g => g.path === page.path);
+    if (story) assert.equal(story.date, date, id);
+  }
   const pretty = pages.get(articlePath('side_stories__pretty_star'));
   const answer = pretty.explore.tabs.find(t => t.id === 'hooks').groups
     .flatMap(g => g.records[0].lines).find(l => l.text.includes('pretty_star_13 L88-L91') && l.text.includes('L163-L167'));
   assert.deepEqual(answer.refs.map(ref => ref.source.ranges[0]), [[88, 91], [115, 118], [163, 167]]);
   assert.ok(answer.refs.every(ref => ref.source.url.endsWith('/pretty_star_13/')));
-  const citedLines = source => readExcerpt(excerpts.get(source.excerpt)).map(l => l.n);
+  const citedLines = source => readExcerpt(source).map(l => l.n);
   assert.deepEqual(citedLines(answer.refs[0].source), [88, 89, 90, 91]);
   const connected = pretty.evidence[answer.citation - 1].find(s => s.url.endsWith('/pretty_star_13/'));
   assert.deepEqual(citedLines(connected), [88, 89, 90, 91, 115, 116, 117, 118, 157, 163, 164, 165, 166, 167]);

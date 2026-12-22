@@ -229,7 +229,7 @@ gcloud run deploy "$SERVICE_NAME" \
 
 if [[ "$DEPLOY_HOSTING" == "1" ]]; then
   echo "==> Deploying Firebase Hosting"
-  firebase deploy --only hosting
+  firebase deploy --only hosting:main
 else
   echo "==> Skipping Firebase Hosting deploy because DEPLOY_HOSTING=$DEPLOY_HOSTING"
 fi
