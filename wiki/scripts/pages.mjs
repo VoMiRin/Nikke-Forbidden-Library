@@ -42,9 +42,13 @@ const contexts = {
   dream_or_hypothetical: '꿈·가정',
 };
 
-function infoRow(row, core, target, resolve) {
+// 소속은 말한 사람을 붙이면 다투는 일처럼 읽힌다. 다툼이 있는 소속은 정보표가 아니라 본문에 쓴다.
+const plainAffiliation = (row, core) => core.relation_type === 'affiliation'
+  && core.context_scope === 'canon' && row.confidence === '유력한 해석';
+
+export function infoRow(row, core, target, resolve) {
   const notes = row.past ? ['과거'] : [];
-  if (!row.fact) {
+  if (!row.fact && !plainAffiliation(row, core)) {
     for (const name of row.claimants) {
       if (name !== '주장자 없음') notes.push(`${name}의 주장`);
     }

@@ -9,7 +9,7 @@ import { fixtureGraph } from '../fixtures/graph.mjs';
 import { DIRECTORY, MISSING, ORIGIN, PAGE_VERSION, TOPICS, articlePath, dataPath, groupPath } from '../src/pages.mjs';
 import { prepareSearch, search } from '../src/search.mjs';
 import { catalogOf } from './content.mjs';
-import { groupLocations, loadPages } from './pages.mjs';
+import { groupLocations, infoRow, loadPages } from './pages.mjs';
 import { buildSite } from './site.mjs';
 import { CATEGORIES, storyInfo } from './stories.mjs';
 
@@ -149,6 +149,19 @@ test('근거 장면과 선택지가 같을 때만 겹치거나 붙은 줄을 합
     loc('x', [[3, 5]], a), loc('x', [[5, 6]], b), loc('x', [[8, 9]], c),
   ]);
   assert.deepEqual(locations, before);
+});
+
+test('정보표는 다투지 않는 소속에 말한 사람을 붙이지 않는다', () => {
+  const core = { subject_key: 'squad', target_key: 'company', relation_type: 'affiliation', context_scope: 'canon', epistemic_status: 'claimed' };
+  const row = { kind: 'relation', fact: false, confidence: '유력한 해석', claimants: ['나래'] };
+  const notes = (changedRow, changedCore) => infoRow({ ...row, ...changedRow }, { ...core, ...changedCore },
+    { key: 'company' }, key => ({ key, part: { text: key } })).notes;
+  assert.deepEqual(notes(), []);
+  assert.deepEqual(notes({ past: true }), ['과거']);
+  assert.deepEqual(notes({ confidence: '가능성' }), ['나래의 주장', '확실하지 않음']);
+  assert.deepEqual(notes({ confidence: '판단 보류' }), ['나래의 주장']);
+  assert.deepEqual(notes({}, { relation_type: 'affinity_or_trust' }), ['나래의 주장']);
+  assert.deepEqual(notes({}, { context_scope: 'branch' }), ['나래의 주장', '선택지에 따라 다름']);
 });
 
 test('정보표는 상대와 방향을 구별하고 같은 행을 모은 뒤 번호를 매긴다', async () => {
