@@ -5,6 +5,7 @@ import { UpdateNotice } from '../../components/UpdateNotice';
 import { useDeploymentRefresh } from '../../hooks/useDeploymentRefresh';
 import { DEFAULT_SITE_ORIGIN } from '../../lib/seo.mjs';
 import { ArticleView } from './Article';
+import { Explorer } from './Explorer.tsx';
 import { CategoryView, Directory, Home } from './Directory';
 import { Search } from './Search';
 import { features } from './features';
@@ -75,11 +76,11 @@ function Sidebar({ page, recent }: { page: Page; recent: Recent }) {
   return (
     <aside className="wiki-sidebar">
       <section>
-        <h2><CalendarDaysIcon aria-hidden />최근 바뀐 문서</h2>
+        <h2><CalendarDaysIcon aria-hidden />{recent.explore ? '추천 문서' : '최근 바뀐 문서'}</h2>
         <ul>{recent.items.map(item => (
           <li key={item.path}>
             <a href={item.path} aria-current={page.path === item.path ? 'page' : undefined}>
-              {item.title}<time dateTime={item.updated} title={item.updated}>{item.updated.slice(5).replace('-', '.')}</time>
+              {item.title}{!recent.explore && <time dateTime={item.updated} title={item.updated}>{item.updated.slice(5).replace('-', '.')}</time>}
             </a>
           </li>
         ))}</ul>
@@ -99,6 +100,7 @@ function Sidebar({ page, recent }: { page: Page; recent: Recent }) {
 }
 
 function Content({ page }: { page: Page }) {
+  if (page.kind === 'article' && page.explore) return <Explorer article={page} data={page.explore} />;
   if (page.kind === 'article') return <ArticleView article={page} />;
   if (page.kind === 'missing') return (
     <div className="missing">
@@ -120,8 +122,12 @@ export function App({ initial, recent }: { initial: Page; recent: Recent }) {
     <div className={features.highlightDestination ? 'wiki highlight-destination' : 'wiki'} {...handlers}>
       <WikiHeader page={page} recent={recent} />
       {update.hasUpdate && <UpdateNotice onReload={update.reload} onDismiss={update.dismiss} />}
-      <div className="wiki-layout">
+      <div className={page.kind === 'article' && page.explore ? 'wiki-layout exploring' : 'wiki-layout'}>
         <main tabIndex={-1}>
+          {page.kind === 'home' && recent.explore && <nav className="explore-start" aria-label="추천 문서">
+            <strong>기록 탐색</strong>
+            {recent.items.map(item => <a key={item.path} href={item.path}>{item.title}<ArrowRightIcon /></a>)}
+          </nav>}
           <Content key={page.path} page={page} />
         </main>
         <Sidebar page={page} recent={recent} />
