@@ -20,7 +20,7 @@ export function siteMode(flags) {
 
 async function publicAssets(dir = path.join(root, '.generated/public')) {
   await fs.mkdir(dir, { recursive: true });
-  for (const name of ['theme-init.js', 'favicon.png']) {
+  for (const name of ['theme-init.js', 'favicon.png', 'og-image.png']) {
     await fs.copyFile(path.join(root, '../public', name), path.join(dir, name));
   }
 }

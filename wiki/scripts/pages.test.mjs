@@ -255,6 +255,8 @@ test('정적 HTML과 JSON, 문서 링크, 근거, 메타데이터를 한 번에 
   assert.ok(!sitemap.includes(MISSING));
   assert.ok((await read('/robots.txt')).includes(ORIGIN + '/sitemap.xml'));
   assert.ok((await json('/app-version.json')).version);
+  const image = await fs.readFile(path.join(root, out, 'og-image.png'));
+  assert.deepEqual(image, await fs.readFile(path.join(root, '../public/og-image.png')));
   for (const url of [...links, MISSING]) {
     const page = await json(dataPath(url));
     const html = await read(url === MISSING ? url : url + 'index.html');
@@ -266,6 +268,7 @@ test('정적 HTML과 JSON, 문서 링크, 근거, 메타데이터를 한 번에 
     assert.ok(html.includes(`<h1>${page.title}</h1>`));
     assert.match(html, /data-prerendered="true"/);
     assert.match(html, /<meta property="og:site_name" content="니케 금서고 위키"/);
+    assert.ok(html.includes(`<meta property="og:image" content="${ORIGIN}/og-image.png"`));
     assert.match(html, /아직 본 문서가 없습니다\./);
     assert.match(html, /role="combobox" aria-label="문서 검색"/);
     assert.doesNotMatch(html, /search-index\.json/);
