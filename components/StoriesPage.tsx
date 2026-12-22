@@ -1,6 +1,7 @@
 import { categoryPath, scenePath, sectionPath } from '../lib/pageRoutes.mjs';
 import { listSections } from '../lib/sections';
 import { titleDescriptionFor } from '../data/titleDescriptions';
+import type { EventBlablaIndex } from '../data/eventBlabla';
 import { followInApp } from '../lib/linkNavigation';
 import React, { useEffect, useMemo, useState } from 'react';
 import type { Script, ScriptCategory } from '../types';
@@ -10,6 +11,7 @@ import { ArrowRightIcon, ChevronRightIcon, SearchIcon, XIcon, type IconProps } f
 interface StoriesPageProps {
   categories: ScriptCategory[];
   scripts: Script[];
+  eventBlabla?: EventBlablaIndex;
   activeCategoryKey: string | null;
   selectedScriptId: string | null;
   onCategorySelect: (categoryKey: string) => void;
@@ -50,6 +52,7 @@ const unitLabelFor = (categoryKey: string) => (
 export const StoriesPage: React.FC<StoriesPageProps> = ({
   categories,
   scripts,
+  eventBlabla,
   activeCategoryKey,
   selectedScriptId,
   onCategorySelect,
@@ -366,6 +369,11 @@ export const StoriesPage: React.FC<StoriesPageProps> = ({
           const isSelected = selectedScriptId ? chapter.scripts.some(script => script.id === selectedScriptId) : false;
           const { number, name } = parseChapterTitle(chapter.title, index);
           const description = titleDescriptionFor(firstScript.categoryKey, chapter.title);
+          const chatCount = eventBlabla
+            ? chapter.scripts.flatMap(script => eventBlabla.get(script.id) ?? [])
+              .reduce((count, group) => count + group.conversations.length, 0)
+            : 0;
+          const counts = `${chapter.scripts.length} 장면${chatCount ? ` · 블라블라 ${chatCount}` : ''}`;
 
           return (
             <li key={chapter.title} className="border-b border-nikke-border">
@@ -384,11 +392,11 @@ export const StoriesPage: React.FC<StoriesPageProps> = ({
                     <span className="text-sm text-nikke-text-muted">{firstScript.subTitle}</span>
                   )}
                   <span className={`w-full text-[13px] sm:hidden ${isSelected ? 'text-nikke-highlight' : 'text-nikke-text-muted'}`}>
-                    {isSelected ? '열람 중 · ' : ''}{chapter.scripts.length} 장면
+                    {isSelected ? '열람 중 · ' : ''}{counts}
                   </span>
                 </span>
                 <span className={`text-[13px] max-sm:hidden ${isSelected ? 'text-nikke-highlight' : 'text-nikke-text-muted'}`}>
-                  {isSelected ? '열람 중 · ' : ''}{chapter.scripts.length} 장면
+                  {isSelected ? '열람 중 · ' : ''}{counts}
                 </span>
                 <ChevronRightIcon className="h-[18px] w-[18px] text-nikke-text-muted transition-transform duration-150 group-hover:translate-x-[3px] group-hover:text-nikke-accent" />
               </a>

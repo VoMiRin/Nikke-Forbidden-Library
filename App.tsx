@@ -8,6 +8,7 @@ import { SpeakerIndexPage } from './components/SpeakerIndexPage';
 import { parseHistoryStateFromLocation, buildHistoryUrl, type BrowserHistoryState, type ViewerSearchFocus } from './lib/navigation';
 import { normalizeSearchValue } from './lib/search.mjs';
 import { StoriesPage } from './components/StoriesPage';
+import { indexEventBlabla } from './data/eventBlabla';
 import { AiChatPage } from './components/AiChatPage';
 import { UpdateNotice } from './components/UpdateNotice';
 import { NAV_ITEMS, SCRIPT_CATEGORIES, type MainNavKey } from './constants';
@@ -125,6 +126,12 @@ const App: React.FC<{ initialData?: AppInitialData }> = ({ initialData }) => {
   const isSearchView = currentView === 'search' || currentView === 'speakers';
   const isStoriesView = currentView === 'stories';
   const isAiChatView = currentView === 'ai_chat';
+
+  const eventBlabla = useMemo(() => (
+    activeCategoryKey === 'event_stories' || activeCategoryKey === 'special_stories'
+      ? indexEventBlabla(scripts)
+      : undefined
+  ), [activeCategoryKey, scripts]);
 
   const activeNav: MainNavKey = isAiChatView
     ? 'ai_chat'
@@ -510,6 +517,7 @@ const App: React.FC<{ initialData?: AppInitialData }> = ({ initialData }) => {
           <StoriesPage
             categories={SCRIPT_CATEGORIES}
             scripts={scripts}
+            eventBlabla={eventBlabla}
             activeCategoryKey={activeCategoryKey}
             selectedScriptId={selectedScriptId}
             onCategorySelect={handleCategorySelectWithoutSearchFocus}
@@ -541,6 +549,7 @@ const App: React.FC<{ initialData?: AppInitialData }> = ({ initialData }) => {
           categories={SCRIPT_CATEGORIES}
           activeCategoryKey={activeCategoryKey}
           scripts={scriptsToDisplayInSidebar}
+          eventBlabla={eventBlabla}
           selectedScriptId={selectedScript?.id || null}
           onSelectScript={handleSelectScriptWithoutSearchFocus}
           isLoadingInitialMetadata={isLoadingInitialData}

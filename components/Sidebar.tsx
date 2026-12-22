@@ -3,7 +3,8 @@ import { listSections } from '../lib/sections';
 import { followInApp } from '../lib/linkNavigation';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { Script, ScriptCategory } from '../types';
-import { SearchIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, XIcon } from './shared/Icons';
+import type { EventBlablaIndex } from '../data/eventBlabla';
+import { ChatBubbleIcon, SearchIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, XIcon } from './shared/Icons';
 import { NikkeLogo } from './shared/NikkeLogo';
 import { SectionTabs } from './SectionTabs';
 import { ArchiveStatus } from './shared/Header';
@@ -13,6 +14,7 @@ interface SidebarProps {
   categories: ScriptCategory[];
   activeCategoryKey: string | null;
   scripts: Script[];
+  eventBlabla?: EventBlablaIndex;
   selectedScriptId: string | null;
   onSelectScript: (id: string) => void;
   isLoadingInitialMetadata: boolean;
@@ -77,6 +79,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   categories,
   activeCategoryKey,
   scripts,
+  eventBlabla,
   selectedScriptId,
   onSelectScript,
   isLoadingInitialMetadata,
@@ -393,6 +396,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
                   const renderScene = (script: Script, sceneIndex: number) => {
                     const isSelected = selectedScriptId === script.id;
+                    const conversations = searchTerm ? undefined : eventBlabla?.get(script.id)?.flatMap(group => group.conversations);
                     return (
                       <li key={script.id}>
                         <a
@@ -413,6 +417,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           </span>
                           <span className="min-w-0 flex-1">{script.subTitle || script.title}</span>
                         </a>
+                        {conversations && (
+                          <div className="mb-1.5 ml-3 mr-1 border-l border-nikke-accent/40 pl-3">
+                            <p className="flex items-center gap-1.5 text-xs text-nikke-highlight">
+                              <ChatBubbleIcon aria-hidden="true" className="h-3.5 w-3.5" />
+                              블라블라
+                            </p>
+                            <ul aria-label={`${script.subTitle || script.title} 관련 블라블라`}>
+                              {conversations.map(chat => (
+                                <li key={chat.id}>
+                                  <a
+                                    href={scenePath(chat.categoryKey, chat.id)}
+                                    target="_blank"
+                                    rel="noopener"
+                                    className="flex min-h-10 items-center gap-1.5 py-1 text-[13px] text-nikke-text-secondary hover:text-nikke-highlight max-md:min-h-11"
+                                  >
+                                    <span className="min-w-0 flex-1 break-words">{chat.title} {chat.subTitle}</span>
+                                    <span className="sr-only">새 탭에서 열기</span>
+                                    <span aria-hidden="true" className="text-nikke-text-muted">↗</span>
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
                       </li>
                     );
                   };
